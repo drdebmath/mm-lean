@@ -1,0 +1,234 @@
+{
+ "hash": "5cf4945e96b1e1275160d4df90784d451d07e2677e632f1d1ac7a0ee13f1b25c",
+ "messages": [
+  {
+   "caption": "",
+   "data": "@Search.DeterministicStrategy : {X : Type u_1} → Type u_2 → Type (max u_1 u_2)",
+   "endPos": {
+    "column": 6,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 16
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Search.DeterministicStrategy.{u_1, u_2} : {X : Type u_1} → Type u_2 → Type (max u_1 u_2) :=\nfun {X} Info => Info → ℝ → X",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.PatrolsWithin : {X : Type u_1} →\n  {k : ℕ} → [PseudoMetricSpace X] → (Fin k → ℝ) → (Fin k → ℝ → X) → Set X → ℝ → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.PatrolsWithin.{u_1} : {X : Type u_1} →\n  {k : ℕ} → [PseudoMetricSpace X] → (Fin k → ℝ) → (Fin k → ℝ → X) → Set X → ℝ → Prop :=\nfun {X} {k} [PseudoMetricSpace X] v γ fence T =>\n  (∀ (i : Fin k), Search.SpeedBounded (v i) (γ i)) ∧ Search.Idle γ fence T",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"search-in-geometric-domains/algorithm/deterministic\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"patrolling\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"segment\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "seconds": 6.1,
+ "exit": 0,
+ "wrong_messages": [
+  {
+   "caption": "",
+   "data": "Unknown identifier `Search.DeterministicStrategyX`",
+   "endPos": {
+    "column": 37,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "lean.unknownIdentifier._namedError",
+   "pos": {
+    "column": 8,
+    "line": 16
+   },
+   "severity": "error"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Search.DeterministicStrategy.{u_1, u_2} : {X : Type u_1} → Type u_2 → Type (max u_1 u_2) :=\nfun {X} Info => Info → ℝ → X",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.PatrolsWithin : {X : Type u_1} →\n  {k : ℕ} → [PseudoMetricSpace X] → (Fin k → ℝ) → (Fin k → ℝ → X) → Set X → ℝ → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.PatrolsWithin.{u_1} : {X : Type u_1} →\n  {k : ℕ} → [PseudoMetricSpace X] → (Fin k → ℝ) → (Fin k → ℝ → X) → Set X → ℝ → Prop :=\nfun {X} {k} [PseudoMetricSpace X] v γ fence T =>\n  (∀ (i : Fin k), Search.SpeedBounded (v i) (γ i)) ∧ Search.Idle γ fence T",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"search-in-geometric-domains/algorithm/deterministic\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"patrolling\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"segment\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "wrong_exit": 1
+}

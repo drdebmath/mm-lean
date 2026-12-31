@@ -1,0 +1,266 @@
+{
+ "hash": "88ec4cc4b2e171636afa2675bbd0fbdb4251d03df426d227a5fbfd095d88e578",
+ "messages": [
+  {
+   "caption": "",
+   "data": "@Plane.HomonymousRobots : {n : ℕ} → {Alg : Type u_1} → ℕ → (Fin n → Alg) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 16
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Plane.HomonymousRobots.{u_1} : {n : ℕ} → {Alg : Type u_1} → ℕ → (Fin n → Alg) → Prop :=\nfun {n} {Alg} ℓ alg => (Set.range alg).ncard ≤ ℓ",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.GathersPlane : {n : ℕ} → (ℕ → Plane.Config n) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.GathersPlane : {n : ℕ} → (ℕ → Plane.Config n) → Prop :=\nfun {n} c => ∃ T p, ∀ t ≥ T, ∀ (i : Fin n), c t i = p",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"mobile-robots-in-the-plane/ids/homonymous\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"gathering\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"homonymous\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Plane.anonymous_iff_homonymous_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "endPos": {
+    "column": 6,
+    "line": 33
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 33
+   },
+   "severity": "information"
+  }
+ ],
+ "seconds": 0.7,
+ "exit": 0,
+ "wrong_messages": [
+  {
+   "caption": "",
+   "data": "Unknown identifier `Plane.HomonymousRobotsX`",
+   "endPos": {
+    "column": 31,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "lean.unknownIdentifier._namedError",
+   "pos": {
+    "column": 8,
+    "line": 16
+   },
+   "severity": "error"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Plane.HomonymousRobots.{u_1} : {n : ℕ} → {Alg : Type u_1} → ℕ → (Fin n → Alg) → Prop :=\nfun {n} {Alg} ℓ alg => (Set.range alg).ncard ≤ ℓ",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.GathersPlane : {n : ℕ} → (ℕ → Plane.Config n) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.GathersPlane : {n : ℕ} → (ℕ → Plane.Config n) → Prop :=\nfun {n} c => ∃ T p, ∀ t ≥ T, ∀ (i : Fin n), c t i = p",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"mobile-robots-in-the-plane/ids/homonymous\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"gathering\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"homonymous\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Plane.anonymous_iff_homonymous_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "endPos": {
+    "column": 6,
+    "line": 33
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 33
+   },
+   "severity": "information"
+  }
+ ],
+ "wrong_exit": 1
+}

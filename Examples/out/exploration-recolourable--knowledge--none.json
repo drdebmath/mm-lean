@@ -1,0 +1,234 @@
+{
+ "hash": "89dec667282298d818ac8dd70084ab804075bedc96aeaa41ee0dd54d15ef09e0",
+ "messages": [
+  {
+   "caption": "",
+   "data": "@Problems.KnowsNothing : {Param : Type u_1} → {Prog : Type u_2} → (Param → Prog) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 16
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.KnowsNothing.{u_2, u_3} : {Param : Type u_2} → {Prog : Type u_3} → (Param → Prog) → Prop :=\nfun {Param} {Prog} alg => ∀ (p q : Param), alg p = alg q",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Problems.ExploreReturn : {V : Type u_1} → (ℕ → V) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.ExploreReturn.{u_1} : {V : Type u_1} → (ℕ → V) → Prop :=\nfun {V} w => ∃ T, Problems.CoversBy w T ∧ Problems.HaltsAt w T ∧ w T = w 0",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"exploration-recolourable/knowledge/none\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"exploration-recolourable\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"recolourable\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "seconds": 6.0,
+ "exit": 0,
+ "wrong_messages": [
+  {
+   "caption": "",
+   "data": "Unknown identifier `Problems.KnowsNothingX`",
+   "endPos": {
+    "column": 30,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "lean.unknownIdentifier._namedError",
+   "pos": {
+    "column": 8,
+    "line": 16
+   },
+   "severity": "error"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.KnowsNothing.{u_2, u_3} : {Param : Type u_2} → {Prog : Type u_3} → (Param → Prog) → Prop :=\nfun {Param} {Prog} alg => ∀ (p q : Param), alg p = alg q",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Problems.ExploreReturn : {V : Type u_1} → (ℕ → V) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.ExploreReturn.{u_1} : {V : Type u_1} → (ℕ → V) → Prop :=\nfun {V} w => ∃ T, Problems.CoversBy w T ∧ Problems.HaltsAt w T ∧ w T = w 0",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"exploration-recolourable/knowledge/none\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"exploration-recolourable\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"recolourable\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "wrong_exit": 1
+}

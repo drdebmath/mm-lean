@@ -1,0 +1,298 @@
+{
+ "hash": "3f8514ac0aa7996b29a36bb0c07f73457efa26fac3b59939df51936af370aafd",
+ "messages": [
+  {
+   "caption": "",
+   "data": "@Search.SenderReceiver : {X : Type u_1} → {k : ℕ} → Set (Fin k) → (Fin k → ℝ → X) → Fin k → Fin k → ℝ → ℝ → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 16
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Search.SenderReceiver.{u_1} : {X : Type u_1} →\n  {k : ℕ} → Set (Fin k) → (Fin k → ℝ → X) → Fin k → Fin k → ℝ → ℝ → Prop :=\nfun {X} {k} S γ i j s t => Search.FaceToFace γ i j s t ∨ i ∈ S ∧ j ∉ S ∧ s ≤ t",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.EvacuatesWithin : {X : Type u_1} → {k : ℕ} → (X → Fin k → ℝ → X) → Set X → ℝ → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.EvacuatesWithin.{u_1} : {X : Type u_1} → {k : ℕ} → (X → Fin k → ℝ → X) → Set X → ℝ → Prop :=\nfun {X} {k} γ B T => Specs.Causal γ ∧ ∀ e ∈ B, ∀ (i : Fin k), ∃ t, 0 ≤ t ∧ t ≤ T ∧ γ e i t = e",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"search-in-geometric-domains/communication/sr\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"evacuation\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"disk-two-sr\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Search.FaceToFace.senderReceiver' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "endPos": {
+    "column": 6,
+    "line": 33
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 33
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Search.SenderReceiver.wireless' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "endPos": {
+    "column": 6,
+    "line": 34
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 34
+   },
+   "severity": "information"
+  }
+ ],
+ "seconds": 6.1,
+ "exit": 0,
+ "wrong_messages": [
+  {
+   "caption": "",
+   "data": "Unknown identifier `Search.SenderReceiverX`",
+   "endPos": {
+    "column": 30,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "lean.unknownIdentifier._namedError",
+   "pos": {
+    "column": 8,
+    "line": 16
+   },
+   "severity": "error"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Search.SenderReceiver.{u_1} : {X : Type u_1} →\n  {k : ℕ} → Set (Fin k) → (Fin k → ℝ → X) → Fin k → Fin k → ℝ → ℝ → Prop :=\nfun {X} {k} S γ i j s t => Search.FaceToFace γ i j s t ∨ i ∈ S ∧ j ∉ S ∧ s ≤ t",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.EvacuatesWithin : {X : Type u_1} → {k : ℕ} → (X → Fin k → ℝ → X) → Set X → ℝ → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.EvacuatesWithin.{u_1} : {X : Type u_1} → {k : ℕ} → (X → Fin k → ℝ → X) → Set X → ℝ → Prop :=\nfun {X} {k} γ B T => Specs.Causal γ ∧ ∀ e ∈ B, ∀ (i : Fin k), ∃ t, 0 ≤ t ∧ t ≤ T ∧ γ e i t = e",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"search-in-geometric-domains/communication/sr\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"evacuation\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"disk-two-sr\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Search.FaceToFace.senderReceiver' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "endPos": {
+    "column": 6,
+    "line": 33
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 33
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Search.SenderReceiver.wireless' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "endPos": {
+    "column": 6,
+    "line": 34
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 34
+   },
+   "severity": "information"
+  }
+ ],
+ "wrong_exit": 1
+}

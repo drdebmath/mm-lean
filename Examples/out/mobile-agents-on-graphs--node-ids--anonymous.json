@@ -1,0 +1,234 @@
+{
+ "hash": "1ec20a779f503a5396d8903f34e0fdd3b3fcd67ae4beb3492270f5996c67c776",
+ "messages": [
+  {
+   "caption": "",
+   "data": "@Graphs.PortNumbering : {V : Type u_1} → (G : SimpleGraph V) → [G.LocallyFinite] → Type u_1",
+   "endPos": {
+    "column": 6,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 16
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "structure MobilityMatters.Graphs.PortNumbering.{u_1} {V : Type u_1} (G : SimpleGraph V) [G.LocallyFinite] : Type u_1\nnumber of parameters: 3\nfields:\n  MobilityMatters.Graphs.PortNumbering.port : (v : V) → ↑(G.neighborSet v) ≃ Fin (G.degree v)\nconstructor:\n  MobilityMatters.Graphs.PortNumbering.mk.{u_1} {V : Type u_1} {G : SimpleGraph V} [G.LocallyFinite]\n    (port : (v : V) → ↑(G.neighborSet v) ≃ Fin (G.degree v)) : Graphs.PortNumbering G",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.Disperses : {V : Type u_1} → {k : ℕ} → (ℕ → Fin k → V) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.Disperses.{u_1} : {V : Type u_1} → {k : ℕ} → (ℕ → Fin k → V) → Prop :=\nfun {V} {k} pos => ∃ T, Function.Injective (pos T) ∧ ∀ t ≥ T, pos t = pos T",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"mobile-agents-on-graphs/node-ids/anonymous\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"dispersion\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"base\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "seconds": 6.1,
+ "exit": 0,
+ "wrong_messages": [
+  {
+   "caption": "",
+   "data": "Unknown identifier `Graphs.PortNumberingX`",
+   "endPos": {
+    "column": 29,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "lean.unknownIdentifier._namedError",
+   "pos": {
+    "column": 8,
+    "line": 16
+   },
+   "severity": "error"
+  },
+  {
+   "caption": "",
+   "data": "structure MobilityMatters.Graphs.PortNumbering.{u_1} {V : Type u_1} (G : SimpleGraph V) [G.LocallyFinite] : Type u_1\nnumber of parameters: 3\nfields:\n  MobilityMatters.Graphs.PortNumbering.port : (v : V) → ↑(G.neighborSet v) ≃ Fin (G.degree v)\nconstructor:\n  MobilityMatters.Graphs.PortNumbering.mk.{u_1} {V : Type u_1} {G : SimpleGraph V} [G.LocallyFinite]\n    (port : (v : V) → ↑(G.neighborSet v) ≃ Fin (G.degree v)) : Graphs.PortNumbering G",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.Disperses : {V : Type u_1} → {k : ℕ} → (ℕ → Fin k → V) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.Disperses.{u_1} : {V : Type u_1} → {k : ℕ} → (ℕ → Fin k → V) → Prop :=\nfun {V} {k} pos => ∃ T, Function.Injective (pos T) ∧ ∀ t ≥ T, pos t = pos T",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"mobile-agents-on-graphs/node-ids/anonymous\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"dispersion\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"base\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "wrong_exit": 1
+}

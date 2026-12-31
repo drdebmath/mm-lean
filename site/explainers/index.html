@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof explainers · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="../index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../results/index.html">Results</a>
+      <a href="../open-problems.html">Open Problems</a>
+      <a href="../false-results.html">Refutations</a>
+      <a href="../reports.html">Reports</a>
+      <a href="../lean.html">Lean</a>
+      <a href="../assumptions/index.html">Assumptions</a>
+      <div class="nav-more has-active"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="../progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="../graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="../explainers/index.html" class="active" aria-current="page">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="../statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="../lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="../verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="../library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="../search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span aria-hidden="true">›</span><span>Proof explainers</span></nav><header><h1>Reading the proofs</h1><p class="lede">Guided explanations of established results and of the published claims the formalisation found false: source statements, exact scope, and Lean declarations read directly from the library.</p></header><style>
+.refutations{margin-top:56px}
+.refutations>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:6px;}
+.refutations>header h2{margin:0}
+.refutations>p.intro{color:var(--fg-soft);max-width:72ch;margin:0 0 18px}
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.ref-card{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border:1px solid var(--line);background:var(--bg-elev);border-radius:var(--radius)}
+.ref-card:hover{border-color:var(--line-strong)}
+.ref-card .ref-kind{font:var(--label);color:var(--open)}
+.ref-card h3{margin:0;font-size:1.04rem;line-height:1.35}
+.ref-card h3 a{text-decoration:none}
+.ref-card h3 a:hover{text-decoration:underline}
+.ref-card .ref-src{font-size:.86rem;color:var(--muted);margin:0}
+.ref-card .ref-claim{font-size:.9rem;margin:0}
+.ref-card .ref-claim s{text-decoration-color:var(--open)}
+.ref-card p.ref-anim{margin:auto 0 0;font-size:.9rem;font-weight:600}
+.ref-card p.ref-lede{font-size:.92rem;color:var(--fg-soft);margin:0}
+</style><section class="refutations" id="refutations"><header><h2>Refutations</h2><a href="../false-results.html">Every result found false →</a></header><p class="intro">Formalising the survey in Lean exposed 10 published claims that are false as stated. Each article states the claim and its model exactly, shows the counterexample, and says what Lean checks and what is argued by hand.</p><div class="ref-grid"><article class="ref-card"><span class="ref-kind">Statement false</span><h3><a href="../explainers/grid-two-colours-theorem3.html">Two robots, two colours: a counterexample to a three-colour lower bound</a></h3><p class="ref-src">Bramas, Lafourcade, Devismes (TCS 2023), Theorem 3</p><p class="ref-claim">Claimed: <s>two robots need three colours to explore a grid</s></p><p class="ref-lede">How many colours do two robots need to explore a grid for ever? A published theorem says three. The library contains a two-colour algorithm, and Lean proves that it explores every grid with at least two rows and two columns. This…</p><p class="ref-anim"><a href="../explainers/grid-two-colours-theorem3.html#animation">▶ Watch it fail</a></p></article><article class="ref-card"><span class="ref-kind">Statement false</span><h3><a href="../explainers/refutation-four-probabilistic-robots-trap.html">Four probabilistic robots that never stop: a trap on rings of size 4L + 3</a></h3><p class="ref-src">Devismes, Petit, Tixeuil (TCS 2013), Lemma 7</p><p class="ref-claim">Claimed: <s>four probabilistic robots always terminate under SSYNC</s></p><p class="ref-lede">Four anonymous, oblivious robots that may toss coins are known to be necessary and sufficient to explore a ring and stop. The published algorithm is claimed to terminate with probability 1 on every ring of more than eight nodes…</p><p class="ref-anim"><a href="../explainers/refutation-four-probabilistic-robots-trap.html#animation">▶ Watch it fail</a></p></article><article class="ref-card"><span class="ref-kind">False under one reading</span><h3><a href="../explainers/refutation-two-colour-gathering-local-awareness.html">Two-colour gathering: one robot that cannot see its neighbour</a></h3><p class="ref-src">Terai, Wada, Katayama (2023), Lemma 12</p><p class="ref-claim">Claimed: <s>Algorithm 1 gathers the robots with two colours</s></p><p class="ref-lede">A published algorithm gathers any number of robots with two full-light colours under a semi-synchronous scheduler with non-rigid moves. Read in the paper&#x27;s own convention, where a robot does not see the lights of robots standing…</p><p class="ref-anim"><a href="../explainers/refutation-two-colour-gathering-local-awareness.html#animation">▶ Watch it fail</a></p></article><article class="ref-card"><span class="ref-kind">Statement false</span><h3><a href="../explainers/refutation-ooshita-theorem-7.html">Two luminous robots and a forgotten tower: Theorem 7 of Ooshita and Tixeuil</a></h3><p class="ref-src">Ooshita and Tixeuil (2022), Theorem 7</p><p class="ref-claim">Claimed: <s>Algorithm 1 explores from every solvable configuration</s></p><p class="ref-lede">Two robots with two colours and visibility 1 can explore a ring for ever under FSYNC, and a published theorem says that the two-rule algorithm of the paper does so from every configuration from which exploration is possible at…</p><p class="ref-anim"><a href="../explainers/refutation-ooshita-theorem-7.html#animation">▶ Watch it fail</a></p></article><article class="ref-card"><span class="ref-kind">Statement false</span><h3><a href="../explainers/refutation-hypercube-decontamination-property-4.html">Decontaminating a hypercube: one node breaks Property 4</a></h3><p class="ref-src">Flocchini et al. (2008), Property 4</p><p class="ref-claim">Claimed: <s>each node of <span class="fm"><var>C</var><sub><var>i</var></sub></span> (i &gt; 1) has a small neighbour in <span class="fm"><var>C</var><sub><var>i</var></sub></span> that leads to <span class="fm"><var>C</var><sub><var>i</var>−1</sub></span></s></p><p class="ref-lede">A paper on cleaning a contaminated hypercube with mobile agents states a small combinatorial property of the hypercube and uses it in a time bound. The property is false for exactly one node, in every dimension. Lean proves the…</p><p class="ref-anim"><a href="../explainers/refutation-hypercube-decontamination-property-4.html#animation">▶ Watch it fail</a></p></article><article class="ref-card"><span class="ref-kind">Statement false</span><h3><a href="../explainers/refutation-deciding-agents-map-theorem-4-3.html">A map is not enough: a lone agent and Theorem 4.3</a></h3><p class="ref-src">Fraigniaud et al. (2017), Theorem 4.3</p><p class="ref-claim">Claimed: <s><span class="fm"><var>MAD</var><sub>1</sub></span> with a map equals <span class="fm"><var>Δ</var><sub>1</sub></span></s></p><p class="ref-lede">Can a single mobile agent decide every decidable question about its configuration if it is handed a map of the graph? A published theorem says yes. On an eight-node graph the answer is no: every node looks the same to the agent…</p><p class="ref-anim"><a href="../explainers/refutation-deciding-agents-map-theorem-4-3.html#animation">▶ Watch it fail</a></p></article><article class="ref-card"><span class="ref-kind">Printed algorithm wrong</span><h3><a href="../explainers/refutation-exploration-odd-line-23.html">Exploration-odd: one misplaced else in line 23</a></h3><p class="ref-src">Lamani, Potop-Butucaru, Tixeuil (2010), Exploration-odd</p><p class="ref-claim">Claimed: <s>the printed algorithm explores every odd ring n &gt; 7</s></p><p class="ref-lede">Four oblivious robots cannot explore a ring of even size and stop, but on rings of odd size they can, under SSYNC: the appendix of a 2010 paper gives the algorithm Exploration-odd for every odd n &gt; 7. Read literally, line 23 of…</p><p class="ref-anim"><a href="../explainers/refutation-exploration-odd-line-23.html#animation">▶ Watch it fail</a></p></article><article class="ref-card"><span class="ref-kind">Conjecture false</span><h3><a href="../explainers/refutation-shrink-non-rigid-collision.html">Shrink under non-rigid moves: two robots on one point</a></h3><p class="ref-src">Di Luna et al., Shrink</p><p class="ref-claim">Claimed: <s>Shrink works unchanged in non-rigid SSYNC</s></p><p class="ref-lede">Shrink is the two-colour algorithm for mutual visibility of Di Luna et al. It is proved correct for rigid moves, and its authors conjecture that it works unchanged when the scheduler may stop a robot before it arrives. It does…</p><p class="ref-anim"><a href="../explainers/refutation-shrink-non-rigid-collision.html#animation">▶ Watch it fail</a></p></article><article class="ref-card"><span class="ref-kind">Conjecture false</span><h3><a href="../explainers/refutation-torus-four-oblivious-robots.html">Four oblivious robots explore a torus without chirality</a></h3><p class="ref-src">Darwich et al.</p><p class="ref-claim">Claimed: <s>five oblivious robots are necessary on the torus</s></p><p class="ref-lede">Darwich et al. explore a torus with five oblivious robots of visibility 2 and no common chirality, and conjecture that five are necessary. Four suffice: a 12-rule algorithm, here called Q4, explores every torus whose sides are at…</p><p class="ref-anim"><a href="../explainers/refutation-torus-four-oblivious-robots.html#animation">▶ Watch it fail</a></p></article><article class="ref-card"><span class="ref-kind">Survey record false</span><h3><a href="../explainers/refutation-oblivious-grid-two-by-two.html">Three oblivious robots and the 2 × 2 grid: a record, not a paper</a></h3><p class="ref-src">the survey&#x27;s record of Devismes et al. (2012)</p><p class="ref-claim">Claimed: <s>three oblivious robots explore every grid</s></p><p class="ref-lede">The survey records that three oblivious robots explore every grid and stop, and that three is optimal. Lean proves that no algorithm with three robots works on the grid with two rows and two columns. This is not an error in the…</p><p class="ref-anim"><a href="../explainers/refutation-oblivious-grid-two-by-two.html#animation">▶ Watch it fail</a></p></article></div></section><section class="home-section"><header><h2>Explainers</h2></header><ul><li><a href="hypercube-q3-obstructions.html">Why two starts defeat gathering on the three-dimensional cube</a></li><li><a href="rendezvous-labelled-trees.html">Reading the labelled-tree rendezvous proof</a></li></ul></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="../results/index.html">Results</a></li><li><a href="../open-problems.html">Open Problems</a></li><li><a href="../reports.html">Reports</a></li><li><a href="../status.html#results">Where the work stands</a></li><li><a href="../progress.html">Progress</a></li><li><a href="../false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="../lean.html">Formalisations</a></li><li><a href="../lean-intro.html">Lean intro</a></li><li><a href="../verification.html">Verification</a></li><li><a href="../library.html">Library</a></li><li><a href="../graph/index.html">Dependency graph</a></li><li><a href="../statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="../assumptions/index.html">Assumptions</a></li><li><a href="../examples/index.html">Worked examples</a></li><li><a href="../status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="../cite.html">How to cite</a></li><li><a href="../acknowledgements.html">Acknowledgements</a></li><li><a href="../cite.html#licence">Licence</a></li><li><a href="../changes.html">What changed</a></li><li><a href="../search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="../cite.html">How to cite</a></span>
+    <span>Built 2026-12-31</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

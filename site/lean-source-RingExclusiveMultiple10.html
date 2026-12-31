@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: RingExclusiveMultiple10.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-RingExclusiveMultiple10.html">Formalization</a> · <code>MobilityMatters/Theorems/RingExclusiveMultiple10.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Theorems.RingExclusiveLowerBounds</span>
+<span id="L4"><a href="#L4">   4</a> public import Mathlib.Logic.Equiv.Fin.Basic</span>
+<span id="L5"><a href="#L5">   5</a> </span>
+<span id="L6"><a href="#L6">   6</a> @[expose] public section</span>
+<span id="L7"><a href="#L7">   7</a> </span>
+<span id="L8"><a href="#L8">   8</a> /-!</span>
+<span id="L9"><a href="#L9">   9</a> # The quotient lemma: `k` robots fail on the `n`-ring if `k/d` robots fail on the `(n/d)`-ring</span>
+<span id="L10"><a href="#L10">  10</a> </span>
+<span id="L11"><a href="#L11">  11</a> **Linkage to the survey (artifact audit, hub task 330).**  Class: a result in its own model, no</span>
+<span id="L12"><a href="#L12">  12</a> bridge, no user (only the root imports it).  Record: the open question</span>
+<span id="L13"><a href="#L13">  13</a> `oblivious-exploration/ring-ssync/open/content-aae53a072b36b9e9eb5abfec9c931826288ec5829197534ea0ee650780f89590` (`open_ring_ssync_oblivious_exploration_0`:</span>
+<span id="L14"><a href="#L14">  14</a> the minimum number of robots under SSYNC when `10 ∣ n`).  The lemma is proved in the exclusive FSYNC</span>
+<span id="L15"><a href="#L15">  15</a> model of `RingExclusiveLowerBounds.lean`, while the variant `ring-ssync` asks for terminating</span>
+<span id="L16"><a href="#L16">  16</a> exploration with towers under SSYNC (the differences are listed below); the open row is not</span>
+<span id="L17"><a href="#L17">  17</a> discharged.</span>
+<span id="L18"><a href="#L18">  18</a> </span>
+<span id="L19"><a href="#L19">  19</a> This file formalises the **exploration part** of the **quotient lemma** (Lemma Q of §4.1) of the</span>
+<span id="L20"><a href="#L20">  20</a> report `proof/ring-exclusive-multiple-10.md` (&quot;Terminating ring exploration under SSYNC when 10</span>
+<span id="L21"><a href="#L21">  21</a> divides n&quot;), and the consequence of §4.1 that is drawn from it, in the full-visibility FSYNC</span>
+<span id="L22"><a href="#L22">  22</a> model of the library (see *The model* below): the theorems are about `ExploresPerpetually` only,</span>
+<span id="L23"><a href="#L23">  23</a> the exclusivity part of the goal is not transferred, and they are not Lemma Q as the report</span>
+<span id="L24"><a href="#L24">  24</a> states it (SSYNC, explore and stop).</span>
+<span id="L25"><a href="#L25">  25</a> </span>
+<span id="L26"><a href="#L26">  26</a> &gt; **Lemma Q (the quotient lemma).** Let `d ≥ 2` divide `n` and `k`, with `k &lt; n`. If no</span>
+<span id="L27"><a href="#L27">  27</a> &gt; deterministic SSYNC algorithm lets `k/d` robots explore the `(n/d)`-ring and stop from every</span>
+<span id="L28"><a href="#L28">  28</a> &gt; tower-free start, then no deterministic SSYNC algorithm lets `k` robots do so on the `n`-ring.</span>
+<span id="L29"><a href="#L29">  29</a> &gt;</span>
+<span id="L30"><a href="#L30">  30</a> &gt; **Corollary.** Under SSYNC, `k` robots cannot explore an `n`-ring and stop (`k &lt; n`) whenever</span>
+<span id="L31"><a href="#L31">  31</a> &gt; some `d ≥ 2` divides `gcd(n, k)` with `k/d ≤ 3`, that is, whenever `gcd(n, k) ≥ k/3`.</span>
+<span id="L32"><a href="#L32">  32</a> </span>
+<span id="L33"><a href="#L33">  33</a> ## The model</span>
+<span id="L34"><a href="#L34">  34</a> </span>
+<span id="L35"><a href="#L35">  35</a> The formalisation uses the model of `MobilityMatters/Theorems/RingExclusiveLowerBounds.lean`</span>
+<span id="L36"><a href="#L36">  36</a> (the model of Blin, Milani, Potop-Butucaru and Tixeuil [BMPT10], which is also the model of the</span>
+<span id="L37"><a href="#L37">  37</a> survey&#x27;s variant `oblivious-exploration / ring-exclusive-perpetual`); the report itself is in the</span>
+<span id="L38"><a href="#L38">  38</a> survey&#x27;s variant `oblivious-exploration / ring-ssync`, whose goal is *terminating* exploration</span>
+<span id="L39"><a href="#L39">  39</a> with towers allowed. The two models differ in the goal and in the scheduler, and the differences</span>
+<span id="L40"><a href="#L40">  40</a> are listed below; the *quotient lemma*, which is a statement about the simulation of one ring by</span>
+<span id="L41"><a href="#L41">  41</a> another, is proved for the model of the library.</span>
+<span id="L42"><a href="#L42">  42</a> </span>
+<span id="L43"><a href="#L43">  43</a> * **Ring.** An anonymous, unoriented ring of `n` nodes, written `ZMod n`. The nodes of the</span>
+<span id="L44"><a href="#L44">  44</a>   quotient ring, the `m`-ring with `m = n/d`, are `ZMod m`.</span>
+<span id="L45"><a href="#L45">  45</a> * **Robots.** `k` anonymous, oblivious, deterministic robots, numbered in clockwise order.</span>
+<span id="L46"><a href="#L46">  46</a> * **Visibility.** Full visibility: a robot sees the whole ring. Its *view* is the two readings of</span>
+<span id="L47"><a href="#L47">  47</a>   the gaps (the numbers of empty nodes between consecutive robots) in the two directions; the</span>
+<span id="L48"><a href="#L48">  48</a>   reading of a robot starts at that robot, so the view does not depend on a &quot;cut&quot; of the ring.</span>
+<span id="L49"><a href="#L49">  49</a> * **Algorithm.** A map from a view (an unordered pair of readings) to *stay*, *move towards the</span>
+<span id="L50"><a href="#L50">  50</a>   first side*, or *move towards the second side* (`Algo`), so that the decision is a function of</span>
+<span id="L51"><a href="#L51">  51</a>   the view and not of the frame of the robot.</span>
+<span id="L52"><a href="#L52">  52</a> * **Scheduler.** FSYNC: in every round every robot looks, computes and moves; the scheduler</span>
+<span id="L53"><a href="#L53">  53</a>   chooses, for every robot with a symmetric view, the direction of its move. Every FSYNC</span>
+<span id="L54"><a href="#L54">  54</a>   execution is an SSYNC execution, so an impossibility proved in this model holds a fortiori</span>
+<span id="L55"><a href="#L55">  55</a>   under SSYNC; conversely the adversary of the library (which chooses the direction of every</span>
+<span id="L56"><a href="#L56">  56</a>   symmetric view, round after round) is at least as strong as the SSYNC adversary of the report.</span>
+<span id="L57"><a href="#L57">  57</a> * **Exclusive.** No two robots are ever on one node, and no two robots ever cross one edge in</span>
+<span id="L58"><a href="#L58">  58</a>   opposite directions.</span>
+<span id="L59"><a href="#L59">  59</a> * **Exclusive perpetual exploration.** Every robot visits every node infinitely often, and the</span>
+<span id="L60"><a href="#L60">  60</a>   execution is exclusive.</span>
+<span id="L61"><a href="#L61">  61</a> </span>
+<span id="L62"><a href="#L62">  62</a> ## The proof, in outline</span>
+<span id="L63"><a href="#L63">  63</a> </span>
+<span id="L64"><a href="#L64">  64</a> 1. **The quotient of a robot.** The `k` robots of the `n`-ring are split into `k&#x27;` fibres of `d`</span>
+<span id="L65"><a href="#L65">  65</a>    robots each: the robots whose index is congruent modulo `k&#x27;`. (`quotOf`.)</span>
+<span id="L66"><a href="#L66">  66</a> 2. **The projection.** The `n`-ring projects onto the `m`-ring by `x ↦ x mod m` (`proj`); it is</span>
+<span id="L67"><a href="#L67">  67</a>    additive, so it commutes with the moves of the robots.</span>
+<span id="L68"><a href="#L68">  68</a> 3. **The lift.** The lift of a configuration of the `m`-ring is the configuration of the `n`-ring</span>
+<span id="L69"><a href="#L69">  69</a>    whose robots sit on the preimages of the nodes of the `m`-ring and whose gap word is the gap</span>
+<span id="L70"><a href="#L70">  70</a>    word of the `m`-ring read `d` times round (`lift`).</span>
+<span id="L71"><a href="#L71">  71</a> 4. **The induced algorithm.** The algorithm on the `n`-ring induces an algorithm on the `m`-ring:</span>
+<span id="L72"><a href="#L72">  72</a>    a robot of the `m`-ring does what the algorithm of the `n`-ring prescribes for the view read</span>
+<span id="L73"><a href="#L73">  73</a>    `d` times round (`induced`).</span>
+<span id="L74"><a href="#L74">  74</a> 5. **The views.** The view of a robot of the `n`-ring, in a lifted configuration, is the view of</span>
+<span id="L75"><a href="#L75">  75</a>    the corresponding robot of the `m`-ring read `d` times round (`readF_lift`, `readB_lift`).</span>
+<span id="L76"><a href="#L76">  76</a> 6. **The displacements.** With a scheduler that moves the `d` copies of a robot together, the</span>
+<span id="L77"><a href="#L77">  77</a>    displacement of a robot of the `n`-ring is the displacement of the corresponding robot of the</span>
+<span id="L78"><a href="#L78">  78</a>    `m`-ring (`disp_lift`).</span>
+<span id="L79"><a href="#L79">  79</a> 7. **The steps.** One round of the `n`-ring preserves the two invariants: the gap word is the</span>
+<span id="L80"><a href="#L80">  80</a>    repetition of the gap word of the `m`-ring, and the position of every robot projects onto the</span>
+<span id="L81"><a href="#L81">  81</a>    position of the corresponding robot of the `m`-ring (`step_lift_gaps`, `step_lift_nodes`).</span>
+<span id="L82"><a href="#L82">  82</a> 8. **The main theorem.** If the `m`-ring cannot be explored from any start, then the `n`-ring</span>
+<span id="L83"><a href="#L83">  83</a>    cannot be explored from any start (`quotient_lemma`): the lift of a counterexample is a</span>
+<span id="L84"><a href="#L84">  84</a>    counterexample. Equivalently (`quotient_lemma&#x27;`): if some algorithm lets `k` robots explore the</span>
+<span id="L85"><a href="#L85">  85</a>    `n`-ring from every start, then some algorithm lets `k/d` robots explore the `(n/d)`-ring from</span>
+<span id="L86"><a href="#L86">  86</a>    every start. This is the form in which the report uses the lemma. Both forms concern the</span>
+<span id="L87"><a href="#L87">  87</a>    exploration part of the goal only (`ExploresPerpetually`), see the next section.</span>
+<span id="L88"><a href="#L88">  88</a> 9. **The consequence.** The quotient ring cannot be explored by `k&#x27;` robots when `k&#x27;` divides</span>
+<span id="L89"><a href="#L89">  89</a>    `n/d` and `k&#x27; &lt; n/d` (the evenly spaced start is a counterexample,</span>
+<span id="L90"><a href="#L90">  90</a>    `no_exploration_evenlySpaced`), and therefore the `n`-ring cannot be explored by `k` robots</span>
+<span id="L91"><a href="#L91">  91</a>    (`no_exploration_quotient`).</span>
+<span id="L92"><a href="#L92">  92</a> </span>
+<span id="L93"><a href="#L93">  93</a> ## What is formalised, and what is not</span>
+<span id="L94"><a href="#L94">  94</a> </span>
+<span id="L95"><a href="#L95">  95</a> * The quotient lemma is proved for the model above and for the exploration part of the goal</span>
+<span id="L96"><a href="#L96">  96</a>   only (see the last bullet): `quotient_lemma`. It is not Lemma Q of the report as stated there</span>
+<span id="L97"><a href="#L97">  97</a>   (terminating exploration with towers).</span>
+<span id="L98"><a href="#L98">  98</a> * The report proves the corollary for *terminating* exploration with towers allowed; the model of</span>
+<span id="L99"><a href="#L99">  99</a>   the library is *exclusive perpetual* exploration, in which the three-robot impossibility of</span>
+<span id="L100"><a href="#L100"> 100</a>   [DPT13] does not hold (three robots do explore exclusively and perpetually when `3 ∤ n`,</span>
+<span id="L101"><a href="#L101"> 101</a>   [BMPT10]). The corollary of the report (`gcd(n, k) ≥ k/3`) needs [DPT13]; it is therefore *not*</span>
+<span id="L102"><a href="#L102"> 102</a>   deduced here and is **not formalised**. Two statements stand in its place. `quotient_lemma` is</span>
+<span id="L103"><a href="#L103"> 103</a>   the **conditional** form: its hypothesis `hquot` says that the `(n/d)`-ring cannot be explored</span>
+<span id="L104"><a href="#L104"> 104</a>   by `k/d` robots. `no_exploration_quotient` has **no** such hypothesis: it takes `k&#x27; ∣ m`,</span>
+<span id="L105"><a href="#L105"> 105</a>   `k&#x27; &lt; m` and `3 ≤ m` (with `m = n/d`, `k&#x27; = k/d`) and gets the quotient bound from</span>
+<span id="L106"><a href="#L106"> 106</a>   `no_exploration_evenlySpaced`; it is proved outright, for that case only.</span>
+<span id="L107"><a href="#L107"> 107</a> * None of `quotient_lemma`, `quotient_lemma&#x27;`, `no_exploration_quotient` assumes `2 ≤ d`: the</span>
+<span id="L108"><a href="#L108"> 108</a>   proofs do not use it (for `d = 1` the lemma is trivial), and the hypothesis was removed</span>
+<span id="L109"><a href="#L109"> 109</a>   (hub task 693).</span>
+<span id="L110"><a href="#L110"> 110</a> * The three-robot impossibility of [DPT13] is **not** in the library.</span>
+<span id="L111"><a href="#L111"> 111</a>   `MobilityMatters/Theorems/RingOblivious.lean` proves that three *myopic* robots (visibility</span>
+<span id="L112"><a href="#L112"> 112</a>   `φ = 1`) cannot explore a ring of at least ten nodes perpetually under SSYNC, which is a</span>
+<span id="L113"><a href="#L113"> 113</a>   different model: the robots there see their node and its two neighbours, not the whole ring.</span>
+<span id="L114"><a href="#L114"> 114</a> * The **exclusivity** part of the goal (no two robots on one node, no two crossing an edge) is</span>
+<span id="L115"><a href="#L115"> 115</a>   *not* formalised here: only the exploration part of the goal is transferred. The counting</span>
+<span id="L116"><a href="#L116"> 116</a>   argument that would force the exclusivity of the `m`-ring from the exclusivity of the `n`-ring</span>
+<span id="L117"><a href="#L117"> 117</a>   is not written out; `no_exploration_quotient` states exactly what is proved (the exploration</span>
+<span id="L118"><a href="#L118"> 118</a>   part of the goal). The lower bounds of the library are stated for the conjunction</span>
+<span id="L119"><a href="#L119"> 119</a>   `ExclusivePerpetualExploration`, so they cannot be plugged in as they stand; the part of</span>
+<span id="L120"><a href="#L120"> 120</a>   `RingExclusiveLowerBounds.no_perpetual_exploration_evenlySpaced` that concerns the exploration</span>
+<span id="L121"><a href="#L121"> 121</a>   is re-proved here (`no_exploration_evenlySpaced`), and this is what the consequence</span>
+<span id="L122"><a href="#L122"> 122</a>   `no_exploration_quotient` uses.</span>
+<span id="L123"><a href="#L123"> 123</a> </span>
+<span id="L124"><a href="#L124"> 124</a> ## Correspondence</span>
+<span id="L125"><a href="#L125"> 125</a> </span>
+<span id="L126"><a href="#L126"> 126</a> | proof by hand (`proof/ring-exclusive-multiple-10.md`) | Lean declaration | status |</span>
+<span id="L127"><a href="#L127"> 127</a> | --- | --- | --- |</span>
+<span id="L128"><a href="#L128"> 128</a> | §4.1 &quot;Setup&quot;: the projection `π` of the `n`-ring onto the `m`-ring | `proj`, `proj_add` | `proj` defined; `proj_add` proved |</span>
+<span id="L129"><a href="#L129"> 129</a> | §4.1 &quot;Lifting starts&quot;: the lift `π^{-1}(C&#x27;)` of a configuration of the `m`-ring | `lift` | defined |</span>
+<span id="L130"><a href="#L130"> 130</a> | §4.1 &quot;Views&quot;: &quot;a robot&#x27;s view in `C` is its view in `C&#x27;` read `d` times round&quot; | `readF_lift`, `readB_lift` | proved |</span>
+<span id="L131"><a href="#L131"> 131</a> | §4.1 &quot;The quotient algorithm&quot;: `A` induces an algorithm `A&#x27;` on the `m`-ring | `induced` | defined |</span>
+<span id="L132"><a href="#L132"> 132</a> | §4.1 &quot;Lifting executions&quot;: the whole fibre of a robot is activated together | `liftSched` | defined |</span>
+<span id="L133"><a href="#L133"> 133</a> | §4.1 &quot;Lifting executions&quot;: the lifted execution is the lift of the quotient one | `run_lift` (one theorem for the gap word and the positions; its round step is `step_lift_gaps`, `step_lift_nodes`) | proved |</span>
+<span id="L134"><a href="#L134"> 134</a> | §4.1 &quot;Conclusion&quot;: a node is visited in the `n`-ring iff its projection is visited in the `m`-ring | `explores_lift` | proved, one direction only: if the lifted execution on the `n`-ring explores perpetually, so does the execution on the `m`-ring; the converse is not formalised |</span>
+<span id="L135"><a href="#L135"> 135</a> | §4.1 &quot;Conclusion&quot;: the lifted configuration is terminal iff the quotient one is | — | not formalised |</span>
+<span id="L136"><a href="#L136"> 136</a> | §4.1 Lemma Q (the quotient lemma) | `quotient_lemma`, `quotient_lemma&#x27;` | proved, for the exploration part of the goal only (`ExploresPerpetually`, FSYNC, full visibility); not Lemma Q as stated in the report |</span>
+<span id="L137"><a href="#L137"> 137</a> | §4.1 &quot;the quotient ring cannot be explored&quot; (the evenly spaced start) | `no_exploration_evenlySpaced` | proved |</span>
+<span id="L138"><a href="#L138"> 138</a> | §4.1, the consequence for `k/d ∣ n/d`, `k/d &lt; n/d`, `3 ≤ n/d` | `no_exploration_quotient` | proved (no quotient hypothesis: it uses `no_exploration_evenlySpaced`) |</span>
+<span id="L139"><a href="#L139"> 139</a> | §4.1 Corollary (`gcd(n, k) ≥ k/3`) | — | not formalised (needs [DPT13], see above) |</span>
+<span id="L140"><a href="#L140"> 140</a> -/</span>
+<span id="L141"><a href="#L141"> 141</a> </span>
+<span id="L142"><a href="#L142"> 142</a> namespace MobilityMatters.Theorems.RingExclusiveMultiple10</span>
+<span id="L143"><a href="#L143"> 143</a> </span>
+<span id="L144"><a href="#L144"> 144</a> open MobilityMatters.Theorems.RingExclusiveLowerBounds</span>
+<span id="L145"><a href="#L145"> 145</a> </span>
+<span id="L146"><a href="#L146"> 146</a> open Finset</span>
+<span id="L147"><a href="#L147"> 147</a> </span>
+<span id="L148"><a href="#L148"> 148</a> variable {n k m k&#x27; d : ℕ}</span>
+<span id="L149"><a href="#L149"> 149</a> </span>
+<span id="L150"><a href="#L150"> 150</a> /-! ## The quotient of a robot -/</span>
+<span id="L151"><a href="#L151"> 151</a> </span>
+<span id="L152"><a href="#L152"> 152</a> /-- The value of a robot of the `n`-ring, read modulo `k&#x27;`. -/</span>
+<span id="L153"><a href="#L153"> 153</a> def quotOf {k k&#x27; : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (j : Fin k) : Fin k&#x27; :=</span>
+<span id="L154"><a href="#L154"> 154</a>   ⟨j.val % k&#x27;, Nat.mod_lt _ hk&#x27;⟩</span>
+<span id="L155"><a href="#L155"> 155</a> </span>
+<span id="L156"><a href="#L156"> 156</a> /-- The value of the robot of the `n`-ring obtained from `z` by `ofzidx`. -/</span>
+<span id="L157"><a href="#L157"> 157</a> theorem ofzidx_val {k : ℕ} (hk : 0 &lt; k) (z : ZMod k) : (ofzidx hk z).val = z.val := by</span>
+<span id="L158"><a href="#L158"> 158</a>   rw [ofzidx]</span>
+<span id="L159"><a href="#L159"> 159</a>   rfl</span>
+<span id="L160"><a href="#L160"> 160</a> </span>
+<span id="L161"><a href="#L161"> 161</a> /-- Two natural numbers that are congruent modulo `k&#x27;` are equal as residues modulo `k&#x27;`. -/</span>
+<span id="L162"><a href="#L162"> 162</a> theorem zmod_eq_of_mod_eq {k&#x27; : ℕ} (a b : ℕ) (h : a % k&#x27; = b % k&#x27;) :</span>
+<span id="L163"><a href="#L163"> 163</a>     (a : ZMod k&#x27;) = (b : ZMod k&#x27;) := by</span>
+<span id="L164"><a href="#L164"> 164</a>   rw [← ZMod.natCast_mod a k&#x27;, ← ZMod.natCast_mod b k&#x27;, h]</span>
+<span id="L165"><a href="#L165"> 165</a> </span>
+<span id="L166"><a href="#L166"> 166</a> /-- Adding one to a residue modulo `k&#x27;` is the residue of the successor. -/</span>
+<span id="L167"><a href="#L167"> 167</a> theorem zmod_add_one {k&#x27; : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (a : ℕ) :</span>
+<span id="L168"><a href="#L168"> 168</a>     ((a : ZMod k&#x27;) + 1 : ZMod k&#x27;) = ((a + 1 : ℕ) : ZMod k&#x27;) := by</span>
+<span id="L169"><a href="#L169"> 169</a>   calc ((a : ZMod k&#x27;) + 1 : ZMod k&#x27;) = ((a : ZMod k&#x27;) + ((1 : ℕ) : ZMod k&#x27;)) := by</span>
+<span id="L170"><a href="#L170"> 170</a>         rw [Nat.cast_one]</span>
+<span id="L171"><a href="#L171"> 171</a>     _ = ((a + 1 : ℕ) : ZMod k&#x27;) := (Nat.cast_add a 1).symm</span>
+<span id="L172"><a href="#L172"> 172</a> </span>
+<span id="L173"><a href="#L173"> 173</a> /-- The index of the quotient robot of `j` is the index of `j` read modulo `k&#x27;`. -/</span>
+<span id="L174"><a href="#L174"> 174</a> theorem zidx_quotOf {k k&#x27; : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (j : Fin k) :</span>
+<span id="L175"><a href="#L175"> 175</a>     zidx hk&#x27; (quotOf hk&#x27; j) = (j.val : ZMod k&#x27;) := by</span>
+<span id="L176"><a href="#L176"> 176</a>   have h1 : zidx hk&#x27; (quotOf hk&#x27; j) = ((quotOf hk&#x27; j).val : ZMod k&#x27;) := zidx_eq hk&#x27; _</span>
+<span id="L177"><a href="#L177"> 177</a>   have h2 : (quotOf hk&#x27; j).val = j.val % k&#x27; := rfl</span>
+<span id="L178"><a href="#L178"> 178</a>   rw [h1, h2, ZMod.natCast_mod]</span>
+<span id="L179"><a href="#L179"> 179</a> </span>
+<span id="L180"><a href="#L180"> 180</a> /-- The quotient robot of `j`, written as a robot of the `m`-ring. -/</span>
+<span id="L181"><a href="#L181"> 181</a> theorem quotOf_eq_ofzidx {k k&#x27; : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (j : Fin k) :</span>
+<span id="L182"><a href="#L182"> 182</a>     quotOf hk&#x27; j = ofzidx hk&#x27; ((j.val : ZMod k&#x27;)) := by</span>
+<span id="L183"><a href="#L183"> 183</a>   apply Fin.ext</span>
+<span id="L184"><a href="#L184"> 184</a>   rw [ofzidx_val]</span>
+<span id="L185"><a href="#L185"> 185</a>   exact (ZMod.val_natCast k&#x27; j.val).symm</span>
+<span id="L186"><a href="#L186"> 186</a> </span>
+<span id="L187"><a href="#L187"> 187</a> /-- The value of a robot of the `n`-ring, in terms of the value of its quotient robot and of the</span>
+<span id="L188"><a href="#L188"> 188</a> index of the copy of the ring in which it sits. -/</span>
+<span id="L189"><a href="#L189"> 189</a> theorem quotOf_val_add {k k&#x27; : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (j : Fin k) :</span>
+<span id="L190"><a href="#L190"> 190</a>     j.val = (quotOf hk&#x27; j).val + k&#x27; * (j.val / k&#x27;) := by</span>
+<span id="L191"><a href="#L191"> 191</a>   have h := Nat.mod_add_div j.val k&#x27;</span>
+<span id="L192"><a href="#L192"> 192</a>   exact h.symm</span>
+<span id="L193"><a href="#L193"> 193</a> </span>
+<span id="L194"><a href="#L194"> 194</a> /-- The copy of the ring in which a robot of the `n`-ring sits is a copy of the `m`-ring. -/</span>
+<span id="L195"><a href="#L195"> 195</a> theorem tOf_lt {k k&#x27; d : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (hkk : k = k&#x27; * d) (j : Fin k) : j.val / k&#x27; &lt; d := by</span>
+<span id="L196"><a href="#L196"> 196</a>   have h4 : j.val &lt; k&#x27; * d := by rw [← hkk]; exact j.isLt</span>
+<span id="L197"><a href="#L197"> 197</a>   exact (Nat.div_lt_iff_lt_mul hk&#x27;).2 (by rw [Nat.mul_comm d k&#x27;]; exact h4)</span>
+<span id="L198"><a href="#L198"> 198</a> </span>
+<span id="L199"><a href="#L199"> 199</a> /-- The value of the clockwise successor of a robot of the `n`-ring. -/</span>
+<span id="L200"><a href="#L200"> 200</a> theorem csucc_val {k : ℕ} (hk : 0 &lt; k) (j : Fin k) : (csucc hk j).val = (j.val + 1) % k := by</span>
+<span id="L201"><a href="#L201"> 201</a>   have h1 : csucc hk j = ofzidx hk (zidx hk j + 1) := by</span>
+<span id="L202"><a href="#L202"> 202</a>     rw [csucc]</span>
+<span id="L203"><a href="#L203"> 203</a>   rw [h1, ofzidx_val]</span>
+<span id="L204"><a href="#L204"> 204</a>   have h2 : zidx hk j = ((j.val : ℕ) : ZMod k) := zidx_eq hk j</span>
+<span id="L205"><a href="#L205"> 205</a>   have h3 : ((j.val : ℕ) : ZMod k) + 1 = ((j.val + 1 : ℕ) : ZMod k) := zmod_add_one hk j.val</span>
+<span id="L206"><a href="#L206"> 206</a>   rw [h2, h3, ZMod.val_natCast]</span>
+<span id="L207"><a href="#L207"> 207</a> </span>
+<span id="L208"><a href="#L208"> 208</a> /-- The clockwise successor of a robot of the `n`-ring is the clockwise successor of the</span>
+<span id="L209"><a href="#L209"> 209</a> quotient robot of the successor: the quotient of the successor is the successor of the quotient. -/</span>
+<span id="L210"><a href="#L210"> 210</a> theorem quotOf_csucc {k k&#x27; d : ℕ} (hk : 0 &lt; k) (hk&#x27; : 0 &lt; k&#x27;) (hkk : k = k&#x27; * d) (j : Fin k) :</span>
+<span id="L211"><a href="#L211"> 211</a>     quotOf hk&#x27; (csucc hk j) = csucc hk&#x27; (quotOf hk&#x27; j) := by</span>
+<span id="L212"><a href="#L212"> 212</a>   have h1 : quotOf hk&#x27; (csucc hk j) = ofzidx hk&#x27; (((csucc hk j).val : ℕ) : ZMod k&#x27;) :=</span>
+<span id="L213"><a href="#L213"> 213</a>     quotOf_eq_ofzidx hk&#x27; _</span>
+<span id="L214"><a href="#L214"> 214</a>   have h2 : csucc hk&#x27; (quotOf hk&#x27; j) = ofzidx hk&#x27; (zidx hk&#x27; (quotOf hk&#x27; j) + 1) := by</span>
+<span id="L215"><a href="#L215"> 215</a>     rw [csucc]</span>
+<span id="L216"><a href="#L216"> 216</a>   rw [h1, h2]</span>
+<span id="L217"><a href="#L217"> 217</a>   have hmod : ((j.val + 1) % k : ℕ) % k&#x27; = (j.val + 1) % k&#x27; :=</span>
+<span id="L218"><a href="#L218"> 218</a>     Nat.mod_mod_of_dvd (c := k&#x27;) (b := k) (a := j.val + 1) (by</span>
+<span id="L219"><a href="#L219"> 219</a>       rw [hkk]; exact dvd_mul_right k&#x27; d)</span>
+<span id="L220"><a href="#L220"> 220</a>   rw [ofzidx_inj_iff hk&#x27;]</span>
+<span id="L221"><a href="#L221"> 221</a>   rw [csucc_val hk j]</span>
+<span id="L222"><a href="#L222"> 222</a>   rw [zmod_eq_of_mod_eq (a := (j.val + 1) % k) (b := j.val + 1) hmod, zidx_quotOf]</span>
+<span id="L223"><a href="#L223"> 223</a>   exact (zmod_add_one hk&#x27; j.val).symm</span>
+<span id="L224"><a href="#L224"> 224</a> </span>
+<span id="L225"><a href="#L225"> 225</a> /-- The counterclockwise predecessor of a robot of the `n`-ring is the predecessor of the</span>
+<span id="L226"><a href="#L226"> 226</a> quotient robot of the predecessor. This is the arithmetic heart of the quotient lemma: the</span>
+<span id="L227"><a href="#L227"> 227</a> reversal of the indices of the ring commutes with the passage to the quotient. -/</span>
+<span id="L228"><a href="#L228"> 228</a> theorem quotOf_prevFin {k k&#x27; d : ℕ} (hk : 0 &lt; k) (hk&#x27; : 0 &lt; k&#x27;) (hkk : k = k&#x27; * d) (j : Fin k) :</span>
+<span id="L229"><a href="#L229"> 229</a>     quotOf hk&#x27; (prevFin j) = prevFin (quotOf hk&#x27; j) := by</span>
+<span id="L230"><a href="#L230"> 230</a>   apply Fin.ext</span>
+<span id="L231"><a href="#L231"> 231</a>   simp only [quotOf, prevFin]</span>
+<span id="L232"><a href="#L232"> 232</a>   obtain ⟨v, hv⟩ : ∃ v : ℕ, j.val = v := ⟨j.val, rfl⟩</span>
+<span id="L233"><a href="#L233"> 233</a>   rw [hv, hkk]</span>
+<span id="L234"><a href="#L234"> 234</a>   -- the arithmetic: `(k&#x27; * d - 1 - v) % k&#x27; = k&#x27; - 1 - (v % k&#x27;)`</span>
+<span id="L235"><a href="#L235"> 235</a>   have hsplit : v = v % k&#x27; + k&#x27; * (v / k&#x27;) := (Nat.mod_add_div v k&#x27;).symm</span>
+<span id="L236"><a href="#L236"> 236</a>   have hltc : v % k&#x27; &lt; k&#x27; := Nat.mod_lt _ hk&#x27;</span>
+<span id="L237"><a href="#L237"> 237</a>   have hq : v / k&#x27; &lt; d := by</span>
+<span id="L238"><a href="#L238"> 238</a>     have h4 : v &lt; d * k&#x27; := by</span>
+<span id="L239"><a href="#L239"> 239</a>       rw [Nat.mul_comm d k&#x27;, ← hkk, ← hv]</span>
+<span id="L240"><a href="#L240"> 240</a>       exact j.isLt</span>
+<span id="L241"><a href="#L241"> 241</a>     exact (Nat.div_lt_iff_lt_mul hk&#x27;).2 h4</span>
+<span id="L242"><a href="#L242"> 242</a>   have hdq : 1 ≤ d - v / k&#x27; := by omega</span>
+<span id="L243"><a href="#L243"> 243</a>   have hid : d - v / k&#x27; = (d - v / k&#x27; - 1) + 1 := by omega</span>
+<span id="L244"><a href="#L244"> 244</a>   have hmul : k&#x27; * (d - v / k&#x27;) = k&#x27; * d - k&#x27; * (v / k&#x27;) := by</span>
+<span id="L245"><a href="#L245"> 245</a>     rw [Nat.mul_comm k&#x27; (d - v / k&#x27;), Nat.sub_mul, Nat.mul_comm d k&#x27;, Nat.mul_comm (v / k&#x27;) k&#x27;,</span>
+<span id="L246"><a href="#L246"> 246</a>       Nat.mul_comm k&#x27; d, Nat.mul_comm k&#x27; (v / k&#x27;)]</span>
+<span id="L247"><a href="#L247"> 247</a>   have hmul3 : k&#x27; * (d - v / k&#x27;) = k&#x27; * (d - v / k&#x27; - 1) + k&#x27; := by</span>
+<span id="L248"><a href="#L248"> 248</a>     conv_lhs =&gt; rw [hid]</span>
+<span id="L249"><a href="#L249"> 249</a>     rw [Nat.mul_succ]</span>
+<span id="L250"><a href="#L250"> 250</a>   have hmain : (k&#x27; * d - 1 - v : ℕ) = k&#x27; * (d - v / k&#x27; - 1) + (k&#x27; - 1 - v % k&#x27;) := by</span>
+<span id="L251"><a href="#L251"> 251</a>     calc (k&#x27; * d - 1 - v : ℕ) = k&#x27; * d - 1 - (v % k&#x27; + k&#x27; * (v / k&#x27;)) := by</span>
+<span id="L252"><a href="#L252"> 252</a>           conv_lhs =&gt; rw [hsplit]</span>
+<span id="L253"><a href="#L253"> 253</a>       _ = k&#x27; * d - (1 + (v % k&#x27; + k&#x27; * (v / k&#x27;))) := by rw [Nat.sub_sub]</span>
+<span id="L254"><a href="#L254"> 254</a>       _ = k&#x27; * d - ((1 + v % k&#x27;) + k&#x27; * (v / k&#x27;)) := by rw [Nat.add_assoc]</span>
+<span id="L255"><a href="#L255"> 255</a>       _ = k&#x27; * d - (k&#x27; * (v / k&#x27;) + (1 + v % k&#x27;)) := by</span>
+<span id="L256"><a href="#L256"> 256</a>           rw [Nat.add_comm (1 + v % k&#x27;) (k&#x27; * (v / k&#x27;))]</span>
+<span id="L257"><a href="#L257"> 257</a>       _ = (k&#x27; * d - k&#x27; * (v / k&#x27;)) - (1 + v % k&#x27;) := by rw [← Nat.sub_sub]</span>
+<span id="L258"><a href="#L258"> 258</a>       _ = (k&#x27; * (d - v / k&#x27;) - (1 + v % k&#x27;)) := by rw [← hmul]</span>
+<span id="L259"><a href="#L259"> 259</a>       _ = ((k&#x27; * (d - v / k&#x27; - 1) + k&#x27;) - (1 + v % k&#x27;)) := by rw [hmul3]</span>
+<span id="L260"><a href="#L260"> 260</a>       _ = k&#x27; * (d - v / k&#x27; - 1) + (k&#x27; - (1 + v % k&#x27;)) := by</span>
+<span id="L261"><a href="#L261"> 261</a>           rw [Nat.add_sub_assoc (by omega : 1 + v % k&#x27; ≤ k&#x27;)]</span>
+<span id="L262"><a href="#L262"> 262</a>       _ = k&#x27; * (d - v / k&#x27; - 1) + (k&#x27; - 1 - v % k&#x27;) := by omega</span>
+<span id="L263"><a href="#L263"> 263</a>   rw [hmain]</span>
+<span id="L264"><a href="#L264"> 264</a>   rw [Nat.add_comm, Nat.add_mul_mod_self_left]</span>
+<span id="L265"><a href="#L265"> 265</a>   rw [Nat.mod_eq_of_lt (by omega : (k&#x27; - 1 - v % k&#x27;) &lt; k&#x27;)]</span>
+<span id="L266"><a href="#L266"> 266</a> </span>
+<span id="L267"><a href="#L267"> 267</a> /-- The quotient robot of the sum of two robots is the sum of the quotient robots: the quotient</span>
+<span id="L268"><a href="#L268"> 268</a> commutes with the cyclic successor. -/</span>
+<span id="L269"><a href="#L269"> 269</a> theorem quotOf_ofzidx_add {k k&#x27; d : ℕ} (hk : 0 &lt; k) (hk&#x27; : 0 &lt; k&#x27;) (hkk : k = k&#x27; * d) (j s : Fin k) :</span>
+<span id="L270"><a href="#L270"> 270</a>     quotOf hk&#x27; (ofzidx hk (zidx hk j + zidx hk s))</span>
+<span id="L271"><a href="#L271"> 271</a>       = ofzidx hk&#x27; (zidx hk&#x27; (quotOf hk&#x27; j) + zidx hk&#x27; (quotOf hk&#x27; s)) := by</span>
+<span id="L272"><a href="#L272"> 272</a>   have h1 : quotOf hk&#x27; (ofzidx hk (zidx hk j + zidx hk s))</span>
+<span id="L273"><a href="#L273"> 273</a>       = ofzidx hk&#x27; (((ofzidx hk (zidx hk j + zidx hk s)).val : ℕ) : ZMod k&#x27;) :=</span>
+<span id="L274"><a href="#L274"> 274</a>     quotOf_eq_ofzidx hk&#x27; _</span>
+<span id="L275"><a href="#L275"> 275</a>   have h2 : ofzidx hk&#x27; (zidx hk&#x27; (quotOf hk&#x27; j) + zidx hk&#x27; (quotOf hk&#x27; s))</span>
+<span id="L276"><a href="#L276"> 276</a>       = ofzidx hk&#x27; ((j.val : ZMod k&#x27;) + (s.val : ZMod k&#x27;)) := by</span>
+<span id="L277"><a href="#L277"> 277</a>     rw [zidx_quotOf, zidx_quotOf]</span>
+<span id="L278"><a href="#L278"> 278</a>   rw [h1, h2]</span>
+<span id="L279"><a href="#L279"> 279</a>   have h3 : ((ofzidx hk (zidx hk j + zidx hk s)).val : ℕ) = (j.val + s.val) % k := by</span>
+<span id="L280"><a href="#L280"> 280</a>     have h7 : zidx hk j + zidx hk s = ((j.val + s.val : ℕ) : ZMod k) := by</span>
+<span id="L281"><a href="#L281"> 281</a>       rw [zidx_eq hk j, zidx_eq hk s]</span>
+<span id="L282"><a href="#L282"> 282</a>       exact (Nat.cast_add j.val s.val).symm</span>
+<span id="L283"><a href="#L283"> 283</a>     rw [ofzidx_val, h7, ZMod.val_natCast]</span>
+<span id="L284"><a href="#L284"> 284</a>   have hmod : ((j.val + s.val) % k : ℕ) % k&#x27; = (j.val + s.val) % k&#x27; :=</span>
+<span id="L285"><a href="#L285"> 285</a>     Nat.mod_mod_of_dvd (c := k&#x27;) (b := k) (a := j.val + s.val) (by</span>
+<span id="L286"><a href="#L286"> 286</a>       rw [hkk]; exact dvd_mul_right k&#x27; d)</span>
+<span id="L287"><a href="#L287"> 287</a>   rw [ofzidx_inj_iff hk&#x27;]</span>
+<span id="L288"><a href="#L288"> 288</a>   rw [h3]</span>
+<span id="L289"><a href="#L289"> 289</a>   rw [zmod_eq_of_mod_eq (a := (j.val + s.val) % k) (b := j.val + s.val) hmod]</span>
+<span id="L290"><a href="#L290"> 290</a>   exact Nat.cast_add j.val s.val</span>
+<span id="L291"><a href="#L291"> 291</a> </span>
+<span id="L292"><a href="#L292"> 292</a> /-! ## A reading, read `d` times round -/</span>
+<span id="L293"><a href="#L293"> 293</a> </span>
+<span id="L294"><a href="#L294"> 294</a> /-- **A reading of the `m`-ring, read `d` times round.** This is the view of a robot of the</span>
+<span id="L295"><a href="#L295"> 295</a> `n`-ring in a configuration that is the lift of a configuration of the `m`-ring. -/</span>
+<span id="L296"><a href="#L296"> 296</a> def rep {k k&#x27; : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (f : Fin k&#x27; → ℤ) : Fin k → ℤ :=</span>
+<span id="L297"><a href="#L297"> 297</a>   fun j =&gt; f (quotOf hk&#x27; j)</span>
+<span id="L298"><a href="#L298"> 298</a> </span>
+<span id="L299"><a href="#L299"> 299</a> /-- The reading, read `d` times round, at the position `j`. -/</span>
+<span id="L300"><a href="#L300"> 300</a> theorem rep_apply {k k&#x27; : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (f : Fin k&#x27; → ℤ) (j : Fin k) :</span>
+<span id="L301"><a href="#L301"> 301</a>     rep hk&#x27; f j = f (quotOf hk&#x27; j) := rfl</span>
+<span id="L302"><a href="#L302"> 302</a> </span>
+<span id="L303"><a href="#L303"> 303</a> /-- A reading read `d` times round determines the reading it was read from. -/</span>
+<span id="L304"><a href="#L304"> 304</a> theorem rep_injective {k k&#x27; : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (hle : k&#x27; ≤ k) :</span>
+<span id="L305"><a href="#L305"> 305</a>     Function.Injective (rep (k := k) hk&#x27; : (Fin k&#x27; → ℤ) → (Fin k → ℤ)) := by</span>
+<span id="L306"><a href="#L306"> 306</a>   intro f g h</span>
+<span id="L307"><a href="#L307"> 307</a>   funext i</span>
+<span id="L308"><a href="#L308"> 308</a>   have hi : (i.val : ℕ) &lt; k := by omega</span>
+<span id="L309"><a href="#L309"> 309</a>   have h1 : rep (k := k) hk&#x27; f ⟨i.val, hi⟩ = f i := by</span>
+<span id="L310"><a href="#L310"> 310</a>     rw [rep_apply]</span>
+<span id="L311"><a href="#L311"> 311</a>     congr 1</span>
+<span id="L312"><a href="#L312"> 312</a>     apply Fin.ext</span>
+<span id="L313"><a href="#L313"> 313</a>     simp only [quotOf]</span>
+<span id="L314"><a href="#L314"> 314</a>     rw [Nat.mod_eq_of_lt i.isLt]</span>
+<span id="L315"><a href="#L315"> 315</a>   have h2 : rep (k := k) hk&#x27; g ⟨i.val, hi⟩ = g i := by</span>
+<span id="L316"><a href="#L316"> 316</a>     rw [rep_apply]</span>
+<span id="L317"><a href="#L317"> 317</a>     congr 1</span>
+<span id="L318"><a href="#L318"> 318</a>     apply Fin.ext</span>
+<span id="L319"><a href="#L319"> 319</a>     simp only [quotOf]</span>
+<span id="L320"><a href="#L320"> 320</a>     rw [Nat.mod_eq_of_lt i.isLt]</span>
+<span id="L321"><a href="#L321"> 321</a>   have h3 := congrFun h ⟨i.val, hi⟩</span>
+<span id="L322"><a href="#L322"> 322</a>   rw [h1, h2] at h3</span>
+<span id="L323"><a href="#L323"> 323</a>   exact h3</span>
+<span id="L324"><a href="#L324"> 324</a> </span>
+<span id="L325"><a href="#L325"> 325</a> /-- Two readings read `d` times round are equal only if the readings are equal. -/</span>
+<span id="L326"><a href="#L326"> 326</a> theorem rep_ne {k k&#x27; : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (hle : k&#x27; ≤ k) {f g : Fin k&#x27; → ℤ} (h : f ≠ g) :</span>
+<span id="L327"><a href="#L327"> 327</a>     rep (k := k) hk&#x27; f ≠ rep (k := k) hk&#x27; g :=</span>
+<span id="L328"><a href="#L328"> 328</a>   fun hfg =&gt; h (rep_injective hk&#x27; hle hfg)</span>
+<span id="L329"><a href="#L329"> 329</a> </span>
+<span id="L330"><a href="#L330"> 330</a> /-! ## The induced algorithm -/</span>
+<span id="L331"><a href="#L331"> 331</a> </span>
+<span id="L332"><a href="#L332"> 332</a> /-- **The algorithm induced on the `m`-ring.** A robot of the `m`-ring does what the algorithm of</span>
+<span id="L333"><a href="#L333"> 333</a> the `n`-ring prescribes for the view of the corresponding robot, read `d` times round. This is</span>
+<span id="L334"><a href="#L334"> 334</a> the step &quot;the quotient algorithm&quot; of the report. -/</span>
+<span id="L335"><a href="#L335"> 335</a> def induced {k k&#x27; : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (hle : k&#x27; ≤ k) (A : Algo k) : Algo k&#x27; where</span>
+<span id="L336"><a href="#L336"> 336</a>   decide := fun v w =&gt; A.decide (rep hk&#x27; v) (rep hk&#x27; w)</span>
+<span id="L337"><a href="#L337"> 337</a>   consistent := by</span>
+<span id="L338"><a href="#L338"> 338</a>     intro v w h</span>
+<span id="L339"><a href="#L339"> 339</a>     have hrep : rep hk&#x27; v ≠ rep hk&#x27; w := rep_ne hk&#x27; hle h</span>
+<span id="L340"><a href="#L340"> 340</a>     exact A.consistent (rep hk&#x27; v) (rep hk&#x27; w) hrep</span>
+<span id="L341"><a href="#L341"> 341</a> </span>
+<span id="L342"><a href="#L342"> 342</a> /-! ## The projection of the `n`-ring onto the `m`-ring -/</span>
+<span id="L343"><a href="#L343"> 343</a> </span>
+<span id="L344"><a href="#L344"> 344</a> /-- **The projection of the `n`-ring onto the `m`-ring.** It is the map `π` of the report: the node</span>
+<span id="L345"><a href="#L345"> 345</a> `v` of the `n`-ring is sent to the node `v mod m` of the `m`-ring. It is the canonical ring</span>
+<span id="L346"><a href="#L346"> 346</a> homomorphism from the `n`-ring to the `m`-ring. -/</span>
+<span id="L347"><a href="#L347"> 347</a> def proj {n m : ℕ} (hm : 0 &lt; m) (hmd : m ∣ n) (x : ZMod n) : ZMod m :=</span>
+<span id="L348"><a href="#L348"> 348</a>   ZMod.castHom hmd (ZMod m) x</span>
+<span id="L349"><a href="#L349"> 349</a> </span>
+<span id="L350"><a href="#L350"> 350</a> /-- The value of the projection of a node is the remainder of the value of the node. -/</span>
+<span id="L351"><a href="#L351"> 351</a> theorem proj_val {n m : ℕ} (hn : 0 &lt; n) (hm : 0 &lt; m) (hmd : m ∣ n) (x : ZMod n) :</span>
+<span id="L352"><a href="#L352"> 352</a>     (proj hm hmd x).val = x.val % m := by</span>
+<span id="L353"><a href="#L353"> 353</a>   letI : NeZero n := NeZero.of_pos hn</span>
+<span id="L354"><a href="#L354"> 354</a>   rw [proj, ZMod.castHom_apply, ZMod.cast_eq_val, ZMod.val_natCast]</span>
+<span id="L355"><a href="#L355"> 355</a> </span>
+<span id="L356"><a href="#L356"> 356</a> /-- The projection is additive. -/</span>
+<span id="L357"><a href="#L357"> 357</a> theorem proj_add {n m : ℕ} (hm : 0 &lt; m) (hmd : m ∣ n) (x y : ZMod n) :</span>
+<span id="L358"><a href="#L358"> 358</a>     proj hm hmd (x + y) = proj hm hmd x + proj hm hmd y := by</span>
+<span id="L359"><a href="#L359"> 359</a>   unfold proj</span>
+<span id="L360"><a href="#L360"> 360</a>   rw [map_add]</span>
+<span id="L361"><a href="#L361"> 361</a> </span>
+<span id="L362"><a href="#L362"> 362</a> /-- The projection of the opposite of a node is the opposite of the projection. -/</span>
+<span id="L363"><a href="#L363"> 363</a> theorem proj_neg {n m : ℕ} (hm : 0 &lt; m) (hmd : m ∣ n) (x : ZMod n) :</span>
+<span id="L364"><a href="#L364"> 364</a>     proj hm hmd (-x) = -(proj hm hmd x) := by</span>
+<span id="L365"><a href="#L365"> 365</a>   unfold proj</span>
+<span id="L366"><a href="#L366"> 366</a>   rw [map_neg]</span>
+<span id="L367"><a href="#L367"> 367</a> </span>
+<span id="L368"><a href="#L368"> 368</a> /-- The projection of zero is zero. -/</span>
+<span id="L369"><a href="#L369"> 369</a> theorem proj_zero {n m : ℕ} (hm : 0 &lt; m) (hmd : m ∣ n) : proj hm hmd (0 : ZMod n) = 0 := by</span>
+<span id="L370"><a href="#L370"> 370</a>   unfold proj</span>
+<span id="L371"><a href="#L371"> 371</a>   rw [map_zero]</span>
+<span id="L372"><a href="#L372"> 372</a> </span>
+<span id="L373"><a href="#L373"> 373</a> /-- The projection of one is one. -/</span>
+<span id="L374"><a href="#L374"> 374</a> theorem proj_one {n m : ℕ} (hm : 0 &lt; m) (hmd : m ∣ n) : proj hm hmd (1 : ZMod n) = 1 := by</span>
+<span id="L375"><a href="#L375"> 375</a>   unfold proj</span>
+<span id="L376"><a href="#L376"> 376</a>   rw [map_one]</span>
+<span id="L377"><a href="#L377"> 377</a> </span>
+<span id="L378"><a href="#L378"> 378</a> /-- The projection of an integer is that integer. -/</span>
+<span id="L379"><a href="#L379"> 379</a> theorem proj_intCast {n m : ℕ} (hm : 0 &lt; m) (hmd : m ∣ n) {d : ℤ} :</span>
+<span id="L380"><a href="#L380"> 380</a>     proj hm hmd ((d : ℤ) : ZMod n) = ((d : ℤ) : ZMod m) := by</span>
+<span id="L381"><a href="#L381"> 381</a>   unfold proj</span>
+<span id="L382"><a href="#L382"> 382</a>   rw [map_intCast]</span>
+<span id="L383"><a href="#L383"> 383</a> </span>
+<span id="L384"><a href="#L384"> 384</a> /-- The projection of a natural number, read in the `n`-ring, is that number read in the `m`-ring. -/</span>
+<span id="L385"><a href="#L385"> 385</a> theorem proj_natCast {n m : ℕ} (hn : 0 &lt; n) (hm : 0 &lt; m) (hmd : m ∣ n) (x : ℕ) :</span>
+<span id="L386"><a href="#L386"> 386</a>     proj hm hmd ((x : ℕ) : ZMod n) = ((x : ℕ) : ZMod m) := by</span>
+<span id="L387"><a href="#L387"> 387</a>   letI : NeZero m := NeZero.of_pos hm</span>
+<span id="L388"><a href="#L388"> 388</a>   letI : NeZero n := NeZero.of_pos hn</span>
+<span id="L389"><a href="#L389"> 389</a>   apply ZMod.val_injective</span>
+<span id="L390"><a href="#L390"> 390</a>   rw [proj, ZMod.castHom_apply, ZMod.cast_eq_val, ZMod.val_natCast, ZMod.val_natCast]</span>
+<span id="L391"><a href="#L391"> 391</a>   rw [ZMod.val_natCast]</span>
+<span id="L392"><a href="#L392"> 392</a>   exact Nat.mod_mod_of_dvd (c := m) (b := n) (a := x) hmd</span>
+<span id="L393"><a href="#L393"> 393</a> </span>
+<span id="L394"><a href="#L394"> 394</a> /-- The number of copies of the ring is positive. -/</span>
+<span id="L395"><a href="#L395"> 395</a> theorem pos_d {k k&#x27; d : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (hkk : k = k&#x27; * d) (hk : 0 &lt; k) : 0 &lt; d := by</span>
+<span id="L396"><a href="#L396"> 396</a>   have hd0 : d ≠ 0 := by</span>
+<span id="L397"><a href="#L397"> 397</a>     rintro rfl</span>
+<span id="L398"><a href="#L398"> 398</a>     rw [hkk, Nat.mul_zero] at hk</span>
+<span id="L399"><a href="#L399"> 399</a>     exact Nat.not_lt_zero _ hk</span>
+<span id="L400"><a href="#L400"> 400</a>   exact Nat.pos_of_ne_zero hd0</span>
+<span id="L401"><a href="#L401"> 401</a> </span>
+<span id="L402"><a href="#L402"> 402</a> /-- The number of nodes of the `n`-ring is positive. -/</span>
+<span id="L403"><a href="#L403"> 403</a> theorem pos_n {n m d : ℕ} (hm : 0 &lt; m) (hd : 0 &lt; d) (hnm : n = m * d) : 0 &lt; n := by</span>
+<span id="L404"><a href="#L404"> 404</a>   rw [hnm]</span>
+<span id="L405"><a href="#L405"> 405</a>   exact Nat.mul_pos hm hd</span>
+<span id="L406"><a href="#L406"> 406</a> </span>
+<span id="L407"><a href="#L407"> 407</a> /-! ## The lift of a configuration -/</span>
+<span id="L408"><a href="#L408"> 408</a> </span>
+<span id="L409"><a href="#L409"> 409</a> /-- The sum of a function over the `k` robots of the `n`-ring is `d` times the sum over the `k&#x27;`</span>
+<span id="L410"><a href="#L410"> 410</a> quotient robots. -/</span>
+<span id="L411"><a href="#L411"> 411</a> theorem sum_quotOf {k k&#x27; d : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (hkk : k = k&#x27; * d) (f : Fin k&#x27; → ℤ) :</span>
+<span id="L412"><a href="#L412"> 412</a>     (∑ j : Fin k, f (quotOf hk&#x27; j)) = d * ∑ i : Fin k&#x27;, f i := by</span>
+<span id="L413"><a href="#L413"> 413</a>   have hkey : d * k&#x27; = k := by rw [Nat.mul_comm, hkk]</span>
+<span id="L414"><a href="#L414"> 414</a>   have hval : ∀ t : Fin d, ∀ i : Fin k&#x27;,</span>
+<span id="L415"><a href="#L415"> 415</a>       (finProdFinEquiv (m := d) (n := k&#x27;) (t, i)).val = i.val + k&#x27; * t.val := by</span>
+<span id="L416"><a href="#L416"> 416</a>     intro t i</span>
+<span id="L417"><a href="#L417"> 417</a>     rfl</span>
+<span id="L418"><a href="#L418"> 418</a>   have hquot : ∀ t : Fin d, ∀ i : Fin k&#x27;,</span>
+<span id="L419"><a href="#L419"> 419</a>       quotOf hk&#x27; (finProdFinEquiv (m := d) (n := k&#x27;) (t, i)) = i := by</span>
+<span id="L420"><a href="#L420"> 420</a>     intro t i</span>
+<span id="L421"><a href="#L421"> 421</a>     apply Fin.ext</span>
+<span id="L422"><a href="#L422"> 422</a>     simp only [quotOf]</span>
+<span id="L423"><a href="#L423"> 423</a>     rw [hval, Nat.mul_comm k&#x27; t.val, Nat.add_mod, Nat.mul_mod, Nat.mod_self, Nat.mul_zero,</span>
+<span id="L424"><a href="#L424"> 424</a>       Nat.zero_mod, Nat.add_zero]</span>
+<span id="L425"><a href="#L425"> 425</a>     rw [Nat.mod_eq_of_lt (Nat.mod_lt _ hk&#x27;), Nat.mod_eq_of_lt i.isLt]</span>
+<span id="L426"><a href="#L426"> 426</a>   calc (∑ j : Fin k, f (quotOf hk&#x27; j))</span>
+<span id="L427"><a href="#L427"> 427</a>       = ∑ j : Fin (d * k&#x27;), f (quotOf hk&#x27; j) := by rw [hkey]</span>
+<span id="L428"><a href="#L428"> 428</a>       _ = ∑ p : Fin d × Fin k&#x27;, f (quotOf hk&#x27; (finProdFinEquiv (m := d) (n := k&#x27;) p)) := by</span>
+<span id="L429"><a href="#L429"> 429</a>           symm</span>
+<span id="L430"><a href="#L430"> 430</a>           exact Equiv.sum_comp (finProdFinEquiv (m := d) (n := k&#x27;))</span>
+<span id="L431"><a href="#L431"> 431</a>             (fun j =&gt; f (quotOf hk&#x27; j))</span>
+<span id="L432"><a href="#L432"> 432</a>       _ = ∑ t : Fin d, ∑ i : Fin k&#x27;, f i := by</span>
+<span id="L433"><a href="#L433"> 433</a>           rw [Fintype.sum_prod_type]</span>
+<span id="L434"><a href="#L434"> 434</a>           apply Finset.sum_congr rfl</span>
+<span id="L435"><a href="#L435"> 435</a>           intro t ht</span>
+<span id="L436"><a href="#L436"> 436</a>           apply Finset.sum_congr rfl</span>
+<span id="L437"><a href="#L437"> 437</a>           intro i hi</span>
+<span id="L438"><a href="#L438"> 438</a>           rw [hquot]</span>
+<span id="L439"><a href="#L439"> 439</a>       _ = d * ∑ i : Fin k&#x27;, f i := by</span>
+<span id="L440"><a href="#L440"> 440</a>           rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]</span>
+<span id="L441"><a href="#L441"> 441</a> </span>
+<span id="L442"><a href="#L442"> 442</a> /-- **The lift of a configuration of the `m`-ring.** The robots sit on the preimages of the nodes</span>
+<span id="L443"><a href="#L443"> 443</a> of the `m`-ring: the robot with quotient index `i` has `d` copies, one in each copy of the ring,</span>
+<span id="L444"><a href="#L444"> 444</a> on the node `q_i + t*m`. The gaps are the gaps of the `m`-ring, read `d` times round. This is the</span>
+<span id="L445"><a href="#L445"> 445</a> step &quot;lifting starts&quot; of the report. -/</span>
+<span id="L446"><a href="#L446"> 446</a> def lift {n k m k&#x27; d : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (hkk : k = k&#x27; * d) (hnm : n = m * d) (c&#x27; : Config m k&#x27;) :</span>
+<span id="L447"><a href="#L447"> 447</a>     Config n k where</span>
+<span id="L448"><a href="#L448"> 448</a>   nodes := fun j =&gt; ((c&#x27;.nodes (quotOf hk&#x27; j)).val + (j.val / k&#x27;) * m : ℕ)</span>
+<span id="L449"><a href="#L449"> 449</a>   gaps := fun j =&gt; c&#x27;.gaps (quotOf hk&#x27; j)</span>
+<span id="L450"><a href="#L450"> 450</a>   hsum := by</span>
+<span id="L451"><a href="#L451"> 451</a>     have h1 : (∑ j : Fin k, (c&#x27;.gaps (quotOf hk&#x27; j) + 1))</span>
+<span id="L452"><a href="#L452"> 452</a>         = d * (∑ i : Fin k&#x27;, (c&#x27;.gaps i + 1)) := sum_quotOf hk&#x27; hkk (fun i =&gt; c&#x27;.gaps i + 1)</span>
+<span id="L453"><a href="#L453"> 453</a>     have h2 : (∑ i : Fin k&#x27;, (c&#x27;.gaps i + 1)) = (m : ℤ) := c&#x27;.hsum</span>
+<span id="L454"><a href="#L454"> 454</a>     rw [h1, h2]</span>
+<span id="L455"><a href="#L455"> 455</a>     have h3 : d * (m : ℤ) = (n : ℤ) := by</span>
+<span id="L456"><a href="#L456"> 456</a>       rw [hnm]</span>
+<span id="L457"><a href="#L457"> 457</a>       push_cast</span>
+<span id="L458"><a href="#L458"> 458</a>       ring</span>
+<span id="L459"><a href="#L459"> 459</a>     exact h3</span>
+<span id="L460"><a href="#L460"> 460</a> </span>
+<span id="L461"><a href="#L461"> 461</a> /-- The gaps of the lift are the gaps of the quotient ring, read `d` times round. -/</span>
+<span id="L462"><a href="#L462"> 462</a> theorem lift_gaps {n k m k&#x27; d : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (hkk : k = k&#x27; * d) (hnm : n = m * d)</span>
+<span id="L463"><a href="#L463"> 463</a>     (c&#x27; : Config m k&#x27;) (j : Fin k) :</span>
+<span id="L464"><a href="#L464"> 464</a>     (lift hk&#x27; hkk hnm c&#x27;).gaps j = c&#x27;.gaps (quotOf hk&#x27; j) := rfl</span>
+<span id="L465"><a href="#L465"> 465</a> </span>
+<span id="L466"><a href="#L466"> 466</a> /-- The position of a robot of the lift is the position of its quotient robot, in the copy of the</span>
+<span id="L467"><a href="#L467"> 467</a> ring in which it sits. -/</span>
+<span id="L468"><a href="#L468"> 468</a> theorem lift_nodes {n k m k&#x27; d : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (hkk : k = k&#x27; * d) (hnm : n = m * d)</span>
+<span id="L469"><a href="#L469"> 469</a>     (c&#x27; : Config m k&#x27;) (j : Fin k) :</span>
+<span id="L470"><a href="#L470"> 470</a>     (lift hk&#x27; hkk hnm c&#x27;).nodes j</span>
+<span id="L471"><a href="#L471"> 471</a>       = ((c&#x27;.nodes (quotOf hk&#x27; j)).val + (j.val / k&#x27;) * m : ℕ) := rfl</span>
+<span id="L472"><a href="#L472"> 472</a> </span>
+<span id="L473"><a href="#L473"> 473</a> /-- The position of a robot of the lift is a node of the `n`-ring. -/</span>
+<span id="L474"><a href="#L474"> 474</a> theorem lift_nodes_lt {n k m k&#x27; d : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (hd : 0 &lt; d) (hkk : k = k&#x27; * d)</span>
+<span id="L475"><a href="#L475"> 475</a>     (hnm : n = m * d) (hm : 0 &lt; m) (c&#x27; : Config m k&#x27;) (j : Fin k) :</span>
+<span id="L476"><a href="#L476"> 476</a>     (c&#x27;.nodes (quotOf hk&#x27; j)).val + (j.val / k&#x27;) * m &lt; n := by</span>
+<span id="L477"><a href="#L477"> 477</a>   letI : NeZero m := NeZero.of_pos hm</span>
+<span id="L478"><a href="#L478"> 478</a>   have h1 : (c&#x27;.nodes (quotOf hk&#x27; j)).val &lt; m := ZMod.val_lt _</span>
+<span id="L479"><a href="#L479"> 479</a>   have h2 : j.val / k&#x27; &lt; d := tOf_lt hk&#x27; hkk j</span>
+<span id="L480"><a href="#L480"> 480</a>   have h3 : j.val / k&#x27; ≤ d - 1 := by omega</span>
+<span id="L481"><a href="#L481"> 481</a>   have h4 : (j.val / k&#x27;) * m ≤ (d - 1) * m := Nat.mul_le_mul_right m h3</span>
+<span id="L482"><a href="#L482"> 482</a>   have h5 : m + (d - 1) * m = d * m := by</span>
+<span id="L483"><a href="#L483"> 483</a>     have hd : Nat.succ (d - 1) = d := by omega</span>
+<span id="L484"><a href="#L484"> 484</a>     rw [← hd, Nat.succ_mul]</span>
+<span id="L485"><a href="#L485"> 485</a>     exact Nat.add_comm _ _</span>
+<span id="L486"><a href="#L486"> 486</a>   calc (c&#x27;.nodes (quotOf hk&#x27; j)).val + (j.val / k&#x27;) * m &lt; m + (j.val / k&#x27;) * m :=</span>
+<span id="L487"><a href="#L487"> 487</a>         Nat.add_lt_add_right h1 _</span>
+<span id="L488"><a href="#L488"> 488</a>     _ ≤ m + (d - 1) * m := Nat.add_le_add_left h4 _</span>
+<span id="L489"><a href="#L489"> 489</a>     _ = d * m := h5</span>
+<span id="L490"><a href="#L490"> 490</a>     _ = n := by rw [hnm, Nat.mul_comm]</span>
+<span id="L491"><a href="#L491"> 491</a> </span>
+<span id="L492"><a href="#L492"> 492</a> /-- The position of a robot of the lift projects onto the position of its quotient robot. -/</span>
+<span id="L493"><a href="#L493"> 493</a> theorem proj_lift_nodes {n k m k&#x27; d : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (hd : 0 &lt; d) (hkk : k = k&#x27; * d)</span>
+<span id="L494"><a href="#L494"> 494</a>     (hnm : n = m * d) (hm : 0 &lt; m) (c&#x27; : Config m k&#x27;) (j : Fin k) :</span>
+<span id="L495"><a href="#L495"> 495</a>     proj hm (by rw [hnm]; exact dvd_mul_right m d) ((lift hk&#x27; hkk hnm c&#x27;).nodes j)</span>
+<span id="L496"><a href="#L496"> 496</a>       = c&#x27;.nodes (quotOf hk&#x27; j) := by</span>
+<span id="L497"><a href="#L497"> 497</a>   letI : NeZero m := NeZero.of_pos hm</span>
+<span id="L498"><a href="#L498"> 498</a>   rw [lift_nodes, proj_natCast (pos_n hm hd hnm) hm (by rw [hnm]; exact dvd_mul_right m d)]</span>
+<span id="L499"><a href="#L499"> 499</a>   have h1 : (((c&#x27;.nodes (quotOf hk&#x27; j)).val + (j.val / k&#x27;) * m : ℕ) : ZMod m)</span>
+<span id="L500"><a href="#L500"> 500</a>       = (((c&#x27;.nodes (quotOf hk&#x27; j)).val : ℕ) : ZMod m) := by</span>
+<span id="L501"><a href="#L501"> 501</a>     rw [Nat.cast_add]</span>
+<span id="L502"><a href="#L502"> 502</a>     have h2 : (((j.val / k&#x27;) * m : ℕ) : ZMod m) = 0 := by</span>
+<span id="L503"><a href="#L503"> 503</a>       rw [Nat.cast_mul, ZMod.natCast_self, mul_zero]</span>
+<span id="L504"><a href="#L504"> 504</a>     rw [h2, add_zero]</span>
+<span id="L505"><a href="#L505"> 505</a>   rw [h1]</span>
+<span id="L506"><a href="#L506"> 506</a>   apply ZMod.val_injective</span>
+<span id="L507"><a href="#L507"> 507</a>   rw [ZMod.val_natCast]</span>
+<span id="L508"><a href="#L508"> 508</a>   exact Nat.mod_eq_of_lt (ZMod.val_lt (c&#x27;.nodes (quotOf hk&#x27; j)))</span>
+<span id="L509"><a href="#L509"> 509</a> </span>
+<span id="L510"><a href="#L510"> 510</a> /-! ## The views of a lifted configuration -/</span>
+<span id="L511"><a href="#L511"> 511</a> </span>
+<span id="L512"><a href="#L512"> 512</a> /-- **The view of a robot of the `n`-ring in a lifted configuration is the view of the</span>
+<span id="L513"><a href="#L513"> 513</a> corresponding robot of the `m`-ring, read `d` times round.** This is the step &quot;views&quot; of the</span>
+<span id="L514"><a href="#L514"> 514</a> report. -/</span>
+<span id="L515"><a href="#L515"> 515</a> theorem readF_lift {n k m k&#x27; d : ℕ} (hk : 0 &lt; k) (hk&#x27; : 0 &lt; k&#x27;) (hkk : k = k&#x27; * d)</span>
+<span id="L516"><a href="#L516"> 516</a>     (hnm : n = m * d) (c&#x27; : Config m k&#x27;) (j s : Fin k) :</span>
+<span id="L517"><a href="#L517"> 517</a>     readF hk (lift hk&#x27; hkk hnm c&#x27;) j s = readF hk&#x27; c&#x27; (quotOf hk&#x27; j) (quotOf hk&#x27; s) := by</span>
+<span id="L518"><a href="#L518"> 518</a>   rw [readF, lift_gaps]</span>
+<span id="L519"><a href="#L519"> 519</a>   rw [quotOf_ofzidx_add hk hk&#x27; hkk]</span>
+<span id="L520"><a href="#L520"> 520</a>   rfl</span>
+<span id="L521"><a href="#L521"> 521</a> </span>
+<span id="L522"><a href="#L522"> 522</a> /-- **The counterclockwise reading of a robot of the `n`-ring in a lifted configuration is the</span>
+<span id="L523"><a href="#L523"> 523</a> counterclockwise reading of the corresponding robot of the `m`-ring, read `d` times round.** -/</span>
+<span id="L524"><a href="#L524"> 524</a> theorem readB_lift {n k m k&#x27; d : ℕ} (hk : 0 &lt; k) (hk&#x27; : 0 &lt; k&#x27;) (hkk : k = k&#x27; * d)</span>
+<span id="L525"><a href="#L525"> 525</a>     (hnm : n = m * d) (c&#x27; : Config m k&#x27;) (j s : Fin k) :</span>
+<span id="L526"><a href="#L526"> 526</a>     readB hk (lift hk&#x27; hkk hnm c&#x27;) j s = readB hk&#x27; c&#x27; (quotOf hk&#x27; j) (quotOf hk&#x27; s) := by</span>
+<span id="L527"><a href="#L527"> 527</a>   rw [readB, rev_apply, readF_lift]</span>
+<span id="L528"><a href="#L528"> 528</a>   rw [quotOf_prevFin hk hk&#x27; hkk s]</span>
+<span id="L529"><a href="#L529"> 529</a>   rfl</span>
+<span id="L530"><a href="#L530"> 530</a> </span>
+<span id="L531"><a href="#L531"> 531</a> /-! ## The displacements -/</span>
+<span id="L532"><a href="#L532"> 532</a> </span>
+<span id="L533"><a href="#L533"> 533</a> /-- The displacement of a robot is `0`, `1` or `-1`. -/</span>
+<span id="L534"><a href="#L534"> 534</a> theorem disp_mem {n k : ℕ} (hk : 0 &lt; k) (A : Algo k) (c : Config n k) (sched : Fin k → Bool)</span>
+<span id="L535"><a href="#L535"> 535</a>     (i : Fin k) : disp hk A c sched i ∈ ({0, 1, -1} : Set ℤ) := by</span>
+<span id="L536"><a href="#L536"> 536</a>   unfold disp</span>
+<span id="L537"><a href="#L537"> 537</a>   cases h : A.decide (readF hk c i) (readB hk c i) with</span>
+<span id="L538"><a href="#L538"> 538</a>   | stay =&gt; simp</span>
+<span id="L539"><a href="#L539"> 539</a>   | first =&gt;</span>
+<span id="L540"><a href="#L540"> 540</a>     by_cases h2 : readF hk c i = readB hk c i</span>
+<span id="L541"><a href="#L541"> 541</a>     · simp [dirOf, h2]</span>
+<span id="L542"><a href="#L542"> 542</a>     · simp [dirOf, h2]</span>
+<span id="L543"><a href="#L543"> 543</a>   | second =&gt;</span>
+<span id="L544"><a href="#L544"> 544</a>     by_cases h2 : readF hk c i = readB hk c i</span>
+<span id="L545"><a href="#L545"> 545</a>     · simp [dirOf, h2]</span>
+<span id="L546"><a href="#L546"> 546</a>     · simp [dirOf, h2]</span>
+<span id="L547"><a href="#L547"> 547</a> </span>
+<span id="L548"><a href="#L548"> 548</a> /-- **The displacements of a lifted configuration.** If the scheduler moves the `d` copies of a</span>
+<span id="L549"><a href="#L549"> 549</a> robot together, the displacement of a robot of the `n`-ring is the displacement of the</span>
+<span id="L550"><a href="#L550"> 550</a> corresponding robot of the `m`-ring. -/</span>
+<span id="L551"><a href="#L551"> 551</a> theorem disp_lift {n k m k&#x27; d : ℕ} (hk : 0 &lt; k) (hk&#x27; : 0 &lt; k&#x27;) (hle : k&#x27; ≤ k) (hkk : k = k&#x27; * d)</span>
+<span id="L552"><a href="#L552"> 552</a>     (hnm : n = m * d) (A : Algo k) (c : Config n k) (c&#x27; : Config m k&#x27;)</span>
+<span id="L553"><a href="#L553"> 553</a>     (hgap : ∀ j, c.gaps j = c&#x27;.gaps (quotOf hk&#x27; j))</span>
+<span id="L554"><a href="#L554"> 554</a>     (sched : Fin k → Bool) (sched&#x27; : Fin k&#x27; → Bool)</span>
+<span id="L555"><a href="#L555"> 555</a>     (hsched : ∀ j, sched j = sched&#x27; (quotOf hk&#x27; j)) (j : Fin k) :</span>
+<span id="L556"><a href="#L556"> 556</a>     disp hk A c sched j = disp hk&#x27; (induced hk&#x27; hle A) c&#x27; sched&#x27; (quotOf hk&#x27; j) := by</span>
+<span id="L557"><a href="#L557"> 557</a>   have hviewF : readF hk c j = rep (k := k) hk&#x27; (readF hk&#x27; c&#x27; (quotOf hk&#x27; j)) := by</span>
+<span id="L558"><a href="#L558"> 558</a>     funext s</span>
+<span id="L559"><a href="#L559"> 559</a>     rw [readF, rep_apply, hgap]</span>
+<span id="L560"><a href="#L560"> 560</a>     rw [quotOf_ofzidx_add hk hk&#x27; hkk]</span>
+<span id="L561"><a href="#L561"> 561</a>     rfl</span>
+<span id="L562"><a href="#L562"> 562</a>   have hviewB : readB hk c j = rep (k := k) hk&#x27; (readB hk&#x27; c&#x27; (quotOf hk&#x27; j)) := by</span>
+<span id="L563"><a href="#L563"> 563</a>     funext s</span>
+<span id="L564"><a href="#L564"> 564</a>     rw [readB, rev_apply, hviewF]</span>
+<span id="L565"><a href="#L565"> 565</a>     rw [rep_apply, rep_apply]</span>
+<span id="L566"><a href="#L566"> 566</a>     rw [quotOf_prevFin hk hk&#x27; hkk s]</span>
+<span id="L567"><a href="#L567"> 567</a>     rfl</span>
+<span id="L568"><a href="#L568"> 568</a>   have hdec : (induced hk&#x27; hle A).decide (readF hk&#x27; c&#x27; (quotOf hk&#x27; j))</span>
+<span id="L569"><a href="#L569"> 569</a>         (readB hk&#x27; c&#x27; (quotOf hk&#x27; j))</span>
+<span id="L570"><a href="#L570"> 570</a>       = A.decide (rep (k := k) hk&#x27; (readF hk&#x27; c&#x27; (quotOf hk&#x27; j)))</span>
+<span id="L571"><a href="#L571"> 571</a>         (rep (k := k) hk&#x27; (readB hk&#x27; c&#x27; (quotOf hk&#x27; j))) := rfl</span>
+<span id="L572"><a href="#L572"> 572</a>   unfold disp</span>
+<span id="L573"><a href="#L573"> 573</a>   rw [hviewF, hviewB, hdec]</span>
+<span id="L574"><a href="#L574"> 574</a>   cases h : A.decide (rep (k := k) hk&#x27; (readF hk&#x27; c&#x27; (quotOf hk&#x27; j)))</span>
+<span id="L575"><a href="#L575"> 575</a>       (rep (k := k) hk&#x27; (readB hk&#x27; c&#x27; (quotOf hk&#x27; j))) with</span>
+<span id="L576"><a href="#L576"> 576</a>   | stay =&gt; rfl</span>
+<span id="L577"><a href="#L577"> 577</a>   | first =&gt;</span>
+<span id="L578"><a href="#L578"> 578</a>     by_cases hs : rep (k := k) hk&#x27; (readF hk&#x27; c&#x27; (quotOf hk&#x27; j))</span>
+<span id="L579"><a href="#L579"> 579</a>         = rep (k := k) hk&#x27; (readB hk&#x27; c&#x27; (quotOf hk&#x27; j))</span>
+<span id="L580"><a href="#L580"> 580</a>     · have hs&#x27; : readF hk&#x27; c&#x27; (quotOf hk&#x27; j) = readB hk&#x27; c&#x27; (quotOf hk&#x27; j) :=</span>
+<span id="L581"><a href="#L581"> 581</a>         rep_injective hk&#x27; hle hs</span>
+<span id="L582"><a href="#L582"> 582</a>       simp [h, dirOf, hs, hs&#x27;, hsched j]</span>
+<span id="L583"><a href="#L583"> 583</a>     · have hs&#x27; : readF hk&#x27; c&#x27; (quotOf hk&#x27; j) ≠ readB hk&#x27; c&#x27; (quotOf hk&#x27; j) := by</span>
+<span id="L584"><a href="#L584"> 584</a>         intro hh</span>
+<span id="L585"><a href="#L585"> 585</a>         exact hs (congrArg (rep (k := k) hk&#x27;) hh)</span>
+<span id="L586"><a href="#L586"> 586</a>       simp [h, dirOf, hs, hs&#x27;]</span>
+<span id="L587"><a href="#L587"> 587</a>   | second =&gt;</span>
+<span id="L588"><a href="#L588"> 588</a>     by_cases hs : rep (k := k) hk&#x27; (readF hk&#x27; c&#x27; (quotOf hk&#x27; j))</span>
+<span id="L589"><a href="#L589"> 589</a>         = rep (k := k) hk&#x27; (readB hk&#x27; c&#x27; (quotOf hk&#x27; j))</span>
+<span id="L590"><a href="#L590"> 590</a>     · have hs&#x27; : readF hk&#x27; c&#x27; (quotOf hk&#x27; j) = readB hk&#x27; c&#x27; (quotOf hk&#x27; j) :=</span>
+<span id="L591"><a href="#L591"> 591</a>         rep_injective hk&#x27; hle hs</span>
+<span id="L592"><a href="#L592"> 592</a>       simp [h, dirOf, hs, hs&#x27;, hsched j]</span>
+<span id="L593"><a href="#L593"> 593</a>     · have hs&#x27; : readF hk&#x27; c&#x27; (quotOf hk&#x27; j) ≠ readB hk&#x27; c&#x27; (quotOf hk&#x27; j) := by</span>
+<span id="L594"><a href="#L594"> 594</a>         intro hh</span>
+<span id="L595"><a href="#L595"> 595</a>         exact hs (congrArg (rep (k := k) hk&#x27;) hh)</span>
+<span id="L596"><a href="#L596"> 596</a>       simp [h, dirOf, hs, hs&#x27;]</span>
+<span id="L597"><a href="#L597"> 597</a> </span>
+<span id="L598"><a href="#L598"> 598</a> /-! ## One round -/</span>
+<span id="L599"><a href="#L599"> 599</a> </span>
+<span id="L600"><a href="#L600"> 600</a> /-- **The gaps of a lifted configuration after one round.** The gap word of the `n`-ring is still</span>
+<span id="L601"><a href="#L601"> 601</a> the gap word of the `m`-ring read `d` times round. -/</span>
+<span id="L602"><a href="#L602"> 602</a> theorem step_lift_gaps {n k m k&#x27; d : ℕ} (hk : 0 &lt; k) (hk&#x27; : 0 &lt; k&#x27;) (hle : k&#x27; ≤ k)</span>
+<span id="L603"><a href="#L603"> 603</a>     (hkk : k = k&#x27; * d) (hnm : n = m * d) (A : Algo k) (c : Config n k) (c&#x27; : Config m k&#x27;)</span>
+<span id="L604"><a href="#L604"> 604</a>     (hgap : ∀ j, c.gaps j = c&#x27;.gaps (quotOf hk&#x27; j))</span>
+<span id="L605"><a href="#L605"> 605</a>     (sched : Fin k → Bool) (sched&#x27; : Fin k&#x27; → Bool)</span>
+<span id="L606"><a href="#L606"> 606</a>     (hsched : ∀ j, sched j = sched&#x27; (quotOf hk&#x27; j)) (j : Fin k) :</span>
+<span id="L607"><a href="#L607"> 607</a>     (step hk A c sched).gaps j</span>
+<span id="L608"><a href="#L608"> 608</a>       = (step hk&#x27; (induced hk&#x27; hle A) c&#x27; sched&#x27;).gaps (quotOf hk&#x27; j) := by</span>
+<span id="L609"><a href="#L609"> 609</a>   simp only [step]</span>
+<span id="L610"><a href="#L610"> 610</a>   rw [hgap, disp_lift hk hk&#x27; hle hkk hnm A c c&#x27; hgap sched sched&#x27; hsched j,</span>
+<span id="L611"><a href="#L611"> 611</a>     disp_lift hk hk&#x27; hle hkk hnm A c c&#x27; hgap sched sched&#x27; hsched (csucc hk j),</span>
+<span id="L612"><a href="#L612"> 612</a>     quotOf_csucc hk hk&#x27; hkk]</span>
+<span id="L613"><a href="#L613"> 613</a> </span>
+<span id="L614"><a href="#L614"> 614</a> /-- **The positions of a lifted configuration after one round.** The position of every robot of</span>
+<span id="L615"><a href="#L615"> 615</a> the `n`-ring projects onto the position of the corresponding robot of the `m`-ring. -/</span>
+<span id="L616"><a href="#L616"> 616</a> theorem step_lift_nodes {n k m k&#x27; d : ℕ} (hk : 0 &lt; k) (hk&#x27; : 0 &lt; k&#x27;) (hle : k&#x27; ≤ k)</span>
+<span id="L617"><a href="#L617"> 617</a>     (hkk : k = k&#x27; * d) (hnm : n = m * d) (hm : 0 &lt; m) (hmd : m ∣ n) (A : Algo k)</span>
+<span id="L618"><a href="#L618"> 618</a>     (c : Config n k) (c&#x27; : Config m k&#x27;)</span>
+<span id="L619"><a href="#L619"> 619</a>     (hgap : ∀ j, c.gaps j = c&#x27;.gaps (quotOf hk&#x27; j))</span>
+<span id="L620"><a href="#L620"> 620</a>     (hproj : ∀ j, proj hm hmd (c.nodes j) = c&#x27;.nodes (quotOf hk&#x27; j))</span>
+<span id="L621"><a href="#L621"> 621</a>     (sched : Fin k → Bool) (sched&#x27; : Fin k&#x27; → Bool)</span>
+<span id="L622"><a href="#L622"> 622</a>     (hsched : ∀ j, sched j = sched&#x27; (quotOf hk&#x27; j)) (j : Fin k) :</span>
+<span id="L623"><a href="#L623"> 623</a>     proj hm hmd ((step hk A c sched).nodes j)</span>
+<span id="L624"><a href="#L624"> 624</a>       = (step hk&#x27; (induced hk&#x27; hle A) c&#x27; sched&#x27;).nodes (quotOf hk&#x27; j) := by</span>
+<span id="L625"><a href="#L625"> 625</a>   simp only [step]</span>
+<span id="L626"><a href="#L626"> 626</a>   rw [proj_add hm hmd]</span>
+<span id="L627"><a href="#L627"> 627</a>   rw [disp_lift hk hk&#x27; hle hkk hnm A c c&#x27; hgap sched sched&#x27; hsched j]</span>
+<span id="L628"><a href="#L628"> 628</a>   rw [proj_intCast hm hmd]</span>
+<span id="L629"><a href="#L629"> 629</a>   rw [hproj j]</span>
+<span id="L630"><a href="#L630"> 630</a> </span>
+<span id="L631"><a href="#L631"> 631</a> /-! ## The lifted execution -/</span>
+<span id="L632"><a href="#L632"> 632</a> </span>
+<span id="L633"><a href="#L633"> 633</a> /-- The run of the induced algorithm on the `m`-ring. -/</span>
+<span id="L634"><a href="#L634"> 634</a> def quotRun {m k&#x27; : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (A : Algo k&#x27;) (c₀ : Config m k&#x27;)</span>
+<span id="L635"><a href="#L635"> 635</a>     (sched : ℕ → Config m k&#x27; → Fin k&#x27; → Bool) : ℕ → Config m k&#x27; :=</span>
+<span id="L636"><a href="#L636"> 636</a>   fun t =&gt; (Execution.ofRun hk&#x27; A c₀ sched).conf t</span>
+<span id="L637"><a href="#L637"> 637</a> </span>
+<span id="L638"><a href="#L638"> 638</a> /-- **The scheduler of the lifted execution.** The `d` copies of a robot of the `m`-ring are all</span>
+<span id="L639"><a href="#L639"> 639</a> sent in the same direction, so that the lifted configuration stays the lift of the quotient one.</span>
+<span id="L640"><a href="#L640"> 640</a> This is the step &quot;lifting executions&quot; of the report. -/</span>
+<span id="L641"><a href="#L641"> 641</a> def liftSched {k m k&#x27; : ℕ} (hk&#x27; : 0 &lt; k&#x27;) (hle : k&#x27; ≤ k) (A : Algo k) (c₀ : Config m k&#x27;)</span>
+<span id="L642"><a href="#L642"> 642</a>     (sched : ℕ → Config m k&#x27; → Fin k&#x27; → Bool) (t : ℕ) (j : Fin k) : Bool :=</span>
+<span id="L643"><a href="#L643"> 643</a>   sched t (quotRun hk&#x27; (induced hk&#x27; hle A) c₀ sched t) (quotOf hk&#x27; j)</span>
+<span id="L644"><a href="#L644"> 644</a> </span>
+<span id="L645"><a href="#L645"> 645</a> /-- **The lifted execution is the lift of the quotient execution.** Two invariants are preserved</span>
+<span id="L646"><a href="#L646"> 646</a> by every round: the gap word of the `n`-ring is the gap word of the `m`-ring read `d` times</span>
+<span id="L647"><a href="#L647"> 647</a> round, and the position of every robot of the `n`-ring projects onto the position of the</span>
+<span id="L648"><a href="#L648"> 648</a> corresponding robot of the `m`-ring. This is the step &quot;lifting executions&quot; of the report. -/</span>
+<span id="L649"><a href="#L649"> 649</a> theorem run_lift {n k m k&#x27; d : ℕ} (hk : 0 &lt; k) (hk&#x27; : 0 &lt; k&#x27;) (hle : k&#x27; ≤ k) (hkk : k = k&#x27; * d)</span>
+<span id="L650"><a href="#L650"> 650</a>     (hnm : n = m * d) (hm : 0 &lt; m) (A : Algo k) (c₀ : Config m k&#x27;)</span>
+<span id="L651"><a href="#L651"> 651</a>     (sched : ℕ → Config m k&#x27; → Fin k&#x27; → Bool) (t : ℕ) :</span>
+<span id="L652"><a href="#L652"> 652</a>     (∀ j, (run hk A (lift hk&#x27; hkk hnm c₀) (fun t _ j =&gt; liftSched hk&#x27; hle A c₀ sched t j) t).gaps j</span>
+<span id="L653"><a href="#L653"> 653</a>       = (quotRun hk&#x27; (induced hk&#x27; hle A) c₀ sched t).gaps (quotOf hk&#x27; j))</span>
+<span id="L654"><a href="#L654"> 654</a>     ∧ (∀ j, proj hm (by rw [hnm]; exact dvd_mul_right m d)</span>
+<span id="L655"><a href="#L655"> 655</a>         ((run hk A (lift hk&#x27; hkk hnm c₀) (fun t _ j =&gt; liftSched hk&#x27; hle A c₀ sched t j) t).nodes j)</span>
+<span id="L656"><a href="#L656"> 656</a>       = (quotRun hk&#x27; (induced hk&#x27; hle A) c₀ sched t).nodes (quotOf hk&#x27; j)) := by</span>
+<span id="L657"><a href="#L657"> 657</a>   induction t with</span>
+<span id="L658"><a href="#L658"> 658</a>   | zero =&gt;</span>
+<span id="L659"><a href="#L659"> 659</a>     refine ⟨?_, ?_⟩</span>
+<span id="L660"><a href="#L660"> 660</a>     · intro j</span>
+<span id="L661"><a href="#L661"> 661</a>       simp only [run, quotRun, Execution.ofRun_conf]</span>
+<span id="L662"><a href="#L662"> 662</a>       exact lift_gaps hk&#x27; hkk hnm c₀ j</span>
+<span id="L663"><a href="#L663"> 663</a>     · intro j</span>
+<span id="L664"><a href="#L664"> 664</a>       simp only [run, quotRun, Execution.ofRun_conf]</span>
+<span id="L665"><a href="#L665"> 665</a>       exact proj_lift_nodes hk&#x27; (pos_d hk&#x27; hkk hk) hkk hnm hm c₀ j</span>
+<span id="L666"><a href="#L666"> 666</a>   | succ t ih =&gt;</span>
+<span id="L667"><a href="#L667"> 667</a>     rcases ih with ⟨hg, hp⟩</span>
+<span id="L668"><a href="#L668"> 668</a>     refine ⟨?_, ?_⟩</span>
+<span id="L669"><a href="#L669"> 669</a>     · intro j</span>
+<span id="L670"><a href="#L670"> 670</a>       have hbig : run hk A (lift hk&#x27; hkk hnm c₀) (fun t _ j =&gt; liftSched hk&#x27; hle A c₀ sched t j) (t + 1)</span>
+<span id="L671"><a href="#L671"> 671</a>           = step hk A (run hk A (lift hk&#x27; hkk hnm c₀) (fun t _ j =&gt; liftSched hk&#x27; hle A c₀ sched t j) t)</span>
+<span id="L672"><a href="#L672"> 672</a>             (fun j =&gt; liftSched hk&#x27; hle A c₀ sched t j) := by</span>
+<span id="L673"><a href="#L673"> 673</a>         simp only [run]</span>
+<span id="L674"><a href="#L674"> 674</a>       have hquot : quotRun hk&#x27; (induced hk&#x27; hle A) c₀ sched (t + 1)</span>
+<span id="L675"><a href="#L675"> 675</a>           = step hk&#x27; (induced hk&#x27; hle A) (quotRun hk&#x27; (induced hk&#x27; hle A) c₀ sched t)</span>
+<span id="L676"><a href="#L676"> 676</a>             (fun i =&gt; sched t (quotRun hk&#x27; (induced hk&#x27; hle A) c₀ sched t) i) := by</span>
+<span id="L677"><a href="#L677"> 677</a>         simp only [quotRun, Execution.ofRun_conf, run]</span>
+<span id="L678"><a href="#L678"> 678</a>       rw [hbig, hquot]</span>
+<span id="L679"><a href="#L679"> 679</a>       exact step_lift_gaps hk hk&#x27; hle hkk hnm A</span>
+<span id="L680"><a href="#L680"> 680</a>         (run hk A (lift hk&#x27; hkk hnm c₀) (fun t _ j =&gt; liftSched hk&#x27; hle A c₀ sched t j) t)</span>
+<span id="L681"><a href="#L681"> 681</a>         (quotRun hk&#x27; (induced hk&#x27; hle A) c₀ sched t) hg</span>
+<span id="L682"><a href="#L682"> 682</a>         (fun j =&gt; liftSched hk&#x27; hle A c₀ sched t j)</span>
+<span id="L683"><a href="#L683"> 683</a>         (fun i =&gt; sched t (quotRun hk&#x27; (induced hk&#x27; hle A) c₀ sched t) i) (fun _ =&gt; rfl) j</span>
+<span id="L684"><a href="#L684"> 684</a>     · intro j</span>
+<span id="L685"><a href="#L685"> 685</a>       have hbig : run hk A (lift hk&#x27; hkk hnm c₀) (fun t _ j =&gt; liftSched hk&#x27; hle A c₀ sched t j) (t + 1)</span>
+<span id="L686"><a href="#L686"> 686</a>           = step hk A (run hk A (lift hk&#x27; hkk hnm c₀) (fun t _ j =&gt; liftSched hk&#x27; hle A c₀ sched t j) t)</span>
+<span id="L687"><a href="#L687"> 687</a>             (fun j =&gt; liftSched hk&#x27; hle A c₀ sched t j) := by</span>
+<span id="L688"><a href="#L688"> 688</a>         simp only [run]</span>
+<span id="L689"><a href="#L689"> 689</a>       have hquot : quotRun hk&#x27; (induced hk&#x27; hle A) c₀ sched (t + 1)</span>
+<span id="L690"><a href="#L690"> 690</a>           = step hk&#x27; (induced hk&#x27; hle A) (quotRun hk&#x27; (induced hk&#x27; hle A) c₀ sched t)</span>
+<span id="L691"><a href="#L691"> 691</a>             (fun i =&gt; sched t (quotRun hk&#x27; (induced hk&#x27; hle A) c₀ sched t) i) := by</span>
+<span id="L692"><a href="#L692"> 692</a>         simp only [quotRun, Execution.ofRun_conf, run]</span>
+<span id="L693"><a href="#L693"> 693</a>       rw [hbig, hquot]</span>
+<span id="L694"><a href="#L694"> 694</a>       exact step_lift_nodes hk hk&#x27; hle hkk hnm hm (by rw [hnm]; exact dvd_mul_right m d) A</span>
+<span id="L695"><a href="#L695"> 695</a>         (run hk A (lift hk&#x27; hkk hnm c₀) (fun t _ j =&gt; liftSched hk&#x27; hle A c₀ sched t j) t)</span>
+<span id="L696"><a href="#L696"> 696</a>         (quotRun hk&#x27; (induced hk&#x27; hle A) c₀ sched t) hg hp</span>
+<span id="L697"><a href="#L697"> 697</a>         (fun j =&gt; liftSched hk&#x27; hle A c₀ sched t j)</span>
+<span id="L698"><a href="#L698"> 698</a>         (fun i =&gt; sched t (quotRun hk&#x27; (induced hk&#x27; hle A) c₀ sched t) i) (fun _ =&gt; rfl) j</span>
+<span id="L699"><a href="#L699"> 699</a> </span>
+<span id="L700"><a href="#L700"> 700</a> /-- **The exploration of the `n`-ring implies the exploration of the `m`-ring.** A node of the</span>
+<span id="L701"><a href="#L701"> 701</a> `m`-ring is visited by a robot of the `m`-ring as soon as the corresponding node of the `n`-ring</span>
+<span id="L702"><a href="#L702"> 702</a> is visited by the corresponding robot of the `n`-ring. This is one direction of the step</span>
+<span id="L703"><a href="#L703"> 703</a> &quot;conclusion&quot; of the report (which states an &quot;iff&quot;); the converse is not formalised. -/</span>
+<span id="L704"><a href="#L704"> 704</a> theorem explores_lift {n k m k&#x27; d : ℕ} (hk : 0 &lt; k) (hk&#x27; : 0 &lt; k&#x27;) (hle : k&#x27; ≤ k)</span>
+<span id="L705"><a href="#L705"> 705</a>     (hkk : k = k&#x27; * d) (hnm : n = m * d) (hm : 0 &lt; m) (A : Algo k) (c₀ : Config m k&#x27;)</span>
+<span id="L706"><a href="#L706"> 706</a>     (sched : ℕ → Config m k&#x27; → Fin k&#x27; → Bool)</span>
+<span id="L707"><a href="#L707"> 707</a>     (hexp : ExploresPerpetually (Execution.ofRun hk A (lift hk&#x27; hkk hnm c₀)</span>
+<span id="L708"><a href="#L708"> 708</a>       (fun t _ j =&gt; liftSched hk&#x27; hle A c₀ sched t j))) :</span>
+<span id="L709"><a href="#L709"> 709</a>     ExploresPerpetually (Execution.ofRun hk&#x27; (induced hk&#x27; hle A) c₀ sched) := by</span>
+<span id="L710"><a href="#L710"> 710</a>   letI : NeZero m := NeZero.of_pos hm</span>
+<span id="L711"><a href="#L711"> 711</a>   have hd : 0 &lt; d := pos_d hk&#x27; hkk hk</span>
+<span id="L712"><a href="#L712"> 712</a>   have hmd : m ∣ n := by rw [hnm]; exact dvd_mul_right m d</span>
+<span id="L713"><a href="#L713"> 713</a>   have hn : 0 &lt; n := pos_n hm hd hnm</span>
+<span id="L714"><a href="#L714"> 714</a>   intro y t i</span>
+<span id="L715"><a href="#L715"> 715</a>   have hjv : (i.val : ℕ) &lt; k := by omega</span>
+<span id="L716"><a href="#L716"> 716</a>   have hquotj : quotOf hk&#x27; ⟨i.val, hjv⟩ = i := by</span>
+<span id="L717"><a href="#L717"> 717</a>     apply Fin.ext</span>
+<span id="L718"><a href="#L718"> 718</a>     simp only [quotOf]</span>
+<span id="L719"><a href="#L719"> 719</a>     rw [Nat.mod_eq_of_lt i.isLt]</span>
+<span id="L720"><a href="#L720"> 720</a>   obtain ⟨t&#x27;, ht&#x27;, hnode⟩ :=</span>
+<span id="L721"><a href="#L721"> 721</a>     hexp ((y.val : ℕ) : ZMod n) t ⟨i.val, hjv⟩</span>
+<span id="L722"><a href="#L722"> 722</a>   rw [Execution.ofRun_conf] at hnode</span>
+<span id="L723"><a href="#L723"> 723</a>   have hrun := run_lift hk hk&#x27; hle hkk hnm hm A c₀ sched t&#x27;</span>
+<span id="L724"><a href="#L724"> 724</a>   have hproj : proj hm hmd</span>
+<span id="L725"><a href="#L725"> 725</a>       ((run hk A (lift hk&#x27; hkk hnm c₀) (fun t _ j =&gt; liftSched hk&#x27; hle A c₀ sched t j) t&#x27;).nodes</span>
+<span id="L726"><a href="#L726"> 726</a>         ⟨i.val, hjv⟩)</span>
+<span id="L727"><a href="#L727"> 727</a>       = (quotRun hk&#x27; (induced hk&#x27; hle A) c₀ sched t&#x27;).nodes i := by</span>
+<span id="L728"><a href="#L728"> 728</a>     rw [hrun.2 ⟨i.val, hjv⟩, hquotj]</span>
+<span id="L729"><a href="#L729"> 729</a>   have hx : proj hm hmd ((y.val : ℕ) : ZMod n) = y := by</span>
+<span id="L730"><a href="#L730"> 730</a>     rw [proj_natCast hn hm hmd]</span>
+<span id="L731"><a href="#L731"> 731</a>     apply ZMod.val_injective</span>
+<span id="L732"><a href="#L732"> 732</a>     rw [ZMod.val_natCast]</span>
+<span id="L733"><a href="#L733"> 733</a>     exact Nat.mod_eq_of_lt (ZMod.val_lt y)</span>
+<span id="L734"><a href="#L734"> 734</a>   refine ⟨t&#x27;, ht&#x27;, ?_⟩</span>
+<span id="L735"><a href="#L735"> 735</a>   have h2 : proj hm hmd</span>
+<span id="L736"><a href="#L736"> 736</a>       ((run hk A (lift hk&#x27; hkk hnm c₀) (fun t _ j =&gt; liftSched hk&#x27; hle A c₀ sched t j) t&#x27;).nodes</span>
+<span id="L737"><a href="#L737"> 737</a>         ⟨i.val, hjv⟩)</span>
+<span id="L738"><a href="#L738"> 738</a>       = y := by</span>
+<span id="L739"><a href="#L739"> 739</a>     rw [hnode]</span>
+<span id="L740"><a href="#L740"> 740</a>     exact hx</span>
+<span id="L741"><a href="#L741"> 741</a>   exact hproj.symm.trans h2</span>
+<span id="L742"><a href="#L742"> 742</a> </span>
+<span id="L743"><a href="#L743"> 743</a> /-! ## The quotient lemma -/</span>
+<span id="L744"><a href="#L744"> 744</a> </span>
+<span id="L745"><a href="#L745"> 745</a> /-- **The quotient lemma (the exploration part of Lemma Q of the report).** If no algorithm lets `k/d` robots explore</span>
+<span id="L746"><a href="#L746"> 746</a> the `(n/d)`-ring (from any start, and whatever the adversary does), then no algorithm lets `k`</span>
+<span id="L747"><a href="#L747"> 747</a> robots explore the `n`-ring (from any start, and whatever the adversary does).</span>
+<span id="L748"><a href="#L748"> 748</a> </span>
+<span id="L749"><a href="#L749"> 749</a> The hypothesis is the negation of the existence of an algorithm that explores the quotient ring</span>
+<span id="L750"><a href="#L750"> 750</a> from every start; the conclusion is the negation of the existence of an algorithm that explores</span>
+<span id="L751"><a href="#L751"> 751</a> the `n`-ring from every start. Exploration here is `ExploresPerpetually` only (every robot</span>
+<span id="L752"><a href="#L752"> 752</a> visits every node infinitely often), in the library&#x27;s full-visibility FSYNC model; the exclusivity</span>
+<span id="L753"><a href="#L753"> 753</a> part of the goal is not transferred (see the module docstring, &quot;What is formalised, and what is</span>
+<span id="L754"><a href="#L754"> 754</a> not&quot;). This is therefore not Lemma Q of the report as stated there (terminating exploration with</span>
+<span id="L755"><a href="#L755"> 755</a> towers under SSYNC), but the exploration part of the goal in the model of the library. -/</span>
+<span id="L756"><a href="#L756"> 756</a> theorem quotient_lemma {n k m k&#x27; d : ℕ} (hk : 0 &lt; k) (hk&#x27; : 0 &lt; k&#x27;) (hle : k&#x27; ≤ k)</span>
+<span id="L757"><a href="#L757"> 757</a>     (hkk : k = k&#x27; * d) (hnm : n = m * d) (hm : 0 &lt; m) (A : Algo k)</span>
+<span id="L758"><a href="#L758"> 758</a>     (hquot : ∀ A&#x27; : Algo k&#x27;, ∃ c₀ : Config m k&#x27;, ∃ sched : ℕ → Config m k&#x27; → Fin k&#x27; → Bool,</span>
+<span id="L759"><a href="#L759"> 759</a>         ¬ ExploresPerpetually (Execution.ofRun hk&#x27; A&#x27; c₀ sched)) :</span>
+<span id="L760"><a href="#L760"> 760</a>     ∃ c₀ : Config n k, ∃ sched : ℕ → Config n k → Fin k → Bool,</span>
+<span id="L761"><a href="#L761"> 761</a>         ¬ ExploresPerpetually (Execution.ofRun hk A c₀ sched) := by</span>
+<span id="L762"><a href="#L762"> 762</a>   obtain ⟨c₀&#x27;, sched&#x27;, hbad⟩ := hquot (induced hk&#x27; hle A)</span>
+<span id="L763"><a href="#L763"> 763</a>   refine ⟨lift hk&#x27; hkk hnm c₀&#x27;, fun t _ j =&gt; liftSched hk&#x27; hle A c₀&#x27; sched&#x27; t j, ?_⟩</span>
+<span id="L764"><a href="#L764"> 764</a>   intro hexp</span>
+<span id="L765"><a href="#L765"> 765</a>   exact hbad (explores_lift hk hk&#x27; hle hkk hnm hm A c₀&#x27; sched&#x27; hexp)</span>
+<span id="L766"><a href="#L766"> 766</a> </span>
+<span id="L767"><a href="#L767"> 767</a> /-- **The quotient lemma, contraposed.** If some algorithm lets `k` robots explore the `n`-ring</span>
+<span id="L768"><a href="#L768"> 768</a> from every start, then some algorithm lets `k/d` robots explore the `(n/d)`-ring from every start.</span>
+<span id="L769"><a href="#L769"> 769</a> This is the form in which the report uses the lemma; as for `quotient_lemma`, exploration is</span>
+<span id="L770"><a href="#L770"> 770</a> `ExploresPerpetually` only (the exclusivity part of the goal is not transferred), in the library&#x27;s</span>
+<span id="L771"><a href="#L771"> 771</a> full-visibility FSYNC model, so it is not Lemma Q of the report as stated there. -/</span>
+<span id="L772"><a href="#L772"> 772</a> theorem quotient_lemma&#x27; {n k m k&#x27; d : ℕ} (hk : 0 &lt; k) (hk&#x27; : 0 &lt; k&#x27;) (hle : k&#x27; ≤ k)</span>
+<span id="L773"><a href="#L773"> 773</a>     (hkk : k = k&#x27; * d) (hnm : n = m * d) (hm : 0 &lt; m)</span>
+<span id="L774"><a href="#L774"> 774</a>     (h : ∃ A : Algo k, ∀ c₀ : Config n k, ∀ sched : ℕ → Config n k → Fin k → Bool,</span>
+<span id="L775"><a href="#L775"> 775</a>         ExploresPerpetually (Execution.ofRun hk A c₀ sched)) :</span>
+<span id="L776"><a href="#L776"> 776</a>     ∃ A&#x27; : Algo k&#x27;, ∀ c₀ : Config m k&#x27;, ∀ sched : ℕ → Config m k&#x27; → Fin k&#x27; → Bool,</span>
+<span id="L777"><a href="#L777"> 777</a>         ExploresPerpetually (Execution.ofRun hk&#x27; A&#x27; c₀ sched) := by</span>
+<span id="L778"><a href="#L778"> 778</a>   obtain ⟨A, hA⟩ := h</span>
+<span id="L779"><a href="#L779"> 779</a>   refine ⟨induced hk&#x27; hle A, ?_⟩</span>
+<span id="L780"><a href="#L780"> 780</a>   intro c₀&#x27; sched&#x27;</span>
+<span id="L781"><a href="#L781"> 781</a>   exact explores_lift hk hk&#x27; hle hkk hnm hm A c₀&#x27; sched&#x27; (hA (lift hk&#x27; hkk hnm c₀&#x27;)</span>
+<span id="L782"><a href="#L782"> 782</a>     (fun t _ j =&gt; liftSched hk&#x27; hle A c₀&#x27; sched&#x27; t j))</span>
+<span id="L783"><a href="#L783"> 783</a> </span>
+<span id="L784"><a href="#L784"> 784</a> /-! ## The consequence for the evenly spaced start -/</span>
+<span id="L785"><a href="#L785"> 785</a> </span>
+<span id="L786"><a href="#L786"> 786</a> /-- **The evenly spaced execution does not explore the ring.** This is the part of</span>
+<span id="L787"><a href="#L787"> 787</a> `RingExclusiveLowerBounds.no_perpetual_exploration_evenlySpaced` that concerns the exploration:</span>
+<span id="L788"><a href="#L788"> 788</a> the library&#x27;s statement is about *exclusive* exploration, and the exclusivity of the execution is</span>
+<span id="L789"><a href="#L789"> 789</a> not needed here. The adversary sends all the robots clockwise in the even rounds and</span>
+<span id="L790"><a href="#L790"> 790</a> counterclockwise in the odd ones, so every robot oscillates between two nodes, and no node but</span>
+<span id="L791"><a href="#L791"> 791</a> those two is ever visited. -/</span>
+<span id="L792"><a href="#L792"> 792</a> theorem no_exploration_evenlySpaced {n k : ℕ} (hk : 0 &lt; k) (hn : 3 ≤ n) (hdiv : k ∣ n)</span>
+<span id="L793"><a href="#L793"> 793</a>     (hlt : k &lt; n) (A : Algo k) :</span>
+<span id="L794"><a href="#L794"> 794</a>     ¬ ExploresPerpetually</span>
+<span id="L795"><a href="#L795"> 795</a>         (Execution.ofRun hk A (evenlySpaced n k hk (n / k) (Nat.mul_div_cancel&#x27; hdiv)) evenSched) := by</span>
+<span id="L796"><a href="#L796"> 796</a>   have hm : k * (n / k) = n := Nat.mul_div_cancel&#x27; hdiv</span>
+<span id="L797"><a href="#L797"> 797</a>   set m := n / k with hmdef</span>
+<span id="L798"><a href="#L798"> 798</a>   have hm&#x27; : k * m = n := by rw [hmdef]; exact hm</span>
+<span id="L799"><a href="#L799"> 799</a>   set c₀ : Config n k := evenlySpaced n k hk m hm&#x27; with hc₀</span>
+<span id="L800"><a href="#L800"> 800</a>   by_cases hstay : evenAct hk m hm&#x27; A = .stay</span>
+<span id="L801"><a href="#L801"> 801</a>   · -- the robots never move</span>
+<span id="L802"><a href="#L802"> 802</a>     intro hexp</span>
+<span id="L803"><a href="#L803"> 803</a>     have hnodes : ∀ t, (run hk A c₀ evenSched t).nodes (robot0 hk) = 0 := by</span>
+<span id="L804"><a href="#L804"> 804</a>       intro t</span>
+<span id="L805"><a href="#L805"> 805</a>       have h1 := (run_stay hk m hm&#x27; A hstay t).1 (robot0 hk)</span>
+<span id="L806"><a href="#L806"> 806</a>       rw [← hc₀] at h1</span>
+<span id="L807"><a href="#L807"> 807</a>       norm_num [robot0] at h1</span>
+<span id="L808"><a href="#L808"> 808</a>       exact h1</span>
+<span id="L809"><a href="#L809"> 809</a>     obtain ⟨hx0, hx1⟩ := zmod_two_ne hn</span>
+<span id="L810"><a href="#L810"> 810</a>     obtain ⟨t&#x27;, ht&#x27;, hnode⟩ := hexp ((2 : ℕ) : ZMod n) 0 (robot0 hk)</span>
+<span id="L811"><a href="#L811"> 811</a>     rw [Execution.ofRun_conf] at hnode</span>
+<span id="L812"><a href="#L812"> 812</a>     rw [hnodes t&#x27;] at hnode</span>
+<span id="L813"><a href="#L813"> 813</a>     exact hx0 hnode.symm</span>
+<span id="L814"><a href="#L814"> 814</a>   · -- the robots oscillate between two nodes</span>
+<span id="L815"><a href="#L815"> 815</a>     intro hexp</span>
+<span id="L816"><a href="#L816"> 816</a>     have hnodes : ∀ t, (run hk A c₀ evenSched t).nodes (robot0 hk) = 0</span>
+<span id="L817"><a href="#L817"> 817</a>         ∨ (run hk A c₀ evenSched t).nodes (robot0 hk) = 1 := by</span>
+<span id="L818"><a href="#L818"> 818</a>       intro t</span>
+<span id="L819"><a href="#L819"> 819</a>       have h1 := (run_move hk m hm&#x27; A hstay t).1 (robot0 hk)</span>
+<span id="L820"><a href="#L820"> 820</a>       rw [← hc₀] at h1</span>
+<span id="L821"><a href="#L821"> 821</a>       norm_num [robot0] at h1</span>
+<span id="L822"><a href="#L822"> 822</a>       rcases evenShift_range t with h2 | h2</span>
+<span id="L823"><a href="#L823"> 823</a>       · left</span>
+<span id="L824"><a href="#L824"> 824</a>         rw [h2] at h1</span>
+<span id="L825"><a href="#L825"> 825</a>         norm_num at h1</span>
+<span id="L826"><a href="#L826"> 826</a>         exact h1</span>
+<span id="L827"><a href="#L827"> 827</a>       · right</span>
+<span id="L828"><a href="#L828"> 828</a>         rw [h2] at h1</span>
+<span id="L829"><a href="#L829"> 829</a>         norm_num at h1</span>
+<span id="L830"><a href="#L830"> 830</a>         exact h1</span>
+<span id="L831"><a href="#L831"> 831</a>     obtain ⟨hx0, hx1⟩ := zmod_two_ne hn</span>
+<span id="L832"><a href="#L832"> 832</a>     obtain ⟨t&#x27;, ht&#x27;, hnode⟩ := hexp ((2 : ℕ) : ZMod n) 0 (robot0 hk)</span>
+<span id="L833"><a href="#L833"> 833</a>     rw [Execution.ofRun_conf] at hnode</span>
+<span id="L834"><a href="#L834"> 834</a>     rcases hnodes t&#x27; with h2 | h2</span>
+<span id="L835"><a href="#L835"> 835</a>     · exact hx0 ((h2.symm.trans hnode).symm)</span>
+<span id="L836"><a href="#L836"> 836</a>     · exact hx1 ((h2.symm.trans hnode).symm)</span>
+<span id="L837"><a href="#L837"> 837</a> </span>
+<span id="L838"><a href="#L838"> 838</a> /-- **The quotient lemma, applied to the evenly spaced start.** If `k&#x27;` divides `n/d` and</span>
+<span id="L839"><a href="#L839"> 839</a> `k&#x27; &lt; n/d`, then the `(n/d)`-ring cannot be explored by `k&#x27;` robots (the evenly spaced start is a</span>
+<span id="L840"><a href="#L840"> 840</a> counterexample, by `no_exploration_evenlySpaced`), and therefore the `n`-ring cannot be explored</span>
+<span id="L841"><a href="#L841"> 841</a> by `k` robots. This is `quotient_lemma` applied to that one start; it is not the corollary</span>
+<span id="L842"><a href="#L842"> 842</a> `gcd(n, k) ≥ k/3` of the report, which is not formalised. -/</span>
+<span id="L843"><a href="#L843"> 843</a> theorem no_exploration_quotient {n k m k&#x27; d : ℕ} (hk : 0 &lt; k) (hk&#x27; : 0 &lt; k&#x27;) (hle : k&#x27; ≤ k)</span>
+<span id="L844"><a href="#L844"> 844</a>     (hkk : k = k&#x27; * d) (hnm : n = m * d) (hm : 0 &lt; m) (A : Algo k)</span>
+<span id="L845"><a href="#L845"> 845</a>     (hdiv : k&#x27; ∣ m) (hlt : k&#x27; &lt; m) (hn : 3 ≤ m) :</span>
+<span id="L846"><a href="#L846"> 846</a>     ∃ c₀ : Config n k, ∃ sched : ℕ → Config n k → Fin k → Bool,</span>
+<span id="L847"><a href="#L847"> 847</a>         ¬ ExploresPerpetually (Execution.ofRun hk A c₀ sched) := by</span>
+<span id="L848"><a href="#L848"> 848</a>   have hquot : ∀ A&#x27; : Algo k&#x27;, ∃ c₀ : Config m k&#x27;, ∃ sched : ℕ → Config m k&#x27; → Fin k&#x27; → Bool,</span>
+<span id="L849"><a href="#L849"> 849</a>       ¬ ExploresPerpetually (Execution.ofRun hk&#x27; A&#x27; c₀ sched) := by</span>
+<span id="L850"><a href="#L850"> 850</a>     intro A&#x27;</span>
+<span id="L851"><a href="#L851"> 851</a>     refine ⟨evenlySpaced m k&#x27; hk&#x27; (m / k&#x27;) (Nat.mul_div_cancel&#x27; hdiv), evenSched, ?_⟩</span>
+<span id="L852"><a href="#L852"> 852</a>     exact no_exploration_evenlySpaced hk&#x27; hn hdiv hlt A&#x27;</span>
+<span id="L853"><a href="#L853"> 853</a>   exact quotient_lemma hk hk&#x27; hle hkk hnm hm A hquot</span>
+<span id="L854"><a href="#L854"> 854</a> </span>
+<span id="L855"><a href="#L855"> 855</a> end MobilityMatters.Theorems.RingExclusiveMultiple10</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

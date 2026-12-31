@@ -1,0 +1,298 @@
+{
+ "hash": "782cb01ee1e3c392b94d0817cb3d851a0819a0e2c966cb9a8ef85dfae33ab2ea",
+ "messages": [
+  {
+   "caption": "",
+   "data": "Assemble.Matter.Space.nodes : Assemble.Matter.Space → Set (ℤ × ℤ × ℤ)",
+   "endPos": {
+    "column": 6,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 16
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Assemble.Matter.Space.nodes : Assemble.Matter.Space → Set (ℤ × ℤ × ℤ) :=\nfun s =>\n  match s with\n  | Assemble.Matter.Space.threeD => {x | Problems.FCCNode x}\n  | Assemble.Matter.Space.twoD => {x | ∃ x_1, Problems.triToFCC x_1 = x}",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "Specs.FormsShape : (ℕ → Set Matter.Node) → Set Matter.Node → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.FormsShape : (ℕ → Set Matter.Node) → Set Matter.Node → Prop :=\nfun S F => ∃ T, Specs.IsTranslateOf (S T) F ∧ ∀ t ≥ T, S t = S T",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"hybrid-shape-formation/space/3d\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"hybrid-shape-formation\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"space\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Problems.triToFCC_adj' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "endPos": {
+    "column": 6,
+    "line": 33
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 33
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Problems.triToFCC_node' depends on axioms: [propext]",
+   "endPos": {
+    "column": 6,
+    "line": 34
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 34
+   },
+   "severity": "information"
+  }
+ ],
+ "seconds": 0.7,
+ "exit": 0,
+ "wrong_messages": [
+  {
+   "caption": "",
+   "data": "Unknown constant `MobilityMatters.Assemble.Matter.Space.nodesX`",
+   "endPos": {
+    "column": 36,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "lean.unknownIdentifier._namedError",
+   "pos": {
+    "column": 8,
+    "line": 16
+   },
+   "severity": "error"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Assemble.Matter.Space.nodes : Assemble.Matter.Space → Set (ℤ × ℤ × ℤ) :=\nfun s =>\n  match s with\n  | Assemble.Matter.Space.threeD => {x | Problems.FCCNode x}\n  | Assemble.Matter.Space.twoD => {x | ∃ x_1, Problems.triToFCC x_1 = x}",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "Specs.FormsShape : (ℕ → Set Matter.Node) → Set Matter.Node → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.FormsShape : (ℕ → Set Matter.Node) → Set Matter.Node → Prop :=\nfun S F => ∃ T, Specs.IsTranslateOf (S T) F ∧ ∀ t ≥ T, S t = S T",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"hybrid-shape-formation/space/3d\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"hybrid-shape-formation\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"space\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Problems.triToFCC_adj' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "endPos": {
+    "column": 6,
+    "line": 33
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 33
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Problems.triToFCC_node' depends on axioms: [propext]",
+   "endPos": {
+    "column": 6,
+    "line": 34
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 34
+   },
+   "severity": "information"
+  }
+ ],
+ "wrong_exit": 1
+}

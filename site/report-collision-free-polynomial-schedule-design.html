@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W9: polynomial universal schedules for labelled collision-free exploration · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-working-notes">Working notes</a><span aria-hidden="true">›</span><span>W9: polynomial universal schedules for labelled collision-free exploration</span></nav>
+<header class="rep-head">
+<h1>W9: polynomial universal schedules for labelled collision-free exploration</h1>
+<div class="row">
+<span class="badge ">Working note</span>
+<span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/collision-free-polynomial-schedule-design.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">7 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#1-the-model-and-quantifier-order">1. The model and quantifier order</a><a href="#2-literature-and-existing-library-audit">2. Literature and existing library audit</a><a href="#3-method-finite-rational-hitting-bounds-and-counting">3. Method: finite rational hitting bounds and counting</a><a href="#4-lean-implementation-plan-and-operational-result">4. Lean implementation plan and operational result</a><a href="#5-computer-checks-performed">5. Computer checks performed</a><a href="#6-caveats-and-failure-modes">6. Caveats and failure modes</a><a href="#7-what-remains">7. What remains</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Design pass, 6 November 2026. Target: row 8, <code>Claims.collision_free_exploration.obligation_Czyzowicz2017Collisionfree_labelled_0</code>.</p><p><b>Verdict.</b> Classical existence is acceptable, but the agents do <b>not</b> get <code>n</code> in this row. Choose one finite word for each <i>phase bound</i> <code>L</code>, independently of the instance, and feed the resulting single family to <code>Flow.flowAlg</code>. A finite counting proof for words over <code>2L</code> involutive instructions suffices. An explicit sufficient forward length is</p><div class="math">\[
+ B(L)=4L^3,\qquad
+ r(L)=(2L^2+2)\operatorname{clog}_2 L+1,\qquad
+ T(L)=B(L)r(L)\quad(L\ge2).
+\]</div><p>Set the schedules at <code>L = 0, 1</code> to the empty list. Then <code>length (σ L) ≤ 16 * L^5 * Nat.clog 2 L</code>, and the existing phase algorithm would have time at most <code>2240 * n^5 * Nat.log2 n + 1</code> for <code>n ≥ 2</code>.</p><p><b>Formal status.</b> This is a design and a mathematical derivation, not a formalisation of the hitting estimate or a proof of row 8. Only the two finite union-bound lemmas in the new <code>MobilityMatters/Survey/CollisionFreeExploration/PolynomialCover.lean</code> are proved and built. The full implementation is <b>L</b>, approximately 800–1,400 additional Lean lines. The usual route through general random-walk expectations would need a new library; the proposed finite rational proof avoids that dependency, but still has substantial graph/counting work. Implementation beyond the small counting lemmas is deferred at this design checkpoint.</p><section id="1-the-model-and-quantifier-order"><header><h2>1. The model and quantifier order</h2></header><div class="prose"><h3>What the generated row actually asks</h3><p><code>Formalization/Claims.lean</code> defines the target as</p><pre><code class="language-lean">ClaimT M Bound.finite Bound.finite Bound.finite
+  (Bound.bigO (fun w =&gt; M.size w ^ 5 * Nat.log2 (M.size w)))</code></pre><p><code>ClaimT</code> in <code>Formalization/TeamFromInstance.lean</code> chooses <b>one</b> algorithm before quantifying over its covered instances. The finite team slot covers all admitted instances; the collision-free assembler uses the default admission predicate <code>True</code>. The constant in the <code>bigO</code> time bound must also be uniform. For this row, <code>axes_labelled.knowledge = .none</code>, so <code>know ...</code> contains neither a bound on <code>n</code> nor a map. In particular, choosing a different algorithm after seeing the hidden graph, or after seeing its size, would not prove the row.</p><p>The permitted order is instead</p><div class="math">\[
+ (\forall L,\ \exists w_L,\ \forall\text{ transition systems of size }L,
+       \ w_L\text{ covers each component})
+ \Longrightarrow
+ \exists\sigma,\ \forall\text{ well-formed instances},\
+       \mathrm{Solves}(\mathrm{flowAlg}\ \sigma).
+\]</div><p>Classical choice assembles all the <code>w_L</code> into one function. <code>Flow.flowAct</code> uses its history length to determine a phase <code>j</code> and the bound <code>L = 2^j</code>. It ignores <code>Know</code>. Thus it can use <code>σ L</code> without learning <code>n</code>. Choice must precede the world quantifier, and the word at <code>L</code> must work simultaneously for all relevant graphs and starts, including <b>components</b> of the graph induced by the labels at most <code>L</code>.</p><p><code>CFAlgo.act : Know → List View → CFAction</code> has no computability restriction. A <code>noncomputable def</code> defined using choice is therefore a legitimate witness of this Lean statement. This is also consistent with the source's computation model: local computation and memory are unbounded and the time measure counts rounds, rather than the computation used to find a universal word. For an effective presentation, the finite property below is decidable, so a common finite enumeration can find its first satisfying word. No bound on that precomputation, or executable extraction from <code>Classical.choose</code>, is claimed.</p><h3>Operational assumptions and the interface to preserve</h3><p>The assembler has simple connected undirected port graphs, labels exactly <code>v.val + 1</code> for <code>v : Fin g.n</code>, distinct agent starts, and a simultaneous start. There are <code>2 ≤ k ≤ n</code> agents. An agent knows the current and neighbouring labels, has no vision of other agents, and has no pebbles. Every agent must visit every node, return to its own start, and stop; node collisions are forbidden at every round boundary. Opposite traversals of an edge are allowed.</p><p>Relevant existing definitions, with namespace <code>Flow</code>:</p><pre><code class="language-lean">abbrev Instr := ℕ → ℕ
+def Invol (f : Instr) : Prop := ∀ a, f a ≠ 0 → f (f a) = a
+abbrev Sched := ℕ → List Instr
+
+def Cov (σ : Sched) (g : CFGraph) (L : ℕ) : Prop :=
+  ∀ ρ : Fin g.n, ρ.val &lt; L → ∀ v,
+    Relation.ReflTransGen (hAdj g L) ρ v →
+      ∃ o ≤ (σ L).length, applyL g ((σ L).take o) ρ = v</code></pre><p><code>SchedOk σ</code> requires every member of every <code>σ L</code> to satisfy <code>Invol</code>. <code>Flow.flow_solves</code> already proves collision freedom, coverage, return, and stopping, provided <code>SchedOk</code> and <code>Cov</code> at every phase bound hold.</p><p>The assembler's <code>time</code> is the least <code>T</code> satisfying <code>SettledBy</code>, measured from the last wake-up; <code>timeBounded</code> requires such a <code>T</code> to exist. A proof of <code>StoppedBy T</code> gives <code>SettledBy T</code> and then <code>time ≤ T</code>. There is no need to change this measure for W9.</p></div></section><section id="2-literature-and-existing-library-audit"><header><h2>2. Literature and existing library audit</h2></header><div class="prose"><p>The local PDFs were read with <code>pdftotext</code>, especially Sections 2 and 4 of Aleliunas et al. and Section 4.2 of Czyzowicz et al. Searches also targeted arXiv, DBLP, Semantic Scholar, and Google Scholar, and checked later papers in this family. This pass concerns implementing an established theorem; it does not claim a new exploration bound.</p><div class="table-wrap"><table><thead><tr><th>Paper</th><th>Model</th><th>Relevant result</th><th>Does it settle the W9 mathematical input?</th></tr></thead><tbody><tr><td>[Aleliunas, Karp, Lipton, Lovász, Rackoff, FOCS 1979](https://www2.eecs.berkeley.edu/Pubs/TechRpts/1979/29132.html), local <code>papers/Aleliunas1979Random.pdf</code></td><td>Undirected random walks; universal absolute-port words on regular graphs</td><td>Expected cover time at most <code>2m(n−1)</code>; short universal words by block amplification and counting. The headline fixed-degree <code>O(n³ log n)</code> must retain its degree dependence when degree grows.</td><td>Supplies the probabilistic method. It does not itself implement the matching alphabet in Lean.</td></tr><tr><td>[Czyzowicz et al., JCSS 86 (2017), Section 4.2, Theorem 4.2](https://livrepository.liverpool.ac.uk/3005497/1/collision-free-exploration.pdf), local <code>papers/Czyzowicz2017Collisionfree.hal.pdf</code></td><td>Labelled simple graphs, simultaneous starts, neighbouring identifiers, no graph knowledge</td><td>Uses edge colour <code>label(u)+label(v)</code>, missing colours as self-loops, degree <code>2b</code> in phase <code>b</code>, and universal words of length <code>O(d²b³ log b)</code></td><td>Yes: this is the exact source construction for row 8. The proposed proof below specialises to its reversible colours.</td></tr><tr><td>[Bhagat–Pelc, arXiv:2401.13044](https://arxiv.org/abs/2401.13044)</td><td>Two agents, anonymous ports, radius-two vision, a known size bound, delayed wakes</td><td>Polynomial collision-free terminating exploration</td><td>Different observation and knowledge assumptions; it does not replace the labelled schedule input.</td></tr><tr><td>[Das et al., arXiv:2410.17542](https://arxiv.org/abs/2410.17542), local <code>papers/Das2025Collisionfree.arxiv.pdf</code></td><td>Two anonymous agents, known size, presence sensing, oracle pebbles, team coverage</td><td>Pebble-assisted collision-free exploration</td><td>Different help, coverage, and start model; no replacement for W9.</td></tr></tbody></table></div><p><b>Literature verdict:</b> high confidence in the source/model match and in the acceptability of a non-constructive universal word. The source explicitly permits self-loops with one port and describes finite exhaustive computation of a universal word. There is no need to formalise constructibility in small space, or obtain a stronger theorem about arbitrary anonymous port graphs.</p><p><b>Access limitations:</b> the two principal full texts were available locally. Direct Google Scholar and Semantic Scholar results were not usable in this search, so an exhaustive forward-citation/thesis audit through 2026 is not claimed. Later anonymous/pebble results were checked for model differences. No novelty conclusion depends on this limited forward search.</p><h3>What Mathlib and the repository actually provide</h3><p>In the checked Mathlib revision (<code>leanprover/lean4:v4.35.0-rc4</code>):</p><ul><li><code>Finset.card_biUnion_le</code> in <code>Mathlib.Algebra.BigOperators.Group.Finset.Basic</code> gives the finite union bound.</li><li><code>Fintype.card_fun</code>, <code>Fintype.card_pi</code>, and <code>Fintype.card_pi_const</code> in <code>Mathlib.Data.Fintype.BigOperators</code> count words and transition tables.</li><li><code>Finset.sum_bij</code>, <code>Finset.sum_comm</code>, <code>Finset.sum_le_sum</code>, finite filters, <code>List.ofFn</code>, folds, and products support the finite sample-space argument.</li><li><code>SimpleGraph.fromRel</code>, <code>Walk.toPath</code>, and <code>Walk.IsPath.length_lt</code> support replacing reachability by a path with at most <code>L−1</code> edges. A small auxiliary graph of the instructions is enough.</li><li><code>Nat.le_pow_clog</code>, <code>Nat.clog_pow</code>, <code>Nat.clog_le_iff_le_pow</code>, and <code>Nat.log2_eq_log_two</code> are available in <code>Mathlib.Data.Nat.Log</code>.</li><li><code>Mathlib.Probability.Process.HittingTime</code> defines hitting/stopping times; it does <b>not</b> supply a finite graph hitting or cover-time estimate. <code>Probability.Kernel</code>, <code>Probability.UniformOn</code>, and <code>Matrix.Stochastic</code> supply infrastructure, not the missing graph theorem.</li><li><code>Mathlib.Combinatorics.SimpleGraph.LapMatrix</code> supplies a graph Laplacian and elementary identities. It is optional here: cancellation under each involution gives the required finite cut identity directly.</li></ul><p>Repository reuse:</p><ul><li><code>TreeCover.cinstr L c</code> and <code>TreeCover.cinstr_invol</code> give precisely the source's colour instructions. <code>Flow.nstep_nstep</code>, <code>applyL_retrace</code>, and <code>flow_solves</code> already handle safety and return.</li><li><code>Graphs.dfsSched</code> is exponential and cannot provide a polynomial bound.</li><li><b>Do not use <code>Papers.Aleliunas1979Random.coverTime_bound</code> as an established probabilistic theorem.</b> Its own audit says <code>ExpectedTimes</code> is not connected to <code>Walk.stepProb</code>; its <code>round</code> and <code>markov</code> assumptions are stronger than the real facts and false as stated. Neither fabricating an <code>ExpectedTimes</code> value nor adding another assumed cover-time field closes W9.</li></ul></div></section><section id="3-method-finite-rational-hitting-bounds-and-counting"><header><h2>3. Method: finite rational hitting bounds and counting</h2></header><div class="prose"><h3>3.1 Work directly with the reversible alphabet</h3><p>For <code>L ≥ 2</code>, put <code>d = 2L</code>, <code>V = Fin L</code>, and <code>A = Fin d</code>. Consider any table</p><div class="math">\[
+ \tau:A\to V\to V,\qquad \tau_c(\tau_c(x))=x.
+\]</div><p>Every colour is an involutive permutation, including fixed points. Its undirected components are the orbits under the colours. All words act deterministically on every such table. Choosing independent uniform colours describes a random walk on an undirected regular multigraph with loops, but only finite word counts and rational sums are needed below.</p><p>This choice of finite objects avoids counting <code>CFGraph</code> structures. Even at fixed <code>n</code>, those structures have unrestricted natural-valued fields at invalid ports and are not themselves the finite graph space one wants to count. It also avoids counting arbitrarily many port numberings of the same labelled graph. The table theorem is more general than the particular sum-colour tables consumed by <code>Flow</code> and retains the source's <code>O(L⁵ log L)</code> bound.</p><h3>3.2 The exact missing graph/counting theorem</h3><p>For a target <code>a</code> and a start <code>x</code>, define</p><div class="math">\[
+ q_t(x)=\frac{\#\{w\in A^t:\text{ following }w\text{ from }x
+           \text{ avoids }a\text{ at times }0,\ldots,t\}}{d^t}.
+\]</div><p>Include the time-zero position. Thus <code>q_t(a)=0</code>, <code>q_0(x)=1</code> for <code>x≠a</code>, and, for <code>x≠a</code>,</p><div class="math">\[
+ q_{t+1}(x)=\frac1d\sum_{c\in A}q_t(\tau_c(x)).
+\]</div><p>Prefix counting proves <code>0 ≤ q_t ≤ 1</code> and <code>q_{t+1} ≤ q_t</code>. Define the finite truncated sum <code>f_t(x) = Σ_{s&lt;t} q_s(x)</code>. It is nonnegative and vanishes at <code>a</code>. For <code>x≠a</code>, telescoping the recurrence gives</p><div class="math">\[
+ Df_t(x):=d f_t(x)-\sum_c f_t(\tau_c(x))
+       =d(1-q_t(x))\le d. \tag{1}
+\]</div><p>Here is a finite proof of the required bound; no expected infinite stopping time, stationarity theorem, inverse matrix, or strong Markov theorem is needed.</p><p><b>Finite potential lemma.</b> Suppose <code>f≥0</code>, <code>f(a)=0</code>, and <code>Df(x)≤d</code> for every <code>x≠a</code> in the component <code>C</code> of <code>a</code>. Then, for <code>x∈C</code>,</p><div class="math">\[
+ f(x)\le d(L-1)^2. \tag{2}
+\]</div><p>To prove this, consider a colour edge <code>u → v</code> in <code>C</code> with <code>f(u)&gt;f(v)</code>. Let <code>S={z∈C:f(z)≥f(u)}</code>. Nonnegativity implies <code>a∉S</code>, so <code>|S|≤L−1</code>. For each colour the contributions of pairs whose two ends lie in <code>S</code> cancel, because <code>τ_c</code> is an involution. Consequently</p><div class="math">\[
+ \sum_{z\in S}Df(z)
+ =\sum_{\substack{z\in S,c\in A\\\tau_c(z)\notin S}}
+       (f(z)-f(\tau_c(z))).
+\]</div><p>Every summand on the right is nonnegative, and one is <code>f(u)−f(v)</code>. The left side is at most <code>d|S|</code>. Thus the absolute difference of <code>f</code> across any colour edge in <code>C</code> is at most <code>d(L−1)</code>. A simple path from <code>a</code> to <code>x</code> has at most <code>L−1</code> edges. Summing these differences proves (2). Fixed points and repeated edges contribute zero or repeated nonnegative terms and cause no problem. Restricting the argument to <code>C</code> is essential when the table is disconnected.</p><p>Apply (2) to <code>f_B</code>, using (1), with <code>B=4L³</code>. Monotonicity gives</p><div class="math">\[
+ Bq_B(x)\le\sum_{s&lt;B}q_s(x)=f_B(x)
+       \le 2L(L-1)^2\le2L^3=B/2.
+\]</div><p>Hence <code>q_B(x)≤1/2</code> whenever <code>x</code> can reach <code>a</code>. Equivalently, the precise division-free lemma needed in Lean is</p><div class="math">\[
+ 2\,\#\operatorname{BadWords}(\tau,x,a,B)\le d^B. \tag{3}
+\]</div><p>This is the main missing theorem. Its proof is the finite counterpart of the random-walk hitting estimate, not a union-bound bookkeeping issue.</p><h3>3.3 Amplify by counting continuations, not by asserting independence</h3><p>After a surviving prefix of <code>B</code> instructions, its final position remains in the same component. From that position at most half of the <code>d^B</code> continuations of length <code>B</code> avoid <code>a</code>, by (3). Partition words by their prefix and induct:</p><div class="math">\[
+ 2^r\,\#\operatorname{BadWords}(\tau,x,a,Br)\le d^{Br}. \tag{4}
+\]</div><p>This handles the dependence of the endpoint on the earlier word. It is not correct merely to multiply the unconditioned failure probability at the original start. In Lean, split a word of length <code>B(r+1)</code> into its prefix and suffix, sum the cardinalities of its continuation fibres, and use (3).</p><h3>3.4 Count all systems, starts, and targets</h3><p>There are exactly</p><div class="math">\[
+ \#(A\to V\to V)=L^{dL}=L^{2L^2}
+\]</div><p>raw transition tables. Therefore there are <code>L^(2L²+2)</code> triples consisting of a table, a start, and a target. Index the bad events by <b>all</b> these triples. For a table that is not involutive, or a pair that is not reachable, use the empty bad event. This avoids a subtype-cardinality calculation without making any claim about invalid tables.</p><p>Let <code>c = Nat.clog 2 L</code>. Since <code>L ≤ 2^c</code>,</p><div class="math">\[
+ L^{2L^2+2}\le2^{c(2L^2+2)}&lt;2^{r(L)}.
+\]</div><p>Use (4) and the finite union bound on the nonempty sample space <code>A^T</code>, where <code>T=B r(L)</code>. The union of the bad sets has cardinality strictly less than <code>d^T</code>. Some word avoids every bad event. It hits every reachable target from every start in every involutive table. In particular it covers each component, for every start, in the label-colour tables needed by <code>Flow</code>.</p><p>For <code>L≥2</code>, <code>c≥1</code> and <code>r(L) ≤ 4L²c</code>, giving <code>T(L) ≤ 16L⁵c</code>. There is <b>no extra factor of <code>L</code></b> for targets: starts and targets contribute to the logarithm of the number of events. One could instead prove a full cover-time bound per block, but that introduces a spanning-tree tour argument which is unnecessary for this target.</p><p>For arbitrary port-labelled graphs, the classical route counts endpoint and return-port tables, with at most <code>(nd)^(nd)</code> descriptions. Its logarithm and the regular walk hitting/cover estimate give the source's <code>O(d² n³ log(nd))</code>; for <code>d=2n</code> this is <code>O(n⁵ log n)</code>. The proposed lemma only needs the reversible, equal-colour-at-both-ends subclass, where the shorter table description above suffices. It must not be exported as a theorem for arbitrary anonymous port instructions without a separate translation.</p></div></section><section id="4-lean-implementation-plan-and-operational-result"><header><h2>4. Lean implementation plan and operational result</h2></header><div class="prose"><p>All new implementation can remain in the owned <code>Survey/CollisionFreeExploration/PolynomialCover.lean</code>, namespace <code>MobilityMatters.Survey.CollisionFreeExploration.PolynomialCover</code>. The declarations below are <b>planned signatures</b>, except for the two union-bound lemmas explicitly identified as built. They are not existing APIs.</p><h3>4.1 Definitions and lemma list, in dependency order</h3><p>Use these auxiliary definitions:</p><pre><code class="language-lean">abbrev Colour (L : ℕ) := Fin (2 * L)
+abbrev Table (L : ℕ) := Colour L → Fin L → Fin L
+def TableOk {L : ℕ} (τ : Table L) : Prop :=
+  ∀ c, Function.Involutive (τ c)
+def TReach {L : ℕ} (τ : Table L) (x a : Fin L) : Prop :=
+  Relation.ReflTransGen (fun u v =&gt; ∃ c, τ c u = v) x a
+def follow {L : ℕ} (τ : Table L) (w : List (Colour L)) (x : Fin L) : Fin L :=
+  w.foldl (fun x c =&gt; τ c x) x
+def Hits {L : ℕ} (τ : Table L) (w : List (Colour L)) (x a : Fin L) : Prop :=
+  ∃ o ≤ w.length, follow τ (w.take o) x = a</code></pre><p>Define <code>badWords τ x a t : Finset (Fin t → Colour L)</code> by filtering the finite function space on <code>¬ Hits τ (List.ofFn w) x a</code>. Use rational numbers for <code>miss</code> and <code>trunc</code>; the denominator is positive when <code>L≥2</code>.</p><div class="table-wrap"><table><thead><tr><th>Order</th><th>Proposed declarations / assertions</th><th>Inputs and proof tools</th><th>Estimated additional lines</th></tr></thead><tbody><tr><td>0</td><td><code>exists_avoiding_of_sum_card_lt</code>; <code>exists_avoiding_of_scaled_card_le</code></td><td><b>Built.</b> <code>card_biUnion_le</code>, sum bounds, positive sample-space cardinality</td><td>45 already written</td></tr><tr><td>1</td><td><code>follow_append</code>, <code>badWords_card</code>, <code>miss_zero</code>, <code>miss_succ</code>, <code>miss_nonneg</code>, <code>miss_antitone</code></td><td>Finite word split, counts of fibres; <code>Fintype.card_fun</code>, <code>List.ofFn</code></td><td>100–160</td></tr><tr><td>2</td><td><code>cut_divergence_eq</code>; <code>potential_edge_le</code>; <code>potential_le</code></td><td>Cancellation under an involution; threshold finite sets; component closure; simple-path length</td><td>180–300</td></tr><tr><td>3</td><td><code>trunc_divergence</code>, <code>one_block_bad_le_half</code></td><td>Telescoping finite sums and (2), then clear positive denominators</td><td>80–140</td></tr><tr><td>4</td><td><code>bad_blocks_le</code></td><td>Prefix/suffix cardinality induction proving (4) for every reachable pair</td><td>100–180</td></tr><tr><td>5</td><td><code>card_tables_starts_targets</code>, <code>exists_universal_word</code></td><td><code>card_fun</code>, powers, <code>le_pow_clog</code>, the built scaled union bound</td><td>80–130</td></tr><tr><td>6</td><td><code>nstep_cinstr_small</code>, <code>smallStep</code>, <code>smallStep_ok</code>, <code>smallStep_reach</code>, <code>follow_smallStep</code></td><td>Lift <code>Flow.nstep</code> to <code>Fin L</code>, pad missing labels with fixed points; existing <code>cinstr_invol</code>, <code>nstep_nstep</code>, <code>nstep_moves</code></td><td>130–230</td></tr><tr><td>7</td><td><code>polySched</code>, <code>polySched_ok</code>, <code>polySched_cov</code>, <code>polySched_length</code></td><td>Choose the word once per <code>L</code>, map symbols to <code>cinstr</code>, transport coverage</td><td>60–110</td></tr><tr><td>8</td><td><code>polySched_startOf</code>, <code>polySched_time</code>, target row theorem</td><td>Phase recurrence, <code>jf</code> minimality, logarithm comparisons, existing <code>flow_solves</code> and time lemmas</td><td>90–150</td></tr></tbody></table></div><p>The estimates are implementation estimates, not checked line counts. The critical path is orders 1–4, particularly the finite potential bound. The probability/measure route would add an unnecessary general walk construction, integrability, and stopping-time infrastructure. Classification <b>L</b> remains appropriate even for the finite route; the already-proved union bound is not evidence that the graph estimate is a short missing tactic script.</p><p>Central planned statements are:</p><pre><code class="language-lean">-- B L = 4 * L^3; r L = (2 * L^2 + 2) * Nat.clog 2 L + 1;
+-- T L = B L * r L, used for L ≥ 2.
+
+theorem one_block_bad_le_half (L : ℕ) (hL : 2 ≤ L)
+    (τ : Table L) (hτ : TableOk τ) (x a : Fin L) (hr : TReach τ x a) :
+    2 * (badWords τ x a (B L)).card ≤ (2 * L) ^ (B L)
+
+theorem bad_blocks_le (L : ℕ) (hL : 2 ≤ L)
+    (τ : Table L) (hτ : TableOk τ) (x a : Fin L) (hr : TReach τ x a) (r : ℕ) :
+    2 ^ r * (badWords τ x a (B L * r)).card ≤ (2 * L) ^ (B L * r)
+
+theorem exists_universal_word (L : ℕ) (hL : 2 ≤ L) :
+    ∃ w : Fin (T L) → Colour L,
+      ∀ τ : Table L, TableOk τ → ∀ x a : Fin L,
+        TReach τ x a → Hits τ (List.ofFn w) x a
+
+noncomputable def polySched : Flow.Sched
+
+theorem polySched_ok : Flow.SchedOk polySched
+
+theorem polySched_cov (g : CFGraph) (hg : g.PortsOk) (L : ℕ) :
+    Flow.Cov polySched g L
+
+theorem polySched_length (L : ℕ) :
+    (polySched L).length ≤ 16 * L ^ 5 * Nat.clog 2 L
+
+theorem polySched_startOf (J : ℕ) :
+    Flow.startOf polySched (J + 1) ≤ 35 * J * (2 ^ J) ^ 5 + 1
+
+theorem polySched_time (n : ℕ) (hn : 2 ≤ n) :
+    Flow.startOf polySched (Flow.jf n + 1) ≤
+      2240 * (n ^ 5 * Nat.log2 n) + 1</code></pre><p><code>exists_universal_word</code> is stronger than a word chosen for one graph or one start. It quantifies over the whole finite table class after choosing the word.</p><h3>4.2 Translate exactly to <code>Flow</code>, including small induced components</h3><p>For an arbitrary <code>g : CFGraph</code> with <code>PortsOk</code> and each bound <code>L</code>, define <code>smallStep g L : Table L</code> as follows. A value <code>x &lt; L</code> which is also <code>&lt; g.n</code> represents the actual node <code>⟨x, _⟩</code>. Apply</p><pre><code class="language-lean">Flow.nstep g (TreeCover.cinstr L c.val)</code></pre><p>to that node and embed its value back in <code>Fin L</code>. If <code>x ≥ g.n</code>, leave <code>x</code> fixed. A total Lean definition can test the output bound too; prove that this fallback is never used on an actual small node. <code>nstep_spec</code> and the definition of <code>cinstr</code> show that a move from a small label stays below <code>L</code>.</p><p><code>Flow.nstep_nstep</code> and <code>TreeCover.cinstr_invol</code> prove <code>TableOk smallStep</code>. For an actual edge <code>hAdj g L u v</code>, its colour is <code>c = (u.val + 1) + (v.val + 1)</code>. Simplicity gives distinct endpoints and hence <code>c &lt; 2L</code>. <code>nstep_moves</code> shows that this colour crosses that edge. Conversely every nontrivial step is such an edge. Thus <code>hAdj</code> reachability transports to <code>TReach smallStep</code>. Induction on a colour list transports <code>follow</code> back to <code>Flow.applyL</code> on the mapped list of <code>cinstr</code> instructions.</p><p>For <code>L≥2</code> choose the word from <code>exists_universal_word</code> and set</p><pre><code class="language-lean">σ L := (List.ofFn (chosenWord L)).map (fun c =&gt; TreeCover.cinstr L c.val)</code></pre><p>For <code>L=0</code>, <code>Cov</code> has no start satisfying <code>ρ.val&lt;L</code>. For <code>L=1</code>, simplicity implies that the only reachable small node is the start, so the empty word satisfies <code>Cov</code>. These cases justify the zero logarithm in the length lemma.</p><p>This proves <code>Cov σ g L</code> for <b>every</b> <code>L</code>, without assuming <code>g.n≤L</code> and without assuming the induced small graph is connected. Padded isolated vertices do not change any actual component. This is the component property needed for the earlier phases and their unanimous stopping test.</p><p>The mapping costs exactly one round per symbol. It is not an expansion into <code>L²</code> single swaps. A generic absolute-port universal word cannot simply be read as <code>Flow.Instr</code>; the equal-colour-at-both-ends construction is what makes the translation reversible and collision-free.</p><h3>4.3 Retracing, stopping, and the doubling-phase sum</h3><p><code>polySched_ok</code> reuses <code>TreeCover.cinstr_invol</code>. The rest of the safety proof already exists:</p><ol><li><code>nstep_nstep</code> and <code>applyL_injective</code> preserve distinct positions.</li><li><code>applyL_retrace</code> returns every agent home after <code>σ L ++ (σ L).reverse</code>.</li><li><code>flow_solves</code> uses component coverage and connectivity to show that before <code>jf n</code> every agent sees a label above the bound, and that all agents pass the stopping test in the decisive phase. No stopped agent is left blocking a later moving agent.</li></ol><p>Only new arithmetic is needed. Since <code>Nat.clog 2 (2^j)=j</code>, the phase length is at most</p><div class="math">\[
+ 2|\sigma(2^j)|+1\le32j(2^j)^5+1.
+\]</div><p>Induction on <code>J</code> gives</p><div class="math">\[
+ \operatorname{startOf}\sigma(J+1)\le35J(2^J)^5+1. \tag{5}
+\]</div><p>The base phase has length one. For the induction step put <code>X=(2^J)^5≥1</code>; <code>(2^(J+1))^5=32X</code>. The difference between the desired right side and the sum of the preceding bound and the next phase bound is <code>(61J+96)X−1≥0</code>. Thus (5) needs no real logarithms or analytic series.</p><p>For <code>J=jf n</code> and <code>n≥2</code>, minimality gives <code>n≤2^J&lt;2n</code>. Also <code>J≤Nat.log2 n+1≤2*Nat.log2 n</code>. The first inequality follows directly from <code>n&lt;2^(Nat.log 2 n+1)</code> and <code>Nat.find_min'</code>; proving <code>jf n = Nat.clog 2 n</code> is optional. Substitution into (5) yields</p><div class="math">\[
+ \operatorname{startOf}\sigma(jf(n)+1)
+ \le2240n^5\operatorname{log2}(n)+1.
+\]</div><p>The full row witness should be <code>⟨Flow.flowAlg polySched, Flow.flowAlg_admissible _ _⟩</code>. Invoke <code>flow_solves flowAxes_labelled polySched polySched_ok ...</code> with <code>(fun j =&gt; polySched_cov w.g hw.1 (Flow.bnd j))</code> and the simultaneous wake-up proof. Its <code>StoppedBy</code> conclusion gives <code>SettledBy</code>, <code>timeBounded</code>, and the required upper bound via <code>time_le_of_settledBy</code>.</p><p>To package <code>ClaimT</code>, follow <code>Labelled</code>/<code>Graphs</code> for the inhabited-world guard and trivial finite team/colour/memory slots; the existing <code>starInst 2</code> witness suffices. Use <code>2240</code> as the uniform time constant: the definition of <code>bigO</code> allows <code>C*f(w)+C</code>, which absorbs the final <code>+1</code>. The guard must still be provided even though the universal correctness theorem is already available.</p></div></section><section id="5-computer-checks-performed"><header><h2>5. Computer checks performed</h2></header><div class="prose"><p>Added only the owned report and the new owned W9 module. The module proves:</p><pre><code class="language-lean">exists_avoiding_of_sum_card_lt
+  (bad : I → Finset Ω)
+  (h : (∑ i, (bad i).card) &lt; Fintype.card Ω) :
+  ∃ ω : Ω, ∀ i, ω ∉ bad i
+
+exists_avoiding_of_scaled_card_le
+  [Nonempty Ω] (bad : I → Finset Ω) (K : ℕ)
+  (hbad : ∀ i, K * (bad i).card ≤ Fintype.card Ω)
+  (hI : Fintype.card I &lt; K) :
+  ∃ ω : Ω, ∀ i, ω ∉ bad i</code></pre><p>Both require finite types; the first does not need a separate nonemptiness assumption because its strict inequality already forces one. In the universal word application take <code>K=2^(r L)</code> and let <code>Ω</code> be the finite word space.</p><p>The targeted build succeeded:</p><pre><code class="language-text">LEAN_NUM_THREADS=1 lake build MobilityMatters.Survey.CollisionFreeExploration.PolynomialCover
+Build completed successfully.</code></pre><p>The build reported existing module/deprecation warnings and module-system warnings for the new imports; there were no proof errors. This was <b>not a full library build</b>. No search or simulation was run, and no full schedule, hitting estimate, time theorem, or row theorem was compiled in this pass. Small integer checks in the project virtual environment confirmed the stated length inequality for <code>L=2,...,100</code> and the nonnegative phase-induction difference for <code>J=0,...,99</code>. These only check arithmetic examples, not the universal inequalities or any walk/coverage assertion. Both new files were also checked for trailing whitespace and a final newline.</p></div></section><section id="6-caveats-and-failure-modes"><header><h2>6. Caveats and failure modes</h2></header><div class="prose"><ul><li>A graph-dependent choice of a word, or choosing an algorithm separately for each hidden <code>n</code>, violates the row's quantifier order.</li><li>Covering only the connected graph in the decisive phase is insufficient: <code>Flow.Cov</code> is a statement about every reachable small-label component.</li><li>Selecting a random available port directly is not the same distribution as selecting a uniform global colour. The proposed regular walk includes the stays caused by missing colours. Its proof uses involutions explicitly.</li><li>Counting raw <code>CFGraph</code> structures is invalid; the finite transition tables eliminate irrelevant unbounded fields and port encodings.</li><li>Neither the source's cover-time theorem nor the finite potential lemma is presently proved for these operational walks in the repository. The two union-bound lemmas do not change that status.</li><li>Symbolic cardinality bounds do not require enumerating the huge table or word spaces. No computational search is proposed.</li><li>Local computation, memory, and executable extraction are separate questions. The theorem gives polynomial route length in the current model.</li><li>No tracker, generator, <code>Formalization/*</code>, root import, or other lane's file was edited; there was no commit. W9's row stays stated until the planned graph/counting and operational theorems are actually proved.</li></ul></div></section><section id="7-what-remains"><header><h2>7. What remains</h2></header><div class="prose"><p>The mathematical construction is specified with explicit constants and a finite proof of its key hitting estimate. Confidence is high in the quantifier/alphabet/phase integration; the proposed finite potential argument has not had an independent referee or Lean verification. The implementation gate is <code>one_block_bad_le_half</code>, with its cut-cancellation proof and finite word recurrence. Then prove block amplification, choose the simultaneous word, transport it through <code>smallStep</code>, and discharge the length/time/row theorems. No other survey row follows automatically, particularly an anonymous port or bounded-memory exploration claim.</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/collision-free-polynomial-schedule-design.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

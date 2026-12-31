@@ -1,0 +1,298 @@
+{
+ "hash": "5c6084f4f8451eb9f80c034a557a63152d7754b5e786073c7f6f86a1fcf69a5e",
+ "messages": [
+  {
+   "caption": "",
+   "data": "@Common.Multiplicity.observe : {α : Type u_1} → [DecidableEq α] → (d : Common.Multiplicity) → Multiset α → d.View α",
+   "endPos": {
+    "column": 6,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 16
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Common.Multiplicity.observe.{u} : {α : Type u} →\n  [DecidableEq α] → (d : Common.Multiplicity) → Multiset α → d.View α :=\nfun {α} [DecidableEq α] x x_1 =>\n  match x, x_1 with\n  | Common.Multiplicity.none, m => m.toFinset\n  | Common.Multiplicity.weak, m => Finset.image (fun p => (p, Common.Occupancy.ofCount (Multiset.count p m))) m.toFinset\n  | Common.Multiplicity.strong, m => Multiset.toFinsupp m",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.Scatters : {n : ℕ} → (ℕ → Plane.Config n) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.Scatters : {n : ℕ} → (ℕ → Plane.Config n) → Prop :=\nfun {n} c => ∃ T, Function.Injective (c T) ∧ ∀ t ≥ T, c t = c T",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"mobile-robots-in-the-plane/multiplicity/strong\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"scattering\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"ssync-randomized\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Plane.weakSnapshot_of_strong' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "endPos": {
+    "column": 6,
+    "line": 33
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 33
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Plane.plainSnapshot_of_weak' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "endPos": {
+    "column": 6,
+    "line": 34
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 34
+   },
+   "severity": "information"
+  }
+ ],
+ "seconds": 73.7,
+ "exit": 0,
+ "wrong_messages": [
+  {
+   "caption": "",
+   "data": "Unknown constant `MobilityMatters.Common.Multiplicity.observeX`",
+   "endPos": {
+    "column": 36,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "lean.unknownIdentifier._namedError",
+   "pos": {
+    "column": 8,
+    "line": 16
+   },
+   "severity": "error"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Common.Multiplicity.observe.{u} : {α : Type u} →\n  [DecidableEq α] → (d : Common.Multiplicity) → Multiset α → d.View α :=\nfun {α} [DecidableEq α] x x_1 =>\n  match x, x_1 with\n  | Common.Multiplicity.none, m => m.toFinset\n  | Common.Multiplicity.weak, m => Finset.image (fun p => (p, Common.Occupancy.ofCount (Multiset.count p m))) m.toFinset\n  | Common.Multiplicity.strong, m => Multiset.toFinsupp m",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.Scatters : {n : ℕ} → (ℕ → Plane.Config n) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.Scatters : {n : ℕ} → (ℕ → Plane.Config n) → Prop :=\nfun {n} c => ∃ T, Function.Injective (c T) ∧ ∀ t ≥ T, c t = c T",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"mobile-robots-in-the-plane/multiplicity/strong\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"scattering\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"ssync-randomized\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Plane.weakSnapshot_of_strong' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "endPos": {
+    "column": 6,
+    "line": 33
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 33
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Plane.plainSnapshot_of_weak' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "endPos": {
+    "column": 6,
+    "line": 34
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 34
+   },
+   "severity": "information"
+  }
+ ],
+ "wrong_exit": 1
+}

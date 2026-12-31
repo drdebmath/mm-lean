@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminating grid exploration: three robots suffice · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-exploration-luminous">Exploration by luminous robots</a><span aria-hidden="true">›</span><span>Terminating grid exploration: three robots suffice</span></nav>
+<header class="rep-head">
+<h1>Terminating grid exploration: three robots suffice</h1>
+<p class="lede">Three robots with three colours explore a grid and stop, with no common chirality, from a corner start, towers allowed. The follow-up report shows that two are impossible and that three suffice with two colours, so three is optimal.</p>
+<div class="row">
+<span class="badge withdrawn">Superseded by the follow-up</span>
+<span class="muted rep-links">survey: <a href="https://debasishpattanayak.com/mobility-matters/#/problem/exploration-luminous/grid-fsync-stop">exploration-luminous/grid-fsync-stop</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/grid-three-robots.md">source</a></span>
+</div>
+<p class="ref-callout"><span class="ref-k">Refereed</span><a href="report-grid-three-robots-review.html">Read the referee report</a><span class="muted">Referee review of <code>proof/grid-three-robots.md</code> (3 robots, 3 colours, terminating grid exploration)</span></p>
+<details class="contents" open><summary>Contents <span class="n">6 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#1-model-nagahama-ooshita-inoue-ijnc-12-1-73-102-2022-sections-2-1-2-3-checked-against-the-pdf">1. Model (Nagahama, Ooshita, Inoue, IJNC 12(1):73-102, 2022, Sections 2.1-2.3; checked against the PDF)</a><a href="#2-literature-check">2. Literature check</a><a href="#3-why-formations-fail-with-3-robots-and-how-a-marker-gets-around-it">3. Why formations fail with 3 robots, and how a marker gets around it</a><a href="#4-the-algorithm-3-robots-colours-a-b-m">4. The algorithm (3 robots, colours A, B, M)</a><a href="#5-status-of-the-exact-number">5. Status of the exact number</a><a href="#6-caveats">6. Caveats</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Survey problem (variant <code>grid-fsync-stop</code> in <code>exploration-luminous.json</code>): "How many robots are needed for terminating grid exploration under FSYNC with visibility phi = 1 and no chirality: three or four?"</p><p><b>Result.</b> Three robots with three colours suffice. The algorithm below is deterministic: no rule is ever ambiguous. It starts from a designated configuration at a corner, uses towers (as Nagahama et al. do), and works on every m x n grid with max(m, n) &gt;= 3. This improves the upper bound of Nagahama, Ooshita and Inoue (four robots with three colours) to three robots with three colours.</p><p>The algorithm is a terminating adaptation of the landmark-and-pair idea from Rauch et al. (NETYS 2021). Their algorithm is perpetual, exclusive and uses some ambiguous rules.</p><p>The exact answer is 3 if two robots cannot do it. That has not been published for terminating exploration in the tower-allowing model, though Rauch et al.'s perpetual argument very likely adapts (see Section 5).</p><section id="1-model-nagahama-ooshita-inoue-ijnc-12-1-73-102-2022-sections-2-1-2-3-checked-against-the-pdf"><header><h2>1. Model (Nagahama, Ooshita, Inoue, IJNC 12(1):73-102, 2022, Sections 2.1-2.3; checked against the PDF)</h2></header><div class="prose"><ul><li><b>Grid.</b> An anonymous m x n grid. Robots do not know m or n.</li><li><b>Robots.</b> k identical robots. Each has a persistent light taking one of l colours, and no other memory.</li><li><b>Scheduler.</b> FSYNC: every robot performs Look-Compute-Move in every round.</li><li><b>View with phi = 1.</b> A robot sees:<ul><li>its own colour;</li><li>the multiset of colours on its own node, so it sees towers and the colours inside them;</li><li>the multisets on its 4 neighbours;</li><li>the symbol "bottom" for a neighbour that does not exist, so a robot on the border sees the wall.</li></ul></li><li><b>No chirality.</b> The robot receives all 8 rotated and reflected versions of its view and cannot tell which one is the true one.</li><li><b>Rules and the adversary.</b> A rule is a guard (a view) plus an action (new colour, and stay or move to a neighbour in the guard's frame). If several views or rules match, the scheduler picks one. So when a view is symmetric, the adversary chooses the frame, independently for each robot and in each round.</li><li><b>Towers.</b> Allowed; several robots may share a node.</li><li><b>Initial configuration.</b> "An algorithm solves P if there exists an initial configuration C0 from which every execution solves P." All their algorithms start in a fixed formation at a corner.</li><li><b>Terminating exploration.</b><ol><li>Every node is visited.</li><li>Eventually no robot is enabled. A robot is enabled if a rule changes its colour or position.</li></ol></li></ul></div></section><section id="2-literature-check"><header><h2>2. Literature check</h2></header><div class="prose"><p><b>Coverage:</b> - Forward citations, via Semantic Scholar and OpenAlex, of: - Nagahama et al. (IJNC 2022, APDCM 2021, arXiv 2102.06006); - Bramas-Lafourcade-Devismes (ICDCN 2021 and TCS 2023); - Rauch et al. (NETYS 2021); - Darwich et al. (SSS 2022 and TCS 2023). - Searches of the HAL API, arXiv and author pages, up to October 2026.</p><p><b>Not accessible:</b> - DBLP (blocked by a bot check) and Google Scholar (not reachable). - Semantic Scholar only partly (rate-limited). - The Springer version of NETYS 2021. I used the author PDF at https://perso.limos.fr/~palafour/PAPERS/PDF/Netys2021.pdf. - The IEICE General Conference 2026 abstract D-1-04 (Kondo, Kim, Katayama), on terminating exploration of a finite grid by three robots with visibility <b>2</b>. The page returned 403. - Abstracts of Sardar, Das, Mukhopadhyaya (TCS 2022; SN CS 2025; AIS 2025). - The SSRN triangular-grid preprint. - Member-only IPSJ/IEICE technical reports.</p><div class="table-wrap"><table><thead><tr><th>Paper</th><th>Model</th><th>Result</th><th>Answers or implies the question?</th><th>Why</th></tr></thead><tbody><tr><td>Nagahama, Ooshita, Inoue, IJNC 2022 (APDCM 2021; arXiv 2102.06006)</td><td>Terminating; FSYNC/SSYNC/ASYNC; phi = 1, 2; towers; corner start</td><td>FSYNC, phi=1, no chirality: 4 robots/3 colours, 5 robots/2 colours. Lower bound 2 (only excludes 1 robot). SSYNC/ASYNC, phi = 1: at least 3 robots</td><td>No; source of the "4"</td><td>Conclusion lists closing the gaps as open. Does not cite Rauch et al.</td></tr><tr><td>Bramas, Lafourcade, Devismes, ICDCN 2021; TCS 2023</td><td>Perpetual, FSYNC, exclusive, opaque, <b>common chirality</b></td><td>phi = 1: 2 robots/3 colours, optimal</td><td>No</td><td>Assumes chirality</td></tr><tr><td>Rauch, Bramas, Devismes, Lafourcade, Lamani, NETYS 2021 (LNCS 12754, 95-110); AlgoTel 2022</td><td>Perpetual, FSYNC, <b>no chirality</b>, exclusive, self-inconsistent frames, ambiguous rules allowed</td><td>Thm 1: 2 robots cannot explore perpetually with phi = 1, for any bounded number of colours. Thm 2 (V^one_33): 3 robots, 3 colours, phi = 1, perpetual (landmark robot at a wall plus a leader/follower pair sweeping lines)</td><td>Partly</td><td>Perpetual only. Their algorithm has no termination mechanism. Thm 1 shows the centre is not visited <i>again</i> after a corner is reached, so it does not literally cover terminating exploration, and it assumes exclusivity</td></tr><tr><td>Darwich et al., SSS 2022; TCS 2023</td><td>Perpetual, <b>torus</b>, FSYNC</td><td>No chirality, phi = 1: 3 robots/3 colours, among other results</td><td>No</td><td>Torus, perpetual</td></tr><tr><td>Bramas et al., "Beedroids", FUN 2022</td><td>Perpetual 3D grid, chirality</td><td>3 robots/5 colours</td><td>No</td><td>3D, chirality</td></tr><tr><td>Bramas et al., SSS 2024; TCS 2026 (ASYNC perpetual grid)</td><td>Perpetual, ASYNC</td><td>phi = 1 impossible in the exclusive model</td><td>No</td><td>Different scheduler and goal</td></tr><tr><td>Bramas, Lafourcade, Devismes, DAM 2025</td><td>Infinite grid, FSYNC, no chirality</td><td>6 robots/2 colours or 5 robots/12 colours at phi = 1</td><td>No</td><td>Infinite grid</td></tr><tr><td>Bramas et al., "77 Shades of Grey", FUN 2026</td><td>Perpetual 3D grid, no chirality</td><td>3 robots need ambiguous rules at phi = 1 (77 colours)</td><td>No</td><td>3D, perpetual</td></tr><tr><td>Altisen et al., ICDCS 2026</td><td>Perpetual, chirality, grid with one obstacle</td><td>Synthesised algorithms</td><td>No</td><td>Chirality</td></tr><tr><td>Das et al., ICDCN 2025 and others</td><td>Triangular grids</td><td>Various</td><td>No</td><td>Different topology</td></tr><tr><td>Kondo, Kim, Katayama, IEICE 2026 D-1-04</td><td>Terminating, finite grid, <b>phi = 2</b></td><td>Not read</td><td>Probably not</td><td>phi = 2</td></tr></tbody></table></div><p><b>Verdict.</b> No published work answers the 3-versus-4 question for FSYNC, phi = 1, no chirality, terminating. Confidence is about 85%; the residual risk is unread Japanese domestic reports. The algorithm below appears to be new. It is closely modelled on Rauch et al.'s V^one_33 and should be credited as an adaptation of it: terminating instead of perpetual, deterministic instead of ambiguous, and towers allowed.</p></div></section><section id="3-why-formations-fail-with-3-robots-and-how-a-marker-gets-around-it"><header><h2>3. Why formations fail with 3 robots, and how a marker gets around it</h2></header><div class="prose"><p>Nagahama et al. sweep rows boustrophedon with a rigid formation that remembers which side is unexplored.</p><p>An exhaustive search shows that 3 robots cannot do this. The search is <code>search/grid/geogait.py</code>; it assumes colours are generic, i.e. as many colours as wanted. Its result: in the interior, with any number of colours, 3 robots have <b>no</b> deterministic periodic motion with net translation unless all three lie on one line. - Spread up to 7 was searched: 4802 shapes, 25 non-trivial SCCs, none translating. - The reason: a robot whose visible neighbours all lie on one axis can only move along that axis, and an isolated robot can only stay. - A collinear trio is mirror-symmetric about its line, so it cannot remember the side. - The same search finds translating gaits for 4 robots, such as the 2x2 square of Nagahama's Algorithm 4.</p><p>So the side information cannot travel with the robots. A <b>marker</b> robot left on the north wall holds it instead. The other two robots form a pair that shuttles along a column; motion along the pair's own axis is deterministic despite the mirror symmetry. East-west symmetry is broken only at the north wall, where the pair sees the marker.</p></div></section><section id="4-the-algorithm-3-robots-colours-a-b-m"><header><h2>4. The algorithm (3 robots, colours A, B, M)</h2></header><div class="prose"><p>Code: <code>Lean/search/grid/alg3c.py</code>. Rows are numbered 0..m-1 from north and columns 0..n-1 from west, for exposition only.</p><p><b>Initial configuration:</b> M at (0,0), A at (1,0), B at (2,0). This needs m &gt;= 3; for a 2 x n grid place it along the long side (Section 4.3).</p><h3>4.1 Rules</h3><p>Each direction is defined by a feature of the view: the unique neighbour holding a given multiset, or a unique suitable wall. So each move is fixed by every symmetry of the view and never ambiguous. Every view not listed means "stay, keep colour".</p><ol><li><b>A, alone on its node, sees exactly one neighbour {B}.</b> Move towards it ("follow").</li><li><b>B, alone on its node, whose only occupied neighbour is {A}.</b><ul><li>If the node opposite A is a wall: move towards A, which swaps the two robots ("turn at the far wall").</li><li>Otherwise: move to the node opposite A ("travel").</li></ul></li><li><b>B, alone on its node, sees {A} and {M} as its only two occupied neighbours.</b><ul><li>If M is opposite A: move onto M ("column 0, climb").</li><li>If the node opposite A is a wall: stay ("arrival").</li></ul></li><li><b>Tower {A,B} whose only occupied neighbour is {M}.</b><ul><li>If the node opposite M is a wall: stay ("done").</li><li>Otherwise both robots move to the node opposite M; A recolours to M, B stays B ("shift").</li></ul></li><li><b>M, alone on its node, whose only occupied neighbour is the tower {A,B}.</b> Move onto it.</li><li><b>Tower {B,M} whose only occupied neighbour is {M}.</b> The robot coloured M recolours to A and stays. The robot coloured B moves to the node opposite the wall whose opposite is not M, i.e. south ("split").</li><li><b>Tower {B,M} whose only occupied neighbour is {A} (column 0).</b> The robot coloured M stays. The robot coloured B recolours to A and moves to the node opposite the wall whose opposite is not A, i.e. east.</li><li><b>A, alone on its node, whose only occupied neighbour is the tower {B,M} (column 0).</b> Recolour to B and move to the node opposite the wall whose opposite is not the tower, i.e. east.</li></ol><h3>4.2 Correctness for every m &gt;= 3, n &gt;= 2</h3><p>Let <span class="fm"><var>D</var><sub><var>x</var></sub></span> = {M(0,x-1), A(0,x), B(1,x)} for 1 &lt;= x &lt;= n-1, and <span class="fm"><var>D</var><sub>0</sub></span> = the initial configuration.</p><p><b>Descent in column x (pair A above B).</b> - B sees only A, so it travels south by rule 2; A follows by rule 1. - M is at distance at least 2 from B. M sees A only in the first round, and then stays (no rule applies). - When B reaches row m-1, it sees the wall ahead and swaps with A (rule 2). The pair now has B above A and moves north by rules 1 and 2. - The column is then fully visited.</p><p><b>Ascent, x &gt;= 1.</b> - B at (1,x) sees only A, because M at (0,x-1) is diagonal to it, so B moves to (0,x). - There B sees wall N, M on one side and A below, so it stays (rule 3). A moves under it, forming the tower {A,B} at (0,x) (rule 1). - If x = n-1, the tower sees the wall opposite M and stays (rule 4). M joins it (rule 5). Now every robot has a 3-robot own node, no rule applies, and the configuration is terminal. - Otherwise the tower and M shift east (rules 4 and 5). This gives M(0,x) and tower {B,M}(0,x+1). The tower splits (rule 6) while M stays, because it now sees {B,M}, not {A,B}. The result is <span class="fm"><var>D</var><sub><var>x</var>+1</sub></span>.</p><p><b>Column 0.</b> - After the ascent, B at (1,0) sees M ahead, A behind and the west wall, and climbs onto M (rule 3). A follows to (1,0). - In the next round, rules 7 and 8 produce exactly <span class="fm"><var>D</var><sub>1</sub></span>: the B-robot of the tower goes to (0,1) as A, and A goes to (1,1) as B. The corner robot keeps colour M. - If m = 3, the swap puts B at (1,0) directly, and the same rules apply.</p><p><b>Exploration.</b> By induction every column is swept top to bottom and back, so every node is visited. Termination happens at the NE corner after about 2mn + $O(n)$ rounds.</p><p><b>Determinism.</b> Every move points at a unique neighbour, at the node opposite a unique neighbour, or away from a uniquely determined wall. Such a direction is invariant under every symmetry of the view. Hence no adversarial frame choice can change any move, which is all an FSYNC adversary can do.</p><h3>4.3 Machine check, and the 2 x n case</h3><p><code>sim.py</code> evaluates the rule on the canonical view and computes the real move under <b>every</b> frame that realises that view. If two frames give different moves it reports <code>AMBIGUOUS</code>. It also flags moves off the grid, loops, and stopping before all nodes are visited.</p><p>All m x n grids with 3 &lt;= m &lt;= 30 and 2 &lt;= n &lt;= 30 explore and terminate with no ambiguity. That is 812 grids, about 21 s, using 37 distinct views. Since robots have no orientation, a 2 x n grid with n &gt;= 3 is the transpose of an n x 2 grid, which is covered.</p><h3>4.4 Colours</h3><ul><li>An earlier 8-colour variant (<code>alg3.py</code>) also works on all grids from 2 x 2 up.</li><li>Automatic colour merging (<code>merge.py</code>) reduced that variant to 4 colours.</li><li>The hand redesign above reaches 3 colours, the same as Nagahama's 4-robot algorithm.</li><li>Merging A, B, M down to 2 colours breaks the rule table (<code>merge2.py</code>).</li><li><b>Open:</b> is there a 3-robot, 2-colour algorithm?</li></ul></div></section><section id="5-status-of-the-exact-number"><header><h2>5. Status of the exact number</h2></header><div class="prose"><ul><li><b>Upper bound:</b> 3 (this note).</li><li><b>Published lower bound for terminating exploration in this model:</b> 2, i.e. one robot is impossible.</li><li><b>Two robots:</b><ul><li>Rauch et al. Thm 1 proves perpetual exploration with two robots impossible, at phi = 1, for any bounded number of colours, in the exclusive model.</li><li>Their mechanism is that away from walls, unambiguous moves keep two robots on the line through them, and every turn is adversarial. That should also stop a terminating algorithm from ever sweeping the centre of a large grid. It applies even more directly with a corner start, and with towers, since a 2-robot tower has a fully symmetric view.</li><li>This adaptation has not been written down or checked here. So "exactly 3" is very likely but not proved in this note.</li></ul></li><li><b>Recommended survey wording:</b> "Three robots with three colours suffice (FSYNC, phi = 1, no chirality, towers, corner start). Two robots are impossible for perpetual exploration [Rauch2021Chirality]; the terminating case for two robots is open, though expected to be impossible."</li></ul></div></section><section id="6-caveats"><header><h2>6. Caveats</h2></header><div class="prose"><ul><li><b>Towers are used</b> (shift and split phases, and the final tower), as in Nagahama's model. The algorithm is not exclusive.</li><li><b>The start is a designated configuration</b>, as in all of Nagahama's algorithms.</li><li><b>Grid sizes:</b> correctness is argued for all m &gt;= 3, n &gt;= 2 (and 2 x n, n &gt;= 3, by transposition). It is machine-checked up to 30 x 30. The 2 x 2 grid is not covered by <code>alg3c</code>; the 8-colour <code>alg3</code> covers it.</li><li><b>Interior gait search:</b><ul><li>The no-translating-gait lemma (Section 3) is exhaustive only for shapes of spread at most 7.</li><li>It covers deterministic moves only; ambiguous moves (adversary-resolved) were not included.</li><li>It is not needed for the main result.</li></ul></li><li><b>Compute:</b> about 2 CPU-minutes in total.</li></ul><p><b>Files</b> (all in <code>Lean/search/grid/</code>): - <code>core.py</code>, <code>sim.py</code>: model and verifier. - <code>alg3c.py</code>: the 3-robot, 3-colour algorithm. - <code>alg3.py</code>: the 8-colour variant. - <code>merge.py</code>, <code>merge2.py</code>: colour merging. - <code>gait.py</code>, <code>geogait.py</code>: interior gait searches.</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="report-grid-three-robots-review.html">referee report</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/grid-three-robots.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

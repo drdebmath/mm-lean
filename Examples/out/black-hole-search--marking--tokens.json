@@ -1,0 +1,234 @@
+{
+ "hash": "48b6578e641e1cea1cf57d14a0ceeb553cd8a346e4747e2d52db8fb13b816dc3",
+ "messages": [
+  {
+   "caption": "",
+   "data": "@Problems.Pebbles : {V : Type u_1} → [Fintype V] → ℕ → (V → ℕ) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 16
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.Pebbles.{u_1} : {V : Type u_1} → [Fintype V] → ℕ → (V → ℕ) → Prop :=\nfun {V} [Fintype V] p peb => ∑ v, peb v ≤ p",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.LocatesBlackHole : {V : Type u_1} →\n  {k : ℕ} → (ℕ → Fin k → V) → V → (ℕ → Fin k → Prop) → (ℕ → Fin k → Option V) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.LocatesBlackHole.{u_1} : {V : Type u_1} →\n  {k : ℕ} → (ℕ → Fin k → V) → V → (ℕ → Fin k → Prop) → (ℕ → Fin k → Option V) → Prop :=\nfun {V} {k} pos bh alive answer =>\n  (∀ (t : ℕ) (a : Fin k), pos t a = bh → ∀ t' ≥ t, ¬alive t' a) ∧ ∃ T a, alive T a ∧ answer T a = some bh",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"black-hole-search/marking/tokens\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"black-hole-search\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"tokens\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "seconds": 6.2,
+ "exit": 0,
+ "wrong_messages": [
+  {
+   "caption": "",
+   "data": "Unknown identifier `Problems.PebblesX`",
+   "endPos": {
+    "column": 25,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "lean.unknownIdentifier._namedError",
+   "pos": {
+    "column": 8,
+    "line": 16
+   },
+   "severity": "error"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.Pebbles.{u_1} : {V : Type u_1} → [Fintype V] → ℕ → (V → ℕ) → Prop :=\nfun {V} [Fintype V] p peb => ∑ v, peb v ≤ p",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.LocatesBlackHole : {V : Type u_1} →\n  {k : ℕ} → (ℕ → Fin k → V) → V → (ℕ → Fin k → Prop) → (ℕ → Fin k → Option V) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.LocatesBlackHole.{u_1} : {V : Type u_1} →\n  {k : ℕ} → (ℕ → Fin k → V) → V → (ℕ → Fin k → Prop) → (ℕ → Fin k → Option V) → Prop :=\nfun {V} {k} pos bh alive answer =>\n  (∀ (t : ℕ) (a : Fin k), pos t a = bh → ∀ t' ≥ t, ¬alive t' a) ∧ ∃ T a, alive T a ∧ answer T a = some bh",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"black-hole-search/marking/tokens\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"black-hole-search\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"tokens\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "wrong_exit": 1
+}

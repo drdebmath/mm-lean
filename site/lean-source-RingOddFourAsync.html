@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: RingOddFourAsync.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-RingOddFourAsync.html">Formalization</a> · <code>MobilityMatters/Theorems/RingOddFourAsync.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Graphs.Topology</span>
+<span id="L4"><a href="#L4">   4</a> public import MobilityMatters.Common.Async</span>
+<span id="L5"><a href="#L5">   5</a> </span>
+<span id="L6"><a href="#L6">   6</a> @[expose] public section</span>
+<span id="L7"><a href="#L7">   7</a> </span>
+<span id="L8"><a href="#L8">   8</a> /-!</span>
+<span id="L9"><a href="#L9">   9</a> # Exploration-odd under ASYNC: the model, the rule table, and the counterexample of the report</span>
+<span id="L10"><a href="#L10">  10</a> </span>
+<span id="L11"><a href="#L11">  11</a> **Linkage to the survey (artifact audit, hub task 330).**  Class: a (partial) result in its own</span>
+<span id="L12"><a href="#L12">  12</a> model, no bridge, no user (only the root imports it).  Record: the open question</span>
+<span id="L13"><a href="#L13">  13</a> `oblivious-exploration/ring/open/content-358440dd8bf460b00e4ced01701fd9a9776b2336f8e86427421d730de76cd5ab` (`open_ring_oblivious_exploration_0`: can four</span>
+<span id="L14"><a href="#L14">  14</a> robots explore and stop on every odd ring under ASYNC? posed in [Lamani2010Ring]); the counterexample</span>
+<span id="L15"><a href="#L15">  15</a> refutes the algorithm Exploration-odd of [Lamani2010Ring] under ASYNC, it does not answer the</span>
+<span id="L16"><a href="#L16">  16</a> question for every algorithm, and it is not stated over the generated model.  Theorem 1 of the</span>
+<span id="L17"><a href="#L17">  17</a> report (the counterexample execution is fair, final, and visits only `1, …, 8`) is **not</span>
+<span id="L18"><a href="#L18">  18</a> formalised**: the file holds the model, the rule table, the six configurations (with the</span>
+<span id="L19"><a href="#L19">  19</a> one-move lemmas `c1_eq` … `c5_eq`) and two event streams.  `counterEvents` is the hand-checked</span>
+<span id="L20"><a href="#L20">  20</a> sequence: fifteen events, then *Look* events only, so it is not fair as it stands.  `fairEvents`</span>
+<span id="L21"><a href="#L21">  21</a> agrees with `counterEvents` before time `15` and then runs the round-robin `contEvent` (every</span>
+<span id="L22"><a href="#L22">  22</a> robot does *Look*, *Compute*, *Move* in turn).  The only theorem about either stream is</span>
+<span id="L23"><a href="#L23">  23</a> `counterFair`: `fairEvents` satisfies `Async.Fair`.  It is a statement about the event stream</span>
+<span id="L24"><a href="#L24">  24</a> alone; no theorem computes the states of the execution (`state`), so that the execution reaches</span>
+<span id="L25"><a href="#L25">  25</a> `C_5`, is final there and visits only `1, …, 8` is not proved.</span>
+<span id="L26"><a href="#L26">  26</a> </span>
+<span id="L27"><a href="#L27">  27</a> This file is a **partial** formalisation of `proof/ring-odd-four-async.md` (*Four oblivious</span>
+<span id="L28"><a href="#L28">  28</a> robots on odd rings under ASYNC: terminating exploration*), namely of **Theorem 1** of that</span>
+<span id="L29"><a href="#L29">  29</a> report:</span>
+<span id="L30"><a href="#L30">  30</a> </span>
+<span id="L31"><a href="#L31">  31</a> &gt; **Theorem 1.** For every odd `n ≥ 13`, Exploration-odd (with either reading of line 23)</span>
+<span id="L32"><a href="#L32">  32</a> &gt; does not solve terminating exploration under ASYNC.  There is a fair ASYNC execution, from a</span>
+<span id="L33"><a href="#L33">  33</a> &gt; start without towers, that reaches a final configuration after visiting only the nodes</span>
+<span id="L34"><a href="#L34">  34</a> &gt; `1, …, 8`.</span>
+<span id="L35"><a href="#L35">  35</a> </span>
+<span id="L36"><a href="#L36">  36</a> The referee of the report (`proof/ring-odd-four-async-review.md`, §4) replayed the execution</span>
+<span id="L37"><a href="#L37">  37</a> by hand and with an independent simulator, for `n = 13, …, 25` and under both readings of</span>
+<span id="L38"><a href="#L38">  38</a> line 23 of Algorithm 6 of the paper.</span>
+<span id="L39"><a href="#L39">  39</a> </span>
+<span id="L40"><a href="#L40">  40</a> ## What this file contains</span>
+<span id="L41"><a href="#L41">  41</a> </span>
+<span id="L42"><a href="#L42">  42</a> The items below are definitions unless a lemma is named; the Correspondence table gives the</span>
+<span id="L43"><a href="#L43">  43</a> status of each name.</span>
+<span id="L44"><a href="#L44">  44</a> </span>
+<span id="L45"><a href="#L45">  45</a> * **The model** of the report (§1): an anonymous, unoriented ring of `n` nodes, four oblivious</span>
+<span id="L46"><a href="#L46">  46</a>   robots, the whole ring visible with global weak multiplicity detection, and the ASYNC</span>
+<span id="L47"><a href="#L47">  47</a>   semantics with instantaneous moves and **stale** moves.</span>
+<span id="L48"><a href="#L48">  48</a> * **The rule table** of *Exploration-odd* (Lamani, Potop-Butucaru and Tixeuil 2010, appendix A,</span>
+<span id="L49"><a href="#L49">  49</a>   Algorithms 5-8), transcribed from `search/ring-odd-async/paper.py` of the report with the</span>
+<span id="L50"><a href="#L50">  50</a>   interpretation choices of §3 of the report: `rule` is a function from a configuration and a</span>
+<span id="L51"><a href="#L51">  51</a>   node to a decision, and it is *the* rule of the paper (Phase 1 in a symmetric configuration,</span>
+<span id="L52"><a href="#L52">  52</a>   Phase 1 in an asymmetric configuration, Phase 2 for the A-tower-plan, and Phase 3 when there</span>
+<span id="L53"><a href="#L53">  53</a>   is a tower).  The flag `lit` switches between the two readings of line 23.</span>
+<span id="L54"><a href="#L54">  54</a> * **The six configurations** of the counterexample of the report, `C_0 = {1, 4, 5, 8}`,</span>
+<span id="L55"><a href="#L55">  55</a>   `C_1 = {1, 3, 5, 8}`, `C_2 = {1, 3, 6, 8}`, `C_3 = {2, 3, 6, 8}`, `C_4 = {2, 2, 6, 8}` and</span>
+<span id="L56"><a href="#L56">  56</a>   `C_5 = {2, 2, 7, 8}`, and the fact that each of them is obtained from the previous one by</span>
+<span id="L57"><a href="#L57">  57</a>   moving a single robot (`c1_eq` … `c5_eq`).</span>
+<span id="L58"><a href="#L58">  58</a> * **The ASYNC semantics**: it is the one of the **shared layer**,</span>
+<span id="L59"><a href="#L59">  59</a>   `MobilityMatters/Common/Async.lean`: an event is the *Look* of a robot (which takes a</span>
+<span id="L60"><a href="#L60">  60</a>   snapshot of the view), the end of its *Compute* (which changes its light and its internal</span>
+<span id="L61"><a href="#L61">  61</a>   state and makes it hold the action), or its *Move* (which executes the action the robot</span>
+<span id="L62"><a href="#L62">  62</a>   holds, even when it is stale); `Final` is the condition that no robot holds an action and</span>
+<span id="L63"><a href="#L63">  63</a>   every robot decides to stay; `Visited` and `Fair` are the usual conditions.  What this</span>
+<span id="L64"><a href="#L64">  64</a>   file adds is the **model** of the ring: the system `ringSystem` and the algorithm</span>
+<span id="L65"><a href="#L65">  65</a>   `ringAlgorithm` (the rule table).</span>
+<span id="L66"><a href="#L66">  66</a> * **The counterexample itself**: the sequence of events of the hand-checked execution</span>
+<span id="L67"><a href="#L67">  67</a>   (`counterEvents`, with the three stale moves of the report) and the sequence of</span>
+<span id="L68"><a href="#L68">  68</a>   configurations it goes through (`counterConf`).</span>
+<span id="L69"><a href="#L69">  69</a> </span>
+<span id="L70"><a href="#L70">  70</a> ## What this file does *not* prove (yet)</span>
+<span id="L71"><a href="#L71">  71</a> </span>
+<span id="L72"><a href="#L72">  72</a> The verification of the counterexample itself is **not** finished: the lemmas that compute the</span>
+<span id="L73"><a href="#L73">  73</a> decision of the rule at each of the six configurations, the computation of the state of the</span>
+<span id="L74"><a href="#L74">  74</a> execution at each time, and Theorem 1 itself are still missing.  The pieces that are in place</span>
+<span id="L75"><a href="#L75">  75</a> are the model, the rule table, the configurations and the semantics; the missing part is the</span>
+<span id="L76"><a href="#L76">  76</a> *evaluation* of the rule at the six configurations and the step-by-step computation of the</span>
+<span id="L77"><a href="#L77">  77</a> execution.</span>
+<span id="L78"><a href="#L78">  78</a> </span>
+<span id="L79"><a href="#L79">  79</a> ## Correspondence</span>
+<span id="L80"><a href="#L80">  80</a> </span>
+<span id="L81"><a href="#L81">  81</a> | the report `proof/ring-odd-four-async.md` | Lean | status |</span>
+<span id="L82"><a href="#L82">  82</a> |---|---|---|</span>
+<span id="L83"><a href="#L83">  83</a> | §1, the model: an unoriented ring, four oblivious robots, global weak multiplicity detection | `Config`, `occ`, `view` | defined |</span>
+<span id="L84"><a href="#L84">  84</a> | §1, the rule table of Algorithms 5-8 (`search/ring-odd-async/paper.py`) | `rule`, `phase1sym`, `phase1asym`, `phase2a`, `phase3` | defined |</span>
+<span id="L85"><a href="#L85">  85</a> | §1, ASYNC with instantaneous moves, stale moves, fairness | `ringSystem`, `ringAlgorithm`, `Event`, `AState`, `state`, `Fair` (the semantics is the shared layer&#x27;s, `Common/Async.lean`) | defined |</span>
+<span id="L86"><a href="#L86">  86</a> | §1, terminating exploration | `Final`, `Visited` | defined |</span>
+<span id="L87"><a href="#L87">  87</a> | §4.2, the six configurations of the counterexample | `c0` … `c5`, `c1_eq` … `c5_eq` | `c0` … `c5` defined; `c1_eq` … `c5_eq` proved |</span>
+<span id="L88"><a href="#L88">  88</a> | §4.2, the events of the hand-checked execution | `counterEvents`, `counterConf`, `counterPend`, `counterExec` | definitions only (nothing is proved about them; `counterPend`, `counterExec` and `counterConf` are used by no theorem or other declaration) |</span>
+<span id="L89"><a href="#L89">  89</a> | §4.2, &quot;after that every robot completes null cycles forever, so the execution is fair&quot; | `contEvent`, `fairEvents`, `counterFair` | `contEvent`, `fairEvents` defined (`fairEvents` is `counterEvents` before time `15`, then the round-robin); `counterFair` proved: the event stream `fairEvents` is `Async.Fair` |</span>
+<span id="L90"><a href="#L90">  90</a> | §4.2, the start `C_0` has no tower | `c0_inj`, `c0_no_tower` | proved |</span>
+<span id="L91"><a href="#L91">  91</a> | (no counterpart in the report) | `rule_same_node` | proved; it is a rewrite along `c i = c j` and says nothing about the rule |</span>
+<span id="L92"><a href="#L92">  92</a> | §4.2, Theorem 1: the decision of the rule at each step | -- | **not formalised** |</span>
+<span id="L93"><a href="#L93">  93</a> | §4.2, Theorem 1: the state of the execution at each step | -- | **not formalised** |</span>
+<span id="L94"><a href="#L94">  94</a> | §4.2, Theorem 1: the execution ends in a final configuration and visits only `1, …, 8` | -- | **not formalised** (the fairness of the event stream is the row `counterFair` above) |</span>
+<span id="L95"><a href="#L95">  95</a> | §4.1, the SSYNC counterexample to the literal line 23 | -- | not formalised |</span>
+<span id="L96"><a href="#L96">  96</a> | §4.3, Lemmas 2 and 3 (persistence, the partner map) | -- | not formalised |</span>
+<span id="L97"><a href="#L97">  97</a> -/</span>
+<span id="L98"><a href="#L98">  98</a> </span>
+<span id="L99"><a href="#L99">  99</a> namespace MobilityMatters.Theorems.RingOddFourAsync</span>
+<span id="L100"><a href="#L100"> 100</a> </span>
+<span id="L101"><a href="#L101"> 101</a> set_option linter.unusedVariables false</span>
+<span id="L102"><a href="#L102"> 102</a> set_option linter.unusedSectionVars false</span>
+<span id="L103"><a href="#L103"> 103</a> </span>
+<span id="L104"><a href="#L104"> 104</a> open MobilityMatters.Graphs</span>
+<span id="L105"><a href="#L105"> 105</a> open MobilityMatters.Common</span>
+<span id="L106"><a href="#L106"> 106</a> </span>
+<span id="L107"><a href="#L107"> 107</a> variable {n : ℕ} [NeZero n]</span>
+<span id="L108"><a href="#L108"> 108</a> </span>
+<span id="L109"><a href="#L109"> 109</a> /-! ## The model -/</span>
+<span id="L110"><a href="#L110"> 110</a> </span>
+<span id="L111"><a href="#L111"> 111</a> /-- A configuration of the four robots: where each of them stands.  The robots are anonymous</span>
+<span id="L112"><a href="#L112"> 112</a> and oblivious; they are labelled here only so that one can follow them along an execution. -/</span>
+<span id="L113"><a href="#L113"> 113</a> abbrev Config (n : ℕ) := Fin 4 → Fin n</span>
+<span id="L114"><a href="#L114"> 114</a> </span>
+<span id="L115"><a href="#L115"> 115</a> /-- The number of robots on the node `x`.  A robot&#x27;s view is the whole ring with *global weak</span>
+<span id="L116"><a href="#L116"> 116</a> multiplicity detection*, so this number is all that a robot knows about `x`. -/</span>
+<span id="L117"><a href="#L117"> 117</a> def occ (c : Config n) (x : Fin n) : ℕ := (Finset.univ.filter fun i =&gt; c i = x).card</span>
+<span id="L118"><a href="#L118"> 118</a> </span>
+<span id="L119"><a href="#L119"> 119</a> /-- The nodes that hold at least one robot.  It is the image of the four robots, so it has at</span>
+<span id="L120"><a href="#L120"> 120</a> most four elements and everything about it is computable. -/</span>
+<span id="L121"><a href="#L121"> 121</a> def siteFinset (c : Config n) : Finset (Fin n) := (Finset.univ : Finset (Fin 4)).image c</span>
+<span id="L122"><a href="#L122"> 122</a> </span>
+<span id="L123"><a href="#L123"> 123</a> /-- The nodes that hold at least two robots (the towers). -/</span>
+<span id="L124"><a href="#L124"> 124</a> def towers (c : Config n) : Finset (Fin n) := (siteFinset c).filter fun x =&gt; 2 ≤ occ c x</span>
+<span id="L125"><a href="#L125"> 125</a> </span>
+<span id="L126"><a href="#L126"> 126</a> /-- The view of the robot standing at `x`: the number of robots on the node `k` steps clockwise</span>
+<span id="L127"><a href="#L127"> 127</a> from `x`, for every `k`.  The view is the whole ring; the robot has no orientation, so it</span>
+<span id="L128"><a href="#L128"> 128</a> cannot tell `k` from `-k`. -/</span>
+<span id="L129"><a href="#L129"> 129</a> def view (c : Config n) (x : Fin n) : Fin n → ℕ := fun k =&gt; occ c (ringStep n x k.val)</span>
+<span id="L130"><a href="#L130"> 130</a> </span>
+<span id="L131"><a href="#L131"> 131</a> /-- A node holds a robot exactly when it is one of the four positions. -/</span>
+<span id="L132"><a href="#L132"> 132</a> lemma occ_ne_zero_iff {c : Config n} {x : Fin n} : occ c x ≠ 0 ↔ ∃ i : Fin 4, c i = x := by</span>
+<span id="L133"><a href="#L133"> 133</a>   constructor</span>
+<span id="L134"><a href="#L134"> 134</a>   · intro h</span>
+<span id="L135"><a href="#L135"> 135</a>     by_cases hex : ∃ i : Fin 4, c i = x</span>
+<span id="L136"><a href="#L136"> 136</a>     · exact hex</span>
+<span id="L137"><a href="#L137"> 137</a>     · exfalso</span>
+<span id="L138"><a href="#L138"> 138</a>       have hempty : (Finset.univ.filter fun j =&gt; c j = x) = ∅ :=</span>
+<span id="L139"><a href="#L139"> 139</a>         Finset.filter_eq_empty_iff.mpr (fun j hj hjx =&gt; hex ⟨j, hjx⟩)</span>
+<span id="L140"><a href="#L140"> 140</a>       have hcard : (Finset.univ.filter fun j =&gt; c j = x).card = 0 := Finset.card_eq_zero.mpr hempty</span>
+<span id="L141"><a href="#L141"> 141</a>       unfold occ at h</span>
+<span id="L142"><a href="#L142"> 142</a>       omega</span>
+<span id="L143"><a href="#L143"> 143</a>   · rintro ⟨i, hi⟩</span>
+<span id="L144"><a href="#L144"> 144</a>     have hmem : i ∈ (Finset.univ.filter fun j =&gt; c j = x) :=</span>
+<span id="L145"><a href="#L145"> 145</a>       Finset.mem_filter.mpr ⟨Finset.mem_univ i, hi⟩</span>
+<span id="L146"><a href="#L146"> 146</a>     have hcard : (Finset.univ.filter fun j =&gt; c j = x).card ≥ 1 :=</span>
+<span id="L147"><a href="#L147"> 147</a>       Finset.card_pos.mpr (Exists.intro i hmem)</span>
+<span id="L148"><a href="#L148"> 148</a>     unfold occ</span>
+<span id="L149"><a href="#L149"> 149</a>     omega</span>
+<span id="L150"><a href="#L150"> 150</a> </span>
+<span id="L151"><a href="#L151"> 151</a> /-- A node holds a robot exactly when it is one of the four positions. -/</span>
+<span id="L152"><a href="#L152"> 152</a> lemma mem_siteFinset_iff {c : Config n} {x : Fin n} : x ∈ siteFinset c ↔ ∃ i : Fin 4, c i = x := by</span>
+<span id="L153"><a href="#L153"> 153</a>   simp [siteFinset, Finset.mem_image]</span>
+<span id="L154"><a href="#L154"> 154</a> </span>
+<span id="L155"><a href="#L155"> 155</a> /-- What a robot decides to do after looking. -/</span>
+<span id="L156"><a href="#L156"> 156</a> inductive Dec where</span>
+<span id="L157"><a href="#L157"> 157</a>   /-- stay where it is -/</span>
+<span id="L158"><a href="#L158"> 158</a>   | stay</span>
+<span id="L159"><a href="#L159"> 159</a>   /-- move to the clockwise neighbour -/</span>
+<span id="L160"><a href="#L160"> 160</a>   | plus</span>
+<span id="L161"><a href="#L161"> 161</a>   /-- move to the counterclockwise neighbour -/</span>
+<span id="L162"><a href="#L162"> 162</a>   | minus</span>
+<span id="L163"><a href="#L163"> 163</a>   deriving DecidableEq, Repr</span>
+<span id="L164"><a href="#L164"> 164</a> </span>
+<span id="L165"><a href="#L165"> 165</a> /-- The node a robot reaches with a decision. -/</span>
+<span id="L166"><a href="#L166"> 166</a> def target (n : ℕ) (x : Fin n) : Dec → Fin n</span>
+<span id="L167"><a href="#L167"> 167</a>   | .stay =&gt; x</span>
+<span id="L168"><a href="#L168"> 168</a>   | .plus =&gt; ringNext n x</span>
+<span id="L169"><a href="#L169"> 169</a>   | .minus =&gt; ringPrev n x</span>
+<span id="L170"><a href="#L170"> 170</a> </span>
+<span id="L171"><a href="#L171"> 171</a> /-! ### Holes: the gaps between the occupied nodes -/</span>
+<span id="L172"><a href="#L172"> 172</a> </span>
+<span id="L173"><a href="#L173"> 173</a> /-- The set of lengths of the holes that start at `x` in the clockwise direction: `k` is in the</span>
+<span id="L174"><a href="#L174"> 174</a> set when the node `k` steps clockwise from `x` holds a robot. -/</span>
+<span id="L175"><a href="#L175"> 175</a> def holeSet (c : Config n) (x : Fin n) : Finset ℕ :=</span>
+<span id="L176"><a href="#L176"> 176</a>   (Finset.range n).filter fun k =&gt; 0 &lt; k ∧ occ c (ringStep n x k) ≠ 0</span>
+<span id="L177"><a href="#L177"> 177</a> </span>
+<span id="L178"><a href="#L178"> 178</a> /-- The set of lengths of the holes that start at `x` in the counterclockwise direction. -/</span>
+<span id="L179"><a href="#L179"> 179</a> def holeSetB (c : Config n) (x : Fin n) : Finset ℕ :=</span>
+<span id="L180"><a href="#L180"> 180</a>   (Finset.range n).filter fun k =&gt; 0 &lt; k ∧ occ c (ringStep n x (n - k)) ≠ 0</span>
+<span id="L181"><a href="#L181"> 181</a> </span>
+<span id="L182"><a href="#L182"> 182</a> /-- The length of the hole that starts at `x` in the clockwise direction: the number of empty</span>
+<span id="L183"><a href="#L183"> 183</a> nodes between `x` and the next occupied node.  It is `0` when `x` is the only occupied node. -/</span>
+<span id="L184"><a href="#L184"> 184</a> def holeFwd (c : Config n) (x : Fin n) : ℕ :=</span>
+<span id="L185"><a href="#L185"> 185</a>   if hs : (holeSet c x).Nonempty then (holeSet c x).min&#x27; hs else 0</span>
+<span id="L186"><a href="#L186"> 186</a> </span>
+<span id="L187"><a href="#L187"> 187</a> /-- The length of the hole that starts at `x` in the counterclockwise direction. -/</span>
+<span id="L188"><a href="#L188"> 188</a> def holeBwd (c : Config n) (x : Fin n) : ℕ :=</span>
+<span id="L189"><a href="#L189"> 189</a>   if hs : (holeSetB c x).Nonempty then (holeSetB c x).min&#x27; hs else 0</span>
+<span id="L190"><a href="#L190"> 190</a> </span>
+<span id="L191"><a href="#L191"> 191</a> /-- The next occupied node in the clockwise direction from `x`. -/</span>
+<span id="L192"><a href="#L192"> 192</a> def nextFwd (c : Config n) (x : Fin n) : Fin n := ringStep n x (holeFwd c x)</span>
+<span id="L193"><a href="#L193"> 193</a> </span>
+<span id="L194"><a href="#L194"> 194</a> /-- The next occupied node in the counterclockwise direction from `x`. -/</span>
+<span id="L195"><a href="#L195"> 195</a> def prevFwd (c : Config n) (x : Fin n) : Fin n := ringStep n x (n - holeBwd c x)</span>
+<span id="L196"><a href="#L196"> 196</a> </span>
+<span id="L197"><a href="#L197"> 197</a> /-- The length of the hole that starts at `x` in the clockwise direction is the least `k` in</span>
+<span id="L198"><a href="#L198"> 198</a> `holeSet c x`. -/</span>
+<span id="L199"><a href="#L199"> 199</a> lemma holeFwd_eq {c : Config n} {x : Fin n} {k : ℕ} (hk1 : k ∈ holeSet c x)</span>
+<span id="L200"><a href="#L200"> 200</a>     (hk2 : ∀ j ∈ holeSet c x, k ≤ j) : holeFwd c x = k := by</span>
+<span id="L201"><a href="#L201"> 201</a>   have hs : (holeSet c x).Nonempty := Exists.intro k hk1</span>
+<span id="L202"><a href="#L202"> 202</a>   unfold holeFwd</span>
+<span id="L203"><a href="#L203"> 203</a>   rw [dite_eq_left hs]</span>
+<span id="L204"><a href="#L204"> 204</a>   have hmem : (holeSet c x).min&#x27; hs ∈ holeSet c x := Finset.min&#x27;_mem _ hs</span>
+<span id="L205"><a href="#L205"> 205</a>   have hle : (holeSet c x).min&#x27; hs ≤ k := Finset.min&#x27;_le _ _ hk1</span>
+<span id="L206"><a href="#L206"> 206</a>   have h3 := hk2 ((holeSet c x).min&#x27; hs) hmem</span>
+<span id="L207"><a href="#L207"> 207</a>   omega</span>
+<span id="L208"><a href="#L208"> 208</a> </span>
+<span id="L209"><a href="#L209"> 209</a> /-- The length of the hole that starts at `x` in the counterclockwise direction is the least</span>
+<span id="L210"><a href="#L210"> 210</a> `k` in `holeSetB c x`. -/</span>
+<span id="L211"><a href="#L211"> 211</a> lemma holeBwd_eq {c : Config n} {x : Fin n} {k : ℕ} (hk1 : k ∈ holeSetB c x)</span>
+<span id="L212"><a href="#L212"> 212</a>     (hk2 : ∀ j ∈ holeSetB c x, k ≤ j) : holeBwd c x = k := by</span>
+<span id="L213"><a href="#L213"> 213</a>   have hs : (holeSetB c x).Nonempty := Exists.intro k hk1</span>
+<span id="L214"><a href="#L214"> 214</a>   unfold holeBwd</span>
+<span id="L215"><a href="#L215"> 215</a>   rw [dite_eq_left hs]</span>
+<span id="L216"><a href="#L216"> 216</a>   have hmem : (holeSetB c x).min&#x27; hs ∈ holeSetB c x := Finset.min&#x27;_mem _ hs</span>
+<span id="L217"><a href="#L217"> 217</a>   have hle : (holeSetB c x).min&#x27; hs ≤ k := Finset.min&#x27;_le _ _ hk1</span>
+<span id="L218"><a href="#L218"> 218</a>   have h3 := hk2 ((holeSetB c x).min&#x27; hs) hmem</span>
+<span id="L219"><a href="#L219"> 219</a>   omega</span>
+<span id="L220"><a href="#L220"> 220</a> </span>
+<span id="L221"><a href="#L221"> 221</a> /-- When the hole that starts at `x` in the clockwise direction is not empty, the next occupied</span>
+<span id="L222"><a href="#L222"> 222</a> node is at the end of the hole. -/</span>
+<span id="L223"><a href="#L223"> 223</a> lemma nextFwd_eq {c : Config n} {x : Fin n} {k : ℕ} (hk1 : k ∈ holeSet c x)</span>
+<span id="L224"><a href="#L224"> 224</a>     (hk2 : ∀ j ∈ holeSet c x, k ≤ j) : nextFwd c x = ringStep n x k := by</span>
+<span id="L225"><a href="#L225"> 225</a>   unfold nextFwd</span>
+<span id="L226"><a href="#L226"> 226</a>   rw [holeFwd_eq hk1 hk2]</span>
+<span id="L227"><a href="#L227"> 227</a> </span>
+<span id="L228"><a href="#L228"> 228</a> /-- When the hole that starts at `x` in the counterclockwise direction is not empty, the next</span>
+<span id="L229"><a href="#L229"> 229</a> occupied node in that direction is at the end of the hole. -/</span>
+<span id="L230"><a href="#L230"> 230</a> lemma prevFwd_eq {c : Config n} {x : Fin n} {k : ℕ} (hk1 : k ∈ holeSetB c x)</span>
+<span id="L231"><a href="#L231"> 231</a>     (hk2 : ∀ j ∈ holeSetB c x, k ≤ j) : prevFwd c x = ringStep n x (n - k) := by</span>
+<span id="L232"><a href="#L232"> 232</a>   unfold prevFwd</span>
+<span id="L233"><a href="#L233"> 233</a>   rw [holeBwd_eq hk1 hk2]</span>
+<span id="L234"><a href="#L234"> 234</a> </span>
+<span id="L235"><a href="#L235"> 235</a> /-- The number of a node given as a literal. -/</span>
+<span id="L236"><a href="#L236"> 236</a> @[simp] lemma fin_val_mk {n : ℕ} {k : ℕ} {hk : k &lt; n} : (⟨k, hk⟩ : Fin n).val = k := rfl</span>
+<span id="L237"><a href="#L237"> 237</a> </span>
+<span id="L238"><a href="#L238"> 238</a> /-- The value of the node `k` steps clockwise from `x`, when there is no wrap around. -/</span>
+<span id="L239"><a href="#L239"> 239</a> lemma ringStep_val {x : Fin n} {k : ℕ} (hk : x.val + k &lt; n) : (ringStep n x k).val = x.val + k := by</span>
+<span id="L240"><a href="#L240"> 240</a>   show (x.val + k) % n = x.val + k</span>
+<span id="L241"><a href="#L241"> 241</a>   exact Nat.mod_eq_of_lt hk</span>
+<span id="L242"><a href="#L242"> 242</a> </span>
+<span id="L243"><a href="#L243"> 243</a> /-- The value of the node `k` steps clockwise from the node `a`, given by its number. -/</span>
+<span id="L244"><a href="#L244"> 244</a> lemma ringStep_val&#x27; {a k : ℕ} (ha : a &lt; n) (hk : a + k &lt; n) :</span>
+<span id="L245"><a href="#L245"> 245</a>     (ringStep n ⟨a, ha⟩ k).val = a + k := by</span>
+<span id="L246"><a href="#L246"> 246</a>   have h1 : (⟨a, ha⟩ : Fin n).val + k &lt; n := by</span>
+<span id="L247"><a href="#L247"> 247</a>     show a + k &lt; n</span>
+<span id="L248"><a href="#L248"> 248</a>     omega</span>
+<span id="L249"><a href="#L249"> 249</a>   rw [ringStep_val h1]</span>
+<span id="L250"><a href="#L250"> 250</a> </span>
+<span id="L251"><a href="#L251"> 251</a> /-! ### The cyclic structure of a configuration -/</span>
+<span id="L252"><a href="#L252"> 252</a> </span>
+<span id="L253"><a href="#L253"> 253</a> /-- The occupied nodes of a configuration, in clockwise order, and the lengths of the holes</span>
+<span id="L254"><a href="#L254"> 254</a> between them.  The first node is the smallest one; the structure is repeated in the</span>
+<span id="L255"><a href="#L255"> 255</a> degenerate cases (fewer than four occupied nodes), which the rule never uses. -/</span>
+<span id="L256"><a href="#L256"> 256</a> structure Cyc (c : Config n) where</span>
+<span id="L257"><a href="#L257"> 257</a>   /-- the occupied nodes, in clockwise order, the first one being the smallest -/</span>
+<span id="L258"><a href="#L258"> 258</a>   p : Fin 4 → Fin n</span>
+<span id="L259"><a href="#L259"> 259</a>   /-- `g i` is the length of the hole between `p i` and `p (i+1)` -/</span>
+<span id="L260"><a href="#L260"> 260</a>   g : Fin 4 → ℕ</span>
+<span id="L261"><a href="#L261"> 261</a> </span>
+<span id="L262"><a href="#L262"> 262</a> /-- The smallest occupied node of a configuration (there is always one: the four robots are</span>
+<span id="L263"><a href="#L263"> 263</a> somewhere). -/</span>
+<span id="L264"><a href="#L264"> 264</a> def minSite (c : Config n) : Fin n :=</span>
+<span id="L265"><a href="#L265"> 265</a>   (siteFinset c).min&#x27; (Exists.intro (c 0) (Finset.mem_image_of_mem _ (Finset.mem_univ 0)))</span>
+<span id="L266"><a href="#L266"> 266</a> </span>
+<span id="L267"><a href="#L267"> 267</a> /-- The cyclic structure of a configuration. -/</span>
+<span id="L268"><a href="#L268"> 268</a> def cyc (c : Config n) : Cyc c :=</span>
+<span id="L269"><a href="#L269"> 269</a>   let m : Fin n := minSite c</span>
+<span id="L270"><a href="#L270"> 270</a>   let p1 : Fin n := nextFwd c m</span>
+<span id="L271"><a href="#L271"> 271</a>   let p2 : Fin n := nextFwd c p1</span>
+<span id="L272"><a href="#L272"> 272</a>   let p3 : Fin n := nextFwd c p2</span>
+<span id="L273"><a href="#L273"> 273</a>   { p := fun i =&gt; match i with</span>
+<span id="L274"><a href="#L274"> 274</a>       | 0 =&gt; m</span>
+<span id="L275"><a href="#L275"> 275</a>       | 1 =&gt; p1</span>
+<span id="L276"><a href="#L276"> 276</a>       | 2 =&gt; p2</span>
+<span id="L277"><a href="#L277"> 277</a>       | 3 =&gt; p3</span>
+<span id="L278"><a href="#L278"> 278</a>     g := fun i =&gt; match i with</span>
+<span id="L279"><a href="#L279"> 279</a>       | 0 =&gt; holeFwd c m</span>
+<span id="L280"><a href="#L280"> 280</a>       | 1 =&gt; holeFwd c p1</span>
+<span id="L281"><a href="#L281"> 281</a>       | 2 =&gt; holeFwd c p2</span>
+<span id="L282"><a href="#L282"> 282</a>       | 3 =&gt; holeFwd c p3 }</span>
+<span id="L283"><a href="#L283"> 283</a> </span>
+<span id="L284"><a href="#L284"> 284</a> /-- The index of the node `x` in the cyclic structure, when `x` is one of the four occupied</span>
+<span id="L285"><a href="#L285"> 285</a> nodes. -/</span>
+<span id="L286"><a href="#L286"> 286</a> def cycIndex {c : Config n} (cyc : Cyc c) (x : Fin n) : Option (Fin 4) :=</span>
+<span id="L287"><a href="#L287"> 287</a>   if x = cyc.p 0 then some 0</span>
+<span id="L288"><a href="#L288"> 288</a>   else if x = cyc.p 1 then some 1</span>
+<span id="L289"><a href="#L289"> 289</a>   else if x = cyc.p 2 then some 2</span>
+<span id="L290"><a href="#L290"> 290</a>   else if x = cyc.p 3 then some 3</span>
+<span id="L291"><a href="#L291"> 291</a>   else none</span>
+<span id="L292"><a href="#L292"> 292</a> </span>
+<span id="L293"><a href="#L293"> 293</a> /-- The successor of an index of the cyclic structure, cyclically. -/</span>
+<span id="L294"><a href="#L294"> 294</a> def succ4 (i : Fin 4) : Fin 4 := ⟨(i.val + 1) % 4, by omega⟩</span>
+<span id="L295"><a href="#L295"> 295</a> </span>
+<span id="L296"><a href="#L296"> 296</a> /-- The successor of the successor of an index, cyclically. -/</span>
+<span id="L297"><a href="#L297"> 297</a> def succ42 (i : Fin 4) : Fin 4 := ⟨(i.val + 2) % 4, by omega⟩</span>
+<span id="L298"><a href="#L298"> 298</a> </span>
+<span id="L299"><a href="#L299"> 299</a> /-- The successor of the successor of the successor of an index, cyclically. -/</span>
+<span id="L300"><a href="#L300"> 300</a> def succ43 (i : Fin 4) : Fin 4 := ⟨(i.val + 3) % 4, by omega⟩</span>
+<span id="L301"><a href="#L301"> 301</a> </span>
+<span id="L302"><a href="#L302"> 302</a> /-! ### Phase 1 in a symmetric configuration -/</span>
+<span id="L303"><a href="#L303"> 303</a> </span>
+<span id="L304"><a href="#L304"> 304</a> /-- A configuration is symmetric when two opposite holes have the same length: then the four</span>
+<span id="L305"><a href="#L305"> 305</a> robots form two twin pairs, and the two other holes (the *side holes*) separate them. -/</span>
+<span id="L306"><a href="#L306"> 306</a> def isSym (cyc : Cyc c) : Prop := cyc.g 1 = cyc.g 3 ∨ cyc.g 0 = cyc.g 2</span>
+<span id="L307"><a href="#L307"> 307</a> </span>
+<span id="L308"><a href="#L308"> 308</a> /-- The twin of the node `p i`: the length of the hole between them, and whether the twin is the</span>
+<span id="L309"><a href="#L309"> 309</a> next node in clockwise order. -/</span>
+<span id="L310"><a href="#L310"> 310</a> def twin (cyc : Cyc c) (i : Fin 4) : ℕ × Bool :=</span>
+<span id="L311"><a href="#L311"> 311</a>   if cyc.g 1 = cyc.g 3 then</span>
+<span id="L312"><a href="#L312"> 312</a>     match i with</span>
+<span id="L313"><a href="#L313"> 313</a>     | 0 =&gt; (cyc.g 0, true)</span>
+<span id="L314"><a href="#L314"> 314</a>     | 1 =&gt; (cyc.g 0, false)</span>
+<span id="L315"><a href="#L315"> 315</a>     | 2 =&gt; (cyc.g 2, true)</span>
+<span id="L316"><a href="#L316"> 316</a>     | 3 =&gt; (cyc.g 2, false)</span>
+<span id="L317"><a href="#L317"> 317</a>   else</span>
+<span id="L318"><a href="#L318"> 318</a>     match i with</span>
+<span id="L319"><a href="#L319"> 319</a>     | 0 =&gt; (cyc.g 3, false)</span>
+<span id="L320"><a href="#L320"> 320</a>     | 1 =&gt; (cyc.g 1, true)</span>
+<span id="L321"><a href="#L321"> 321</a>     | 2 =&gt; (cyc.g 1, false)</span>
+<span id="L322"><a href="#L322"> 322</a>     | 3 =&gt; (cyc.g 3, true)</span>
+<span id="L323"><a href="#L323"> 323</a> </span>
+<span id="L324"><a href="#L324"> 324</a> /-- The three parameters of Phase 1 in a symmetric configuration: `E` is the length of the hole</span>
+<span id="L325"><a href="#L325"> 325</a> of the even twin pair, `O` the length of the hole of the odd twin pair, and `c` the length of a</span>
+<span id="L326"><a href="#L326"> 326</a> side hole. -/</span>
+<span id="L327"><a href="#L327"> 327</a> def symParams (cyc : Cyc c) : ℕ × ℕ × ℕ :=</span>
+<span id="L328"><a href="#L328"> 328</a>   if cyc.g 1 = cyc.g 3 then</span>
+<span id="L329"><a href="#L329"> 329</a>     (if cyc.g 0 % 2 = 0 then cyc.g 0 else cyc.g 2, if cyc.g 0 % 2 = 0 then cyc.g 2 else cyc.g 0,</span>
+<span id="L330"><a href="#L330"> 330</a>       cyc.g 1)</span>
+<span id="L331"><a href="#L331"> 331</a>   else</span>
+<span id="L332"><a href="#L332"> 332</a>     (if cyc.g 1 % 2 = 0 then cyc.g 1 else cyc.g 3, if cyc.g 1 % 2 = 0 then cyc.g 3 else cyc.g 1,</span>
+<span id="L333"><a href="#L333"> 333</a>       cyc.g 0)</span>
+<span id="L334"><a href="#L334"> 334</a> </span>
+<span id="L335"><a href="#L335"> 335</a> /-- What Phase 1 prescribes to the even pair and to the odd pair of a symmetric configuration:</span>
+<span id="L336"><a href="#L336"> 336</a> `some true` means &quot;move towards the twin&quot;, `some false` means &quot;move away from the twin&quot;, and</span>
+<span id="L337"><a href="#L337"> 337</a> `none` means &quot;stay&quot;. -/</span>
+<span id="L338"><a href="#L338"> 338</a> def symInstr (lit : Bool) (cyc : Cyc c) : Option Bool × Option Bool :=</span>
+<span id="L339"><a href="#L339"> 339</a>   let (E, O, cc) := symParams cyc</span>
+<span id="L340"><a href="#L340"> 340</a>   if h1 : E = 2 ∧ cc = 1 then (some true, none)</span>
+<span id="L341"><a href="#L341"> 341</a>   else if h2 : E = O + 1 then</span>
+<span id="L342"><a href="#L342"> 342</a>     if h3 : cc % 2 = 0 then (some (E &gt; 2), none)</span>
+<span id="L343"><a href="#L343"> 343</a>     else if h4 : cc ≠ 1 then (none, some false)</span>
+<span id="L344"><a href="#L344"> 344</a>     else (some true, none)</span>
+<span id="L345"><a href="#L345"> 345</a>   else</span>
+<span id="L346"><a href="#L346"> 346</a>     ((if h5 : E &gt; 2 then (if h6 : cc = 1 then some true else none)</span>
+<span id="L347"><a href="#L347"> 347</a>       else (if h7 : lit then (if h8 : cc ≠ 1 then some false else none) else none)),</span>
+<span id="L348"><a href="#L348"> 348</a>       (if h9 : cc ≠ 1 then some false else none))</span>
+<span id="L349"><a href="#L349"> 349</a> </span>
+<span id="L350"><a href="#L350"> 350</a> /-- Phase 1 of Exploration-odd in a symmetric configuration. -/</span>
+<span id="L351"><a href="#L351"> 351</a> def phase1sym (lit : Bool) (cyc : Cyc c) (i : Fin 4) : Dec :=</span>
+<span id="L352"><a href="#L352"> 352</a>   let (hole, nextIsTwin) := twin cyc i</span>
+<span id="L353"><a href="#L353"> 353</a>   let (instrA, instrB) := symInstr lit cyc</span>
+<span id="L354"><a href="#L354"> 354</a>   let instr := if hole % 2 = 0 then instrA else instrB</span>
+<span id="L355"><a href="#L355"> 355</a>   match instr with</span>
+<span id="L356"><a href="#L356"> 356</a>   | none =&gt; .stay</span>
+<span id="L357"><a href="#L357"> 357</a>   | some inward =&gt;</span>
+<span id="L358"><a href="#L358"> 358</a>     if inward then (if nextIsTwin then .plus else .minus) else (if nextIsTwin then .minus else .plus)</span>
+<span id="L359"><a href="#L359"> 359</a> </span>
+<span id="L360"><a href="#L360"> 360</a> /-! ### Phase 1 in an asymmetric configuration -/</span>
+<span id="L361"><a href="#L361"> 361</a> </span>
+<span id="L362"><a href="#L362"> 362</a> /-- The indices of the holes of minimal length. -/</span>
+<span id="L363"><a href="#L363"> 363</a> def minHoles (cyc : Cyc c) : List (Fin 4) :=</span>
+<span id="L364"><a href="#L364"> 364</a>   let d := min (cyc.g 0) (min (cyc.g 1) (min (cyc.g 2) (cyc.g 3)))</span>
+<span id="L365"><a href="#L365"> 365</a>   [0, 1, 2, 3].filter fun j =&gt; cyc.g j = d</span>
+<span id="L366"><a href="#L366"> 366</a> </span>
+<span id="L367"><a href="#L367"> 367</a> /-- Phase 1 of Exploration-odd in an asymmetric configuration. -/</span>
+<span id="L368"><a href="#L368"> 368</a> def phase1asym (cyc : Cyc c) (i : Fin 4) : Dec :=</span>
+<span id="L369"><a href="#L369"> 369</a>   let d := min (cyc.g 0) (min (cyc.g 1) (min (cyc.g 2) (cyc.g 3)))</span>
+<span id="L370"><a href="#L370"> 370</a>   let block3 (b : Fin 4) : Dec :=</span>
+<span id="L371"><a href="#L371"> 371</a>     -- the block of three is (p b, p (succ4 b), p (succ42 b)); the lone robot is p (succ43 b)</span>
+<span id="L372"><a href="#L372"> 372</a>     if h : d &gt; 1 then</span>
+<span id="L373"><a href="#L373"> 373</a>       if i = b then .plus else if i = succ42 b then .minus else .stay</span>
+<span id="L374"><a href="#L374"> 374</a>     else</span>
+<span id="L375"><a href="#L375"> 375</a>       let x := cyc.g (succ42 b)</span>
+<span id="L376"><a href="#L376"> 376</a>       let y := cyc.g (succ43 b)</span>
+<span id="L377"><a href="#L377"> 377</a>       if h2 : min x y ≥ 3 then</span>
+<span id="L378"><a href="#L378"> 378</a>         if i = succ43 b then (if x &lt; y then .minus else .plus) else .stay</span>
+<span id="L379"><a href="#L379"> 379</a>       else .stay</span>
+<span id="L380"><a href="#L380"> 380</a>   match minHoles cyc with</span>
+<span id="L381"><a href="#L381"> 381</a>   | [j] =&gt;</span>
+<span id="L382"><a href="#L382"> 382</a>     -- the block is (p j, p (succ4 j)); the two lone robots are p (succ42 j) and p (succ43 j)</span>
+<span id="L383"><a href="#L383"> 383</a>     if cyc.g (succ4 j) &lt; cyc.g (succ43 j) then</span>
+<span id="L384"><a href="#L384"> 384</a>       if i = succ42 j then .minus else .stay</span>
+<span id="L385"><a href="#L385"> 385</a>     else</span>
+<span id="L386"><a href="#L386"> 386</a>       if i = succ43 j then .plus else .stay</span>
+<span id="L387"><a href="#L387"> 387</a>   | [j, k] =&gt;</span>
+<span id="L388"><a href="#L388"> 388</a>     if k = succ4 j then block3 j</span>
+<span id="L389"><a href="#L389"> 389</a>     else if j = succ4 k then block3 k</span>
+<span id="L390"><a href="#L390"> 390</a>     else .stay</span>
+<span id="L391"><a href="#L391"> 391</a>   | _ =&gt; .stay</span>
+<span id="L392"><a href="#L392"> 392</a> </span>
+<span id="L393"><a href="#L393"> 393</a> /-! ### Phase 2: the A-tower-plan -/</span>
+<span id="L394"><a href="#L394"> 394</a> </span>
+<span id="L395"><a href="#L395"> 395</a> /-- The index of the first robot of the block of three consecutive occupied nodes that has a</span>
+<span id="L396"><a href="#L396"> 396</a> lone robot at distance two, if there is one. -/</span>
+<span id="L397"><a href="#L397"> 397</a> def aPlanIdx (cyc : Cyc c) : Option (Fin 4) :=</span>
+<span id="L398"><a href="#L398"> 398</a>   let test (b : Fin 4) : Bool :=</span>
+<span id="L399"><a href="#L399"> 399</a>     decide (cyc.g b = 1 ∧ cyc.g (succ4 b) = 1 ∧</span>
+<span id="L400"><a href="#L400"> 400</a>       (cyc.g (succ42 b) = 2 ∨ cyc.g (succ43 b) = 2))</span>
+<span id="L401"><a href="#L401"> 401</a>   if h : test 0 then some 0</span>
+<span id="L402"><a href="#L402"> 402</a>   else if h : test 1 then some 1</span>
+<span id="L403"><a href="#L403"> 403</a>   else if h : test 2 then some 2</span>
+<span id="L404"><a href="#L404"> 404</a>   else if h : test 3 then some 3</span>
+<span id="L405"><a href="#L405"> 405</a>   else none</span>
+<span id="L406"><a href="#L406"> 406</a> </span>
+<span id="L407"><a href="#L407"> 407</a> /-- Phase 2 of Exploration-odd in the A-tower-plan: the middle robot of the block of three</span>
+<span id="L408"><a href="#L408"> 408</a> moves towards the end that has no robot at distance two beyond it. -/</span>
+<span id="L409"><a href="#L409"> 409</a> def phase2a (cyc : Cyc c) (i : Fin 4) : Dec :=</span>
+<span id="L410"><a href="#L410"> 410</a>   match aPlanIdx cyc with</span>
+<span id="L411"><a href="#L411"> 411</a>   | none =&gt; .stay</span>
+<span id="L412"><a href="#L412"> 412</a>   | some b =&gt;</span>
+<span id="L413"><a href="#L413"> 413</a>     if i = succ4 b then (if cyc.g (succ42 b) = 2 then .minus else .plus) else .stay</span>
+<span id="L414"><a href="#L414"> 414</a> </span>
+<span id="L415"><a href="#L415"> 415</a> /-! ### Phase 3: the configuration has a tower -/</span>
+<span id="L416"><a href="#L416"> 416</a> </span>
+<span id="L417"><a href="#L417"> 417</a> /-- The node of the tower, when there is one. -/</span>
+<span id="L418"><a href="#L418"> 418</a> def towerNode (c : Config n) : Fin n :=</span>
+<span id="L419"><a href="#L419"> 419</a>   if hs : (towers c).Nonempty then (towers c).min&#x27; hs else minSite c</span>
+<span id="L420"><a href="#L420"> 420</a> </span>
+<span id="L421"><a href="#L421"> 421</a> /-- The direction in which the robot at `x` approaches the node `T` along a shortest path. -/</span>
+<span id="L422"><a href="#L422"> 422</a> def towardT (n : ℕ) (T x : Fin n) : Dec :=</span>
+<span id="L423"><a href="#L423"> 423</a>   if cycleDist n (ringNext n x) T &lt; cycleDist n x T then .plus else .minus</span>
+<span id="L424"><a href="#L424"> 424</a> </span>
+<span id="L425"><a href="#L425"> 425</a> /-- The direction in which the robot at `x` moves away from the node `T`. -/</span>
+<span id="L426"><a href="#L426"> 426</a> def awayT (n : ℕ) (T x : Fin n) : Dec :=</span>
+<span id="L427"><a href="#L427"> 427</a>   match towardT n T x with</span>
+<span id="L428"><a href="#L428"> 428</a>   | .plus =&gt; .minus</span>
+<span id="L429"><a href="#L429"> 429</a>   | _ =&gt; .plus</span>
+<span id="L430"><a href="#L430"> 430</a> </span>
+<span id="L431"><a href="#L431"> 431</a> /-- The &quot;guide&quot; of a tower: the direction `g` in which the pattern &quot;empty, robot, empty,</span>
+<span id="L432"><a href="#L432"> 432</a> robot&quot; stands at distance `1, 2, 3, 4` from the tower.  As in the transcription, the</span>
+<span id="L433"><a href="#L433"> 433</a> counterclockwise guide has priority. -/</span>
+<span id="L434"><a href="#L434"> 434</a> def guideSign (c : Config n) (T : Fin n) : Option (Fin n) :=</span>
+<span id="L435"><a href="#L435"> 435</a>   let p1 : Prop := occ c (ringStep n T 1) = 0 ∧ occ c (ringStep n T 2) = 1 ∧</span>
+<span id="L436"><a href="#L436"> 436</a>     occ c (ringStep n T 3) = 0 ∧ occ c (ringStep n T 4) = 1</span>
+<span id="L437"><a href="#L437"> 437</a>   let p2 : Prop := occ c (ringStep n T (n - 1)) = 0 ∧ occ c (ringStep n T (n - 2)) = 1 ∧</span>
+<span id="L438"><a href="#L438"> 438</a>     occ c (ringStep n T (n - 3)) = 0 ∧ occ c (ringStep n T (n - 4)) = 1</span>
+<span id="L439"><a href="#L439"> 439</a>   if p2 then some ⟨n - 1, by have := NeZero.pos n; omega⟩ else if p1 then some 1 else none</span>
+<span id="L440"><a href="#L440"> 440</a> </span>
+<span id="L441"><a href="#L441"> 441</a> /-- Phase 3 of Exploration-odd: the configuration has a tower.  The robots that are not</span>
+<span id="L442"><a href="#L442"> 442</a> on the tower node are the *singles*. -/</span>
+<span id="L443"><a href="#L443"> 443</a> def phase3 (c : Config n) (x : Fin n) : Dec :=</span>
+<span id="L444"><a href="#L444"> 444</a>   if h : (siteFinset c).card = 3 then</span>
+<span id="L445"><a href="#L445"> 445</a>     let T : Fin n := towerNode c</span>
+<span id="L446"><a href="#L446"> 446</a>     if x = T then .stay</span>
+<span id="L447"><a href="#L447"> 447</a>     else if ¬ (∃ i, c i = x ∧ c i ≠ T) then .stay</span>
+<span id="L448"><a href="#L448"> 448</a>     else</span>
+<span id="L449"><a href="#L449"> 449</a>       let d := cycleDist n T x</span>
+<span id="L450"><a href="#L450"> 450</a>       if d = 1 then .stay</span>
+<span id="L451"><a href="#L451"> 451</a>       else if ∃ i, c i ≠ T ∧ cycleDist n T (c i) = 1 then</span>
+<span id="L452"><a href="#L452"> 452</a>         -- move towards the tower, through the hole we share</span>
+<span id="L453"><a href="#L453"> 453</a>         if nextFwd c x = T then .plus else .minus</span>
+<span id="L454"><a href="#L454"> 454</a>       else</span>
+<span id="L455"><a href="#L455"> 455</a>         match guideSign c T with</span>
+<span id="L456"><a href="#L456"> 456</a>         | some g =&gt;</span>
+<span id="L457"><a href="#L457"> 457</a>           if d ≠ 2 ∧ occ c (ringStep n x (if g = 1 then n - 1 else 1)) = 0 then</span>
+<span id="L458"><a href="#L458"> 458</a>             (if g = 1 then .minus else .plus)</span>
+<span id="L459"><a href="#L459"> 459</a>           else .stay</span>
+<span id="L460"><a href="#L460"> 460</a>         | none =&gt;</span>
+<span id="L461"><a href="#L461"> 461</a>           if d = 2 then</span>
+<span id="L462"><a href="#L462"> 462</a>             if occ c (ringNext n x) ≠ 0 ∨ occ c (ringPrev n x) ≠ 0 then towardT n T x</span>
+<span id="L463"><a href="#L463"> 463</a>             else awayT n T x</span>
+<span id="L464"><a href="#L464"> 464</a>           else if ¬ (∃ i, c i ≠ T ∧ cycleDist n T (c i) = 2) then</span>
+<span id="L465"><a href="#L465"> 465</a>             if occ c (ringNext n x) = 0 ∧ occ c (ringPrev n x) = 0 ∧ d ≠ (n - 1) / 2 then</span>
+<span id="L466"><a href="#L466"> 466</a>               awayT n T x</span>
+<span id="L467"><a href="#L467"> 467</a>             else .stay</span>
+<span id="L468"><a href="#L468"> 468</a>           else .stay</span>
+<span id="L469"><a href="#L469"> 469</a>   else .stay</span>
+<span id="L470"><a href="#L470"> 470</a> </span>
+<span id="L471"><a href="#L471"> 471</a> /-! ### The rule table -/</span>
+<span id="L472"><a href="#L472"> 472</a> </span>
+<span id="L473"><a href="#L473"> 473</a> /-- **The rule table of Exploration-odd.**  `rule lit c x` is the decision of the algorithm for</span>
+<span id="L474"><a href="#L474"> 474</a> a robot standing at the node `x` of the configuration `c`.  The flag `lit` is the reading of</span>
+<span id="L475"><a href="#L475"> 475</a> line 23 of Algorithm 6: `false` is the reading the proofs of Lemmas 6 and 8 of the paper</span>
+<span id="L476"><a href="#L476"> 476</a> describe (only the odd pair moves when the even pair&#x27;s hole is `2`), and `true` is the</span>
+<span id="L477"><a href="#L477"> 477</a> reading of the printed pseudo-code. -/</span>
+<span id="L478"><a href="#L478"> 478</a> def rule (lit : Bool) (c : Config n) (x : Fin n) : Dec :=</span>
+<span id="L479"><a href="#L479"> 479</a>   if htw : (towers c).Nonempty then phase3 c x</span>
+<span id="L480"><a href="#L480"> 480</a>   else</span>
+<span id="L481"><a href="#L481"> 481</a>     let cyc := cyc c</span>
+<span id="L482"><a href="#L482"> 482</a>     if h1 : cyc.g 1 = cyc.g 3 then</span>
+<span id="L483"><a href="#L483"> 483</a>       match cycIndex cyc x with</span>
+<span id="L484"><a href="#L484"> 484</a>       | some i =&gt; phase1sym lit cyc i</span>
+<span id="L485"><a href="#L485"> 485</a>       | none =&gt; .stay</span>
+<span id="L486"><a href="#L486"> 486</a>     else if h2 : cyc.g 0 = cyc.g 2 then</span>
+<span id="L487"><a href="#L487"> 487</a>       match cycIndex cyc x with</span>
+<span id="L488"><a href="#L488"> 488</a>       | some i =&gt; phase1sym lit cyc i</span>
+<span id="L489"><a href="#L489"> 489</a>       | none =&gt; .stay</span>
+<span id="L490"><a href="#L490"> 490</a>     else if hplan : aPlanIdx cyc ≠ none then</span>
+<span id="L491"><a href="#L491"> 491</a>       match cycIndex cyc x with</span>
+<span id="L492"><a href="#L492"> 492</a>       | some i =&gt; phase2a cyc i</span>
+<span id="L493"><a href="#L493"> 493</a>       | none =&gt; .stay</span>
+<span id="L494"><a href="#L494"> 494</a>     else</span>
+<span id="L495"><a href="#L495"> 495</a>       match cycIndex cyc x with</span>
+<span id="L496"><a href="#L496"> 496</a>       | some i =&gt; phase1asym cyc i</span>
+<span id="L497"><a href="#L497"> 497</a>       | none =&gt; .stay</span>
+<span id="L498"><a href="#L498"> 498</a> </span>
+<span id="L499"><a href="#L499"> 499</a> /-! ### The hole between two robots -/</span>
+<span id="L500"><a href="#L500"> 500</a> </span>
+<span id="L501"><a href="#L501"> 501</a> /-- **The hole between two consecutive robots.**  Suppose the robot `i` is at the node</span>
+<span id="L502"><a href="#L502"> 502</a> `a` and the robot `j` at the node `b`, with `a` before `b` in the numbering, and that no other</span>
+<span id="L503"><a href="#L503"> 503</a> robot stands strictly between them.  Then the hole that starts at `a` in the clockwise</span>
+<span id="L504"><a href="#L504"> 504</a> direction has length `b - a`. -/</span>
+<span id="L505"><a href="#L505"> 505</a> lemma holeFwd_of {c : Config n} {i j : Fin 4} {a b : ℕ} (ha : a &lt; n) (hb : b &lt; n)</span>
+<span id="L506"><a href="#L506"> 506</a>     (hi : c i = ⟨a, ha⟩) (hj : c j = ⟨b, hb⟩) (hij : i ≠ j) (hab : a &lt; b)</span>
+<span id="L507"><a href="#L507"> 507</a>     (hnone : ∀ k : Fin 4, ¬ (a &lt; (c k).val ∧ (c k).val &lt; b))</span>
+<span id="L508"><a href="#L508"> 508</a>     (hlt : b - a &lt; n) : holeFwd c ⟨a, ha⟩ = b - a := by</span>
+<span id="L509"><a href="#L509"> 509</a>   refine holeFwd_eq (c := c) ?_ ?_</span>
+<span id="L510"><a href="#L510"> 510</a>   · refine Finset.mem_filter.mpr ⟨Finset.mem_range.mpr ?_, ?_⟩</span>
+<span id="L511"><a href="#L511"> 511</a>     · omega</span>
+<span id="L512"><a href="#L512"> 512</a>     · have hval : (ringStep n ⟨a, ha⟩ (b - a)).val = b := by</span>
+<span id="L513"><a href="#L513"> 513</a>         rw [ringStep_val&#x27; (by omega) (by omega), Nat.add_sub_cancel&#x27; (by omega)]</span>
+<span id="L514"><a href="#L514"> 514</a>       have hnode : ringStep n ⟨a, ha⟩ (b - a) = ⟨b, hb⟩ := Fin.ext hval</span>
+<span id="L515"><a href="#L515"> 515</a>       rw [hnode]</span>
+<span id="L516"><a href="#L516"> 516</a>       exact ⟨by omega, occ_ne_zero_iff.mpr ⟨j, hj⟩⟩</span>
+<span id="L517"><a href="#L517"> 517</a>   · intro m hm</span>
+<span id="L518"><a href="#L518"> 518</a>     have hm1 : 0 &lt; m := (Finset.mem_filter.mp hm).2.1</span>
+<span id="L519"><a href="#L519"> 519</a>     have hm2 : occ c (ringStep n ⟨a, ha⟩ m) ≠ 0 := (Finset.mem_filter.mp hm).2.2</span>
+<span id="L520"><a href="#L520"> 520</a>     by_contra hcon</span>
+<span id="L521"><a href="#L521"> 521</a>     push Not at hcon</span>
+<span id="L522"><a href="#L522"> 522</a>     obtain ⟨k, hk⟩ := occ_ne_zero_iff.mp hm2</span>
+<span id="L523"><a href="#L523"> 523</a>     have hval : (ringStep n ⟨a, ha⟩ m).val = a + m := ringStep_val&#x27; (by omega) (by omega)</span>
+<span id="L524"><a href="#L524"> 524</a>     have hkv : (c k).val = a + m := by</span>
+<span id="L525"><a href="#L525"> 525</a>       have h1 := congrArg Fin.val hk</span>
+<span id="L526"><a href="#L526"> 526</a>       rw [hval] at h1</span>
+<span id="L527"><a href="#L527"> 527</a>       exact h1</span>
+<span id="L528"><a href="#L528"> 528</a>     exact absurd ⟨by omega, by omega⟩ (hnone k)</span>
+<span id="L529"><a href="#L529"> 529</a> </span>
+<span id="L530"><a href="#L530"> 530</a> /-- **The hole that wraps around the ring.**  Suppose the robot `i` is at `x` and the robot `j`</span>
+<span id="L531"><a href="#L531"> 531</a> is at `y`, with `y` before `x` in the numbering, and that every other robot stands strictly</span>
+<span id="L532"><a href="#L532"> 532</a> between `y` and `x`.  Then the hole that starts at `x` in the clockwise direction has length</span>
+<span id="L533"><a href="#L533"> 533</a> `n - x + y`. -/</span>
+<span id="L534"><a href="#L534"> 534</a> lemma holeFwd_wrap {c : Config n} {i j : Fin 4} {a b : ℕ} (ha : a &lt; n) (hb : b &lt; n)</span>
+<span id="L535"><a href="#L535"> 535</a>     (hi : c i = ⟨a, ha⟩) (hj : c j = ⟨b, hb⟩) (hij : i ≠ j) (hab : b &lt; a)</span>
+<span id="L536"><a href="#L536"> 536</a>     (hnone : ∀ k : Fin 4, b ≤ (c k).val ∧ (c k).val ≤ a)</span>
+<span id="L537"><a href="#L537"> 537</a>     (hlt : n - a + b &lt; n) : holeFwd c ⟨a, ha⟩ = n - a + b := by</span>
+<span id="L538"><a href="#L538"> 538</a>   refine holeFwd_eq (c := c) ?_ ?_</span>
+<span id="L539"><a href="#L539"> 539</a>   · refine Finset.mem_filter.mpr ⟨Finset.mem_range.mpr ?_, ?_⟩</span>
+<span id="L540"><a href="#L540"> 540</a>     · omega</span>
+<span id="L541"><a href="#L541"> 541</a>     · have hval : (ringStep n ⟨a, ha⟩ (n - a + b)).val = b := by</span>
+<span id="L542"><a href="#L542"> 542</a>         show (a + (n - a + b)) % n = b</span>
+<span id="L543"><a href="#L543"> 543</a>         rw [show a + (n - a + b) = n + b by omega, Nat.add_mod, Nat.mod_self,</span>
+<span id="L544"><a href="#L544"> 544</a>           Nat.zero_add, Nat.mod_mod, Nat.mod_eq_of_lt hb]</span>
+<span id="L545"><a href="#L545"> 545</a>       have hnode : ringStep n ⟨a, ha⟩ (n - a + b) = ⟨b, hb⟩ := Fin.ext hval</span>
+<span id="L546"><a href="#L546"> 546</a>       rw [hnode]</span>
+<span id="L547"><a href="#L547"> 547</a>       exact ⟨by omega, occ_ne_zero_iff.mpr ⟨j, hj⟩⟩</span>
+<span id="L548"><a href="#L548"> 548</a>   · intro m hm</span>
+<span id="L549"><a href="#L549"> 549</a>     have hm1 : 0 &lt; m := (Finset.mem_filter.mp hm).2.1</span>
+<span id="L550"><a href="#L550"> 550</a>     have hm2 : occ c (ringStep n ⟨a, ha⟩ m) ≠ 0 := (Finset.mem_filter.mp hm).2.2</span>
+<span id="L551"><a href="#L551"> 551</a>     by_contra hcon</span>
+<span id="L552"><a href="#L552"> 552</a>     push Not at hcon</span>
+<span id="L553"><a href="#L553"> 553</a>     obtain ⟨k, hk⟩ := occ_ne_zero_iff.mp hm2</span>
+<span id="L554"><a href="#L554"> 554</a>     have hsum : a + m &lt; n + b := by omega</span>
+<span id="L555"><a href="#L555"> 555</a>     have hval : (ringStep n ⟨a, ha⟩ m).val = (a + m) % n := rfl</span>
+<span id="L556"><a href="#L556"> 556</a>     by_cases hlt&#x27; : a + m &lt; n</span>
+<span id="L557"><a href="#L557"> 557</a>     · have hkv : (c k).val = a + m := by</span>
+<span id="L558"><a href="#L558"> 558</a>         have h1 := congrArg Fin.val hk</span>
+<span id="L559"><a href="#L559"> 559</a>         rw [hval, Nat.mod_eq_of_lt hlt&#x27;] at h1</span>
+<span id="L560"><a href="#L560"> 560</a>         exact h1</span>
+<span id="L561"><a href="#L561"> 561</a>       have hcontra := (hnone k).2</span>
+<span id="L562"><a href="#L562"> 562</a>       rw [hkv] at hcontra</span>
+<span id="L563"><a href="#L563"> 563</a>       omega</span>
+<span id="L564"><a href="#L564"> 564</a>     · have hkv : (c k).val = a + m - n := by</span>
+<span id="L565"><a href="#L565"> 565</a>         have h1 := congrArg Fin.val hk</span>
+<span id="L566"><a href="#L566"> 566</a>         rw [hval] at h1</span>
+<span id="L567"><a href="#L567"> 567</a>         rw [show a + m = (a + m - n) + n by omega, Nat.add_mod, Nat.mod_self,</span>
+<span id="L568"><a href="#L568"> 568</a>           Nat.add_zero, Nat.mod_mod, Nat.mod_eq_of_lt (by omega)] at h1</span>
+<span id="L569"><a href="#L569"> 569</a>         exact h1</span>
+<span id="L570"><a href="#L570"> 570</a>       have hcontra := (hnone k).1</span>
+<span id="L571"><a href="#L571"> 571</a>       rw [hkv] at hcontra</span>
+<span id="L572"><a href="#L572"> 572</a>       omega</span>
+<span id="L573"><a href="#L573"> 573</a> </span>
+<span id="L574"><a href="#L574"> 574</a> /-! ### The occupancy of a configuration -/</span>
+<span id="L575"><a href="#L575"> 575</a> </span>
+<span id="L576"><a href="#L576"> 576</a> /-- The number of robots on the node `x`, as a sum of four indicators. -/</span>
+<span id="L577"><a href="#L577"> 577</a> lemma occ_eq_sum (c : Config n) (x : Fin n) :</span>
+<span id="L578"><a href="#L578"> 578</a>     occ c x = (if c 0 = x then 1 else 0) + (if c 1 = x then 1 else 0) + (if c 2 = x then 1 else 0)</span>
+<span id="L579"><a href="#L579"> 579</a>       + (if c 3 = x then 1 else 0) := by</span>
+<span id="L580"><a href="#L580"> 580</a>   unfold occ</span>
+<span id="L581"><a href="#L581"> 581</a>   rw [Finset.card_filter, Fin.sum_univ_four]</span>
+<span id="L582"><a href="#L582"> 582</a> </span>
+<span id="L583"><a href="#L583"> 583</a> /-- A node holds no robot exactly when it is not one of the four positions. -/</span>
+<span id="L584"><a href="#L584"> 584</a> lemma occ_eq_zero_iff {c : Config n} {x : Fin n} : occ c x = 0 ↔ x ∉ siteFinset c := by</span>
+<span id="L585"><a href="#L585"> 585</a>   constructor</span>
+<span id="L586"><a href="#L586"> 586</a>   · intro h hx</span>
+<span id="L587"><a href="#L587"> 587</a>     obtain ⟨i, hi⟩ := mem_siteFinset_iff.mp hx</span>
+<span id="L588"><a href="#L588"> 588</a>     exact (occ_ne_zero_iff.mpr ⟨i, hi⟩) h</span>
+<span id="L589"><a href="#L589"> 589</a>   · intro h</span>
+<span id="L590"><a href="#L590"> 590</a>     by_contra hcon</span>
+<span id="L591"><a href="#L591"> 591</a>     push Not at hcon</span>
+<span id="L592"><a href="#L592"> 592</a>     obtain ⟨i, hi⟩ := occ_ne_zero_iff.mp hcon</span>
+<span id="L593"><a href="#L593"> 593</a>     exact h (mem_siteFinset_iff.mpr ⟨i, hi⟩)</span>
+<span id="L594"><a href="#L594"> 594</a> </span>
+<span id="L595"><a href="#L595"> 595</a> /-- A node holds exactly one robot when the four robots stand at four distinct nodes. -/</span>
+<span id="L596"><a href="#L596"> 596</a> lemma occ_eq_one_of_inj {c : Config n} (hinj : Function.Injective c) {x : Fin n}</span>
+<span id="L597"><a href="#L597"> 597</a>     (hx : x ∈ siteFinset c) : occ c x = 1 := by</span>
+<span id="L598"><a href="#L598"> 598</a>   obtain ⟨i, hi⟩ := mem_siteFinset_iff.mp hx</span>
+<span id="L599"><a href="#L599"> 599</a>   have hset : (Finset.univ.filter fun j =&gt; c j = x) = {i} := by</span>
+<span id="L600"><a href="#L600"> 600</a>     ext j</span>
+<span id="L601"><a href="#L601"> 601</a>     constructor</span>
+<span id="L602"><a href="#L602"> 602</a>     · intro hj</span>
+<span id="L603"><a href="#L603"> 603</a>       have hj&#x27; := (Finset.mem_filter.mp hj).2</span>
+<span id="L604"><a href="#L604"> 604</a>       by_cases hji : j = i</span>
+<span id="L605"><a href="#L605"> 605</a>       · exact Finset.mem_singleton.mpr hji</span>
+<span id="L606"><a href="#L606"> 606</a>       · exfalso</span>
+<span id="L607"><a href="#L607"> 607</a>         have hne : c j ≠ c i := fun h =&gt; hji (hinj h)</span>
+<span id="L608"><a href="#L608"> 608</a>         exact hne (hj&#x27;.trans hi.symm)</span>
+<span id="L609"><a href="#L609"> 609</a>     · intro hj</span>
+<span id="L610"><a href="#L610"> 610</a>       have hji : j = i := Finset.mem_singleton.mp hj</span>
+<span id="L611"><a href="#L611"> 611</a>       rw [hji]</span>
+<span id="L612"><a href="#L612"> 612</a>       simp [hi]</span>
+<span id="L613"><a href="#L613"> 613</a>   have : occ c x = (Finset.univ.filter fun j =&gt; c j = x).card := rfl</span>
+<span id="L614"><a href="#L614"> 614</a>   rw [this, hset]</span>
+<span id="L615"><a href="#L615"> 615</a>   simp</span>
+<span id="L616"><a href="#L616"> 616</a> </span>
+<span id="L617"><a href="#L617"> 617</a> /-- The smallest occupied node of a configuration. -/</span>
+<span id="L618"><a href="#L618"> 618</a> lemma minSite_eq {c : Config n} {x : Fin n} (hx : x ∈ siteFinset c)</span>
+<span id="L619"><a href="#L619"> 619</a>     (hmin : ∀ y ∈ siteFinset c, x.val ≤ y.val) : minSite c = x := by</span>
+<span id="L620"><a href="#L620"> 620</a>   have hmem : (siteFinset c).min&#x27; (Exists.intro x hx) ∈ siteFinset c :=</span>
+<span id="L621"><a href="#L621"> 621</a>     Finset.min&#x27;_mem (siteFinset c) (Exists.intro x hx)</span>
+<span id="L622"><a href="#L622"> 622</a>   have hle : (siteFinset c).min&#x27; (Exists.intro x hx) ≤ x := Finset.min&#x27;_le _ _ hx</span>
+<span id="L623"><a href="#L623"> 623</a>   have hle2 : x.val ≤ ((siteFinset c).min&#x27; _).val := hmin _ hmem</span>
+<span id="L624"><a href="#L624"> 624</a>   unfold minSite</span>
+<span id="L625"><a href="#L625"> 625</a>   apply Fin.ext</span>
+<span id="L626"><a href="#L626"> 626</a>   have h1 : ((siteFinset c).min&#x27; (Exists.intro x hx)).val ≤ x.val := hle</span>
+<span id="L627"><a href="#L627"> 627</a>   omega</span>
+<span id="L628"><a href="#L628"> 628</a> </span>
+<span id="L629"><a href="#L629"> 629</a> /-- Two nodes of the ring are equal exactly when they have the same number. -/</span>
+<span id="L630"><a href="#L630"> 630</a> lemma fin_eq_val {x y : Fin n} : x = y ↔ x.val = y.val := Fin.ext_iff</span>
+<span id="L631"><a href="#L631"> 631</a> </span>
+<span id="L632"><a href="#L632"> 632</a> /-! ### The hole between two robots, and the next occupied node -/</span>
+<span id="L633"><a href="#L633"> 633</a> </span>
+<span id="L634"><a href="#L634"> 634</a> /-- **The hole between two consecutive robots, and the next occupied node.**  This is</span>
+<span id="L635"><a href="#L635"> 635</a> `holeFwd_of`, together with the next occupied node. -/</span>
+<span id="L636"><a href="#L636"> 636</a> lemma holeFwd_of&#x27; {c : Config n} {i j : Fin 4} {a b : ℕ} (ha : a &lt; n) (hb : b &lt; n)</span>
+<span id="L637"><a href="#L637"> 637</a>     (hi : c i = ⟨a, ha⟩) (hj : c j = ⟨b, hb⟩) (hij : i ≠ j) (hab : a &lt; b)</span>
+<span id="L638"><a href="#L638"> 638</a>     (hnone : ∀ k : Fin 4, ¬ (a &lt; (c k).val ∧ (c k).val &lt; b))</span>
+<span id="L639"><a href="#L639"> 639</a>     (hlt : b - a &lt; n) :</span>
+<span id="L640"><a href="#L640"> 640</a>     holeFwd c ⟨a, ha⟩ = b - a ∧ nextFwd c ⟨a, ha⟩ = ringStep n ⟨a, ha⟩ (b - a) := by</span>
+<span id="L641"><a href="#L641"> 641</a>   have h := holeFwd_of ha hb hi hj hij hab hnone hlt</span>
+<span id="L642"><a href="#L642"> 642</a>   refine ⟨h, ?_⟩</span>
+<span id="L643"><a href="#L643"> 643</a>   unfold nextFwd</span>
+<span id="L644"><a href="#L644"> 644</a>   rw [h]</span>
+<span id="L645"><a href="#L645"> 645</a> </span>
+<span id="L646"><a href="#L646"> 646</a> /-- **The hole that wraps around the ring, and the next occupied node.**  This is</span>
+<span id="L647"><a href="#L647"> 647</a> `holeFwd_wrap`, together with the next occupied node. -/</span>
+<span id="L648"><a href="#L648"> 648</a> lemma holeFwd_wrap&#x27; {c : Config n} {i j : Fin 4} {a b : ℕ} (ha : a &lt; n) (hb : b &lt; n)</span>
+<span id="L649"><a href="#L649"> 649</a>     (hi : c i = ⟨a, ha⟩) (hj : c j = ⟨b, hb⟩) (hij : i ≠ j) (hab : b &lt; a)</span>
+<span id="L650"><a href="#L650"> 650</a>     (hnone : ∀ k : Fin 4, b ≤ (c k).val ∧ (c k).val ≤ a)</span>
+<span id="L651"><a href="#L651"> 651</a>     (hlt : n - a + b &lt; n) :</span>
+<span id="L652"><a href="#L652"> 652</a>     holeFwd c ⟨a, ha⟩ = n - a + b ∧ nextFwd c ⟨a, ha⟩ = ringStep n ⟨a, ha⟩ (n - a + b) := by</span>
+<span id="L653"><a href="#L653"> 653</a>   have h := holeFwd_wrap ha hb hi hj hij hab hnone hlt</span>
+<span id="L654"><a href="#L654"> 654</a>   refine ⟨h, ?_⟩</span>
+<span id="L655"><a href="#L655"> 655</a>   unfold nextFwd</span>
+<span id="L656"><a href="#L656"> 656</a>   rw [h]</span>
+<span id="L657"><a href="#L657"> 657</a> </span>
+<span id="L658"><a href="#L658"> 658</a> /-- The node `m` steps clockwise from the node `a`, when there is no wrap around. -/</span>
+<span id="L659"><a href="#L659"> 659</a> lemma ringStep_conc {a m b : ℕ} (ha : a &lt; n) (hb : b &lt; n) (ham : a + m = b) :</span>
+<span id="L660"><a href="#L660"> 660</a>     ringStep n ⟨a, ha⟩ m = ⟨b, by omega⟩ := by</span>
+<span id="L661"><a href="#L661"> 661</a>   apply Fin.ext</span>
+<span id="L662"><a href="#L662"> 662</a>   rw [ringStep_val&#x27; ha (by omega)]</span>
+<span id="L663"><a href="#L663"> 663</a>   exact ham</span>
+<span id="L664"><a href="#L664"> 664</a> </span>
+<span id="L665"><a href="#L665"> 665</a> /-- The node `m` steps clockwise from the node `a`, when the walk wraps around the ring. -/</span>
+<span id="L666"><a href="#L666"> 666</a> lemma ringStep_wrap {a b m : ℕ} (ha : a &lt; n) (hb : b &lt; n) (hm : a + m = n + b) :</span>
+<span id="L667"><a href="#L667"> 667</a>     ringStep n ⟨a, ha⟩ m = ⟨b, by omega⟩ := by</span>
+<span id="L668"><a href="#L668"> 668</a>   apply Fin.ext</span>
+<span id="L669"><a href="#L669"> 669</a>   show (a + m) % n = b</span>
+<span id="L670"><a href="#L670"> 670</a>   rw [hm, Nat.add_mod, Nat.mod_self, Nat.zero_add, Nat.mod_mod, Nat.mod_eq_of_lt (by omega)]</span>
+<span id="L671"><a href="#L671"> 671</a> </span>
+<span id="L672"><a href="#L672"> 672</a> /-- The distance between two nodes of the ring, given by their numbers. -/</span>
+<span id="L673"><a href="#L673"> 673</a> lemma cycleDist_conc {a b : ℕ} (hab : a &lt; b) (hbn : b &lt; n) (h2 : 2 * (b - a) ≤ n) :</span>
+<span id="L674"><a href="#L674"> 674</a>     cycleDist n ⟨(a : ℕ), by omega⟩ ⟨b, by omega⟩ = b - a := by</span>
+<span id="L675"><a href="#L675"> 675</a>   have hle : a ≤ b := Nat.le_of_lt hab</span>
+<span id="L676"><a href="#L676"> 676</a>   simp [cycleDist, nodeDiff, hle]</span>
+<span id="L677"><a href="#L677"> 677</a>   omega</span>
+<span id="L678"><a href="#L678"> 678</a> </span>
+<span id="L679"><a href="#L679"> 679</a> /-- The distance between two nodes of the ring, given by their numbers, in the other order. -/</span>
+<span id="L680"><a href="#L680"> 680</a> lemma cycleDist_conc&#x27; {a b : ℕ} (hab : a &lt; b) (hbn : b &lt; n) (h2 : 2 * (b - a) ≤ n) :</span>
+<span id="L681"><a href="#L681"> 681</a>     cycleDist n ⟨b, by omega⟩ ⟨(a : ℕ), by omega⟩ = b - a := by</span>
+<span id="L682"><a href="#L682"> 682</a>   have hne : ¬ b ≤ a := by omega</span>
+<span id="L683"><a href="#L683"> 683</a>   simp [cycleDist, nodeDiff, hne]</span>
+<span id="L684"><a href="#L684"> 684</a>   omega</span>
+<span id="L685"><a href="#L685"> 685</a> </span>
+<span id="L686"><a href="#L686"> 686</a> /-! ## The configurations of the counterexample -/</span>
+<span id="L687"><a href="#L687"> 687</a> </span>
+<span id="L688"><a href="#L688"> 688</a> section</span>
+<span id="L689"><a href="#L689"> 689</a> variable (hn : 13 ≤ n)</span>
+<span id="L690"><a href="#L690"> 690</a> </span>
+<span id="L691"><a href="#L691"> 691</a> /-- The robots are named after the node they start on: robot `0` starts on node `1`, robot `1`</span>
+<span id="L692"><a href="#L692"> 692</a> on node `4`, robot `2` on node `5` and robot `3` on node `8`.  This is the configuration</span>
+<span id="L693"><a href="#L693"> 693</a> `C_0 = {1, 4, 5, 8}` of the report. -/</span>
+<span id="L694"><a href="#L694"> 694</a> def c0 : Config n := fun i =&gt; match i with</span>
+<span id="L695"><a href="#L695"> 695</a>   | ⟨0, h⟩ =&gt; ⟨(1 : ℕ), by omega⟩</span>
+<span id="L696"><a href="#L696"> 696</a>   | ⟨1, h⟩ =&gt; ⟨(4 : ℕ), by omega⟩</span>
+<span id="L697"><a href="#L697"> 697</a>   | ⟨2, h⟩ =&gt; ⟨(5 : ℕ), by omega⟩</span>
+<span id="L698"><a href="#L698"> 698</a>   | ⟨3, h⟩ =&gt; ⟨(8 : ℕ), by omega⟩</span>
+<span id="L699"><a href="#L699"> 699</a> </span>
+<span id="L700"><a href="#L700"> 700</a> /-- The configuration `C_1 = {1, 3, 5, 8}` of the report: robot `1` has moved from node `4` to</span>
+<span id="L701"><a href="#L701"> 701</a> node `3`. -/</span>
+<span id="L702"><a href="#L702"> 702</a> def c1 : Config n := fun i =&gt; match i with</span>
+<span id="L703"><a href="#L703"> 703</a>   | ⟨0, h⟩ =&gt; ⟨(1 : ℕ), by omega⟩</span>
+<span id="L704"><a href="#L704"> 704</a>   | ⟨1, h⟩ =&gt; ⟨(3 : ℕ), by omega⟩</span>
+<span id="L705"><a href="#L705"> 705</a>   | ⟨2, h⟩ =&gt; ⟨(5 : ℕ), by omega⟩</span>
+<span id="L706"><a href="#L706"> 706</a>   | ⟨3, h⟩ =&gt; ⟨(8 : ℕ), by omega⟩</span>
+<span id="L707"><a href="#L707"> 707</a> </span>
+<span id="L708"><a href="#L708"> 708</a> /-- The configuration `C_2 = {1, 3, 6, 8}` of the report: robot `2` has moved from node `5` to</span>
+<span id="L709"><a href="#L709"> 709</a> node `6`. -/</span>
+<span id="L710"><a href="#L710"> 710</a> def c2 : Config n := fun i =&gt; match i with</span>
+<span id="L711"><a href="#L711"> 711</a>   | ⟨0, h⟩ =&gt; ⟨(1 : ℕ), by omega⟩</span>
+<span id="L712"><a href="#L712"> 712</a>   | ⟨1, h⟩ =&gt; ⟨(3 : ℕ), by omega⟩</span>
+<span id="L713"><a href="#L713"> 713</a>   | ⟨2, h⟩ =&gt; ⟨(6 : ℕ), by omega⟩</span>
+<span id="L714"><a href="#L714"> 714</a>   | ⟨3, h⟩ =&gt; ⟨(8 : ℕ), by omega⟩</span>
+<span id="L715"><a href="#L715"> 715</a> </span>
+<span id="L716"><a href="#L716"> 716</a> /-- The configuration `C_3 = {2, 3, 6, 8}` of the report: robot `0` has moved from node `1` to</span>
+<span id="L717"><a href="#L717"> 717</a> node `2`. -/</span>
+<span id="L718"><a href="#L718"> 718</a> def c3 : Config n := fun i =&gt; match i with</span>
+<span id="L719"><a href="#L719"> 719</a>   | ⟨0, h⟩ =&gt; ⟨(2 : ℕ), by omega⟩</span>
+<span id="L720"><a href="#L720"> 720</a>   | ⟨1, h⟩ =&gt; ⟨(3 : ℕ), by omega⟩</span>
+<span id="L721"><a href="#L721"> 721</a>   | ⟨2, h⟩ =&gt; ⟨(6 : ℕ), by omega⟩</span>
+<span id="L722"><a href="#L722"> 722</a>   | ⟨3, h⟩ =&gt; ⟨(8 : ℕ), by omega⟩</span>
+<span id="L723"><a href="#L723"> 723</a> </span>
+<span id="L724"><a href="#L724"> 724</a> /-- The configuration `C_4` of the report: a tower on node `2` (robots `0` and `1`), and single</span>
+<span id="L725"><a href="#L725"> 725</a> robots on nodes `6` and `8`. -/</span>
+<span id="L726"><a href="#L726"> 726</a> def c4 : Config n := fun i =&gt; match i with</span>
+<span id="L727"><a href="#L727"> 727</a>   | ⟨0, h⟩ =&gt; ⟨(2 : ℕ), by omega⟩</span>
+<span id="L728"><a href="#L728"> 728</a>   | ⟨1, h⟩ =&gt; ⟨(2 : ℕ), by omega⟩</span>
+<span id="L729"><a href="#L729"> 729</a>   | ⟨2, h⟩ =&gt; ⟨(6 : ℕ), by omega⟩</span>
+<span id="L730"><a href="#L730"> 730</a>   | ⟨3, h⟩ =&gt; ⟨(8 : ℕ), by omega⟩</span>
+<span id="L731"><a href="#L731"> 731</a> </span>
+<span id="L732"><a href="#L732"> 732</a> /-- The configuration `C_5` of the report: a tower on node `2`, and single robots on nodes `7`</span>
+<span id="L733"><a href="#L733"> 733</a> and `8`. -/</span>
+<span id="L734"><a href="#L734"> 734</a> def c5 : Config n := fun i =&gt; match i with</span>
+<span id="L735"><a href="#L735"> 735</a>   | ⟨0, h⟩ =&gt; ⟨(2 : ℕ), by omega⟩</span>
+<span id="L736"><a href="#L736"> 736</a>   | ⟨1, h⟩ =&gt; ⟨(2 : ℕ), by omega⟩</span>
+<span id="L737"><a href="#L737"> 737</a>   | ⟨2, h⟩ =&gt; ⟨(7 : ℕ), by omega⟩</span>
+<span id="L738"><a href="#L738"> 738</a>   | ⟨3, h⟩ =&gt; ⟨(8 : ℕ), by omega⟩</span>
+<span id="L739"><a href="#L739"> 739</a> </span>
+<span id="L740"><a href="#L740"> 740</a> end</span>
+<span id="L741"><a href="#L741"> 741</a> </span>
+<span id="L742"><a href="#L742"> 742</a> /-! ## The semantics of an asynchronous execution</span>
+<span id="L743"><a href="#L743"> 743</a> </span>
+<span id="L744"><a href="#L744"> 744</a> The semantics of the asynchronous executions is the one of the **shared layer**,</span>
+<span id="L745"><a href="#L745"> 745</a> `MobilityMatters/Common/Async.lean`: an execution is a sequence of **atomic</span>
+<span id="L746"><a href="#L746"> 746</a> events** -- the *Look* of a robot, the end of its *Compute*, and its *Move* --</span>
+<span id="L747"><a href="#L747"> 747</a> the state carries the configuration, the snapshot each robot holds, the action</span>
+<span id="L748"><a href="#L748"> 748</a> each robot holds, and the configuration each robot saw at its last *Look*, and</span>
+<span id="L749"><a href="#L749"> 749</a> the *Move* of a robot applies the action it holds, which may be **stale**.</span>
+<span id="L750"><a href="#L750"> 750</a> </span>
+<span id="L751"><a href="#L751"> 751</a> What this file adds is the **model** of the ring: the system (the positions, the</span>
+<span id="L752"><a href="#L752"> 752</a> view, the move) and the algorithm (the rule table of Exploration-odd). -/</span>
+<span id="L753"><a href="#L753"> 753</a> </span>
+<span id="L754"><a href="#L754"> 754</a> /-- The **system** of the four robots on the ring.</span>
+<span id="L755"><a href="#L755"> 755</a> </span>
+<span id="L756"><a href="#L756"> 756</a> * the position of a robot is a node of the ring;</span>
+<span id="L757"><a href="#L757"> 757</a> * the robots have no light: they are oblivious;</span>
+<span id="L758"><a href="#L758"> 758</a> * the **snapshot** is the configuration of the four robots together with the node</span>
+<span id="L759"><a href="#L759"> 759</a>   of the robot itself: the ring is fully visible, with multiplicity detection</span>
+<span id="L760"><a href="#L760"> 760</a>   (the rule table only reads the occupancy of the ring, which the configuration</span>
+<span id="L761"><a href="#L761"> 761</a>   determines);</span>
+<span id="L762"><a href="#L762"> 762</a> * the **action** is the decision of the rule table;</span>
+<span id="L763"><a href="#L763"> 763</a> * the adversary has no choice. -/</span>
+<span id="L764"><a href="#L764"> 764</a> def ringSystem (n : ℕ) [NeZero n] : System (Fin 4) where</span>
+<span id="L765"><a href="#L765"> 765</a>   Pos := Fin n</span>
+<span id="L766"><a href="#L766"> 766</a>   Light := Unit</span>
+<span id="L767"><a href="#L767"> 767</a>   Snap := Config n × Fin n</span>
+<span id="L768"><a href="#L768"> 768</a>   Act := Dec</span>
+<span id="L769"><a href="#L769"> 769</a>   Adv := Unit</span>
+<span id="L770"><a href="#L770"> 770</a>   look := fun _ c i =&gt; (fun j =&gt; (c j).1, (c i).1)</span>
+<span id="L771"><a href="#L771"> 771</a>   move := fun _ c i d =&gt; target n (c i).1 d</span>
+<span id="L772"><a href="#L772"> 772</a> </span>
+<span id="L773"><a href="#L773"> 773</a> /-- The configuration of the ring, as a configuration of the engine. -/</span>
+<span id="L774"><a href="#L774"> 774</a> def toConfig (n : ℕ) [NeZero n] (c : Config n) : Configuration (ringSystem n) Unit :=</span>
+<span id="L775"><a href="#L775"> 775</a>   fun i =&gt; ((c i, ()), ())</span>
+<span id="L776"><a href="#L776"> 776</a> </span>
+<span id="L777"><a href="#L777"> 777</a> /-- The configuration of the ring, read from a configuration of the engine. -/</span>
+<span id="L778"><a href="#L778"> 778</a> def ofConfig {n : ℕ} [NeZero n] (c : Configuration (ringSystem n) Unit) : Config n :=</span>
+<span id="L779"><a href="#L779"> 779</a>   fun i =&gt; (c i).1.1</span>
+<span id="L780"><a href="#L780"> 780</a> </span>
+<span id="L781"><a href="#L781"> 781</a> /-- The **algorithm** of the ring: the rule table of Exploration-odd, read on</span>
+<span id="L782"><a href="#L782"> 782</a> the configuration of the four robots and on the node of the robot.  The flag</span>
+<span id="L783"><a href="#L783"> 783</a> `lit` is the reading of line 23 of Algorithm 6 of the paper. -/</span>
+<span id="L784"><a href="#L784"> 784</a> def ringAlgorithm (lit : Bool) (n : ℕ) [NeZero n] : Algorithm (ringSystem n) Unit where</span>
+<span id="L785"><a href="#L785"> 785</a>   init := ()</span>
+<span id="L786"><a href="#L786"> 786</a>   initLight := ()</span>
+<span id="L787"><a href="#L787"> 787</a>   compute := fun _ (c, x) =&gt; ((), (), rule lit c x)</span>
+<span id="L788"><a href="#L788"> 788</a> </span>
+<span id="L789"><a href="#L789"> 789</a> /-- The algorithm of the model. -/</span>
+<span id="L790"><a href="#L790"> 790</a> abbrev Algo (n : ℕ) [NeZero n] : Type := Algorithm (ringSystem n) Unit</span>
+<span id="L791"><a href="#L791"> 791</a> </span>
+<span id="L792"><a href="#L792"> 792</a> /-- The state of an asynchronous execution. -/</span>
+<span id="L793"><a href="#L793"> 793</a> abbrev AState (n : ℕ) [NeZero n] : Type := Async.AState (ringSystem n) Unit</span>
+<span id="L794"><a href="#L794"> 794</a> </span>
+<span id="L795"><a href="#L795"> 795</a> /-- An asynchronous execution: a starting configuration and an infinite sequence</span>
+<span id="L796"><a href="#L796"> 796</a> of events. -/</span>
+<span id="L797"><a href="#L797"> 797</a> abbrev AsyncExec (n : ℕ) [NeZero n] : Type := Async.AsyncExecution (ringSystem n) (ringAlgorithm false n)</span>
+<span id="L798"><a href="#L798"> 798</a> </span>
+<span id="L799"><a href="#L799"> 799</a> /-- An event of an asynchronous execution. -/</span>
+<span id="L800"><a href="#L800"> 800</a> abbrev Event (n : ℕ) : Type := Async.Event (Fin 4)</span>
+<span id="L801"><a href="#L801"> 801</a> </span>
+<span id="L802"><a href="#L802"> 802</a> /-- The state of the execution after `t` events. -/</span>
+<span id="L803"><a href="#L803"> 803</a> noncomputable abbrev state {n : ℕ} [NeZero n] (e : AsyncExec n) (t : ℕ) : AState n :=</span>
+<span id="L804"><a href="#L804"> 804</a>   e.state t</span>
+<span id="L805"><a href="#L805"> 805</a> </span>
+<span id="L806"><a href="#L806"> 806</a> /-- The state is final when no robot holds an action and every robot decides to</span>
+<span id="L807"><a href="#L807"> 807</a> stay. -/</span>
+<span id="L808"><a href="#L808"> 808</a> def Final {n : ℕ} [NeZero n] (lit : Bool) (s : AState n) : Prop :=</span>
+<span id="L809"><a href="#L809"> 809</a>   (∀ i, s.act i = none) ∧ (∀ i, rule lit (ofConfig s.conf) ((ofConfig s.conf) i) = .stay)</span>
+<span id="L810"><a href="#L810"> 810</a> </span>
+<span id="L811"><a href="#L811"> 811</a> /-- The node `x` is visited by the execution. -/</span>
+<span id="L812"><a href="#L812"> 812</a> def Visited {n : ℕ} [NeZero n] (e : AsyncExec n) (x : Fin n) : Prop :=</span>
+<span id="L813"><a href="#L813"> 813</a>   ∃ t i, (e.state t).conf i = ((x, ()), ())</span>
+<span id="L814"><a href="#L814"> 814</a> </span>
+<span id="L815"><a href="#L815"> 815</a> /-- The execution is fair: every robot completes infinitely many cycles -- it</span>
+<span id="L816"><a href="#L816"> 816</a> looks, computes and moves infinitely often.  (The shared layer also has the</span>
+<span id="L817"><a href="#L817"> 817</a> weaker condition `Async.LooksOften`, &quot;every robot looks infinitely often&quot;.) -/</span>
+<span id="L818"><a href="#L818"> 818</a> def Fair {n : ℕ} [NeZero n] (e : AsyncExec n) : Prop := Async.Fair e.ev</span>
+<span id="L819"><a href="#L819"> 819</a> </span>
+<span id="L820"><a href="#L820"> 820</a> /-- The configuration obtained by moving one robot of `c` to the node `x`. -/</span>
+<span id="L821"><a href="#L821"> 821</a> lemma update_conf_eq {c c&#x27; : Config n} {i : Fin 4} {x : Fin n}</span>
+<span id="L822"><a href="#L822"> 822</a>     (h : Function.update c i x = c&#x27;) : c&#x27; i = x ∧ ∀ j, j ≠ i → c&#x27; j = c j := by</span>
+<span id="L823"><a href="#L823"> 823</a>   rw [← h]</span>
+<span id="L824"><a href="#L824"> 824</a>   constructor</span>
+<span id="L825"><a href="#L825"> 825</a>   · simp [Function.update]</span>
+<span id="L826"><a href="#L826"> 826</a>   · intro j hj</span>
+<span id="L827"><a href="#L827"> 827</a>     simp [Function.update, hj]</span>
+<span id="L828"><a href="#L828"> 828</a> </span>
+<span id="L829"><a href="#L829"> 829</a> /-! ## The counterexample -/</span>
+<span id="L830"><a href="#L830"> 830</a> </span>
+<span id="L831"><a href="#L831"> 831</a> /-- The events of the counterexample.  The robots are named after the node they start on:</span>
+<span id="L832"><a href="#L832"> 832</a> robot `0` starts on node `1`, robot `1` on node `4`, robot `2` on node `5` and robot `3` on</span>
+<span id="L833"><a href="#L833"> 833</a> node `8`.  The three stale moves are the moves of robot `2` (at time `7`), robot `0` (at time</span>
+<span id="L834"><a href="#L834"> 834</a> `10`) and robot `1` (at time `11`).</span>
+<span id="L835"><a href="#L835"> 835</a> </span>
+<span id="L836"><a href="#L836"> 836</a> The events are those of the shared layer: the *Look* of a robot, the end of its *Compute*,</span>
+<span id="L837"><a href="#L837"> 837</a> and its *Move*. -/</span>
+<span id="L838"><a href="#L838"> 838</a> def counterEvents (n : ℕ) : ℕ → Event n</span>
+<span id="L839"><a href="#L839"> 839</a>   | 0 =&gt; .look 1</span>
+<span id="L840"><a href="#L840"> 840</a>   | 1 =&gt; .compute 1</span>
+<span id="L841"><a href="#L841"> 841</a>   | 2 =&gt; .look 2</span>
+<span id="L842"><a href="#L842"> 842</a>   | 3 =&gt; .compute 2</span>
+<span id="L843"><a href="#L843"> 843</a>   | 4 =&gt; .move 1</span>
+<span id="L844"><a href="#L844"> 844</a>   | 5 =&gt; .look 0</span>
+<span id="L845"><a href="#L845"> 845</a>   | 6 =&gt; .compute 0</span>
+<span id="L846"><a href="#L846"> 846</a>   | 7 =&gt; .move 2</span>
+<span id="L847"><a href="#L847"> 847</a>   | 8 =&gt; .look 1</span>
+<span id="L848"><a href="#L848"> 848</a>   | 9 =&gt; .compute 1</span>
+<span id="L849"><a href="#L849"> 849</a>   | 10 =&gt; .move 0</span>
+<span id="L850"><a href="#L850"> 850</a>   | 11 =&gt; .move 1</span>
+<span id="L851"><a href="#L851"> 851</a>   | 12 =&gt; .look 3</span>
+<span id="L852"><a href="#L852"> 852</a>   | 13 =&gt; .compute 3</span>
+<span id="L853"><a href="#L853"> 853</a>   | 14 =&gt; .move 3</span>
+<span id="L854"><a href="#L854"> 854</a>   | t + 15 =&gt; .look ⟨(t % 4 : ℕ), by omega⟩</span>
+<span id="L855"><a href="#L855"> 855</a> </span>
+<span id="L856"><a href="#L856"> 856</a> /-- The event of the **fair continuation** at the time `t`: the round-robin of the four</span>
+<span id="L857"><a href="#L857"> 857</a> robots, each of them performing the cycle *Look*, *Compute*, *Move*.  This is the</span>
+<span id="L858"><a href="#L858"> 858</a> continuation of the report: &quot;after that every robot completes null cycles forever, so the</span>
+<span id="L859"><a href="#L859"> 859</a> execution is fair&quot;. -/</span>
+<span id="L860"><a href="#L860"> 860</a> def contEvent {n : ℕ} [NeZero n] (t : ℕ) : Event n :=</span>
+<span id="L861"><a href="#L861"> 861</a>   match t % 12 with</span>
+<span id="L862"><a href="#L862"> 862</a>   | 0 =&gt; .look ⟨0, by omega⟩</span>
+<span id="L863"><a href="#L863"> 863</a>   | 1 =&gt; .compute ⟨0, by omega⟩</span>
+<span id="L864"><a href="#L864"> 864</a>   | 2 =&gt; .move ⟨0, by omega⟩</span>
+<span id="L865"><a href="#L865"> 865</a>   | 3 =&gt; .look ⟨1, by omega⟩</span>
+<span id="L866"><a href="#L866"> 866</a>   | 4 =&gt; .compute ⟨1, by omega⟩</span>
+<span id="L867"><a href="#L867"> 867</a>   | 5 =&gt; .move ⟨1, by omega⟩</span>
+<span id="L868"><a href="#L868"> 868</a>   | 6 =&gt; .look ⟨2, by omega⟩</span>
+<span id="L869"><a href="#L869"> 869</a>   | 7 =&gt; .compute ⟨2, by omega⟩</span>
+<span id="L870"><a href="#L870"> 870</a>   | 8 =&gt; .move ⟨2, by omega⟩</span>
+<span id="L871"><a href="#L871"> 871</a>   | 9 =&gt; .look ⟨3, by omega⟩</span>
+<span id="L872"><a href="#L872"> 872</a>   | 10 =&gt; .compute ⟨3, by omega⟩</span>
+<span id="L873"><a href="#L873"> 873</a>   | _ =&gt; .move ⟨3, by omega⟩</span>
+<span id="L874"><a href="#L874"> 874</a> </span>
+<span id="L875"><a href="#L875"> 875</a> /-- The events of the **fair** execution: the fifteen events of the counterexample, then the</span>
+<span id="L876"><a href="#L876"> 876</a> round-robin continuation. -/</span>
+<span id="L877"><a href="#L877"> 877</a> def fairEvents {n : ℕ} [NeZero n] (t : ℕ) : Event n :=</span>
+<span id="L878"><a href="#L878"> 878</a>   if t &lt; 15 then counterEvents n t else contEvent (t - 15)</span>
+<span id="L879"><a href="#L879"> 879</a> </span>
+<span id="L880"><a href="#L880"> 880</a> /-- The continuation depends on the time only modulo twelve. -/</span>
+<span id="L881"><a href="#L881"> 881</a> lemma contEvent_mod {n : ℕ} [NeZero n] (t r : ℕ) (hr : r &lt; 12) (h : t % 12 = r) :</span>
+<span id="L882"><a href="#L882"> 882</a>     contEvent (n := n) t = contEvent (n := n) r := by</span>
+<span id="L883"><a href="#L883"> 883</a>   unfold contEvent</span>
+<span id="L884"><a href="#L884"> 884</a>   rw [h, Nat.mod_eq_of_lt hr]</span>
+<span id="L885"><a href="#L885"> 885</a> </span>
+<span id="L886"><a href="#L886"> 886</a> /-- In the fair execution, the robot `i` looks at the time `15 + 12·k + 3·i`. -/</span>
+<span id="L887"><a href="#L887"> 887</a> lemma fairEvents_look {n : ℕ} [NeZero n] (i : Fin 4) (k : ℕ) :</span>
+<span id="L888"><a href="#L888"> 888</a>     fairEvents (n := n) (15 + 12 * k + 3 * (i : ℕ)) = .look i := by</span>
+<span id="L889"><a href="#L889"> 889</a>   have h1 : ¬ (15 + 12 * k + 3 * (i : ℕ) &lt; 15) := by omega</span>
+<span id="L890"><a href="#L890"> 890</a>   have h2 : 15 + 12 * k + 3 * (i : ℕ) - 15 = 12 * k + 3 * (i : ℕ) := by omega</span>
+<span id="L891"><a href="#L891"> 891</a>   have h3 : contEvent (n := n) (12 * k + 3 * (i : ℕ)) = contEvent (n := n) (3 * (i : ℕ)) :=</span>
+<span id="L892"><a href="#L892"> 892</a>     contEvent_mod (n := n) (12 * k + 3 * (i : ℕ)) (3 * (i : ℕ)) (by omega) (by omega)</span>
+<span id="L893"><a href="#L893"> 893</a>   rw [show fairEvents (n := n) (15 + 12 * k + 3 * (i : ℕ)) = contEvent (n := n) (3 * (i : ℕ)) by</span>
+<span id="L894"><a href="#L894"> 894</a>         simp only [fairEvents, if_neg h1]</span>
+<span id="L895"><a href="#L895"> 895</a>         rw [h2, h3]]</span>
+<span id="L896"><a href="#L896"> 896</a>   fin_cases i &lt;;&gt; rfl</span>
+<span id="L897"><a href="#L897"> 897</a> </span>
+<span id="L898"><a href="#L898"> 898</a> /-- In the fair execution, the robot `i` computes at the time `15 + 12·k + 3·i + 1`. -/</span>
+<span id="L899"><a href="#L899"> 899</a> lemma fairEvents_compute {n : ℕ} [NeZero n] (i : Fin 4) (k : ℕ) :</span>
+<span id="L900"><a href="#L900"> 900</a>     fairEvents (n := n) (15 + 12 * k + 3 * (i : ℕ) + 1) = .compute i := by</span>
+<span id="L901"><a href="#L901"> 901</a>   have h1 : ¬ (15 + 12 * k + 3 * (i : ℕ) + 1 &lt; 15) := by omega</span>
+<span id="L902"><a href="#L902"> 902</a>   have h2 : 15 + 12 * k + 3 * (i : ℕ) + 1 - 15 = 12 * k + 3 * (i : ℕ) + 1 := by omega</span>
+<span id="L903"><a href="#L903"> 903</a>   have h3 : contEvent (n := n) (12 * k + 3 * (i : ℕ) + 1) = contEvent (n := n) (3 * (i : ℕ) + 1) :=</span>
+<span id="L904"><a href="#L904"> 904</a>     contEvent_mod (n := n) (12 * k + 3 * (i : ℕ) + 1) (3 * (i : ℕ) + 1) (by omega) (by omega)</span>
+<span id="L905"><a href="#L905"> 905</a>   rw [show fairEvents (n := n) (15 + 12 * k + 3 * (i : ℕ) + 1) = contEvent (n := n) (3 * (i : ℕ) + 1) by</span>
+<span id="L906"><a href="#L906"> 906</a>         simp only [fairEvents, if_neg h1]</span>
+<span id="L907"><a href="#L907"> 907</a>         rw [h2, h3]]</span>
+<span id="L908"><a href="#L908"> 908</a>   fin_cases i &lt;;&gt; rfl</span>
+<span id="L909"><a href="#L909"> 909</a> </span>
+<span id="L910"><a href="#L910"> 910</a> /-- In the fair execution, the robot `i` moves at the time `15 + 12·k + 3·i + 2`. -/</span>
+<span id="L911"><a href="#L911"> 911</a> lemma fairEvents_move {n : ℕ} [NeZero n] (i : Fin 4) (k : ℕ) :</span>
+<span id="L912"><a href="#L912"> 912</a>     fairEvents (n := n) (15 + 12 * k + 3 * (i : ℕ) + 2) = .move i := by</span>
+<span id="L913"><a href="#L913"> 913</a>   have h1 : ¬ (15 + 12 * k + 3 * (i : ℕ) + 2 &lt; 15) := by omega</span>
+<span id="L914"><a href="#L914"> 914</a>   have h2 : 15 + 12 * k + 3 * (i : ℕ) + 2 - 15 = 12 * k + 3 * (i : ℕ) + 2 := by omega</span>
+<span id="L915"><a href="#L915"> 915</a>   have h3 : contEvent (n := n) (12 * k + 3 * (i : ℕ) + 2) = contEvent (n := n) (3 * (i : ℕ) + 2) :=</span>
+<span id="L916"><a href="#L916"> 916</a>     contEvent_mod (n := n) (12 * k + 3 * (i : ℕ) + 2) (3 * (i : ℕ) + 2) (by omega) (by omega)</span>
+<span id="L917"><a href="#L917"> 917</a>   rw [show fairEvents (n := n) (15 + 12 * k + 3 * (i : ℕ) + 2) = contEvent (n := n) (3 * (i : ℕ) + 2) by</span>
+<span id="L918"><a href="#L918"> 918</a>         simp only [fairEvents, if_neg h1]</span>
+<span id="L919"><a href="#L919"> 919</a>         rw [h2, h3]]</span>
+<span id="L920"><a href="#L920"> 920</a>   fin_cases i &lt;;&gt; rfl</span>
+<span id="L921"><a href="#L921"> 921</a> </span>
+<span id="L922"><a href="#L922"> 922</a> /-- **The event stream `fairEvents` is fair.**  This is a statement about the stream alone, not</span>
+<span id="L923"><a href="#L923"> 923</a> about `counterExec` (which uses `counterEvents`, a stream that is not fair) and not about the</span>
+<span id="L924"><a href="#L924"> 924</a> states of any execution.  In `fairEvents` every robot looks, computes and moves</span>
+<span id="L925"><a href="#L925"> 925</a> infinitely often: this is the fairness of the asynchronous model of the report (§1: &quot;every</span>
+<span id="L926"><a href="#L926"> 926</a> scheduler is fair: each robot is activated infinitely often&quot;), and the report&#x27;s remark at the</span>
+<span id="L927"><a href="#L927"> 927</a> end of §4.2 (&quot;after that every robot completes null cycles forever, so the execution is</span>
+<span id="L928"><a href="#L928"> 928</a> fair&quot;). -/</span>
+<span id="L929"><a href="#L929"> 929</a> theorem counterFair {n : ℕ} [NeZero n] : Async.Fair (fairEvents (n := n)) := by</span>
+<span id="L930"><a href="#L930"> 930</a>   intro i</span>
+<span id="L931"><a href="#L931"> 931</a>   refine ⟨?_, ?_, ?_⟩</span>
+<span id="L932"><a href="#L932"> 932</a>   · intro T</span>
+<span id="L933"><a href="#L933"> 933</a>     exact ⟨15 + 12 * T + 3 * (i : ℕ), by omega, fairEvents_look i T⟩</span>
+<span id="L934"><a href="#L934"> 934</a>   · intro T</span>
+<span id="L935"><a href="#L935"> 935</a>     exact ⟨15 + 12 * T + 3 * (i : ℕ) + 1, by omega, fairEvents_compute i T⟩</span>
+<span id="L936"><a href="#L936"> 936</a>   · intro T</span>
+<span id="L937"><a href="#L937"> 937</a>     exact ⟨15 + 12 * T + 3 * (i : ℕ) + 2, by omega, fairEvents_move i T⟩</span>
+<span id="L938"><a href="#L938"> 938</a> </span>
+<span id="L939"><a href="#L939"> 939</a> /-- The configuration of the counterexample at each time. -/</span>
+<span id="L940"><a href="#L940"> 940</a> def counterConf {n : ℕ} (hn : 13 ≤ n) (t : ℕ) : Config n :=</span>
+<span id="L941"><a href="#L941"> 941</a>   if 15 ≤ t then c5 hn</span>
+<span id="L942"><a href="#L942"> 942</a>   else if 11 ≤ t then c4 hn</span>
+<span id="L943"><a href="#L943"> 943</a>   else if 10 ≤ t then c3 hn</span>
+<span id="L944"><a href="#L944"> 944</a>   else if 7 ≤ t then c2 hn</span>
+<span id="L945"><a href="#L945"> 945</a>   else if 4 ≤ t then c1 hn</span>
+<span id="L946"><a href="#L946"> 946</a>   else c0 hn</span>
+<span id="L947"><a href="#L947"> 947</a> </span>
+<span id="L948"><a href="#L948"> 948</a> /-- The actions held by the robots of the counterexample at each time. -/</span>
+<span id="L949"><a href="#L949"> 949</a> def counterPend : ℕ → Fin 4 → Option Dec</span>
+<span id="L950"><a href="#L950"> 950</a>   | 0 =&gt; fun _ =&gt; none</span>
+<span id="L951"><a href="#L951"> 951</a>   | 1 =&gt; fun i =&gt; if i = 1 then some .minus else none</span>
+<span id="L952"><a href="#L952"> 952</a>   | 2 =&gt; fun i =&gt; if i = 1 then some .minus else none</span>
+<span id="L953"><a href="#L953"> 953</a>   | 3 =&gt; fun i =&gt; if i = 1 then some .minus else if i = 2 then some .plus else none</span>
+<span id="L954"><a href="#L954"> 954</a>   | 4 =&gt; fun i =&gt; if i = 2 then some .plus else none</span>
+<span id="L955"><a href="#L955"> 955</a>   | 5 =&gt; fun i =&gt; if i = 2 then some .plus else none</span>
+<span id="L956"><a href="#L956"> 956</a>   | 6 =&gt; fun i =&gt; if i = 0 then some .plus else if i = 2 then some .plus else none</span>
+<span id="L957"><a href="#L957"> 957</a>   | 7 =&gt; fun i =&gt; if i = 0 then some .plus else none</span>
+<span id="L958"><a href="#L958"> 958</a>   | 8 =&gt; fun i =&gt; if i = 0 then some .plus else none</span>
+<span id="L959"><a href="#L959"> 959</a>   | 9 =&gt; fun i =&gt; if i = 0 then some .plus else if i = 1 then some .minus else none</span>
+<span id="L960"><a href="#L960"> 960</a>   | 10 =&gt; fun i =&gt; if i = 1 then some .minus else none</span>
+<span id="L961"><a href="#L961"> 961</a>   | 11 =&gt; fun _ =&gt; none</span>
+<span id="L962"><a href="#L962"> 962</a>   | 12 =&gt; fun _ =&gt; none</span>
+<span id="L963"><a href="#L963"> 963</a>   | 13 =&gt; fun i =&gt; if i = 3 then some .plus else none</span>
+<span id="L964"><a href="#L964"> 964</a>   | 14 =&gt; fun _ =&gt; none</span>
+<span id="L965"><a href="#L965"> 965</a>   | _ =&gt; fun _ =&gt; none</span>
+<span id="L966"><a href="#L966"> 966</a> </span>
+<span id="L967"><a href="#L967"> 967</a> /-- The execution of the counterexample. -/</span>
+<span id="L968"><a href="#L968"> 968</a> def counterExec {n : ℕ} [NeZero n] (hn : 13 ≤ n) : AsyncExec n :=</span>
+<span id="L969"><a href="#L969"> 969</a>   ⟨toConfig n (c0 hn), counterEvents n, fun _ =&gt; ()⟩</span>
+<span id="L970"><a href="#L970"> 970</a> </span>
+<span id="L971"><a href="#L971"> 971</a> /-- The node one step counterclockwise from the node `a`, for `1 ≤ a` (no wrap-around): it is</span>
+<span id="L972"><a href="#L972"> 972</a> the node `a - 1`. -/</span>
+<span id="L973"><a href="#L973"> 973</a> lemma ringPrev_of {n : ℕ} [NeZero n] {a : ℕ} (ha : a &lt; n) (h1 : 1 ≤ a) :</span>
+<span id="L974"><a href="#L974"> 974</a>     ringPrev n ⟨a, ha⟩ = ⟨(a - 1 : ℕ), by omega⟩ := by</span>
+<span id="L975"><a href="#L975"> 975</a>   apply Fin.ext</span>
+<span id="L976"><a href="#L976"> 976</a>   show (a + n - 1) % n = a - 1</span>
+<span id="L977"><a href="#L977"> 977</a>   rw [show a + n - 1 = n + (a - 1) by omega, Nat.add_mod, Nat.mod_self, Nat.zero_add,</span>
+<span id="L978"><a href="#L978"> 978</a>     Nat.mod_mod, Nat.mod_eq_of_lt (by omega)]</span>
+<span id="L979"><a href="#L979"> 979</a> </span>
+<span id="L980"><a href="#L980"> 980</a> /-- The node one step clockwise from the node `a`. -/</span>
+<span id="L981"><a href="#L981"> 981</a> lemma ringNext_of {n : ℕ} [NeZero n] {a : ℕ} (ha : a + 1 &lt; n) :</span>
+<span id="L982"><a href="#L982"> 982</a>     ringNext n ⟨(a : ℕ), by omega⟩ = ⟨(a + 1 : ℕ), by omega⟩ := by</span>
+<span id="L983"><a href="#L983"> 983</a>   apply Fin.ext</span>
+<span id="L984"><a href="#L984"> 984</a>   show (a + 1) % n = a + 1</span>
+<span id="L985"><a href="#L985"> 985</a>   exact Nat.mod_eq_of_lt ha</span>
+<span id="L986"><a href="#L986"> 986</a> </span>
+<span id="L987"><a href="#L987"> 987</a> /-- The configuration `C_1` is the configuration `C_0` with the robot on node `4` moved to</span>
+<span id="L988"><a href="#L988"> 988</a> node `3`. -/</span>
+<span id="L989"><a href="#L989"> 989</a> lemma c1_eq {n : ℕ} [NeZero n] (hn : 13 ≤ n) :</span>
+<span id="L990"><a href="#L990"> 990</a>     Function.update (c0 hn) 1 ⟨(3 : ℕ), by omega⟩ = c1 hn := by</span>
+<span id="L991"><a href="#L991"> 991</a>   funext i</span>
+<span id="L992"><a href="#L992"> 992</a>   fin_cases i &lt;;&gt; simp [c0, c1] &lt;;&gt; omega</span>
+<span id="L993"><a href="#L993"> 993</a> </span>
+<span id="L994"><a href="#L994"> 994</a> /-- The configuration `C_2` is the configuration `C_1` with the robot on node `5` moved to</span>
+<span id="L995"><a href="#L995"> 995</a> node `6`. -/</span>
+<span id="L996"><a href="#L996"> 996</a> lemma c2_eq {n : ℕ} [NeZero n] (hn : 13 ≤ n) :</span>
+<span id="L997"><a href="#L997"> 997</a>     Function.update (c1 hn) 2 ⟨(6 : ℕ), by omega⟩ = c2 hn := by</span>
+<span id="L998"><a href="#L998"> 998</a>   funext i</span>
+<span id="L999"><a href="#L999"> 999</a>   fin_cases i &lt;;&gt; simp [c1, c2] &lt;;&gt; omega</span>
+<span id="L1000"><a href="#L1000">1000</a> </span>
+<span id="L1001"><a href="#L1001">1001</a> /-- The configuration `C_3` is the configuration `C_2` with the robot on node `1` moved to</span>
+<span id="L1002"><a href="#L1002">1002</a> node `2`. -/</span>
+<span id="L1003"><a href="#L1003">1003</a> lemma c3_eq {n : ℕ} [NeZero n] (hn : 13 ≤ n) :</span>
+<span id="L1004"><a href="#L1004">1004</a>     Function.update (c2 hn) 0 ⟨(2 : ℕ), by omega⟩ = c3 hn := by</span>
+<span id="L1005"><a href="#L1005">1005</a>   funext i</span>
+<span id="L1006"><a href="#L1006">1006</a>   fin_cases i &lt;;&gt; simp [c2, c3] &lt;;&gt; omega</span>
+<span id="L1007"><a href="#L1007">1007</a> </span>
+<span id="L1008"><a href="#L1008">1008</a> /-- The configuration `C_4` is the configuration `C_3` with the robot on node `3` moved to</span>
+<span id="L1009"><a href="#L1009">1009</a> node `2`. -/</span>
+<span id="L1010"><a href="#L1010">1010</a> lemma c4_eq {n : ℕ} [NeZero n] (hn : 13 ≤ n) :</span>
+<span id="L1011"><a href="#L1011">1011</a>     Function.update (c3 hn) 1 ⟨(2 : ℕ), by omega⟩ = c4 hn := by</span>
+<span id="L1012"><a href="#L1012">1012</a>   funext i</span>
+<span id="L1013"><a href="#L1013">1013</a>   fin_cases i &lt;;&gt; simp [c3, c4] &lt;;&gt; omega</span>
+<span id="L1014"><a href="#L1014">1014</a> </span>
+<span id="L1015"><a href="#L1015">1015</a> /-- The configuration `C_5` is the configuration `C_4` with the robot on node `6` moved to</span>
+<span id="L1016"><a href="#L1016">1016</a> node `7`. -/</span>
+<span id="L1017"><a href="#L1017">1017</a> lemma c5_eq {n : ℕ} [NeZero n] (hn : 13 ≤ n) :</span>
+<span id="L1018"><a href="#L1018">1018</a>     Function.update (c4 hn) 2 ⟨(7 : ℕ), by omega⟩ = c5 hn := by</span>
+<span id="L1019"><a href="#L1019">1019</a>   funext i</span>
+<span id="L1020"><a href="#L1020">1020</a>   fin_cases i &lt;;&gt; simp [c4, c5] &lt;;&gt; omega</span>
+<span id="L1021"><a href="#L1021">1021</a> </span>
+<span id="L1022"><a href="#L1022">1022</a> /-! ## The counterexample: what is proved about it -/</span>
+<span id="L1023"><a href="#L1023">1023</a> </span>
+<span id="L1024"><a href="#L1024">1024</a> /-- The four robots of the starting configuration `C_0 = {1, 4, 5, 8}` stand at four distinct</span>
+<span id="L1025"><a href="#L1025">1025</a> nodes. -/</span>
+<span id="L1026"><a href="#L1026">1026</a> theorem c0_inj {n : ℕ} [NeZero n] (hn : 13 ≤ n) : Function.Injective (c0 hn) := by</span>
+<span id="L1027"><a href="#L1027">1027</a>   intro a b hab</span>
+<span id="L1028"><a href="#L1028">1028</a>   have hv := congrArg Fin.val hab</span>
+<span id="L1029"><a href="#L1029">1029</a>   fin_cases a &lt;;&gt; fin_cases b &lt;;&gt; simp [c0] at hv &lt;;&gt; omega</span>
+<span id="L1030"><a href="#L1030">1030</a> </span>
+<span id="L1031"><a href="#L1031">1031</a> /-- The starting configuration of the counterexample has no tower: every robot stands alone. -/</span>
+<span id="L1032"><a href="#L1032">1032</a> theorem c0_no_tower {n : ℕ} [NeZero n] (hn : 13 ≤ n) (i : Fin 4) : occ (c0 hn) (c0 hn i) = 1 := by</span>
+<span id="L1033"><a href="#L1033">1033</a>   exact occ_eq_one_of_inj (c0_inj hn) (by rw [mem_siteFinset_iff]; exact ⟨i, rfl⟩)</span>
+<span id="L1034"><a href="#L1034">1034</a> </span>
+<span id="L1035"><a href="#L1035">1035</a> /-- Two robots at the same node of the same configuration get the same decision.  This is a</span>
+<span id="L1036"><a href="#L1036">1036</a> rewrite along `c i = c j` (`rule` takes the configuration and the node, not the robot); it</span>
+<span id="L1037"><a href="#L1037">1037</a> proves nothing about the rule table. -/</span>
+<span id="L1038"><a href="#L1038">1038</a> theorem rule_same_node {n : ℕ} [NeZero n] (c : Config n) (i j : Fin 4) (h : c i = c j) :</span>
+<span id="L1039"><a href="#L1039">1039</a>     rule false c (c i) = rule false c (c j) := by</span>
+<span id="L1040"><a href="#L1040">1040</a>   rw [h]</span>
+<span id="L1041"><a href="#L1041">1041</a> </span>
+<span id="L1042"><a href="#L1042">1042</a> end MobilityMatters.Theorems.RingOddFourAsync</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: TorusTwoColours.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-TorusTwoColours.html">Formalization</a> · <code>MobilityMatters/Theorems/TorusTwoColours.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Graphs.Topology</span>
+<span id="L4"><a href="#L4">   4</a> </span>
+<span id="L5"><a href="#L5">   5</a> @[expose] public section</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> /-!</span>
+<span id="L8"><a href="#L8">   8</a> # Three robots, two colours, and a torus: the views, the isolation trap, and the obstruction</span>
+<span id="L9"><a href="#L9">   9</a> </span>
+<span id="L10"><a href="#L10">  10</a> **Linkage to the survey (artifact audit, hub task 331).**  Class: a partial result in its own model</span>
+<span id="L11"><a href="#L11">  11</a> (parts of the chain of reports towards Statement S), no bridge to a generated model.  Record: the</span>
+<span id="L12"><a href="#L12">  12</a> open question</span>
+<span id="L13"><a href="#L13">  13</a> `exploration-luminous/torus-fsync-perpetual/open/content-5182fbe61f8115bf9089b8c72ceb2567dcc8c7211d40b7b96c4d93137115aa59`</span>
+<span id="L14"><a href="#L14">  14</a> (`open_torus_fsync_perpetual_exploration_luminous_0`: can three robots with two colours and `φ = 1`</span>
+<span id="L15"><a href="#L15">  15</a> explore a torus without common chirality?); Statement S itself is not proved here, so the question</span>
+<span id="L16"><a href="#L16">  16</a> is not settled.  How the model of this file differs from the generated `φ = 1` model</span>
+<span id="L17"><a href="#L17">  17</a> (`Assemble/LuminousTorusPhi1.lean`): the nodes are `Fin C × Fin R` (not `ZMod C × ZMod R`); the</span>
+<span id="L18"><a href="#L18">  18</a> team is fixed to three robots with two colours, and a view is the own colour and an</span>
+<span id="L19"><a href="#L19">  19</a> `Option Colour` per neighbour (not a multiset of colours per node); the algorithm is a</span>
+<span id="L20"><a href="#L20">  20</a> `RuleTable` read on the global view, the adversary choosing the move in the orbit of the</span>
+<span id="L21"><a href="#L21">  21</a> prescribed direction under the view&#x27;s stabiliser (`forcedMoves`), instead of a rule on the</span>
+<span id="L22"><a href="#L22">  22</a> canonical view with a scheduler of frames from `F`; and an `Execution` is any sequence of</span>
+<span id="L23"><a href="#L23">  23</a> configurations related round by round by the relation `Round`, from any start `σ₀`, not the run</span>
+<span id="L24"><a href="#L24">  24</a> `runT` of a scheduler from a designated start.  User: `Survey/ExplorationLuminous/Proofs/TorusLibrary.lean`</span>
+<span id="L25"><a href="#L25">  25</a> (`torus_two_colours_statement_S`, from `statementS_of_standard_pattern`); imported by</span>
+<span id="L26"><a href="#L26">  26</a> `Survey/ExplorationLuminous/Proofs.lean`.  Reachable (root import).</span>
+<span id="L27"><a href="#L27">  27</a> </span>
+<span id="L28"><a href="#L28">  28</a> This file is a formalisation of the part of the chain of reports on the torus with</span>
+<span id="L29"><a href="#L29">  29</a> three robots and two colours that carries **Statement S**; the map of the chain is</span>
+<span id="L30"><a href="#L30">  30</a> `proof/torus-two-colours-status.md`.  The target is</span>
+<span id="L31"><a href="#L31">  31</a> </span>
+<span id="L32"><a href="#L32">  32</a> &gt; **Statement S.**  On a `C x R` torus with `3 | C` and `3 | R` (`C, R &gt;= 6`), no</span>
+<span id="L33"><a href="#L33">  33</a> &gt; algorithm for three robots with two colours (visibility `φ = 1`, FSYNC, no common</span>
+<span id="L34"><a href="#L34">  34</a> &gt; chirality, self-inconsistent frames, exclusivity) explores the torus perpetually.</span>
+<span id="L35"><a href="#L35">  35</a> </span>
+<span id="L36"><a href="#L36">  36</a> Equivalently: two colours suffice to explore a `C x R` torus perpetually if and only if</span>
+<span id="L37"><a href="#L37">  37</a> `3` does not divide both `C` and `R`.</span>
+<span id="L38"><a href="#L38">  38</a> </span>
+<span id="L39"><a href="#L39">  39</a> The chain of the nine reports has eight links (the list of `proof/torus-two-colours-status.md`,</span>
+<span id="L40"><a href="#L40">  40</a> Section 3).  This file formalises</span>
+<span id="L41"><a href="#L41">  41</a> </span>
+<span id="L42"><a href="#L42">  42</a> * the **model** of the reports (Section 1 of the structural report</span>
+<span id="L43"><a href="#L43">  43</a>   `proof/torus-two-colours-structural.md`): a `C x R` torus, three robots with two</span>
+<span id="L44"><a href="#L44">  44</a>   colours, FSYNC, no common chirality (the adversary picks a frame for every robot in</span>
+<span id="L45"><a href="#L45">  45</a>   every round, and the frames may change from round to round), and the goal of</span>
+<span id="L46"><a href="#L46">  46</a>   *perpetual torus exploration* (PTE);</span>
+<span id="L47"><a href="#L47">  47</a> * **Lemma 1** of the structural report, the classification of the views and of the</span>
+<span id="L48"><a href="#L48">  48</a>   adversary&#x27;s freedom: this is the technical core on which every later statement of the</span>
+<span id="L49"><a href="#L49">  49</a>   chain rests, and it is the part of the chain that is a finite computation;</span>
+<span id="L50"><a href="#L50">  50</a> * the consequences (C1)-(C5) that the chain uses;</span>
+<span id="L51"><a href="#L51">  51</a> * **Theorem 1, Case 1**, the *isolation trap*: a configuration in which the three</span>
+<span id="L52"><a href="#L52">  52</a>   robots are pairwise non-adjacent is fatal (the &quot;no robot is pinned&quot; case);</span>
+<span id="L53"><a href="#L53">  53</a> * **link 8** of the chain, the geometric obstruction: the standard travelling pattern</span>
+<span id="L54"><a href="#L54">  54</a>   (Definition 6.1 of the structural report, Theorem 8.1 of the meetings report) sweeps</span>
+<span id="L55"><a href="#L55">  55</a>   the rows in one residue class modulo three and one column, so its visited set is a</span>
+<span id="L56"><a href="#L56">  56</a>   proper subset of the torus as soon as `3 | R`.</span>
+<span id="L57"><a href="#L57">  57</a> </span>
+<span id="L58"><a href="#L58">  58</a> ## The model</span>
+<span id="L59"><a href="#L59">  59</a> </span>
+<span id="L60"><a href="#L60">  60</a> * **The torus.**  The nodes are the pairs `(x, y)` of `Fin C × Fin R`; two nodes are</span>
+<span id="L61"><a href="#L61">  61</a>   adjacent when they are neighbours in one of the two rings, that is, when they differ</span>
+<span id="L62"><a href="#L62">  62</a>   by one step in one coordinate, taken modulo the length of that side.  This is</span>
+<span id="L63"><a href="#L63">  63</a>   `MobilityMatters.Graphs.torusGraph`.</span>
+<span id="L64"><a href="#L64">  64</a> * **The directions.**  `Dir = Fin 4` is north, east, south, west, in that order; `opp d`</span>
+<span id="L65"><a href="#L65">  65</a>   is the opposite direction and `perp d` the direction a quarter turn away.</span>
+<span id="L66"><a href="#L66">  66</a> * **The robots.**  There are exactly three robots, `Fin 3`; a configuration gives the</span>
+<span id="L67"><a href="#L67">  67</a>   node and the colour of the light of each of them.  The two colours are `white` and</span>
+<span id="L68"><a href="#L68">  68</a>   `black`.</span>
+<span id="L69"><a href="#L69">  69</a> * **The view** (`φ = 1`).  A robot sees its own colour and, for each of its four</span>
+<span id="L70"><a href="#L70">  70</a>   neighbours, the colour of the robot standing there (empty if there is none).  There</span>
+<span id="L71"><a href="#L71">  71</a>   are no towers in the model of the reports (exclusivity is assumed), and at `φ = 1`</span>
+<span id="L72"><a href="#L72">  72</a>   opacity plays no role.</span>
+<span id="L73"><a href="#L73">  73</a> * **No common chirality.**  The report&#x27;s frame is a symmetry of the *square centred on</span>
+<span id="L74"><a href="#L74">  74</a>   the robot*, and it permutes the four neighbour slots.  The eight symmetries are</span>
+<span id="L75"><a href="#L75">  75</a>   `syms`, the four rotations and the four reflections.  The library&#x27;s</span>
+<span id="L76"><a href="#L76">  76</a>   `MobilityMatters.Graphs.Frame` is a permutation of the *nodes* of the graph that</span>
+<span id="L77"><a href="#L77">  77</a>   preserves adjacency, which is the right notion for a ring but not for a torus: the</span>
+<span id="L78"><a href="#L78">  78</a>   symmetries of the square centred on a robot of a torus are not automorphisms of the</span>
+<span id="L79"><a href="#L79">  79</a>   torus.  The local symmetry is therefore modelled here directly, as a permutation of</span>
+<span id="L80"><a href="#L80">  80</a>   the four neighbour slots.</span>
+<span id="L81"><a href="#L81">  81</a> * **The rule table.**  `RuleTable` gives, for every view, a direction and a new</span>
+<span id="L82"><a href="#L82">  82</a>   colour.  The direction is prescribed *in the frame of the view*: the rule table is</span>
+<span id="L83"><a href="#L83">  83</a>   written on the orbits of the views, so for a symmetric view the direction is only</span>
+<span id="L84"><a href="#L84">  84</a>   determined up to the stabiliser of the view, and the adversary picks the image.  This</span>
+<span id="L85"><a href="#L85">  85</a>   is the reading of the model in the structural report, Section 1, and Lemma 1 below</span>
+<span id="L86"><a href="#L86">  86</a>   computes the freedom that it gives to the adversary.</span>
+<span id="L87"><a href="#L87">  87</a> * **Rounds.**  FSYNC: in every round every robot looks, computes and moves.</span>
+<span id="L88"><a href="#L88">  88</a> * **PTE.**  `ExploresPerpetually e`: every node of the torus is occupied infinitely</span>
+<span id="L89"><a href="#L89">  89</a>   often in the execution `e`.  To show that an algorithm does *not* solve PTE it</span>
+<span id="L90"><a href="#L90">  90</a>   suffices to exhibit one execution in which some node is occupied only finitely often.</span>
+<span id="L91"><a href="#L91">  91</a> </span>
+<span id="L92"><a href="#L92">  92</a> ## The proof, in outline</span>
+<span id="L93"><a href="#L93">  93</a> </span>
+<span id="L94"><a href="#L94">  94</a> 1. `stabiliser`, `orbit`: the stabiliser of a view and the orbit of a direction under</span>
+<span id="L95"><a href="#L95">  95</a>    it — the set of global moves the adversary can force.</span>
+<span id="L96"><a href="#L96">  96</a> 2. `orbit_view0`, `orbit_view1_towards`, `orbit_view1_away`, `orbit_view1_perp`,</span>
+<span id="L97"><a href="#L97">  97</a>    `orbit_view2o_diff_along`, `orbit_view2o_diff_away`, `orbit_view2o_diff_perp`,</span>
+<span id="L98"><a href="#L98">  98</a>    `orbit_view2o_eq_along`, `orbit_view2o_eq_perp`, `orbit_view2p_diff`, `orbit_view2p_eq`,</span>
+<span id="L99"><a href="#L99">  99</a>    `orbit_view2p_eq_away`: **Lemma 1** of the structural report, the classification of</span>
+<span id="L100"><a href="#L100"> 100</a>    the views.</span>
+<span id="L101"><a href="#L101"> 101</a> 3. `consequence_isolated`, `consequence_one_neighbour`,</span>
+<span id="L102"><a href="#L102"> 102</a>    `consequence_perpendicular_forced`, `consequence_opposite_forced`: the</span>
+<span id="L103"><a href="#L103"> 103</a>    consequences (C1), (C2), (C3), (C5) of Lemma 1.</span>
+<span id="L104"><a href="#L104"> 104</a> 4. `adj_shift`, `eastConf_view`, `east_march_not_perpetual`: **Theorem 1, Case 1** of</span>
+<span id="L105"><a href="#L105"> 105</a>    the structural report, the isolation trap: the adversary moves the three robots</span>
+<span id="L106"><a href="#L106"> 106</a>    East in every round, and the visited set stays in three rows.</span>
+<span id="L107"><a href="#L107"> 107</a> 5. `stp3Row_mod`, `stp3Roles_mem`, `stp3Trace_mem_swept`, `missedNode_not_mem`,</span>
+<span id="L108"><a href="#L108"> 108</a>    `not_perpetual_of_standard_pattern`, `statementS_of_standard_pattern`: **link 8** of</span>
+<span id="L109"><a href="#L109"> 109</a>    the chain, the geometric obstruction: the standard travelling pattern sweeps the</span>
+<span id="L110"><a href="#L110"> 110</a>    rows in one residue class modulo three and one column, and the node `missedNode` is</span>
+<span id="L111"><a href="#L111"> 111</a>    never visited.</span>
+<span id="L112"><a href="#L112"> 112</a> </span>
+<span id="L113"><a href="#L113"> 113</a> ## What is *not* formalised</span>
+<span id="L114"><a href="#L114"> 114</a> </span>
+<span id="L115"><a href="#L115"> 115</a> The links 1 to 7 of the chain — the reduction of an arbitrary correct algorithm to</span>
+<span id="L116"><a href="#L116"> 116</a> the standard travelling pattern — are a case analysis on the rule tables of the</span>
+<span id="L117"><a href="#L117"> 117</a> reports (the cluster report, the meetings report, the colours report, the branches</span>
+<span id="L118"><a href="#L118"> 118</a> report, the final report, the same-pair report and the cycle report).  They are not</span>
+<span id="L119"><a href="#L119"> 119</a> formalised here.  The theorem `not_perpetual_of_standard_pattern` is therefore</span>
+<span id="L120"><a href="#L120"> 120</a> Statement S **conditional on the execution following the standard travelling</span>
+<span id="L121"><a href="#L121"> 121</a> pattern**, which is the hypothesis of Theorem 5 of the structural report; it is the</span>
+<span id="L122"><a href="#L122"> 122</a> last link of the chain, and it is proved in full.</span>
+<span id="L123"><a href="#L123"> 123</a> </span>
+<span id="L124"><a href="#L124"> 124</a> ## A correction to the reports</span>
+<span id="L125"><a href="#L125"> 125</a> </span>
+<span id="L126"><a href="#L126"> 126</a> The table of Lemma 1 of the structural report says that a robot that sees two</span>
+<span id="L127"><a href="#L127"> 127</a> neighbours in opposite directions *of the same colour* has the Klein four-group as</span>
+<span id="L128"><a href="#L128"> 128</a> its stabiliser and that this group &quot;acts transitively on the four directions&quot;.  The</span>
+<span id="L129"><a href="#L129"> 129</a> second half is **false**: the Klein four-group sends east to west and north to south,</span>
+<span id="L130"><a href="#L130"> 130</a> so the four directions form two orbits of size two.  The uses of Lemma 1 in the chain</span>
+<span id="L131"><a href="#L131"> 131</a> are not affected (they only ask that the adversary may choose between east and west,</span>
+<span id="L132"><a href="#L132"> 132</a> which the first orbit gives).  See `orbit_view2o_eq_along` and `orbit_view2o_eq_perp`.</span>
+<span id="L133"><a href="#L133"> 133</a> </span>
+<span id="L134"><a href="#L134"> 134</a> ## Correspondence</span>
+<span id="L135"><a href="#L135"> 135</a> </span>
+<span id="L136"><a href="#L136"> 136</a> | the report | Lean | status |</span>
+<span id="L137"><a href="#L137"> 137</a> |---|---|---|</span>
+<span id="L138"><a href="#L138"> 138</a> | structural report, Section 1: the model | `Dir`, `syms`, `View`, `Config`, `RuleTable`, `Round`, `Execution`, `ExploresPerpetually` | proved |</span>
+<span id="L139"><a href="#L139"> 139</a> | structural report, Lemma 1: the classification of the views | `orbit_view0`, `orbit_view1_towards`, `orbit_view1_away`, `orbit_view1_perp`, `orbit_view2o_diff_along`, `orbit_view2o_diff_away`, `orbit_view2o_diff_perp`, `orbit_view2o_eq_along`, `orbit_view2o_eq_perp`, `orbit_view2p_diff`, `orbit_view2p_eq`, `orbit_view2p_eq_away` | proved |</span>
+<span id="L140"><a href="#L140"> 140</a> | structural report, the consequences (C1)-(C5) of Lemma 1 | `consequence_isolated`, `consequence_one_neighbour`, `consequence_perpendicular_forced`, `consequence_opposite_forced` | proved |</span>
+<span id="L141"><a href="#L141"> 141</a> | structural report, Theorem 1, Case 1: the isolation trap | `adj_shift`, `eastConf_view`, `east_march_not_perpetual` | proved (Case 2, a pinned robot, is not formalised) |</span>
+<span id="L142"><a href="#L142"> 142</a> | structural report, Definition 6.1: the standard travelling pattern (STP3) | `stp3Row`, `stp3Roles`, `stp3Pos`, `stp3Trace` | proved |</span>
+<span id="L143"><a href="#L143"> 143</a> | meetings report, Theorem 8.2: the spacing of the sweep lines is three | `stp3Row_mod` | proved |</span>
+<span id="L144"><a href="#L144"> 144</a> | structural report, Theorem 5 / chain link 8: the visited set of the pattern is a proper subset | `stp3Roles_mem`, `stp3Trace_mem_swept`, `missedNode`, `missedNode_not_mem`, `not_perpetual_of_standard_pattern`, `statementS_of_standard_pattern` | proved |</span>
+<span id="L145"><a href="#L145"> 145</a> | chain links 1 to 7: the reduction of an arbitrary algorithm to the standard pattern | — | **not** formalised |</span>
+<span id="L146"><a href="#L146"> 146</a> -/</span>
+<span id="L147"><a href="#L147"> 147</a> </span>
+<span id="L148"><a href="#L148"> 148</a> namespace MobilityMatters.Theorems.TorusTwoColours</span>
+<span id="L149"><a href="#L149"> 149</a> </span>
+<span id="L150"><a href="#L150"> 150</a> open MobilityMatters.Graphs</span>
+<span id="L151"><a href="#L151"> 151</a> </span>
+<span id="L152"><a href="#L152"> 152</a> /-! ## The model -/</span>
+<span id="L153"><a href="#L153"> 153</a> </span>
+<span id="L154"><a href="#L154"> 154</a> /-- The two colours of the lights of the robots: `white` and `black`. -/</span>
+<span id="L155"><a href="#L155"> 155</a> inductive Colour where</span>
+<span id="L156"><a href="#L156"> 156</a>   /-- the white light -/</span>
+<span id="L157"><a href="#L157"> 157</a>   | white</span>
+<span id="L158"><a href="#L158"> 158</a>   /-- the black light -/</span>
+<span id="L159"><a href="#L159"> 159</a>   | black</span>
+<span id="L160"><a href="#L160"> 160</a>   deriving DecidableEq, Repr</span>
+<span id="L161"><a href="#L161"> 161</a> </span>
+<span id="L162"><a href="#L162"> 162</a> instance : Fintype Colour where</span>
+<span id="L163"><a href="#L163"> 163</a>   elems := {Colour.white, Colour.black}</span>
+<span id="L164"><a href="#L164"> 164</a>   complete := by intro c; cases c &lt;;&gt; simp</span>
+<span id="L165"><a href="#L165"> 165</a> </span>
+<span id="L166"><a href="#L166"> 166</a> /-- The four directions of the square: north, east, south, west, in that order. -/</span>
+<span id="L167"><a href="#L167"> 167</a> abbrev Dir := Fin 4</span>
+<span id="L168"><a href="#L168"> 168</a> </span>
+<span id="L169"><a href="#L169"> 169</a> /-- The direction opposite to `d`. -/</span>
+<span id="L170"><a href="#L170"> 170</a> def opp (d : Dir) : Dir := ⟨(d.val + 2) % 4, by omega⟩</span>
+<span id="L171"><a href="#L171"> 171</a> </span>
+<span id="L172"><a href="#L172"> 172</a> /-- The direction a quarter turn away from `d`: the two directions perpendicular to</span>
+<span id="L173"><a href="#L173"> 173</a> `d` are `d` and `perp d`, and `opp d` is the third one. -/</span>
+<span id="L174"><a href="#L174"> 174</a> def perp (d : Dir) : Dir := ⟨(d.val + 1) % 4, by omega⟩</span>
+<span id="L175"><a href="#L175"> 175</a> </span>
+<span id="L176"><a href="#L176"> 176</a> /-- The rotation of the square by `k` steps. -/</span>
+<span id="L177"><a href="#L177"> 177</a> def rot (k d : Dir) : Dir := ⟨(d.val + k.val) % 4, by omega⟩</span>
+<span id="L178"><a href="#L178"> 178</a> </span>
+<span id="L179"><a href="#L179"> 179</a> /-- The reflection of the square that maps north to `k`. -/</span>
+<span id="L180"><a href="#L180"> 180</a> def refl (k d : Dir) : Dir := ⟨(k.val + 4 - d.val) % 4, by omega⟩</span>
+<span id="L181"><a href="#L181"> 181</a> </span>
+<span id="L182"><a href="#L182"> 182</a> /-- The eight symmetries of the square, as permutations of the four directions: the</span>
+<span id="L183"><a href="#L183"> 183</a> four rotations and the four reflections.  These are the frames the adversary may use</span>
+<span id="L184"><a href="#L184"> 184</a> when the robots have **no common chirality**: the frame of a robot is a symmetry of</span>
+<span id="L185"><a href="#L185"> 185</a> the square centred on that robot, and the adversary picks a new one for every robot in</span>
+<span id="L186"><a href="#L186"> 186</a> every round (*self-inconsistent* robots, [Darwich2023Torus], Section 2). -/</span>
+<span id="L187"><a href="#L187"> 187</a> def syms : List (Dir → Dir) :=</span>
+<span id="L188"><a href="#L188"> 188</a>   [rot 0, rot 1, rot 2, rot 3, refl 0, refl 1, refl 2, refl 3]</span>
+<span id="L189"><a href="#L189"> 189</a> </span>
+<span id="L190"><a href="#L190"> 190</a> /-- The eight symmetries, as a finset. -/</span>
+<span id="L191"><a href="#L191"> 191</a> def symsFinset : Finset (Dir → Dir) := syms.toFinset</span>
+<span id="L192"><a href="#L192"> 192</a> </span>
+<span id="L193"><a href="#L193"> 193</a> /-- A **view**: what a robot sees in a round at visibility `φ = 1`.  It is its own</span>
+<span id="L194"><a href="#L194"> 194</a> colour and, for each of its four neighbours, the colour of the robot standing there</span>
+<span id="L195"><a href="#L195"> 195</a> (empty if there is none). -/</span>
+<span id="L196"><a href="#L196"> 196</a> structure View where</span>
+<span id="L197"><a href="#L197"> 197</a>   /-- the colour of the robot itself -/</span>
+<span id="L198"><a href="#L198"> 198</a>   own : Colour</span>
+<span id="L199"><a href="#L199"> 199</a>   /-- the colour of the robot on the neighbour in the direction `d`, if any -/</span>
+<span id="L200"><a href="#L200"> 200</a>   nb : Dir → Option Colour</span>
+<span id="L201"><a href="#L201"> 201</a> </span>
+<span id="L202"><a href="#L202"> 202</a> /-- The equivalence between a view and the pair of its fields, used to build the</span>
+<span id="L203"><a href="#L203"> 203</a> `Fintype` instance (and with it the decidable equality of the views). -/</span>
+<span id="L204"><a href="#L204"> 204</a> def View.equiv : View ≃ (Colour × (Dir → Option Colour)) where</span>
+<span id="L205"><a href="#L205"> 205</a>   toFun v := (v.own, v.nb)</span>
+<span id="L206"><a href="#L206"> 206</a>   invFun p := ⟨p.1, p.2⟩</span>
+<span id="L207"><a href="#L207"> 207</a>   left_inv := by intro v; rfl</span>
+<span id="L208"><a href="#L208"> 208</a>   right_inv := by intro p; rfl</span>
+<span id="L209"><a href="#L209"> 209</a> </span>
+<span id="L210"><a href="#L210"> 210</a> instance : Fintype View := Fintype.ofEquiv (Colour × (Dir → Option Colour)) View.equiv.symm</span>
+<span id="L211"><a href="#L211"> 211</a> </span>
+<span id="L212"><a href="#L212"> 212</a> instance : DecidableEq View := fun a b =&gt;</span>
+<span id="L213"><a href="#L213"> 213</a>   decidable_of_iff (View.equiv a = View.equiv b)</span>
+<span id="L214"><a href="#L214"> 214</a>     (⟨fun h =&gt; View.equiv.injective h, fun h =&gt; congrArg View.equiv h⟩)</span>
+<span id="L215"><a href="#L215"> 215</a> </span>
+<span id="L216"><a href="#L216"> 216</a> /-- Two views with the same colour and the same neighbourhood are equal. -/</span>
+<span id="L217"><a href="#L217"> 217</a> theorem View.eq_of_nb {v w : View} (h : v.nb = w.nb) (ho : v.own = w.own) : v = w := by</span>
+<span id="L218"><a href="#L218"> 218</a>   cases v with</span>
+<span id="L219"><a href="#L219"> 219</a>   | mk own nb =&gt; cases w with</span>
+<span id="L220"><a href="#L220"> 220</a>     | mk own&#x27; nb&#x27; =&gt; simp_all</span>
+<span id="L221"><a href="#L221"> 221</a> </span>
+<span id="L222"><a href="#L222"> 222</a> /-- The neighbourhood seen through the frame `σ`: the content of the world direction</span>
+<span id="L223"><a href="#L223"> 223</a> `σ i` is shown at the place `i`.  This is the action of `D_4` on the views of the</span>
+<span id="L224"><a href="#L224"> 224</a> structural report: `(g.v)[g(d)] = v[d]`, with `σ` the inverse of its `g`. -/</span>
+<span id="L225"><a href="#L225"> 225</a> def perm (σ : Dir → Dir) (nb : Dir → Option Colour) : Dir → Option Colour := fun i =&gt; nb (σ i)</span>
+<span id="L226"><a href="#L226"> 226</a> </span>
+<span id="L227"><a href="#L227"> 227</a> /-- The **stabiliser** of a view: the symmetries of the square that leave the view</span>
+<span id="L228"><a href="#L228"> 228</a> unchanged.  These are the frames the adversary may use without the robot seeing</span>
+<span id="L229"><a href="#L229"> 229</a> anything different, and they are the source of the adversary&#x27;s freedom. -/</span>
+<span id="L230"><a href="#L230"> 230</a> def stabiliser (v : View) : Finset (Dir → Dir) :=</span>
+<span id="L231"><a href="#L231"> 231</a>   symsFinset.filter fun σ =&gt; perm σ v.nb = v.nb</span>
+<span id="L232"><a href="#L232"> 232</a> </span>
+<span id="L233"><a href="#L233"> 233</a> /-- The set of **global moves the adversary can force** for a robot whose global view</span>
+<span id="L234"><a href="#L234"> 234</a> is `v`, when the rule prescribes the direction `d`: the orbit of `d` under the</span>
+<span id="L235"><a href="#L235"> 235</a> stabiliser of `v`.  This is `Orb(v, m)` of the structural report, Section 3. -/</span>
+<span id="L236"><a href="#L236"> 236</a> def orbit (v : View) (d : Dir) : Finset Dir :=</span>
+<span id="L237"><a href="#L237"> 237</a>   (stabiliser v).image fun σ =&gt; σ d</span>
+<span id="L238"><a href="#L238"> 238</a> </span>
+<span id="L239"><a href="#L239"> 239</a> /-! ### The views of the six kinds</span>
+<span id="L240"><a href="#L240"> 240</a> </span>
+<span id="L241"><a href="#L241"> 241</a> The four possible shapes of the neighbourhood of a robot, with the colours of the</span>
+<span id="L242"><a href="#L242"> 242</a> neighbours: none, one, two opposite, two at a right angle.  The reports call these</span>
+<span id="L243"><a href="#L243"> 243</a> `V0`, `V1`, `V2o-diff`, `V2o-eq`, `V2p-diff` and `V2p-eq`. -/</span>
+<span id="L244"><a href="#L244"> 244</a> </span>
+<span id="L245"><a href="#L245"> 245</a> /-- The view of a robot of colour `c` that sees **no** neighbour. -/</span>
+<span id="L246"><a href="#L246"> 246</a> def view0 (c : Colour) : View := ⟨c, fun _ =&gt; none⟩</span>
+<span id="L247"><a href="#L247"> 247</a> </span>
+<span id="L248"><a href="#L248"> 248</a> /-- The view of a robot of colour `c` that sees a **single** neighbour, of colour</span>
+<span id="L249"><a href="#L249"> 249</a> `c&#x27;`, in the direction `d`. -/</span>
+<span id="L250"><a href="#L250"> 250</a> def view1 (c c&#x27; : Colour) (d : Dir) : View :=</span>
+<span id="L251"><a href="#L251"> 251</a>   ⟨c, fun i =&gt; if i = d then some c&#x27; else none⟩</span>
+<span id="L252"><a href="#L252"> 252</a> </span>
+<span id="L253"><a href="#L253"> 253</a> /-- The view of a robot of colour `c` that sees two neighbours in the **opposite**</span>
+<span id="L254"><a href="#L254"> 254</a> directions `d` and `opp d`, of colours `c₁` and `c₂`. -/</span>
+<span id="L255"><a href="#L255"> 255</a> def view2o (c c₁ c₂ : Colour) (d : Dir) : View :=</span>
+<span id="L256"><a href="#L256"> 256</a>   ⟨c, fun i =&gt; if i = d then some c₁ else if i = opp d then some c₂ else none⟩</span>
+<span id="L257"><a href="#L257"> 257</a> </span>
+<span id="L258"><a href="#L258"> 258</a> /-- The view of a robot of colour `c` that sees two neighbours at a **right angle**, in</span>
+<span id="L259"><a href="#L259"> 259</a> the directions `d` and `perp d`, of colours `c₁` and `c₂`. -/</span>
+<span id="L260"><a href="#L260"> 260</a> def view2p (c c₁ c₂ : Colour) (d : Dir) : View :=</span>
+<span id="L261"><a href="#L261"> 261</a>   ⟨c, fun i =&gt; if i = d then some c₁ else if i = perp d then some c₂ else none⟩</span>
+<span id="L262"><a href="#L262"> 262</a> </span>
+<span id="L263"><a href="#L263"> 263</a> /-! ### The torus -/</span>
+<span id="L264"><a href="#L264"> 264</a> </span>
+<span id="L265"><a href="#L265"> 265</a> /-- A node of the torus: a column and a row. -/</span>
+<span id="L266"><a href="#L266"> 266</a> abbrev Pos (C R : ℕ) := Fin C × Fin R</span>
+<span id="L267"><a href="#L267"> 267</a> </span>
+<span id="L268"><a href="#L268"> 268</a> /-- The **torus** of the model: `C` columns and `R` rows.  It is the torus of</span>
+<span id="L269"><a href="#L269"> 269</a> `MobilityMatters.Graphs.Topology`: two nodes are adjacent when they are neighbours in</span>
+<span id="L270"><a href="#L270"> 270</a> one of the two rings. -/</span>
+<span id="L271"><a href="#L271"> 271</a> abbrev Torus (C R : ℕ) [NeZero C] [NeZero R] : SimpleGraph (Pos C R) := torusGraph C R</span>
+<span id="L272"><a href="#L272"> 272</a> </span>
+<span id="L273"><a href="#L273"> 273</a> /-- The number `k` seen as a node of a ring of `n` nodes. -/</span>
+<span id="L274"><a href="#L274"> 274</a> def finMod (n k : ℕ) [NeZero n] : Fin n := ⟨k % n, Nat.mod_lt _ (NeZero.pos _)⟩</span>
+<span id="L275"><a href="#L275"> 275</a> </span>
+<span id="L276"><a href="#L276"> 276</a> /-- The step of the torus in the direction `d`. -/</span>
+<span id="L277"><a href="#L277"> 277</a> def step {C R : ℕ} [NeZero C] [NeZero R] (d : Dir) (p : Pos C R) : Pos C R :=</span>
+<span id="L278"><a href="#L278"> 278</a>   match d.val with</span>
+<span id="L279"><a href="#L279"> 279</a>   | 0 =&gt; (p.1, p.2 + 1)</span>
+<span id="L280"><a href="#L280"> 280</a>   | 1 =&gt; (p.1 + 1, p.2)</span>
+<span id="L281"><a href="#L281"> 281</a>   | 2 =&gt; (p.1, p.2 - 1)</span>
+<span id="L282"><a href="#L282"> 282</a>   | _ =&gt; (p.1 - 1, p.2)</span>
+<span id="L283"><a href="#L283"> 283</a> </span>
+<span id="L284"><a href="#L284"> 284</a> /-- A **robot**: its node on the torus and the colour of its light. -/</span>
+<span id="L285"><a href="#L285"> 285</a> structure Robot (C R : ℕ) where</span>
+<span id="L286"><a href="#L286"> 286</a>   /-- the node the robot stands on -/</span>
+<span id="L287"><a href="#L287"> 287</a>   pos : Pos C R</span>
+<span id="L288"><a href="#L288"> 288</a>   /-- the colour of its light -/</span>
+<span id="L289"><a href="#L289"> 289</a>   colour : Colour</span>
+<span id="L290"><a href="#L290"> 290</a>   deriving DecidableEq, Repr</span>
+<span id="L291"><a href="#L291"> 291</a> </span>
+<span id="L292"><a href="#L292"> 292</a> /-- A **configuration**: the three robots of the model. -/</span>
+<span id="L293"><a href="#L293"> 293</a> abbrev Config (C R : ℕ) := Fin 3 → Robot C R</span>
+<span id="L294"><a href="#L294"> 294</a> </span>
+<span id="L295"><a href="#L295"> 295</a> /-- The colour of the robot standing at the node `p`, if there is one. -/</span>
+<span id="L296"><a href="#L296"> 296</a> def colourAt {C R : ℕ} (σ : Config C R) (p : Pos C R) : Option Colour :=</span>
+<span id="L297"><a href="#L297"> 297</a>   if h : (Finset.univ.filter fun i =&gt; (σ i).pos = p).Nonempty then</span>
+<span id="L298"><a href="#L298"> 298</a>     some ((σ ((Finset.univ.filter fun i =&gt; (σ i).pos = p).min&#x27; h)).colour)</span>
+<span id="L299"><a href="#L299"> 299</a>   else none</span>
+<span id="L300"><a href="#L300"> 300</a> </span>
+<span id="L301"><a href="#L301"> 301</a> /-- The **global view** of the robot `i`: what it sees, in the global frame.  This is</span>
+<span id="L302"><a href="#L302"> 302</a> the view `v(p) = (c; s(p+E), s(p+N), s(p+W), s(p+S))` of the structural report,</span>
+<span id="L303"><a href="#L303"> 303</a> Section 1. -/</span>
+<span id="L304"><a href="#L304"> 304</a> def globalView {C R : ℕ} [NeZero C] [NeZero R] (σ : Config C R) (i : Fin 3) : View where</span>
+<span id="L305"><a href="#L305"> 305</a>   own := (σ i).colour</span>
+<span id="L306"><a href="#L306"> 306</a>   nb := fun d =&gt; colourAt σ (step d (σ i).pos)</span>
+<span id="L307"><a href="#L307"> 307</a> </span>
+<span id="L308"><a href="#L308"> 308</a> /-- A **rule table** for three robots with two colours: for every view, the direction</span>
+<span id="L309"><a href="#L309"> 309</a> the robot moves in and the colour it takes.</span>
+<span id="L310"><a href="#L310"> 310</a> </span>
+<span id="L311"><a href="#L311"> 311</a> The direction is prescribed *in the frame of the view*.  The rule table is written on</span>
+<span id="L312"><a href="#L312"> 312</a> the orbits of the views (Lemma 2 of the structural report), so for a view with a</span>
+<span id="L313"><a href="#L313"> 313</a> non-trivial stabiliser the direction is only determined up to that stabiliser: the</span>
+<span id="L314"><a href="#L314"> 314</a> adversary picks the image.  `forcedMoves` below is the set of global moves that gives</span>
+<span id="L315"><a href="#L315"> 315</a> the adversary. -/</span>
+<span id="L316"><a href="#L316"> 316</a> structure RuleTable where</span>
+<span id="L317"><a href="#L317"> 317</a>   /-- the direction the robot moves in, in the frame of the view; `none` means it</span>
+<span id="L318"><a href="#L318"> 318</a>   stays where it is -/</span>
+<span id="L319"><a href="#L319"> 319</a>   move : View → Option Dir</span>
+<span id="L320"><a href="#L320"> 320</a>   /-- the colour the robot takes -/</span>
+<span id="L321"><a href="#L321"> 321</a>   colour : View → Colour</span>
+<span id="L322"><a href="#L322"> 322</a>   deriving DecidableEq</span>
+<span id="L323"><a href="#L323"> 323</a> </span>
+<span id="L324"><a href="#L324"> 324</a> /-- The set of global moves the adversary can force for the robot `i` in the</span>
+<span id="L325"><a href="#L325"> 325</a> configuration `σ`: the orbit of the prescribed direction under the stabiliser of the</span>
+<span id="L326"><a href="#L326"> 326</a> robot&#x27;s global view. -/</span>
+<span id="L327"><a href="#L327"> 327</a> def forcedMoves {C R : ℕ} [NeZero C] [NeZero R] (T : RuleTable) (σ : Config C R)</span>
+<span id="L328"><a href="#L328"> 328</a>     (i : Fin 3) : Finset Dir :=</span>
+<span id="L329"><a href="#L329"> 329</a>   match T.move (globalView σ i) with</span>
+<span id="L330"><a href="#L330"> 330</a>   | none =&gt; ∅</span>
+<span id="L331"><a href="#L331"> 331</a>   | some d =&gt; orbit (globalView σ i) d</span>
+<span id="L332"><a href="#L332"> 332</a> </span>
+<span id="L333"><a href="#L333"> 333</a> /-- One **fully synchronous round** of the algorithm `T`: every robot takes the colour</span>
+<span id="L334"><a href="#L334"> 334</a> its rule prescribes and moves by one of the moves the adversary can force. -/</span>
+<span id="L335"><a href="#L335"> 335</a> def Round {C R : ℕ} [NeZero C] [NeZero R] (T : RuleTable) (σ σ&#x27; : Config C R) : Prop :=</span>
+<span id="L336"><a href="#L336"> 336</a>   ∀ i, (σ&#x27; i).colour = T.colour (globalView σ i) ∧</span>
+<span id="L337"><a href="#L337"> 337</a>     ((σ&#x27; i).pos = (σ i).pos ∧ T.move (globalView σ i) = none ∨</span>
+<span id="L338"><a href="#L338"> 338</a>       ∃ d ∈ forcedMoves T σ i, (σ&#x27; i).pos = step d (σ i).pos)</span>
+<span id="L339"><a href="#L339"> 339</a> </span>
+<span id="L340"><a href="#L340"> 340</a> /-- A **fully synchronous execution** of the rule table `T` from the configuration</span>
+<span id="L341"><a href="#L341"> 341</a> `σ₀`. -/</span>
+<span id="L342"><a href="#L342"> 342</a> structure Execution {C R : ℕ} [NeZero C] [NeZero R] (T : RuleTable) (σ₀ : Config C R) where</span>
+<span id="L343"><a href="#L343"> 343</a>   /-- the configuration at each round -/</span>
+<span id="L344"><a href="#L344"> 344</a>   conf : ℕ → Config C R</span>
+<span id="L345"><a href="#L345"> 345</a>   /-- the initial configuration -/</span>
+<span id="L346"><a href="#L346"> 346</a>   start : conf 0 = σ₀</span>
+<span id="L347"><a href="#L347"> 347</a>   /-- every round is a round of the algorithm -/</span>
+<span id="L348"><a href="#L348"> 348</a>   round : ∀ t, Round T (conf t) (conf (t + 1))</span>
+<span id="L349"><a href="#L349"> 349</a> </span>
+<span id="L350"><a href="#L350"> 350</a> /-- **Perpetual torus exploration** (PTE): every node of the torus is occupied</span>
+<span id="L351"><a href="#L351"> 351</a> infinitely often. -/</span>
+<span id="L352"><a href="#L352"> 352</a> def ExploresPerpetually {C R : ℕ} [NeZero C] [NeZero R] {T : RuleTable}</span>
+<span id="L353"><a href="#L353"> 353</a>     {σ₀ : Config C R} (e : Execution T σ₀) : Prop :=</span>
+<span id="L354"><a href="#L354"> 354</a>   ∀ x : Pos C R, ∀ t, ∃ t&#x27; ≥ t, ∃ i, (e.conf t&#x27; i).pos = x</span>
+<span id="L355"><a href="#L355"> 355</a> </span>
+<span id="L356"><a href="#L356"> 356</a> /-- **Exclusivity**: no two robots stand on the same node. -/</span>
+<span id="L357"><a href="#L357"> 357</a> def Exclusive {C R : ℕ} (σ : Config C R) : Prop :=</span>
+<span id="L358"><a href="#L358"> 358</a>   ∀ i j, i ≠ j → (σ i).pos ≠ (σ j).pos</span>
+<span id="L359"><a href="#L359"> 359</a> </span>
+<span id="L360"><a href="#L360"> 360</a> /-! ## Lemma 1: the classification of the views</span>
+<span id="L361"><a href="#L361"> 361</a> </span>
+<span id="L362"><a href="#L362"> 362</a> Lemma 1 of the structural report computes, for each kind of view, the stabiliser of</span>
+<span id="L363"><a href="#L363"> 363</a> the view and the orbits of the four directions under it.  The orbits are exactly the</span>
+<span id="L364"><a href="#L364"> 364</a> global moves the adversary can force. -/</span>
+<span id="L365"><a href="#L365"> 365</a> </span>
+<span id="L366"><a href="#L366"> 366</a> /-- **Lemma 1, case `V0`.**  A robot that sees no neighbour has the whole of `D_4` as</span>
+<span id="L367"><a href="#L367"> 367</a> its stabiliser, and the adversary can send it in **any** of the four directions. -/</span>
+<span id="L368"><a href="#L368"> 368</a> theorem orbit_view0 (c : Colour) (d : Dir) :</span>
+<span id="L369"><a href="#L369"> 369</a>     orbit (view0 c) d = ({0, 1, 2, 3} : Finset Dir) := by</span>
+<span id="L370"><a href="#L370"> 370</a>   cases c &lt;;&gt; fin_cases d &lt;;&gt; decide</span>
+<span id="L371"><a href="#L371"> 371</a> </span>
+<span id="L372"><a href="#L372"> 372</a> /-- **Lemma 1, case `V1`.**  A robot that sees a single neighbour, in the direction</span>
+<span id="L373"><a href="#L373"> 373</a> `d`, has a stabiliser of order two, and the three orbits of the four directions are</span>
+<span id="L374"><a href="#L374"> 374</a> `{d}`, `{opp d}` and the two perpendicular directions.  The colours of the two cells</span>
+<span id="L375"><a href="#L375"> 375</a> are irrelevant. -/</span>
+<span id="L376"><a href="#L376"> 376</a> theorem orbit_view1_towards (c c&#x27; : Colour) (d : Dir) :</span>
+<span id="L377"><a href="#L377"> 377</a>     orbit (view1 c c&#x27; d) d = ({d} : Finset Dir) := by</span>
+<span id="L378"><a href="#L378"> 378</a>   cases c &lt;;&gt; cases c&#x27; &lt;;&gt; fin_cases d &lt;;&gt; decide</span>
+<span id="L379"><a href="#L379"> 379</a> </span>
+<span id="L380"><a href="#L380"> 380</a> /-- **Lemma 1, case `V1`, the &quot;away&quot; reading.** -/</span>
+<span id="L381"><a href="#L381"> 381</a> theorem orbit_view1_away (c c&#x27; : Colour) (d : Dir) :</span>
+<span id="L382"><a href="#L382"> 382</a>     orbit (view1 c c&#x27; d) (opp d) = ({opp d} : Finset Dir) := by</span>
+<span id="L383"><a href="#L383"> 383</a>   cases c &lt;;&gt; cases c&#x27; &lt;;&gt; fin_cases d &lt;;&gt; decide</span>
+<span id="L384"><a href="#L384"> 384</a> </span>
+<span id="L385"><a href="#L385"> 385</a> /-- **Lemma 1, case `V1`, the &quot;perpendicular&quot; reading.**  The two perpendicular</span>
+<span id="L386"><a href="#L386"> 386</a> directions are exchanged by the stabiliser, so the adversary chooses the side. -/</span>
+<span id="L387"><a href="#L387"> 387</a> theorem orbit_view1_perp (c c&#x27; : Colour) (d : Dir) :</span>
+<span id="L388"><a href="#L388"> 388</a>     orbit (view1 c c&#x27; d) (perp d) = ({perp d, opp (perp d)} : Finset Dir) := by</span>
+<span id="L389"><a href="#L389"> 389</a>   cases c &lt;;&gt; cases c&#x27; &lt;;&gt; fin_cases d &lt;;&gt; decide</span>
+<span id="L390"><a href="#L390"> 390</a> </span>
+<span id="L391"><a href="#L391"> 391</a> /-- **Lemma 1, case `V2o-diff`.**  A robot that sees two neighbours in opposite</span>
+<span id="L392"><a href="#L392"> 392</a> directions, of **different** colours, has a stabiliser of order two; the along-line</span>
+<span id="L393"><a href="#L393"> 393</a> moves are forced and the two perpendicular ones are the adversary&#x27;s. -/</span>
+<span id="L394"><a href="#L394"> 394</a> theorem orbit_view2o_diff_along (c c₁ c₂ : Colour) (d : Dir) (h : c₁ ≠ c₂) :</span>
+<span id="L395"><a href="#L395"> 395</a>     orbit (view2o c c₁ c₂ d) d = ({d} : Finset Dir) := by</span>
+<span id="L396"><a href="#L396"> 396</a>   cases c &lt;;&gt; cases c₁ &lt;;&gt; cases c₂ &lt;;&gt; fin_cases d &lt;;&gt; first | contradiction | decide</span>
+<span id="L397"><a href="#L397"> 397</a> </span>
+<span id="L398"><a href="#L398"> 398</a> /-- **Lemma 1, case `V2o-diff`, the &quot;away&quot; reading.**  The move towards the other</span>
+<span id="L399"><a href="#L399"> 399</a> neighbour is forced as well. -/</span>
+<span id="L400"><a href="#L400"> 400</a> theorem orbit_view2o_diff_away (c c₁ c₂ : Colour) (d : Dir) (h : c₁ ≠ c₂) :</span>
+<span id="L401"><a href="#L401"> 401</a>     orbit (view2o c c₁ c₂ d) (opp d) = ({opp d} : Finset Dir) := by</span>
+<span id="L402"><a href="#L402"> 402</a>   cases c &lt;;&gt; cases c₁ &lt;;&gt; cases c₂ &lt;;&gt; fin_cases d &lt;;&gt; first | contradiction | decide</span>
+<span id="L403"><a href="#L403"> 403</a> </span>
+<span id="L404"><a href="#L404"> 404</a> /-- **Lemma 1, case `V2o-diff`, the perpendicular reading.** -/</span>
+<span id="L405"><a href="#L405"> 405</a> theorem orbit_view2o_diff_perp (c c₁ c₂ : Colour) (d : Dir) (h : c₁ ≠ c₂) :</span>
+<span id="L406"><a href="#L406"> 406</a>     orbit (view2o c c₁ c₂ d) (perp d) = ({perp d, opp (perp d)} : Finset Dir) := by</span>
+<span id="L407"><a href="#L407"> 407</a>   cases c &lt;;&gt; cases c₁ &lt;;&gt; cases c₂ &lt;;&gt; fin_cases d &lt;;&gt; first | contradiction | decide</span>
+<span id="L408"><a href="#L408"> 408</a> </span>
+<span id="L409"><a href="#L409"> 409</a> /-- **Lemma 1, case `V2o-eq`.**  A robot that sees two neighbours in opposite</span>
+<span id="L410"><a href="#L410"> 410</a> directions, of the **same** colour, has the Klein four-group as its stabiliser, of</span>
+<span id="L411"><a href="#L411"> 411</a> order four.</span>
+<span id="L412"><a href="#L412"> 412</a> </span>
+<span id="L413"><a href="#L413"> 413</a> *Correction to the report.*  The table of Lemma 1 of the structural report says that</span>
+<span id="L414"><a href="#L414"> 414</a> this group &quot;acts transitively on the four directions&quot;, that is, that the four</span>
+<span id="L415"><a href="#L415"> 415</a> directions form a single orbit.  That is **false**: the Klein four-group is</span>
+<span id="L416"><a href="#L416"> 416</a> `{1, r₂, s₀, s₁}`, and it sends east to west and north to south, so the four</span>
+<span id="L417"><a href="#L417"> 417</a> directions form **two** orbits of size two, `{east, west}` and `{north, south}`.  The</span>
+<span id="L418"><a href="#L418"> 418</a> uses of Lemma 1 in the chain are not affected: they only ask that the adversary may</span>
+<span id="L419"><a href="#L419"> 419</a> choose between east and west, which the first orbit gives. -/</span>
+<span id="L420"><a href="#L420"> 420</a> theorem orbit_view2o_eq_along (c c₁ : Colour) (d : Dir) :</span>
+<span id="L421"><a href="#L421"> 421</a>     orbit (view2o c c₁ c₁ d) d = ({d, opp d} : Finset Dir) := by</span>
+<span id="L422"><a href="#L422"> 422</a>   cases c &lt;;&gt; cases c₁ &lt;;&gt; fin_cases d &lt;;&gt; decide</span>
+<span id="L423"><a href="#L423"> 423</a> </span>
+<span id="L424"><a href="#L424"> 424</a> /-- **Lemma 1, case `V2o-eq`, the perpendicular reading.** -/</span>
+<span id="L425"><a href="#L425"> 425</a> theorem orbit_view2o_eq_perp (c c₁ : Colour) (d : Dir) :</span>
+<span id="L426"><a href="#L426"> 426</a>     orbit (view2o c c₁ c₁ d) (perp d) = ({perp d, opp (perp d)} : Finset Dir) := by</span>
+<span id="L427"><a href="#L427"> 427</a>   cases c &lt;;&gt; cases c₁ &lt;;&gt; fin_cases d &lt;;&gt; decide</span>
+<span id="L428"><a href="#L428"> 428</a> </span>
+<span id="L429"><a href="#L429"> 429</a> /-- **Lemma 1, case `V2p-diff`.**  A robot that sees two neighbours at a right angle,</span>
+<span id="L430"><a href="#L430"> 430</a> of **different** colours, has a trivial stabiliser: its move is **forced**. -/</span>
+<span id="L431"><a href="#L431"> 431</a> theorem orbit_view2p_diff (c c₁ c₂ : Colour) (d : Dir) (h : c₁ ≠ c₂) :</span>
+<span id="L432"><a href="#L432"> 432</a>     orbit (view2p c c₁ c₂ d) d = ({d} : Finset Dir) := by</span>
+<span id="L433"><a href="#L433"> 433</a>   cases c &lt;;&gt; cases c₁ &lt;;&gt; cases c₂ &lt;;&gt; fin_cases d &lt;;&gt; first | contradiction | decide</span>
+<span id="L434"><a href="#L434"> 434</a> </span>
+<span id="L435"><a href="#L435"> 435</a> /-- **Lemma 1, case `V2p-eq`.**  A robot that sees two neighbours at a right angle, of</span>
+<span id="L436"><a href="#L436"> 436</a> the **same** colour, has a stabiliser of order two, which exchanges the two</span>
+<span id="L437"><a href="#L437"> 437</a> neighbours; the two &quot;towards&quot; moves are the adversary&#x27;s choice, and so are the two</span>
+<span id="L438"><a href="#L438"> 438</a> &quot;away&quot; moves. -/</span>
+<span id="L439"><a href="#L439"> 439</a> theorem orbit_view2p_eq (c c₁ : Colour) (d : Dir) :</span>
+<span id="L440"><a href="#L440"> 440</a>     orbit (view2p c c₁ c₁ d) d = ({d, perp d} : Finset Dir) := by</span>
+<span id="L441"><a href="#L441"> 441</a>   cases c &lt;;&gt; cases c₁ &lt;;&gt; fin_cases d &lt;;&gt; decide</span>
+<span id="L442"><a href="#L442"> 442</a> </span>
+<span id="L443"><a href="#L443"> 443</a> /-- **Lemma 1, case `V2p-eq`, the &quot;away from both&quot; reading.** -/</span>
+<span id="L444"><a href="#L444"> 444</a> theorem orbit_view2p_eq_away (c c₁ : Colour) (d : Dir) :</span>
+<span id="L445"><a href="#L445"> 445</a>     orbit (view2p c c₁ c₁ d) (opp d) = ({opp d, opp (perp d)} : Finset Dir) := by</span>
+<span id="L446"><a href="#L446"> 446</a>   cases c &lt;;&gt; cases c₁ &lt;;&gt; fin_cases d &lt;;&gt; decide</span>
+<span id="L447"><a href="#L447"> 447</a> </span>
+<span id="L448"><a href="#L448"> 448</a> /-! ### The consequences of Lemma 1</span>
+<span id="L449"><a href="#L449"> 449</a> </span>
+<span id="L450"><a href="#L450"> 450</a> These are the consequences (C1)-(C5) of the structural report, Section 3, in the</span>
+<span id="L451"><a href="#L451"> 451</a> form the chain uses. -/</span>
+<span id="L452"><a href="#L452"> 452</a> </span>
+<span id="L453"><a href="#L453"> 453</a> /-- **(C1)** A robot that sees no neighbour can be sent by the adversary in **any**</span>
+<span id="L454"><a href="#L454"> 454</a> of the four directions; if the rule prescribes `Idle` the robot does not move. -/</span>
+<span id="L455"><a href="#L455"> 455</a> theorem consequence_isolated {C R : ℕ} [NeZero C] [NeZero R] (T : RuleTable)</span>
+<span id="L456"><a href="#L456"> 456</a>     (σ : Config C R) (i : Fin 3) (h : (globalView σ i).nb = fun _ =&gt; none)</span>
+<span id="L457"><a href="#L457"> 457</a>     (hd : T.move (globalView σ i) = some d) :</span>
+<span id="L458"><a href="#L458"> 458</a>     forcedMoves T σ i = ({0, 1, 2, 3} : Finset Dir) := by</span>
+<span id="L459"><a href="#L459"> 459</a>   have h&#x27; : globalView σ i = view0 (globalView σ i).own :=</span>
+<span id="L460"><a href="#L460"> 460</a>     View.eq_of_nb (by simp [view0, h]) rfl</span>
+<span id="L461"><a href="#L461"> 461</a>   simp only [forcedMoves, hd]</span>
+<span id="L462"><a href="#L462"> 462</a>   rw [h&#x27;]</span>
+<span id="L463"><a href="#L463"> 463</a>   exact orbit_view0 _ _</span>
+<span id="L464"><a href="#L464"> 464</a> </span>
+<span id="L465"><a href="#L465"> 465</a> /-- **(C2)** A robot that sees exactly one neighbour, in the direction `d`, can be sent</span>
+<span id="L466"><a href="#L466"> 466</a> **towards** it, **away** from it, or into either of the two perpendicular directions;</span>
+<span id="L467"><a href="#L467"> 467</a> but not into a mixture. -/</span>
+<span id="L468"><a href="#L468"> 468</a> theorem consequence_one_neighbour (c c&#x27; : Colour) (d : Dir) :</span>
+<span id="L469"><a href="#L469"> 469</a>     orbit (view1 c c&#x27; d) d = ({d} : Finset Dir) ∧</span>
+<span id="L470"><a href="#L470"> 470</a>       orbit (view1 c c&#x27; d) (opp d) = ({opp d} : Finset Dir) ∧</span>
+<span id="L471"><a href="#L471"> 471</a>       orbit (view1 c c&#x27; d) (perp d) = ({perp d, opp (perp d)} : Finset Dir) :=</span>
+<span id="L472"><a href="#L472"> 472</a>   ⟨orbit_view1_towards c c&#x27; d, orbit_view1_away c c&#x27; d, orbit_view1_perp c c&#x27; d⟩</span>
+<span id="L473"><a href="#L473"> 473</a> </span>
+<span id="L474"><a href="#L474"> 474</a> /-- **(C3)** A robot that sees two neighbours at a right angle, of **different**</span>
+<span id="L475"><a href="#L475"> 475</a> colours, has a **forced** move: this is the only way in which a robot&#x27;s move can be</span>
+<span id="L476"><a href="#L476"> 476</a> completely forced, and it is the mechanism behind every role rotation of the chain. -/</span>
+<span id="L477"><a href="#L477"> 477</a> theorem consequence_perpendicular_forced (c c₁ c₂ : Colour) (d : Dir) (h : c₁ ≠ c₂) :</span>
+<span id="L478"><a href="#L478"> 478</a>     orbit (view2p c c₁ c₂ d) d = ({d} : Finset Dir) :=</span>
+<span id="L479"><a href="#L479"> 479</a>   orbit_view2p_diff c c₁ c₂ d h</span>
+<span id="L480"><a href="#L480"> 480</a> </span>
+<span id="L481"><a href="#L481"> 481</a> /-- **(C5)** A robot that sees two neighbours in **opposite** directions, of</span>
+<span id="L482"><a href="#L482"> 482</a> **different** colours, must be prescribed a perpendicular move, or else it has no</span>
+<span id="L483"><a href="#L483"> 483</a> legal move at all: both of its along-line neighbours are occupied.  The perpendicular</span>
+<span id="L484"><a href="#L484"> 484</a> choice is then the adversary&#x27;s. -/</span>
+<span id="L485"><a href="#L485"> 485</a> theorem consequence_opposite_forced (c c₁ c₂ : Colour) (d : Dir) (h : c₁ ≠ c₂) :</span>
+<span id="L486"><a href="#L486"> 486</a>     orbit (view2o c c₁ c₂ d) d = ({d} : Finset Dir) ∧</span>
+<span id="L487"><a href="#L487"> 487</a>       orbit (view2o c c₁ c₂ d) (opp d) = ({opp d} : Finset Dir) ∧</span>
+<span id="L488"><a href="#L488"> 488</a>       orbit (view2o c c₁ c₂ d) (perp d) = ({perp d, opp (perp d)} : Finset Dir) :=</span>
+<span id="L489"><a href="#L489"> 489</a>   ⟨orbit_view2o_diff_along c c₁ c₂ d h, orbit_view2o_diff_away c c₁ c₂ d h,</span>
+<span id="L490"><a href="#L490"> 490</a>     orbit_view2o_diff_perp c c₁ c₂ d h⟩</span>
+<span id="L491"><a href="#L491"> 491</a> </span>
+<span id="L492"><a href="#L492"> 492</a> /-! ## The standard travelling pattern</span>
+<span id="L493"><a href="#L493"> 493</a> </span>
+<span id="L494"><a href="#L494"> 494</a> Definition 6.1 of the structural report describes the **spacing-3 pattern** (STP3): the</span>
+<span id="L495"><a href="#L495"> 495</a> pair marches along a sweep line, meets the frozen lone robot at the foot of the</span>
+<span id="L496"><a href="#L496"> 496</a> perpendicular, the leader retreats, the roles rotate, and the new sweep line is</span>
+<span id="L497"><a href="#L497"> 497</a> **three** rows away from the old one.  Theorem 5 of the structural report proves that</span>
+<span id="L498"><a href="#L498"> 498</a> the visited set of such an execution is a union of rows in one residue class modulo</span>
+<span id="L499"><a href="#L499"> 499</a> three together with one column, and hence a proper subset of the torus as soon as</span>
+<span id="L500"><a href="#L500"> 500</a> `3 | R` (resp. `3 | C` for the transpose).</span>
+<span id="L501"><a href="#L501"> 501</a> </span>
+<span id="L502"><a href="#L502"> 502</a> This section makes that pattern concrete.  The pattern is described in the mirror</span>
+<span id="L503"><a href="#L503"> 503</a> image of the report&#x27;s orientation (the pair marches **West** and the sweep line</span>
+<span id="L504"><a href="#L504"> 504</a> **rises** by three rows at every cycle); the two descriptions are the same pattern</span>
+<span id="L505"><a href="#L505"> 505</a> reflected in the vertical axis, and the report itself notes that the two cases are</span>
+<span id="L506"><a href="#L506"> 506</a> mirror images.</span>
+<span id="L507"><a href="#L507"> 507</a> </span>
+<span id="L508"><a href="#L508"> 508</a> The roles rotate at every side meeting: in an even cycle the robot `1` leads the pair</span>
+<span id="L509"><a href="#L509"> 509</a> and the robot `2` is the lone robot, in an odd cycle it is the other way round. -/</span>
+<span id="L510"><a href="#L510"> 510</a> </span>
+<span id="L511"><a href="#L511"> 511</a> /-- The five phases of the standard travelling pattern. -/</span>
+<span id="L512"><a href="#L512"> 512</a> inductive Stp3Phase where</span>
+<span id="L513"><a href="#L513"> 513</a>   /-- the sweep: the pair marches along the sweep line -/</span>
+<span id="L514"><a href="#L514"> 514</a>   | sweep</span>
+<span id="L515"><a href="#L515"> 515</a>   /-- the side meeting: two rounds -/</span>
+<span id="L516"><a href="#L516"> 516</a>   | side</span>
+<span id="L517"><a href="#L517"> 517</a>   /-- the transverse march: the new pair marches along the column -/</span>
+<span id="L518"><a href="#L518"> 518</a>   | transverse</span>
+<span id="L519"><a href="#L519"> 519</a>   /-- the head-on meeting: the pair meets the lone robot -/</span>
+<span id="L520"><a href="#L520"> 520</a>   | headOn</span>
+<span id="L521"><a href="#L521"> 521</a>   /-- one more round -/</span>
+<span id="L522"><a href="#L522"> 522</a>   | oneMore</span>
+<span id="L523"><a href="#L523"> 523</a>   deriving DecidableEq, Repr</span>
+<span id="L524"><a href="#L524"> 524</a> </span>
+<span id="L525"><a href="#L525"> 525</a> /-- The number of rounds of the sweep phase: `C - 2`.  The pair laps the sweep line</span>
+<span id="L526"><a href="#L526"> 526</a> and the leader reaches the foot of the perpendicular from the lone robot. -/</span>
+<span id="L527"><a href="#L527"> 527</a> def sweepLen (C : ℕ) : ℕ := C - 2</span>
+<span id="L528"><a href="#L528"> 528</a> </span>
+<span id="L529"><a href="#L529"> 529</a> /-- The number of rounds of the transverse phase: `R - 4`.  The new pair laps the</span>
+<span id="L530"><a href="#L530"> 530</a> column and its leader reaches the node next to the frozen robot. -/</span>
+<span id="L531"><a href="#L531"> 531</a> def transLen (R : ℕ) : ℕ := R - 4</span>
+<span id="L532"><a href="#L532"> 532</a> </span>
+<span id="L533"><a href="#L533"> 533</a> /-- The number of rounds of a full cycle of the pattern. -/</span>
+<span id="L534"><a href="#L534"> 534</a> def cycleLen (C R : ℕ) : ℕ := sweepLen C + 2 + transLen R + 2</span>
+<span id="L535"><a href="#L535"> 535</a> </span>
+<span id="L536"><a href="#L536"> 536</a> /-- The row swept by the `k`-th cycle of the pattern: three rows above the row swept</span>
+<span id="L537"><a href="#L537"> 537</a> by the previous cycle. -/</span>
+<span id="L538"><a href="#L538"> 538</a> def stp3Row {R : ℕ} [NeZero R] (y₀ : Fin R) (k : ℕ) : Fin R :=</span>
+<span id="L539"><a href="#L539"> 539</a>   ⟨(y₀.val + 3 * k) % R, Nat.mod_lt _ (NeZero.pos _)⟩</span>
+<span id="L540"><a href="#L540"> 540</a> </span>
+<span id="L541"><a href="#L541"> 541</a> /-- On a torus whose number of rows is a multiple of three, the row swept by the</span>
+<span id="L542"><a href="#L542"> 542</a> `k`-th cycle of the pattern has the same residue modulo three as the first row: the</span>
+<span id="L543"><a href="#L543"> 543</a> sweep lines are three rows apart.  This is the factor three of the obstruction. -/</span>
+<span id="L544"><a href="#L544"> 544</a> lemma stp3Row_mod {R : ℕ} [NeZero R] (hR : 3 ∣ R) (y₀ : Fin R) (k : ℕ) :</span>
+<span id="L545"><a href="#L545"> 545</a>     (stp3Row y₀ k).val % 3 = y₀.val % 3 := by</span>
+<span id="L546"><a href="#L546"> 546</a>   have h1 : ((y₀.val + 3 * k) % R) % 3 = (y₀.val + 3 * k) % 3 :=</span>
+<span id="L547"><a href="#L547"> 547</a>     Nat.mod_mod_of_dvd (y₀.val + 3 * k) hR</span>
+<span id="L548"><a href="#L548"> 548</a>   simp only [stp3Row, Fin.val_mk, h1]</span>
+<span id="L549"><a href="#L549"> 549</a>   omega</span>
+<span id="L550"><a href="#L550"> 550</a> </span>
+<span id="L551"><a href="#L551"> 551</a> /-- The robot that leads the pair in the given phase of the `k`-th cycle of the</span>
+<span id="L552"><a href="#L552"> 552</a> pattern.  The roles rotate at the side meeting, which happens at the beginning of the</span>
+<span id="L553"><a href="#L553"> 553</a> cycle: in the sweep and in the side meeting the leader is the robot that led the</span>
+<span id="L554"><a href="#L554"> 554</a> pair in the sweep, and in the transverse march and after it the old lone robot leads</span>
+<span id="L555"><a href="#L555"> 555</a> the pair and the old leader is the lone one. -/</span>
+<span id="L556"><a href="#L556"> 556</a> def stp3Leader (k : ℕ) (ph : Stp3Phase) : Fin 3 :=</span>
+<span id="L557"><a href="#L557"> 557</a>   match ph with</span>
+<span id="L558"><a href="#L558"> 558</a>   | .sweep | .side =&gt; if k % 2 = 0 then 1 else 2</span>
+<span id="L559"><a href="#L559"> 559</a>   | .transverse | .headOn | .oneMore =&gt; if k % 2 = 0 then 2 else 1</span>
+<span id="L560"><a href="#L560"> 560</a> </span>
+<span id="L561"><a href="#L561"> 561</a> /-- The lone robot in the given phase of the `k`-th cycle of the pattern. -/</span>
+<span id="L562"><a href="#L562"> 562</a> def stp3Lone (k : ℕ) (ph : Stp3Phase) : Fin 3 :=</span>
+<span id="L563"><a href="#L563"> 563</a>   match ph with</span>
+<span id="L564"><a href="#L564"> 564</a>   | .sweep | .side =&gt; if k % 2 = 0 then 2 else 1</span>
+<span id="L565"><a href="#L565"> 565</a>   | .transverse | .headOn | .oneMore =&gt; if k % 2 = 0 then 1 else 2</span>
+<span id="L566"><a href="#L566"> 566</a> </span>
+<span id="L567"><a href="#L567"> 567</a> /-- The three robots are the trailer (always the robot `0`), the leader and the lone</span>
+<span id="L568"><a href="#L568"> 568</a> robot of the phase. -/</span>
+<span id="L569"><a href="#L569"> 569</a> theorem stp3Leader_ne_stp3Lone (k : ℕ) (ph : Stp3Phase) :</span>
+<span id="L570"><a href="#L570"> 570</a>     stp3Leader k ph ≠ stp3Lone k ph := by</span>
+<span id="L571"><a href="#L571"> 571</a>   cases ph &lt;;&gt; simp only [stp3Leader, stp3Lone] &lt;;&gt; split &lt;;&gt; decide</span>
+<span id="L572"><a href="#L572"> 572</a> </span>
+<span id="L573"><a href="#L573"> 573</a> /-- The positions of the **trailer**, the **leader** and the **lone robot** in the</span>
+<span id="L574"><a href="#L574"> 574</a> given phase of the standard travelling pattern.</span>
+<span id="L575"><a href="#L575"> 575</a> </span>
+<span id="L576"><a href="#L576"> 576</a> * in the **sweep**, the pair marches West along the sweep line `yk`, the trailer</span>
+<span id="L577"><a href="#L577"> 577</a>   being one column East of the leader, and the lone robot stands frozen one row</span>
+<span id="L578"><a href="#L578"> 578</a>   South of the sweep line;</span>
+<span id="L579"><a href="#L579"> 579</a> * in the **side meeting**, the leader stands at the foot of the perpendicular from</span>
+<span id="L580"><a href="#L580"> 580</a>   the lone robot and then retreats North, the trailer follows it into the vacated</span>
+<span id="L581"><a href="#L581"> 581</a>   node;</span>
+<span id="L582"><a href="#L582"> 582</a> * in the **transverse** march, the new pair (the trailer and the old lone robot)</span>
+<span id="L583"><a href="#L583"> 583</a>   marches South along the column `x₀`, while the old leader stands frozen two rows</span>
+<span id="L584"><a href="#L584"> 584</a>   North of the sweep line;</span>
+<span id="L585"><a href="#L585"> 585</a> * in the **head-on meeting**, the leader turns West and the trailer follows it into</span>
+<span id="L586"><a href="#L586"> 586</a>   the vacated node, and the lone robot recolours;</span>
+<span id="L587"><a href="#L587"> 587</a> * in the **one more round**, the trailer follows the leader West and the lone robot</span>
+<span id="L588"><a href="#L588"> 588</a>   recolours back. -/</span>
+<span id="L589"><a href="#L589"> 589</a> def stp3Roles {C R : ℕ} [NeZero C] [NeZero R] (x₀ : Fin C) (y₀ : Fin R)</span>
+<span id="L590"><a href="#L590"> 590</a>     (k : ℕ) (ph : Stp3Phase) (s : ℕ) :</span>
+<span id="L591"><a href="#L591"> 591</a>     (Fin C × Fin R) × (Fin C × Fin R) × (Fin C × Fin R) :=</span>
+<span id="L592"><a href="#L592"> 592</a>   let yk := stp3Row y₀ k</span>
+<span id="L593"><a href="#L593"> 593</a>   let yk1 := stp3Row y₀ (k + 1)</span>
+<span id="L594"><a href="#L594"> 594</a>   match ph with</span>
+<span id="L595"><a href="#L595"> 595</a>   | .sweep =&gt;</span>
+<span id="L596"><a href="#L596"> 596</a>       ((x₀ - finMod C (s + 1), yk), (x₀ - finMod C (s + 2), yk), (x₀, yk - 1))</span>
+<span id="L597"><a href="#L597"> 597</a>   | .side =&gt;</span>
+<span id="L598"><a href="#L598"> 598</a>       if s = 0 then</span>
+<span id="L599"><a href="#L599"> 599</a>         ((x₀ + 1, yk), (x₀, yk), (x₀, yk - 1))</span>
+<span id="L600"><a href="#L600"> 600</a>       else</span>
+<span id="L601"><a href="#L601"> 601</a>         ((x₀, yk), (x₀, yk + 1), (x₀, yk - 1))</span>
+<span id="L602"><a href="#L602"> 602</a>   | .transverse =&gt;</span>
+<span id="L603"><a href="#L603"> 603</a>       ((x₀, yk - finMod R s), (x₀, yk - finMod R (s + 1)), (x₀, yk + 2))</span>
+<span id="L604"><a href="#L604"> 604</a>   | .headOn =&gt;</span>
+<span id="L605"><a href="#L605"> 605</a>       ((x₀, yk1), (x₀ - 1, yk1), (x₀, yk1 - 1))</span>
+<span id="L606"><a href="#L606"> 606</a>   | .oneMore =&gt;</span>
+<span id="L607"><a href="#L607"> 607</a>       ((x₀ - 1, yk1), (x₀ - 2, yk1), (x₀, yk1 - 1))</span>
+<span id="L608"><a href="#L608"> 608</a> </span>
+<span id="L609"><a href="#L609"> 609</a> /-- The positions of the three robots in the given phase of the standard travelling</span>
+<span id="L610"><a href="#L610"> 610</a> pattern: the trailer is always the robot `0`, the leader and the lone robot are</span>
+<span id="L611"><a href="#L611"> 611</a> `stp3Leader k ph` and `stp3Lone k ph`. -/</span>
+<span id="L612"><a href="#L612"> 612</a> def stp3Pos {C R : ℕ} [NeZero C] [NeZero R] (x₀ : Fin C) (y₀ : Fin R)</span>
+<span id="L613"><a href="#L613"> 613</a>     (k : ℕ) (ph : Stp3Phase) (s : ℕ) : Fin 3 → (Fin C × Fin R) :=</span>
+<span id="L614"><a href="#L614"> 614</a>   let r := stp3Roles x₀ y₀ k ph s</span>
+<span id="L615"><a href="#L615"> 615</a>   let lead := stp3Leader k ph</span>
+<span id="L616"><a href="#L616"> 616</a>   fun i =&gt; if i = 0 then r.1 else if i = lead then r.2.1 else r.2.2</span>
+<span id="L617"><a href="#L617"> 617</a> </span>
+<span id="L618"><a href="#L618"> 618</a> /-- The **standard travelling pattern**: the positions of the three robots at time</span>
+<span id="L619"><a href="#L619"> 619</a> `t`, the phases being the sweep, the side meeting, the transverse march, the head-on</span>
+<span id="L620"><a href="#L620"> 620</a> meeting and the one more round, in this order, repeated for ever. -/</span>
+<span id="L621"><a href="#L621"> 621</a> def stp3Trace {C R : ℕ} [NeZero C] [NeZero R] (x₀ : Fin C) (y₀ : Fin R)</span>
+<span id="L622"><a href="#L622"> 622</a>     (t : ℕ) : Fin 3 → (Fin C × Fin R) :=</span>
+<span id="L623"><a href="#L623"> 623</a>   let L := cycleLen C R</span>
+<span id="L624"><a href="#L624"> 624</a>   let k := t / L</span>
+<span id="L625"><a href="#L625"> 625</a>   let u := t % L</span>
+<span id="L626"><a href="#L626"> 626</a>   if u &lt; sweepLen C then</span>
+<span id="L627"><a href="#L627"> 627</a>     stp3Pos x₀ y₀ k .sweep u</span>
+<span id="L628"><a href="#L628"> 628</a>   else if u &lt; sweepLen C + 2 then</span>
+<span id="L629"><a href="#L629"> 629</a>     stp3Pos x₀ y₀ k .side (u - sweepLen C)</span>
+<span id="L630"><a href="#L630"> 630</a>   else if u &lt; sweepLen C + 2 + transLen R then</span>
+<span id="L631"><a href="#L631"> 631</a>     stp3Pos x₀ y₀ k .transverse (u - sweepLen C - 2)</span>
+<span id="L632"><a href="#L632"> 632</a>   else if u &lt; cycleLen C R - 1 then</span>
+<span id="L633"><a href="#L633"> 633</a>     stp3Pos x₀ y₀ k .headOn 0</span>
+<span id="L634"><a href="#L634"> 634</a>   else</span>
+<span id="L635"><a href="#L635"> 635</a>     stp3Pos x₀ y₀ k .oneMore 0</span>
+<span id="L636"><a href="#L636"> 636</a> </span>
+<span id="L637"><a href="#L637"> 637</a> /-- The **swept set** of the standard travelling pattern: the nodes of the rows whose</span>
+<span id="L638"><a href="#L638"> 638</a> number is congruent to `a` modulo three, together with the nodes of one column.  This</span>
+<span id="L639"><a href="#L639"> 639</a> is the set `S` of Theorem 5 of the structural report. -/</span>
+<span id="L640"><a href="#L640"> 640</a> def sweptSet {C R : ℕ} (a : ℕ) (x₀ : Fin C) : Set (Fin C × Fin R) :=</span>
+<span id="L641"><a href="#L641"> 641</a>   {p | p.2.val % 3 = a ∨ p.1 = x₀}</span>
+<span id="L642"><a href="#L642"> 642</a> </span>
+<span id="L643"><a href="#L643"> 643</a> /-- In every phase of the standard travelling pattern, the three robots stand in the</span>
+<span id="L644"><a href="#L644"> 644</a> swept set: the trailer and the leader on the sweep line (whose number is congruent</span>
+<span id="L645"><a href="#L645"> 645</a> to the first sweep line modulo three), the lone robot in the column of the pattern. -/</span>
+<span id="L646"><a href="#L646"> 646</a> theorem stp3Roles_mem {C R : ℕ} [NeZero C] [NeZero R] (hR : 3 ∣ R) (x₀ : Fin C)</span>
+<span id="L647"><a href="#L647"> 647</a>     (y₀ : Fin R) (k : ℕ) (ph : Stp3Phase) (s : ℕ) :</span>
+<span id="L648"><a href="#L648"> 648</a>     ((stp3Roles x₀ y₀ k ph s).1.2.val % 3 = y₀.val % 3 ∨ (stp3Roles x₀ y₀ k ph s).1.1 = x₀) ∧</span>
+<span id="L649"><a href="#L649"> 649</a>       ((stp3Roles x₀ y₀ k ph s).2.1.2.val % 3 = y₀.val % 3 ∨</span>
+<span id="L650"><a href="#L650"> 650</a>         (stp3Roles x₀ y₀ k ph s).2.1.1 = x₀) ∧</span>
+<span id="L651"><a href="#L651"> 651</a>       ((stp3Roles x₀ y₀ k ph s).2.2.2.val % 3 = y₀.val % 3 ∨</span>
+<span id="L652"><a href="#L652"> 652</a>         (stp3Roles x₀ y₀ k ph s).2.2.1 = x₀) := by</span>
+<span id="L653"><a href="#L653"> 653</a>   have hk : (stp3Row y₀ k).val % 3 = y₀.val % 3 := stp3Row_mod hR y₀ k</span>
+<span id="L654"><a href="#L654"> 654</a>   have hk1 : (stp3Row y₀ (k + 1)).val % 3 = y₀.val % 3 := stp3Row_mod hR y₀ (k + 1)</span>
+<span id="L655"><a href="#L655"> 655</a>   cases ph</span>
+<span id="L656"><a href="#L656"> 656</a>   · simp [stp3Roles, hk]</span>
+<span id="L657"><a href="#L657"> 657</a>   · simp only [stp3Roles]</span>
+<span id="L658"><a href="#L658"> 658</a>     split</span>
+<span id="L659"><a href="#L659"> 659</a>     · simp [hk]</span>
+<span id="L660"><a href="#L660"> 660</a>     · simp [hk]</span>
+<span id="L661"><a href="#L661"> 661</a>   · simp [stp3Roles]</span>
+<span id="L662"><a href="#L662"> 662</a>   · simp [stp3Roles, hk1]</span>
+<span id="L663"><a href="#L663"> 663</a>   · simp [stp3Roles, hk1]</span>
+<span id="L664"><a href="#L664"> 664</a> </span>
+<span id="L665"><a href="#L665"> 665</a> /-- In every phase of the standard travelling pattern, the three robots stand in the</span>
+<span id="L666"><a href="#L666"> 666</a> swept set. -/</span>
+<span id="L667"><a href="#L667"> 667</a> theorem stp3Pos_mem {C R : ℕ} [NeZero C] [NeZero R] (hR : 3 ∣ R) (x₀ : Fin C)</span>
+<span id="L668"><a href="#L668"> 668</a>     (y₀ : Fin R) (k : ℕ) (ph : Stp3Phase) (s : ℕ) (i : Fin 3) :</span>
+<span id="L669"><a href="#L669"> 669</a>     (stp3Pos x₀ y₀ k ph s i).2.val % 3 = y₀.val % 3 ∨ (stp3Pos x₀ y₀ k ph s i).1 = x₀ := by</span>
+<span id="L670"><a href="#L670"> 670</a>   have h := stp3Roles_mem hR x₀ y₀ k ph s</span>
+<span id="L671"><a href="#L671"> 671</a>   simp only [stp3Pos]</span>
+<span id="L672"><a href="#L672"> 672</a>   split</span>
+<span id="L673"><a href="#L673"> 673</a>   · exact h.1</span>
+<span id="L674"><a href="#L674"> 674</a>   · split</span>
+<span id="L675"><a href="#L675"> 675</a>     · exact h.2.1</span>
+<span id="L676"><a href="#L676"> 676</a>     · exact h.2.2</span>
+<span id="L677"><a href="#L677"> 677</a> </span>
+<span id="L678"><a href="#L678"> 678</a> /-- **Link 8 of the chain.**  Every node the standard travelling pattern occupies lies</span>
+<span id="L679"><a href="#L679"> 679</a> in the swept set: the rows congruent to the first sweep line modulo three, and the</span>
+<span id="L680"><a href="#L680"> 680</a> column of the pattern. -/</span>
+<span id="L681"><a href="#L681"> 681</a> theorem stp3Trace_mem_swept {C R : ℕ} [NeZero C] [NeZero R] (hR : 3 ∣ R) (x₀ : Fin C)</span>
+<span id="L682"><a href="#L682"> 682</a>     (y₀ : Fin R) (t : ℕ) (i : Fin 3) :</span>
+<span id="L683"><a href="#L683"> 683</a>     (stp3Trace x₀ y₀ t i) ∈ sweptSet (y₀.val % 3) x₀ := by</span>
+<span id="L684"><a href="#L684"> 684</a>   simp only [sweptSet, Set.mem_ofPred_eq]</span>
+<span id="L685"><a href="#L685"> 685</a>   simp only [stp3Trace]</span>
+<span id="L686"><a href="#L686"> 686</a>   split</span>
+<span id="L687"><a href="#L687"> 687</a>   · exact stp3Pos_mem hR x₀ y₀ _ _ _ i</span>
+<span id="L688"><a href="#L688"> 688</a>   · split</span>
+<span id="L689"><a href="#L689"> 689</a>     · exact stp3Pos_mem hR x₀ y₀ _ _ _ i</span>
+<span id="L690"><a href="#L690"> 690</a>     · split</span>
+<span id="L691"><a href="#L691"> 691</a>       · exact stp3Pos_mem hR x₀ y₀ _ _ _ i</span>
+<span id="L692"><a href="#L692"> 692</a>       · split</span>
+<span id="L693"><a href="#L693"> 693</a>         · exact stp3Pos_mem hR x₀ y₀ _ _ _ i</span>
+<span id="L694"><a href="#L694"> 694</a>         · exact stp3Pos_mem hR x₀ y₀ _ _ _ i</span>
+<span id="L695"><a href="#L695"> 695</a> </span>
+<span id="L696"><a href="#L696"> 696</a> /-- The node of the torus that the standard travelling pattern never visits: a node</span>
+<span id="L697"><a href="#L697"> 697</a> whose row is not congruent to `a` modulo three, and whose column is not the column</span>
+<span id="L698"><a href="#L698"> 698</a> of the pattern. -/</span>
+<span id="L699"><a href="#L699"> 699</a> def missedNode {C R : ℕ} [NeZero C] [NeZero R] (hn : 3 ≤ R)</span>
+<span id="L700"><a href="#L700"> 700</a>     (a : ℕ) (x₀ : Fin C) : Fin C × Fin R :=</span>
+<span id="L701"><a href="#L701"> 701</a>   (x₀ + 1, ⟨(a + 1) % 3, by omega⟩)</span>
+<span id="L702"><a href="#L702"> 702</a> </span>
+<span id="L703"><a href="#L703"> 703</a> /-- The node of the torus that the standard travelling pattern never visits is</span>
+<span id="L704"><a href="#L704"> 704</a> outside the swept set.  This is the &quot;the visited set is a proper subset&quot; step of</span>
+<span id="L705"><a href="#L705"> 705</a> Theorem 5 of the structural report. -/</span>
+<span id="L706"><a href="#L706"> 706</a> theorem missedNode_not_mem {C R : ℕ} [NeZero C] [NeZero R] (hm : 2 ≤ C) (hn : 3 ≤ R)</span>
+<span id="L707"><a href="#L707"> 707</a>     (a : ℕ) (x₀ : Fin C) :</span>
+<span id="L708"><a href="#L708"> 708</a>     missedNode hn a x₀ ∉ sweptSet a x₀ := by</span>
+<span id="L709"><a href="#L709"> 709</a>   intro h</span>
+<span id="L710"><a href="#L710"> 710</a>   rcases h with h | h</span>
+<span id="L711"><a href="#L711"> 711</a>   · have hr : (missedNode hn a x₀).2.val = (a + 1) % 3 := by</span>
+<span id="L712"><a href="#L712"> 712</a>       simp [missedNode]</span>
+<span id="L713"><a href="#L713"> 713</a>     rw [hr] at h</span>
+<span id="L714"><a href="#L714"> 714</a>     omega</span>
+<span id="L715"><a href="#L715"> 715</a>   · have hne : (missedNode hn a x₀).1 ≠ x₀ := by</span>
+<span id="L716"><a href="#L716"> 716</a>       simp only [missedNode]</span>
+<span id="L717"><a href="#L717"> 717</a>       exact fin_succ_ne_self (by omega) x₀</span>
+<span id="L718"><a href="#L718"> 718</a>     exact hne h</span>
+<span id="L719"><a href="#L719"> 719</a> </span>
+<span id="L720"><a href="#L720"> 720</a> /-- **Statement S, in the form proved here.**</span>
+<span id="L721"><a href="#L721"> 721</a> </span>
+<span id="L722"><a href="#L722"> 722</a> On a torus with `C` columns and `R` rows, `C ≥ 2` and `R ≥ 3`, with `3 | R`, let `T`</span>
+<span id="L723"><a href="#L723"> 723</a> be a rule table for three robots with two colours, and let `e` be a fully synchronous</span>
+<span id="L724"><a href="#L724"> 724</a> execution of `T` whose configurations follow the standard travelling pattern (the</span>
+<span id="L725"><a href="#L725"> 725</a> spacing-3 pattern of Definition 6.1 of the structural report, Theorem 8.1 of the</span>
+<span id="L726"><a href="#L726"> 726</a> meetings report).  Then `e` is **not** a perpetual exploration: the node</span>
+<span id="L727"><a href="#L727"> 727</a> `missedNode` of the torus is occupied only finitely often.</span>
+<span id="L728"><a href="#L728"> 728</a> </span>
+<span id="L729"><a href="#L729"> 729</a> This is the last link of the chain of `proof/torus-two-colours-status.md` (link 8:</span>
+<span id="L730"><a href="#L730"> 730</a> &quot;the spacing-3 pattern sweeps the rows `y = a (mod 3)` and one column, so its visited</span>
+<span id="L731"><a href="#L731"> 731</a> set is a proper subset of `T` when `3 | R`&quot;), together with the geometric part of</span>
+<span id="L732"><a href="#L732"> 732</a> Theorem 5 of the structural report. -/</span>
+<span id="L733"><a href="#L733"> 733</a> theorem not_perpetual_of_standard_pattern {C R : ℕ} [NeZero C] [NeZero R]</span>
+<span id="L734"><a href="#L734"> 734</a>     (hm : 2 ≤ C) (hn : 3 ≤ R) (hR : 3 ∣ R) (T : RuleTable) (σ₀ : Config C R)</span>
+<span id="L735"><a href="#L735"> 735</a>     (x₀ : Fin C) (y₀ : Fin R) (e : Execution T σ₀)</span>
+<span id="L736"><a href="#L736"> 736</a>     (h : ∀ t i, (e.conf t i).pos = (stp3Trace x₀ y₀ t i)) :</span>
+<span id="L737"><a href="#L737"> 737</a>     ¬ ExploresPerpetually e := by</span>
+<span id="L738"><a href="#L738"> 738</a>   intro hp</span>
+<span id="L739"><a href="#L739"> 739</a>   have hmem : ∀ t i, (e.conf t i).pos ∈ sweptSet (y₀.val % 3) x₀ := by</span>
+<span id="L740"><a href="#L740"> 740</a>     intro t i</span>
+<span id="L741"><a href="#L741"> 741</a>     rw [h t i]</span>
+<span id="L742"><a href="#L742"> 742</a>     exact stp3Trace_mem_swept hR x₀ y₀ t i</span>
+<span id="L743"><a href="#L743"> 743</a>   obtain ⟨t&#x27;, ht&#x27;, i, hi⟩ := hp (missedNode hn (y₀.val % 3) x₀) 0</span>
+<span id="L744"><a href="#L744"> 744</a>   have hne := hmem t&#x27; i</span>
+<span id="L745"><a href="#L745"> 745</a>   rw [hi] at hne</span>
+<span id="L746"><a href="#L746"> 746</a>   exact missedNode_not_mem hm hn (y₀.val % 3) x₀ hne</span>
+<span id="L747"><a href="#L747"> 747</a> </span>
+<span id="L748"><a href="#L748"> 748</a> /-- **Statement S, in the form proved here.**</span>
+<span id="L749"><a href="#L749"> 749</a> </span>
+<span id="L750"><a href="#L750"> 750</a> On a `C x R` torus with `3 | C` and `3 | R` (`C, R ≥ 6`), three robots with two</span>
+<span id="L751"><a href="#L751"> 751</a> colours (visibility `φ = 1`, FSYNC, no common chirality, self-inconsistent frames,</span>
+<span id="L752"><a href="#L752"> 752</a> exclusivity) cannot explore the torus perpetually **if their execution follows the</span>
+<span id="L753"><a href="#L753"> 753</a> standard travelling pattern**.</span>
+<span id="L754"><a href="#L754"> 754</a> </span>
+<span id="L755"><a href="#L755"> 755</a> Equivalently: two colours suffice to explore a `C x R` torus perpetually if and only if</span>
+<span id="L756"><a href="#L756"> 756</a> `3` does not divide both `C` and `R`, the &quot;only if&quot; direction being the one proved</span>
+<span id="L757"><a href="#L757"> 757</a> here (the &quot;if&quot; direction, Algorithm B of `proof/torus-two-colours.md`, is not</span>
+<span id="L758"><a href="#L758"> 758</a> formalised). -/</span>
+<span id="L759"><a href="#L759"> 759</a> theorem statementS_of_standard_pattern {C R : ℕ} [NeZero C] [NeZero R]</span>
+<span id="L760"><a href="#L760"> 760</a>     (hm : 2 ≤ C) (hn : 3 ≤ R) (hR : 3 ∣ R) (T : RuleTable) (σ₀ : Config C R)</span>
+<span id="L761"><a href="#L761"> 761</a>     (x₀ : Fin C) (y₀ : Fin R) (e : Execution T σ₀)</span>
+<span id="L762"><a href="#L762"> 762</a>     (h : ∀ t i, (e.conf t i).pos = (stp3Trace x₀ y₀ t i)) :</span>
+<span id="L763"><a href="#L763"> 763</a>     ¬ ExploresPerpetually e :=</span>
+<span id="L764"><a href="#L764"> 764</a>   not_perpetual_of_standard_pattern hm hn hR T σ₀ x₀ y₀ e h</span>
+<span id="L765"><a href="#L765"> 765</a> </span>
+<span id="L766"><a href="#L766"> 766</a> /-! ## The isolation trap</span>
+<span id="L767"><a href="#L767"> 767</a> </span>
+<span id="L768"><a href="#L768"> 768</a> **Theorem 1 of the structural report** (the *isolation trap*): if an execution reaches a</span>
+<span id="L769"><a href="#L769"> 769</a> configuration in which the three robots are pairwise non-adjacent, then the algorithm</span>
+<span id="L770"><a href="#L770"> 770</a> does not solve PTE: the adversary can keep the visited set inside three rows.</span>
+<span id="L771"><a href="#L771"> 771</a> </span>
+<span id="L772"><a href="#L772"> 772</a> This file proves **Case 1** of that theorem, the case in which no robot is *pinned*:</span>
+<span id="L773"><a href="#L773"> 773</a> the rule for the view &quot;no occupied neighbour&quot; prescribes a move for both colours.  In</span>
+<span id="L774"><a href="#L774"> 774</a> that case the adversary moves all three robots **East** in every round.  The</span>
+<span id="L775"><a href="#L775"> 775</a> configuration is therefore translated by one step East per round, the pairwise</span>
+<span id="L776"><a href="#L776"> 776</a> distances are constant, the three robots remain pairwise non-adjacent, and every node</span>
+<span id="L777"><a href="#L777"> 777</a> they ever occupy lies in one of the three rows in which they started.</span>
+<span id="L778"><a href="#L778"> 778</a> </span>
+<span id="L779"><a href="#L779"> 779</a> The translation is by whole columns, so the rows never change; that is what confines</span>
+<span id="L780"><a href="#L780"> 780</a> the visited set. -/</span>
+<span id="L781"><a href="#L781"> 781</a> </span>
+<span id="L782"><a href="#L782"> 782</a> open scoped Fin.CommRing</span>
+<span id="L783"><a href="#L783"> 783</a> </span>
+<span id="L784"><a href="#L784"> 784</a> /-- The translation of the torus by `t` columns. -/</span>
+<span id="L785"><a href="#L785"> 785</a> def shift {C R : ℕ} [NeZero C] [NeZero R] (t : ℕ) (p : Pos C R) : Pos C R :=</span>
+<span id="L786"><a href="#L786"> 786</a>   (p.1 + finMod C t, p.2)</span>
+<span id="L787"><a href="#L787"> 787</a> </span>
+<span id="L788"><a href="#L788"> 788</a> /-- The translation by `t` columns does not change the row of a node: the east march</span>
+<span id="L789"><a href="#L789"> 789</a> never leaves the rows in which it starts. -/</span>
+<span id="L790"><a href="#L790"> 790</a> theorem shift_row {C R : ℕ} [NeZero C] [NeZero R] (t : ℕ) (p : Pos C R) :</span>
+<span id="L791"><a href="#L791"> 791</a>     (shift t p).2 = p.2 := rfl</span>
+<span id="L792"><a href="#L792"> 792</a> </span>
+<span id="L793"><a href="#L793"> 793</a> /-- The translation by zero columns is the identity. -/</span>
+<span id="L794"><a href="#L794"> 794</a> theorem shift_zero {C R : ℕ} [NeZero C] [NeZero R] (p : Pos C R) : shift 0 p = p := by</span>
+<span id="L795"><a href="#L795"> 795</a>   apply Prod.ext &lt;;&gt; simp [shift, finMod]</span>
+<span id="L796"><a href="#L796"> 796</a> </span>
+<span id="L797"><a href="#L797"> 797</a> /-- The number `t + 1` seen as a node of a ring of `n` nodes is the successor of the</span>
+<span id="L798"><a href="#L798"> 798</a> number `t`. -/</span>
+<span id="L799"><a href="#L799"> 799</a> theorem finMod_succ {n : ℕ} [NeZero n] (t : ℕ) : finMod n (t + 1) = finMod n t + 1 := by</span>
+<span id="L800"><a href="#L800"> 800</a>   apply Fin.ext</span>
+<span id="L801"><a href="#L801"> 801</a>   simp [finMod, Fin.val_add, Nat.mod_add_mod]</span>
+<span id="L802"><a href="#L802"> 802</a> </span>
+<span id="L803"><a href="#L803"> 803</a> /-- The translation by `t + 1` columns is the translation by `t` columns followed by</span>
+<span id="L804"><a href="#L804"> 804</a> one step East. -/</span>
+<span id="L805"><a href="#L805"> 805</a> theorem shift_succ {C R : ℕ} [NeZero C] [NeZero R] (t : ℕ) (p : Pos C R) :</span>
+<span id="L806"><a href="#L806"> 806</a>     shift (t + 1) p = step 1 (shift t p) := by</span>
+<span id="L807"><a href="#L807"> 807</a>   simp only [shift, step]</span>
+<span id="L808"><a href="#L808"> 808</a>   congr 1</span>
+<span id="L809"><a href="#L809"> 809</a>   rw [finMod_succ, add_assoc]</span>
+<span id="L810"><a href="#L810"> 810</a> </span>
+<span id="L811"><a href="#L811"> 811</a> /-- **Adjacency is invariant under the translation by columns.**  This is the statement</span>
+<span id="L812"><a href="#L812"> 812</a> that the pairwise distances of the robots are constant along the east march. -/</span>
+<span id="L813"><a href="#L813"> 813</a> theorem adj_shift {C R : ℕ} [NeZero C] [NeZero R] (hm : 3 ≤ C) (hn : 3 ≤ R) (t : ℕ)</span>
+<span id="L814"><a href="#L814"> 814</a>     (x y : Pos C R) : (Torus C R).Adj (shift t x) (shift t y) ↔ (Torus C R).Adj x y := by</span>
+<span id="L815"><a href="#L815"> 815</a>   have hsucc : ∀ a : Fin C, (a + finMod C t) + 1 = (a + 1) + finMod C t := by</span>
+<span id="L816"><a href="#L816"> 816</a>     intro a; ac_rfl</span>
+<span id="L817"><a href="#L817"> 817</a>   have hpred : ∀ a : Fin C, (a + finMod C t) - 1 = (a - 1) + finMod C t := by</span>
+<span id="L818"><a href="#L818"> 818</a>     intro a</span>
+<span id="L819"><a href="#L819"> 819</a>     simp only [sub_eq_add_neg]</span>
+<span id="L820"><a href="#L820"> 820</a>     ac_rfl</span>
+<span id="L821"><a href="#L821"> 821</a>   rw [torusGraph_adj_fin hm hn, torusGraph_adj_fin hm hn]</span>
+<span id="L822"><a href="#L822"> 822</a>   simp only [shift]</span>
+<span id="L823"><a href="#L823"> 823</a>   constructor</span>
+<span id="L824"><a href="#L824"> 824</a>   · intro h</span>
+<span id="L825"><a href="#L825"> 825</a>     cases h with</span>
+<span id="L826"><a href="#L826"> 826</a>     | inl h =&gt;</span>
+<span id="L827"><a href="#L827"> 827</a>       cases h with</span>
+<span id="L828"><a href="#L828"> 828</a>       | intro hr h1 =&gt;</span>
+<span id="L829"><a href="#L829"> 829</a>         cases h1 with</span>
+<span id="L830"><a href="#L830"> 830</a>         | inl h1 =&gt;</span>
+<span id="L831"><a href="#L831"> 831</a>           exact Or.inl ⟨hr, Or.inl (by</span>
+<span id="L832"><a href="#L832"> 832</a>             rw [hsucc] at h1</span>
+<span id="L833"><a href="#L833"> 833</a>             have h3 : finMod C t + y.1 = finMod C t + (x.1 + 1) := by</span>
+<span id="L834"><a href="#L834"> 834</a>               calc finMod C t + y.1 = y.1 + finMod C t := add_comm _ _</span>
+<span id="L835"><a href="#L835"> 835</a>                 _ = (x.1 + 1) + finMod C t := h1</span>
+<span id="L836"><a href="#L836"> 836</a>                 _ = finMod C t + (x.1 + 1) := add_comm _ _</span>
+<span id="L837"><a href="#L837"> 837</a>             exact add_left_cancel h3)⟩</span>
+<span id="L838"><a href="#L838"> 838</a>         | inr h1 =&gt;</span>
+<span id="L839"><a href="#L839"> 839</a>           exact Or.inl ⟨hr, Or.inr (by</span>
+<span id="L840"><a href="#L840"> 840</a>             rw [hpred] at h1</span>
+<span id="L841"><a href="#L841"> 841</a>             have h3 : finMod C t + y.1 = finMod C t + (x.1 - 1) := by</span>
+<span id="L842"><a href="#L842"> 842</a>               calc finMod C t + y.1 = y.1 + finMod C t := add_comm _ _</span>
+<span id="L843"><a href="#L843"> 843</a>                 _ = (x.1 - 1) + finMod C t := h1</span>
+<span id="L844"><a href="#L844"> 844</a>                 _ = finMod C t + (x.1 - 1) := add_comm _ _</span>
+<span id="L845"><a href="#L845"> 845</a>             exact add_left_cancel h3)⟩</span>
+<span id="L846"><a href="#L846"> 846</a>     | inr h =&gt;</span>
+<span id="L847"><a href="#L847"> 847</a>       cases h with</span>
+<span id="L848"><a href="#L848"> 848</a>       | intro h2 hr&#x27; =&gt;</span>
+<span id="L849"><a href="#L849"> 849</a>         cases hr&#x27; with</span>
+<span id="L850"><a href="#L850"> 850</a>         | inl hr&#x27; =&gt;</span>
+<span id="L851"><a href="#L851"> 851</a>           exact Or.inr ⟨by</span>
+<span id="L852"><a href="#L852"> 852</a>             have h3 : finMod C t + x.1 = finMod C t + y.1 := by</span>
+<span id="L853"><a href="#L853"> 853</a>               calc finMod C t + x.1 = x.1 + finMod C t := add_comm _ _</span>
+<span id="L854"><a href="#L854"> 854</a>                 _ = y.1 + finMod C t := h2</span>
+<span id="L855"><a href="#L855"> 855</a>                 _ = finMod C t + y.1 := add_comm _ _</span>
+<span id="L856"><a href="#L856"> 856</a>             exact add_left_cancel h3, Or.inl hr&#x27;⟩</span>
+<span id="L857"><a href="#L857"> 857</a>         | inr hr&#x27; =&gt;</span>
+<span id="L858"><a href="#L858"> 858</a>           exact Or.inr ⟨by</span>
+<span id="L859"><a href="#L859"> 859</a>             have h3 : finMod C t + x.1 = finMod C t + y.1 := by</span>
+<span id="L860"><a href="#L860"> 860</a>               calc finMod C t + x.1 = x.1 + finMod C t := add_comm _ _</span>
+<span id="L861"><a href="#L861"> 861</a>                 _ = y.1 + finMod C t := h2</span>
+<span id="L862"><a href="#L862"> 862</a>                 _ = finMod C t + y.1 := add_comm _ _</span>
+<span id="L863"><a href="#L863"> 863</a>             exact add_left_cancel h3, Or.inr hr&#x27;⟩</span>
+<span id="L864"><a href="#L864"> 864</a>   · intro h</span>
+<span id="L865"><a href="#L865"> 865</a>     cases h with</span>
+<span id="L866"><a href="#L866"> 866</a>     | inl h =&gt;</span>
+<span id="L867"><a href="#L867"> 867</a>       cases h with</span>
+<span id="L868"><a href="#L868"> 868</a>       | intro hr h1 =&gt;</span>
+<span id="L869"><a href="#L869"> 869</a>         cases h1 with</span>
+<span id="L870"><a href="#L870"> 870</a>         | inl h1 =&gt;</span>
+<span id="L871"><a href="#L871"> 871</a>           exact Or.inl ⟨hr, Or.inl (by</span>
+<span id="L872"><a href="#L872"> 872</a>             calc y.1 + finMod C t = (x.1 + 1) + finMod C t := by rw [h1]</span>
+<span id="L873"><a href="#L873"> 873</a>               _ = (x.1 + finMod C t) + 1 := (hsucc (x.1)).symm)⟩</span>
+<span id="L874"><a href="#L874"> 874</a>         | inr h1 =&gt;</span>
+<span id="L875"><a href="#L875"> 875</a>           exact Or.inl ⟨hr, Or.inr (by</span>
+<span id="L876"><a href="#L876"> 876</a>             calc y.1 + finMod C t = (x.1 - 1) + finMod C t := by rw [h1]</span>
+<span id="L877"><a href="#L877"> 877</a>               _ = (x.1 + finMod C t) - 1 := (hpred (x.1)).symm)⟩</span>
+<span id="L878"><a href="#L878"> 878</a>     | inr h =&gt;</span>
+<span id="L879"><a href="#L879"> 879</a>       cases h with</span>
+<span id="L880"><a href="#L880"> 880</a>       | intro h2 hr&#x27; =&gt;</span>
+<span id="L881"><a href="#L881"> 881</a>         cases hr&#x27; with</span>
+<span id="L882"><a href="#L882"> 882</a>         | inl hr&#x27; =&gt;</span>
+<span id="L883"><a href="#L883"> 883</a>           exact Or.inr ⟨by</span>
+<span id="L884"><a href="#L884"> 884</a>             calc x.1 + finMod C t = y.1 + finMod C t := by rw [h2], Or.inl hr&#x27;⟩</span>
+<span id="L885"><a href="#L885"> 885</a>         | inr hr&#x27; =&gt;</span>
+<span id="L886"><a href="#L886"> 886</a>           exact Or.inr ⟨by</span>
+<span id="L887"><a href="#L887"> 887</a>             calc x.1 + finMod C t = y.1 + finMod C t := by rw [h2], Or.inr hr&#x27;⟩</span>
+<span id="L888"><a href="#L888"> 888</a> </span>
+<span id="L889"><a href="#L889"> 889</a> /-- A step of the torus leads to an adjacent node. -/</span>
+<span id="L890"><a href="#L890"> 890</a> theorem torusGraph_adj_step {C R : ℕ} [NeZero C] [NeZero R] (hm : 3 ≤ C) (hn : 3 ≤ R)</span>
+<span id="L891"><a href="#L891"> 891</a>     (p : Pos C R) (d : Dir) : (Torus C R).Adj p (step d p) := by</span>
+<span id="L892"><a href="#L892"> 892</a>   rw [torusGraph_adj_fin hm hn]</span>
+<span id="L893"><a href="#L893"> 893</a>   fin_cases d &lt;;&gt; simp [step]</span>
+<span id="L894"><a href="#L894"> 894</a> </span>
+<span id="L895"><a href="#L895"> 895</a> /-- The colour of the robot `i` after `t` rounds of the east march: the rule for the</span>
+<span id="L896"><a href="#L896"> 896</a> view &quot;no occupied neighbour&quot; is applied at every round. -/</span>
+<span id="L897"><a href="#L897"> 897</a> def eastColour {C R : ℕ} [NeZero C] [NeZero R] (T : RuleTable) (σ : Config C R)</span>
+<span id="L898"><a href="#L898"> 898</a>     (t : ℕ) (i : Fin 3) : Colour :=</span>
+<span id="L899"><a href="#L899"> 899</a>   Nat.rec (σ i).colour (fun _ c =&gt; T.colour ⟨c, fun _ =&gt; none⟩) t</span>
+<span id="L900"><a href="#L900"> 900</a> </span>
+<span id="L901"><a href="#L901"> 901</a> /-- The colour after `t + 1` rounds of the east march is the colour the rule for the</span>
+<span id="L902"><a href="#L902"> 902</a> empty view prescribes. -/</span>
+<span id="L903"><a href="#L903"> 903</a> theorem eastColour_succ {C R : ℕ} [NeZero C] [NeZero R] (T : RuleTable) (σ : Config C R)</span>
+<span id="L904"><a href="#L904"> 904</a>     (t : ℕ) (i : Fin 3) :</span>
+<span id="L905"><a href="#L905"> 905</a>     eastColour T σ (t + 1) i = T.colour (view0 (eastColour T σ t i)) := rfl</span>
+<span id="L906"><a href="#L906"> 906</a> </span>
+<span id="L907"><a href="#L907"> 907</a> /-- The configuration of the **east march** after `t` rounds: every robot has moved</span>
+<span id="L908"><a href="#L908"> 908</a> `t` steps East, and its colour is the one the rule for the empty view prescribes. -/</span>
+<span id="L909"><a href="#L909"> 909</a> def eastConf {C R : ℕ} [NeZero C] [NeZero R] (T : RuleTable) (σ : Config C R)</span>
+<span id="L910"><a href="#L910"> 910</a>     (t : ℕ) : Config C R :=</span>
+<span id="L911"><a href="#L911"> 911</a>   fun i =&gt; ⟨shift t (σ i).pos, eastColour T σ t i⟩</span>
+<span id="L912"><a href="#L912"> 912</a> </span>
+<span id="L913"><a href="#L913"> 913</a> /-- The colour of a node is `none` exactly when no robot stands on it. -/</span>
+<span id="L914"><a href="#L914"> 914</a> lemma colourAt_eq_none {C R : ℕ} (σ : Config C R) (p : Pos C R) :</span>
+<span id="L915"><a href="#L915"> 915</a>     colourAt σ p = none ↔ ∀ i, (σ i).pos ≠ p := by</span>
+<span id="L916"><a href="#L916"> 916</a>   unfold colourAt</span>
+<span id="L917"><a href="#L917"> 917</a>   constructor</span>
+<span id="L918"><a href="#L918"> 918</a>   · intro h j hj</span>
+<span id="L919"><a href="#L919"> 919</a>     have hne : (Finset.univ.filter fun i =&gt; (σ i).pos = p).Nonempty := by</span>
+<span id="L920"><a href="#L920"> 920</a>       refine ⟨j, ?_⟩</span>
+<span id="L921"><a href="#L921"> 921</a>       exact Finset.mem_filter.mpr ⟨Finset.mem_univ j, hj⟩</span>
+<span id="L922"><a href="#L922"> 922</a>     rw [dite_eq_left hne] at h</span>
+<span id="L923"><a href="#L923"> 923</a>     simp at h</span>
+<span id="L924"><a href="#L924"> 924</a>   · intro h</span>
+<span id="L925"><a href="#L925"> 925</a>     have hne : ¬ (Finset.univ.filter fun i =&gt; (σ i).pos = p).Nonempty := by</span>
+<span id="L926"><a href="#L926"> 926</a>       intro hne&#x27;</span>
+<span id="L927"><a href="#L927"> 927</a>       obtain ⟨i, hi⟩ := hne&#x27;</span>
+<span id="L928"><a href="#L928"> 928</a>       exact h i (Finset.mem_filter.mp hi).2</span>
+<span id="L929"><a href="#L929"> 929</a>     rw [dite_eq_right hne]</span>
+<span id="L930"><a href="#L930"> 930</a> </span>
+<span id="L931"><a href="#L931"> 931</a> /-- **The view of a robot in the east march is the empty view.**  The robots stay</span>
+<span id="L932"><a href="#L932"> 932</a> pairwise non-adjacent along the march, so each of them sees no neighbour at all. -/</span>
+<span id="L933"><a href="#L933"> 933</a> theorem eastConf_view {C R : ℕ} [NeZero C] [NeZero R] (hm : 3 ≤ C) (hn : 3 ≤ R)</span>
+<span id="L934"><a href="#L934"> 934</a>     (T : RuleTable) (σ : Config C R) (t : ℕ) (i : Fin 3)</span>
+<span id="L935"><a href="#L935"> 935</a>     (hiso : ∀ j k, j ≠ k → ¬ (Torus C R).Adj (σ j).pos (σ k).pos) :</span>
+<span id="L936"><a href="#L936"> 936</a>     globalView (eastConf T σ t) i = view0 (eastColour T σ t i) := by</span>
+<span id="L937"><a href="#L937"> 937</a>   refine View.eq_of_nb (funext fun d =&gt; ?_) rfl</span>
+<span id="L938"><a href="#L938"> 938</a>   show colourAt (eastConf T σ t) (step d ((eastConf T σ t i).pos)) = none</span>
+<span id="L939"><a href="#L939"> 939</a>   rw [colourAt_eq_none]</span>
+<span id="L940"><a href="#L940"> 940</a>   intro j</span>
+<span id="L941"><a href="#L941"> 941</a>   by_contra hj</span>
+<span id="L942"><a href="#L942"> 942</a>   simp only [eastConf] at hj</span>
+<span id="L943"><a href="#L943"> 943</a>   have h1 : (Torus C R).Adj (shift t (σ i).pos) (shift t (σ j).pos) := by</span>
+<span id="L944"><a href="#L944"> 944</a>     rw [hj]</span>
+<span id="L945"><a href="#L945"> 945</a>     exact torusGraph_adj_step hm hn _ _</span>
+<span id="L946"><a href="#L946"> 946</a>   have h2 : (Torus C R).Adj (σ i).pos (σ j).pos :=</span>
+<span id="L947"><a href="#L947"> 947</a>     (adj_shift hm hn t (σ i).pos (σ j).pos).mp h1</span>
+<span id="L948"><a href="#L948"> 948</a>   by_cases hji : j = i</span>
+<span id="L949"><a href="#L949"> 949</a>   · subst hji</span>
+<span id="L950"><a href="#L950"> 950</a>     exact (Torus C R).loopless.irrefl _ h2</span>
+<span id="L951"><a href="#L951"> 951</a>   · exact hiso i j (Ne.symm hji) h2</span>
+<span id="L952"><a href="#L952"> 952</a> </span>
+<span id="L953"><a href="#L953"> 953</a> /-- **Theorem 1 of the structural report, Case 1: the isolation trap.**</span>
+<span id="L954"><a href="#L954"> 954</a> </span>
+<span id="L955"><a href="#L955"> 955</a> Suppose the three robots stand pairwise non-adjacent, and suppose the rule for the</span>
+<span id="L956"><a href="#L956"> 956</a> view &quot;no occupied neighbour&quot; prescribes a move for both colours (no robot is</span>
+<span id="L957"><a href="#L957"> 957</a> *pinned*).  Then the adversary has an execution in which every robot moves **East** in</span>
+<span id="L958"><a href="#L958"> 958</a> every round.  In that execution the three robots stay pairwise non-adjacent, they</span>
+<span id="L959"><a href="#L959"> 959</a> never collide, and every node they ever occupy lies in one of the three rows in which</span>
+<span id="L960"><a href="#L960"> 960</a> they started.  Hence, if the torus has at least four rows, that execution is not a</span>
+<span id="L961"><a href="#L961"> 961</a> perpetual exploration, and the algorithm does not solve PTE.</span>
+<span id="L962"><a href="#L962"> 962</a> </span>
+<span id="L963"><a href="#L963"> 963</a> This is Case 1 of Theorem 1 of the structural report; Case 2 of that theorem (in which</span>
+<span id="L964"><a href="#L964"> 964</a> one of the robots is pinned) is **not** formalised here. -/</span>
+<span id="L965"><a href="#L965"> 965</a> theorem east_march_not_perpetual {C R : ℕ} [NeZero C] [NeZero R] (hm : 3 ≤ C) (hn : 4 ≤ R)</span>
+<span id="L966"><a href="#L966"> 966</a>     (T : RuleTable) (σ : Config C R)</span>
+<span id="L967"><a href="#L967"> 967</a>     (hiso : ∀ j k, j ≠ k → ¬ (Torus C R).Adj (σ j).pos (σ k).pos)</span>
+<span id="L968"><a href="#L968"> 968</a>     (hmove : ∀ c : Colour, T.move (view0 c) ≠ none) :</span>
+<span id="L969"><a href="#L969"> 969</a>     ∃ e : Execution T σ, ¬ ExploresPerpetually e := by</span>
+<span id="L970"><a href="#L970"> 970</a>   have hstart : eastConf T σ 0 = σ := by</span>
+<span id="L971"><a href="#L971"> 971</a>     funext i</span>
+<span id="L972"><a href="#L972"> 972</a>     simp [eastConf, shift_zero, eastColour]</span>
+<span id="L973"><a href="#L973"> 973</a>   have hround : ∀ t, Round T (eastConf T σ t) (eastConf T σ (t + 1)) := by</span>
+<span id="L974"><a href="#L974"> 974</a>     intro t i</span>
+<span id="L975"><a href="#L975"> 975</a>     have hview := eastConf_view hm (by omega) T σ t i hiso</span>
+<span id="L976"><a href="#L976"> 976</a>     refine ⟨?_, Or.inr ⟨1, ?_, ?_⟩⟩</span>
+<span id="L977"><a href="#L977"> 977</a>     · show eastColour T σ (t + 1) i = T.colour (globalView (eastConf T σ t) i)</span>
+<span id="L978"><a href="#L978"> 978</a>       rw [eastColour_succ, hview]</span>
+<span id="L979"><a href="#L979"> 979</a>     · rw [forcedMoves, hview]</span>
+<span id="L980"><a href="#L980"> 980</a>       cases hd : T.move (view0 (eastColour T σ t i)) with</span>
+<span id="L981"><a href="#L981"> 981</a>       | none =&gt; exact (hmove _ hd).elim</span>
+<span id="L982"><a href="#L982"> 982</a>       | some d =&gt;</span>
+<span id="L983"><a href="#L983"> 983</a>         simp [orbit_view0]</span>
+<span id="L984"><a href="#L984"> 984</a>     · show (eastConf T σ (t + 1) i).pos = step 1 (eastConf T σ t i).pos</span>
+<span id="L985"><a href="#L985"> 985</a>       simp only [eastConf]</span>
+<span id="L986"><a href="#L986"> 986</a>       exact shift_succ t (σ i).pos</span>
+<span id="L987"><a href="#L987"> 987</a>   let e : Execution T σ :=</span>
+<span id="L988"><a href="#L988"> 988</a>     { conf := eastConf T σ, start := hstart, round := hround }</span>
+<span id="L989"><a href="#L989"> 989</a>   refine ⟨e, ?_⟩</span>
+<span id="L990"><a href="#L990"> 990</a>   intro hp</span>
+<span id="L991"><a href="#L991"> 991</a>   have hrow : ∀ t i, (e.conf t i).pos.2 = (σ i).pos.2 := by</span>
+<span id="L992"><a href="#L992"> 992</a>     intro t i</span>
+<span id="L993"><a href="#L993"> 993</a>     simp only [e, eastConf]</span>
+<span id="L994"><a href="#L994"> 994</a>     exact shift_row t (σ i).pos</span>
+<span id="L995"><a href="#L995"> 995</a>   have hcard : ({(σ 0).pos.2, (σ 1).pos.2, (σ 2).pos.2} : Finset (Fin R)).card</span>
+<span id="L996"><a href="#L996"> 996</a>       &lt; (Finset.univ : Finset (Fin R)).card := by</span>
+<span id="L997"><a href="#L997"> 997</a>     rw [Finset.card_univ, Fintype.card_fin]</span>
+<span id="L998"><a href="#L998"> 998</a>     have hle : ({(σ 0).pos.2, (σ 1).pos.2, (σ 2).pos.2} : Finset (Fin R)).card ≤ 3 :=</span>
+<span id="L999"><a href="#L999"> 999</a>       Finset.card_le_three</span>
+<span id="L1000"><a href="#L1000">1000</a>     omega</span>
+<span id="L1001"><a href="#L1001">1001</a>   have hnot : ¬ ((Finset.univ : Finset (Fin R)) ⊆</span>
+<span id="L1002"><a href="#L1002">1002</a>       ({(σ 0).pos.2, (σ 1).pos.2, (σ 2).pos.2} : Finset (Fin R))) := by</span>
+<span id="L1003"><a href="#L1003">1003</a>     intro hsub</span>
+<span id="L1004"><a href="#L1004">1004</a>     have hle := Finset.card_le_card hsub</span>
+<span id="L1005"><a href="#L1005">1005</a>     omega</span>
+<span id="L1006"><a href="#L1006">1006</a>   obtain ⟨y, hy, hyn⟩ := Finset.not_subset.mp hnot</span>
+<span id="L1007"><a href="#L1007">1007</a>   obtain ⟨t&#x27;, ht&#x27;, i, hi⟩ := hp (⟨⟨0, by omega⟩, y⟩) 0</span>
+<span id="L1008"><a href="#L1008">1008</a>   have h1 : (σ i).pos.2 = y := by</span>
+<span id="L1009"><a href="#L1009">1009</a>     have h := hrow t&#x27; i</span>
+<span id="L1010"><a href="#L1010">1010</a>     rw [hi] at h</span>
+<span id="L1011"><a href="#L1011">1011</a>     exact h.symm</span>
+<span id="L1012"><a href="#L1012">1012</a>   have hy2 : y ∈ ({(σ 0).pos.2, (σ 1).pos.2, (σ 2).pos.2} : Finset (Fin R)) := by</span>
+<span id="L1013"><a href="#L1013">1013</a>     rw [← h1]</span>
+<span id="L1014"><a href="#L1014">1014</a>     fin_cases i &lt;;&gt; simp</span>
+<span id="L1015"><a href="#L1015">1015</a>   exact hyn hy2</span>
+<span id="L1016"><a href="#L1016">1016</a> </span>
+<span id="L1017"><a href="#L1017">1017</a> end MobilityMatters.Theorems.TorusTwoColours</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

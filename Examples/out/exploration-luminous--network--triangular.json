@@ -1,0 +1,234 @@
+{
+ "hash": "5de4fc070b292969576fce0b5acb77ccc6f28f43fb7adfadc2a07cc187be5fdb",
+ "messages": [
+  {
+   "caption": "",
+   "data": "Assemble.GraphRobots.Topology : Type",
+   "endPos": {
+    "column": 6,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 16
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "inductive MobilityMatters.Assemble.GraphRobots.Topology : Type\nnumber of parameters: 0\nconstructors:\nMobilityMatters.Assemble.GraphRobots.Topology.arbitrary : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.ring : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.tree : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.grid : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.torus : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.triangular : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.complete : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.hypercube : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.bipartite : Assemble.GraphRobots.Topology",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Problems.TerminatingExploration : {V : Type u_1} → {R : Type u_2} → (ℕ → R → V) → (ℕ → R → Prop) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.TerminatingExploration.{u_1, u_2} : {V : Type u_1} →\n  {R : Type u_2} → (ℕ → R → V) → (ℕ → R → Prop) → Prop :=\nfun {V} {R} pos enabled => (∀ (v : V), ∃ t r, pos t r = v) ∧ ∃ T, ∀ t ≥ T, ∀ (r : R), ¬enabled t r",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"exploration-luminous/network/triangular\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"exploration-luminous\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"triangular-fsync-perpetual\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "seconds": 0.7,
+ "exit": 0,
+ "wrong_messages": [
+  {
+   "caption": "",
+   "data": "Unknown identifier `Assemble.GraphRobots.TopologyX`",
+   "endPos": {
+    "column": 38,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "lean.unknownIdentifier._namedError",
+   "pos": {
+    "column": 8,
+    "line": 16
+   },
+   "severity": "error"
+  },
+  {
+   "caption": "",
+   "data": "inductive MobilityMatters.Assemble.GraphRobots.Topology : Type\nnumber of parameters: 0\nconstructors:\nMobilityMatters.Assemble.GraphRobots.Topology.arbitrary : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.ring : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.tree : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.grid : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.torus : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.triangular : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.complete : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.hypercube : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.bipartite : Assemble.GraphRobots.Topology",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Problems.TerminatingExploration : {V : Type u_1} → {R : Type u_2} → (ℕ → R → V) → (ℕ → R → Prop) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.TerminatingExploration.{u_1, u_2} : {V : Type u_1} →\n  {R : Type u_2} → (ℕ → R → V) → (ℕ → R → Prop) → Prop :=\nfun {V} {R} pos enabled => (∀ (v : V), ∃ t r, pos t r = v) ∧ ∃ T, ∀ t ≥ T, ∀ (r : R), ¬enabled t r",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"exploration-luminous/network/triangular\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"exploration-luminous\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"triangular-fsync-perpetual\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "wrong_exit": 1
+}

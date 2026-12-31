@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: FiveSixNative.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-left:4px solid var(--accent);border-radius:8px;background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <a href="progress.html">Progress</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">About the formalisation</span><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-FiveSixNative.html">Formalization</a> · <code>MobilityMatters/Variants/ObliviousExploration/FiveSixNative.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> import MobilityMatters.Variants.ObliviousExploration.FiveSixNode</span>
+<span id="L2"><a href="#L2">   2</a> import MobilityMatters.Survey.ObliviousExploration.RingSourceResults</span>
+<span id="L3"><a href="#L3">   3</a> </span>
+<span id="L4"><a href="#L4">   4</a> /-!</span>
+<span id="L5"><a href="#L5">   5</a> # An admitted solved instance in the assembled terminating ring model</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> The six-node source solver is upgraded operationally from weak multiplicity</span>
+<span id="L8"><a href="#L8">   8</a> to exact counts, then restricted to the assembled SSYNC task. This proves</span>
+<span id="L9"><a href="#L9">   9</a> solvability of an actual admitted algorithm/world pair. It is not a solver</span>
+<span id="L10"><a href="#L10">  10</a> for every ring, or evidence for the unfinished arbitrary-size ASYNC theorem.</span>
+<span id="L11"><a href="#L11">  11</a> -/</span>
+<span id="L12"><a href="#L12">  12</a> </span>
+<span id="L13"><a href="#L13">  13</a> namespace MobilityMatters.Variants.ObliviousExploration.FiveSixNative</span>
+<span id="L14"><a href="#L14">  14</a> </span>
+<span id="L15"><a href="#L15">  15</a> open MobilityMatters.Assemble.GraphRobots</span>
+<span id="L16"><a href="#L16">  16</a> open MobilityMatters.Survey.ObliviousExploration</span>
+<span id="L17"><a href="#L17">  17</a> </span>
+<span id="L18"><a href="#L18">  18</a> noncomputable def program : ObliviousRingProgram :=</span>
+<span id="L19"><a href="#L19">  19</a>   RingSourceResults.upgradeProgram FiveSixNode.program</span>
+<span id="L20"><a href="#L20">  20</a> </span>
+<span id="L21"><a href="#L21">  21</a> theorem source_ssync (w : ObliviousRingInstance) (hn : w.n = 6) :</span>
+<span id="L22"><a href="#L22">  22</a>     SourceOperational.SourceRoundTask program w .strong Schedule.IsSSync .terminating := by</span>
+<span id="L23"><a href="#L23">  23</a>   exact MultiplicityBridge.task_upgrade (FiveSixNode.program.toAlgorithm w.n .weak)</span>
+<span id="L24"><a href="#L24">  24</a>     Schedule.IsSSync .terminating (FiveSixNode.source_ssync w hn)</span>
+<span id="L25"><a href="#L25">  25</a> </span>
+<span id="L26"><a href="#L26">  26</a> theorem native_ssync (w : ObliviousRingInstance) (hn : w.n = 6) :</span>
+<span id="L27"><a href="#L27">  27</a>     Models.model_ring_ssync.Solves program w := by</span>
+<span id="L28"><a href="#L28">  28</a>   exact SourceOperational.sourceRoundTask_implies_legacy_ssync</span>
+<span id="L29"><a href="#L29">  29</a>     (axes := Models.axes_ring_ssync) rfl rfl rfl (source_ssync w hn)</span>
+<span id="L30"><a href="#L30">  30</a> </span>
+<span id="L31"><a href="#L31">  31</a> theorem admitted_solved_instance :</span>
+<span id="L32"><a href="#L32">  32</a>     ∃ (p : Models.model_ring_ssync.Algo) (w : Models.model_ring_ssync.World),</span>
+<span id="L33"><a href="#L33">  33</a>       Models.model_ring_ssync.admits p w ∧ Models.model_ring_ssync.Solves p w := by</span>
+<span id="L34"><a href="#L34">  34</a>   refine ⟨program, ⟨6, by omega⟩, ?_, native_ssync _ rfl⟩</span>
+<span id="L35"><a href="#L35">  35</a>   change 0 &lt; 5 ∧ 5 &lt; 6</span>
+<span id="L36"><a href="#L36">  36</a>   omega</span>
+<span id="L37"><a href="#L37">  37</a> </span>
+<span id="L38"><a href="#L38">  38</a> end MobilityMatters.Variants.ObliviousExploration.FiveSixNative</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="reports.html">Reports</a></li><li><a href="index.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="index.html#problems">All problems</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Built 2026-10-26</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+</body>
+</html>

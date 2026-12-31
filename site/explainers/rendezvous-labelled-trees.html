@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading the labelled-tree rendezvous proof · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>.explainer figure,.explainer pre,.explainer table{max-width:none}.explainer figure{margin:1.4rem 0;padding:12px 14px;border:1px solid var(--line);background:var(--bg-elev);border-radius:var(--radius)}.explainer figure pre{margin:0;overflow-x:auto}.explainer figcaption{margin:0 0 .5rem;font-family:var(--mono)}.explainer pre{overflow-x:auto}.explainer table{display:block;overflow-x:auto}.explainer section>header>h2{margin-top:1.6em}.explainer>section:first-child>header>h2{margin-top:0}.explainer figcaption{overflow-wrap:anywhere}.ex-source{margin:0 0 1.8rem;padding:12px 16px;border:1px solid var(--line);background:var(--bg-elev);max-width:72ch;font-size:.92rem;border-radius:var(--radius)}.ex-source-title{font:var(--label);color:var(--muted);margin:0 0 6px}.ex-source dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0}.ex-source dt{color:var(--muted);font-weight:500}.ex-source dd{margin:0;overflow-wrap:anywhere}.ex-source .ex-kind{font:var(--label);color:var(--open)}.ex-source s{text-decoration-color:var(--open)}.ex-source a code{color:var(--accent)}@media (max-width:520px){.ex-source dl{grid-template-columns:minmax(0,1fr);gap:0}.ex-source dd{margin-bottom:6px}}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="../index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../results/index.html">Results</a>
+      <a href="../open-problems.html">Open Problems</a>
+      <a href="../false-results.html">Refutations</a>
+      <a href="../reports.html">Reports</a>
+      <a href="../lean.html">Lean</a>
+      <a href="../assumptions/index.html">Assumptions</a>
+      <div class="nav-more has-active"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="../progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="../graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="../explainers/index.html" class="active" aria-current="page">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="../statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="../lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="../verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="../library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="../search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span aria-hidden="true">›</span><a href="index.html">Proof explainers</a><span aria-hidden="true">›</span><span>Reading the labelled-tree rendezvous proof</span></nav><header><h1>Reading the labelled-tree rendezvous proof</h1><p class="lede">Two agents explore the same anonymous tree. They have different positive labels, no map, and no common start time. How can they find each other in $O(n + \log  λ)$ rounds, where λ is the smaller label? This guide connects the paper's argument to the Lean statements. It explains an existing result; it does not add a new theorem.</p></header><aside class="ex-source" aria-label="What this explains"><div class="ex-source-title">What this explains</div><dl><dt>Paper</dt><dd><a href="https://doi.org/10.1007/s00453-006-0074-2">doi:10.1007/s00453-006-0074-2</a></dd><dt>Result</dt><dd><a href="../results/rendezvous-labelled-trees.html">The result page</a></dd><dt>Lean source</dt><dd><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeUpper.lean"><code>TreeUpper.lean</code></a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeDistanceLower.lean"><code>TreeDistanceLower.lean</code></a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeLabelLower.lean"><code>TreeLabelLower.lean</code></a></dd></dl></aside><div class="prose explainer"><section id="source-and-exact-scope"><header><h2>Source and exact scope</h2></header><div class="prose"><p>The source is Anders Dessmark, Pierre Fraigniaud, Dariusz R. Kowalski and Andrzej Pelc, <i>Deterministic rendezvous in graphs</i>, Algorithmica 46 (2006), 69–96. See [the publication record](https://pelc.uqo.ca/pelc/2006.html) and [DOI 10.1007/s00453-006-0074-2](https://doi.org/10.1007/s00453-006-0074-2). Section 2 contains Extend-Labels and Theorem 2.1 (printed pp. 73–74), the tree upper bound Theorem 2.2 (p. 74), and the lower bound Theorem 2.3 (pp. 74–75). These citations were checked against the local PDF.</p><p>The formal model has finite port-numbered trees. The agents start on different nodes and have distinct positive integer labels. They can meet an agent that is still asleep at its starting node. Meeting means occupying the same node in the same round; crossing an edge in opposite directions does not count. The running time is measured from the later wake-up. No optimal logarithmic memory bound is asserted: the implementation records a growing history, and the theorem proves bounded measured memory on each admitted instance.</p><div class="table-wrap"><table><thead><tr><th>Paper step</th><th>Lean declaration</th><th>What to check</th></tr></thead><tbody><tr><td>Section 2: explore and find the centre</td><td><code>TreeUpper.tourLen_eq</code>, <code>plan_spec</code></td><td>A tour has length 2(n−1); both agents identify the same centre node or edge</td></tr><tr><td>Theorem 2.1: labels break symmetry with arbitrary startup</td><td><code>TreeUpper.ext_differ</code></td><td>The label sequences differ within a bound depending on the smaller label, for every offset</td></tr><tr><td>Theorem 2.2: rendezvous on trees</td><td><code>TreeUpper.solo_meet_delay</code>, <code>t_solves</code>, <code>upper</code></td><td>Independent executions are connected to actual admitted delayed runs</td></tr><tr><td>Theorem 2.3: size lower term</td><td><code>TreeDistanceLower.lb_trees_size</code></td><td>The formal proof uses long paths, not the paper's stronger adjacent-start example</td></tr><tr><td>Theorem 2.3: label lower term</td><td><code>TreeLabelLower.exists_same_code</code>, <code>lb_trees_label</code></td><td>Pigeonhole indistinguishability on a two-node tree</td></tr><tr><td>Survey optimal-time statement</td><td><code>TreeUpper.obligation_optimal_time_labelled_trees</code></td><td>The exact generated proposition packages upper and lower clauses</td></tr></tbody></table></div><p>Declaration names beginning <code>TreeUpper</code> are in namespace <code>MobilityMatters.Survey.Rendezvous.TreeUpper</code>; the other module namespaces follow the same pattern. The code excerpts below are extracted from current source at build time, rather than copied into this page.</p></div></section><section id="start-by-reading-the-destination"><header><h2>Start by reading the destination</h2></header><div class="prose"></div></section><figure><figcaption><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeUpper.lean">MobilityMatters/Survey/Rendezvous/TreeUpper.lean</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeUpper.lean#L2115">upper · line 2115</a> · <a href="../graph/index.html#find=MobilityMatters.Survey.Rendezvous.TreeUpper.upper">graph</a></figcaption><pre><code><span class="cm">/-- **[Dessmark2006Deterministic] Theorem 2.2, with the start delay**, over the generated model
+on its admitted instances: one algorithm, the time `O(n + log λ)` from the later start (constant
+`4`), the register bounded over every delayed run. -/</span>
+<span class="kw">theorem</span> <span class="def">upper</span> :
+    ClaimT model_labelled_trees Bound.finite Bound.finite Bound.finite
+      (Bound.bigO (<span class="kw">fun</span> w =&gt; (model_labelled_trees.size w +
+        (Nat.log2 (model_labelled_trees.minLabel w) + <span class="num">1</span>))))</code></pre><details><summary>Read the proof</summary><pre><code>:= <span class="kw">by</span>
+  <span class="kw">refine</span> ⟨tAlgoOf axes_labelled_trees, <span class="num">0</span>, ⟨⟨_, t_admits_twoPath, <span class="kw">trivial</span>⟩, <span class="kw">trivial</span>,
+    <span class="kw">trivial</span>, ⟨⟨<span class="num">4</span>, <span class="kw">fun</span> w hw =&gt; ?_⟩, <span class="kw">fun</span> w hw =&gt; (t_time_le w hw.<span class="num">1</span>).<span class="num">2</span>⟩, <span class="kw">fun</span> w hw =&gt; ?_⟩⟩
+  · <span class="kw">dsimp</span> <span class="kw">only</span>; <span class="kw">have</span> := (t_time_le w hw.<span class="num">1</span>).<span class="num">1</span>; <span class="kw">omega</span>
+  · <span class="kw">obtain</span> ⟨hteam, hinj, hpos, htree, -⟩ := admitted_facts w hw.<span class="num">1</span>
+    <span class="kw">exact</span> t_solves axes_labelled_trees <span class="kw">rfl</span> <span class="kw">rfl</span> w hteam hinj hpos htree</code></pre></details></figure><p>Read the proposition before the tactics. <code>ClaimT model_labelled_trees</code> fixes which instances, programs, admission conditions and delayed executions are quantified over. <code>Bound.bigO</code> describes the time bound. The expression uses <code>Nat.log2 ... + 1</code>, so the label contribution remains positive when λ = 1.</p><p>The proof begins with <code>refine</code>: it constructs the algorithm and the evidence demanded by <code>ClaimT</code>, leaving smaller goals. The witness <code>0</code> is the constant for the covered team bound; the numeral 4 supplies the separate time big-O constant. A call to <code>t_admits_twoPath</code> supplies an admitted instance, avoiding an upper claim over an empty world. The final calls to <code>t_time_le</code> and <code>t_solves</code> provide complexity and correctness separately. <code>omega</code> finishes arithmetic after those semantic facts are established; it is not proving the algorithm's correctness by itself.</p><section id="exploring-without-knowing-the-size"><header><h2>Exploring without knowing the size</h2></header><div class="prose"><p>The algorithm follows a basic depth-first walk: leave through port 0 initially, then use the port after the arrival port modulo the degree. In a tree one full period traverses each edge once in each direction.</p></div></section><figure><figcaption><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeUpper.lean">MobilityMatters/Survey/Rendezvous/TreeUpper.lean</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeUpper.lean#L105">tourLen_eq · line 105</a> · <a href="../graph/index.html#find=MobilityMatters.Survey.Rendezvous.TreeUpper.tourLen_eq">graph</a></figcaption><pre><code><span class="kw">include</span> ht compat <span class="kw">in</span>
+<span class="cm">/-- **The tour has `2(n − 1)` steps.** -/</span>
+<span class="kw">theorem</span> <span class="def">tourLen_eq</span> (s : V) (h0 : <span class="num">0</span> &lt; G.degree s) :
+    tourLen s h0 = <span class="num">2</span> * (Fintype.card V - <span class="num">1</span>)</code></pre><details><summary>Read the proof</summary><pre><code>:= <span class="kw">by</span>
+  <span class="kw">have</span> hbij : Function.Bijective (<span class="kw">fun</span> i : Fin (tourLen s h0) =&gt; wk G (dart0 s h0) i.val) :=
+    ⟨<span class="kw">fun</span> i j h =&gt; Fin.ext (wk_inj s h0 i.<span class="num">2</span> j.<span class="num">2</span> h),
+     <span class="kw">fun</span> d =&gt; <span class="kw">let</span> ⟨i, hi, hd⟩ := exists_idx s h0 ht compat d; ⟨⟨i, hi⟩, hd⟩⟩
+  <span class="kw">have</span> h1 := Fintype.card_of_bijective hbij
+  <span class="kw">rw</span> [Fintype.card_fin] <span class="kw">at</span> h1
+  <span class="kw">rw</span> [h1, card_dart]
+  <span class="kw">have</span> h2 : ∑ v, G.degree v = ∑ v, H.degree v :=
+    Finset.sum_congr <span class="kw">rfl</span> <span class="kw">fun</span> v _ =&gt; degree_eq compat v
+  <span class="kw">rw</span> [h2, SimpleGraph.sum_degrees_eq_twice_card_edges]
+  <span class="kw">have</span> h3 := ht.card_edgeFinset
+  <span class="kw">omega</span></code></pre></details></figure><p>This helper assumes a tree compatible with the port graph and a start node of positive degree; the admitted two-agent instances supply the relevant conditions. The equality tells the later time argument the cost of exploration. It does not mean the agent was given n. A stack of ports records the path back to its own starting node; the program detects completion of the tour from this local bookkeeping.</p><figure><figcaption><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeUpper.lean">MobilityMatters/Survey/Rendezvous/TreeUpper.lean</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeUpper.lean#L689">plan_spec · line 689</a> · <a href="../graph/index.html#find=MobilityMatters.Survey.Rendezvous.TreeUpper.plan_spec">graph</a></figcaption><pre><code><span class="kw">include</span> ht compat <span class="kw">in</span>
+<span class="cm">/-- **The plan is right**: the target is the address of a centre node `c`; with `otherPort = none`
+it is the only centre node, and with `some p` the port `p` of `c` leads to the other one. -/</span>
+<span class="kw">theorem</span> <span class="def">plan_spec</span> [Nonempty V] {S : List (List ℕ)} (hS : Recorded (G := G) s S) :
+    ∃ a, NB G s none a ∧ planTarget S = vals a ∧ ecc H (wend G s a) = radius H ∧
+      <span class="kw">match</span> otherPort S <span class="kw">with</span></code></pre><details><summary>Read the proof</summary><pre><code>      | none =&gt; ∀ c, ecc H c = radius H → c = wend G s a
+      | some p =&gt; ∃ hp : p &lt; D, p &lt; G.degree (wend G s a) ∧
+          ecc H (G.nbr (wend G s a) ⟨p, hp⟩) = radius H ∧
+          G.nbr (wend G s a) ⟨p, hp⟩ ≠ wend G s a := <span class="kw">by</span>
+  <span class="cm">-- the centre is not empty</span>
+  <span class="kw">obtain</span> ⟨u, -, hu⟩ := Finset.exists_mem_eq_inf' (Finset.univ_nonempty (α := V)) (ecc H)
+  <span class="kw">obtain</span> ⟨b, hb, <span class="kw">rfl</span>, hbm⟩ := hS.complete u
+  <span class="kw">have</span> hbc : vals b ∈ cands S := (mem_cands_iff ht compat hS b hb hbm).<span class="num">2</span> hu.symm
+  <span class="kw">have</span> hne : cands S ≠ [] := List.ne_nil_of_mem hbc
+  <span class="kw">have</span> htm := shortest_mem _ hne
+  <span class="kw">obtain</span> ⟨a, ha, hta⟩ := hS.sound _ (List.mem_of_mem_filter htm)
+  <span class="kw">have</span> hamem : vals a ∈ S := hta ▸ List.mem_of_mem_filter htm
+  <span class="kw">have</span> hac : ecc H (wend G s a) = radius H :=
+    (mem_cands_iff ht compat hS a ha hamem).<span class="num">1</span> (hta ▸ htm)
+  <span class="kw">refine</span> ⟨a, ha, hta, hac, ?_⟩
+  <span class="cm">-- every candidate of length `|a| + 1` is the other centre node</span>
+  <span class="kw">have</span> hother : ∀ c, NB G s none c → ecc H (wend G s c) = radius H → wend G s c ≠ wend G s a →
+      ∃ p, c = a ++ [p] := <span class="kw">by</span>
+    <span class="kw">intro</span> c hc hcc hne'
+    <span class="kw">have</span> hd := centre_adj ht compat _ _ hcc hac hne'
+    <span class="kw">rw</span> [dist_addr ht compat s c a hc ha] <span class="kw">at</span> hd
+    <span class="kw">have</span> hcm : vals c ∈ S := <span class="kw">by</span>
+      <span class="kw">obtain</span> ⟨c', hc', hw, hm⟩ := hS.complete (wend G s c)
+      rwa [addr_unique ht compat s c' c hc' hc hw] <span class="kw">at</span> hm
+    <span class="kw">have</span> hlen : a.length ≤ c.length := <span class="kw">by</span>
+      <span class="kw">have</span> := shortest_le _ _ ((mem_cands_iff ht compat hS c hc hcm).<span class="num">2</span> hcc)
+      <span class="kw">rw</span> [hta] <span class="kw">at</span> <span class="kw">this</span>
+      simpa [vals] <span class="kw">using</span> <span class="kw">this</span>
+    <span class="kw">have</span> h1 := lcp_le_left c a
+    <span class="kw">have</span> h2 := lcp_le_right c a
+    <span class="kw">obtain</span> ⟨d, c', a', hc1, ha1, hd1, -⟩ := lcp_decomp c a
+    <span class="kw">have</span> ha' : a' = [] := <span class="kw">by</span>
+      <span class="kw">have</span> : a.length = d.length + a'.length := <span class="kw">by</span> <span class="kw">rw</span> [ha1]; <span class="kw">simp</span>
+      <span class="kw">rw</span> [← hd1] <span class="kw">at</span> hd; <span class="kw">apply</span> List.eq_nil_of_length_eq_zero; <span class="kw">omega</span>
+    <span class="kw">rw</span> [ha', List.append_nil] <span class="kw">at</span> ha1
+    <span class="kw">have</span> hc'1 : c'.length = <span class="num">1</span> := <span class="kw">by</span>
+      <span class="kw">have</span> : c.length = d.length + c'.length := <span class="kw">by</span> <span class="kw">rw</span> [hc1]; <span class="kw">simp</span>
+      <span class="kw">have</span> : a.length = d.length := <span class="kw">by</span> <span class="kw">rw</span> [ha1]
+      <span class="kw">rw</span> [← hd1] <span class="kw">at</span> hd; <span class="kw">omega</span>
+    <span class="kw">obtain</span> ⟨p, <span class="kw">rfl</span>⟩ : ∃ p, c' = [p] := <span class="kw">by</span>
+      <span class="kw">rcases</span> c' <span class="kw">with</span> _ | ⟨p, _ | _⟩ &lt;;&gt; <span class="kw">simp</span> <span class="kw">at</span> hc'1; <span class="kw">exact</span> ⟨p, <span class="kw">rfl</span>⟩
+    <span class="kw">exact</span> ⟨p, <span class="kw">by</span> <span class="kw">rw</span> [hc1, ha1]⟩
+  <span class="kw">unfold</span> otherPort
+  <span class="kw">rcases</span> hfind : (cands S).find? (<span class="kw">fun</span> b =&gt; b.length = (planTarget S).length + <span class="num">1</span>) <span class="kw">with</span> _ | ⟨c⟩
+  · <span class="cm">-- no candidate one step further: the centre is one node</span>
+    <span class="kw">rw</span> [hfind]
+    <span class="kw">simp</span> <span class="kw">only</span> [Option.map_none]
+    <span class="kw">intro</span> x hx
+    <span class="kw">by_contra</span> hxa
+    <span class="kw">obtain</span> ⟨c, hc, <span class="kw">rfl</span>, hcm⟩ := hS.complete x
+    <span class="kw">obtain</span> ⟨p, <span class="kw">rfl</span>⟩ := hother c hc hx hxa
+    <span class="kw">have</span> hmc : vals (a ++ [p]) ∈ cands S := (mem_cands_iff ht compat hS _ hc hcm).<span class="num">2</span> hx
+    <span class="kw">have</span> := List.find?_eq_none.<span class="num">1</span> hfind _ hmc
+    <span class="kw">unfold</span> planTarget <span class="kw">at</span> <span class="kw">this</span>
+    <span class="kw">simp</span> [hta, vals] <span class="kw">at</span> <span class="kw">this</span>
+  · <span class="kw">obtain</span> ⟨hcm, hlen⟩ := List.find?_some hfind |&gt; <span class="kw">fun</span> h =&gt; (⟨List.mem_of_find?_eq_some hfind, h⟩ :
+      c ∈ cands S ∧ _)
+    <span class="kw">simp</span> <span class="kw">only</span> [decide_eq_true_eq] <span class="kw">at</span> hlen
+    <span class="kw">obtain</span> ⟨c', hc', <span class="kw">rfl</span>⟩ := hS.sound c (List.mem_of_mem_filter hcm)
+    <span class="kw">have</span> hcc : ecc H (wend G s c') = radius H :=
+      (mem_cands_iff ht compat hS c' hc' (List.mem_of_mem_filter hcm)).<span class="num">1</span> hcm
+    <span class="kw">have</span> hne' : wend G s c' ≠ wend G s a := <span class="kw">by</span>
+      <span class="kw">intro</span> h
+      <span class="kw">rw</span> [addr_unique ht compat s c' a hc' ha h] <span class="kw">at</span> hlen
+      <span class="kw">unfold</span> planTarget <span class="kw">at</span> hlen
+      <span class="kw">rw</span> [hta] <span class="kw">at</span> hlen; <span class="kw">simp</span> <span class="kw">at</span> hlen
+    <span class="kw">obtain</span> ⟨p, <span class="kw">rfl</span>⟩ := hother c' hc' hcc hne'
+    <span class="kw">have</span> hNB := ((NB_append s none a [p]).<span class="num">1</span> hc').<span class="num">2</span>
+    <span class="kw">rw</span> [hfind]
+    <span class="kw">have</span> hw : wend G s (a ++ [p]) = G.nbr (wend G s a) p := <span class="kw">by</span> <span class="kw">rw</span> [wend_append]; <span class="kw">rfl</span>
+    <span class="kw">have</span> key : ∀ q, q = p.val → ∃ hq : q &lt; D, q &lt; G.degree (wend G s a) ∧
+        ecc H (G.nbr (wend G s a) ⟨q, hq⟩) = radius H ∧
+        G.nbr (wend G s a) ⟨q, hq⟩ ≠ wend G s a := <span class="kw">by</span>
+      <span class="kw">rintro</span> q <span class="kw">rfl</span>
+      <span class="kw">exact</span> ⟨p.isLt, hNB.<span class="num">1</span>, <span class="kw">by</span> <span class="kw">rw</span> [← hw]; <span class="kw">exact</span> hcc, <span class="kw">by</span> <span class="kw">rw</span> [← hw]; <span class="kw">exact</span> hne'⟩
+    <span class="kw">exact</span> key _ (<span class="kw">by</span> <span class="kw">simp</span> [vals])</code></pre></details></figure><p>The recorded addresses let the agent reconstruct distances and choose a centre. The centre is intrinsic to the tree, so the two agents agree on a node or on an edge even though their starting nodes and local port numbers differ. With a central node, both can simply wait there. With a central edge, labels must break the symmetry between its ends.</p><section id="why-distinct-labels-work-even-with-an-offset"><header><h2>Why distinct labels work even with an offset</h2></header><div class="prose"><p>Extend-Labels writes a marker <code>10</code>, then doubles each bit of a label's binary representation, and repeats that block forever. A 1 means cross the central edge; a 0 means stay. The marker makes a restart distinguishable from an ordinary doubled bit pair.</p></div></section><figure><figcaption><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeUpper.lean">MobilityMatters/Survey/Rendezvous/TreeUpper.lean</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeUpper.lean#L871">ext_differ · line 871</a> · <a href="../graph/index.html#find=MobilityMatters.Survey.Rendezvous.TreeUpper.ext_differ">graph</a></figcaption><pre><code><span class="cm">/-- **Procedure Extend-Labels works for every delay** ([Dessmark2006Deterministic] Theorem 2.1):
+for distinct positive labels and any offset `τ` of the first agent, the two sequences differ in a
+step `j &lt; 2 size(λ) + 4`. -/</span>
+<span class="kw">theorem</span> <span class="def">ext_differ</span> (a b : ℕ) (ha : <span class="num">1</span> ≤ a) (hb : <span class="num">1</span> ≤ b) (hab : a ≠ b) (τ : ℕ) :
+    ∃ j &lt; <span class="num">2</span> * Nat.size (min a b) + <span class="num">4</span>, <span class="kw">ext</span> a (τ + j) ≠ <span class="kw">ext</span> b j</code></pre><details><summary>Read the proof</summary><pre><code>:= <span class="kw">by</span>
+  <span class="kw">have</span> hsa := size_pos a ha
+  <span class="kw">have</span> hsb := size_pos b hb
+  <span class="kw">have</span> hmin : <span class="num">1</span> ≤ Nat.size (min a b) := size_pos _ (le_min ha hb)
+  <span class="kw">set</span> Ma := extLen a <span class="kw">with</span> hMa
+  <span class="kw">set</span> p := τ % Ma <span class="kw">with</span> hp
+  <span class="kw">have</span> hMa4 : <span class="num">4</span> ≤ Ma := <span class="kw">by</span> <span class="kw">rw</span> [hMa]; <span class="kw">unfold</span> extLen; <span class="kw">omega</span>
+  <span class="kw">have</span> hMb4 : <span class="num">4</span> ≤ extLen b := <span class="kw">by</span> <span class="kw">unfold</span> extLen; <span class="kw">omega</span>
+  <span class="kw">have</span> hpM : p &lt; Ma := Nat.mod_lt _ (<span class="kw">by</span> <span class="kw">omega</span>)
+  <span class="kw">have</span> hA : ∀ j, <span class="kw">ext</span> a (τ + j) = extW a ((p + j) % Ma) := <span class="kw">by</span>
+    <span class="kw">intro</span> j; <span class="kw">unfold</span> <span class="kw">ext</span>; <span class="kw">rw</span> [← hMa, hp, Nat.mod_add_mod]
+  <span class="kw">have</span> hB0 : <span class="kw">ext</span> b <span class="num">0</span> = true := <span class="kw">by</span> <span class="kw">rw</span> [ext_lt b <span class="num">0</span> (<span class="kw">by</span> <span class="kw">omega</span>)]; <span class="kw">rfl</span>
+  <span class="kw">have</span> hB1 : <span class="kw">ext</span> b <span class="num">1</span> = false := <span class="kw">by</span> <span class="kw">rw</span> [ext_lt b <span class="num">1</span> (<span class="kw">by</span> <span class="kw">omega</span>)]; <span class="kw">rfl</span>
+  <span class="kw">have</span> hB2 : <span class="kw">ext</span> b <span class="num">2</span> = true := <span class="kw">by</span> <span class="kw">rw</span> [ext_lt b <span class="num">2</span> (<span class="kw">by</span> <span class="kw">omega</span>)]; <span class="kw">exact</span> extW_two b hb
+  <span class="kw">rcases</span> Nat.even_or_odd p <span class="kw">with</span> ⟨q, hq⟩ | ⟨q, hq⟩
+  · <span class="kw">rcases</span> Nat.eq_zero_or_pos p <span class="kw">with</span> hp0 | hp0
+    · <span class="cm">-- the periods are aligned</span>
+      <span class="kw">have</span> hA' : ∀ j, <span class="kw">ext</span> a (τ + j) = <span class="kw">ext</span> a j := <span class="kw">by</span>
+        <span class="kw">intro</span> j; <span class="kw">rw</span> [hA, hp0, Nat.zero_add]; <span class="kw">rfl</span>
+      <span class="kw">rcases</span> lt_trichotomy (Nat.size a) (Nat.size b) <span class="kw">with</span> hs | hs | hs
+      · <span class="kw">have</span> hle : a ≤ b := <span class="kw">by</span>
+          <span class="kw">by_contra</span> hc; <span class="kw">push</span> Not <span class="kw">at</span> hc; <span class="kw">have</span> := Nat.size_le_size hc.le; <span class="kw">omega</span>
+        <span class="kw">rw</span> [min_eq_left hle]
+        <span class="kw">have</span> h1 : <span class="kw">ext</span> a Ma = true := <span class="kw">by</span> <span class="kw">unfold</span> <span class="kw">ext</span>; <span class="kw">rw</span> [← hMa, Nat.mod_self]; <span class="kw">rfl</span>
+        <span class="kw">have</span> h2 : <span class="kw">ext</span> a (Ma + <span class="num">1</span>) = false := <span class="kw">by</span>
+          <span class="kw">unfold</span> <span class="kw">ext</span>; <span class="kw">rw</span> [← hMa, Nat.add_mod_left, Nat.mod_eq_of_lt (<span class="kw">by</span> <span class="kw">omega</span>)]; <span class="kw">rfl</span>
+        <span class="kw">have</span> hMb : Ma + <span class="num">2</span> ≤ extLen b := <span class="kw">by</span> <span class="kw">rw</span> [hMa]; <span class="kw">unfold</span> extLen; <span class="kw">omega</span>
+        <span class="kw">have</span> h3 : <span class="kw">ext</span> b (Ma + <span class="num">1</span>) = <span class="kw">ext</span> b Ma := <span class="kw">by</span>
+          <span class="kw">rw</span> [ext_lt b _ (<span class="kw">by</span> <span class="kw">omega</span>), ext_lt b _ (<span class="kw">by</span> <span class="kw">omega</span>)]
+          <span class="kw">exact</span> extW_pair b Ma (<span class="kw">by</span> <span class="kw">omega</span>) (<span class="kw">by</span> <span class="kw">rw</span> [hMa]; <span class="kw">unfold</span> extLen; <span class="kw">omega</span>)
+        <span class="kw">by_cases</span> hb' : <span class="kw">ext</span> b Ma = true
+        · <span class="kw">refine</span> ⟨Ma + <span class="num">1</span>, <span class="kw">by</span> <span class="kw">rw</span> [hMa]; <span class="kw">unfold</span> extLen; <span class="kw">omega</span>, ?_⟩
+          <span class="kw">rw</span> [hA', h2, h3, hb']; <span class="kw">simp</span>
+        · <span class="kw">refine</span> ⟨Ma, <span class="kw">by</span> <span class="kw">rw</span> [hMa]; <span class="kw">unfold</span> extLen; <span class="kw">omega</span>, ?_⟩
+          <span class="kw">rw</span> [hA', h1]; simpa <span class="kw">using</span> hb'
+      · <span class="kw">obtain</span> ⟨k, hk⟩ := LabelBits.exists_bit hab
+        <span class="kw">have</span> hkk : k &lt; Nat.size a := <span class="kw">by</span>
+          <span class="kw">by_contra</span> hc; <span class="kw">push</span> Not <span class="kw">at</span> hc
+          <span class="kw">have</span> h1 : a.testBit k = false := Nat.testBit_eq_false_of_lt
+            (lt_of_lt_of_le (Nat.lt_size_self a) (Nat.pow_le_pow_right (<span class="kw">by</span> <span class="kw">norm_num</span>) hc))
+          <span class="kw">have</span> h2 : b.testBit k = false := Nat.testBit_eq_false_of_lt
+            (lt_of_lt_of_le (Nat.lt_size_self b) (Nat.pow_le_pow_right (<span class="kw">by</span> <span class="kw">norm_num</span>) (hs ▸ hc)))
+          <span class="kw">exact</span> hk (h1.trans h2.symm)
+        <span class="kw">have</span> hlen : extLen a = extLen b := <span class="kw">by</span> <span class="kw">unfold</span> extLen; <span class="kw">rw</span> [hs]
+        <span class="kw">have</span> hmn : Nat.size (min a b) = Nat.size a := <span class="kw">by</span>
+          <span class="kw">rcases</span> le_total a b <span class="kw">with</span> h | h
+          · <span class="kw">rw</span> [min_eq_left h]
+          · <span class="kw">rw</span> [min_eq_right h, hs]
+        <span class="kw">refine</span> ⟨<span class="num">2</span> + <span class="num">2</span> * (Nat.size a - <span class="num">1</span> - k), <span class="kw">by</span> <span class="kw">rw</span> [hmn]; <span class="kw">omega</span>, ?_⟩
+        <span class="kw">rw</span> [hA', ext_lt a _ (<span class="kw">by</span> <span class="kw">unfold</span> extLen; <span class="kw">omega</span>), ext_lt b _ (<span class="kw">by</span> <span class="kw">rw</span> [← hlen]; <span class="kw">unfold</span> extLen; <span class="kw">omega</span>),
+          extW_bit a k hkk]
+        <span class="kw">rw</span> [<span class="kw">show</span> Nat.size a = Nat.size b <span class="kw">from</span> hs, extW_bit b k (hs ▸ hkk)]
+        <span class="kw">exact</span> hk
+      · <span class="kw">have</span> hle : b ≤ a := <span class="kw">by</span>
+          <span class="kw">by_contra</span> hc; <span class="kw">push</span> Not <span class="kw">at</span> hc; <span class="kw">have</span> := Nat.size_le_size hc.le; <span class="kw">omega</span>
+        <span class="kw">rw</span> [min_eq_right hle]
+        <span class="kw">set</span> Mb := extLen b <span class="kw">with</span> hMb
+        <span class="kw">have</span> h1 : <span class="kw">ext</span> b Mb = true := <span class="kw">by</span> <span class="kw">unfold</span> <span class="kw">ext</span>; <span class="kw">rw</span> [← hMb, Nat.mod_self]; <span class="kw">rfl</span>
+        <span class="kw">have</span> h2 : <span class="kw">ext</span> b (Mb + <span class="num">1</span>) = false := <span class="kw">by</span>
+          <span class="kw">unfold</span> <span class="kw">ext</span>; <span class="kw">rw</span> [← hMb, Nat.add_mod_left, Nat.mod_eq_of_lt (<span class="kw">by</span> <span class="kw">omega</span>)]; <span class="kw">rfl</span>
+        <span class="kw">have</span> hMa' : Mb + <span class="num">2</span> ≤ Ma := <span class="kw">by</span> <span class="kw">rw</span> [hMa, hMb]; <span class="kw">unfold</span> extLen; <span class="kw">omega</span>
+        <span class="kw">have</span> h3 : <span class="kw">ext</span> a (Mb + <span class="num">1</span>) = <span class="kw">ext</span> a Mb := <span class="kw">by</span>
+          <span class="kw">rw</span> [ext_lt a _ (<span class="kw">by</span> <span class="kw">omega</span>), ext_lt a _ (<span class="kw">by</span> <span class="kw">omega</span>)]
+          <span class="kw">exact</span> extW_pair a Mb (<span class="kw">by</span> <span class="kw">omega</span>) (<span class="kw">by</span> <span class="kw">rw</span> [hMb]; <span class="kw">unfold</span> extLen; <span class="kw">omega</span>)
+        <span class="kw">by_cases</span> ha' : <span class="kw">ext</span> a Mb = true
+        · <span class="kw">refine</span> ⟨Mb + <span class="num">1</span>, <span class="kw">by</span> <span class="kw">rw</span> [hMb]; <span class="kw">unfold</span> extLen; <span class="kw">omega</span>, ?_⟩
+          <span class="kw">rw</span> [hA', h2, h3, ha']; <span class="kw">simp</span>
+        · <span class="kw">refine</span> ⟨Mb, <span class="kw">by</span> <span class="kw">rw</span> [hMb]; <span class="kw">unfold</span> extLen; <span class="kw">omega</span>, ?_⟩
+          <span class="kw">rw</span> [hA', h1]; simpa <span class="kw">using</span> ha'
+    · <span class="cm">-- `p ≥ 2` even: the first agent is inside a pair of equal symbols</span>
+      <span class="kw">have</span> h0 : <span class="kw">ext</span> a (τ + <span class="num">0</span>) = extW a p := <span class="kw">by</span> <span class="kw">rw</span> [hA, Nat.add_zero, Nat.mod_eq_of_lt hpM]
+      <span class="kw">have</span> h1 : <span class="kw">ext</span> a (τ + <span class="num">1</span>) = extW a p := <span class="kw">by</span>
+        <span class="kw">rw</span> [hA, Nat.mod_eq_of_lt (<span class="kw">by</span> <span class="kw">rw</span> [hMa] <span class="kw">at</span> hpM ⊢; <span class="kw">unfold</span> extLen <span class="kw">at</span> hpM ⊢; <span class="kw">omega</span>)]
+        <span class="kw">exact</span> extW_pair a p (<span class="kw">by</span> <span class="kw">omega</span>) (<span class="kw">by</span> <span class="kw">omega</span>)
+      <span class="kw">by_cases</span> hw : extW a p = true
+      · <span class="kw">exact</span> ⟨<span class="num">1</span>, <span class="kw">by</span> <span class="kw">omega</span>, <span class="kw">by</span> <span class="kw">rw</span> [h1, hw, hB1]; <span class="kw">simp</span>⟩
+      · <span class="kw">exact</span> ⟨<span class="num">0</span>, <span class="kw">by</span> <span class="kw">omega</span>, <span class="kw">by</span> <span class="kw">rw</span> [h0, hB0]; simpa <span class="kw">using</span> hw⟩
+  · <span class="cm">-- `p` odd</span>
+    <span class="kw">by_cases</span> hw0 : extW a p = true
+    · <span class="kw">have</span> hp3 : <span class="num">3</span> ≤ p := <span class="kw">by</span>
+        <span class="kw">by_contra</span> hc
+        <span class="kw">have</span> : p = <span class="num">1</span> := <span class="kw">by</span> <span class="kw">omega</span>
+        <span class="kw">rw</span> [<span class="kw">this</span>] <span class="kw">at</span> hw0; <span class="kw">simp</span> [extW] <span class="kw">at</span> hw0
+      <span class="kw">by_cases</span> hwrap : p + <span class="num">1</span> = Ma
+      · <span class="kw">refine</span> ⟨<span class="num">1</span>, <span class="kw">by</span> <span class="kw">omega</span>, ?_⟩
+        <span class="kw">rw</span> [hA, hwrap, Nat.mod_self, hB1]; <span class="kw">simp</span> [extW]
+      · <span class="kw">have</span> hp1 : p + <span class="num">1</span> &lt; Ma := <span class="kw">by</span> <span class="kw">omega</span>
+        <span class="kw">by_cases</span> hw1 : extW a (p + <span class="num">1</span>) = true
+        · <span class="kw">refine</span> ⟨<span class="num">1</span>, <span class="kw">by</span> <span class="kw">omega</span>, ?_⟩
+          <span class="kw">rw</span> [hA, Nat.mod_eq_of_lt hp1, hw1, hB1]; <span class="kw">simp</span>
+        · <span class="kw">have</span> hp2 : p + <span class="num">2</span> &lt; Ma := <span class="kw">by</span>
+            <span class="kw">rw</span> [hMa] <span class="kw">at</span> hp1 ⊢; <span class="kw">unfold</span> extLen <span class="kw">at</span> hp1 ⊢; <span class="kw">omega</span>
+          <span class="kw">refine</span> ⟨<span class="num">2</span>, <span class="kw">by</span> <span class="kw">omega</span>, ?_⟩
+          <span class="kw">rw</span> [hA, Nat.mod_eq_of_lt hp2, <span class="kw">show</span> p + <span class="num">2</span> = (p + <span class="num">1</span>) + <span class="num">1</span> <span class="kw">by</span> <span class="kw">omega</span>,
+            extW_pair a (p + <span class="num">1</span>) (<span class="kw">by</span> <span class="kw">omega</span>) (<span class="kw">by</span> <span class="kw">omega</span>), hB2]
+          simpa <span class="kw">using</span> hw1
+    · <span class="kw">refine</span> ⟨<span class="num">0</span>, <span class="kw">by</span> <span class="kw">omega</span>, ?_⟩
+      <span class="kw">rw</span> [hA, Nat.add_zero, Nat.mod_eq_of_lt hpM, hB0]; simpa <span class="kw">using</span> hw0</code></pre></details></figure><p>The variables <code>a b : ℕ</code> are the labels. The hypotheses <code>ha</code>, <code>hb</code> and <code>hab</code> assert positivity and distinctness. Crucially, <code>τ : ℕ</code> is arbitrary: the earlier agent's sequence may already be partway through its block. The conclusion supplies a bounded index at which their actions differ.</p><p>The proof analyses the relative alignment of the blocks. If the sequences disagree, exactly one agent crosses the central edge in that round. If they were on opposite ends, they then occupy the same end. This is the source of the logarithmic label term, rather than an assumption that the agents began the label phase simultaneously.</p><section id="from-solo-executions-to-the-model"><header><h2>From solo executions to the model</h2></header><div class="prose"></div></section><figure><figcaption><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeUpper.lean">MobilityMatters/Survey/Rendezvous/TreeUpper.lean</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeUpper.lean#L1558">solo_meet_delay · line 1558</a> · <a href="../graph/index.html#find=MobilityMatters.Survey.Rendezvous.TreeUpper.solo_meet_delay">graph</a></figcaption><pre><code><span class="kw">include</span> ht compat <span class="kw">in</span>
+<span class="cm">/-- **Two solo runs meet, whatever the delay**, by `k0 + 2 size(λ) + 4` rounds after the later
+start, and neither agent takes more than `kmax` of its own rounds. -/</span>
+<span class="kw">theorem</span> <span class="def">solo_meet_delay</span> [Nonempty V] (la lb : ℕ) (ha : <span class="num">1</span> ≤ la) (hb : <span class="num">1</span> ≤ lb) (hab : la ≠ lb)
+    (sA sB : V) (hA : <span class="num">0</span> &lt; G.degree sA) (hB : <span class="num">0</span> &lt; G.degree sB) (wA wB : ℕ) :
+    ∃ r, r ≤ max wA wB + (k0 (<span class="num">2</span> * (Fintype.card V - <span class="num">1</span>)) + <span class="num">2</span> * Nat.size (min la lb) + <span class="num">4</span>) ∧
+      r - wA ≤ kmax (Fintype.card V) la lb ∧ r - wB ≤ kmax (Fintype.card V) la lb ∧
+      posAt G la sA wA r = posAt G lb sB wB r</code></pre><details><summary>Read the proof</summary><pre><code>:= <span class="kw">by</span>
+  <span class="kw">rcases</span> le_total wA wB <span class="kw">with</span> hw | hw
+  · <span class="kw">obtain</span> ⟨r, h1, h2, h3, h4⟩ := solo_meet_le ht compat la lb ha hb hab sA sB hA hB wA wB hw
+    <span class="kw">exact</span> ⟨r, <span class="kw">by</span> <span class="kw">rw</span> [max_eq_right hw]; <span class="kw">exact</span> h1, h2, h3, h4⟩
+  · <span class="kw">obtain</span> ⟨r, h1, h2, h3, h4⟩ := solo_meet_le ht compat lb la hb ha (Ne.symm hab) sB sA hB hA wB wA hw
+    <span class="kw">refine</span> ⟨r, <span class="kw">by</span> <span class="kw">rw</span> [max_eq_left hw, min_comm]; <span class="kw">exact</span> h1, ?_, ?_, h4.symm⟩
+    · <span class="kw">unfold</span> kmax <span class="kw">at</span> h3 ⊢; <span class="kw">rw</span> [min_comm]; <span class="kw">exact</span> h3
+    · <span class="kw">unfold</span> kmax <span class="kw">at</span> h2 ⊢; <span class="kw">rw</span> [min_comm]; <span class="kw">exact</span> h2</code></pre></details></figure><p>This helper assumes a compatible tree, positive and distinct labels, and positive degree at both starting nodes; it does not itself require the starts to be different. The binders <code>wA wB</code> are wake-up times. The expression <code>max wA wB</code> is the later one; the existential <code>∃ r</code> produces a global meeting round. The equality of positions is the rendezvous conclusion. Bounds on each agent's own elapsed rounds also help prove bounded memory on the instance.</p><p>The proof uses <code>le_total</code> to decide which wake-up is earlier, applies the ordered version of the lemma, and then restores symmetry with equalities such as <code>max_eq_left</code> and <code>min_comm</code>. Swapping agent names in a proof is justified by these rewrites, not by silently assuming the labels or start times are ordered.</p><figure><figcaption><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeUpper.lean">MobilityMatters/Survey/Rendezvous/TreeUpper.lean</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeUpper.lean#L1971">t_solves · line 1971</a> · <a href="../graph/index.html#find=MobilityMatters.Survey.Rendezvous.TreeUpper.t_solves">graph</a></figcaption><pre><code><span class="cm">/-- **The program solves every two-agent tree instance with distinct positive labels, whatever
+the delay** (the register is bounded over the delayed runs). -/</span>
+<span class="kw">theorem</span> <span class="def">t_solves</span> (w : GraphAgentInstance) (hteam : w.team = <span class="num">2</span>)
+    (hinj : Function.Injective w.labels) (hpos : ∀ i, <span class="num">0</span> &lt; w.labels i) (htree : w.H.IsTree)
+    (hglob : (communicationOf axes.communication).glob = false := <span class="kw">by</span> <span class="kw">decide</span>) :
+    (composeDelay axes familyGoal (partsOf axes familyGoal)).Solves (tAlgoOf axes) w</code></pre><details><summary>Read the proof</summary><pre><code>:= <span class="kw">by</span>
+  <span class="cm">-- every delayed run follows the solo runs until the first meeting</span>
+  <span class="kw">have</span> hrun : ∀ (h' : tProgram.agents = w.team)
+      (e : Common.RelaxedExecution (graphAgentSystem w tProgram) (tProgram.toAlgorithm w))
+      (wake : Fin tProgram.agents → ℕ), (∀ t i, i ∈ e.sched t ↔ wake i ≤ t) →
+      e.conf <span class="num">0</span> = (partsOf axes familyGoal).initialConf w tProgram h' → (partsOf axes familyGoal).execOk axes w h' e →
+      (∃ (a' b' : Fin tProgram.agents) (r0 : ℕ), a' ≠ b' ∧ (e.conf r0 a').<span class="num">1</span>.<span class="num">1</span> = (e.conf r0 b').<span class="num">1</span>.<span class="num">1</span>) ∧
+        ∀ t i, ∃ j ≤ kmaxW w, (e.conf t i).<span class="num">1</span>.<span class="num">2</span>.reg =
+            Encodable.encode ((tStep w.G (w.labels (Fin.cast hteam.symm i)))^[j]
+              (w.start (Fin.cast hteam.symm i), tsInit)).<span class="num">2</span> := <span class="kw">by</span>
+    <span class="kw">intro</span> h' e wake hds h0 hok
+    <span class="kw">obtain</span> ⟨a', b', r0, hab', -, hka, hkb, hr0, hmin⟩ :=
+      t_instance_facts w hteam hinj hpos htree wake
+    <span class="kw">have</span> hk : kmax w.n (w.labels (Fin.cast hteam.symm a')) (w.labels (Fin.cast hteam.symm b')) =
+        kmaxW w := <span class="kw">by</span>
+      <span class="kw">unfold</span> kmax kmaxW; <span class="kw">rw</span> [minLabelOf_pair w hteam a' b' hab']
+    <span class="kw">rw</span> [hk] <span class="kw">at</span> hka hkb
+    <span class="kw">have</span> hl : ∀ i, (e.conf <span class="num">0</span> i).<span class="num">1</span>.<span class="num">2</span>.label = some (w.labels (Fin.cast hteam.symm i)) := <span class="kw">fun</span> i =&gt; <span class="kw">by</span>
+      <span class="kw">rw</span> [h0]; <span class="kw">exact</span> t_initial_label axes hids w h' i
+    <span class="kw">have</span> hp : ∀ i, tpOf (e.conf <span class="num">0</span>) i = (w.start (Fin.cast hteam.symm i), tsInit) := <span class="kw">fun</span> i =&gt; <span class="kw">by</span>
+      <span class="kw">rw</span> [h0]; <span class="kw">exact</span> t_initial_rp axes w h' i
+    <span class="kw">have</span> hfol := t_follows_of_execOk axes hfaults h' e hok hglob
+    <span class="kw">have</span> hR := t_run_eq e hfol wake hds a' b' hab' _ _ (hl a') (hl b') r0
+      (<span class="kw">by</span> <span class="kw">rw</span> [hp, hp]; <span class="kw">exact</span> hr0) (<span class="kw">by</span> <span class="kw">rw</span> [hp, hp]; <span class="kw">exact</span> hmin)
+    <span class="kw">refine</span> ⟨⟨a', b', r0, hab', t_meets e hfol wake hds a' b' hab' _ _ (hl a') (hl b') r0
+      (<span class="kw">by</span> <span class="kw">rw</span> [hp, hp]; <span class="kw">exact</span> hr0) (<span class="kw">by</span> <span class="kw">rw</span> [hp, hp]; <span class="kw">exact</span> hmin)⟩, <span class="kw">fun</span> t i =&gt; ?_⟩
+    <span class="kw">obtain</span> ⟨hA, hB⟩ := hR t
+    <span class="kw">have</span> hreg : (e.conf t i).<span class="num">1</span>.<span class="num">2</span>.reg = Encodable.encode (tpOf (e.conf t) i).<span class="num">2</span> :=
+      (Denumerable.encode_ofNat _).symm
+    <span class="kw">rcases</span> LabelBits.two_agents a' b' i hab' <span class="kw">with</span> hi | hi
+    · <span class="kw">subst</span> hi
+      <span class="kw">refine</span> ⟨min t r0 - wake i, le_trans (Nat.sub_le_sub_right (min_le_right _ _) _) hka, ?_⟩
+      <span class="kw">rw</span> [hreg, hA, hp]
+    · <span class="kw">subst</span> hi
+      <span class="kw">refine</span> ⟨min t r0 - wake i, le_trans (Nat.sub_le_sub_right (min_le_right _ _) _) hkb, ?_⟩
+      <span class="kw">rw</span> [hreg, hB, hp]
+  <span class="kw">refine</span> ⟨hteam.symm, ⟨(tAlgoOf axes).<span class="num">2</span>, ?_⟩,
+    <span class="kw">fun</span> h =&gt; <span class="kw">absurd</span> h (<span class="kw">show</span> ¬ (goalOf familyGoal).isExploration <span class="kw">by</span> <span class="kw">decide</span>), <span class="kw">fun</span> _ =&gt; hteam, ?_⟩
+  · <span class="cm">-- the register is bounded over the delayed runs</span>
+    <span class="kw">refine</span> ⟨Finset.univ.sup (<span class="kw">fun</span> i : Fin tProgram.agents =&gt; (Finset.range (kmaxW w + <span class="num">1</span>)).sup
+      (<span class="kw">fun</span> j =&gt; Nat.size (Encodable.encode ((tStep w.G (w.labels (Fin.cast hteam.symm i)))^[j]
+        (w.start (Fin.cast hteam.symm i), tsInit)).<span class="num">2</span>))), ?_⟩
+    <span class="kw">rintro</span> _ ⟨r, ⟨h', e, t, i, hT, h0, hok, -, -, <span class="kw">rfl</span>⟩, <span class="kw">rfl</span>⟩
+    <span class="kw">have</span> hT' : Assemble.GraphAgentsDelay.IsDelayedFSync e.sched := <span class="kw">by</span>
+      <span class="kw">exact</span> hT
+    <span class="kw">obtain</span> ⟨wake, hds⟩ := hT'
+    <span class="kw">obtain</span> ⟨j, hjK, hjr⟩ := (hrun h' e wake hds h0 hok).<span class="num">2</span> t i
+    <span class="kw">show</span> Nat.size (e.conf t i).<span class="num">1</span>.<span class="num">2</span>.reg ≤ _
+    <span class="kw">rw</span> [hjr]
+    <span class="kw">refine</span> le_trans ?_ (Finset.le_sup (f := <span class="kw">fun</span> i : Fin tProgram.agents =&gt;
+      (Finset.range (kmaxW w + <span class="num">1</span>)).sup (<span class="kw">fun</span> j =&gt;
+        Nat.size (Encodable.encode ((tStep w.G (w.labels (Fin.cast hteam.symm i)))^[j]
+          (w.start (Fin.cast hteam.symm i), tsInit)).<span class="num">2</span>))) (Finset.mem_univ i))
+    <span class="kw">exact</span> Finset.le_sup (f := <span class="kw">fun</span> j =&gt;
+      Nat.size (Encodable.encode ((tStep w.G (w.labels (Fin.cast hteam.symm i)))^[j]
+        (w.start (Fin.cast hteam.symm i), tsInit)).<span class="num">2</span>)) (Finset.mem_range.<span class="num">2</span> (<span class="kw">by</span> <span class="kw">omega</span>))
+  · <span class="kw">intro</span> h' e hT h0 hok
+    <span class="kw">obtain</span> ⟨wake, hds⟩ := hT
+    <span class="kw">obtain</span> ⟨⟨a', b', r0, hab', hmeet⟩, -⟩ := hrun h' e wake hds h0 hok
+    <span class="kw">exact</span> ⟨r0, a', b', hab', hmeet⟩</code></pre></details></figure><p>This more general helper assumes two agents, injective positive labels and a tree, together with the section’s conditions on the model axes. The final <code>upper</code> theorem derives these hypotheses from admission in the concrete labelled-tree model. It bridges the mathematical walk to an actual program in the generated model. Before the first meeting, each agent follows its solo execution; after it observes the other agent on its node, the implementation stays. Admission and the program's register behavior matter here: a proof only about a geometric meeting path would not establish that every run admitted by the operational model meets.</p><figure><figcaption><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeUpper.lean">MobilityMatters/Survey/Rendezvous/TreeUpper.lean</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeUpper.lean#L2083">t_time_le · line 2083</a> · <a href="../graph/index.html#find=MobilityMatters.Survey.Rendezvous.TreeUpper.t_time_le">graph</a></figcaption><pre><code><span class="cm">/-- **The time is `O(n + log λ)`** on every admitted instance, from the later start: at most
+`4 (n + ⌊log₂ λ⌋ + 1)`, and the time is a uniform bound. -/</span>
+<span class="kw">theorem</span> <span class="def">t_time_le</span> (w : GraphAgentInstance)
+    (hw : model_labelled_trees.admits (tAlgoOf axes_labelled_trees) w) :
+    model_labelled_trees.time (tAlgoOf axes_labelled_trees) w ≤
+        <span class="num">4</span> * (model_labelled_trees.size w + (Nat.log2 (model_labelled_trees.minLabel w) + <span class="num">1</span>)) ∧
+      model_labelled_trees.timeBounded (tAlgoOf axes_labelled_trees) w</code></pre><details><summary>Read the proof</summary><pre><code>:= <span class="kw">by</span>
+  <span class="kw">obtain</span> ⟨hteam, hinj, hpos, htree, hgood⟩ := admitted_facts w hw
+  <span class="kw">have</span> hTB := t_timeBound axes_labelled_trees <span class="kw">rfl</span> <span class="kw">rfl</span> w hteam hinj hpos htree hgood
+  <span class="kw">have</span> hlam : <span class="num">1</span> ≤ minLabelOf w := minLabelOf_pos w hteam hpos
+  <span class="kw">have</span> hsz : Nat.size (minLabelOf w) = Nat.log2 (minLabelOf w) + <span class="num">1</span> :=
+    RingUpper.size_eq_log2 _ (<span class="kw">by</span> <span class="kw">omega</span>)
+  <span class="kw">have</span> htime := instanceTimeD_le_parts (partsOf axes_labelled_trees familyGoal) axes_labelled_trees
+    tAlgorithm w hteam.symm _ hTB
+  <span class="kw">have</span> hn : <span class="num">0</span> &lt; w.n := (w.start ⟨<span class="num">0</span>, <span class="kw">by</span> <span class="kw">rw</span> [hteam]; <span class="kw">decide</span>⟩).pos
+  <span class="kw">refine</span> ⟨?_, ⟨hteam.symm, _, hTB⟩⟩
+  <span class="kw">show</span> (partsOf axes_labelled_trees familyGoal).instanceTimeD axes_labelled_trees tAlgorithm w ≤
+    <span class="num">4</span> * (w.n + (Nat.log2 (minLabelOf w) + <span class="num">1</span>))
+  <span class="kw">refine</span> le_trans htime ?_
+  <span class="kw">unfold</span> k0
+  <span class="kw">rw</span> [hsz]
+  <span class="kw">have</span> : <span class="num">2</span> * (w.n - <span class="num">1</span>) / <span class="num">2</span> = w.n - <span class="num">1</span> := <span class="kw">by</span> <span class="kw">omega</span>
+  <span class="kw">rw</span> [<span class="kw">this</span>]
+  <span class="kw">omega</span></code></pre></details></figure><p>The time bound is counted after the later start. The library derives the concrete estimate used to obtain a constant multiple of n + ⌊log₂ λ⌋ + 1. The theorem also carries the time-boundedness evidence needed by the model. Do not read the big-O declaration as a statement about the total waiting time before either agent wakes.</p><section id="two-different-lower-bound-mechanisms"><header><h2>Two different lower-bound mechanisms</h2></header><div class="prose"></div></section><figure><figcaption><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeDistanceLower.lean">MobilityMatters/Survey/Rendezvous/TreeDistanceLower.lean</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeDistanceLower.lean#L175">lb_trees_size · line 175</a> · <a href="../graph/index.html#find=MobilityMatters.Survey.Rendezvous.TreeDistanceLower.lb_trees_size">graph</a></figcaption><pre><code><span class="cm">/-- **[Dessmark2006Deterministic] Theorem 2.3, the size term** (the first half of the generated
+row since 12 Nov 2026, defect queue item 17): every solver of `model_labelled_trees` takes at
+least `(m + 1)/2` rounds on the path of `m + 2` nodes with the agents at its ends. -/</span>
+<span class="kw">theorem</span> <span class="def">lb_trees_size</span> :
+    NeedsOmegaTimeT syncTrees (<span class="kw">fun</span> w =&gt; syncTrees.size w)</code></pre><details><summary>Read the proof</summary><pre><code>:= <span class="kw">by</span>
+  <span class="kw">intro</span> A hsol
+  <span class="kw">refine</span> ⟨<span class="num">2</span>, <span class="kw">by</span> <span class="kw">norm_num</span>, <span class="kw">fun</span> N =&gt; ?_⟩
+  <span class="kw">by_cases</span> hA : A.<span class="num">1</span>.program.agents = <span class="num">2</span>
+  · <span class="kw">set</span> w := pairPath N <span class="num">2</span> (Nat.le_succ <span class="num">1</span>) <span class="kw">with</span> hw
+    <span class="kw">have</span> hadm : syncTrees.admits A w := ⟨hA.symm, pairPath_ok N <span class="num">2</span> _⟩
+    <span class="kw">have</span> hsize : syncTrees.size w = N + <span class="num">2</span> := <span class="kw">rfl</span>
+    <span class="kw">have</span> hlab : syncTrees.minLabel w = <span class="num">1</span> := pairPath_minLabel N <span class="num">2</span> _
+    <span class="kw">have</span> hlog : Nat.log2 <span class="num">1</span> = <span class="num">0</span> := <span class="kw">by</span> <span class="kw">decide</span>
+    <span class="kw">refine</span> ⟨w, hadm, <span class="kw">trivial</span>, ?_, ?_⟩
+    · <span class="kw">show</span> N ≤ syncTrees.size w
+      <span class="kw">rw</span> [hsize]; <span class="kw">omega</span>
+    · <span class="kw">by_cases</span> hb : syncTrees.timeBounded A w
+      · <span class="kw">right</span>
+        <span class="kw">obtain</span> ⟨h, t, ht⟩ : ∃ h : A.<span class="num">1</span>.program.agents = w.team,
+            ∃ t, (partsOf Models.axes_labelled_trees Models.familyGoal).TimeBound Models.axes_labelled_trees A.<span class="num">1</span> w h t := hb
+        <span class="kw">have</span> hex : ∃ t, (partsOf Models.axes_labelled_trees Models.familyGoal).TimeBound Models.axes_labelled_trees A.<span class="num">1</span> w h t :=
+          ⟨t, ht⟩
+        <span class="cm">-- the synchronous run meets only after `(N+1)/2`</span>
+        <span class="kw">have</span> hkey : N + <span class="num">1</span> ≤ <span class="num">2</span> * leastTime ((partsOf Models.axes_labelled_trees Models.familyGoal).TimeBound Models.axes_labelled_trees A.<span class="num">1</span> w) := <span class="kw">by</span>
+          <span class="kw">set</span> e := syncExec N A.<span class="num">1</span>.program h <span class="kw">with</span> he
+          <span class="kw">have</span> hfs : IsFSync e.sched := <span class="kw">fun</span> _ =&gt; <span class="kw">rfl</span>
+          <span class="kw">obtain</span> ⟨r, hr, hmeet⟩ := leastTime_spec h hex e hfs <span class="kw">rfl</span>
+            ⟨<span class="kw">fun</span> _ _ =&gt; <span class="kw">rfl</span>, <span class="kw">fun</span> _ _ _ =&gt; <span class="kw">rfl</span>, <span class="kw">fun</span> hs =&gt; <span class="kw">absurd</span> hs (<span class="kw">by</span> <span class="kw">decide</span>),
+              <span class="kw">fun</span> hf =&gt; <span class="kw">absurd</span> hf (<span class="kw">by</span> <span class="kw">decide</span>)⟩
+          <span class="kw">rw</span> [execDelay_of_FSync e hfs, zero_add] <span class="kw">at</span> hr
+          <span class="kw">obtain</span> ⟨i, j, -, -, hij, hpos⟩ := hmeet
+          <span class="kw">have</span> hi := sync_close N A.<span class="num">1</span>.program h r i
+          <span class="kw">have</span> hj := sync_close N A.<span class="num">1</span>.program h r j
+          <span class="kw">have</span> h0 : ∀ l : Fin A.<span class="num">1</span>.program.agents, ((syncConf N A.<span class="num">1</span>.program h <span class="num">0</span> l).<span class="num">1</span>.<span class="num">1</span>).val =
+              <span class="kw">if</span> l.val = <span class="num">0</span> <span class="kw">then</span> <span class="num">0</span> <span class="kw">else</span> N + <span class="num">1</span> := <span class="kw">by</span>
+            <span class="kw">intro</span> l
+            <span class="kw">change</span> ((pairPath N <span class="num">2</span> (Nat.le_succ <span class="num">1</span>)).start (Fin.cast h l)).val = _
+            <span class="kw">have</span> hv : (Fin.cast h l).val = l.val := <span class="kw">rfl</span>
+            <span class="kw">show</span> (<span class="kw">if</span> (Fin.cast h l).val = <span class="num">0</span> <span class="kw">then</span> (<span class="num">0</span> : Fin (N + <span class="num">2</span>)) <span class="kw">else</span> ⟨N + <span class="num">1</span>, <span class="kw">by</span> <span class="kw">omega</span>⟩).val = _
+            <span class="kw">rw</span> [hv]
+            <span class="kw">split_ifs</span> &lt;;&gt; <span class="kw">rfl</span>
+          <span class="kw">have</span> hpos' : ((syncConf N A.<span class="num">1</span>.program h r i).<span class="num">1</span>.<span class="num">1</span>).val =
+              ((syncConf N A.<span class="num">1</span>.program h r j).<span class="num">1</span>.<span class="num">1</span>).val := <span class="kw">by</span>
+            <span class="kw">have</span> : (e.conf r i).<span class="num">1</span>.<span class="num">1</span> = (e.conf r j).<span class="num">1</span>.<span class="num">1</span> := hpos
+            <span class="kw">exact</span> congrArg Fin.val <span class="kw">this</span>
+          <span class="kw">rw</span> [h0] <span class="kw">at</span> hi
+          <span class="kw">rw</span> [h0] <span class="kw">at</span> hj
+          <span class="kw">have</span> hi2 : i.val &lt; <span class="num">2</span> := hA ▸ i.isLt
+          <span class="kw">have</span> hj2 : j.val &lt; <span class="num">2</span> := hA ▸ j.isLt
+          <span class="kw">have</span> hne : i.val ≠ j.val := <span class="kw">fun</span> hv =&gt; hij (Fin.ext hv)
+          <span class="kw">split_ifs</span> <span class="kw">at</span> hi hj &lt;;&gt; <span class="kw">omega</span>
+        <span class="kw">have</span> htime : syncTrees.time A w =
+            leastTime ((partsOf Models.axes_labelled_trees Models.familyGoal).TimeBound Models.axes_labelled_trees A.<span class="num">1</span> w) := <span class="kw">rfl</span>
+        <span class="kw">show</span> syncTrees.size w ≤ <span class="num">2</span> * syncTrees.time A w + <span class="num">2</span>
+        <span class="kw">rw</span> [hsize, htime]
+        <span class="kw">omega</span>
+      · <span class="kw">left</span>; <span class="kw">exact</span> hb
+  · <span class="kw">exfalso</span>
+    <span class="kw">have</span> hk : <span class="num">1</span> ≤ A.<span class="num">1</span>.program.agents := A.<span class="num">1</span>.program.hagents
+    <span class="kw">set</span> w := pairPath N A.<span class="num">1</span>.program.agents hk <span class="kw">with</span> hw
+    <span class="kw">have</span> hS := hsol w ⟨<span class="kw">rfl</span>, pairPath_ok N _ hk⟩ <span class="kw">trivial</span>
+    <span class="kw">have</span> h2 : w.team = <span class="num">2</span> := hS.<span class="num">2</span>.<span class="num">2</span>.<span class="num">2</span>.<span class="num">1</span> <span class="kw">rfl</span>
+    <span class="kw">exact</span> hA h2</code></pre></details></figure><p>This helper is stated for the simultaneous-start model; the generated delayed claim later transfers it using simultaneous starts as a permitted case. For the size term, start the agents at opposite ends of a long path. Each moves at most one edge per round. They cannot close the initial distance faster than two edges per round, regardless of their programs. Increasing the path length supplies arbitrarily large admitted instances.</p><p>This differs from the paper's Theorem 2.3 proof: its two joined stars give a linear bound even for adjacent starting agents. The path proof establishes the generated existential growth claim, but does not formalise that stronger adjacent-start assertion.</p><figure><figcaption><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeLabelLower.lean">MobilityMatters/Survey/Rendezvous/TreeLabelLower.lean</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeLabelLower.lean#L267">exists_same_code · line 267</a> · <a href="../graph/index.html#find=MobilityMatters.Survey.Rendezvous.TreeLabelLower.exists_same_code">graph</a></figcaption><pre><code><span class="cm">/-- **Two labels share a code** (pigeonhole): among the `2^{K+1}` labels of `[2^{K+1}, 2^{K+2})`
+and the `2^K` codes `Fin K → Fin 2`, there are distinct labels `a ≠ b` in that range with
+`code p K a = code p K b`. Used in `lb_trees_label` (and in `Rows/LabelledRemaining.lean`). -/</span>
+<span class="kw">theorem</span> <span class="def">exists_same_code</span> (p : GraphAgentProgram) (K : ℕ) :
+    ∃ a b : ℕ, <span class="num">2</span> ^ (K + <span class="num">1</span>) ≤ a ∧ a &lt; <span class="num">2</span> ^ (K + <span class="num">2</span>) ∧ <span class="num">2</span> ^ (K + <span class="num">1</span>) ≤ b ∧ b &lt; <span class="num">2</span> ^ (K + <span class="num">2</span>) ∧ a ≠ b ∧
+      code p K a = code p K b</code></pre><details><summary>Read the proof</summary><pre><code>:= <span class="kw">by</span>
+  <span class="kw">classical</span>
+  <span class="kw">set</span> S : Finset ℕ := Finset.Ico (<span class="num">2</span> ^ (K + <span class="num">1</span>)) (<span class="num">2</span> ^ (K + <span class="num">2</span>)) <span class="kw">with</span> hS
+  <span class="kw">have</span> hTc : (Finset.univ : Finset (Fin K → Fin <span class="num">2</span>)).card = <span class="num">2</span> ^ K := <span class="kw">by</span> <span class="kw">simp</span>
+  <span class="kw">have</span> hSc : S.card = <span class="num">2</span> ^ (K + <span class="num">1</span>) := <span class="kw">by</span>
+    <span class="kw">rw</span> [hS, Nat.card_Ico, pow_succ <span class="num">2</span> (K + <span class="num">1</span>)]; <span class="kw">omega</span>
+  <span class="kw">have</span> hlt : (Finset.univ : Finset (Fin K → Fin <span class="num">2</span>)).card &lt; S.card := <span class="kw">by</span>
+    <span class="kw">rw</span> [hTc, hSc]; <span class="kw">exact</span> Nat.pow_lt_pow_right (<span class="kw">by</span> <span class="kw">norm_num</span>) (<span class="kw">by</span> <span class="kw">omega</span>)
+  <span class="kw">obtain</span> ⟨a, ha, b, hb, hab, hcode⟩ := Finset.exists_ne_map_eq_of_card_lt_of_maps_to hlt
+    (<span class="kw">fun</span> ℓ _ =&gt; Finset.mem_univ (code p K ℓ))
+  <span class="kw">rw</span> [hS, Finset.mem_Ico] <span class="kw">at</span> ha hb
+  <span class="kw">exact</span> ⟨a, b, ha.<span class="num">1</span>, ha.<span class="num">2</span>, hb.<span class="num">1</span>, hb.<span class="num">2</span>, hab, hcode⟩</code></pre></details></figure><p>For the label term, use the two-node tree. Before seeing the other agent, an agent's behavior is determined by its label. There are more possible sufficiently long labels than parity histories of a fixed shorter length. A pigeonhole argument therefore finds two different labels with identical histories.</p><figure><figcaption><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeLabelLower.lean">MobilityMatters/Survey/Rendezvous/TreeLabelLower.lean</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeLabelLower.lean#L329">lb_trees_label · line 329</a> · <a href="../graph/index.html#find=MobilityMatters.Survey.Rendezvous.TreeLabelLower.lb_trees_label">graph</a></figcaption><pre><code><span class="cm">/-- **[Dessmark2006Deterministic] Theorem 2.3, the label term**: on the instances of at most two
+nodes every solver takes at least `⌊log₂ λ⌋ + 1 − 1` rounds. -/</span>
+<span class="kw">theorem</span> <span class="def">lb_trees_label</span> :
+    NeedsOmegaTimeT syncTrees
+      (<span class="kw">fun</span> w =&gt; Nat.log2 (syncTrees.minLabel w) + <span class="num">1</span>)
+      (<span class="kw">fun</span> w =&gt; syncTrees.size w ≤ <span class="num">2</span>)</code></pre><details><summary>Read the proof</summary><pre><code>:= <span class="kw">by</span>
+  <span class="kw">intro</span> A hsol
+  <span class="kw">refine</span> ⟨<span class="num">1</span>, <span class="kw">by</span> <span class="kw">norm_num</span>, <span class="kw">fun</span> K =&gt; ?_⟩
+  <span class="kw">by_cases</span> hA : A.<span class="num">1</span>.program.agents = <span class="num">2</span>
+  · <span class="kw">obtain</span> ⟨a, b, ha1, ha2, hb1, hb2, hab, hc⟩ := exists_same_code A.<span class="num">1</span>.program K
+    <span class="kw">have</span> hp : <span class="num">0</span> &lt; <span class="num">2</span> ^ (K + <span class="num">1</span>) := <span class="kw">by</span> <span class="kw">positivity</span>
+    <span class="kw">have</span> hadm : syncTrees.admits A (k2Inst a b) :=
+      ⟨hA.symm, k2Inst_ok a b (<span class="kw">by</span> <span class="kw">omega</span>) (<span class="kw">by</span> <span class="kw">omega</span>) hab⟩
+    <span class="kw">have</span> hml : syncTrees.minLabel (k2Inst a b) = min a b := k2Inst_minLabel a b
+    <span class="kw">have</span> hmin1 : <span class="num">2</span> ^ (K + <span class="num">1</span>) ≤ min a b := le_min ha1 hb1
+    <span class="kw">have</span> hmin2 : min a b &lt; <span class="num">2</span> ^ (K + <span class="num">2</span>) := lt_of_le_of_lt (min_le_left a b) ha2
+    <span class="kw">have</span> hlog1 : K + <span class="num">1</span> ≤ Nat.log2 (min a b) := (Nat.le_log2 (<span class="kw">by</span> <span class="kw">omega</span>)).<span class="num">2</span> hmin1
+    <span class="kw">have</span> hlog2 : Nat.log2 (min a b) &lt; K + <span class="num">2</span> := (Nat.log2_lt (<span class="kw">by</span> <span class="kw">omega</span>)).<span class="num">2</span> hmin2
+    <span class="kw">refine</span> ⟨k2Inst a b, hadm, (le_refl <span class="num">2</span> : (<span class="num">2</span> : ℕ) ≤ <span class="num">2</span>), ?_, ?_⟩
+    · <span class="kw">show</span> K ≤ Nat.log2 (syncTrees.minLabel (k2Inst a b)) + <span class="num">1</span>
+      <span class="kw">rw</span> [hml]; <span class="kw">omega</span>
+    · <span class="kw">by_cases</span> hb : syncTrees.timeBounded A (k2Inst a b)
+      · <span class="kw">right</span>
+        <span class="kw">obtain</span> ⟨h, t, ht⟩ : ∃ h : A.<span class="num">1</span>.program.agents = (k2Inst a b).team,
+            ∃ t, (partsOf Models.axes_labelled_trees Models.familyGoal).TimeBound Models.axes_labelled_trees A.<span class="num">1</span> (k2Inst a b) h t := hb
+        <span class="kw">have</span> hex : ∃ t, (partsOf Models.axes_labelled_trees Models.familyGoal).TimeBound Models.axes_labelled_trees A.<span class="num">1</span> (k2Inst a b) h t :=
+          ⟨t, ht⟩
+        <span class="kw">have</span> hkey : K + <span class="num">1</span> ≤ leastTime ((partsOf Models.axes_labelled_trees Models.familyGoal).TimeBound
+            Models.axes_labelled_trees A.<span class="num">1</span> (k2Inst a b)) := <span class="kw">by</span>
+          <span class="kw">let</span> e : Common.RelaxedExecution (graphAgentSystem (k2Inst a b) A.<span class="num">1</span>.program)
+              (A.<span class="num">1</span>.program.toAlgorithm (k2Inst a b)) :=
+            { conf := syncConf a b A.<span class="num">1</span>.program h
+              sched := <span class="kw">fun</span> _ =&gt; Set.univ
+              adv := <span class="kw">fun</span> _ =&gt; env0 a b A.<span class="num">1</span>.program }
+          <span class="kw">have</span> hfs : IsFSync e.sched := <span class="kw">fun</span> _ =&gt; <span class="kw">rfl</span>
+          <span class="kw">obtain</span> ⟨r, hr, hmeet⟩ := leastTime_spec h hex e hfs <span class="kw">rfl</span>
+            ⟨<span class="kw">fun</span> _ _ =&gt; <span class="kw">rfl</span>, <span class="kw">fun</span> _ _ _ =&gt; <span class="kw">rfl</span>, <span class="kw">fun</span> hs =&gt; <span class="kw">absurd</span> hs (<span class="kw">by</span> <span class="kw">decide</span>),
+              <span class="kw">fun</span> hf =&gt; <span class="kw">absurd</span> hf (<span class="kw">by</span> <span class="kw">decide</span>)⟩
+          <span class="kw">rw</span> [execDelay_of_FSync e hfs, zero_add] <span class="kw">at</span> hr
+          <span class="kw">obtain</span> ⟨i, j, -, -, hij, hpos⟩ := hmeet
+          <span class="kw">by_contra</span> hlt
+          <span class="kw">exact</span> apart K a b A.<span class="num">1</span>.program h hc r (<span class="kw">by</span> <span class="kw">omega</span>) i j hij hpos
+        <span class="kw">have</span> htime : syncTrees.time A (k2Inst a b) =
+            leastTime ((partsOf Models.axes_labelled_trees Models.familyGoal).TimeBound Models.axes_labelled_trees A.<span class="num">1</span> (k2Inst a b)) := <span class="kw">rfl</span>
+        <span class="kw">show</span> Nat.log2 (syncTrees.minLabel (k2Inst a b)) + <span class="num">1</span> ≤
+          <span class="num">1</span> * syncTrees.time A (k2Inst a b) + <span class="num">1</span>
+        <span class="kw">rw</span> [hml, htime]
+        <span class="kw">omega</span>
+      · <span class="kw">left</span>; <span class="kw">exact</span> hb
+  · <span class="kw">exfalso</span>
+    <span class="kw">have</span> hk : <span class="num">1</span> ≤ A.<span class="num">1</span>.program.agents := A.<span class="num">1</span>.program.hagents
+    <span class="kw">set</span> w := pairPath <span class="num">0</span> A.<span class="num">1</span>.program.agents hk <span class="kw">with</span> hw
+    <span class="kw">have</span> hS := hsol w ⟨<span class="kw">rfl</span>, pairPath_ok <span class="num">0</span> _ hk⟩ (le_refl <span class="num">2</span> : (<span class="num">0</span> + <span class="num">2</span> : ℕ) ≤ <span class="num">2</span>)
+    <span class="kw">have</span> h2 : w.team = <span class="num">2</span> := hS.<span class="num">2</span>.<span class="num">2</span>.<span class="num">2</span>.<span class="num">1</span> <span class="kw">rfl</span>
+    <span class="kw">exact</span> hA h2</code></pre></details></figure><p>Put those agents on opposite ends and start them together. Identical move/stay parity keeps them apart through the chosen prefix. The instances have only two nodes, so this lower bound cannot be explained by a large n; it isolates the dependence on the smaller label. Simultaneous startup is a permitted choice within the model that allows arbitrary delays.</p><section id="returning-to-the-survey-statement"><header><h2>Returning to the survey statement</h2></header><div class="prose"></div></section><figure><figcaption><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeUpper.lean">MobilityMatters/Survey/Rendezvous/TreeUpper.lean</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Rendezvous/TreeUpper.lean#L2134">obligation_optimal_time_labelled_trees · line 2134</a> · <a href="../graph/index.html#find=MobilityMatters.Survey.Rendezvous.TreeUpper.obligation_optimal_time_labelled_trees">graph</a></figcaption><pre><code><span class="cm">/-- **Row 25**: `Θ(n + log λ)` — the upper half above, the lower half row 24
+(`TreeLabelLower`, carried to the model with a delay). -/</span>
+<span class="kw">theorem</span> <span class="def">obligation_optimal_time_labelled_trees</span> :
+    <span class="def">Claims.rendezvous.obligation_optimal_time_labelled_trees</span>
+      model_labelled_trees model_labelled_trees_assumptions</code></pre><details><summary>Read the proof</summary><pre><code>:=
+  ⟨upper, TreeLabelLower.lb_Dessmark2006Deterministic_labelled_trees_0⟩</code></pre></details></figure><p>The proof is a pair of already established facts: the upper claim and the two-term lower claim. For each solver and each threshold N, the size clause supplies an admitted instance with n ≥ N; separately, for each solver on instances of at most two nodes and each N, the label clause supplies such an instance with ⌊log₂ λ⌋ + 1 ≥ N. Each clause has its own positive constant c and says either time is unbounded on its witness or the corresponding size or label measure is at most c · time + c. These are two growth clauses, not a demand that one instance witness both. In Lean, <code>⟨..., ...⟩</code> constructs that conjunction. The compact proof is meaningful because the work is carried by the named dependencies above.</p><p>The final scope is the generated labelled-tree model with delayed startup. It includes no claim of memory optimality, no extension to arbitrary cyclic graphs, and no new proof of the source's adjacent-start size lower bound. See the [existing result page](../results/rendezvous-labelled-trees.html) for the full dependency presentation, and the hub board (private) for ongoing contributions.</p></div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="../results/index.html">Results</a></li><li><a href="../open-problems.html">Open Problems</a></li><li><a href="../reports.html">Reports</a></li><li><a href="../status.html#results">Where the work stands</a></li><li><a href="../progress.html">Progress</a></li><li><a href="../false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="../lean.html">Formalisations</a></li><li><a href="../lean-intro.html">Lean intro</a></li><li><a href="../verification.html">Verification</a></li><li><a href="../library.html">Library</a></li><li><a href="../graph/index.html">Dependency graph</a></li><li><a href="../statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="../assumptions/index.html">Assumptions</a></li><li><a href="../examples/index.html">Worked examples</a></li><li><a href="../status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="../cite.html">How to cite</a></li><li><a href="../acknowledgements.html">Acknowledgements</a></li><li><a href="../cite.html#licence">Licence</a></li><li><a href="../changes.html">What changed</a></li><li><a href="../search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="../cite.html">How to cite</a></span>
+    <span>Built 2026-12-31</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referee report: proof/crash-terminating-f2.md (CAT3, five robots, three colours, two crashes) · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="report-crash-terminating-f2.html">Crash-tolerant terminating ring exploration with two crashes: five robots and three colours</a><span aria-hidden="true">›</span><span>Referee report</span></nav>
+<header class="rep-head">
+<h1>Referee report: <code>proof/crash-terminating-f2.md</code> (CAT3, five robots, three colours, two crashes)</h1>
+<p class="ref-callout"><span class="ref-k">Referee report on</span><a href="report-crash-terminating-f2.html">Crash-tolerant terminating ring exploration with two crashes: five robots and three colours</a><span class="badge proved">Solved (computer-assisted)</span></p>
+<div class="row"><span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/crash-terminating-f2-review.md">source</a></span></div>
+<details class="contents" open><summary>Contents <span class="n">9 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#0-verdict">0. Verdict</a><a href="#1-the-model">1. The model</a><a href="#2-independent-exhaustive-check-refring-c">2. Independent exhaustive check (<code>refring.c</code>)</a><a href="#3-the-441-wander-cases-an-argument-for-all-n">3. The 441 wander cases: an argument for all $n$</a><a href="#4-theorem-c-and-the-split-2-3-3-1">4. Theorem C and the split 2 + 3 (§3.1)</a><a href="#5-the-reduction-for-every-f-4-6">5. The reduction for every $f$ (§4.6)</a><a href="#6-literature">6. Literature</a><a href="#7-errors-and-gaps">7. Errors and gaps</a><a href="#8-what-remains-open">8. What remains open</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Referee: independent agent, 22 October 2026. Scripts: <code>search/crash-f2/review/</code> (<code>refring.c</code>, <code>refline.py</code>, <code>table_equiv.py</code>, <code>collect_meetings.py</code>, <code>meet_escape.py</code>, <code>lap_check.py</code>, <code>wander_trace.py</code>, <code>strict_example.py</code>; logs <code>f2_ring*.log</code>, <code>allsizes_out.txt</code>). Total CPU used: about 2 minutes, on one core.</p><section id="0-verdict"><header><h2>0. Verdict</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>Claim</th><th>Verdict</th><th>Confidence</th></tr></thead><tbody><tr><td><b>CAT3 works for $6\le n\le 42$</b>: from <code>2 0 \| 0 2 1</code>, every schedule of at most 2 crashes (any round, phase a or b) ends with no correct robot enabled and every node visited.</td><td><b>Correct.</b> My own simulator, written from the report's table (§4.1) and not from <code>rules.py</code>/<code>ring.py</code>, confirms it, and <b>extends it to every $6\le n\le 140$.</b> My state counts and strict-reading counts equal those of <code>ring_f2.log</code> for every $n\le 42$.</td><td>high (≈99% for the checked range)</td></tr><tr><td><b>$n=5$ fails with two crashes, passes with one; $F=0$ strictly terminates.</b></td><td><b>Correct.</b> $n=5$, $F=2$: a cycle (two crashes in round 1, then the two survivors circle forever). $F=1$ passes for $5\le n\le 63$; $F=0$ ends with no robot enabled for $5\le n\le 63$.</td><td>high</td></tr><tr><td><b>No symmetric moving view; no rule conflict.</b></td><td><b>Correct.</b> Only rule 21 has a symmetric guard, and it does not move. My simulator branches on every symmetric moving view and counts conflicting matches: 0 and 0 for every $n$. <code>rules.py</code> and the report's table agree on every view with at most 5 robots (<code>table_equiv.py</code>).</td><td>certain</td></tr><tr><td><b>All $n\ge 6$: "not proved", ≈80%.</b></td><td><b>Too pessimistic. The gap can be closed.</b> All 441 wander cases have one simple shape (§3 below). A short second-level check (<code>lap_check.py</code>) shows that each of them terminates on every large ring. Together with the parts of <code>allsizes.py</code> that pass, which I read and found sound (§3.3), this gives a computer-assisted proof for every $n\ge 22$. With the exhaustive checks for $6\le n\le 140$, CAT3 is correct for <b>every $n\ge 6$</b>.</td><td>≈93% (the start, independent and liveness phases were run only with the authors' code, though on a rule table proved equal to mine)</td></tr><tr><td><b>Description of the 441 wander cases</b> (§5.2: "an intact A pair (or A's surviving 0) arrives at a frozen B remnant").</td><td><b>Partly inaccurate</b> (E1).</td><td>–</td></tr><tr><td><b>Consequence $c_T(2)=3$.</b></td><td><b>Correct</b>, given the row above and Theorem C.</td><td>≈93%</td></tr><tr><td><b>Strict reading fails.</b></td><td><b>Correct.</b> A short example is in §2.3.</td><td>certain</td></tr><tr><td><b>§3.1, the use of Theorem C (split 2 + 3).</b></td><td><b>Correct as a design heuristic</b>, with an overstatement (E3).</td><td>high</td></tr><tr><td><b>§4.6, the reduction for every $f$.</b></td><td><b>Logically correct, but almost empty.</b> All the difficulty is in "the meetings terminate". It also misses that $f=3$ needs only teams of size 3 (E4).</td><td>high</td></tr><tr><td><b>Running time</b> (not claimed in the report)</td><td>The worst case is exactly $4n-14$ rounds for every $6\le n\le 140$.</td><td>measured</td></tr><tr><td><b>Literature</b></td><td>I agree: no published answer.</td><td>≈85%</td></tr></tbody></table></div><p>The main claim stands, and it is stronger than the report says. The errors are editorial or descriptive (E1–E6).</p></div></section><section id="1-the-model"><header><h2>1. The model</h2></header><div class="prose"><p>The report follows <code>crash-terminating-f1-two-colours.md</code> §1 and its referee report. - The guard convention is exact own-node multiset, matched in either orientation. - There are two crash phases: before Look, and between Compute and Move (new colour, no move). - Crashed robots look like correct ones. - Termination means no correct robot is enabled.</p><p>I used exactly this model. The start check of §4.1 is right. In round 0 both middle 0s match rule 13 (reversed for A's follower) and move towards their 2; the A leader uses rule 9, the B mid rule 7, the B front rule 8. The configuration in round 1 is P0 for B and a pair for A.</p></div></section><section id="2-independent-exhaustive-check-refring-c"><header><h2>2. Independent exhaustive check (<code>refring.c</code>)</h2></header><div class="prose"><p>The simulator is written in C from the report's table. - It enumerates every subset of correct robots within the budget at every round, in phase a or b. A phase-b crash of a disabled robot is the same as phase a. - It also enumerates every direction for a symmetric moving view (none occurs). - It uses grey/black DFS cycle detection, with memoisation on (positions, colours, crashed set, budget, visited set). - It checks that the visited set is always one arc of the ring (it is), which allows a compact key, so $n$ up to 255 is possible.</p><h3>2.1 Results</h3><div class="table-wrap"><table><thead><tr><th>$F$</th><th>$n$</th><th>result</th></tr></thead><tbody><tr><td>0</td><td>5–63</td><td>pass; no robot enabled at the end</td></tr><tr><td>1</td><td>5–63</td><td>pass</td></tr><tr><td>2</td><td>5</td><td><b>fail</b> (cycle), as the report says</td></tr><tr><td>2</td><td>6–140</td><td><b>pass</b> (e.g. $n=140$: 7 469 220 states, 1504 terminal states with a crashed robot enabled)</td></tr></tbody></table></div><ul><li>For $n\le 42$, my numbers of states and of strict-reading-bad terminals are <b>identical</b> to <code>ring_f2.log</code> (e.g. $n=42$: 206 209 and 420).</li><li>The longest run until termination is $4n-14$ rounds for every $6\le n\le 140$.</li><li>Running time: 3 s for $n\le 63$, 18 s for $64\le n\le 100$, about 60 s for $101\le n\le 140$.</li></ul><h3>2.2 The checker detects failures</h3><p>Deleting <b>any one</b> of the 30 rules makes $F=2$ fail already at $n\in\{6,7,8\}$. All 30 rules are necessary. - The report says that deleting rule 28 makes $F=2$ fail "for $n=10$ and $n=14$". That is true, but it fails for every $6\le n\le 20$ (E5, cosmetic).</p><h3>2.3 The strict reading</h3><p><code>strict_example.py</code> on $n=10$ gives a counterexample: - the fault-free run reaches <code>b0,m1 | f2 | L2 | F0</code> (round 4); - in round 5 the B back is crashed before Look; - at the end, <code>b1* | m2,f2 | L2,F0</code>: no correct robot is enabled and every node is visited; - but the crashed <code>b1</code> has view $(\varnothing,(1),\{2,2\})$, which matches rule 20.</p><p>So CAT3 is not a solution under the literal Def. 2 of [Ooshita2022Ring], as the report says.</p></div></section><section id="3-the-441-wander-cases-an-argument-for-all-n"><header><h2>3. The 441 wander cases: an argument for all $n$</h2></header><div class="prose"><h3>3.1 What the wander cases really are</h3><p>I collected the 4678 meeting configurations that <code>allsizes.py</code> enumerates (<code>collect_meetings.py</code>) and explored each of them with <b>my own</b> stepper (<code>meet_escape.py</code>, <code>refline.py</code>). The window is $[-4, D_E+4]$, and all crash schedules within the remaining budget are explored. - <b>Same split as the authors:</b> 4237 configurations stop inside the window; 441 have a run in which a correct robot leaves it ("escape"). There are no cycles and no unvisited gaps. - <b>Every one of the 885 escape states has the same shape:</b> - the escaping robots are an intact (follower 0, leader 2) pair, adjacent, moving outward on <b>A's side</b> (back along A's trail) with rules 6 and 9; - every other robot is disabled, and at distance $\ge2$ from the pair; - <b>all five robots are in the window</b>: no robot was dropped earlier, so the rest of the ring is empty; - the far gap is already visited; - the remaining budget is 0 (833 states, one other correct robot) or 1 (52 states, two other correct robots). - <b>Example</b> (<code>wander_trace.py</code>). - Start: B intact in P0 and A intact at distance 2, <code>b0,m1 | f2 | . | L2 | F0</code>. - B's back and mid crash in two consecutive rounds. - B's front, now 0, faces the A pair, which has collapsed into a tower {2,0}: <code>f0 | L2,F0</code>. - This is the s1/s7 pattern, so rule 11 makes the 2 step out <i>away</i> from the front as a leader. - The A pair walks back over its own trail, and B's front freezes as a lone 2.</p><p><b>(E1)</b> The report's description is only partly right. - The "tower that mimics s1/s12" mechanism is right. - But the B remnant is often produced by crashes <i>during the meeting</i>, with both teams intact when they come within distance 3. - The wanderer is always a full pair, never "A's surviving 0". - Some cases keep one crash in the budget.</p><h3>3.2 The lap</h3><p>On a ring, the escaping pair moves through empty nodes that are all visited. - Nobody else is enabled, and no rule changes the pair's colours. So the pair translates rigidly (period 1) all round the ring and comes back to the <b>other side</b> of the window. - A crash of a pair robot during the lap freezes the survivor far from everybody: - the follower moves onto its crashed leader, and the view $(\varnothing,(0)\{2\},\varnothing)$ matches no rule; - or the leader takes one step and is a lone 2, which matches no rule. Either way exploration is complete. - A crash of a disabled robot is invisible, so it can be deferred to the arrival.</p><p>The run therefore reaches, independently of $n$, the <b>arrival configuration</b>: the static window robots unchanged, and the pair with its leader 3 nodes before the nearest static robot on the other side, moving towards it.</p><p><code>lap_check.py</code> checks that in all 885 escape states the shape is exactly as described in §3.1. - It builds the 23 distinct arrival configurations. - It explores each one, on the line, under every crash schedule within the remaining budget.</p><p><b>Result:</b> all 23 arrival configurations stop (no correct robot enabled) <b>without a second escape</b>. So after at most one lap, every wander case terminates, for every $n$ large enough for the lap to exist (about $n\ge 25$; smaller $n$ are covered by §2).</p><h3>3.3 Soundness of the rest of <code>allsizes.py</code></h3><p>I read <code>allsizes.py</code> and found its decomposition sound.</p><ol><li><b>Start phase.</b> Rounds 0–5 are run jointly on the line. The backstops then guarantee that every live robot is at distance $\ge2$ from every robot of the other team across the near arc. They are re-checked at every step of the independent phase.</li><li><b>Independent phase.</b><ul><li>Only crashed robots are dropped: live robots must stay $\ge E-R+3$, and dropping a live robot aborts.</li><li>Underestimating the extent at time 6 is conservative.</li></ul></li><li><b>Liveness.</b> A schedule has finitely many crashes. After the last one, the team's fate is the crash-free fate of a reachable state, so "both teams non-moving within the budget" is the right test.</li><li><b>Meeting.</b><ul><li>The two fronts approach by at most 2 per round, so the first distance $\le3$ is 2 or 3.</li><li>Pairs of team states are combined without synchronising time, which over-approximates.</li><li>The gap between the two extents is treated as unvisited, which is conservative.</li><li>Dropped robots lie behind a team's own window, so they can be reached only through a wander, which is caught.</li></ul></li></ol><p>Combined with §3.2, this gives a machine-assisted proof for every $n\ge 22$. - The rule tables are identical (<code>table_equiv.py</code>: 0 differences over all 2145 views with at most 5 robots). - The meeting phase was re-run with my own stepper and gives the same 4237/441 split. - The remaining reliance on the authors' code is phases 1–3 of <code>allsizes.py</code>; I read them but did not re-implement them. - Hence ≈93% rather than ≈99%. The report should replace "Not proved, ≈80%" with this argument, after its own check.</p></div></section><section id="4-theorem-c-and-the-split-2-3-3-1"><header><h2>4. Theorem C and the split 2 + 3 (§3.1)</h2></header><div class="prose"><ul><li><b>Lower bound.</b> With $\kappa=2$, $2\kappa+1=5\le f+3=5$, so $c_T(2)\ge3$. This is correctly quoted.</li><li><b>The heuristic.</b> The proof of Theorem C (Steps 3–6) works at <b>any</b> time $t$ of the fault-free line execution with a gap of at least 12, on rings with $n\ge N(t)$. It does not need the first such time. So in the fault-free execution, every such gap must have pairwise distinct colours on each side. With 5 robots and 3 colours, the split is $2+3$ and there is at most one long gap.</li><li><b>CAT3 respects this.</b> A has colours {0,2}, and each of B's phases P0, P1, P2 uses all three colours.</li><li><b>(E3)</b> The report says "at every late time" and "in either phase". Theorem C covers only fault-free prefixes, crashes at a single instant, and phase a.<ul><li>Tolerating a single crash at any time and in either phase is required by the problem itself, not by Theorem C.</li><li>Item 2 (the lone survivor is confined by Lemma C) is a motivation, not a consequence: Lemma C assumes that nobody comes near.</li></ul></li></ul><p>This does not affect the result, since §3 is only design motivation.</p><p>The gait enumeration (<code>gaits.py</code>, "only the caterpillar") and the mirror filter (<code>mirror.py</code>) are design aids under ad hoc criteria (the "contact" condition). They are not used for correctness and should not be read as theorems. Both run as described.</p></div></section><section id="5-the-reduction-for-every-f-4-6"><header><h2>5. The reduction for every $f$ (§4.6)</h2></header><div class="prose"><ul><li><b>The counting is right.</b> If both teams kept at most one survivor, then $x+y\ge a+b-2=f+1$.</li><li><b>The bound is right.</b> Theorem C, by the argument of §4 above, forces $a,b\le\kappa$, hence $\kappa\ge\lceil (f+3)/2\rceil=\lfloor (f+2)/2\rfloor+1$.</li><li><b>But the statement is close to a tautology.</b> "Suppose also that the meetings terminate" contains essentially all the difficulty. For $f=2$ that is where the 441 hard cases were.</li><li><b>(E4) A missed observation.</b> For $f=3$ the lower bound is 3 and $a=b=3$. Each team needs to tolerate only $s-2=1$ crash, and the <b>caterpillar of CAT3 is exactly such a team</b>. So "only $f\le2$ is instantiated / need $s\ge4$" undersells it:<ul><li>the first open case of the conjecture is $f=3$ with two caterpillars (six robots, three colours);</li><li>it needs only new meeting rules (caterpillar against caterpillar, and against degraded remnants), not a new team.</li><li>The first case that needs a new team ($s=4$, 4 colours, tolerating 2 crashes) is $f=4$ or $f=5$.</li></ul></li></ul><p>The conjecture $c_T(f)=\lfloor (f+2)/2\rfloor+1$ remains unsupported beyond $f=2$.</p></div></section><section id="6-literature"><header><h2>6. Literature</h2></header><div class="prose"><p>I ran one quick search on 22 October 2026 ("terminating ring exploration luminous robots crash faults number of colors Ooshita 2025 2026"). It returned only [arXiv 1805.03965](https://arxiv.org/pdf/1805.03965) / [HAL 02076489](https://hal.sorbonne-universite.fr/hal-02076489), [OPODIS 2024](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.OPODIS.2024.12) and a Kyutech repository record ([kyutech 2001680](https://kyutech.repo.nii.ac.jp/records/2001680)), which I did not open. Nothing on crash-tolerant <i>terminating</i> exploration turned up. I agree with the report's verdict: novel, ≈85%. I did not access DBLP, Semantic Scholar or Google Scholar.</p></div></section><section id="7-errors-and-gaps"><header><h2>7. Errors and gaps</h2></header><div class="prose"><ul><li><b>E1</b> (§5.2, descriptive). The wander cases are not only "an intact A pair (or A's surviving<ol start="0"><li>arriving at a frozen B remnant". The B remnant is often created by crashes during the meeting itself; the wanderer is always a full (0,2) pair; 52 escape states keep one crash in the budget. See §3.1.</li></ol></li><li><b>E2</b> (§0, §5.2, §7 item 1: status). "All $n\ge6$: not proved, ≈80%" can be upgraded. The lap argument of §3.2 closes the 441 cases, and exhaustive checks now cover $6\le n\le140$.</li><li><b>E3</b> (§3.1). The heuristic is stated more strongly than Theorem C gives (see §4).</li><li><b>E4</b> (§4.6). $f=3$ needs only teams of size 3, and the caterpillar is one. The open frontier is the meeting rules, not the teams.</li><li><b>E5</b> (cosmetic).<ul><li>The rule-28 deletion test fails for every $6\le n\le20$, not only for $n=10$ and $n=14$.</li><li>§4.3 is headed "twelve first-abnormal configurations" but lists eleven (there is no s10).</li><li>§6 cites "(§5.2)" for the verified range, which is §5.1.</li></ul></li><li><b>E6</b> (process). The report says the session used 11–12 CPU-minutes, over the 10-minute guideline of <code>AGENTS.md</code>.</li></ul></div></section><section id="8-what-remains-open"><header><h2>8. What remains open</h2></header><div class="prose"><ol><li>An independent re-implementation of phases 1–3 of <code>allsizes.py</code>, which would raise the all-$n$ claim to near certainty.</li><li>A strict-termination variant with 3 colours.</li><li>$f=3$ with two caterpillars (6 robots, 3 colours), and $f\ge4$.</li></ol></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="report-crash-terminating-f2.html">← the report</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/crash-terminating-f2-review.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

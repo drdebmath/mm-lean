@@ -1,0 +1,39 @@
+# outputs of the runs cited in proof/grid-async-three-impossible.md (22 Oct 2026)
+## ./wallgame 14 1
+D 14 walls valid states 29862075
+phase 1 (7 sweeps): controller forces spread > D from 73728 states
+lost states by isolation: 13:2592 14:6048 15:4896 16:4896 17:4896 18:4896 19:4896 20:4896 21:4896 22:4896 23:4896 24:4896 25:4896 26:6048 27:4320 28:864
+all states by isolation: 0:75 1:3600 2:19800 3:64800 4:147600 5:288000 6:491400 7:781200 8:1152900 9:1595700 10:2051100 11:2492100 12:2855700 13:3118500 14:3213900 15:2961000 16:2438100 17:1917000 18:1421100 19:999000 20:681300 21:462600 22:308700 23:194400 24:112500 25:57600 26:24300 27:7200 28:900
+lost by context (rc,cc): 00:2196 01:5706 02:5706 10:5706 11:12177 12:12177 20:5706 21:12177 22:12177
+phase 2 (7 sweeps): non-aligned safe plane states 1188576; controller forces drift > 1 from 0
+## ./wallgame 9 2
+D 9 walls valid states 5508075
+phase 1 (7 sweeps): controller forces spread > D from 49248 states
+lost states by isolation: 8:2592 9:6048 10:4896 11:4896 12:4896 13:4896 14:4896 15:4896 16:6048 17:4320 18:864
+all states by isolation: 0:75 1:3600 2:19800 3:64800 4:147600 5:287100 6:468900 7:665100 8:819900 9:902700 10:792900 11:570600 12:359100 13:203400 14:112500 15:57600 16:24300 17:7200 18:900
+lost by context (rc,cc): 00:1476 01:3816 02:3816 10:3816 11:8127 12:8127 20:3816 21:8127 22:8127
+phase 2 (7 sweeps): non-aligned safe plane states 217296; controller forces drift > 2 from 0
+## ./wallgame 5 2
+D 5 walls valid states 621075
+phase 1 (7 sweeps): controller forces spread > D from 29664 states
+lost states by isolation: 4:2592 5:6048 6:4896 7:4896 8:6048 9:4320 10:864
+all states by isolation: 0:75 1:3600 2:19800 3:63900 4:125100 5:171900 6:137700 7:66600 8:24300 9:7200 10:900
+lost by context (rc,cc): 00:900 01:2304 02:2304 10:2304 11:4887 12:4887 20:2304 21:4887 22:4887
+phase 2 (7 sweeps): non-aligned safe plane states 23472; controller forces drift > 2 from 0
+## ./confine2 4 9
+rho 4 M 9 instances 5277 lost 0 (max home distance among lost: -1)
+## ./confine2 2 6 (radius 2 fails near corners)
+rho 2 M 6 instances 1295 lost 119 (max home distance among lost: 3)
+## python confine2.py 2 lone
+rho 2 M 6 lone instances 25 lost 0
+## python confine2.py 1 lone
+rho 1 M 4 lone instances 16 lost 5
+## ./wallgame 14 1 robust (phase 2: every wall realisation of an outcome must be safe)
+phase 2 (7 sweeps): non-aligned safe plane states 1188576; controller forces drift > 1 from 0
+## ./confine2 4 9 16 (homes hA in [0,16]^2: every pair near one corner/wall, up to symmetry)
+rho 4 M 9 instances 42949 lost 0 (max home distance among lost: -1)
+## strict phase 2 (anchor checked before the aligned test), robust
+## ./wallgame 9 1 robust
+phase 2 (7 sweeps): non-aligned safe plane states 217296; controller forces drift > 1 from 0
+## ./wallgame 14 1 robust
+phase 2 (7 sweeps): non-aligned safe plane states 1188576; controller forces drift > 1 from 0

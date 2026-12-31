@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evacuation: the remaining STATED rows, proof lane (11 Nov 2026) · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-evacuation">Evacuation</a><span aria-hidden="true">›</span><span>Evacuation: the remaining STATED rows, proof lane (11 Nov 2026)</span></nav>
+<header class="rep-head">
+<h1>Evacuation: the remaining STATED rows, proof lane (11 Nov 2026)</h1>
+<div class="row">
+<span class="badge ">Progress log</span>
+<span class="muted rep-links">survey: <a href="https://debasishpattanayak.com/mobility-matters/#/problem/evacuation">evacuation</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/evacuation-remaining-rows.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">4 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#inventory-11-nov-2026">Inventory (11 Nov 2026)</a><a href="#ranking-by-effort-sources-read-with-pdftotext">Ranking by effort (sources read with <code>pdftotext</code>)</a><a href="#status">Status</a><a href="#where-it-stands-end-of-session-11-nov-2026">Where it stands (end of session, 11 Nov 2026)</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Progress log (a session can be cut off; updated as the work goes).</p><section id="inventory-11-nov-2026"><header><h2>Inventory (11 Nov 2026)</h2></header><div class="prose"><p><code>site/build_progress.family_rows("evacuation")</code> over the four trackers (later tables override): 51 proved, 13 restricted, 26 vacuous, <b>38 STATED</b>.  All 38 are real statements (none is a <code>True</code> placeholder).  Row numbers are those of <code>verify/survey/evacuation-tracker.md</code> (or <code>evacuation-disk.md</code> for the <code>disk-two-f2f</code> rows, which have no tracker row).</p></div></section><section id="ranking-by-effort-sources-read-with-pdftotext"><header><h2>Ranking by effort (sources read with <code>pdftotext</code>)</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>rank</th><th>rows</th><th>statement</th><th>route</th><th>effort</th></tr></thead><tbody><tr><td>1</td><td>73a <code>lb_Czyzowicz2017Faulty_disk_three_crash_0</code></td><td><code>RNeeds (1 + 4π/3)</code></td><td><code>DiskFaultLower.fault_lower</code> (Georgiou Thm 1 at <code>f = 1</code>, <code>k = 3</code>) — only <code>fInst_wf</code> is written for <code>robots = any</code>; re-prove it for <code>robots = three</code>. Solver: <code>Tour</code> (three robots).</td><td>low</td></tr><tr><td>2</td><td>86 <code>Georgiou2023WeightedLine_line_priority_wireless_0</code></td><td><code>RClaim … atMost (1 + √2)</code></td><td>[Georgiou2023WeightedLine] Thm 6.1 (wireless = Thm 3.2 at <code>w → ∞</code>): servant <code>t</code>, queen <code>-(√2-1)t</code>; servant finds at <code>x</code>: queen arrives <code>(2 + √2 - 1)x = (1+√2)x</code>; queen finds at <code>x/(√2-1) = (1+√2)x</code>. Exact.</td><td>low (new line-plan tools)</td></tr><tr><td>3</td><td>87 <code>Georgiou2023WeightedLine_line_priority_f2f_0</code></td><td><code>RClaim … atMost (2 + √5)</code></td><td>Thm 6.2: queen <code>-(√5-2)t</code>, servant <code>t</code>; servant finds at <code>x</code>, turns, meets the queen at <code>M = 2x/(1-r)</code>, queen goes: <code>x + 2(1+r)x/(1-r) = (2+√5)x</code>; queen finds at <code>(2+√5)x</code>. Exact.</td><td>low</td></tr><tr><td>4</td><td><code>Czyzowicz2021GroupEvacuation_line_sr_0</code></td><td><code>RClaim … atMost (3 + 2√2)</code></td><td>[Czyzowicz2021GroupEvacuation] Thm 1: receiver <code>-t</code>, sender <code>(√2-1)t</code>; sender finds: transmits; receiver finds: chases the sender (meets at <code>(2+√2)x</code>), both go: <code>(3+2√2)x</code>. Exact.</td><td>low</td></tr><tr><td>5</td><td>30 <code>Georgiou2023WeightedLine_line_weighted_f2f_0</code></td><td><code>Claim … finite</code></td><td>both robots on the doubling path, stopped at a hit time (<code>T = 9</code>). WEAKENED (generated time unconstrained).</td><td>low</td></tr><tr><td>6</td><td>97 <code>lb_…_line_weighted_wireless_0</code>, 99 <code>lb_…_line_weighted_f2f_0</code></td><td><code>RNeedsAt</code> per weight <code>1 + √(2w/(1+w))</code></td><td>[Georgiou2023WeightedLine] Thm 3.6, reorganised (see below). Solver: the stopped doubling path (both models).</td><td>medium</td></tr><tr><td>7</td><td>29 <code>Georgiou2023WeightedLine_line_weighted_wireless_0</code>, 98 <code>optimal_time_line_weighted_wireless</code></td><td><code>RClaimAt … (1 + √(2w/(1+w)))</code></td><td><b>defective</b>: the cost of an algorithm is the constant <code>alg.T</code>, the bound depends on the weight; one algorithm must have <code>T ≤ f(1) = 2</code> and solve the weight-2 instances, which needs <code>T ≥ f(2) &gt; 2</code> (row 97's argument). Give the machine-checked negation and the fix.</td><td>low after 6</td></tr><tr><td>—</td><td>61 <code>Czyzowicz2017Faulty_disk_three_byzantine_0</code> (<code>1+4π/3+√3</code>), 73 three-crash upper <code>6.310</code>, 74 three-byzantine lower <code>5.947</code></td><td></td><td>[Czyzowicz2017Faulty] algorithms/adversaries; numeric</td><td>high</td></tr><tr><td>—</td><td>75/76 <code>line-crash</code> (<code>4+2√2</code>, <code>5.232</code>)</td><td></td><td>[Czyzowicz2021NearMajority], [Kupavskii2018Lower]</td><td>high</td></tr><tr><td>—</td><td><code>lb_…_line_sr_0</code>, <code>optimal_time_line_sr</code> (<code>3+2√2</code>)</td><td></td><td>[Czyzowicz2021GroupEvacuation] Thm 10 (lower)</td><td>high</td></tr><tr><td>—</td><td><code>lb_Bampas2019Speeds_line_f2f_0</code>, <code>lb_Chrobak2015GroupSearch_line_f2f_1</code>, <code>optimal_time_line_f2f</code> (<code>9</code>)</td><td></td><td>[Bampas2019Speeds] Thm 3.11</td><td>high</td></tr><tr><td>—</td><td>77–81 <code>disk-priority-*</code></td><td></td><td>numeric source algorithms / LP</td><td>high</td></tr><tr><td>—</td><td>82/83 triangle/square two f2f uppers</td><td></td><td>Equal-Travel with Detour, numeric</td><td>high</td></tr><tr><td>—</td><td><code>disk-two-f2f</code> ×5</td><td></td><td>interior detours, numeric</td><td>high</td></tr><tr><td>—</td><td><code>lb_…_disk_three_f2f_0</code> (4.518), <code>lb_…_disk_three_wireless_0</code> (4.158)</td><td></td><td>Lemma 6 for <code>k = 3</code></td><td>high</td></tr><tr><td>—</td><td>110 <code>lb_…_disk_weighted_wireless_1</code></td><td></td><td>LP relaxation of [Georgiou2025WeightedDisk]</td><td>high</td></tr><tr><td>—</td><td>10 <code>Leonardos2023Symmetric_disk_byzantine_wireless_0</code></td><td></td><td>skipped (table-checked search)</td><td>high</td></tr><tr><td>—</td><td>69/70/71 <code>two-exits</code></td><td></td><td>69 false as generated (recorded); 70/71 the separation is not fixed</td><td>gate</td></tr></tbody></table></div><h3>The lower bound of row 97, reorganised</h3><p><code>D = (T-1)(1+W)</code>; <code>ref</code> = the motion before any discovery (well defined from <code>CommOk</code>: two runs of the same shape agree until a discovery, and nothing beyond distance <code>t</code> is visited by <code>t</code>).  (a) An exit <code>z</code>, <code>|z| ≥ 1</code>, not visited by <code>ref</code> up to <code>τ</code>: in its run the robots are at <code>ref τ</code> at <code>τ</code>, and each stays at the exit only after <code>τ + |z - ref_i τ|</code>, so <code>T|z|(1+W) ≥ (1+W)τ + |z - a| + W|z - b|</code>.  (b) Exits <code>±(τ+ε)</code>: <code>|b(τ)| ≤ (D/W - 1)τ</code> for <code>τ ≥ 1</code>.  (c) Exits <code>Z &gt; </code> every visited point and <code>-Z' &lt;</code> every visited point: the positions cancel, <code>(T-1)(Z + Z') ≥ 2τ</code>.  (d) If the light robot visited <code>-la</code> and <code>ra</code> by <code>τ</code>, then <code>τ ≥ la + ra + min(la, ra)</code>, so <code>max(ra, B) + max(la, B) ≤ τ + B</code> with <code>B</code> the heavy robot's extent <code>≤ max(1, σ⁺τ)</code>.  Hence <code>(T-1)(1+σ⁺)τ + (T-1) ≥ 2τ</code> for every large <code>τ</code>, so <code>(T-1)(1+σ⁺) ≥ 2</code>, which gives <code>T ≥ 1 + √(2W/(1+W))</code>.  No intermediate-value argument is needed (the paper's Lemma 3.5 is replaced by (d)).</p></div></section><section id="status"><header><h2>Status</h2></header><div class="prose"><ul><li><code>EvacuationRows/DiskThreeCrashLower.lean</code> (new, builds): <b>PROVED</b> row 73a <code>lb_Czyzowicz2017Faulty_disk_three_crash_0</code> (<code>fInst_wf_three</code>, <code>family_of_three</code>, <code>DiskFaultLower.fault_lower</code> at <code>k = 3</code>); non-vacuity <code>three_crash_nonvacuous</code> (tour of three), <code>three_crash_smaller_cost</code> (idle).  Axioms: propext, Classical.choice, Quot.sound.</li><li><code>EvacuationRows/LinePlan.lean</code> (new, builds): <code>chase</code>, <code>follow</code>, <code>leg2</code>, <code>Lip1</code>, <code>linePlan</code>, <code>linePlan_admissible</code>, <code>linePlan_commOk</code>, <code>learns_self</code>, <code>line_facts</code>.</li><li><code>EvacuationRows/LineRows.lean</code> (new, builds, no sorry): split plan; <b>PROVED</b> row 86 <code>Georgiou2023WeightedLine_line_priority_wireless_0</code> (<code>1 + √2</code>), row 87 <code>Georgiou2023WeightedLine_line_priority_f2f_0</code> (<code>2 + √5</code>), <code>Czyzowicz2021GroupEvacuation_line_sr_0</code> (<code>3 + 2√2</code>); <b>PROVED (WEAKENED)</b> row 30 <code>Georgiou2023WeightedLine_line_weighted_f2f_0</code> (stopped doubling, ratio 9); <code>stoppedDoublingWireless</code> (solver of the wireless weighted model); <code>weighted_wireless_per_weight</code> (the survey's bound for one weight at a time, exact).</li><li><code>EvacuationRows/WeightedLower.lean</code> (new, builds, no sorry): <b>PROVED</b> row 97 <code>lb_Georgiou2023WeightedLine_line_weighted_wireless_0</code> and row 99 <code>lb_Georgiou2023WeightedLine_line_weighted_f2f_0</code> (<code>lower</code>, the argument above; only the found clause of <code>CommOk</code> is read, <code>hyp_of</code>); non-vacuity <code>weighted_nonvacuous</code>. Rows 29 and 98: <b>false as generated</b>, machine-checked (<code>not_Georgiou2023WeightedLine_line_weighted_wireless_0</code>, <code>not_optimal_time_line_weighted_wireless</code>); the per-weight form is proved (<code>weighted_wireless_rclaim_per_weight</code>).</li></ul></div></section><section id="where-it-stands-end-of-session-11-nov-2026"><header><h2>Where it stands (end of session, 11 Nov 2026)</h2></header><div class="prose"><p>Booked: <b>PROVED</b> rows 73a (and <code>evacuation-disk.md</code> row 18, same obligation), 27/86, 28/87, 97, 99, <code>evacuation-line.md</code> row 13 (<code>Czyzowicz2021GroupEvacuation_line_sr_0</code>); <b>PROVED (WEAKENED)</b> row 30.  Rows 29 and 98 stay STATED ONLY with the machine-checked negation and the fix.  <code>site/build_progress.family_rows("evacuation")</code>: 57 proved, 14 restricted, 26 vacuous, <b>31 stated</b> (was 51 / 13 / 26 / 38).</p><p><b>The defect of rows 29/98 and its fix.</b>  <code>RClaimAt M … (fun _ =&gt; True) f</code> asks one algorithm for every weight, and the assembled measure of an algorithm is the constant <code>alg.T</code> (<code>taskMeasure</code>), while <code>f</code> depends on the weight; so <code>T ≤ f(1) = 2</code> and the weight-2 instances need <code>T ≥ f(2) &gt; 2</code>.  The source's algorithm depends on the known weight.  Fix: generate the upper bound per weight, <code>∀ W ≥ 1, RClaimAt M … (fun w =&gt; M.realParam .weight w = W) f</code> (proved: <code>WeightedLower.weighted_wireless_rclaim_per_weight</code>), or give <code>SearchStrategy</code> a weight-indexed measure read by <code>taskMeasure</code>/<code>taskDeadline</code> for the goal <code>weighted</code> (as <code>raysBound</code>).  The lower bounds (rows 97, 99) are per weight already and are proved as generated.</p><p><b>Not done</b> (reasons in the ranking table): row 10 (skipped); 61 (three Byzantine, the source's case analysis of disputed claims under the generated Byzantine <code>CommOkF</code>); 73, 74; 75/76 (<code>line-crash</code>; note: the generated <code>4 + 2√2</code> is the limit <code>f → ∞</code> of [Czyzowicz2021NearMajority], above the source's <code>≈ 7.437</code> for <code>(3,1)</code>, so row 75 is not expected to hold for the generated team of three, but this was not checked); <code>line-sr</code> lower and optimality ([Czyzowicz2021GroupEvacuation] Thm 10 needs the <code>limsup</code> rates <code>µ</code> and Lemmas 26/29, and the face-to-face bound 9 for one case); <code>line-f2f</code> lower bounds (Bampas Thm 3.11); <code>disk-priority-*</code>, triangle/square two-robot f2f uppers, <code>disk-two-f2f</code> (numeric source algorithms); disk three-robot lower bounds; row 110 (LP); <code>two-exits</code> rows (gated).</p><p><b>Imports to add to <code>MobilityMatters.lean</code></b> (not edited here): <code>import MobilityMatters.Survey.EvacuationRows.DiskThreeCrashLower</code> and <code>import MobilityMatters.Survey.EvacuationRows.WeightedLower</code> (imports <code>LineRows</code>, <code>LinePlan</code>).</p><p><b>Checks.</b> <code>LEAN_NUM_THREADS=2 lake build MobilityMatters.Survey.EvacuationRows.LineRows MobilityMatters.Survey.EvacuationRows.WeightedLower MobilityMatters.Survey.EvacuationRows.DiskThreeCrashLower</code> (exit 0).  No <code>sorry</code>, no <code>native_decide</code>; <code>#print axioms</code> of every row theorem, the non-vacuity witnesses and the negations: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>.</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/evacuation-remaining-rows.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

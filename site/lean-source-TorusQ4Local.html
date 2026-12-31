@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: TorusQ4Local.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-TorusQ4Local.html">Formalization</a> · <code>MobilityMatters/Theorems/TorusQ4Local.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Assemble.LuminousTorus</span>
+<span id="L4"><a href="#L4">   4</a> </span>
+<span id="L5"><a href="#L5">   5</a> @[expose] public section</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> set_option linter.unusedSimpArgs false</span>
+<span id="L8"><a href="#L8">   8</a> set_option linter.unusedVariables false</span>
+<span id="L9"><a href="#L9">   9</a> </span>
+<span id="L10"><a href="#L10">  10</a> /-!</span>
+<span id="L11"><a href="#L11">  11</a> # Algorithm Q4 on the torus model: the local computations</span>
+<span id="L12"><a href="#L12">  12</a> </span>
+<span id="L13"><a href="#L13">  13</a> **Linkage to the survey (artifact audit, hub task 331).**  Class: a supporting lemma file, used by</span>
+<span id="L14"><a href="#L14">  14</a> `TorusQ4Torus` → `TorusQ4Every` (rows `obligation_Darwich2023Torus_torus_fsync_perpetual_phi2_1`,</span>
+<span id="L15"><a href="#L15">  15</a> `_chirality_phi2_1`) and, for its plane helpers, by `TorusThreeLocal`, `TorusChiralTwoLocal`,</span>
+<span id="L16"><a href="#L16">  16</a> `TorusChiralPhi1Local`.  Proves no row itself.  Reachable (root import).</span>
+<span id="L17"><a href="#L17">  17</a> </span>
+<span id="L18"><a href="#L18">  18</a> The algorithm **Q4** of the report `proof/torus-four-oblivious-phi2.md` (four oblivious robots,</span>
+<span id="L19"><a href="#L19">  19</a> twelve rules, `φ = 2`), as an algorithm of the torus model of `Assemble/LuminousTorus.lean`, and</span>
+<span id="L20"><a href="#L20">  20</a> the finite computations on the plane `ℤ²` that the proof for every torus rests on:</span>
+<span id="L21"><a href="#L21">  21</a> </span>
+<span id="L22"><a href="#L22">  22</a> * `q4Algo`: the rule reads the occupancy of the canonical view, finds a frame in which it is one</span>
+<span id="L23"><a href="#L23">  23</a>   of the twelve views of the table, and moves along the image of the rule&#x27;s move;</span>
+<span id="L24"><a href="#L24">  24</a> * `pmTab`: for every occupancy pattern of the twelve slots that occurs, the moves (as world</span>
+<span id="L25"><a href="#L25">  25</a>   offsets) that the scheduler can force on the robot, under the eight frames and under the four</span>
+<span id="L26"><a href="#L26">  26</a>   rotations (`pmTab_spec`, by `decide`);</span>
+<span id="L27"><a href="#L27">  27</a> * the plane step on sets of four nodes (`psucc`), the travelling triples (`travelSet`), and the</span>
+<span id="L28"><a href="#L28">  28</a>   four meetings (`meetA`, …), each enumerated level by level with the visited nodes.</span>
+<span id="L29"><a href="#L29">  29</a> -/</span>
+<span id="L30"><a href="#L30">  30</a> </span>
+<span id="L31"><a href="#L31">  31</a> namespace MobilityMatters.Theorems.TorusQ4Local</span>
+<span id="L32"><a href="#L32">  32</a> </span>
+<span id="L33"><a href="#L33">  33</a> open MobilityMatters.Assemble.LuminousTorus</span>
+<span id="L34"><a href="#L34">  34</a> </span>
+<span id="L35"><a href="#L35">  35</a> /-- A point of the plane. -/</span>
+<span id="L36"><a href="#L36">  36</a> abbrev P := ℤ × ℤ</span>
+<span id="L37"><a href="#L37">  37</a> </span>
+<span id="L38"><a href="#L38">  38</a> /-! ## The rule of Q4 -/</span>
+<span id="L39"><a href="#L39">  39</a> </span>
+<span id="L40"><a href="#L40">  40</a> /-- Does the content show a robot? -/</span>
+<span id="L41"><a href="#L41">  41</a> def occCell : TCell → Bool</span>
+<span id="L42"><a href="#L42">  42</a>   | .hidden =&gt; false</span>
+<span id="L43"><a href="#L43">  43</a>   | .node l =&gt; l.any (· ≠ 0)</span>
+<span id="L44"><a href="#L44">  44</a> </span>
+<span id="L45"><a href="#L45">  45</a> /-- The offsets of the robots a view shows. -/</span>
+<span id="L46"><a href="#L46">  46</a> def visible (v : Fin 12 → TCell) : List P :=</span>
+<span id="L47"><a href="#L47">  47</a>   (List.finRange 12).filterMap fun i =&gt; if occCell (v i) then some (slot i) else none</span>
+<span id="L48"><a href="#L48">  48</a> </span>
+<span id="L49"><a href="#L49">  49</a> /-- The inverse of a frame. -/</span>
+<span id="L50"><a href="#L50">  50</a> def inv (g : Fin 8) : Fin 8 :=</span>
+<span id="L51"><a href="#L51">  51</a>   match g.val with</span>
+<span id="L52"><a href="#L52">  52</a>   | 1 =&gt; 3</span>
+<span id="L53"><a href="#L53">  53</a>   | 3 =&gt; 1</span>
+<span id="L54"><a href="#L54">  54</a>   | _ =&gt; g</span>
+<span id="L55"><a href="#L55">  55</a> </span>
+<span id="L56"><a href="#L56">  56</a> /-- Same set of points (both lists are short). -/</span>
+<span id="L57"><a href="#L57">  57</a> def sameSet (a b : List P) : Bool := a.all (· ∈ b) &amp;&amp; b.all (· ∈ a)</span>
+<span id="L58"><a href="#L58">  58</a> </span>
+<span id="L59"><a href="#L59">  59</a> /-- **The twelve rules of Q4** (Section 4.1 of the report): the visible robots, as offsets in</span>
+<span id="L60"><a href="#L60">  60</a> the frame of the rule, and the move in that frame. -/</span>
+<span id="L61"><a href="#L61">  61</a> def q4Rules : List (List P × P) :=</span>
+<span id="L62"><a href="#L62">  62</a>   [([], (0, 0)),</span>
+<span id="L63"><a href="#L63">  63</a>    ([(1, 0)], (-1, 0)),</span>
+<span id="L64"><a href="#L64">  64</a>    ([(2, 0)], (1, 0)),</span>
+<span id="L65"><a href="#L65">  65</a>    ([(1, 1)], (0, 0)),</span>
+<span id="L66"><a href="#L66">  66</a>    ([(1, 0), (1, 1)], (0, 0)),</span>
+<span id="L67"><a href="#L67">  67</a>    ([(-1, 0), (0, -1), (1, 1)], (1, 0)),</span>
+<span id="L68"><a href="#L68">  68</a>    ([(2, 0), (1, 1)], (0, 1)),</span>
+<span id="L69"><a href="#L69">  69</a>    ([(0, -1), (2, 0), (1, 1)], (1, 0)),</span>
+<span id="L70"><a href="#L70">  70</a>    ([(2, 0), (0, 2), (1, 1)], (0, 0)),</span>
+<span id="L71"><a href="#L71">  71</a>    ([(2, 0), (-2, 0), (1, 1)], (0, 0)),</span>
+<span id="L72"><a href="#L72">  72</a>    ([(1, 1), (-1, 1)], (0, -1)),</span>
+<span id="L73"><a href="#L73">  73</a>    ([(1, 1), (-1, 1), (-1, -1)], (0, 0))]</span>
+<span id="L74"><a href="#L74">  74</a> </span>
+<span id="L75"><a href="#L75">  75</a> /-- The move of Q4, in the frame of the view, for the visible robots `vis`: the first frame `h`</span>
+<span id="L76"><a href="#L76">  76</a> that carries `vis` onto the view of a rule gives the move `h⁻¹` of the rule&#x27;s move. -/</span>
+<span id="L77"><a href="#L77">  77</a> def q4Offset (vis : List P) : P :=</span>
+<span id="L78"><a href="#L78">  78</a>   match (allFrames.flatMap fun h =&gt; q4Rules.filterMap fun r =&gt;</span>
+<span id="L79"><a href="#L79">  79</a>       if sameSet (vis.map (act h)) r.1 then some (act (inv h) r.2) else none).head? with</span>
+<span id="L80"><a href="#L80">  80</a>   | some o =&gt; o</span>
+<span id="L81"><a href="#L81">  81</a>   | none =&gt; (0, 0)</span>
+<span id="L82"><a href="#L82">  82</a> </span>
+<span id="L83"><a href="#L83">  83</a> /-- An offset as a move. -/</span>
+<span id="L84"><a href="#L84">  84</a> def toMove (o : P) : TMove :=</span>
+<span id="L85"><a href="#L85">  85</a>   if o = (1, 0) then .step 0</span>
+<span id="L86"><a href="#L86">  86</a>   else if o = (0, 1) then .step 1</span>
+<span id="L87"><a href="#L87">  87</a>   else if o = (-1, 0) then .step 2</span>
+<span id="L88"><a href="#L88">  88</a>   else if o = (0, -1) then .step 3</span>
+<span id="L89"><a href="#L89">  89</a>   else .stay</span>
+<span id="L90"><a href="#L90">  90</a> </span>
+<span id="L91"><a href="#L91">  91</a> /-- **The rule of Q4**: one colour; the move read from the robots the canonical view shows. -/</span>
+<span id="L92"><a href="#L92">  92</a> def q4Rule (v : TView 1) : Fin 1 × TMove := (0, toMove (q4Offset (visible v.nb)))</span>
+<span id="L93"><a href="#L93">  93</a> </span>
+<span id="L94"><a href="#L94">  94</a> /-- **Algorithm Q4** as an algorithm of the torus model: four robots, one colour (oblivious),</span>
+<span id="L95"><a href="#L95">  95</a> the start of the report: the travelling triple `{(0,0), (0,2), (1,1)}` and the landmark</span>
+<span id="L96"><a href="#L96">  96</a> `(-4, 2)`. -/</span>
+<span id="L97"><a href="#L97">  97</a> def q4Algo : TorusAlgo where</span>
+<span id="L98"><a href="#L98">  98</a>   robots := 4</span>
+<span id="L99"><a href="#L99">  99</a>   colours := 1</span>
+<span id="L100"><a href="#L100"> 100</a>   robots_pos := by norm_num</span>
+<span id="L101"><a href="#L101"> 101</a>   colours_pos := by norm_num</span>
+<span id="L102"><a href="#L102"> 102</a>   rule := q4Rule</span>
+<span id="L103"><a href="#L103"> 103</a>   start C R := fun i =&gt;</span>
+<span id="L104"><a href="#L104"> 104</a>     ⟨match i.val with</span>
+<span id="L105"><a href="#L105"> 105</a>       | 0 =&gt; ((0 : ZMod C), (0 : ZMod R))</span>
+<span id="L106"><a href="#L106"> 106</a>       | 1 =&gt; ((0 : ZMod C), (2 : ZMod R))</span>
+<span id="L107"><a href="#L107"> 107</a>       | 2 =&gt; ((1 : ZMod C), (1 : ZMod R))</span>
+<span id="L108"><a href="#L108"> 108</a>       | _ =&gt; (((-4 : ℤ) : ZMod C), (2 : ZMod R)), 0⟩</span>
+<span id="L109"><a href="#L109"> 109</a> </span>
+<span id="L110"><a href="#L110"> 110</a> /-! ## Occupancy patterns and the moves they allow -/</span>
+<span id="L111"><a href="#L111"> 111</a> </span>
+<span id="L112"><a href="#L112"> 112</a> /-- The index of the slot with the offset `o`, if any. -/</span>
+<span id="L113"><a href="#L113"> 113</a> def slotIdx (o : P) : Option ℕ := ((List.finRange 12).find? fun i =&gt; decide (slot i = o)).map (·.val)</span>
+<span id="L114"><a href="#L114"> 114</a> </span>
+<span id="L115"><a href="#L115"> 115</a> /-- The occupancy `b` of the twelve slots, read at the offset `o`. -/</span>
+<span id="L116"><a href="#L116"> 116</a> def bitOf (b : List Bool) (o : P) : Bool :=</span>
+<span id="L117"><a href="#L117"> 117</a>   match slotIdx o with</span>
+<span id="L118"><a href="#L118"> 118</a>   | some s =&gt; b.getD s false</span>
+<span id="L119"><a href="#L119"> 119</a>   | none =&gt; false</span>
+<span id="L120"><a href="#L120"> 120</a> </span>
+<span id="L121"><a href="#L121"> 121</a> /-- What a robot sees at the offset `o` when the occupied offsets are given by `occ` (at most</span>
+<span id="L122"><a href="#L122"> 122</a> one robot per node, one colour): opacity hides a node at distance two in a straight line when</span>
+<span id="L123"><a href="#L123"> 123</a> the node between is occupied. -/</span>
+<span id="L124"><a href="#L124"> 124</a> def cellAt (occ : P → Bool) (o : P) : TCell :=</span>
+<span id="L125"><a href="#L125"> 125</a>   if isFar o ∧ occ (half o) then .hidden else .node [if occ o then 1 else 0]</span>
+<span id="L126"><a href="#L126"> 126</a> </span>
+<span id="L127"><a href="#L127"> 127</a> /-- The neighbourhood of a robot, from the occupancy `b` of its twelve slots. -/</span>
+<span id="L128"><a href="#L128"> 128</a> def cellsOf (b : List Bool) : P → TCell := cellAt (bitOf b)</span>
+<span id="L129"><a href="#L129"> 129</a> </span>
+<span id="L130"><a href="#L130"> 130</a> /-- The world moves the scheduler can force on a robot whose neighbourhood is `N`, under the</span>
+<span id="L131"><a href="#L131"> 131</a> frames `F`: the images of the rule&#x27;s move under the frames of `F` that realise the canonical</span>
+<span id="L132"><a href="#L132"> 132</a> view. -/</span>
+<span id="L133"><a href="#L133"> 133</a> def movesF (F : List (Fin 8)) (N : P → TCell) : List P :=</span>
+<span id="L134"><a href="#L134"> 134</a>   (F.filter fun g =&gt; decide (viewIn g N = canonF F N)).map fun g =&gt;</span>
+<span id="L135"><a href="#L135"> 135</a>     act g (q4Rule ⟨0, [1], canonF F N⟩).2.vec</span>
+<span id="L136"><a href="#L136"> 136</a> </span>
+<span id="L137"><a href="#L137"> 137</a> /-- The occupancy of the twelve slots of the node `p` in the set `S`. -/</span>
+<span id="L138"><a href="#L138"> 138</a> def occ12 (S : List P) (p : P) : List Bool := (List.finRange 12).map fun i =&gt; decide (p + slot i ∈ S)</span>
+<span id="L139"><a href="#L139"> 139</a> </span>
+<span id="L140"><a href="#L140"> 140</a> /-- **The moves of the 25 occupancy patterns that occur** (the occupancy of the twelve slots, in</span>
+<span id="L141"><a href="#L141"> 141</a> the order of `slot`, and the world moves the scheduler can force).  Computed from the rule; the</span>
+<span id="L142"><a href="#L142"> 142</a> table is checked against the model by `pmTab_spec`. -/</span>
+<span id="L143"><a href="#L143"> 143</a> def pmTab : List (List Bool × List P) :=</span>
+<span id="L144"><a href="#L144"> 144</a>  [([false, false, false, false, false, true, false, false, true, false, false, false], [(1, 0)]),</span>
+<span id="L145"><a href="#L145"> 145</a>   ([false, false, false, false, false, false, false, true, false, false, false, true], [(1, 0)]),</span>
+<span id="L146"><a href="#L146"> 146</a>   ([false, false, false, false, false, false, false, false, false, true, true, false], [(1, 0)]),</span>
+<span id="L147"><a href="#L147"> 147</a>   ([false, false, false, false, false, false, false, false, false, false, false, false], [(0, 0)]),</span>
+<span id="L148"><a href="#L148"> 148</a>   ([false, false, false, false, true, false, false, true, false, false, false, true], [(0, 0)]),</span>
+<span id="L149"><a href="#L149"> 149</a>   ([false, false, false, false, false, false, false, false, true, true, true, false], [(0, 0)]),</span>
+<span id="L150"><a href="#L150"> 150</a>   ([false, false, false, false, false, false, true, false, false, false, true, false], [(0, -1)]),</span>
+<span id="L151"><a href="#L151"> 151</a>   ([false, false, false, false, false, false, false, false, false, false, false, true], [(0, 0)]),</span>
+<span id="L152"><a href="#L152"> 152</a>   ([false, true, false, false, false, false, false, false, true, false, false, false], [(0, 0)]),</span>
+<span id="L153"><a href="#L153"> 153</a>   ([true, false, false, true, false, false, false, false, false, true, false, false], [(0, 1), (-1, 0)]),</span>
+<span id="L154"><a href="#L154"> 154</a>   ([false, false, true, false, false, false, false, false, false, false, true, false], [(0, 0)]),</span>
+<span id="L155"><a href="#L155"> 155</a>   ([true, false, false, false, false, false, false, false, false, false, false, false], [(-1, 0)]),</span>
+<span id="L156"><a href="#L156"> 156</a>   ([false, false, true, false, false, false, false, true, false, false, false, true], [(0, -1)]),</span>
+<span id="L157"><a href="#L157"> 157</a>   ([false, true, false, false, true, false, false, false, false, false, false, true], [(1, 0)]),</span>
+<span id="L158"><a href="#L158"> 158</a>   ([false, false, false, true, false, false, false, false, false, false, false, false], [(0, 1)]),</span>
+<span id="L159"><a href="#L159"> 159</a>   ([false, false, false, false, false, false, false, false, true, true, false, false], [(0, -1)]),</span>
+<span id="L160"><a href="#L160"> 160</a>   ([false, false, false, false, true, false, false, false, false, false, false, true], [(0, -1)]),</span>
+<span id="L161"><a href="#L161"> 161</a>   ([false, false, false, false, false, true, false, true, false, false, false, true], [(0, 0)]),</span>
+<span id="L162"><a href="#L162"> 162</a>   ([false, false, false, false, false, false, false, true, false, false, false, false], [(0, -1)]),</span>
+<span id="L163"><a href="#L163"> 163</a>   ([false, true, false, false, false, false, false, false, false, false, false, false], [(0, -1)]),</span>
+<span id="L164"><a href="#L164"> 164</a>   ([false, false, false, false, false, false, false, false, true, false, false, false], [(0, 0)]),</span>
+<span id="L165"><a href="#L165"> 165</a>   ([false, false, false, false, false, false, false, false, false, false, true, false], [(0, 0)]),</span>
+<span id="L166"><a href="#L166"> 166</a>   ([false, false, false, false, true, false, false, false, false, false, false, false], [(1, 0)]),</span>
+<span id="L167"><a href="#L167"> 167</a>   ([false, false, false, false, true, false, true, false, false, false, false, true], [(0, 0)]),</span>
+<span id="L168"><a href="#L168"> 168</a>   ([false, false, true, false, false, false, false, false, false, false, false, false], [(1, 0)])]</span>
+<span id="L169"><a href="#L169"> 169</a> </span>
+<span id="L170"><a href="#L170"> 170</a> /-- The moves of the occupancy pattern `b` (from the table). -/</span>
+<span id="L171"><a href="#L171"> 171</a> def pm (b : List Bool) : List P :=</span>
+<span id="L172"><a href="#L172"> 172</a>   match pmTab.find? (fun e =&gt; decide (e.1 = b)) with</span>
+<span id="L173"><a href="#L173"> 173</a>   | some e =&gt; e.2</span>
+<span id="L174"><a href="#L174"> 174</a>   | none =&gt; []</span>
+<span id="L175"><a href="#L175"> 175</a> </span>
+<span id="L176"><a href="#L176"> 176</a> /-- Is the pattern `b` in the table? -/</span>
+<span id="L177"><a href="#L177"> 177</a> def inTab (b : List Bool) : Bool := pmTab.any fun e =&gt; decide (e.1 = b)</span>
+<span id="L178"><a href="#L178"> 178</a> </span>
+<span id="L179"><a href="#L179"> 179</a> /-- **The table is right**: for every pattern of the table, every move the scheduler can force</span>
+<span id="L180"><a href="#L180"> 180</a> on the robot -- under the eight frames (no chirality) and under the four rotations</span>
+<span id="L181"><a href="#L181"> 181</a> (chirality) -- is a move of the table. -/</span>
+<span id="L182"><a href="#L182"> 182</a> theorem pmTab_spec : ∀ e ∈ pmTab, (∀ x ∈ movesF allFrames (cellsOf e.1), x ∈ e.2) ∧</span>
+<span id="L183"><a href="#L183"> 183</a>     (∀ x ∈ movesF rotFrames (cellsOf e.1), x ∈ e.2) := by decide</span>
+<span id="L184"><a href="#L184"> 184</a> </span>
+<span id="L185"><a href="#L185"> 185</a> /-! ## The plane step on sets of nodes -/</span>
+<span id="L186"><a href="#L186"> 186</a> </span>
+<span id="L187"><a href="#L187"> 187</a> /-- Lexicographic order on points. -/</span>
+<span id="L188"><a href="#L188"> 188</a> def ltP (a b : P) : Bool := decide (a.1 &lt; b.1) || (decide (a.1 = b.1) &amp;&amp; decide (a.2 &lt; b.2))</span>
+<span id="L189"><a href="#L189"> 189</a> </span>
+<span id="L190"><a href="#L190"> 190</a> def insertP (p : P) : List P → List P</span>
+<span id="L191"><a href="#L191"> 191</a>   | [] =&gt; [p]</span>
+<span id="L192"><a href="#L192"> 192</a>   | q :: l =&gt; if p = q then q :: l else if ltP p q then p :: q :: l else q :: insertP p l</span>
+<span id="L193"><a href="#L193"> 193</a> </span>
+<span id="L194"><a href="#L194"> 194</a> /-- The sorted list of the points (without repetition). -/</span>
+<span id="L195"><a href="#L195"> 195</a> def sortP : List P → List P</span>
+<span id="L196"><a href="#L196"> 196</a>   | [] =&gt; []</span>
+<span id="L197"><a href="#L197"> 197</a>   | p :: l =&gt; insertP p (sortP l)</span>
+<span id="L198"><a href="#L198"> 198</a> </span>
+<span id="L199"><a href="#L199"> 199</a> /-- The combinations of moves, one per robot. -/</span>
+<span id="L200"><a href="#L200"> 200</a> def combos : List (List P) → List (List P)</span>
+<span id="L201"><a href="#L201"> 201</a>   | [] =&gt; [[]]</span>
+<span id="L202"><a href="#L202"> 202</a>   | l :: ls =&gt; l.flatMap fun m =&gt; (combos ls).map fun rest =&gt; m :: rest</span>
+<span id="L203"><a href="#L203"> 203</a> </span>
+<span id="L204"><a href="#L204"> 204</a> /-- Do two robots exchange their nodes? -/</span>
+<span id="L205"><a href="#L205"> 205</a> def hasSwap : List P → List P → Bool</span>
+<span id="L206"><a href="#L206"> 206</a>   | [], _ =&gt; false</span>
+<span id="L207"><a href="#L207"> 207</a>   | o :: os, n :: ns =&gt; (os.zip ns).any (fun q =&gt; q.1 == n &amp;&amp; q.2 == o) || hasSwap os ns</span>
+<span id="L208"><a href="#L208"> 208</a>   | _, _ =&gt; false</span>
+<span id="L209"><a href="#L209"> 209</a> </span>
+<span id="L210"><a href="#L210"> 210</a> </span>
+<span id="L211"><a href="#L211"> 211</a> /-- No two robots exchange their nodes (the robots at the nodes `S` go to `D`). -/</span>
+<span id="L212"><a href="#L212"> 212</a> def noSwapB (S D : List P) : Bool :=</span>
+<span id="L213"><a href="#L213"> 213</a>   (S.zip D).all fun a =&gt; (S.zip D).all fun b =&gt; !(decide (a.2 = b.1) &amp;&amp; decide (b.2 = a.1)) ||</span>
+<span id="L214"><a href="#L214"> 214</a>     decide (a.1 = b.1)</span>
+<span id="L215"><a href="#L215"> 215</a> </span>
+<span id="L216"><a href="#L216"> 216</a> /-- The destinations a robot at `p` may reach in the set `S`. -/</span>
+<span id="L217"><a href="#L217"> 217</a> def opts (S : List P) (p : P) : List P := (pm (occ12 S p)).map (p + ·)</span>
+<span id="L218"><a href="#L218"> 218</a> </span>
+<span id="L219"><a href="#L219"> 219</a> /-- The destination lists of the robots of `S` (aligned with `S`), over every choice of the</span>
+<span id="L220"><a href="#L220"> 220</a> scheduler. -/</span>
+<span id="L221"><a href="#L221"> 221</a> def combosOf (S : List P) : List (List P) := combos (S.map (opts S))</span>
+<span id="L222"><a href="#L222"> 222</a> </span>
+<span id="L223"><a href="#L223"> 223</a> /-- **The successors of the set `S`** (sorted). -/</span>
+<span id="L224"><a href="#L224"> 224</a> def psucc (S : List P) : List (List P) := (combosOf S).map sortP</span>
+<span id="L225"><a href="#L225"> 225</a> </span>
+<span id="L226"><a href="#L226"> 226</a> /-- **A step from `S` is safe**: every robot sees a pattern of the table, and no choice of the</span>
+<span id="L227"><a href="#L227"> 227</a> scheduler produces a collision or a swap. -/</span>
+<span id="L228"><a href="#L228"> 228</a> def stepOK (S : List P) : Bool :=</span>
+<span id="L229"><a href="#L229"> 229</a>   S.all (fun p =&gt; inTab (occ12 S p)) &amp;&amp; (combosOf S).all fun D =&gt; decide D.Nodup &amp;&amp; noSwapB S D</span>
+<span id="L230"><a href="#L230"> 230</a> </span>
+<span id="L231"><a href="#L231"> 231</a> /-- The nodes of `S` are within a `7 × 7` box. -/</span>
+<span id="L232"><a href="#L232"> 232</a> def boxOK (S : List P) : Bool :=</span>
+<span id="L233"><a href="#L233"> 233</a>   S.all fun p =&gt; S.all fun q =&gt; decide (q.1 - p.1 ≤ 6 ∧ p.1 - q.1 ≤ 6 ∧ q.2 - p.2 ≤ 6 ∧ p.2 - q.2 ≤ 6)</span>
+<span id="L234"><a href="#L234"> 234</a> </span>
+<span id="L235"><a href="#L235"> 235</a> /-! ## The travelling triples and the four meetings -/</span>
+<span id="L236"><a href="#L236"> 236</a> </span>
+<span id="L237"><a href="#L237"> 237</a> /-- The four approach states of the macro automaton of the report (Lemma 2), in the absolute</span>
+<span id="L238"><a href="#L238"> 238</a> frame of the start: `A` and `B` travel east, `A&#x27;` and `B&#x27;` travel south. -/</span>
+<span id="L239"><a href="#L239"> 239</a> inductive Mac where</span>
+<span id="L240"><a href="#L240"> 240</a>   | A | B | A&#x27; | B&#x27;</span>
+<span id="L241"><a href="#L241"> 241</a>   deriving DecidableEq</span>
+<span id="L242"><a href="#L242"> 242</a> </span>
+<span id="L243"><a href="#L243"> 243</a> /-- The direction of travel. -/</span>
+<span id="L244"><a href="#L244"> 244</a> def Mac.dir : Mac → P</span>
+<span id="L245"><a href="#L245"> 245</a>   | .A =&gt; (1, 0)</span>
+<span id="L246"><a href="#L246"> 246</a>   | .B =&gt; (1, 0)</span>
+<span id="L247"><a href="#L247"> 247</a>   | .A&#x27; =&gt; (0, -1)</span>
+<span id="L248"><a href="#L248"> 248</a>   | .B&#x27; =&gt; (0, -1)</span>
+<span id="L249"><a href="#L249"> 249</a> </span>
+<span id="L250"><a href="#L250"> 250</a> /-- The offset of the triple&#x27;s anchor from the landmark, across the track. -/</span>
+<span id="L251"><a href="#L251"> 251</a> def Mac.base : Mac → P</span>
+<span id="L252"><a href="#L252"> 252</a>   | .A =&gt; (0, -2)</span>
+<span id="L253"><a href="#L253"> 253</a>   | .B =&gt; (0, -4)</span>
+<span id="L254"><a href="#L254"> 254</a>   | .A&#x27; =&gt; (0, 0)</span>
+<span id="L255"><a href="#L255"> 255</a>   | .B&#x27; =&gt; (2, 0)</span>
+<span id="L256"><a href="#L256"> 256</a> </span>
+<span id="L257"><a href="#L257"> 257</a> /-- The travelling triple `&gt;`, east (`{(0,0), (0,2), (1,1)}`) or south. -/</span>
+<span id="L258"><a href="#L258"> 258</a> def Mac.shape : Mac → List P</span>
+<span id="L259"><a href="#L259"> 259</a>   | .A =&gt; [(0, 0), (0, 2), (1, 1)]</span>
+<span id="L260"><a href="#L260"> 260</a>   | .B =&gt; [(0, 0), (0, 2), (1, 1)]</span>
+<span id="L261"><a href="#L261"> 261</a>   | .A&#x27; =&gt; [(0, 0), (2, 0), (1, -1)]</span>
+<span id="L262"><a href="#L262"> 262</a>   | .B&#x27; =&gt; [(0, 0), (2, 0), (1, -1)]</span>
+<span id="L263"><a href="#L263"> 263</a> </span>
+<span id="L264"><a href="#L264"> 264</a> /-- **The travelling configuration**: the landmark at `L`, and the triple `k` steps before the</span>
+<span id="L265"><a href="#L265"> 265</a> landmark (its anchor at `L + base - k dir`). -/</span>
+<span id="L266"><a href="#L266"> 266</a> def travelSet (m : Mac) (L : P) (k : ℤ) : List P :=</span>
+<span id="L267"><a href="#L267"> 267</a>   L :: m.shape.map fun o =&gt; L + m.base - (k * m.dir.1, k * m.dir.2) + o</span>
+<span id="L268"><a href="#L268"> 268</a> </span>
+<span id="L269"><a href="#L269"> 269</a> /-- The approach state: the triple four steps before the landmark (relative to the landmark). -/</span>
+<span id="L270"><a href="#L270"> 270</a> def Mac.app (m : Mac) : List P := sortP (travelSet m 0 4)</span>
+<span id="L271"><a href="#L271"> 271</a> </span>
+<span id="L272"><a href="#L272"> 272</a> /-- The round at which the meeting ends (the triple is three steps past the new landmark). -/</span>
+<span id="L273"><a href="#L273"> 273</a> def Mac.E : Mac → ℕ</span>
+<span id="L274"><a href="#L274"> 274</a>   | .A =&gt; 7</span>
+<span id="L275"><a href="#L275"> 275</a>   | .B =&gt; 6</span>
+<span id="L276"><a href="#L276"> 276</a>   | .A&#x27; =&gt; 7</span>
+<span id="L277"><a href="#L277"> 277</a>   | .B&#x27; =&gt; 6</span>
+<span id="L278"><a href="#L278"> 278</a> </span>
+<span id="L279"><a href="#L279"> 279</a> /-- The exits of the meeting: the next approach state and the new landmark (relative to the</span>
+<span id="L280"><a href="#L280"> 280</a> old one). -/</span>
+<span id="L281"><a href="#L281"> 281</a> def Mac.exits : Mac → List (Mac × P)</span>
+<span id="L282"><a href="#L282"> 282</a>   | .A =&gt; [(.B&#x27;, (-3, 0)), (.B, (-2, 1))]</span>
+<span id="L283"><a href="#L283"> 283</a>   | .B =&gt; [(.A&#x27;, (0, 0))]</span>
+<span id="L284"><a href="#L284"> 284</a>   | .A&#x27; =&gt; [(.B&#x27;, (-1, 2)), (.B, (0, 3))]</span>
+<span id="L285"><a href="#L285"> 285</a>   | .B&#x27; =&gt; [(.A, (0, 0))]</span>
+<span id="L286"><a href="#L286"> 286</a> </span>
+<span id="L287"><a href="#L287"> 287</a> /-- The length of a lap: the side of the torus along the direction of travel. -/</span>
+<span id="L288"><a href="#L288"> 288</a> def Mac.track (m : Mac) (C R : ℕ) : ℤ :=</span>
+<span id="L289"><a href="#L289"> 289</a>   match m with</span>
+<span id="L290"><a href="#L290"> 290</a>   | .A =&gt; C</span>
+<span id="L291"><a href="#L291"> 291</a>   | .B =&gt; C</span>
+<span id="L292"><a href="#L292"> 292</a>   | .A&#x27; =&gt; R</span>
+<span id="L293"><a href="#L293"> 293</a>   | .B&#x27; =&gt; R</span>
+<span id="L294"><a href="#L294"> 294</a> </span>
+<span id="L295"><a href="#L295"> 295</a> /-- One full lap along the direction of travel. -/</span>
+<span id="L296"><a href="#L296"> 296</a> def Mac.lap (m : Mac) (C R : ℕ) : P := (m.track C R * m.dir.1, m.track C R * m.dir.2)</span>
+<span id="L297"><a href="#L297"> 297</a> </span>
+<span id="L298"><a href="#L298"> 298</a> /-- One step of a meeting, with the visited nodes. -/</span>
+<span id="L299"><a href="#L299"> 299</a> def succSV (n : List P × List P) : List (List P × List P) :=</span>
+<span id="L300"><a href="#L300"> 300</a>   (psucc n.1).map fun S&#x27; =&gt; (S&#x27;, sortP (n.2 ++ S&#x27;))</span>
+<span id="L301"><a href="#L301"> 301</a> </span>
+<span id="L302"><a href="#L302"> 302</a> /-- **The meeting from the approach state `m`**, level by level: the configurations (relative to</span>
+<span id="L303"><a href="#L303"> 303</a> the landmark) and the nodes visited since the approach, for every choice of the scheduler. -/</span>
+<span id="L304"><a href="#L304"> 304</a> def levels (m : Mac) : ℕ → List (List P × List P)</span>
+<span id="L305"><a href="#L305"> 305</a>   | 0 =&gt; [(m.app, m.app)]</span>
+<span id="L306"><a href="#L306"> 306</a>   | j + 1 =&gt; (levels m j).flatMap succSV</span>
+<span id="L307"><a href="#L307"> 307</a> </span>
+<span id="L308"><a href="#L308"> 308</a> </span>
+<span id="L309"><a href="#L309"> 309</a> /-- **The meeting `m` is safe and ends in an exit**: every step before the end is safe (the</span>
+<span id="L310"><a href="#L310"> 310</a> patterns are in the table, no collision, no swap) and stays in a `7 × 7` box; at the end every</span>
+<span id="L311"><a href="#L311"> 311</a> configuration is a travelling configuration of one of the exits, the triple three steps past</span>
+<span id="L312"><a href="#L312"> 312</a> the new landmark. -/</span>
+<span id="L313"><a href="#L313"> 313</a> def meetOK (m : Mac) : Bool :=</span>
+<span id="L314"><a href="#L314"> 314</a>   (List.range m.E).all (fun j =&gt; (levels m j).all fun n =&gt; stepOK n.1 &amp;&amp; boxOK n.1) &amp;&amp;</span>
+<span id="L315"><a href="#L315"> 315</a>   (levels m m.E).all fun n =&gt; m.exits.any fun x =&gt; sameSet n.1 (travelSet x.1 x.2 (-3))</span>
+<span id="L316"><a href="#L316"> 316</a> </span>
+<span id="L317"><a href="#L317"> 317</a> /-- The missing nodes of a lap: the nodes of the lines of the triple that the travel from the</span>
+<span id="L318"><a href="#L318"> 318</a> exit to the next approach does not visit (relative to the landmark). -/</span>
+<span id="L319"><a href="#L319"> 319</a> def missing (m : Mac) : List P :=</span>
+<span id="L320"><a href="#L320"> 320</a>   m.shape.flatMap fun o =&gt; ([-2, -1, 0, 1, 2, 3] : List ℤ).map fun k =&gt;</span>
+<span id="L321"><a href="#L321"> 321</a>     m.base + o - (k * m.dir.1, k * m.dir.2)</span>
+<span id="L322"><a href="#L322"> 322</a> </span>
+<span id="L323"><a href="#L323"> 323</a> /-- **Lemma 4 of the report (full laps)**: after a meeting `m` that ends in the exit `x`, every</span>
+<span id="L324"><a href="#L324"> 324</a> missing node of the lap was visited by the meeting `m` (on that branch) or is visited by the</span>
+<span id="L325"><a href="#L325"> 325</a> next meeting (on every branch). -/</span>
+<span id="L326"><a href="#L326"> 326</a> def lapOK (m : Mac) : Bool :=</span>
+<span id="L327"><a href="#L327"> 327</a>   (levels m m.E).all fun n =&gt; m.exits.all fun x =&gt;</span>
+<span id="L328"><a href="#L328"> 328</a>     !sameSet n.1 (travelSet x.1 x.2 (-3)) ||</span>
+<span id="L329"><a href="#L329"> 329</a>     (missing x.1).all fun q =&gt; decide (q + x.2 ∈ n.2) ||</span>
+<span id="L330"><a href="#L330"> 330</a>       (levels x.1 x.1.E).all fun n&#x27; =&gt; decide (q ∈ n&#x27;.2)</span>
+<span id="L331"><a href="#L331"> 331</a> </span>
+<span id="L332"><a href="#L332"> 332</a> theorem meetOK_all : meetOK .A = true ∧ meetOK .B = true ∧ meetOK .A&#x27; = true ∧</span>
+<span id="L333"><a href="#L333"> 333</a>     meetOK .B&#x27; = true := by decide</span>
+<span id="L334"><a href="#L334"> 334</a> </span>
+<span id="L335"><a href="#L335"> 335</a> theorem lapOK_A : lapOK .A = true ∧ lapOK .A&#x27; = true := by decide</span>
+<span id="L336"><a href="#L336"> 336</a> </span>
+<span id="L337"><a href="#L337"> 337</a> end MobilityMatters.Theorems.TorusQ4Local</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

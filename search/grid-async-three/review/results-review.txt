@@ -1,0 +1,19 @@
+# referee's independent runs (22 Oct 2026), one core; cc -O2
+## ./mygame 5 1            -> valid 621075, lost 29664, isolation 4:2592 5:6048 6:4896 7:4896 8:6048 9:4320 10:864,
+##                            contexts 00:900 01:2304 02:2304 10:2304 11:4887 12:4887 20:2304 21:4887 22:4887; phase 2 strict R=1: 0   (0.8 s)
+## ./mygame 5 2 plane      -> valid 24843, lost 900; phase 2 strict R=2: 0
+## ./mygame 9 1 robust     -> valid 5508075, lost 49248 (isolation from 8, identical histogram); phase 2 strict robust R=1: 0 of 217296   (7.6 s)
+## D14: mygame D 14 walls: valid states 29862075
+## D14: phase 1 (6 sweeps): lost 73728
+## D14: lost by isolation: 13:2592 14:6048 15:4896 16:4896 17:4896 18:4896 19:4896 20:4896 21:4896 22:4896 23:4896 24:4896 25:4896 26:6048 27:4320 28:864
+## D14: lost by context: 00:2196 01:5706 02:5706 10:5706 11:12177 12:12177 20:5706 21:12177 22:12177
+## D14: phase 2 (7 sweeps, strict, robust): safe non-aligned plane states 1188576; adversary fails to keep anchor within 1 from 0
+##   (./mygame 14 1 robust, 42 s; identical to wallgame 14 1 [robust], and phase 2 here is STRICT: anchor within 1 also at the aligned state)
+## ./myconfine 1 0 3 lone   -> 16 instances, 5 lost   (as confine2.py 1 lone)
+## ./myconfine 2 0 4 lone   -> 25 instances, 0 lost ; ./myconfine 2 0 16 lone -> 289 instances, 0 lost
+## ./myconfine 2 6 4        -> 1295 instances, 119 lost, max home distance 3 (as confine2 2 6)
+## ./myconfine 4 9 6        -> 5277 instances, 0 lost (as confine2 4 9)
+## ./myconfine 4 9 16       -> 42949 instances, 0 lost (as confine2 4 9 16)   (60 s)
+## sanity, common chirality (rotations only): ./mygame 9 1 chir robust -> 3642519 of 5508075 lost (even triple towers);
+##   ./myconfine 2 0 4 lone chir -> 9/25 lost; ./myconfine 4 9 6 chir -> 1748/5277 lost.
+##   The games collapse without reflections, consistent with Nagahama et al.'s 3-robot ASYNC algorithm with chirality.

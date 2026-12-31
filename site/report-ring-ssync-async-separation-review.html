@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referee report: ring-ssync-async-separation.md · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="report-ring-ssync-async-separation.html">SSYNC against ASYNC for myopic luminous robots on rings (open question [89])</a><span aria-hidden="true">›</span><span>Referee report</span></nav>
+<header class="rep-head">
+<h1>Referee report: <code>ring-ssync-async-separation.md</code></h1>
+<p class="ref-callout"><span class="ref-k">Referee report on</span><a href="report-ring-ssync-async-separation.html">SSYNC against ASYNC for myopic luminous robots on rings (open question [89])</a><span class="badge partial">Partly solved</span></p>
+<div class="row"><span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/ring-ssync-async-separation-review.md">source</a></span></div>
+<details class="contents" open><summary>Contents <span class="n">7 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#1-the-model-section-1">1. The model (Section 1)</a><a href="#2-proposition-3-colour-constraining-tasks">2. Proposition 3 (colour-constraining tasks)</a><a href="#3-lemma-1-the-precedence-graph-criterion">3. Lemma 1 (the precedence-graph criterion)</a><a href="#4-theorem-2-lsim-is-unsound-on-rings-with-varphi-1">4. Theorem 2 (LSim is unsound on rings with $\varphi = 1$)</a><a href="#5-section-4-3-analysis">5. Section 4.3 (analysis)</a><a href="#6-literature">6. Literature</a><a href="#7-required-corrections-summary">7. Required corrections (summary)</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Referee's own code: <code>search/ring-sync-sep/review/replay.py</code>. It was written from scratch and does not import <code>lsim_counterexample.py</code>. It runs in well under a second per ring size.</p><p><b>Overall verdict.</b> The report is honest about its status ("not solved"). Its main technical claim, Theorem 2, is <b>correct</b>: I replayed it independently and checked it by exhaustive search. It is also more robust than the report says (see T2-c). Proposition 3 is <b>correct</b> and scoped properly. Lemma 1 is <b>incorrect as stated in both directions</b>. Theorem 2 does not depend on it, but it needs repairs before it can be cited. Three corrections concern the literature: - one FSYY theorem is described with its hypothesis inverted; - one D'Emidio et al. entry is unverified; - one row is missing.</p><p>The literature verdict (open, about 85%) stands.</p><section id="1-the-model-section-1"><header><h2>1. The model (Section 1)</h2></header><div class="prose"><p>I checked it against Ooshita–Tixeuil (Inf. Comput. 2022, Section 2.1) and Das et al. (TCS 2016, Section 2). The report's model is accurate: - <b>Ring and robots.</b> The ring is anonymous and unoriented, and the robots do not know $n$. - <b>Light.</b> The light is visible to the robot itself and to others, and the robots have no other persistent memory. - <b>View.</b> A robot sees the multisets of colours on its nodes, so it detects towers. It cannot tell its forward view from its backward view, and the scheduler picks the direction when the view is symmetric. - <b>Light change.</b> The colour changes at the end of Compute, in both papers. - <b>Move.</b> A move is one hop. In Ooshita–Tixeuil, configurations are defined at instants, so a move is atomic on the graph. In Das et al. (plane), moves are not atomic and may be non-rigid. - <b>Outdated views.</b> Ooshita–Tixeuil say explicitly that under ASYNC "a robot r can move based on an outdated view observed previously by r", so outdated views are allowed. - <b>Problems.</b> A problem is a set of executions over coloured configurations (Ooshita–Tixeuil Section 2.2).</p><p><b>No errors.</b> One small point: Das et al. assume that robots start at distinct points, while Ooshita–Tixeuil let the algorithm choose the start, towers included. This does not matter for any claim.</p></div></section><section id="2-proposition-3-colour-constraining-tasks"><header><h2>2. Proposition 3 (colour-constraining tasks)</h2></header><div class="prose"><p><b>Verdict: correct.</b> The separation is real but trivial, and the report draws the right conclusion from it.</p><ul><li><b>Under SSYNC.</b> A full cycle is one atomic step, so the configuration goes from $W$@initial node straight to $G$@another node, with nothing in between. The single robot is isolated, its view is symmetric, and the scheduler picks a direction. Either direction is fine.</li><li><b>Under ASYNC.</b> The Compute-end event and the Move event are separate events, and the scheduler may put an instant between them (Ooshita–Tixeuil, "the scheduler executes phases"). So the first cycle that moves the robot exhibits either $G$@initial or $W$@elsewhere. The case analysis in the report is complete.</li><li><b>Robots that stay.</b> A cycle that does not move cannot help: the robot must eventually leave.</li><li><b>Does it trivialise the question?</b> No. The survey's question is posed about the exploration bounds, which are positional tasks. Das et al.'s equivalence $S^{O(1)} \equiv A^{O(1)}$ is stated with <i>more</i> colours ($S^k \subseteq A^{5k}$). With a different number of colours, a task "on colours" is not even well defined without a projection. So Proposition 3 really concerns reading (R1) with colours in the task. The report says so, and its conclusion (read the question for tasks on positions) is the right one.</li><li><b>Suggested addition (minor).</b> State explicitly that Proposition 3 says nothing about (R2): for $c' &gt; c$, the task must first be re-specified through a projection of the colours, and the report's argument does not cover every such projection.</li></ul></div></section><section id="3-lemma-1-the-precedence-graph-criterion"><header><h2>3. Lemma 1 (the precedence-graph criterion)</h2></header><div class="prose"><p><b>Verdict: false as stated, in both directions.</b> It can be repaired. Theorem 2 does not use it: Theorem 2 is proved by direct SSYNC enumeration, and the edges listed after the proof are only illustrative.</p><h3>3a. The "if" direction fails when only the destination of $f$ is visible</h3><p>The edges are defined from $C(f)$ and $M(f)$ uniformly. The half-done hypothesis only excludes Looks that <i>show robot $f$</i>. Suppose $f$'s old node is outside $e$'s view and its new node is inside. Then a Look with $C(f) &lt; L(e) &lt; M(f)$: - does not show $f$, so the hypothesis holds; - creates no edge at all, neither strict ($M(f) &gt; L(e)$) nor weak ($L(e) &gt; C(f)$); - yet forces $e$ to be in a round no later than $f$'s round.</p><p><b>Concrete instance</b> (ring, $\varphi = 1$). Robot $e$ is at 0, $f$ at 2 moving to 1, and $h$ at 1. The events happen in the order $C(f)$, $L(e)$, $M(f)$, $L(h)$, $C(e)$, with $e$'s effect at node 0 and $h$'s effect at node 1. The edges are: - $f \prec h$, because $h$ saw $f$ arrive; - $h \preceq e$, because $L(h) &lt; C(e)$ and node 0 is in $h$'s view; - $e \preceq h$ or $h \prec e$, depending on when $h$'s effect happens.</p><p>There is no cycle through a strict edge, so the lemma groups $\{f\}$ before $\{e, h\}$. But $e$'s Look saw node 1 empty. In fact no grouping exists: $e \le f &lt; h \le e$.</p><p><b>Fix.</b> Define the edges by the times of the parts of $f$'s effect that are <i>visible to $e$</i>: - the colour change at the old node (time $C(f)$), visible if the old node is in view and the colour actually changes; - the departure (time $M(f)$), visible if the old node is in view; - the arrival (time $M(f)$), visible if the new node is in view.</p><p>Then set: - <b>strict</b> if $L(e)$ is after the last visible part; - <b>weak</b> if $L(e)$ is before the first visible part; - <b>half-done</b> otherwise, and that case is the one excluded by the hypothesis.</p><h3>3b. The "only if" direction fails for null or invisible effects</h3><p><b>Null activations.</b> An activation whose $P$-output is null (no colour change, no move) still "lands in the view" of every neighbour under the report's definition. So it gets strict and weak edges, although it can be placed in any round.</p><p>Example: $g \preceq f \prec e \preceq g$, with $f$ null and $e$, $g$ genuine: - this is a cycle through a strict edge; - yet $\{e, g\}$ as one round, with $f$ anywhere, is a valid grouping.</p><p>In a simulation most activations are null, so this matters.</p><p><b>Anonymity.</b> For anonymous robots with multiset views, two effects can cancel in a view, for example two equal-coloured robots swapping. Strict edges then do not force any order.</p><p><b>Fix.</b> Restrict the edges to activations whose visible effect changes $e$'s view. Then claim only the "if" direction (a sufficient condition), or prove the converse under an explicit "effects are distinguishable" assumption.</p><h3>3c. Smaller points</h3><ul><li><b>"The discrete analogue of FSYY's conditions."</b> This is loose. FSYY have <i>five</i> properties: stationarity, pairwise alignment, consistency, serializability and naturality. They are sufficient in general, and necessary only against a randomised adversary with non-rigid moves (FSYY Theorem 1 and Theorem 10). <b>Fix:</b> say "in the spirit of".</li><li><b>Interaction with Sim.</b> The remark in Section 6 says "Sim's light M keeps robots from acting on a visible half-done effect". This is true for the <i>old</i> node only. Case 3a, where the robot is invisible before it arrives, is exactly the case that M does not cover.</li></ul></div></section><section id="4-theorem-2-lsim-is-unsound-on-rings-with-varphi-1"><header><h2>4. Theorem 2 (LSim is unsound on rings with $\varphi = 1$)</h2></header><div class="prose"><h3>T2-a. Transcription of Sim</h3><p>I compared the report's rules with Das et al., Figure 1 (and with Figure 2 and the text of Section 3.1.1). They match rule for rule: - T → M when all others are in {T, S} (executing $P$, even when $P$ is null); - T → W when some other robot is in M; - M → S when no other robot is in T; - S → F when all others are in {S, F}; - F → T when all others are in {F, T}; - W → T when no other robot is in M.</p><p>The simulated colour is set at the end of Compute together with M, as in the proof of Theorem 3.5 (the secondary light). The localisation "∀r ≠ x" → "∀ visible r ≠ x" is the literal one.</p><h3>T2-b. Independent replay and SSYNC enumeration</h3><p><code>review/replay.py</code> implements its own SSYNC reachability, which allows every non-empty subset of the enabled robots and every direction choice for symmetric views. It finds exactly the report's five configurations. The target $\{A'@0, C@1, B@2\}$ is <b>not</b> among them.</p><p>It then does an <b>exhaustive</b> breadth-first search of the ASYNC state space of LSim($P$): - Look, Compute-end (the light changes) and Move are three separate atomic events; - $\varphi = 1$; - every interleaving is allowed.</p><p>The shortest violation it finds is <code>Look(f) Look(g) Compute(f) Move(f) Look(e) Compute(e) Compute(g) Move(g)</code>. This is the report's execution, up to commuting $f$'s Look with $g$'s, and it reaches the target. The result is the same on rings of 5, 6, 7 and 9 nodes, so "$n \ge 6$" in the statement is conservative ($n \ge 5$ works).</p><p>I also verified the report's Lemma-1 edges for this execution by hand ($g \preceq f$, $f \prec e$, $e \preceq g$). They are correct; the edge $e \preceq g$ is of the "only the destination is visible" kind, but it is fine here because $L(e) &lt; C(g)$.</p><p><b>Wording fix.</b> "After four events" should read "after four steps (eight atomic Look, Compute-end and Move events)".</p><h3>T2-c. Is LSim the natural localisation, or is there an obviously better one?</h3><p>The report says LSim is "the only local reading". That is true of the literal quantifier replacement, not of local simulations in general. The obvious repair is a <b>two-phase</b> variant, which targets the mechanism directly ($f$ leaves $e$'s view in the cycle in which it commits). I call it LSim2: - <b>T → Mc:</b> commit the simulated colour and the destination, and do not move; - <b>Mc → Mv:</b> move, once no visible robot is in T; - <b>Mv → S:</b> once no visible robot is in T; - <b>W:</b> wait while any visible robot is in Mc or Mv.</p><p>I made LSim2 <i>stronger</i> than any real protocol: the destination is stored as an absolute node, an oracle that an unoriented ring does not provide. The exhaustive search <b>still finds a violation</b>, with 23 events, reaching the same configuration $\{A'@0, C@1, B@2\}$. Here is what happens: - $f$ and $g$ both commit; - $f$ sees $g$ in Mc (not T) and moves away; - $e$ becomes isolated, returns from W to T, and fires vacuously; - only then does $g$ arrive at node 1.</p><p>So the counterexample refutes the obvious repair as well. What it does not refute is a genuine partner handshake of the kind in Section 4.3 (ii), in which $f$ may not leave until $g$ has <i>moved</i>. The report itself identifies that handshake as the open part. A local synchronizer must also let an isolated robot act eventually, or fairness fails, so "e fires vacuously" cannot be forbidden outright.</p><p><b>Suggested change.</b> Replace "this is the only local reading" with "this is the literal local reading". Add the LSim2 observation, which strengthens the theorem.</p><h3>T2-d. Scope</h3><p>The theorem is correctly scoped in Section 6. It refutes one simulation (and, per T2-c, its two-phase repair), not the equivalence.</p></div></section><section id="5-section-4-3-analysis"><header><h2>5. Section 4.3 (analysis)</h2></header><div class="prose"><p>It is labelled as an assessment and not a theorem. I checked one claim: the "unavoidable gap" for a swap with observers on both sides. It is correct. If $f$ moves first, node $a$ is empty; if $g$ moves first, node $a+1$ is empty.</p><p>The claim that there are "only two shapes" of 3-cycles was not machine-checked by the authors and not by me. The report says so. No change is required beyond keeping the label.</p></div></section><section id="6-literature"><header><h2>6. Literature</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>Item</th><th>Check</th><th>Verdict</th></tr></thead><tbody><tr><td>Das et al. TCS 2016</td><td>Read: Figure 1, Theorems 3.1, 3.2, 3.5 and 3.6, $S^k \subseteq A^{5k}$; every Sim quantifier ranges over all robots</td><td>Correct</td></tr><tr><td>FSYY arXiv:2006.03249 (v2, Aug 2020, no journal version found)</td><td>Read the full text</td><td><b>Error.</b> The report says "Thm 12: no colour-based synchronizer works for visibility-preserving algorithms". The paper's own statements conflict. Section 4.2 opens with "no color-based synchronizer for an arbitrary visibility preserving algorithm". But the example (Lemma 11: $r_1$ leaves $r_4$'s view) is <i>not</i> visibility preserving. The conclusion says the impossibility holds "if the algorithm is not visibility preserving", and that it is "open whether there exists a color-based synchronizer … for visibility preserving algorithms". <b>Fix:</b> state Theorem 12 as "no colour-based synchronizer for algorithms that are not visibility preserving (five robots, rigid moves)". Also say that FSYY's five conditions are sufficient, and necessary only against a randomised adversary (Theorem 10), rather than "characterise". Lemma 11, Theorem 19 (5 colours, vicinity preserving) and "general question open" are correct.</td></tr><tr><td>Kirkpatrick et al. (PODC 2021 / DC 2024)</td><td>Abstract</td><td>Correct: OBLOT, bounded vs unbounded asynchrony, Cohesive Convergence</td></tr><tr><td>Feletti et al. SAND 2024</td><td>Local copy</td><td>Correct as far as checked: opaque robots, asynchrony issue</td></tr><tr><td>D'Emidio et al. Inf. Comput. 2018, "LUMI$^S \equiv$ LUMI$^A$ on graphs"</td><td>Not verified by me. It is quoted second-hand (via Sharma–Goswami–Sau).</td><td><b>Gap.</b> Check the primary source, or mark it "as quoted in". If true with <i>full</i> visibility on graphs, it is the right comparison point.</td></tr><tr><td>Forward citations, 2024–2026</td><td>Extended web search for myopic luminous robots with ASYNC and SSYNC, and luminous synchronizers with limited visibility</td><td>Nothing new that answers the question. <b>Missing row:</b> Kamei, Lamani, Ooshita, Tixeuil, Wada, <i>Gathering on rings for myopic asynchronous robots with lights</i> (OPODIS 2019; Theory Comput. Syst. 2025). It is myopic LUMI on rings under ASYNC, with no SSYNC/ASYNC separation. Add it as "No".</td></tr></tbody></table></div><p><b>Verdict on the literature claim.</b> I agree that the question is open. My confidence is similar, about 85%. I could not access the full text of the Kamei et al. journal version (Springer paywall). Like the authors, I could not access DBLP or Google Scholar forward-citation lists.</p></div></section><section id="7-required-corrections-summary"><header><h2>7. Required corrections (summary)</h2></header><div class="prose"><ol><li><b>Lemma 1:</b><ul><li>redefine the edges by the times of the visible parts of an effect (3a);</li><li>restrict the edges to view-changing activations, or state only the "if" direction (3b);</li><li>adjust the remark in Section 6 on M accordingly.</li></ul></li><li><b>Section 2, FSYY row:</b> fix the hypothesis of Theorem 12 (<i>not</i> visibility preserving), and "characterise" → "sufficient, and necessary against a randomised adversary".</li><li><b>Section 2:</b> verify the D'Emidio et al. row or mark it as second-hand. Add Kamei et al. 2025.</li><li><b>Section 4.2:</b><ul><li>"the only local reading" → "the literal local reading";</li><li>"four events" → "four steps (eight atomic events)";</li><li>optionally, $n \ge 5$;</li><li>optionally, add the two-phase-variant observation (T2-c).</li></ul></li><li><b>Section 4.4 (optional):</b> one sentence noting that Proposition 3 is an (R1) statement, and that a colour-task for $c' &gt; c$ needs a projection.</li></ol><p>None of these affects the report's headline status. The question stays open, and Theorem 2 stands.</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="report-ring-ssync-async-separation.html">← the report</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/ring-ssync-async-separation-review.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

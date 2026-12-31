@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referee report: proof/rendezvous-fcom-colours.md · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="report-rendezvous-fcom-colours.html">Rendezvous of two robots with external lights (FCOM), rigid ASYNC: 3 or 6 colours?</a><span aria-hidden="true">›</span><span>Referee report</span></nav>
+<header class="rep-head">
+<h1>Referee report: <code>proof/rendezvous-fcom-colours.md</code></h1>
+<p class="ref-callout"><span class="ref-k">Referee report on</span><a href="report-rendezvous-fcom-colours.html">Rendezvous of two robots with external lights (FCOM), rigid ASYNC: 3 or 6 colours?</a><span class="badge partial">Partly solved</span></p>
+<div class="row"><span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/rendezvous-fcom-colours-review.md">source</a></span></div>
+<details class="contents" open><summary>Contents <span class="n">6 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#verdict">Verdict</a><a href="#a-claim-1">(a) Claim 1</a><a href="#b-claim-2-the-four-simplifications">(b) Claim 2: the four simplifications</a><a href="#c-claim-3-the-tool">(c) Claim 3: the tool</a><a href="#d-literature">(d) Literature</a><a href="#summary-of-required-corrections">Summary of required corrections</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Referee, 22 October 2026. Scripts: <code>search/rendezvous-fcom/review/</code>. None of them imports the authors' code. About 5 CPU-minutes on one core.</p><section id="verdict"><header><h2>Verdict</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>claim</th><th>verdict</th></tr></thead><tbody><tr><td>1. With a common unit the answer is exactly 3</td><td><b>Upper bound false as argued.</b> FSVY16 Algorithm 5 does not solve rendezvous in the Masuzawa et al. model. It relies on <code>terminate</code>, which an FCOM robot cannot implement. Below is an explicit full-ASYNC execution, in fact an M-atomic one, that never meets. The lower bound 3 stands. With a common unit the honest status is <b>3 to 6</b>, and 3 under CM-atomic ASYNC by Masuzawa et al. App. N.</td></tr><tr><td>2. Four 5-colour simplifications fail</td><td><b>Correct.</b> I replayed all four executions independently with exact arithmetic. Small wording points below.</td></tr><tr><td>3. CEGIS tool: accepts the 6-colour algorithm, refutes the 4-colour one</td><td><b>Correct as stated.</b> An independent checker gives the same verdicts, and also confirms that the 4-colour algorithm passes under CM-atomic ASYNC. The model of ASYNC is sound as an under-approximation.</td></tr><tr><td>Literature</td><td>Adequate, with one omission: Masuzawa et al. Appendix N already treats the common-unit FCOM case.</td></tr></tbody></table></div><p>The report's headline "the gap is entirely about disagreeing units" (Section 4.2, <i>Consequence</i>; Status item 1) must be withdrawn.</p></div></section><section id="a-claim-1"><header><h2>(a) Claim 1</h2></header><div class="prose"><h3>What holds</h3><ul><li><b>Algorithm 5 is invariant under the frame changes.</b> FSVY16 Theorem 19 / Algorithm 5 (p. 14–15 of <code>Flocchini2016Constant.pdf</code>) is an FCOM algorithm. Every destination has the form λ·(other's position), where λ depends on the colour seen and the distance. It is therefore invariant under the rotations and reflections applied at each Look.</li><li><b>Rigid moves are a special case.</b> A rigid execution is a non-rigid execution with parameter δ.</li><li><b>Knowing δ gives a common unit.</b> FSVY16 says so itself on p. 13.</li><li><b>The designated start colour matches.</b> Algorithm 5 starts in <code>Start</code>.</li><li><b>Light-update timing matches.</b> In both papers the update takes effect at the end of Compute.</li><li><b>Destinations do depend on the unit,</b> through δ/(2·dist). That is fine with a common unit.</li><li><b>The lower bound is correct.</b> Otaka–Frei–Wada Thm 1 (<code>Otaka2026TwoState.pdf</code>, p. 7–8) assumes rigid SSYNC, chirality, a shared unit, fixed frames and the designated colour A. Every such execution is admissible in VD+FUD with equal units under full ASYNC. Masuzawa et al. restate it as their Theorem 2(1) "even with … a common unit distance".</li></ul><h3>The error</h3><p>Line 20 of Algorithm 5 says <code>terminate</code>: a robot that sees <code>Come</code> at distance 0 writes <code>Come</code> and halts. Neither model can implement this.</p><ul><li>An FCOM robot does not see its own light. It is oblivious otherwise: FSVY16 §2 says "by their next cycle they forget even the color of their own light".</li><li>In Masuzawa et al. (§2.1–2.3) robots are activated forever, each action is a function of the snapshot only, and there is no halting state.</li></ul><p>So <code>terminate</code> can only mean "stay in this cycle". With that reading the algorithm fails. <code>review/alg5_trace.py</code> replays the following execution, with δ = 1, r at 0, s at 3/2, both in <code>Start</code>:</p><ol><li>r Looks, sees <code>Start</code> at 3/2 ∈ (1,2], becomes <code>Ready</code> and stays.</li><li>s Looks, sees <code>Ready</code> at 3/2 and writes <code>Come</code>, with destination the midpoint 3/4. <b>Its move is delayed.</b></li><li>r Looks, sees <code>Come</code> at 3/2, writes <code>Ready</code> and moves to 3/2. s is still there.</li><li>r Looks: it sees <code>Come</code> at distance 0, so it computes <code>Come</code> ("terminate", that is, stay).</li><li>s now performs its delayed move to 3/4. r writes <code>Come</code>. Both robots are <code>Come</code>, idle, at distance 3/4.</li><li>From here both robots are activated together, forever:<ul><li>(<code>Come</code>, <code>Come</code>, d = 3/4): both write <code>Ready</code> and move to the other robot, so they <b>swap</b>;</li><li>(<code>Ready</code>, <code>Ready</code>, d = 3/4 ≤ δ): both write <code>Come</code> and stay (line 15 needs d ∈ (δ,2δ]);</li><li>the pair is back at (<code>Come</code>, <code>Come</code>, 3/4).</li></ul></li></ol><p>The execution is fair and the robots never meet. No robot ever Looks during a peer's Move, so the execution is even <b>M-atomic</b>. It is not CM-atomic, because of steps 2–4.</p><p><b>Robustness check</b> (<code>review/alg5_check.py</code>, <code>alg5_fixes.py</code>):</p><ul><li>An exhaustive search over a discretised 1D full-ASYNC adversary finds this cycle at once. 1D is exact here, because every destination lies on the line through the two robots.</li><li>If <code>terminate</code> is made a permanent halt (<code>alg5_check_term.py</code>), no bad cycle is found for grid sizes 1/4 and 1/8. That is evidence that the halting state is the only problem.</li><li>Three one-line repairs that keep 3 colours still fail, among them "midpoint whenever d ≤ 2δ" and "<code>Come</code> at distance 0 writes <code>Ready</code>".</li></ul><p>So FSVY16 Theorem 19 is valid only for robots with a permanent halting state, which is extra private memory. That is not FCOM, and it is not the model of the question.</p><h3>Fixes required</h3><ol><li>Withdraw the Proposition of §4.2, Status item 1 and the "Consequence" paragraph.</li><li>Replace them with this: with a common unit, rigid moves and full ASYNC, the bounds are <b>3 ≤ c ≤ 6</b>.<ul><li>Lower bound: Otaka–Frei–Wada.</li><li>Upper bound: Masuzawa Thm 10, specialised to equal units.</li><li>Under CM-atomic ASYNC with a common unit, 3 colours suffice (Masuzawa et al. App. N). They note explicitly that this does not extend to M-atomic ASYNC.</li></ul></li><li>The common-unit case is therefore a natural <i>sub</i>-question, perhaps easier. It does not settle anything.</li><li>Optionally, record the counterexample to FSVY16 Thm 19 under the FCOM reading. That is a (small) finding in its own right.</li><li>Change caveat 1 in §6 accordingly.</li></ol></div></section><section id="b-claim-2-the-four-simplifications"><header><h2>(b) Claim 2: the four simplifications</h2></header><div class="prose"><p><code>review/variants_replay.py</code> replays each execution with an exact <span class="fm"><var>κ</var><sub><var>x</var></sub></span>(d) = ⌊log₂(d/u_x)⌋ mod 3.</p><div class="table-wrap"><table><thead><tr><th>case</th><th>units used</th><th>outcome</th><th>weakest scheduler needed</th></tr></thead><tbody><tr><td>1. start in C₀, no I</td><td><span class="fm"><var>u</var><sub><var>r</var></sub></span> = <span class="fm"><var>u</var><sub><var>s</var></sub></span> = 1, D = 2 (both offset 1)</td><td>swap, then both see M and stay forever</td><td>FSYNC</td></tr><tr><td>2. I + N merged into Y → (M,O)</td><td>any</td><td>swap, then dead in M</td><td>FSYNC</td></tr><tr><td>3. I + M merged into X → (<span class="fm"><var>C</var><sub><var>κ</var></sub></span>,S)</td><td><span class="fm"><var>u</var><sub><var>r</var></sub></span> = 1, <span class="fm"><var>u</var><sub><var>s</var></sub></span> = 7/8, D = 3 (both κ = 1)</td><td>r halves forever; s rewrites a phase colour from a mid-move Look each time</td><td>genuine ASYNC (s Looks while r moves)</td></tr><tr><td>4. no N</td><td><span class="fm"><var>u</var><sub><var>r</var></sub></span> = 1, <span class="fm"><var>u</var><sub><var>s</var></sub></span> = 4, D = 5 (offsets (2,1))</td><td>only r moves, by halves, forever</td><td>round-robin, all cycles atomic</td></tr></tbody></table></div><p>All four are valid. Minor points:</p><ul><li><b>§4.3 case 4.</b> "Round-robin-like" undersells it: the execution is an actual RR execution, so the variant fails even in RR/SSYNC. "Whenever the units differ" should read "whenever <span class="fm"><var>κ</var><sub><var>r</var></sub></span>(D) ≠ <span class="fm"><var>κ</var><sub><var>s</var></sub></span>(D)". With units (0.31, 0.77) the tool reports <code>ok</code> for this variant.</li><li><b>§4.3 intro.</b> "The tool also finds each one" is too strong. <code>variants.py</code> finds <i>a</i> counterexample for each variant, but not always the hand execution. For <code>start_C0</code> its nogood goes through N rather than through the offset-1 swap.</li><li><b>Case 3.</b> Say explicitly that it needs both units in the same class at D, for example equal units.</li></ul></div></section><section id="c-claim-3-the-tool"><header><h2>(c) Claim 3: the tool</h2></header><div class="prose"><p>I read <code>sim.py</code>. Its model of ASYNC is sound as an under-approximation:</p><ul><li><b>Look</b> fixes the rule and an absolute target, so snapshots can be stale.</li><li><b>Write</b> is a separate event at the end of Compute, so a peer can see the old colour after the Look, or the new colour before the Move.</li><li><b>Move</b> stops at fractions {1/4, 1/2, 1} (or {1/2, 1}) of the remaining path, so a robot can be seen mid-move.</li><li><b>At distance 0</b> the rule is (Keep, S), as in Masuzawa et al. §2.4.3.</li><li><b>Normalisation by <span class="fm">2<sup><var>m</var></sup></span></b> keeps every class.</li><li><b>The counterexample criterion is sound.</b> In an SCC with Look-edges of both robots, a closed walk returns each robot to its own phase, so both complete infinitely many cycles.</li><li><b>Nogoods are sound.</b> The execution depends only on the rules it uses, for a fixed unit pair.</li><li><b>1D is exact</b> for S/H/O destinations, and reflections are irrelevant to them.</li></ul><p>Independent re-check (<code>review/class_check.py</code>: exact κ, rational units, fractions {1/4, 1/2, 3/4, 1}, eight unit ratios including equal units):</p><div class="table-wrap"><table><thead><tr><th>algorithm</th><th>full ASYNC</th><th>CM-atomic ASYNC</th></tr></thead><tbody><tr><td>NS-FCOM-6-color</td><td>no bad cycle</td><td>no bad cycle</td></tr><tr><td>NS-FCOM-4-color</td><td>bad cycle for all 8 ratios</td><td>no bad cycle</td></tr></tbody></table></div><p>The 4-colour bad cycle is a genuine one: r Looks while s is part-way through its initial I-move, and so sees C₀ at a different class.</p><p>I reran <code>known.py</code>, <code>variants.py</code> and <code>cand.py</code>, and their outputs match §5.</p><p>Gaps to state in §5/§6:</p><ol><li><b>Transitions are dropped silently.</b> Transitions whose denominators exceed <span class="fm">2<sup><var>K</var></sup></span> are dropped and not counted. In my checker about 45–2,600 transitions are cut on the 6-colour runs, so "no counterexample" is a weak sanity check. The report already says it is not a proof; add the cut counts.</li><li><b>The initial distance is fixed.</b> It is D = 1 with <span class="fm"><var>a</var><sub><var>r</var></sub></span> = 0.31, so only one phase of D relative to r's class boundaries is tried.</li><li><b><code>known.py</code> uses fractions {1/2, 1}.</b> The {1/4, 1/2, 1}, K = 6 run for the 6-colour algorithm is the first line of <code>variants.py</code>. §5 should cite the right script.</li><li><b>Wording.</b> "It accepts the published 6-colour algorithm" should read "finds no counterexample within the bounded adversary".</li></ol></div></section><section id="d-literature"><header><h2>(d) Literature</h2></header><div class="prose"><ul><li><b>Search.</b> I re-ran an arXiv search (rendezvous ∧ lights ∧ robots, newest first) and found nothing after 2610.09713 that touches FCOM colour counts.</li><li><b>The verdict "3–6 open in VD+FUD" stands.</b></li><li><b>Omission.</b> The table and §4.2 should cite <b>Masuzawa et al. Appendix N</b>. It already handles the common-unit FCOM case: 3 colours under CM-atomic ASYNC, and they warn that M-atomic is not covered. The claim that "neither paper states the consequence" is moot once claim 1 falls.</li><li><b>Otaka–Frei–Wada's proof is informal.</b> The four "subcases" are described with an apparent typo (subcases 3 and 4 read alike). The argument is nevertheless clear, and Masuzawa et al. adopt it.</li></ul></div></section><section id="summary-of-required-corrections"><header><h2>Summary of required corrections</h2></header><div class="prose"><ol><li>§0 item 1, §4.2 and the "Consequence" paragraph: retract "exactly 3 with a common unit". State 3–6 for full ASYNC, and 3 under CM-atomic ASYNC (Masuzawa App. N). Add the Algorithm 5 counterexample.</li><li>§2: add Masuzawa App. N to the table. Mark FSVY16 Thm 19 as needing a halting state.</li><li>§4.3: the wording fixes for cases 3 and 4 and for "the tool also finds each one".</li><li>§5/§6: report the cut transitions and the fixed initial phase, and cite the right script for the {1/4, 1/2, 1} run.</li><li>§7: add the common-unit full-ASYNC case as an open sub-question.</li></ol></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="report-rendezvous-fcom-colours.html">← the report</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/rendezvous-fcom-colours-review.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

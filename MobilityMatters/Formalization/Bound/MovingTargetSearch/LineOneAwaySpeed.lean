@@ -1,0 +1,48 @@
+module
+
+public import MobilityMatters.Survey.MovingTargetSearch.Models.Assumptions.LineOneAwaySpeed
+
+@[expose] public section
+
+/-!
+# The rows of the variant `line_one_away_speed` of the family `moving-target-search`, bound to its model
+
+GENERATED FILE, by `scripts/formalize.py` (`ROW_BINDINGS`; repair 3 of the
+formalisation audit of 23 Nov 2026).  For every row of the variant, the row applied
+to the variant's generated model, its assumptions theorem and the reviewed bindings
+of its scope parameters (`<row>_at_model`), the same at every generated sibling model
+(`<row>_at_<sibling>`), and the non-vacuity obligations of its classes.  A proof is
+credited to the row only with one of these statements; the ledger is
+`Formalization/Bindings.json`.
+-/
+
+namespace Claims.moving_target_search
+
+open MobilityMatters.Formalization
+open MobilityMatters.Survey.MovingTargetSearch.Models
+
+/-- `obligation_Alpern2003Theory_line_one_away_speed_0` at the variant's model `model_line_one_away_speed`: a proof counts for the row only with this statement (`accept.py`). -/
+def obligation_Alpern2003Theory_line_one_away_speed_0_at_model : Prop :=
+  obligation_Alpern2003Theory_line_one_away_speed_0 (M := model_line_one_away_speed) (hassumptions := model_line_one_away_speed_assumptions)
+
+theorem obligation_Alpern2003Theory_line_one_away_speed_0_at_model_iff : obligation_Alpern2003Theory_line_one_away_speed_0_at_model ↔
+    obligation_Alpern2003Theory_line_one_away_speed_0 (M := model_line_one_away_speed) (hassumptions := model_line_one_away_speed_assumptions) :=
+  Iff.rfl
+
+/-- `obligation_lb_Alpern2003Theory_line_one_away_speed_0` at the variant's model `model_line_one_away_speed`: a proof counts for the row only with this statement (`accept.py`). -/
+def obligation_lb_Alpern2003Theory_line_one_away_speed_0_at_model : Prop :=
+  obligation_lb_Alpern2003Theory_line_one_away_speed_0 (M := model_line_one_away_speed) (hassumptions := model_line_one_away_speed_assumptions)
+
+theorem obligation_lb_Alpern2003Theory_line_one_away_speed_0_at_model_iff : obligation_lb_Alpern2003Theory_line_one_away_speed_0_at_model ↔
+    obligation_lb_Alpern2003Theory_line_one_away_speed_0 (M := model_line_one_away_speed) (hassumptions := model_line_one_away_speed_assumptions) :=
+  Iff.rfl
+
+/-- `obligation_optimal_time_line_one_away_speed` at the variant's model `model_line_one_away_speed`: a proof counts for the row only with this statement (`accept.py`). -/
+def obligation_optimal_time_line_one_away_speed_at_model : Prop :=
+  obligation_optimal_time_line_one_away_speed (M := model_line_one_away_speed) (hassumptions := model_line_one_away_speed_assumptions)
+
+theorem obligation_optimal_time_line_one_away_speed_at_model_iff : obligation_optimal_time_line_one_away_speed_at_model ↔
+    obligation_optimal_time_line_one_away_speed (M := model_line_one_away_speed) (hassumptions := model_line_one_away_speed_assumptions) :=
+  Iff.rfl
+
+end Claims.moving_target_search

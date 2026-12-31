@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The torus with two colours: where the proof stands · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-exploration-luminous">Exploration by luminous robots</a><span aria-hidden="true">›</span><span>The torus with two colours: where the proof stands</span></nav>
+<header class="rep-head">
+<h1>The torus with two colours: where the proof stands</h1>
+<p class="lede">The map of the whole proof: five of the six open items of the structural report are closed, and Statement S is proved: on a torus with 3 | C and 3 | R, three robots with two colours cannot explore perpetually. The map also records the forty-one corrections found on the way and what the refereeing confirmed.</p>
+<div class="row">
+<span class="badge proved">The map: Statement S is proved</span>
+<span class="badge formalised">Partly in Lean</span>
+<span class="muted rep-links">survey: <a href="https://debasishpattanayak.com/mobility-matters/#/problem/exploration-luminous/torus-fsync-perpetual">exploration-luminous/torus-fsync-perpetual</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/torus-two-colours-status.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">9 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#1-the-claim">1. The claim</a><a href="#2-the-reports-and-what-each-one-adds">2. The reports, and what each one adds</a><a href="#3-the-chain-in-eight-links">3. The chain, in eight links</a><a href="#4-what-is-conditional-on-what">4. What is conditional on what</a><a href="#5-the-alone-bit-and-the-parity-and-the-one-exception-that-is-still-open">5. The "alone" bit and the parity, and the one exception that is still open</a><a href="#6-the-corrections-found-on-the-way">6. The corrections found on the way</a><a href="#7-what-is-still-open">7. What is still open</a><a href="#8-the-other-open-questions-of-the-survey">8. The other open questions of the survey</a><a href="#9-confidence">9. Confidence</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>This is the map of the proof. It says what is proved, by which report, what was corrected on the way, and what is still open. Read it first; the reports it refers to are long.</p><section id="1-the-claim"><header><h2>1. The claim</h2></header><div class="prose"><blockquote><p><b>Statement S.</b> On a <code>C x R</code> torus with <code>3 | C</code> and <code>3 | R</code> (<code>C, R &gt;= 6</code>), no algorithm for three robots with two colours (visibility φ = 1, FSYNC, no common chirality, self-inconsistent frames, exclusivity) explores the torus perpetually.</p></blockquote><p><b>Statement S is proved</b>, by the chain of nine reports listed in Section 2, with the qualifications of Section 4. The last two reports close the hole that the refereeing had found in the chain.</p><p>This is the "only if" half of the survey question ("Can three robots with two colours explore a torus perpetually without common chirality?"). The "if" half was already settled: Algorithm B of <code>proof/torus-two-colours.md</code> explores every torus on which <code>3</code> does not divide both sides. Together:</p><blockquote><p><b>Two colours suffice to explore a <code>C x R</code> torus perpetually (φ = 1, FSYNC, no chirality) if and only if <code>3</code> does not divide both <code>C</code> and <code>R</code>.</b></p></blockquote><p>The computer-assisted search of the round-2 report covered the 45 tori with <code>3 | C</code>, <code>3 | R</code> and <code>6 &lt;= C &lt;= R &lt;= 30</code>; the structural round removes the bound on the sides.</p></div></section><section id="2-the-reports-and-what-each-one-adds"><header><h2>2. The reports, and what each one adds</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>report</th><th>what it adds</th><th>referee</th></tr></thead><tbody><tr><td><code>torus-two-colours.md</code> §6</td><td>the model, Algorithm B (the "if" half), the adjacent-pair lemma, and the computer-assisted "only if" for the 45 tori with <code>3 | C</code>, <code>3 | R</code>, <code>6 &lt;= C &lt;= R &lt;= 30</code></td><td>—</td></tr><tr><td><code>torus-two-colours-structural.md</code></td><td>the mechanism: a correct algorithm keeps a rigid pair of differently coloured robots and a frozen third robot; the pair must turn at every meeting; the pattern sweeps a line that advances by three nodes per cycle. <b>This is where the factor 3 comes from</b>, and it is not an artefact of Algorithm B.</td><td><code>...-structural-review.md</code></td></tr><tr><td><code>torus-two-colours-cluster.md</code></td><td>item <b>(O1)</b>: the classification of the configurations of three robots and the case analysis of the cluster shapes.</td><td><code>...-cluster-review.md</code></td></tr><tr><td><code>torus-two-colours-meetings.md</code></td><td>items <b>(O2)</b>, <b>(O3a)</b> and <b>(O4)</b>: the cluster configurations and the moves the adversary can force in them; and the spacing of the only surviving pattern, 3 for <b>both</b> choices of the turn direction.</td><td><code>...-meetings-review.md</code></td></tr><tr><td><code>torus-two-colours-colours.md</code></td><td>item <b>(O3b)</b>: the colour-change bits of the rules, and the <b>parity obstruction</b>.</td><td><code>...-colours-review.md</code></td></tr><tr><td><code>torus-two-colours-branches.md</code></td><td>the three branches the meetings report left open.</td><td><code>...-branches-review.md</code></td></tr><tr><td><code>torus-two-colours-final.md</code></td><td>the two recursions of the branches report, with the colour-change bits.</td><td><code>...-final-review.md</code></td></tr><tr><td><code>torus-two-colours-samepair.md</code></td><td>the <b>hole</b>: the strong form of Lemma 2.2, "a same-coloured adjacent pair with an isolated third robot is fatal whatever the colour-change bits". Its Lemmas 1-8 are the local part; the report names the exact residual.</td><td>—</td></tr><tr><td><code>torus-two-colours-cycle.md</code></td><td><b>the residual</b>: the same-coloured-pair cycle cannot be instantiated at all, so the strong form holds and the chain closes.</td><td>—</td></tr></tbody></table></div></div></section><section id="3-the-chain-in-eight-links"><header><h2>3. The chain, in eight links</h2></header><div class="prose"><ol><li>The initial configuration is the all-isolated one (fatal, Theorem 1 of the main report), a <code>P</code> configuration, or a cluster (Theorem 1 of the cluster report).</li><li>A cluster is fatal or reaches the travelling configuration (Theorem 2 of the cluster report, with the samepair report's repair of Lemma 3.3(b)).</li><li>In a <code>P</code> configuration the pair's rules are a rigid march or the staircase (Lemma 2.5 of the branches report); the staircase is fatal (Theorem 7.4 of the branches report); in a rigid march the lone robot is frozen and lies on the line of the pair or at distance 1 from it, and the pair meets it.</li><li>At the meeting: if the lone robot has the trailer's colour, the meeting is fatal; if it has the leader's colour, the execution follows the standard spacing-3 pattern, whose visited set is a proper subset when <code>3 | R</code> (and, for the transpose, when <code>3 | C</code>).</li><li>The colour-change bits of the standard chain are forced or are irrelevant (Lemmas E, F, G of the colours report); the "alone" bit cannot break the chain (Lemma H of the colours report, with the caveat of Section 5).</li><li>The two recursions of the branches report, with the bits, are closed (Lemmas 2-5 of the final report).</li><li><b>The strong form of Lemma 2.2 holds</b> (the samepair report's Lemmas 1-8, and the cycle report's Claim 4.1: the same-coloured-pair cycle cannot be instantiated, because the canonical <code>L</code> shape has eleven successors and every one of them is fatal or leads back to a <code>B+</code> whose "away" round gives the all-isolated configuration).</li><li>The spacing-3 pattern sweeps the rows <code>y = a (mod 3)</code> and one column, so its visited set is a proper subset of <code>T</code> when <code>3 | R</code>; the transposed pattern gives the same when <code>3 | C</code>. Under <code>3 | C</code> and <code>3 | R</code> both apply.</li></ol></div></section><section id="4-what-is-conditional-on-what"><header><h2>4. What is conditional on what</h2></header><div class="prose"><ul><li>Each report proves its own part. The later reports quote the earlier lemmas; they do not re-prove them, and they say so. The cycle report, for instance, quotes six reports.</li><li>The confidence of the cycle report in Statement S <i>as a whole</i> is about 70%: the imported lemmas are quoted, and the weakest link is its own Claim 4.1, at 80%.</li><li>The refereeing confirmed the three results the chain depends on most: <b>Theorem 8.2 of the meetings report</b> (the spacing is 3, for both sides of the turn), <b>Lemma H of the colours report</b> (the parity obstruction), and <b>the two block cycles of the final report</b>. The colours report was found to have <b>no error in any lemma</b>.</li><li>Nine further corrections were found by the refereeing and applied: 39 in the four reports, plus two more found later (Section 6).</li><li>Nothing in the chain uses a computer search. The small scripts in <code>search/torus-two-colours-*/</code> only re-do the arithmetic of hand-written traces.</li></ul></div></section><section id="5-the-alone-bit-and-the-parity-and-the-one-exception-that-is-still-open"><header><h2>5. The "alone" bit and the parity, and the one exception that is still open</h2></header><div class="prose"><p>The lone robot is alone for exactly the <code>C − 2</code> rounds of the sweep and the <code>R − 4</code> rounds of the transverse march, so if the rule for the view "no neighbour" changed its colour, the lone robot would arrive at the meetings with the wrong colour, and the meeting would be fatal. The only escape is for the parity to come out right, which forces <code>C</code> and <code>R</code> to be even, that is, <code>6 | C</code> and <code>6 | R</code> (Lemma H of the colours report).</p><p><b>The exception is genuine in the model these reports use.</b> The model lets the <i>initial configuration</i> depend on the torus, and Statement S is a statement about one torus at a time; the reports do not assume that one algorithm must work on all tori at once. So the tori with <code>6 | C</code> and <code>6 | R</code> — <code>6 x 6</code>, <code>6 x 12</code>, <code>12 x 12</code>, ... — are <b>not</b> covered by the parity argument. (In the survey's model, where an algorithm is a family <code>Cl, Init, T</code> with <code>Init</code> a function of the torus and one algorithm is expected to work on every torus, the exception would be closed by the <code>9 x 9</code> torus. The reports should be read in the model they state, and this difference is worth flagging to whoever writes the survey entry.)</p></div></section><section id="6-the-corrections-found-on-the-way"><header><h2>6. The corrections found on the way</h2></header><div class="prose"><p>Forty-one, in all, marked in the reports themselves, so that no false claim survives in them. The list is in <code>proof/torus-corrections-applied.md</code>.</p><ol><li><b>The "safe direction" argument of Theorem 1</b> (structural report): the two sets of unsafe positions do meet, and moving in opposite directions can <i>decrease</i> a distance. The conclusion needs <code>C &gt;= 6</code>, which is all that matters.</li><li><b>The unconfined third robot</b> in Theorem 2, Part 1 (structural report): from "the pair never leaves its two nodes" one cannot conclude that PTE fails.</li><li><b>The circular side-meeting case of Theorem 3</b> (structural report): the meeting is exactly a round in which the pair's views change.</li><li><b>The spacing-2 pattern of Theorem 5</b> (structural report): it does not repeat, it collides in the second cycle; and <code>3 | R</code> does not imply that <code>R</code> is even, so the obstruction as stated did not cover the <code>9 x 9</code> torus.</li><li><b>Section 6(a) of the cluster report</b>: a same-coloured pair does <i>not</i> become differently coloured when the rule changes the colour.</li><li><b>Lemma 5.5 of the branches report</b>: the "diagonal march" and the "rigid Westward march" describe one possible play of the adversary, but the adversary has better ones.</li><li><b>Lemma 5.3 of the branches report</b>: the cell labelled <code>B+</code> is correct only in the colour-bit case in which the two robots keep their colours.</li><li><b>Lemma 5 of the samepair report</b>: its proof uses that the same-colour rule keeps the colour; in the flipping reading the new pair is differently coloured and the proof stops.</li><li>Thirty-four further corrections, listed in the four reviews and in <code>proof/torus-corrections-applied.md</code>: a mis-identified corner in one table cell, a hand-off whose claimed collision cannot happen, three false "pairwise non-adjacent" steps, a theorem whose "at most four rounds" bound is not established once colour actions are allowed, an "exhaustive" analysis that is not exhaustive, a false cell, and the mislabelled and mis-cited cells of four tables.</li></ol><p>The lesson, which the status document of the previous round already stated, is worth repeating: <b>a pattern that looks like a pattern is not a pattern.</b> Every surviving pattern must be traced for at least two full cycles, with the colours tracked, before it is called a pattern. Three times in this round a plausible-looking pattern died in a colour-bookkeeping detail, once a claimed repetition turned out to be a collision, and once a "case analysis" was found not to be exhaustive.</p></div></section><section id="7-what-is-still-open"><header><h2>7. What is still open</h2></header><div class="prose"><ul><li><b>The parity exception of Section 5</b>: the tori with <code>6 | C</code> and <code>6 | R</code> are not covered by Lemma H, in the model the reports use.</li><li><b>The bits that do not affect the chain</b>: <code>pi(c_T)</code>, <code>rho'(c)</code> and <code>rho'''(c)</code>.</li><li><b>A referee for the last four reports</b> (<code>samepair</code>, <code>cycle</code>, and the second reading of the five that have one). The cycle report quotes six reports without re-proving them, and the chain is only as strong as its weakest link: Claim 4.1, at 80%.</li><li><b>A publication-quality write-up.</b> The proof is spread over nine reports, written in parallel by several agents and refereed in part; it would need to be turned into one paper, with the case analyses unified.</li><li>The "if" half (Algorithm B) is checked for the tori with <code>4 &lt;= C, R &lt;= 40</code>; the hand proof covers the general case.</li></ul></div></section><section id="8-the-other-open-questions-of-the-survey"><header><h2>8. The other open questions of the survey</h2></header><div class="prose"><p>Unchanged, and listed in <code>proof/crash-terminating-colours.md</code>, <code>proof/grid-one-colour.md</code>, <code>proof/trees-known-n-every-n.md</code> and <code>proof/dispersion-promise-mid.md</code>.</p></div></section><section id="9-confidence"><header><h2>9. Confidence</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>claim</th><th>confidence</th></tr></thead><tbody><tr><td>the mechanism (rigid pair, frozen third robot, turn at every meeting, sweep line advancing by 3)</td><td>85%</td></tr><tr><td>Theorem 8.2 of the meetings report (the spacing)</td><td>90% (VERIFIED by the referee)</td></tr><tr><td>Lemma H of the colours report (the parity)</td><td>90% (VERIFIED by the referee)</td></tr><tr><td>the two block cycles of the final report</td><td>90% (VERIFIED by the referee)</td></tr><tr><td>Claim 4.1 of the cycle report (the cycle cannot be instantiated)</td><td>80%</td></tr><tr><td>link 7 of the chain (the strong form of Lemma 2.2)</td><td>75%</td></tr><tr><td><b>Statement S as a whole</b></td><td><b>70%</b></td></tr><tr><td>the "if" half (Algorithm B)</td><td>95%</td></tr></tbody></table></div></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/torus-two-colours-status.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

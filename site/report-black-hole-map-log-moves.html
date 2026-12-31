@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W5: Dobrev&#x27;s two-agent map protocol with O(n log n) moves · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-black-hole-search">Black hole search</a><span aria-hidden="true">›</span><span>W5: Dobrev's two-agent map protocol with $O(n \log  n)$ moves</span></nav>
+<header class="rep-head">
+<h1>W5: Dobrev's two-agent map protocol with $O(n \log  n)$ moves</h1>
+<div class="row">
+<span class="badge proved">Upper bound of $O(n \log  n)$ moves proved in Lean</span>
+<span class="muted rep-links">survey: <a href="https://debasishpattanayak.com/mobility-matters/#/problem/black-hole-search">black-hole-search</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/black-hole-map-log-moves.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">8 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#0-status-6-nov-2026">0. Status (6 Nov 2026)</a><a href="#1-model">1. Model</a><a href="#2-literature">2. Literature</a><a href="#3-method-the-protocol-a-port-of-algorithm-3">3. Method: the protocol (a port of Algorithm 3)</a><a href="#4-result">4. Result</a><a href="#5-checks">5. Checks</a><a href="#6-caveats">6. Caveats</a><a href="#7-what-remains-open">7. What remains open</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<section id="0-status-6-nov-2026"><header><h2>0. Status (6 Nov 2026)</h2></header><div class="prose"><p><b>Done.</b>  Both target rows are proved over the generated model <code>model_async_map</code>:</p><ul><li><code>black-hole-search.obligation_Dobrev2006Searching_async_map_0</code> — <code>GeneratedMapLogMoves.result_async_map</code>;</li><li><code>black-hole-search.obligation_optimal_time_async_map</code> — <code>GeneratedMapLogMoves.optimal_time_async_map</code>, <b>qualified</b>: the generator states it as the same upper-bound <code>Claim</code>, so only the <code>O(n log n)</code> half is proved; the <code>Ω(n log n)</code> half is not stated.</li></ul><p><code>#print axioms</code> of both: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>.  No <code>sorry</code>, no <code>native_decide</code>.  This is a formal verification of a known result (Dobrev, Flocchini, Prencipe, Santoro 2006, Theorem 5.3, upper bound), not a new result.</p></div></section><section id="1-model"><header><h2>1. Model</h2></header><div class="prose"><p><code>model_async_map</code> (<code>Assemble/BlackHole.lean</code>) uses <code>GraphInst</code>: a finite, simple (<code>NoLoops</code>), 2-connected (<code>TwoConnected</code>) port-labelled graph with a safe home base <code>h</code>. The agents have the map, and the nodes have whiteboards with atomic read-and-write. The black hole <code>b ≠ h</code> is arbitrary, and executions follow any fair asynchronous schedule. An algorithm (<code>MapAlgo</code>) is a protocol for every instance. Its cost (<code>CostBoundWith .async</code>) is the number of moves (<code>movesBefore</code>: traversals of links) before a solved configuration. The bound must hold for every <code>b</code> and every fair schedule. Scheduler waiting time is not counted. The rows ask for two agents and <code>Bound.bigO (n · Nat.log2 n)</code>.</p></div></section><section id="2-literature"><header><h2>2. Literature</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>Source</th><th>Model</th><th>Result</th><th>Relevance</th></tr></thead><tbody><tr><td>Dobrev, Flocchini, Prencipe, Santoro, <i>Searching for a black hole in arbitrary networks</i>, Distrib. Comput. 2006, §5 (local PDF)</td><td>asynchronous, whiteboards, two agents at a safe home base, complete topological knowledge, 2-connected graph</td><td>Algorithm 3 <i>CompleteKnowledge</i> with Algorithm 4 <i>PartitionC</i>; Lemma 5.2 (connected partition); Theorem 5.3: <code>O(n log n)</code> moves, optimal by the ring lower bound of Dobrev et al. 2007</td><td>the source of the protocol and of the upper bound proved here</td></tr><tr><td>Repository: <code>Papers/ConnectedPartition.lean</code></td><td>any graph with the avoidance form of 2-connectivity</td><td>Lemma 5.2 (<code>exists_partition</code>, <code>dobrev_lemma_5_2</code>), by one-node extensions</td><td>used by every phase split</td></tr><tr><td>Repository: <code>Papers/BlackHoleMapTwoAgents.lean</code></td><td>same model</td><td>a qualitative two-agent solver (st-numbering, home round trips) with no <code>O(n log n)</code> bound</td><td>superseded for the cost row; still used by <code>optimal_agents_async_map</code></td></tr></tbody></table></div><p>Verdict: the result is the source's. Confidence that the Lean statement matches the row: high. The model is the repository's generated model, and the cost is moves. The literature check was not repeated beyond the source and the repository's earlier W5 checkpoint. No novelty is claimed.</p></div></section><section id="3-method-the-protocol-a-port-of-algorithm-3"><header><h2>3. Method: the protocol (a port of Algorithm 3)</h2></header><div class="prose"><p>The protocol follows the source. Working sets ("parts") are computed by <i>PartitionC</i>. When this is not the first split, the other agent's part contains the node <code>v</code> it may be in transit to. Each agent explores its part by cautious walk along a tour. The agent that finishes first follows the other agent's trace from the node where the parts were computed, up to that agent's last safe node. There it computes the next parts, leaves a note, and explores its own new part. The other agent reads the note when it comes back to that node. When one unexplored node is left, it is the black hole.</p><p>The Lean form (<code>Papers/BlackHoleMapLogMoves.lean</code>):</p><ul><li><b>Phases</b> (<code>PD</code>) are a function <code>pd</code> of a <b>history</b> of events <code>(i, j)</code>. In an event, agent <code>i</code> found the first unconfirmed new step <code>j</code> of the other agent's route. <code>pd [] = pd0</code>, and <code>pd (H ++ [e]) = nextPD (pd H) e</code>. A phase holds:<ul><li>the explored set <code>E</code> (connected, contains <code>h</code>);</li><li>the two parts (their union is <code>V \ E</code>; each part is good for <code>E</code>);</li><li>the start node <code>s</code> and the in-flight node <code>y</code>;</li><li>one route per agent: a closed walk from <code>s</code> inside <code>E ∪ part</code>, through its part, with at most <code>2n + 1</code> nodes (<code>exists_tour</code>, built by inserting detours).</li></ul></li><li><b><code>nextPD</code></b> adds the finisher's part and the confirmed nodes of the other route to <code>E</code>. It then splits the rest with Lemma 5.2 at the edge <code>(R[j], R[j+1])</code> (<code>split_exists</code>). The other agent gets <code>R[j+1]</code> and <code>⌊m/2⌋</code> nodes, and its route starts <code>R[j], R[j+1]</code>.</li><li><b>Whiteboards</b> hold the last history written there and a list of confirmations <code>(phase, agent, position)</code>.</li><li><b>Walk</b>: a step that is not new is one move. A new step is cautious: go, come back, confirm, go again. At stages 0 and 2 the agent first <b>adopts</b> an event addressed to its position.</li><li><b>Chase</b>: the chaser follows the other route from <code>s</code>. It passes non-new steps and confirmed new steps. At the first unconfirmed new step it writes <code>H ++ [(i, j)]</code> and starts the next phase. It stops instead when one unexplored node is left, reporting the port <code>s → y</code>.</li></ul><p>Local computation is classical (<code>Classical.choose</code> on the map): the model charges moves, not computation. No claim of polynomial local computation is made.</p></div></section><section id="4-result"><header><h2>4. Result</h2></header><div class="prose"><h3>The balanced-phase invariant (<code>InvH HG c</code>), as proved</h3><ol><li><code>PhInv</code>: for every prefix <code>HG[..k]</code>:<ul><li><code>b ∈ U(P_k)</code>, and <code>2^k (|U(P_k)| − 1) ≤ n − 2</code>;</li><li><code>PDOK P_k</code> when <code>|U(P_k)| ≥ 2</code>;</li><li>each event <code>HG[k]</code> is valid (<code>EvOK</code>: a new step whose positions up to it avoid <code>b</code>, and <code>b</code> is in the other part);</li><li>for <code>k ≥ 1</code>, <code>y(P_k) ∈ U(P_k)</code> and <code>s(P_k)</code> is adjacent to <code>y(P_k)</code>. It is preserved by <code>phInv_snoc</code>: the confirmed nodes were visited alive, and <code>|U'| ≤ |part_o| ≤ ⌈|U|/2⌉</code>.</li></ul></li><li><code>BdOK</code>:<ul><li>board histories are prefixes of <code>HG</code>;</li><li>a confirmation <code>(k, a, t)</code> has <code>k ≤ |H_a|</code>, and <code>route_a(P_k)[t+1] ≠ b</code>;</li><li>if <code>k = |H_a|</code> and <code>a</code> walks, then <code>t &lt; pos_a</code>.</li></ul></li><li><code>AgCur</code> (history <code>= HG</code>):<ul><li>a done agent has <code>|U| ≤ 1</code>, stands at <code>s</code>, has reported <code>outp</code>, and has state <code>(walk, 0, 0)</code>;</li><li>otherwise <code>|U| ≥ 2</code>;</li><li>a walking agent has a <code>WOK</code>, a chasing agent a <code>COK</code>.</li></ul></li><li><code>AgLag</code> (history shorter, at most one agent):<ul><li><code>HG[k] = (oth i, j)</code>, and <code>HG[k'] = (oth i, 0)</code> for <code>k &lt; k' &lt; |HG|</code>;</li><li>the agent walks, with <code>pos ≤ j</code> and <code>pos &lt; j → stage 0</code>;</li><li>the new steps before <code>j</code> are behind it;</li><li>the board at <code>R[j]</code> holds exactly <code>HG</code>;</li><li>for every later phase <code>k'</code>: <code>s = R[j]</code> and <code>y = R[j+1]</code>, and, when <code>|U| ≥ 2</code>, <code>R[j+1] ∈ part_i</code> and the route of <code>i</code> starts <code>R[j], R[j+1]</code>. So the in-flight target of a delayed agent stays in its part through any number of phases.</li></ul></li></ol><p>The record <code>WOK</code> holds:</p><ul><li>the node is determined by position, stage and status;</li><li>positions up to <code>p</code> avoid <code>b</code>, and so does <code>R[p+1]</code> once it is visited;</li><li>the new steps before <code>p</code> are confirmed on their boards;</li><li>the agent dies only at stage 1 going to <code>R[p+1] = b</code>.</li></ul><p>The record <code>COK</code> holds:</p><ul><li><code>b</code> is in the other part;</li><li>positions up to <code>p</code> avoid <code>b</code>;</li><li>the new steps before <code>p</code> are confirmed.</li></ul><h3>Theorems (<code>Papers/BlackHoleMapLogMoves.lean</code>)</h3><ul><li><code>avoidReach_of</code> is the bridge from <code>NoLoops</code>/<code>TwoConnected</code> to <code>AvoidReach (sg G) S Sᶜ</code> for every <code>S ∋ h</code>. Related lemmas: <code>sg_adj</code>, <code>conn_union</code>, <code>exists_tour</code>.</li><li><code>split_exists</code>, <code>pd0_spec</code> and <code>next_spec</code> show that every phase is well formed.</li><li><code>phInv_nil</code>, <code>phInv_snoc</code> and <code>length_le_log</code> give halving and <code>|HG| ≤ log₂ n + 1</code>.</li><li>The action cases are <code>good_walk_here</code>, <code>good_adopt</code>, <code>good_walk_end</code>, <code>good_walk_conf</code>, <code>good_chase_here</code>, <code>good_chase_move</code>, <code>good_event</code> and <code>good_transit</code>. They give <code>good_step</code>, <code>inv_step</code>, <code>inv_init</code> and <code>inv_run</code>.</li><li><code>solved_of</code>: in a final configuration not both agents are dead. A dead agent's target lies in its own part of the current phase, and the parts are disjoint. Every survivor has stopped in the last phase, where <code>U = {y} = {b}</code>.</li><li><code>phi_step</code>, <code>mu_le</code>, <code>moves_le_phi</code>, <code>terminates</code> and <code>solves_log_moves</code>:<ul><li>every action of an unfinished agent raises <code>μ = |H|·(16n+16) + (position measure)</code>, or kills the agent;</li><li>every move raises it;</li><li><code>μ ≤ (log₂ n + 2)(16n + 16)</code>.</li></ul></li><li><b><code>two_agents_solve_log_moves</code></b> (coded protocol <code>logProtocolCoded G h</code>): every fair execution reaches <code>Solved</code> with at most <code>2 (log₂ n + 2)(16 n + 16)</code> moves. Its qualitative corollary is <code>two_agents_solve_log</code>.</li></ul><h3>Rows (<code>Survey/BlackHoleSearch/GeneratedMapLogMoves.lean</code>)</h3><ul><li><code>logAlgo</code> is <code>MapAlgo</code> with protocol <code>logProtocolCoded w.G w.h</code> and team 2. <code>logAlgo_solves</code> and <code>logAlgo_cost</code> (<code>CostBound … (moveBound n)</code>) hold on every instance. <code>moveBound_le</code> gives <code>moveBound n ≤ 192 · n · log₂ n</code> for <code>n ≥ 2</code>.</li><li><code>result_async_map</code>: the <code>Claim</code> with 2 agents, <code>C = 192</code>, and the triangle as admitted instance.</li><li><code>optimal_time_async_map := result_async_map</code>, which proves the upper half only.</li></ul></div></section><section id="5-checks"><header><h2>5. Checks</h2></header><div class="prose"><p>All three builds below exited with code 0, with no errors and no <code>sorry</code>. The warnings left are deprecation warnings for <code>if_pos</code>/<code>if_neg</code>/<code>dif_pos</code>.</p><ul><li><code>lake build MobilityMatters.Papers.ConnectedPartition</code></li><li><code>lake build MobilityMatters.Papers.BlackHoleMapLogMoves</code></li><li><code>lake build MobilityMatters.Survey.BlackHoleSearch.GeneratedMapLogMoves</code></li></ul><p><code>#print axioms</code> of <code>result_async_map</code> and <code>optimal_time_async_map</code> is <code>[propext, Classical.choice, Quot.sound]</code>. No full library build was run. No experiments were needed.</p></div></section><section id="6-caveats"><header><h2>6. Caveats</h2></header><div class="prose"><ul><li>The <b>review of the invariant is the Lean proof</b>: every clause of §4 is a field, and every action is checked against it by the kernel. No separate human or agent review was done.</li><li><b>Differences from the source</b>:<ul><li>The source traverses a spanning tree <code>T_a</code> of the working set. Here a closed walk of <code>E ∪ part</code> from <code>s</code> is used, with at most <code>2n + 1</code> nodes; it is <code>O(n)</code> either way.</li><li>The source's "trace of b" and "last safe node" are made concrete by confirmations written on the whiteboards during cautious steps.</li><li>Several consecutive phases can end while the other agent is delayed. The source's sentence "<code>G_b</code> is the subgraph containing <code>v</code>" then needs the chain clause of <code>AgLag</code>.</li></ul></li><li>The bound counts moves only. Partitions and tours are computed classically from the map.</li><li>The cost bound <code>2 (log₂ n + 2)(16n + 16)</code> is not optimised.</li></ul></div></section><section id="7-what-remains-open"><header><h2>7. What remains open</h2></header><div class="prose"><ul><li>The <code>Ω(n log n)</code> half of <code>optimal_time_async_map</code> is not stated by the generator. The source derives it from the ring lower bound of Dobrev et al. 2007. The row stays qualified until that statement is repaired and proved.</li><li>The tokens-map sibling (<code>Flocchini2012PingPong_tokens_map_0</code>) is not addressed. It needs its own marking simulation.</li><li>Imports to add to <code>MobilityMatters.lean</code>: <code>MobilityMatters.Papers.BlackHoleMapLogMoves</code> and <code>MobilityMatters.Survey.BlackHoleSearch.GeneratedMapLogMoves</code>.</li></ul></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/black-hole-map-log-moves.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

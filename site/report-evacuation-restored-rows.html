@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evacuation: the rows restored by G7 (11 Nov 2026), implementation lane · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-evacuation">Evacuation</a><span aria-hidden="true">›</span><span>Evacuation: the rows restored by G7 (11 Nov 2026), implementation lane</span></nav>
+<header class="rep-head">
+<h1>Evacuation: the rows restored by G7 (11 Nov 2026), implementation lane</h1>
+<div class="row">
+<span class="badge partial">Several bounds proved in Lean, others not attempted</span>
+<span class="muted rep-links">survey: <a href="https://debasishpattanayak.com/mobility-matters/#/problem/evacuation">evacuation</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/evacuation-restored-rows.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">4 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#inventory-and-ranking-11-nov-2026">Inventory and ranking (11 Nov 2026)</a><a href="#status">Status</a><a href="#second-session-11-nov-2026-inventory">Second session (11 Nov 2026): inventory</a><a href="#where-it-stands-end-of-second-session-11-nov-2026">Where it stands (end of second session, 11 Nov 2026)</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Progress log (a session can be cut off; updated as the work goes).</p><section id="inventory-and-ranking-11-nov-2026"><header><h2>Inventory and ranking (11 Nov 2026)</h2></header><div class="prose"><p>Rows (generated statements in <code>Formalization/Claims.lean</code>, measure = the deadline <code>T</code>):</p><div class="table-wrap"><table><thead><tr><th>rank</th><th>row</th><th>bound</th><th>strategy (source)</th><th>cost</th></tr></thead><tbody><tr><td>1</td><td><code>Georgiou2023OptimalCircle_disk_search_crash_0</code></td><td><code>∀ k ≥ 2</code>, <code>1 + 2π(1+1)/k</code></td><td>k robots spread at <code>2πi/k</code>, each walks an arc <code>4π/k</code>: every point of the circle seen by two distinct robots by <code>1 + 4π/k</code>; goal <code>search</code> needs one non-faulty finder; no communication</td><td>low</td></tr><tr><td>1</td><td><code>Georgiou2023OptimalCircle_disk_search_byzantine_0</code></td><td><code>∀ k ≥ 2</code>, <code>1 + 4π/k</code></td><td>the same tour (goal <code>search</code>, a non-faulty visitor)</td><td>low</td></tr><tr><td>2</td><td><code>Bagheri2019Triangles_triangle_many_wireless_1</code></td><td><code>∀ k ≥ 8</code>, <code>1 + √3/3</code></td><td>[Bagheri2019] Thm 5.2 / [Czyzowicz2015Wireless] (6 robots, <code>r = 1</code>): two robots per vertex at <code>√3/3</code>, explore the two half-sides; broadcast; extra robots duplicate</td><td>medium</td></tr><tr><td>2</td><td><code>optimal_time_triangle_many_wireless</code></td><td>upper <code>∀ k ≥ 8</code> + lower (proved)</td><td>as above</td><td>—</td></tr><tr><td>3</td><td><code>Leonardos2023Symmetric_disk_crash_f2f_0</code></td><td><code>∀ k ≥ 2</code>, <code>3 + 4π/k</code> (<code>f = 1</code>)</td><td>double cover (1 + 4π/k), all back to the centre (meet at <code>2 + 4π/k</code>), a non-faulty finder tells, go (<code>+1</code>)</td><td>medium</td></tr><tr><td>4</td><td><code>Czyzowicz2014Evacuating_disk_many_wireless_0</code></td><td><code>∃ C, ∀ k ≥ 1</code>, <code>3 + π/k + C k^{-4/3}</code></td><td>[Czyzowicz2014] A5, simplified (no inward extremal robots): <code>m = ⌈k^{2/3}⌉</code> robots on an arc <code>π - 2s</code>, the rest on <code>π + 2s</code> and then to the centre</td><td>high</td></tr><tr><td>5</td><td>byzantine wireless / f2f (<code>3 + 4π/k</code>, <code>+ 2 sin(π/k)</code>)</td><td></td><td>the double cover does not identify the exit (two runs with the same messages exist when both candidate points are seen by the same pair); needs [Leonardos2023]'s algorithm</td><td>high</td></tr><tr><td>—</td><td>16 new rows (lower bounds, optimalities)</td><td></td><td>the search lower bound <code>1 + 4π/k</code> needs a covering-measure argument</td><td>high</td></tr></tbody></table></div></div></section><section id="status"><header><h2>Status</h2></header><div class="prose"><ul><li><code>EvacuationRows/Broadcast.lean</code> (new): <code>Explore k</code> (exit-independent unit-speed motions), <code>Explore.explore</code> + <code>explore_admissible</code> (any communication, any faults), the wireless broadcast <code>Explore.wireless</code> + <code>wireless_admissible</code> (fault-free wireless), and <code>wRun_reach_of</code> (a witness time <code>τ</code> with every robot within <code>T - τ</code> of the exit suffices). Builds.</li><li><code>EvacuationRows/DiskSpread.lean</code> (new): the spread exploration <code>spread k</code> (to <code>2πi/k</code>, then counter-clockwise), <code>spread_double_cover</code> (two distinct robots by <code>1 + 4π/k</code>, <code>k ≥ 2</code>); <b>PROVED</b>: <code>Georgiou2023OptimalCircle_disk_search_crash_0</code>, <code>Georgiou2023OptimalCircle_disk_search_byzantine_0</code> (axioms: propext, Classical.choice, Quot.sound).</li><li><code>EvacuationRows/TriangleSix.lean</code> (new): six explorers (two per vertex, each along one side), robot <code>i</code> runs explorer <code>i mod 6</code>; <code>explorers_close</code> (two explorers at parameter <code>t ≤ 1/2</code> are within <code>1 - t</code>, via <code>lineMap_dist_sq</code> and three vertex cases); <b>PROVED</b> <code>Bagheri2019Triangles_triangle_many_wireless_1</code> and <code>optimal_time_triangle_many_wireless</code> (upper half for every <code>k ≥ 6</code>; lower half <code>Polygons.optimal_time_triangle_many_wireless_weakened</code>). Axioms clean.</li><li><code>EvacuationRows/DiskCrashF2F.lean</code> (new): double cover until <code>1 + 4π/k</code>, back to the centre, meet at <code>2 + 4π/k</code>, go (<code>+1</code>); <code>CommOkF .crash .f2f</code> via a non-faulty finder of the run of <code>w</code> and the meeting at the centre; <b>PROVED</b> <code>Leonardos2023Symmetric_disk_crash_f2f_0</code>.</li></ul><h3>Plans recorded (11 Nov 2026)</h3><ul><li><b>disk-many-wireless</b> (simplified A5, without the inward-moving extremal robots): <code>u = k^{1/3}</code>, <code>s = √π/u</code>, <code>m = ⌈u²⌉</code> robots split the arc <code>[0, π - 2s]</code> (pieces <code>aα = (π-2s)/m ≤ s²</code>), <code>n = k - m ≥ u³/2</code> robots split <code>[π - 2s, 2π]</code> (pieces <code>aβ = (π+2s)/n</code>) and then walk to the centre.  Witness bound <code>max(3 + aβ, 1 + aα + 2cos s, 2 + aα)</code>; with <code>cos s ≤ 1 - s²/2 + 5s⁴/96</code> (<code>Real.cos_bound</code>) the first two are <code>≤ 3 + π/k + (4π+8)/u⁴</code> for <code>u ≥ 4</code>; small <code>k &lt; 64</code> use the spread broadcast <code>3 + 2π/k</code>, and <code>π/k ≤ (4π+8)k^{-4/3}</code> there.  <code>C = 4π + 8</code>.</li><li><b>byzantine-f2f</b> (<code>3 + 4π/k + 2 sin(π/k)</code>, Leonardos Alg. 3): double cover, meet at the centre at <code>M = 2 + 4π/k</code>, then visit the candidates consistent with the transcript of the messages on <code>[0, M]</code> (at most two; two candidates lie in one piece of length <code>2π/k</code>, so their chord is <code>≤ 2 sin(π/k)</code>).  Combinatorics: every robot that sees <code>p</code> or <code>q</code> is in <code>F(v) ∪ F(v')</code>; three candidates force two faulty robots in one run.</li><li><b>byzantine-wireless</b> (<code>3 + 4π/k</code>): needs the provable <code>(n,1)</code>-search of [Georgiou2023OptimalCircle] (Lemmas 1–3, recursive <code>x_k</code>, computer-checked tables for <code>n = 5..8</code>); with the double cover alone two runs with the same messages exist (both candidates seen by the same pair).  Not attempted.</li><li><code>EvacuationRows/DiskManyWireless.lean</code> (new): <b>PROVED</b> <code>Czyzowicz2014Evacuating_disk_many_wireless_0</code> with <code>C = 4π + 8</code> (two groups for <code>k ≥ 64</code>, <code>many_bound</code>; spread broadcast below 64).  Axioms clean.</li><li><code>EvacuationRows/DiskByzantineF2F.lean</code> (new): transcript <code>tr</code> of the messages on <code>[0, M]</code>, candidates <code>Cand</code> (exits of well-formed instances with that transcript), <code>cand_pair</code> (two candidates lie in one piece: chord <code>≤ 2 sin(π/k)</code>), <code>cand_triple</code> (no three); the robots meet at <code>M = 2 + 4π/k</code> and visit <code>P1</code>, then <code>P2</code>; <b>PROVED</b> <code>Leonardos2023Symmetric_disk_byzantine_f2f_0</code>.  Axioms clean.</li><li><code>EvacuationRows/DiskFaultLower.lean</code> (new): <code>FaultFamily</code> (runs indexed by the exit and the silent faulty robot), <code>fault_grid_bound</code> (the pair <code>(exit, faulty robot)</code> whose first non-faulty discovery is <b>last</b> gives one run in which every grid exit is reached by two distinct robots; <code>counting_bound</code> per robot), <code>lower_of_grid</code> (<code>M → ∞</code>), <code>family_of</code> (from <code>CommOkF</code> with crash faults or silent Byzantine robots, <code>news_found</code>).  <b>PROVED</b>: <code>lb_Georgiou2023OptimalCircle_disk_{search_crash,search_byzantine,byzantine_wireless, byzantine_f2f,crash_f2f}_0</code> and <code>optimal_time_disk_search_{crash,byzantine}</code>.  Axioms clean.</li><li><code>EvacuationRows/DiskPairLower.lean</code> (new; second session, 11 Nov 2026: two <code>rw</code>-through-<code>let</code> errors fixed): <code>AllFamily</code>, <code>antipodal_grid_bound</code>, <code>lower_of_pairs</code>; <b>PROVED</b> <code>lb_Czyzowicz2014Evacuating_disk_many_wireless_0</code> and <code>lb_Czyzowicz2014Evacuating_disk_byzantine_wireless_1</code> (<code>3 + π/k</code>, per team).  Axioms clean.</li></ul></div></section><section id="second-session-11-nov-2026-inventory"><header><h2>Second session (11 Nov 2026): inventory</h2></header><div class="prose"><p>All eight new modules build (<code>lake build …DiskPairLower …DiskManyWireless …TriangleSix</code>, exit 0); the 16 row theorems state <code>Claims.evacuation.obligation_*</code> in their own models; <code>#print axioms</code>: propext, Classical.choice, Quot.sound only.  Every tracker edit of the first session is backed.  Rows 95 and 101 booked.</p><h3>Weighted rows: false as generated (second session)</h3><p>Rows 97, 98, 99 (<code>line-weighted-*</code>, <code>1 + √(2w/(1+w))</code>), row 29 (its upper half) and row 110 (<code>disk-weighted-wireless</code>, <code>… + w/(w+1)·cos(3π/14)</code>): <code>WellFormed</code> does not constrain the field <code>weight</code> (only the task reads <code>1 ≤ w.weight →</code>), the cost is the constant <code>alg.T</code>, and the bound is a function of the instance's weight.  At <code>weight = -1 - δ</code>, <code>2w/(1+w) = 2(1+δ)/δ → ∞</code> (at <code>-2</code> it is <code>4</code>, bound <code>3</code>), so every <code>RNeedsAt</code> row asks <code>T ≥</code> an unbounded quantity of a solving algorithm with finite <code>T</code> — <b>false</b> (a solver exists: any strategy meets the task, which is vacuous below weight <code>1</code>, e.g. both robots on the same doubling tour).  The <code>RClaimAt</code> upper half (row 29) is also false: at <code>weight = 0</code> it asks <code>T ≤ 1</code>, which no algorithm solving the weight-<code>1</code> instances meets.  Model gate (assembler: <code>1 ≤ weight</code> in <code>WellFormed</code> of the goal <code>weighted</code>, or the bound as the domain <code>D</code>); not attempted.</p><h3>f2f lower bounds <code>3 + 2π/k - C k⁻²</code> (rows 96, 103, 105): PROVED</h3><p><code>EvacuationRows/DiskF2FLower.lean</code> (new): finite form of [Czyzowicz2014Evacuating] Lemma 1 / Theorem 9 with <code>C = 4π</code> and no limit.  <code>F2FFamily</code> (runs by exit, <code>Cone.F2FCausal</code> in its weakest reading); <code>τ = 1 + (2π - 3π/k)/k</code>. * <code>early_antipode</code>: <code>F(p) &lt; 3 ⇒ T ≥ F(p) + 2</code> (cone lemma at <code>-p</code>: a diverging robot is within <code>s - 1</code> of <code>-p</code>, the finder of <code>p</code> is within <code>F(p) - s</code> of <code>p</code>). * <code>late_late</code>: <code>F(p), F(q) ≥ 3 ⇒ T ≥ 3 + |pq|</code>; <code>early_count</code>: a <code>d</code>-separated set of exits with <code>F &lt; τ</code> has at most <code>k(τ - 1 + d)/d</code> points (<code>counting_bound_points</code> in the run of the one found last). * <code>main</code> (<code>k ≥ 5</code>): no exit in <code>[τ, 3)</code>; grid <code>Q j</code> of <code>M = 16k²</code> points anchored at a late exit; either a late <code>Q j</code> with <code>16k ≤ j ≤ M - 16k</code>, or late windows <code>x, y &lt; 16k</code> on both sides and every other grid point early, and <code>count_contra</code> (<code>(M - n - 1 - k)·2 sin(π/M) &gt; 2π - 3π/k</code> for <code>n &lt; 16k</code>) forces <code>x + y ≥ 16k</code>: <code>T ≥ 3 + 2 sin(π/k) ≥ 3 + 2π/k - 4π/k²</code>. * <code>deadline</code>: <code>k ≤ 4</code> from <code>DiskPairLower.all_lower</code>. Rows: <code>lb_Czyzowicz2014Evacuating_disk_{many_f2f_0, crash_f2f_1, byzantine_f2f_1}</code> (faults: the instances <code>fInst k p k</code>, faulty index outside the team).  Axioms clean.  Same-model solvers: <code>Sector.Assembled.all_teams_upper</code>, <code>DiskCrashF2F…</code>, <code>DiskByzantineF2F…</code>.</p><h3>Row 110: machine-checked counterexample</h3><p><code>scratch/restored-refute110.lean</code> (not part of the library): <code>¬ obligation_lb_Georgiou2025- WeightedDisk_disk_weighted_wireless_1</code> — the solver <code>DiskLower.weightedSolver</code> (<code>T = 1 + 2π/3 + √3</code>) solves every instance, and at the well-formed instance <code>{exitInstance (circlePoint 0) with weight := -101/100}</code> the bound is <code>1 + π/7 + 5 sin(π/7) + 101 cos(3π/14) &gt; 72</code>.  Compiles with <code>lake env lean</code>.</p></div></section><section id="where-it-stands-end-of-second-session-11-nov-2026"><header><h2>Where it stands (end of second session, 11 Nov 2026)</h2></header><div class="prose"><p>Booked PROVED (all exact, axioms clean): rows 5, 7, 12, 13, 14, 25, 26, 59, 60, 95, 96, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109 of <code>evacuation-tracker.md</code>; row 15 of <code>evacuation-disk.md</code>. Not done: * row 10 (<code>disk-byzantine-wireless</code>, <code>3 + 4π/k</code>): [Leonardos2023Symmetric] Thm 3 is the exit-identifying <code>(n,1)</code>-search of [Georgiou2023OptimalCircle] (Thm 2, <code>1 + 4π/n</code>) plus the diameter; that search's proof needs Lemmas 1–3, a recursive <code>x_k</code> and computer-checked tables for <code>n = 5..8</code>.  The double cover alone does not identify the exit. * rows 29, 97, 98, 99, 110: false as generated (unconstrained <code>weight</code>), model gate. Final build: <code>LEAN_NUM_THREADS=2 lake build</code> of the nine new modules, exit 0.</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/evacuation-restored-rows.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

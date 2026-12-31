@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gathering, internal light (FSTA), SSYNC, non-rigid · Gathering: statements side by side · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.pl-head{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:0 0 6px}
+.pl-variant{margin:38px 0 0}
+.pl-variant>h2{margin:0 0 4px;font-size:1.25rem}
+.pl-asm{display:flex;flex-wrap:wrap;gap:4px 6px;margin:0 0 14px}
+.pl-asm span{font:12px/1.5 var(--mono);padding:1px 7px;border:1px solid var(--line);background:var(--bg-sunken);border-radius:var(--radius-sm)}
+.pl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;border-radius:var(--radius)}
+.pl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:860px){.pl-cols{grid-template-columns:minmax(0,1fr)}}
+.pl-cols>div{padding:12px 16px;min-width:0}
+.pl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.pl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.pl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.pl-lab .k{color:var(--accent)}
+.pl-text{margin:0;font-size:.95rem;line-height:1.55;overflow-wrap:anywhere}
+.pl-text .ref{font-family:var(--mono);font-size:.82rem}
+.pl-cols pre{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;overflow-x:auto;background:var(--bg-code);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.pl-cols pre code{white-space:inherit}
+.pl-more{margin:4px 0 0}
+.pl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.pl-foot{overflow-wrap:anywhere;min-width:0}
+.pl-foot>*{min-width:0}
+.pl-row,.pl-cols{min-width:0;max-width:100%}
+.pl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.pl-note code{font-size:.78rem}
+.pl-none{font-size:.9rem;color:var(--muted);margin:0}
+.pl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg)}
+.pl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.pl-foot .st-proved{color:var(--tight)}
+.pl-foot .st-restricted{color:var(--near)}
+.pl-foot .st-refuted{color:var(--open)}
+.pl-foot .st-vacuous,.pl-foot .st-stated,.pl-foot .st-none{color:var(--muted)}
+.pl-foot a{font-family:var(--mono);font-size:.78rem}
+.pl-filter{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:18px 0 0}
+.pl-filter input{font:inherit;font-size:.9rem;padding:5px 8px;border:1px solid var(--line-strong);background:var(--bg-elev);color:var(--fg);border-radius:var(--radius-sm);width:min(100%,320px)}
+.pl-filter button{font:inherit;font-size:.82rem;padding:4px 10px;border:1px solid var(--line-strong);background:transparent;color:var(--fg);border-radius:999px;cursor:pointer}
+.pl-filter button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.pl-toc{columns:2 260px;margin:10px 0 0;padding:0;list-style:none;font-size:.9rem}
+.pl-toc li{margin:2px 0;break-inside:avoid}
+.pl-fams{width:100%;border-collapse:collapse;margin-top:18px}
+.pl-fams th,.pl-fams td{text-align:left;padding:7px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.pl-empty{margin:18px 0 0;color:var(--muted)}
+.pl-sum{margin:0;font-size:.88rem}
+.pl-vars{list-style:none;margin:18px 0 0;padding:0}
+.pl-v{padding:12px 0 10px;border-bottom:1px solid var(--line);min-width:0}
+.pl-v-head{display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:space-between;align-items:baseline;margin:0 0 6px}
+.pl-v-head a{font-weight:600;overflow-wrap:anywhere;min-width:0}
+.pl-v-n{font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.pl-v .pl-asm{margin:0}
+.pl-pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:30px 0 12px}
+.pl-pn a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);background:var(--bg-elev);text-decoration:none;overflow-wrap:anywhere;min-width:0;border-radius:var(--radius)}
+.pl-pn a.next{text-align:right}
+.pl-pn-l{font:var(--label);color:var(--muted)}
+@media (max-width:560px){.pl-pn{grid-template-columns:minmax(0,1fr)}.pl-pn>span:empty{display:none}}
+.pl-fams th.n,.pl-fams td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="../../index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../../index.html">Home</a>
+      <a href="../../results/index.html">Results</a>
+      <a href="../../open-problems.html">Open Problems</a>
+      <a href="../../false-results.html">Refutations</a>
+      <a href="../../reports.html">Reports</a>
+      <a href="../../lean.html">Lean</a>
+      <a href="../../assumptions/index.html">Assumptions</a>
+      <div class="nav-more has-active"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="../../progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="../../graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="../../explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="../../statements/index.html" class="active" aria-current="page">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="../../lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="../../verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="../../library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="../../search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="../../index.html">Home</a><span aria-hidden="true">›</span><a href="../index.html">Statements</a><span aria-hidden="true">›</span><a href="../gathering.html">Gathering</a><span aria-hidden="true">›</span><span>Gathering, internal light (FSTA), SSYNC, non-rigid</span></nav>
+<header><div class="eyebrow">Gathering · variant 18 of 39</div><h1>Gathering, internal light (FSTA), SSYNC, non-rigid</h1>
+<p class="lede">The 6 entries of the survey for this variant, in the survey's words on the left and as a Lean
+statement on the right. Under each: its status in the ledger and the theorems of the library that use it.</p></header>
+<div class="pl-filter"><input type="search" id="pl-q" placeholder="Filter: a paper, a word, a name" aria-label="Filter the entries"><button type="button" data-st="all" aria-pressed="true">All</button><button type="button" data-st="proved" aria-pressed="false">Proved in Lean 3</button><button type="button" data-st="none" aria-pressed="false">Not stated in Lean 3</button></div><p class="pl-empty" id="pl-empty" hidden>No entry matches the filter.</p>
+<section class="pl-variant" id="v-FstaSsync"><div class="pl-asm" aria-label="Assumptions"><span>body = point</span><span>faults = none</span><span>frames = chirality</span><span>memory = fsta</span><span>opacity = transparent</span><span>scheduler = ssync</span><span>team = three-plus</span><span>visibility = unlimited</span></div><article class="pl-row" data-status="proved" id="obligation_Terai2023Gathering_fsta_ssync_0"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Result</span><a href="https://doi.org/10.1016/j.tcs.2022.11.018"><span class="ref" title="Gathering problems for autonomous mobile robots with lights">[Terai, Wada, Katayama 2023]</span></a></p><p class="pl-text">- agents, 2 colours, memory -, time $\text{finite}$.  Conditions the survey records for this result: $\delta$ known and common; restricted initial configurations.  Theorem 8, from starts in which robots are at most $2\delta$ apart.</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><pre class="pl-code"><code><span class="kw">def</span> <span class="def">obligation_Terai2023Gathering_fsta_ssync_0</span> (M : Model) {ι : <span class="kw">Type</span>} (instances : ι → M.World → <span class="kw">Prop</span>) : <span class="kw">Prop</span> :=
+  ∀ i : ι, ClaimTOn M (instances i) Bound.finite (Bound.atMost (<span class="kw">fun</span> _ =&gt; <span class="num">2</span>)) (Bound.finite) (Bound.finite)</code></pre><p class="pl-note">The precondition on the <b>instances</b> (reviewed table <code>INSTANCE_CLASS</code>):</p><details class="pl-more"><summary>How it is formalised</summary><p class="pl-note">the class is a parameter <code>instances</code> of the obligation, because the generic model cannot state it. The class: the D-distant starts, one class per <code>D</code>, index <code>{D : ℝ // 0 &lt; D ∧ D ≤ 2}</code> (δ = 1, unit known): <code>fun D w =&gt; ∀ i j, w.1.2.start i ≠ w.1.2.start j → D.1 ≤ dist (w.1.2.start i) (w.1.2.start j)</code> ([Terai2023Gathering] p.23: "if ri and rj do not occupy the same location, dis(pi, pj) ≥ D ... This condition is said to be D-distant"; Theorem 8 p.33: "Let D ≤ 2δ. Gathering is solvable in internal-light, non-rigid with δ, and SSYNC, if robots have 2 lights, set-view and agreement of chirality, and the initial configuration is D-distant"; Algorithm 4 input "D-distant configuration (D ≤ 2δ)"; all robots start with the preset light). A proof counts only bound to that class, with a witness that it is inhabited. The class is a <b>family</b> <code>instances i</code>, one per <code>D</code>: for every <code>0 &lt; D ≤ 2δ</code> some algorithm (which may use <code>D</code>) gathers from every D-distant start. With <code>D = 0</code> every start would be admitted and the row would contradict the lower bound of the variant (Otaka Thm 1), so <code>0 &lt; D</code> is part of the index.</p></details></div></div><div class="pl-foot"><span class="st st-proved">Proved in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/Gathering/FstaSsync.lean#L41">obligation_Terai2023Gathering_fsta_ssync_0</a><span>Used by <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Bound/Gathering/FstaSsync.lean" title="Claims.gathering.obligation_Terai2023Gathering_fsta_ssync_0_at_model_iff">obligation_Terai2023Gathering_fsta_ssync_0_at_model_iff</a> <a href="../../graph/index.html#find=Claims.gathering.obligation_Terai2023Gathering_fsta_ssync_0_at_model_iff" title="In the dependency graph">↗</a></span></div></article><article class="pl-row" data-status="proved" id="obligation_Otaka2026TwoState_fsta_ssync_1"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Result</span><a href="https://doi.org/10.1016/j.tcs.2026.115776"><span class="ref" title="Gathering semi-synchronously scheduled two-state robots">[Otaka, Frei, Wada 2026]</span></a></p><p class="pl-text">- agents, 2 colours, memory -, time $\text{finite}$.  Conditions the survey records for this result: $\delta$ known and common; some two-point starts excluded.  Theorem 3: far fewer excluded starts; the remaining exclusions cannot all be removed (Theorem 2(3)).</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><pre class="pl-code"><code><span class="kw">def</span> <span class="def">obligation_Otaka2026TwoState_fsta_ssync_1</span> (M : Model) {ι : <span class="kw">Type</span>} (instances : ι → M.World → <span class="kw">Prop</span>) : <span class="kw">Prop</span> :=
+  ∀ i : ι, ClaimTOn M (instances i) Bound.finite (Bound.atMost (<span class="kw">fun</span> _ =&gt; <span class="num">2</span>)) (Bound.finite) (Bound.finite)</code></pre><p class="pl-note">The precondition on the <b>instances</b> (reviewed table <code>INSTANCE_CLASS</code>):</p><details class="pl-more"><summary>How it is formalised</summary><p class="pl-note">the class is a parameter <code>instances</code> of the obligation, because the generic model cannot state it. The class: the starts that are not one of the two prohibited configurations, one class per agreed <code>(d, ε)</code>, index <code>{p : ℝ × ℝ // 0 &lt; p.2 ∧ p.2 &lt; p.1 ∧ 4 * p.1 &lt; 1}</code> (d = p.1, ε = p.2, δ = 1, unit known): <code>fun p w =&gt; ¬ (∃ a b, a ≠ b ∧ Set.range w.1.2.start = {a, b} ∧ p.1.1 - 2 * p.1.2 ≤ dist a b ∧ dist a b &lt; p.1.1) ∧ ¬ (∃ a b c, a ≠ b ∧ b ≠ c ∧ a ≠ c ∧ Set.range w.1.2.start = {a, b, c} ∧ 2 * p.1.1 - p.1.2 ≤ dist a c ∧ dist a c &lt; 2 * p.1.1 ∧ dist a b = dist b c)</code> ([Otaka2026TwoState] Theorem 3 p.14: "Let d &lt; 4δ and ϵ &lt; d be agreed upon by the robots. Gathering is solvable in FSTA, Non-Rigid(+δ=), and Ssynch if robots have 2 colors, set view and agreement on chirality, and the following initial configuration excepted. 1. 2-point configuration C = {a, b} such that d − 2ϵ ≤ |ab| &lt; d 2. 3-point configuration C = {a, b, c} such that 2d − ϵ ≤ |ac| &lt; 2d and |ab| = |bc|"; Algorithm 1 p.10: "all robots have color A"). A proof counts only bound to that class, with a witness that it is inhabited. The class is a <b>family</b> <code>instances i</code>, one per agreed <code>(d, ε)</code>: for every agreed <code>0 &lt; ε &lt; d</code> with <code>4d &lt; δ</code> some algorithm (which may use <code>d</code>, <code>ε</code>) gathers from every start that is not one of the two excluded whole configurations (Theorem 3 p.14; a start that merely contains such a pair is admitted). <code>0 &lt; ε</code> reads the source's tolerance; Theorem 2(3) p.8: the exclusions cannot all be removed. Declared deviation: the source prints <code>d &lt; 4δ</code> (p.14, §4 p.9), read here as a typo for <code>4d &lt; δ</code>: its proof moves robots outward "by 4d &lt; δ" (p.10) and treats every movement of Algorithm 4 as rigid (p.13), which fails under <code>d &lt; 4δ</code>: with d = 3, ε = 1/2, δ = 1 and two points at distance 5.8, both robots stop short.</p></details></div></div><div class="pl-foot"><span class="st st-proved">Proved in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/Gathering/FstaSsync.lean#L58">obligation_Otaka2026TwoState_fsta_ssync_1</a><span>Used by <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Bound/Gathering/FstaSsync.lean" title="Claims.gathering.obligation_Otaka2026TwoState_fsta_ssync_1_at_model_iff">obligation_Otaka2026TwoState_fsta_ssync_1_at_model_iff</a> <a href="../../graph/index.html#find=Claims.gathering.obligation_Otaka2026TwoState_fsta_ssync_1_at_model_iff" title="In the dependency graph">↗</a></span></div></article><article class="pl-row" data-status="proved" id="obligation_lb_Otaka2026TwoState_fsta_ssync_0"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Lower bound</span><a href="https://doi.org/10.1016/j.tcs.2026.115776"><span class="ref" title="Gathering semi-synchronously scheduled two-state robots">[Otaka, Frei, Wada 2026]</span></a></p><p class="pl-text">on the measure <code>colours</code>: at least 3.  Bottleneck: memory.</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><pre class="pl-code"><code><span class="kw">def</span> <span class="def">obligation_lb_Otaka2026TwoState_fsta_ssync_0</span> (M : Model) : <span class="kw">Prop</span> :=
+  QuestionOnT M (<span class="kw">fun</span> _ =&gt; True) Bound.finite (Bound.atMost (<span class="kw">fun</span> _ =&gt; <span class="num">2</span>)) Bound.finite Bound.finite</code></pre><p class="pl-note">The precondition: Theorem 1:</p><details class="pl-more"><summary>How it is formalised</summary><p class="pl-note">2 colours are impossible without restrictions on the start. the generator's per-instance statement <code>Needs M (fun alg _ =&gt; M.colours alg) 3</code> says that the algorithm fails in every instance of the class, which is not the survey's claim: the per-instance reading is false: robots that start at one point are gathered at once; the survey's bound is that no algorithm with fewer colours gathers from every start of the variant ("without restrictions on the start"). The survey's record: bound "3"; preconditions "Theorem 1: 2 colours are impossible without restrictions on the start". The statement is the uniform one: no algorithm within the bound meets the goal in every admitted instance of the class -- the adversary chooses the instance (<code>QuestionOn</code>; <code>NeedsOmegaOften</code> for a bound on infinitely many instances). A proof counts only with a witness that the class is inhabited and that the model is not degenerate (see <code>QuestionOn</code>).</p></details></div></div><div class="pl-foot"><span class="st st-proved">Proved in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/Gathering/FstaSsync.lean#L72">obligation_lb_Otaka2026TwoState_fsta_ssync_0</a><span>Used by <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Gathering/FstaSsyncOtakaLower.lean" title="MobilityMatters.Survey.Gathering.FstaSsyncOtakaLower.otaka_fsta_lower">otaka_fsta_lower</a> <a href="../../graph/index.html#find=MobilityMatters.Survey.Gathering.FstaSsyncOtakaLower.otaka_fsta_lower" title="In the dependency graph">↗</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/Gathering/FstaSsyncOtakaLower.lean" title="MobilityMatters.Survey.Gathering.FstaSsyncOtakaLower.otaka_fsta_lower_aux">otaka_fsta_lower_aux</a> <a href="../../graph/index.html#find=MobilityMatters.Survey.Gathering.FstaSsyncOtakaLower.otaka_fsta_lower_aux" title="In the dependency graph">↗</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Bound/Gathering/FstaSsync.lean" title="Claims.gathering.obligation_lb_Otaka2026TwoState_fsta_ssync_0_at_model_iff">obligation_lb_Otaka2026TwoState_fsta_ssync_0_at_model_iff</a> <a href="../../graph/index.html#find=Claims.gathering.obligation_lb_Otaka2026TwoState_fsta_ssync_0_at_model_iff" title="In the dependency graph">↗</a></span></div></article><article class="pl-row" data-status="none" id="FstaSsync-75"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Optimality</span></p><p class="pl-text">the measure <code>colours</code> is unknown.  Unconditional gathering with more colours is open.</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><p class="pl-note">The survey does not record this measure as tight (unknown), so there is no proposition to state; the survey's own words are in the text above.</p></div></div><div class="pl-foot"><span class="st st-none">Not stated in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/Gathering/FstaSsync.lean#L75">source</a></div></article><article class="pl-row" data-status="none" id="FstaSsync-79"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Optimality</span></p><p class="pl-text">the measure <code>time</code> is unknown.  Time is not analysed; only solvability.</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><p class="pl-note">The survey does not record this measure as tight (unknown), so there is no proposition to state; the survey's own words are in the text above.</p></div></div><div class="pl-foot"><span class="st st-none">Not stated in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/Gathering/FstaSsync.lean#L79">source</a></div></article><article class="pl-row" data-status="none" id="FstaSsync-83"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Open question</span></p><p class="pl-text">Gathering with internal lights in SSYNC from every start, with more than 2 colours, and in ASYNC [Otaka2026TwoState].</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><p class="pl-note">The question names a measure, but asks for a bound and not for the existence of an algorithm, so it is recorded as text only.</p></div></div><div class="pl-foot"><span class="st st-none">Not stated in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/Gathering/FstaSsync.lean#L83">source</a></div></article></section>
+<nav class="pl-pn" aria-label="Variants of the family"><a class="prev" href="fcom-ssync.html"><span class="pl-pn-l">← Previous variant</span><span>Gathering, external light (FCOM), SSYNC, rigid</span></a><a class="next" href="fsync.html"><span class="pl-pn-l">Next variant →</span><span>FSYNC, no multiplicity detection</span></a></nav>
+<p class="muted"><a href="../gathering.html">All 39 variants of gathering</a></p>
+<script>
+(function(){
+  var q=document.getElementById('pl-q'), btns=[].slice.call(document.querySelectorAll('[data-st]')), on='all';
+  function apply(){
+    var t=(q&&q.value||'').toLowerCase();
+    document.querySelectorAll('.pl-row').forEach(function(r){
+      var ok=(on==='all'||r.dataset.status===on)&&(!t||r.textContent.toLowerCase().indexOf(t)>=0);
+      r.hidden=!ok;
+    });
+    document.querySelectorAll('.pl-variant').forEach(function(v){
+      v.hidden=!v.querySelector('.pl-row:not([hidden])');
+    });
+    var e=document.getElementById('pl-empty');
+    if(e) e.hidden=!!document.querySelector('.pl-row:not([hidden])');
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    on=b.dataset.st; btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');}); apply();});});
+  if(q) q.addEventListener('input',apply);
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="../../results/index.html">Results</a></li><li><a href="../../open-problems.html">Open Problems</a></li><li><a href="../../reports.html">Reports</a></li><li><a href="../../status.html#results">Where the work stands</a></li><li><a href="../../progress.html">Progress</a></li><li><a href="../../false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="../../lean.html">Formalisations</a></li><li><a href="../../lean-intro.html">Lean intro</a></li><li><a href="../../verification.html">Verification</a></li><li><a href="../../library.html">Library</a></li><li><a href="../../graph/index.html">Dependency graph</a></li><li><a href="../../statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="../../assumptions/index.html">Assumptions</a></li><li><a href="../../examples/index.html">Worked examples</a></li><li><a href="../../status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="../../cite.html">How to cite</a></li><li><a href="../../acknowledgements.html">Acknowledgements</a></li><li><a href="../../cite.html#licence">Licence</a></li><li><a href="../../changes.html">What changed</a></li><li><a href="../../search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="../../cite.html">How to cite</a></span>
+    <span>Built 2026-12-31</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

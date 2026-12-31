@@ -1,0 +1,114 @@
+[
+ {
+  "task": 3245,
+  "title": "black-hole-search/tokens (#3192 split): Alg. 3–4 (pp. 34–36), Lemma 7 (p. 40): per agent at most 2(NΔ+1)N vSr puts on a bounded-map prefix",
+  "submitter": "debasish",
+  "family": "black-hole-search",
+  "proved": "Dobrev et al. TCS 472 (2013) Alg. 3-4 pp. 34-36, Lemma 7 p. 40: dobrev_agent_verify_put_budget PROVED (standard axioms) by a per-agent potential vpPot starting at 2(NΔ+1)N (vpPot_mem0), non-increasing and dropping by 1 at each counted vSr put (subtasks #3294-#3296, all sorry-free); hsmall/hshape/hinf are the brief hypotheses. Hub build PASSED; closure 25.",
+  "missing": "Not accepted: the coordinator's check and acceptance are pending. It is a subtask of hub task 17; no survey row is booked by it. Limits, if any, are in the hub task's notes.",
+  "verdict": "ok",
+  "verdict_reason": "- `dobrev_agent_verify_put_budget` has the same hypotheses (`hn`, `hΔ`, `hsmall`, `hshape`, `hinf`) and the same conclusion as the stub. The counted event, the bound `2 * (w.n * delta w + 1) * w.n` and the filter over `Finset.range T` are all unchanged, so nothing is weakened or restated.\n- The glue proof is sound as written. `h0` gets the initial potential from `e.starts` and `vpPot_mem0`. The `key` induction on `T'` combines the per-step lemma `dobrev_vp_pot_step` with `vp_ite_arith`: the count of puts plus the current potential is at most the initial potential. The final `omega` then closes the goal.\n- `vp_ite_arith` is plain arithmetic over two `Decidable` instances for the same proposition. It does not rig anything.\n- `hinf` is used only to feed `dobrev_vp_pot_step`. It matches the brief's hypotheses from hub #3242 and is not strengthened to make the claim trivial.\n- The docstring keeps the stub row \"STATED ONLY (stub)\" and adds a new PROVED row marked as superseding it. This is honest, but the stale row could confuse a reader and is better removed.\n- The files for `TokensProtocolVerifyPutStep` (`potS`, `dobrev_vp_pot_step`) and `TokensProtocolVerifyPutPot` (`vpPot`, `vpPot_mem0`) are not in this prompt. I could not check that `vpPot` really models the brief's two-epoch count of `(N−1)Δ+1` Explores times `N−2` candidates, or that it has no rigged definition. The agent reports these as sorry-free subtasks #3294–#3296, and the glue is consistent with that.\n- This file cont",
+  "audit": "",
+  "lean": [],
+  "files": [
+   "MobilityMatters/Survey/BlackHoleSearch/TokensProtocolVerifyPutBudget.lean"
+  ],
+  "rows": []
+ },
+ {
+  "task": 3255,
+  "title": "black-hole-search/tokens (#3213 split): Lemma 14 (p. 43), Grab-Token (Alg. 5, p. 36) departures: grab0-grab3 on the stack",
+  "submitter": "debasish",
+  "family": "black-hole-search",
+  "proved": "Dobrev2013Tokens Lemma 14 (p. 43), Grab-Token case: dobrev_grab_departures_stop PROVED (statement unchanged) from sorry-free subtasks #3310-#3313 plus live_total and centre_site (PROVED here). Hub build PASSED, standard axioms only, import closure 47 (<=60). Nothing stated only.",
+  "missing": "Not accepted: the coordinator's check and acceptance are pending. It is a subtask of hub task 17; no survey row is booked by it. Limits, if any, are in the hub task's notes.",
+  "verdict": "ok",
+  "verdict_reason": "- `dobrev_grab_departures_stop` has the same hypotheses and conclusion as the stub. It is proved with no `sorry`, so the docstring status PROVED matches the code.\n- `live_total` is a real induction. The base case unfolds `initial`, and the step uses `execution_live_balance`. It is not trivialised.\n- `centre_site` is a real induction on `t`. A newly positive centre token at a non-home site is placed by `dobrev_nonhome_centre_put_site`, which gives the `j < 2` and `j < degree` bounds. The R2 claim in the docstring matches.\n- The main proof follows the brief's key step. It takes `T` past the place freeze, past `dobrev_ports_eventually_bh`, and past every death time (`exec_dead_stays`). The agent is then never dead. The sweep gives a time `u` with empty centres. The token count puts a token on some centre, and `centre_site` plus `omega` give the contradiction.\n- `have _ := hmap` leaves `hmap` unused. This is harmless, since the stub fixes the hypotheses. The sweep lemma takes `hno` and `halive` instead of using `hmap`.\n- The load-bearing content is in the subtask files (`GrabSweep`, `GrabBhPorts`, `GrabPortsClean`, `GrabCount`), which are not shown here. I could not check that their statements are faithful: for example, that `dobrev_grab_sweep` is not vacuous, and that `centre_token_of_count` has satisfiable hypotheses. They are reported sorry-free and are sibling hub tasks #3310-#3313, so judge them in their own reviews.\n- The 09 Dec notes say the build was pending on stub sorri",
+  "audit": "",
+  "lean": [],
+  "files": [
+   "MobilityMatters/Survey/BlackHoleSearch/TokensLivelockDepGrab.lean"
+  ],
+  "rows": []
+ },
+ {
+  "task": 3258,
+  "title": "black-hole-search/tokens (#3213 split): Lemma 14 (p. 43), Suspend (Alg. 6, p. 37) departures: sus0-sus5 on the stack, no grab frame",
+  "submitter": "debasish",
+  "family": "black-hole-search",
+  "proved": "Dobrev2013Tokens Lemma 14 (p. 43), Alg. 6 (p. 37): dobrev_suspend_departures_stop PROVED (exact stub) from the frozen-board Suspend rank TokensLivelockSusDepRank.dobrev_sus_dep_rank (#3318, sorry-free): antitone rank stabilises per agent, sup over agents. Build PASSED, standard axioms, closure 23.",
+  "missing": "Not accepted: the coordinator's check and acceptance are pending. It is a subtask of hub task 17; no survey row is booked by it. Limits, if any, are in the hub task's notes.",
+  "verdict": "ok",
+  "verdict_reason": "- `dobrev_suspend_departures_stop` matches the stub exactly. Binders, the three hypotheses and the conclusion (the sus/grab `any` guards, `Fr.exAfter ∈ m.stk ∨` the Explore/Verify `any`) are all unchanged. No hypotheses were added or strengthened.\n- The proof is a standard assembly. It sets `T0 = Tp + Tm` and gets a per-agent rank step `hstep` from `TokensLivelockSusDepRank.dobrev_sus_dep_rank`. That step is used for `.1` (non-increasing) and `.2` (strict drop at a selected-agent departure in this category without an Explore/Verify frame). The antitone ℕ sequence is stabilised via `Nat.find` on the minimal value. The proof then takes `Finset.univ.sup s` and gets a contradiction with `lt_irrefl`. The arithmetic (`h1`/`h2`/`h4`/`h3`) is sound.\n- I cannot see the statement of `dobrev_sus_dep_rank` (#3318), so the content of Lemma 14 for this category rests on it.\n  - From its use, it quantifies over reachable configs and `e.next`, with frozen places and a frozen map for agent `i`.\n  - It returns monotonicity plus a strict drop under exactly this file's guards (`hsus hgr hno`).\n  - That is the right shape for this category, not a trivialised one. Whether its own statement is honest belongs to #3318's review.\n- Status consistency:\n  - The 18:40 note says the hub build was \"PENDING only on #3318 sorry\".\n  - The docstring and the summary say #3318 is sorry-free, and the build passed with standard axioms only, which a `sorryAx` would have broken.\n  - The docstring is therefore consis",
+  "audit": "",
+  "lean": [],
+  "files": [
+   "MobilityMatters/Survey/BlackHoleSearch/TokensLivelockDepSuspend.lean"
+  ],
+  "rows": []
+ },
+ {
+  "task": 3213,
+  "title": "black-hole-search/tokens (#3138 split): Lemma 14 (p. 43), departures outside Explore and Verify",
+  "submitter": "debasish",
+  "family": "black-hole-search",
+  "proved": "Dobrev2013Tokens §4 Lemma 14 (p.43): dobrev_other_departures_stop PROVED by case split (grab/ini/r4fin/sus/main scan) over the accepted-or-done category lemmas #3255-#3259; hub build PASSED, standard axioms only, import closure 27/60, statement unchanged.",
+  "missing": "Not accepted: the coordinator's check and acceptance are pending. It is a subtask of hub task 17; no survey row is booked by it. Limits, if any, are in the hub task's notes.",
+  "verdict": "ok",
+  "verdict_reason": "- `dobrev_other_departures_stop` matches the stub exactly: same binders, `hplaces` and `hmap`, and the same conclusion (`Fr.exAfter ∈ m.stk ∨` an Explore/Verify frame on `m.stk`). No hypothesis is added and none is weakened.\n- The case split covers every departure. The five branches are:\n  - grab frames present → `dobrev_grab_departures_stop`\n  - ini frames, ¬grab → `dobrev_initialize_departures_stop`\n  - `r4fin`, ¬grab → `dobrev_r4_departures_stop`\n  - sus frames, ¬grab → `dobrev_suspend_departures_stop`\n  - none of these → `dobrev_scan_departures_stop`\n- The bound `T1+…+T5` exceeds each `Ti`, so every `omega` side goal is sound.\n- The category lemmas (#3255–#3259) are not shown here. Their extra category hypotheses are covered by the 09 Dec coordinator ruling (\"none is stronger than #3213 restricted to its category\"). The axiom check of this file covers its whole import closure, so those lemmas must be sorry-free.\n- The brief's substantive content lives entirely in the subtask files, which are not visible in this prompt: the grab3 empty-sweep argument (`TokensLivelockDepGrab`) and the main-scan bounded-route argument (`TokensLivelockDepScan`). Their honesty is judged in their own reviews, not here.\n- The docstring status (PROVED, by case split over #3255–#3259) matches the code and the summary. The reported import closure is 27/60, within the brief's limit.\n- No dead code and no duplicated library definitions in this file.",
+  "audit": "",
+  "lean": [],
+  "files": [
+   "MobilityMatters/Survey/BlackHoleSearch/TokensLivelockMainTail.lean"
+  ],
+  "rows": []
+ },
+ {
+  "task": 3338,
+  "title": "black-hole-search/tokens (#3307 split): Lemma 13 (p. 43), Alg. 7: Wake-Up departures above an Explore frame stop after the non-home places freeze",
+  "submitter": "debasish",
+  "family": "black-hole-search",
+  "proved": "Dobrev2013Tokens R1 p.32, Alg.7 p.37, Lemma 13 p.43: dobrev_explore_wake_tail PROVED in TokensLivelockExploreWakeTail.lean (build PASSED, std axioms, closure 45). The memory rank rho/rc never rises on a frozen board and drops at each departure with wk0/wk1 above Explore. Helpers wk_step, good_wk, step_ER, exec_ER, coreRule_rho, rule_rho, step_rc PROVED. No liveness used.",
+  "missing": "Not accepted: the coordinator's check and acceptance are pending. It is a subtask of hub task 17; no survey row is booked by it. Limits, if any, are in the hub task's notes.",
+  "verdict": "ok",
+  "verdict_reason": "- `dobrev_explore_wake_tail` matches the stub word for word: same binders, the same `hT` freeze hypothesis (every place except `(w.h, none)`), and the same conclusion.\n- The proof uses no liveness. `hs` is cleared at the start. The argument works on a natural-number rank `rc`: after `T` it never rises (`step_rc`), and it strictly drops at each departure of `i` that is `badB` (an Explore frame plus a `wk0`/`wk1` frame). The last step takes the minimum rank after `T` with `Nat.find`, so the rank is constant from that point on, which contradicts a strict drop.\n- The final case split is correct. When the `wakeGrabB` witness is a grab frame, it contradicts `hng` directly. When it is `wk0`/`wk1`, it gives `wkB`, which together with `exploreB_eq` gives `badB`.\n- The hypotheses are not vacuous.\n  - `Reachable` comes from `execution_reachable`.\n  - `Good` (#3181) and `csOK` come from library invariants (`dobrev_states_good`, `dobrev_explore_form`).\n  - `hnt` (no port take) is derived from the freeze through `chosen_port_changes`, as the brief's argument asks.\n- The proof does not use the refuted `dobrev_explore_rank`, which the NOTES disclose. The brief's suggested reuse of `TokensLivelockGrabSweep`/`dobrev_states_memReach` was not taken. That reuse was optional.\n- The docstring contradicts itself. The original stub table still says `dobrev_explore_wake_tail` is \"STATED ONLY (stub)\", while the appended \"Status after hub #3338\" table says PROVED. The coordinator should delete or update",
+  "audit": "",
+  "lean": [],
+  "files": [
+   "MobilityMatters/Survey/BlackHoleSearch/TokensLivelockExploreWakeTail.lean"
+  ],
+  "rows": []
+ },
+ {
+  "task": 3339,
+  "title": "black-hole-search/tokens (#3307 split): Lemma 13 (p. 43), Alg. 5: an endless Grab-Token loop above Explore sees the centres of H, Sr1, Sr2 empty",
+  "submitter": "debasish",
+  "family": "black-hole-search",
+  "proved": "Dobrev2013Tokens Lemma 13 p.43, Alg. 5 p.36, Alg. 7 p.37: dobrev_explore_grab_loop PROVED (build PASSED, axioms propext/Classical.choice/Quot.sound, closure 50). Helpers PROVED: only wk1 put (at a storeroom, frozen) starts a grab segment above Explore (exec_ga, step_noGA, noGA_persist); GrabSweep loop with only non-home places frozen (xstep_grab0-3, xsweep). Nothing stated only.",
+  "missing": "Not accepted: the coordinator's check and acceptance are pending. It is a subtask of hub task 17; no survey row is booked by it. Limits, if any, are in the hub task's notes.",
+  "verdict": "ok",
+  "verdict_reason": "- `dobrev_explore_grab_loop` matches the stub's signature and conclusion exactly: same hypotheses `hT`, `halive`, `hinf`, and the same set `x = w.h ∨ nbr w.h j` with `j < 2`. The `hinf` predicate `m.stk.any …` is used definitionally as `TokensLivelockGrabSweep.hasGrab`, so nothing is strengthened or weakened.\n- The proof follows the brief's route:\n  - `hnev` comes from `noGA_persist`, which rests on `step_noGA`, `rule_ga` and `exec_ga`. A `wk1` put at a storeroom changes a frozen place (`chosen_changes`), so a Grab segment above Explore cannot newly start after `T`.\n  - The sweep is `xstep_grab0` through `xstep_grab3` and `xsweep`, with the H-centre take refuted via `rule_take_state` and `xgrab0_at`, because `hasGrab rest = false`.\n- Storeroom emptiness is pinned at `e.config T` (`xstep_grab1` and `xstep_grab3`) and moved to `u` by `nonhome_const`. This is sound because `hT` freezes every place except `(w.h, none)`, and `w.noLoops` separates the storerooms from H.\n- Port coverage in `xsweep`: `j` ranges over `{primP m, 1 - primP m}`, using `primP_lt`, and `hp3` and `hp2` keep `primP` fixed across the loop. Both storerooms are therefore covered.\n- The module docstring keeps the stub's original table, which still says `dobrev_explore_grab_loop | STATED ONLY (stub)`. The appended \"Status after hub #3339\" table then says PROVED. If the library does not use append-only status sections, the stale first row should be removed or updated, because as written the file contradicts itself",
+  "audit": "",
+  "lean": [],
+  "files": [
+   "MobilityMatters/Survey/BlackHoleSearch/TokensLivelockExploreGrabLoop.lean"
+  ],
+  "rows": []
+ },
+ {
+  "task": 3307,
+  "title": "black-hole-search/tokens (#3251 split): Lemma 13 (p. 43), Wake-Up/Grab-Token departures above an Explore frame stop after the port places freeze",
+  "submitter": "debasish",
+  "family": "black-hole-search",
+  "proved": "Dobrev2013Tokens Lemma 13 (p. 43), Alg. 5, 7: dobrev_explore_wakegrab_tail PROVED (Wake-Up/Grab-Token departures above Explore stop once non-home places freeze; token count + centre sites), with subtasks #3338-#3340 and #3313; helpers wg_live_total, wg_centre_site, wg_exec_dead_stays PROVED. Build PASSED, standard axioms, closure 51.",
+  "missing": "Not accepted: the coordinator's check and acceptance are pending. It is a subtask of hub task 17; no survey row is booked by it. Limits, if any, are in the hub task's notes.",
+  "verdict": "ok",
+  "verdict_reason": "- `dobrev_explore_wakegrab_tail` matches the stub word for word: same hypotheses (`hb`, `hs`, `hother` with the `(w.h, none)` exception) and the same conclusion. It is not weakened.\n- The proof is sound as far as I can see:\n  - `hT1` (Wake-Up part finite) reduces the endless `wakeGrabB` departures to grab-frame departures (`hinfG`).\n  - `halive` follows correctly from `wg_exec_dead_stays`: once dead, the agent stays dead, which contradicts the transit at `t0+1` past `Td`.\n  - `dobrev_explore_grab_loop` then gives an empty-handed agent and empty H/Sr centres at a late time `u`.\n  - `centre_token_of_count`, `wg_live_total`, `dobrev_bh_port_tokens_le_doomed` and the port facts from `dobrev_ports_eventually_bh_nonhome` together produce a centre token. `wg_centre_site` places that token on H/Sr1/Sr2, which contradicts `hempty`.\n- I cannot see the statements of the imported pieces: `dobrev_explore_wake_tail`, `dobrev_explore_grab_loop`, `dobrev_ports_eventually_bh_nonhome`, `centre_token_of_count`, `dobrev_nonhome_centre_put_site` and `dobrev_bh_port_tokens_le_doomed`. The argument is only as strong as those subtask statements (#3338–#3340, #3313); I assume they were reviewed on their own tasks.\n- `wg_compute_pos` is dead code; nothing in the file uses it.\n- `wg_step_dead_stays` and `wg_exec_dead_stays` duplicate the dead-stays lemma in `TokensProtocolDeaths`. The holder's note says the copy keeps the import closure down; it is a mild duplication to consolidate later.\n- `wg_live_to",
+  "audit": "",
+  "lean": [],
+  "files": [
+   "MobilityMatters/Survey/BlackHoleSearch/TokensLivelockExploreWakeGrabTail.lean"
+  ],
+  "rows": []
+ }
+]

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crash-tolerant terminating exploration, checked by Lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.panel{background:var(--bg-elev);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:grid;gap:8px;margin:0 0 1.2rem}
+.step{font-family:var(--mono);font-size:.8rem;color:var(--accent)}
+section>header{display:grid;gap:2px;margin-bottom:.8rem}
+section>header h2{margin-top:0}
+</style>
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="report-crash-terminating.html">Crash-tolerant terminating exploration</a><span aria-hidden="true">›</span><span>In Lean</span></nav>
+<header>
+<h1>Crash-tolerant terminating exploration, checked by Lean</h1>
+<p class="lede">The <a href="report-crash-terminating.html">report</a> shows that, when up to <i>f</i> robots may <b>crash</b>, <i>f</i> + 2 <b>robots</b> cannot explore a <b>ring</b> <b>terminating</b>: the extra robot of the known upper bound is necessary, for every <i>f</i>. This page shows how that proof is written in Lean, step by step, so that a computer checks every step, for every <i>f</i> and every number of colours. It starts from the basics.</p>
+<nav class="toc" aria-label="Contents"><a href="#basics">Basics</a><a href="#model">The model</a><a href="#theorem">The theorem</a><a href="#fact1">Fact 1</a><a href="#gap">A gap</a><a href="#lemma">Lemma C</a><a href="#counting">Counting</a><a href="#run">Check it yourself</a><a href="#limits">Limits</a></nav>
+</header>
+<section id="basics"><header><div class="step">Start</div><h2>The basics</h2></header><div class="prose"><p><b>Lean</b> is a programming language in which you can write mathematics: definitions, statements and proofs. Lean checks every step of a proof. If a step does not follow, Lean refuses the proof and says where it went wrong. Nothing has to be taken on trust except Lean itself.</p><p>The question comes from the survey's problem <i>Exploration by luminous robots</i>, variant <a href="https://debasishpattanayak.com/mobility-matters/#/problem/exploration-luminous/ring-fsync-perpetual-crash">Rings, FSYNC, perpetual, up to f crashes</a>, and from the conclusion of Ooshita et al. (OPODIS 2024), which asks whether the one extra robot and the one extra colour of the known upper bound are really needed.</p><p>A team of identical <b>robots</b> stands on the <b>nodes</b> of a <b>ring</b> of <i>n</i> nodes. Each robot sees the nodes at distance at most <b>visibility</b> φ, and it may carry a <b>light</b> with one of <i>c</i> <b>colours</b>. The <b>scheduler</b> is <b>FSYNC</b>: in every round every robot looks and moves at the same time. Up to <i>f</i> robots may <b>crash</b>: they stop for good, stay where they are, and the others cannot tell them from robots that merely choose to stay.</p><p><b>Terminating exploration</b> means that every node is visited, and that from some time on no correct robot moves or changes colour. The report proves that <i>f</i> + 2 robots cannot do this, whatever the colours, the visibility and the scheduler: so at least <i>f</i> + 3 robots are needed, for every <i>f</i>.</p></div></section>
+<section id="model"><header><div class="step">Step 1</div><h2>The model in Lean</h2></header><div class="prose"><p>The file is <code>Lean/MobilityMatters/Theorems/RingCrashTerminating.lean</code>. A robot is a node and a colour; an algorithm turns a view into a move and a new colour; a configuration says where every robot is.</p></div><div class="panel"><div class="muted">A configuration · <code>Lean/MobilityMatters/Theorems/RingCrashTerminating.lean</code>, line 79</div><pre class="lean"><code><span class="cm">/-- A configuration of `k` robots on the nodes of `G`: each robot has a node and a colour.
+Several robots may share a node. `G` is `ZMod n` for the ring and `ℤ` for the line. -/</span>
+<span class="kw">abbrev</span> Config (G : Type) (Col : Type u) (k : ℕ) := Fin k → G × Col</code></pre><details class="why"><summary><span class="q" aria-hidden="true">?</span>Why is it written like this?</summary><div class="whybox"><div><b>Why is there a space between a function and its argument?</b><code>Fin k</code> means “Fin applied to k”, which school mathematics writes Fin(k). Lean writes applying a function with a <b>space</b> and no brackets, because it is used all the time. Here <code>Fin</code> is applied to <code>k</code>: types and statements can take inputs too, so <code>Fin k</code> is a single thing, read “Fin of k”. Brackets are only for grouping, and applying a function comes before every other operation: <code>Fin k = …</code> means <code>(Fin k) = …</code>.</div><div><b>What does the colon in <code>(G : Type)</code> mean?</b>A colon means “has type”. <code>(G : Type)</code> reads “G is of type Type”. Every input and every expression in Lean has a type, and Lean checks that they fit together.</div><div><b>Why <code>:=</code> and not <code>=</code>?</b><code>:=</code> <b>gives</b> a definition (or a proof): “is defined as”. <code>=</code> <b>states</b> that two things are equal, which may be true or false.</div></div></details></div><div class="panel"><div class="muted">An algorithm · <code>Lean/MobilityMatters/Theorems/RingCrashTerminating.lean</code>, line 83</div><pre class="lean"><code><span class="cm">/-- An algorithm for robots with lights: from the robot's own colour and its view, a new colour
+and a move (stay, or go to the neighbour it calls "first" or "second"). The view maps an offset
+`j` (in the robot's own orientation) to the multiset of colours of the robots on the node at
+offset `j`; it is `0` for `|j| &gt; φ`. -/</span>
+<span class="kw">abbrev</span> Algo (Col : Type u) := Col → (ℤ → Multiset Col) → Col × Act</code></pre><details class="why"><summary><span class="q" aria-hidden="true">?</span>Why is it written like this?</summary><div class="whybox"><div><b>Why is there a space between a function and its argument?</b><code>Multiset Col</code> means “Multiset applied to Col”, which school mathematics writes Multiset(Col). Lean writes applying a function with a <b>space</b> and no brackets, because it is used all the time. Here <code>Multiset</code> is applied to <code>Col</code>: types and statements can take inputs too, so <code>Multiset Col</code> is a single thing, read “Multiset of Col”. Brackets are only for grouping, and applying a function comes before every other operation: <code>Multiset Col = …</code> means <code>(Multiset Col) = …</code>.</div><div><b>What does the colon in <code>(Col : Type u)</code> mean?</b>A colon means “has type”. <code>(Col : Type u)</code> reads “Col is of type Type u”. Every input and every expression in Lean has a type, and Lean checks that they fit together.</div><div><b>Why <code>:=</code> and not <code>=</code>?</b><code>:=</code> <b>gives</b> a definition (or a proof): “is defined as”. <code>=</code> <b>states</b> that two things are equal, which may be true or false.</div></div></details></div><div class="panel"><div class="muted">An execution, with crashes · <code>Lean/MobilityMatters/Theorems/RingCrashTerminating.lean</code>, line 110</div><pre class="lean"><code><span class="cm">/-- An FSYNC execution from `c₀` in which the robots of `C` crash at time `T`: in round `t`
+(from `conf t` to `conf (t + 1)`) a robot of `C` with `T ≤ t` keeps its node and colour, and
+every other robot acts, with an orientation `ε = ±1` chosen by the adversary. -/</span>
+<span class="kw">structure</span> Execution (A : Algo Col) (φ : ℕ) (C : Finset (Fin k)) (T : ℕ)
+    (c₀ : Config G Col k) <span class="kw">where</span>
+  conf : ℕ → Config G Col k
+  start : conf 0 = c₀
+  step : ∀ t i, (i ∈ C ∧ T ≤ t → conf (t + 1) i = conf t i) ∧
+    (¬ (i ∈ C ∧ T ≤ t) → ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ conf (t + 1) i = act A φ (conf t) i ε)</code></pre><details class="why"><summary><span class="q" aria-hidden="true">?</span>Why is it written like this?</summary><div class="whybox"><div><b>Why is there a space between a function and its argument?</b><code>conf 0</code> means “conf applied to 0”, which school mathematics writes conf(0). Lean writes applying a function with a <b>space</b> and no brackets, because it is used all the time. With several arguments, <code>conf t i</code> means <code>(conf t) i</code>: first conf is applied to t, and the result is applied to the next argument. This is how a function of several inputs works in Lean. Brackets are only for grouping, and applying a function comes before every other operation: <code>conf 0 = …</code> means <code>(conf 0) = …</code>.</div><div><b>What does the colon in <code>(A : Algo Col)</code> mean?</b>A colon means “has type”. <code>(A : Algo Col)</code> reads “A is of type Algo Col”. Every input and every expression in Lean has a type, and Lean checks that they fit together.</div><div><b>What does <code>∀ t i, …</code> mean?</b>Several variables at once: it is short for <code>∀ t, ∀ i, …</code>.</div></div></details></div><div class="prose"><p><code>Execution</code> is the whole game: a sequence of configurations that starts at the initial one, and in which every round either freezes the robots that have crashed (<code>i ∈ C ∧ T ≤ t</code>) or moves every other robot to the place its algorithm chooses, for an orientation the adversary picks. The set <code>C</code> of crashed robots and the time <code>T</code> they crash at are the adversary's choice, so the theorem quantifies over them.</p><p>A <b>view</b> is the multiset of colours on each of the nodes the robot can see, in its own orientation. <code>view φ c i ε</code> puts, at offset <code>j</code>, the robots on the node <code>c i + ε j</code>: offset 0 is the robot's own node, offset 1 the neighbour it calls "first", offset −1 the one it calls "second". A robot that sees no other robot has the same view whichever way it is turned, and then the adversary chooses the direction. That is the only freedom the adversary has, and it is all the proof needs.</p></div></section>
+<section id="theorem"><header><div class="step">Step 2</div><h2>The theorem</h2></header><div class="prose"><p>This is what Lean proves. Read it as: for every <code>f</code>, every visibility <code>φ</code>, every type of colours, every algorithm <code>A</code> for <code>f + 2</code> robots and every initial pattern <code>P</code>, there are a time <code>T</code> and a size <code>N₀</code> such that on every ring of <code>n ≥ N₀</code> nodes, one of two things happens: some fault-free execution is <b>not</b> a terminating exploration (it does not terminate, or it leaves a node unvisited), or there is a set <code>C</code> of at most <code>f</code> robots that crash at time <code>T</code> and an execution in which some node is never visited.</p></div><div class="panel"><div class="muted">The theorem · <code>Lean/MobilityMatters/Theorems/RingCrashTerminating.lean</code>, line 416</div><pre class="lean"><code><span class="cm">/-- **Theorem A.** Fix `f`, the visibility `φ`, any type of colours, an algorithm `A` for
+`f + 2` robots and an initial pattern `P` on the line. There are a time `T` and a size `N₀`
+such that on every ring of `n ≥ N₀` nodes, either some fault-free execution from `P` is not a
+terminating exploration, or some execution in which at most `f` robots crash, all at time `T`,
+never visits some node. -/</span>
+<span class="kw">theorem</span> theoremA (f φ : ℕ) (A : Algo Col) (P : Config ℤ Col (f + 2)) :
+    ∃ T N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n →
+      (∃ e : Execution A φ (∅ : Finset (Fin (f + 2))) 0 (castC n P),
+          ¬ TerminatingExploration e) ∨
+      (∃ C : Finset (Fin (f + 2)), C.card ≤ f ∧
+        ∃ e : Execution A φ C T (castC n P), ∃ x : ZMod n, ∀ t i, (e.conf t i).1 ≠ x) := <span class="kw">by</span>
+  <span class="cm">-- Step 1: the line execution `L`, every orientation `+1`</span>
+  <span class="kw">let</span> σ₁ : ℕ → Config ℤ Col (f + 2) → Fin (f + 2) → ℤ := <span class="kw">fun</span> _ _ _ =&gt; 1
+  <span class="kw">have</span> hσ₁ : ∀ t c i, σ₁ t c i = 1 ∨ σ₁ t c i = -1 := <span class="kw">fun</span> _ _ _ =&gt; Or.inl <span class="kw">rfl</span>
+  <span class="kw">let</span> L := runL A φ ∅ 0 σ₁ P
+  <span class="kw">obtain</span> ⟨B, hB⟩ : ∃ B : ℕ, ∀ i, (P i).1.natAbs ≤ B :=
+    ⟨∑ i, (P i).1.natAbs, <span class="kw">fun</span> i =&gt; Finset.single_le_sum (f := <span class="kw">fun</span> i =&gt; (P i).1.natAbs)
+      (<span class="kw">fun</span> _ _ =&gt; Nat.zero_le _) (Finset.mem_univ i)⟩
+  <span class="kw">have</span> hL : ∀ t i, (L t i).1.natAbs ≤ B + t := <span class="kw">fun</span> t i =&gt; <span class="kw">by</span>
+    <span class="kw">have</span> h1 : ((L t i).1 - (P i).1).natAbs ≤ t := runL_speed A φ ∅ 0 hσ₁ P t i
+    <span class="kw">have</span> := hB i; omega
+  <span class="kw">by_cases</span> hbd : ∃ D : ℕ, ∀ t i j, (L t i).1 - (L t j).1 ≤ D
+  · <span class="cm">-- Step 2: if the diameter of `L` stays bounded, the fault-free execution fails</span>
+    <span class="kw">obtain</span> ⟨D, hD⟩ := hbd
+    <span class="kw">have</span> hw : ∀ n, D + φ &lt; n → ∀ t i j, (L t i).1 - (L t j).1 + φ &lt; n := <span class="kw">fun</span> n hn t i j =&gt; <span class="kw">by</span>
+      <span class="kw">have</span> := hD t i j; omega
+    <span class="kw">by_cases</span> hfr : ∃ t₀, ∀ t ≥ t₀, L t = L t₀
+    · <span class="cm">-- `L` stops at `t₀`: it visits too few nodes</span>
+      <span class="kw">obtain</span> ⟨t₀, ht₀⟩ := hfr
+      <span class="kw">refine</span> ⟨0, D + φ + 2 * B + 2 * t₀ + 2, <span class="kw">fun</span> n hn =&gt; Or.inl
+        ⟨toRing n A φ ∅ 0 σ₁ P hσ₁ (hw n (<span class="kw">by</span> omega)), ?_⟩⟩
+      <span class="kw">rintro</span> ⟨hvis, -⟩
+      <span class="kw">obtain</span> ⟨x, hx⟩ := exists_unvisited (n := n) (W := B + t₀) (<span class="kw">by</span> omega)
+        (<span class="kw">fun</span> t i =&gt; (L t i).1) (<span class="kw">fun</span> t i =&gt; <span class="kw">by</span>
+          <span class="kw">by_cases</span> ht : t ≤ t₀
+          · <span class="kw">have</span> := hL t i; omega
+          · <span class="kw">show</span> (L t i).1.natAbs ≤ B + t₀
+            <span class="kw">rw</span> [ht₀ t (<span class="kw">by</span> omega)]; <span class="kw">exact</span> hL t₀ i)
+      <span class="kw">obtain</span> ⟨t, i, hti⟩ := hvis x
+      <span class="kw">exact</span> hx t i hti
+    · <span class="cm">-- `L` never stops: neither does the ring execution</span>
+      <span class="kw">refine</span> ⟨0, D + φ + 3, <span class="kw">fun</span> n hn =&gt; Or.inl
+        ⟨toRing n A φ ∅ 0 σ₁ P hσ₁ (hw n (<span class="kw">by</span> omega)), ?_⟩⟩
+      <span class="kw">rintro</span> ⟨-, t₀, ht₀⟩
+      <span class="kw">apply</span> hfr ⟨t₀, <span class="kw">fun</span> t ht =&gt; ?_⟩
+      <span class="kw">induction</span> t, ht using Nat.le_induction <span class="kw">with</span>
+      | base =&gt; <span class="kw">rfl</span>
+      | succ t ht ih =&gt;
+        <span class="kw">rw</span> [← ih]
+        funext i
+        <span class="kw">have</span> e := congrFun ((ht₀ (t + 1) (<span class="kw">by</span> omega)).trans (ht₀ t ht).symm) i
+        change castC n (L (t + 1)) i = castC n (L t) i at e
+        <span class="kw">simp</span> only [castC, Prod.mk.injEq] at e
+        <span class="kw">have</span> hc : ((L (t + 1) i).1 - (L t i).1).natAbs ≤ 1 := runL_close A φ ∅ 0 hσ₁ P t i
+        <span class="kw">exact</span> Prod.<span class="kw">ext</span> ((cast_eq_iff (<span class="kw">by</span> omega)).mp e.1) e.2
+  · <span class="cm">-- Step 3: a time `T` with two robots more than `(g - 1) (k - 1)` apart, `g = 3 φ + 3`</span>
+    push Not at hbd
+    <span class="kw">obtain</span> ⟨T, i₀, j₀, hT⟩ := hbd ((3 * φ + 2) * (f + 1))
+    <span class="kw">have</span> e : ((3 * (φ : ℤ) + 3) - 1) * (((f + 2 : ℕ) : ℤ) - 1) =
+        (((3 * φ + 2) * (f + 1) : ℕ) : ℤ) := <span class="kw">by</span> push_cast; ring
+    <span class="kw">obtain</span> ⟨a, hgap, hab⟩ := exists_gap (<span class="kw">fun</span> i =&gt; (L T i).1) (3 * (φ : ℤ) + 3) (<span class="kw">by</span> omega)
+      (i₀ := j₀) (j₀ := i₀) (<span class="kw">by</span> <span class="kw">rw</span> [e]; <span class="kw">exact</span> hT)
+    <span class="kw">obtain</span> ⟨x, hx⟩ : ∃ x, x = (L T a).1 := ⟨_, <span class="kw">rfl</span>⟩
+    <span class="kw">obtain</span> ⟨W, hW⟩ : ∃ W : ℕ, W = B + T := ⟨_, <span class="kw">rfl</span>⟩
+    <span class="kw">have</span> hLT : ∀ i, -(W : ℤ) ≤ (L T i).1 ∧ (L T i).1 ≤ W := <span class="kw">fun</span> i =&gt; <span class="kw">by</span>
+      <span class="kw">have</span> := hL T i; omega
+    <span class="kw">have</span> hne : a ≠ i₀ := <span class="kw">by</span> <span class="kw">intro</span> h; <span class="kw">rw</span> [h] at hab; omega
+    <span class="cm">-- Step 4: crash every robot but `a` (left of the gap) and `i₀` (right of it), at time `T`</span>
+    <span class="kw">let</span> C : Finset (Fin (f + 2)) := Finset.univ \ {a, i₀}
+    <span class="kw">have</span> hC : C.card ≤ f := <span class="kw">by</span>
+      <span class="kw">simp</span> only [C]
+      <span class="kw">rw</span> [Finset.card_univ_sdiff, Fintype.card_fin, Finset.card_pair hne]
+      omega
+    <span class="kw">have</span> memC : ∀ i, i ∈ C ↔ i ≠ a ∧ i ≠ i₀ := <span class="kw">by</span> <span class="kw">simp</span> [C]
+    <span class="cm">-- Step 5: the adversary confines `a` near `[-W, x]` and `i₀` near `[x + g, W]` (Lemma C)</span>
+    <span class="kw">let</span> σ : ℕ → Config ℤ Col (f + 2) → Fin (f + 2) → ℤ := <span class="kw">fun</span> t c i =&gt;
+      <span class="kw">if</span> t &lt; T <span class="kw">then</span> 1 <span class="kw">else</span> <span class="kw">if</span> i = a <span class="kw">then</span> orient A φ (-(W : ℤ)) x c a
+      <span class="kw">else</span> <span class="kw">if</span> i = i₀ <span class="kw">then</span> orient A φ (x + (3 * φ + 3)) W c i₀ <span class="kw">else</span> 1
+    <span class="kw">have</span> hσ : ∀ t c i, σ t c i = 1 ∨ σ t c i = -1 := <span class="kw">by</span>
+      <span class="kw">intro</span> t c i
+      <span class="kw">simp</span> only [σ]
+      <span class="kw">split_ifs</span>
+      · <span class="kw">exact</span> Or.inl <span class="kw">rfl</span>
+      · <span class="kw">exact</span> orient_pm _ _ _ _ _ _
+      · <span class="kw">exact</span> orient_pm _ _ _ _ _ _
+      · <span class="kw">exact</span> Or.inl <span class="kw">rfl</span>
+    <span class="kw">let</span> R := runL A φ C T σ P
+    <span class="kw">have</span> hRs : ∀ t i, R (t + 1) i =
+        <span class="kw">if</span> i ∈ C ∧ T ≤ t <span class="kw">then</span> R t i <span class="kw">else</span> act A φ (R t) i (σ t (R t) i) := <span class="kw">fun</span> _ _ =&gt; <span class="kw">rfl</span>
+    <span class="kw">have</span> hLs : ∀ t i, L (t + 1) i = act A φ (L t) i 1 := <span class="kw">fun</span> t i =&gt; <span class="kw">by</span>
+      <span class="kw">show</span> stepL A φ ∅ 0 σ₁ t (L t) i = _
+      <span class="kw">simp</span> [stepL, σ₁]
+    <span class="cm">-- up to time `T` the execution is the line execution</span>
+    <span class="kw">have</span> hRL : ∀ t ≤ T, R t = L t := <span class="kw">by</span>
+      <span class="kw">intro</span> t ht
+      <span class="kw">induction</span> t <span class="kw">with</span>
+      | zero =&gt; <span class="kw">rfl</span>
+      | succ t ih =&gt;
+        funext i
+        <span class="kw">rw</span> [hRs, hLs, ih (<span class="kw">by</span> omega)]
+        <span class="kw">have</span> h1 : ¬ (i ∈ C ∧ T ≤ t) := <span class="kw">fun</span> h =&gt; <span class="kw">by</span> omega
+        <span class="kw">have</span> h2 : σ t (L t) i = 1 := <span class="kw">by</span> <span class="kw">simp</span> [σ, <span class="kw">show</span> t &lt; T <span class="kw">by</span> omega]
+        <span class="kw">simp</span> only [h1, h2, ite_false]
+    <span class="kw">have</span> hRT : R T = L T := hRL T le_rfl
+    <span class="cm">-- the joint induction</span>
+    <span class="kw">have</span> inv : ∀ t, T ≤ t → (∀ i ∈ C, R t i = R T i) ∧
+        dist (-(W : ℤ)) x (R t a).1 ≤ φ + 1 ∧
+        dist (x + (3 * φ + 3)) W (R t i₀).1 ≤ φ + 1 := <span class="kw">by</span>
+      <span class="kw">intro</span> t ht
+      <span class="kw">induction</span> t, ht using Nat.le_induction <span class="kw">with</span>
+      | base =&gt;
+        <span class="kw">refine</span> ⟨<span class="kw">fun</span> i _ =&gt; <span class="kw">rfl</span>, ?_, ?_⟩ &lt;;&gt; <span class="kw">rw</span> [hRT] &lt;;&gt; <span class="kw">unfold</span> dist
+        · <span class="kw">have</span> := hLT a; omega
+        · <span class="kw">have</span> := hLT i₀; omega
+      | succ t ht ih =&gt;
+        <span class="kw">obtain</span> ⟨hCi, ha, hb⟩ := ih
+        <span class="kw">have</span> hcr : ∀ i, i ≠ a → i ≠ i₀ → R t i = L T i := <span class="kw">fun</span> i h1 h2 =&gt; <span class="kw">by</span>
+          <span class="kw">rw</span> [hCi i ((memC i).2 ⟨h1, h2⟩), hRT]
+        <span class="kw">refine</span> ⟨<span class="kw">fun</span> i hi =&gt; ?_, ?_, ?_⟩
+        · <span class="kw">rw</span> [hRs]; <span class="kw">simp</span> [hi, ht, hCi i hi]
+        · <span class="kw">have</span> hσa : σ t (R t) a = orient A φ (-(W : ℤ)) x (R t) a := <span class="kw">by</span>
+            <span class="kw">simp</span> [σ, <span class="kw">show</span> ¬ t &lt; T <span class="kw">by</span> omega]
+          <span class="kw">have</span> hna : ¬ (a ∈ C ∧ T ≤ t) := <span class="kw">fun</span> h =&gt; ((memC a).1 h.1).1 <span class="kw">rfl</span>
+          <span class="kw">rw</span> [hRs]; <span class="kw">simp</span> only [hna, ite_false, hσa]
+          <span class="kw">apply</span> lemmaC_step A φ (<span class="kw">by</span> <span class="kw">have</span> := hLT a; omega) ha
+          <span class="kw">intro</span> hfar i hi
+          <span class="kw">by_cases</span> hib : i = i₀
+          · subst hib; <span class="kw">unfold</span> dist at ha hb hfar; omega
+          · <span class="kw">rw</span> [hcr i hi hib]
+            <span class="kw">have</span> := hgap i; <span class="kw">have</span> := hLT i
+            <span class="kw">unfold</span> dist at ha hfar; omega
+        · <span class="kw">have</span> hσb : σ t (R t) i₀ = orient A φ (x + (3 * φ + 3)) W (R t) i₀ := <span class="kw">by</span>
+            <span class="kw">simp</span> [σ, <span class="kw">show</span> ¬ t &lt; T <span class="kw">by</span> omega, Ne.symm hne]
+          <span class="kw">have</span> hnb : ¬ (i₀ ∈ C ∧ T ≤ t) := <span class="kw">fun</span> h =&gt; ((memC i₀).1 h.1).2 <span class="kw">rfl</span>
+          <span class="kw">rw</span> [hRs]; <span class="kw">simp</span> only [hnb, ite_false, hσb]
+          <span class="kw">apply</span> lemmaC_step A φ (<span class="kw">by</span> <span class="kw">have</span> := hLT i₀; omega) hb
+          <span class="kw">intro</span> hfar i hi
+          <span class="kw">by_cases</span> hia : i = a
+          · subst hia; <span class="kw">unfold</span> dist at ha hb hfar; omega
+          · <span class="kw">rw</span> [hcr i hia hi]
+            <span class="kw">have</span> := hgap i; <span class="kw">have</span> := hLT i
+            <span class="kw">unfold</span> dist at hb hfar; omega
+    <span class="cm">-- every robot stays within `W + φ + 1` of `0`</span>
+    <span class="kw">have</span> hwin : ∀ t i, (R t i).1.natAbs ≤ W + φ + 1 := <span class="kw">by</span>
+      <span class="kw">intro</span> t i
+      <span class="kw">by_cases</span> ht : t ≤ T
+      · <span class="kw">rw</span> [hRL t ht]; <span class="kw">have</span> := hL t i; omega
+      · <span class="kw">obtain</span> ⟨hCi, ha, hb⟩ := inv t (<span class="kw">by</span> omega)
+        <span class="kw">by_cases</span> hia : i = a
+        · subst hia; <span class="kw">have</span> := hLT i; <span class="kw">unfold</span> dist at ha; omega
+        · <span class="kw">by_cases</span> hib : i = i₀
+          · subst hib; <span class="kw">have</span> := hLT a; <span class="kw">unfold</span> dist at hb; omega
+          · <span class="kw">rw</span> [hCi i ((memC i).2 ⟨hia, hib⟩), hRT]; <span class="kw">have</span> := hLT i; omega
+    <span class="cm">-- the same bound, two-sided, in the form `toRing` asks for it</span>
+    <span class="kw">have</span> hwin2 : ∀ t i, -(W + φ + 1) ≤ (runL A φ C T σ P t i).1 ∧
+        (runL A φ C T σ P t i).1 ≤ W + φ + 1 := <span class="kw">by</span>
+      <span class="kw">intro</span> t i
+      <span class="kw">have</span> h : (runL A φ C T σ P t i).1.natAbs ≤ W + φ + 1 := hwin t i
+      omega
+    <span class="cm">-- Fact 1 and Step 6: the ring execution, and an unvisited node</span>
+    <span class="kw">refine</span> ⟨T, 2 * W + 3 * φ + 4, <span class="kw">fun</span> n hn =&gt; Or.inr ⟨C, hC, toRing n A φ C T σ P hσ
+      (<span class="kw">fun</span> t i j =&gt; <span class="kw">by</span>
+        <span class="kw">have</span> h1 := hwin2 t i
+        <span class="kw">have</span> h2 := hwin2 t j
+        omega), ?_⟩⟩
+    <span class="kw">obtain</span> ⟨y, hy⟩ := exists_unvisited (n := n) (W := W + φ + 1) (<span class="kw">by</span> omega)
+      (<span class="kw">fun</span> t i =&gt; (R t i).1) hwin
+    <span class="kw">exact</span> ⟨y, <span class="kw">fun</span> t i =&gt; hy t i⟩</code></pre><details class="why"><summary><span class="q" aria-hidden="true">?</span>Why is it written like this?</summary><div class="whybox"><div><b>Why is there a space between a function and its argument?</b><code>castC n</code> means “castC applied to n”, which school mathematics writes castC(n). Lean writes applying a function with a <b>space</b> and no brackets, because it is used all the time. With several arguments, <code>castC n P</code> means <code>(castC n) P</code>: first castC is applied to n, and the result is applied to the next argument. This is how a function of several inputs works in Lean. Brackets are only for grouping, and applying a function comes before every other operation: <code>castC n = …</code> means <code>(castC n) = …</code>.</div><div><b>What does .1 or .2 mean?</b><code>(e.conf t i).1</code> takes part 1 of <code>(e.conf t i)</code>. If <code>(e.conf t i)</code> is a proof of “A and B”, <code>(e.conf t i).1</code> is the proof of A and <code>(e.conf t i).2</code> the proof of B.</div><div><b>Why do some names contain dots, like <code>C.card</code>?</b><code>C.card</code> is a <b>full name</b>: the name <code>card</code> inside the group (namespace) <code>C</code>. Libraries group related names this way, the way a file sits in a folder.</div><div><b>What does the colon in <code>(f φ : ℕ)</code> mean?</b>A colon means “has type”. <code>(f φ : ℕ)</code> reads “f φ are of type ℕ”. Every input and every expression in Lean has a type, and Lean checks that they fit together.</div><div><b>What does <code>∀ t ≥ t₀, …</code> mean?</b>It reads “for every t with t ≥ t₀, …”. It is a shorthand for <code>∀ t, t ≥ t₀ → …</code>: the condition on the variable is written right after it.</div><div><b>What does <code>∀ t i, …</code> mean?</b>Several variables at once: it is short for <code>∀ t, ∀ i, …</code>.</div><div><b>What does <code>fun x =&gt; …</code> mean?</b><code>fun x =&gt; x + 1</code> is the function that sends <code>x</code> to <code>x + 1</code>, without giving it a name. With several inputs, <code>fun a b =&gt; …</code> takes them in order.</div><div><b>What are the angle brackets <code>⟨ , ⟩</code>?</b><code>⟨a, b⟩</code> puts pieces together into one object whose type Lean already knows: a record from its fields, a proof of “A and B” from the two proofs, or a proof of “there is x such that P x” from an x and a proof of P x. After <code>obtain</code> or <code>rintro</code>, the same brackets take such an object apart and name its pieces.</div><div><b>Why <code>:=</code> and not <code>=</code>?</b><code>:=</code> <b>gives</b> a definition (or a proof): “is defined as”. <code>=</code> <b>states</b> that two things are equal, which may be true or false.</div><div><b>What is <code>?_</code>?</b>A hole left in a proof: Lean turns each <code>?_</code> into a new goal, proved in the next steps.</div><div><b>What does <code>&lt;;&gt;</code> do?</b><code>a &lt;;&gt; b</code> runs step <code>a</code>, then runs <code>b</code> on every goal that <code>a</code> produced.</div><div><b>What is <code>Finset.univ</code>?</b>The finite set of <i>all</i> values of a type with finitely many values, for example all robots (<code>Fin 3</code>) or all nodes of the ring.</div><div><b>What does a lone <code>_</code> mean?</b>A blank: “something here, which Lean can work out” (or, for an input, “an input that is not used”).</div></div></details></div><div class="prose"><p>The corollary says the same thing without the two cases: no algorithm for <code>f + 2</code> robots solves crash-tolerant terminating exploration from a fixed pattern on all large rings, whatever the visibility and the colours.</p></div><div class="panel"><div class="muted">The corollary · <code>Lean/MobilityMatters/Theorems/RingCrashTerminating.lean</code>, line 585</div><pre class="lean"><code><span class="cm">/-- **Corollary.** No algorithm for `f + 2` robots solves crash-tolerant terminating exploration
+from a fixed pattern on all large rings, whatever the visibility and the colours. -/</span>
+<span class="kw">theorem</span> not_solves (f φ : ℕ) (A : Algo Col) (P : Config ℤ Col (f + 2)) :
+    ¬ ∃ n₀, ∀ n, n₀ ≤ n → Solves A φ f n P := <span class="kw">by</span>
+  <span class="kw">rintro</span> ⟨n₀, h⟩
+  <span class="kw">obtain</span> ⟨T, N₀, hN⟩ := theoremA f φ A P
+  <span class="kw">have</span> hs := h (max n₀ N₀) (le_max_left _ _)
+  <span class="kw">rcases</span> hN (max n₀ N₀) (le_max_right _ _) <span class="kw">with</span> ⟨e, he⟩ | ⟨C, hC, e, x, hx⟩
+  · <span class="kw">exact</span> he ⟨hs.2 ∅ (<span class="kw">by</span> <span class="kw">simp</span>) 0 e, hs.1 e⟩
+  · <span class="kw">obtain</span> ⟨t, i, hti⟩ := hs.2 C hC T e x
+    <span class="kw">exact</span> hx t i hti</code></pre><details class="why"><summary><span class="q" aria-hidden="true">?</span>Why is it written like this?</summary><div class="whybox"><div><b>Why is there a space between a function and its argument?</b><code>theoremA f</code> means “theoremA applied to f”, which school mathematics writes theoremA(f). Lean writes applying a function with a <b>space</b> and no brackets, because it is used all the time. With several arguments, <code>theoremA f φ A P</code> means <code>(theoremA f φ A) P</code>: first theoremA is applied to f, and the result is applied to the next argument. This is how a function of several inputs works in Lean. Brackets are only for grouping, and applying a function comes before every other operation: <code>theoremA f = …</code> means <code>(theoremA f) = …</code>.</div><div><b>What does .1 or .2 mean?</b><code>hs.2</code> takes part 2 of <code>hs</code>. If <code>hs</code> is a proof of “A and B”, <code>hs.1</code> is the proof of A and <code>hs.2</code> the proof of B.</div><div><b>What does the colon in <code>(f φ : ℕ)</code> mean?</b>A colon means “has type”. <code>(f φ : ℕ)</code> reads “f φ are of type ℕ”. Every input and every expression in Lean has a type, and Lean checks that they fit together.</div><div><b>What are the angle brackets <code>⟨ , ⟩</code>?</b><code>⟨a, b⟩</code> puts pieces together into one object whose type Lean already knows: a record from its fields, a proof of “A and B” from the two proofs, or a proof of “there is x such that P x” from an x and a proof of P x. After <code>obtain</code> or <code>rintro</code>, the same brackets take such an object apart and name its pieces.</div><div><b>Why <code>:=</code> and not <code>=</code>?</b><code>:=</code> <b>gives</b> a definition (or a proof): “is defined as”. <code>=</code> <b>states</b> that two things are equal, which may be true or false.</div><div><b>What does <code>rcases h with h1 | h2</code> do?</b>It splits the proof into cases. If <code>h</code> says “A or B”, the proof continues once assuming A (called <code>h1</code>) and once assuming B (<code>h2</code>).</div><div><b>What does a lone <code>_</code> mean?</b>A blank: “something here, which Lean can work out” (or, for an input, “an input that is not used”).</div></div></details></div><div class="prose"><p>The order of the quantifiers matters. The algorithm and the initial pattern come first, so the algorithm may be designed for the given <i>f</i> and <i>n</i>, and the robots may start anywhere: it does not help them. The adversary chooses its crashes and its execution only afterwards.</p></div></section>
+<section id="fact1"><header><div class="step">Step 3</div><h2>Fact 1: the ring is the line, taken mod n</h2></header><div class="prose"><p>The proof works on the infinite line <b>ℤ</b>, where the robots cannot walk around each other unnoticed. On a ring of <i>n</i> nodes, two robots see each other "around the ring" only if their line positions differ by at least <i>n</i> − φ. So as long as no two robots are that far apart, a robot sees on the ring exactly what it sees on the line, and the ring execution is the line execution taken mod <i>n</i>.</p><p>That is the content of <code>toRing</code>: it takes a run on the line and gives an execution on the ring, provided the hypothesis on the distances holds.</p></div><div class="panel"><div class="muted">From the line to the ring · <code>Lean/MobilityMatters/Theorems/RingCrashTerminating.lean</code>, line 233</div><pre class="lean"><code><span class="cm">/-- A run on the line whose robots stay close together (no two robots `n - φ` apart) is,
+mod `n`, an execution on the ring with the same crashes. -/</span>
+<span class="kw">def</span> toRing (n : ℕ) (A : Algo Col) (φ : ℕ) (C : Finset (Fin k)) (T : ℕ)
+    (σ : ℕ → Config ℤ Col k → Fin k → ℤ) (P : Config ℤ Col k)
+    (hσ : ∀ t c i, σ t c i = 1 ∨ σ t c i = -1)
+    (hw : ∀ t i j, (runL A φ C T σ P t i).1 - (runL A φ C T σ P t j).1 + φ &lt; n) :
+    Execution A φ C T (castC n P) <span class="kw">where</span>
+  conf t := castC n (runL A φ C T σ P t)
+  start := <span class="kw">rfl</span>
+  step t i := <span class="kw">by</span>
+  …</code></pre><details class="why"><summary><span class="q" aria-hidden="true">?</span>Why is it written like this?</summary><div class="whybox"><div><b>Why is there a space between a function and its argument?</b><code>σ t</code> means “σ applied to t”, which school mathematics writes σ(t). Lean writes applying a function with a <b>space</b> and no brackets, because it is used all the time. With several arguments, <code>σ t c i</code> means <code>(σ t c) i</code>: first σ is applied to t, and the result is applied to the next argument. This is how a function of several inputs works in Lean. Brackets are only for grouping, and applying a function comes before every other operation: <code>σ t = …</code> means <code>(σ t) = …</code>.</div><div><b>What does .1 or .2 mean?</b><code>(runL A φ C T σ P t i).1</code> takes part 1 of <code>(runL A φ C T σ P t i)</code>. If <code>(runL A φ C T σ P t i)</code> is a proof of “A and B”, <code>(runL A φ C T σ P t i).1</code> is the proof of A and <code>(runL A φ C T σ P t i).2</code> the proof of B.</div><div><b>What does the colon in <code>(n : ℕ)</code> mean?</b>A colon means “has type”. <code>(n : ℕ)</code> reads “n is of type ℕ”. Every input and every expression in Lean has a type, and Lean checks that they fit together.</div><div><b>What does <code>∀ t c i, …</code> mean?</b>Several variables at once: it is short for <code>∀ t, ∀ c, ∀ i, …</code>.</div><div><b>Why <code>:=</code> and not <code>=</code>?</b><code>:=</code> <b>gives</b> a definition (or a proof): “is defined as”. <code>=</code> <b>states</b> that two things are equal, which may be true or false.</div></div></details></div><div class="panel"><div class="muted">A robot acts the same way on the ring and on the line · <code>Lean/MobilityMatters/Theorems/RingCrashTerminating.lean</code>, line 210</div><pre class="lean"><code><span class="cm">/-- **Fact 1.** If no two robots are `n - φ` apart on the line, a robot acts on the ring as on
+the line. -/</span>
+<span class="kw">lemma</span> act_cast {n : ℕ} (A : Algo Col) {c : Config ℤ Col k}
+    (hc : ∀ i j, (c i).1 - (c j).1 + φ &lt; n) (i : Fin k) {ε : ℤ} (hε : ε = 1 ∨ ε = -1) :
+    act A φ (castC n c) i ε = ((((act A φ c i ε).1 : ℤ) : ZMod n), (act A φ c i ε).2) := <span class="kw">by</span>
+  <span class="kw">have</span> hv : view φ (castC n c) i ε = view φ c i ε := <span class="kw">by</span>
+    funext j
+    <span class="kw">unfold</span> view
+    <span class="kw">split_ifs</span> <span class="kw">with</span> hj
+    · <span class="kw">have</span> e : (castC n c i).1 + ((ε * j : ℤ) : ZMod n) =
+          (((c i).1 + ((ε * j : ℤ) : ℤ) : ℤ) : ZMod n) := <span class="kw">by</span>
+        <span class="kw">simp</span> [castC]
+      <span class="kw">rw</span> [e]
+      <span class="kw">apply</span> occ_cast hc (r := i)
+      <span class="kw">rcases</span> hε <span class="kw">with</span> <span class="kw">rfl</span> | <span class="kw">rfl</span> &lt;;&gt; <span class="kw">simp</span> &lt;;&gt; omega
+    · <span class="kw">rfl</span>
+  <span class="kw">unfold</span> act
+  <span class="kw">rw</span> [hv]
+  <span class="kw">simp</span> only [castC]
+  generalize A (c i).2 (view φ c i ε) = o
+  <span class="kw">obtain</span> ⟨col, a⟩ := o
+  cases a &lt;;&gt; <span class="kw">simp</span> [move]</code></pre><details class="why"><summary><span class="q" aria-hidden="true">?</span>Why is it written like this?</summary><div class="whybox"><div><b>Why is there a space between a function and its argument?</b><code>c i</code> means “c applied to i”, which school mathematics writes c(i). Lean writes applying a function with a <b>space</b> and no brackets, because it is used all the time. With several arguments, <code>act A φ</code> means <code>(act A) φ</code>: first act is applied to A, and the result is applied to the next argument. This is how a function of several inputs works in Lean. Brackets are only for grouping, and applying a function comes before every other operation: <code>c i = …</code> means <code>(c i) = …</code>.</div><div><b>What does .1 or .2 mean?</b><code>(c i).1</code> takes part 1 of <code>(c i)</code>. If <code>(c i)</code> is a proof of “A and B”, <code>(c i).1</code> is the proof of A and <code>(c i).2</code> the proof of B.</div><div><b>What does the colon in <code>{n : ℕ}</code> mean?</b>A colon means “has type”. <code>{n : ℕ}</code> reads “n is of type ℕ”. Every input and every expression in Lean has a type, and Lean checks that they fit together.</div><div><b>Why three kinds of brackets around the inputs?</b><code>( )</code> marks an input you give. <code>{ }</code> marks an input Lean works out by itself from the others (for example the type of the robots, once it knows the schedule). <code>[ ]</code> marks a requirement that Lean finds automatically, such as “the type is finite”.</div><div><b>What does <code>∀ i j, …</code> mean?</b>Several variables at once: it is short for <code>∀ i, ∀ j, …</code>.</div><div><b>What are the angle brackets <code>⟨ , ⟩</code>?</b><code>⟨a, b⟩</code> puts pieces together into one object whose type Lean already knows: a record from its fields, a proof of “A and B” from the two proofs, or a proof of “there is x such that P x” from an x and a proof of P x. After <code>obtain</code> or <code>rintro</code>, the same brackets take such an object apart and name its pieces.</div><div><b>Why <code>:=</code> and not <code>=</code>?</b><code>:=</code> <b>gives</b> a definition (or a proof): “is defined as”. <code>=</code> <b>states</b> that two things are equal, which may be true or false.</div><div><b>What does <code>&lt;;&gt;</code> do?</b><code>a &lt;;&gt; b</code> runs step <code>a</code>, then runs <code>b</code> on every goal that <code>a</code> produced.</div><div><b>What does <code>rcases h with h1 | h2</code> do?</b>It splits the proof into cases. If <code>h</code> says “A or B”, the proof continues once assuming A (called <code>h1</code>) and once assuming B (<code>h2</code>).</div></div></details></div></section>
+<section id="gap"><header><div class="step">Step 4</div><h2>A gap between the robots</h2></header><div class="prose"><p>The first thing the adversary tries is the fault-free run in which every symmetric view is resolved to the right. If the robots in that run never spread out, the run stays in a short arc of the line, and on a big ring some node is never visited: the algorithm fails without any crash at all. So the robots must spread out. At the first time <code>T</code> at which two of them are far apart, the <code>f + 2</code> robots leave a gap of at least <code>g = 3 φ + 3</code> empty nodes between two consecutive occupied nodes.</p><p><code>exists_gap</code> is that step: from <code>k</code> robots whose spread exceeds <code>(g − 1)(k − 1)</code> it finds a robot <code>a</code> with a gap of <code>g</code> on its right, and a robot beyond that gap.</p></div><div class="panel"><div class="muted">The gap · <code>Lean/MobilityMatters/Theorems/RingCrashTerminating.lean</code>, line 348</div><pre class="lean"><code><span class="cm">/-- **The gap.** If two robots are more than `(g - 1) (k - 1)` apart, then some robot `a` has no
+robot strictly between `p a` and `p a + g`, and some robot at or beyond `p a + g`. -/</span>
+<span class="kw">lemma</span> exists_gap (p : Fin k → ℤ) (g : ℤ) (hg : 1 ≤ g) {i₀ j₀ : Fin k}
+    (h : (g - 1) * ((k : ℤ) - 1) &lt; p j₀ - p i₀) :
+    ∃ a, (∀ i, p i ≤ p a ∨ p a + g ≤ p i) ∧ p a + g ≤ p j₀ := <span class="kw">by</span>
+  …</code></pre><details class="why"><summary><span class="q" aria-hidden="true">?</span>Why is it written like this?</summary><div class="whybox"><div><b>Why is there a space between a function and its argument?</b><code>p j₀</code> means “p applied to j₀”, which school mathematics writes p(j₀). Lean writes applying a function with a <b>space</b> and no brackets, because it is used all the time. Brackets are only for grouping, and applying a function comes before every other operation: <code>p j₀ = …</code> means <code>(p j₀) = …</code>.</div><div><b>What does the colon in <code>(p : Fin k → ℤ)</code> mean?</b>A colon means “has type”. <code>(p : Fin k → ℤ)</code> reads “p is of type Fin k → ℤ”. Every input and every expression in Lean has a type, and Lean checks that they fit together.</div><div><b>Why <code>:=</code> and not <code>=</code>?</b><code>:=</code> <b>gives</b> a definition (or a proof): “is defined as”. <code>=</code> <b>states</b> that two things are equal, which may be true or false.</div></div></details></div><div class="prose"><p>The adversary now crashes every robot but one on each side of the gap: that is <code>k − 2 = f</code> crashes, all at the same instant. Two correct robots are left, one on each side, and they are kept apart by the adversary.</p></div></section>
+<section id="lemma"><header><div class="step">Step 5</div><h2>Lemma C: a lone robot can be kept inside</h2></header><div class="prose"><p>A robot that is alone has a symmetric view, so the adversary chooses the way it moves; the adversary always sends it inwards, towards the group of crashed robots on its side. The robot then stays within <code>φ + 1</code> of that group, for ever.</p><p>The two correct robots are kept on their own sides, and each of them stays out of the middle of the gap. So the middle of the gap is never visited, and the run fails to explore.</p></div><div class="panel"><div class="muted">Lemma C, one round · <code>Lean/MobilityMatters/Theorems/RingCrashTerminating.lean</code>, line 316</div><pre class="lean"><code><span class="cm">/-- **Lemma C, one round.** Let `[lo, hi]` be an interval at distance at most `φ + 1` from
+robot `r`, and suppose that `r` sees no robot whenever it is at distance `φ + 1` (for instance
+because the other robots it might see lie in `[lo, hi]`). Under the rule `orient`, `r` is again
+at distance at most `φ + 1` after one round. -/</span>
+<span class="kw">lemma</span> lemmaC_step (A : Algo Col) (φ : ℕ) {c : Config ℤ Col k} {r : Fin k} {lo hi : ℤ}
+    (hlh : lo ≤ hi) (hδ : dist lo hi (c r).1 ≤ φ + 1)
+    (hfar : φ + 1 ≤ dist lo hi (c r).1 → ∀ i, i ≠ r → φ &lt; ((c i).1 - (c r).1).natAbs) :
+    dist lo hi (act A φ c r (orient A φ lo hi c r)).1 ≤ φ + 1 := <span class="kw">by</span>
+  <span class="kw">by_cases</span> hd : dist lo hi (c r).1 ≤ φ
+  · <span class="cm">-- one step changes the distance by at most one</span>
+    <span class="kw">have</span> hm := move_cases (c r).1 _ (orient_pm A φ lo hi c r)
+      (A (c r).2 (view φ c r (orient A φ lo hi c r))).2
+    <span class="kw">unfold</span> act
+    <span class="kw">unfold</span> dist at *
+    <span class="kw">rcases</span> hm <span class="kw">with</span> h | h | h &lt;;&gt; <span class="kw">rw</span> [h] &lt;;&gt; omega
+  · <span class="cm">-- the robot is alone: its view is symmetric and the adversary sends it inwards</span>
+    <span class="kw">have</span> hsym := view_symm (hfar (<span class="kw">by</span> omega))
+    <span class="kw">have</span> key : dist lo hi (act A φ c r (orient A φ lo hi c r)).1 =
+        min (dist lo hi (act A φ c r 1).1) (dist lo hi (act A φ c r (-1)).1) := <span class="kw">by</span>
+      <span class="kw">unfold</span> orient
+      <span class="kw">split_ifs</span> <span class="kw">with</span> h
+      · <span class="kw">exact</span> (min_eq_left h).symm
+      · <span class="kw">exact</span> (min_eq_right (le_of_lt (not_le.mp h))).symm
+    <span class="kw">rw</span> [key]
+    <span class="kw">unfold</span> act
+    <span class="kw">rw</span> [hsym]
+    generalize A (c r).2 (view φ c r (-1)) = o
+    <span class="kw">obtain</span> ⟨col, a⟩ := o
+    cases a &lt;;&gt; <span class="kw">simp</span> only [move, Int.cast_id] &lt;;&gt; <span class="kw">unfold</span> dist at * &lt;;&gt; omega</code></pre><details class="why"><summary><span class="q" aria-hidden="true">?</span>Why is it written like this?</summary><div class="whybox"><div><b>Why is there a space between a function and its argument?</b><code>dist lo</code> means “dist applied to lo”, which school mathematics writes dist(lo). Lean writes applying a function with a <b>space</b> and no brackets, because it is used all the time. With several arguments, <code>dist lo hi</code> means <code>(dist lo) hi</code>: first dist is applied to lo, and the result is applied to the next argument. This is how a function of several inputs works in Lean. Brackets are only for grouping, and applying a function comes before every other operation: <code>dist lo = …</code> means <code>(dist lo) = …</code>.</div><div><b>What does .1 or .2 mean?</b><code>(c r).1</code> takes part 1 of <code>(c r)</code>. If <code>(c r)</code> is a proof of “A and B”, <code>(c r).1</code> is the proof of A and <code>(c r).2</code> the proof of B.</div><div><b>Why do some names contain dots, like <code>Int.cast_id</code>?</b><code>Int.cast_id</code> is a <b>full name</b>: the name <code>cast_id</code> inside the group (namespace) <code>Int</code>. Libraries group related names this way, the way a file sits in a folder.</div><div><b>What does the colon in <code>(A : Algo Col)</code> mean?</b>A colon means “has type”. <code>(A : Algo Col)</code> reads “A is of type Algo Col”. Every input and every expression in Lean has a type, and Lean checks that they fit together.</div><div><b>What are the angle brackets <code>⟨ , ⟩</code>?</b><code>⟨a, b⟩</code> puts pieces together into one object whose type Lean already knows: a record from its fields, a proof of “A and B” from the two proofs, or a proof of “there is x such that P x” from an x and a proof of P x. After <code>obtain</code> or <code>rintro</code>, the same brackets take such an object apart and name its pieces.</div><div><b>Why <code>:=</code> and not <code>=</code>?</b><code>:=</code> <b>gives</b> a definition (or a proof): “is defined as”. <code>=</code> <b>states</b> that two things are equal, which may be true or false.</div><div><b>What does <code>&lt;;&gt;</code> do?</b><code>a &lt;;&gt; b</code> runs step <code>a</code>, then runs <code>b</code> on every goal that <code>a</code> produced.</div><div><b>What does <code>rcases h with h1 | h2</code> do?</b>It splits the proof into cases. If <code>h</code> says “A or B”, the proof continues once assuming A (called <code>h1</code>) and once assuming B (<code>h2</code>).</div><div><b>What does a lone <code>_</code> mean?</b>A blank: “something here, which Lean can work out” (or, for an input, “an input that is not used”).</div></div></details></div><div class="prose"><p><code>orient</code> is the adversary's rule: it picks the orientation whose target is nearer to the interval of crashed robots. <code>dist lo hi v</code> is the distance from a node to that interval. The hypothesis of the lemma says: if the robot is at distance <code>φ + 1</code> from the interval, then it sees no robot at all, so its view is symmetric and the adversary may choose the direction. The conclusion is that the robot is again within distance <code>φ + 1</code> after the round. An induction over the rounds keeps both robots on their own side.</p></div></section>
+<section id="counting"><header><div class="step">Step 6</div><h2>Counting: a node is never visited</h2></header><div class="prose"><p>After the crash, all the robots stay in a short arc of the line: the crashed ones do not move, and the two correct ones are kept inside their regions. On a ring with more nodes than that arc has, some node is never visited.</p></div><div class="panel"><div class="muted">A node of the ring is never visited · <code>Lean/MobilityMatters/Theorems/RingCrashTerminating.lean</code>, line 253</div><pre class="lean"><code><span class="cm">/-- **Counting.** If every robot stays within `W` of `0` on the line and `2 W + 1 &lt; n`, some node
+of the ring is never visited. -/</span>
+<span class="kw">lemma</span> exists_unvisited {n W : ℕ} (hn : 2 * W + 1 &lt; n) (p : ℕ → Fin k → ℤ)
+    (h : ∀ t i, (p t i).natAbs ≤ W) : ∃ x : ZMod n, ∀ t i, ((p t i : ℤ) : ZMod n) ≠ x := <span class="kw">by</span>
+  …</code></pre><details class="why"><summary><span class="q" aria-hidden="true">?</span>Why is it written like this?</summary><div class="whybox"><div><b>Why is there a space between a function and its argument?</b><code>p t</code> means “p applied to t”, which school mathematics writes p(t). Lean writes applying a function with a <b>space</b> and no brackets, because it is used all the time. With several arguments, <code>p t i</code> means <code>(p t) i</code>: first p is applied to t, and the result is applied to the next argument. This is how a function of several inputs works in Lean. Brackets are only for grouping, and applying a function comes before every other operation: <code>p t = …</code> means <code>(p t) = …</code>.</div><div><b>What does the dot in <code>(p t i).natAbs</code> mean?</b><code>(p t i).natAbs</code> is <b>dot notation</b>: Lean looks at the type of <code>(p t i)</code> and uses the definition called <code>natAbs</code> that belongs to that type, with <code>(p t i)</code> as its input. So it reads “natAbs of (p t i)”. It saves writing the full name.</div><div><b>What does the colon in <code>{n W : ℕ}</code> mean?</b>A colon means “has type”. <code>{n W : ℕ}</code> reads “n W are of type ℕ”. Every input and every expression in Lean has a type, and Lean checks that they fit together.</div><div><b>Why three kinds of brackets around the inputs?</b><code>( )</code> marks an input you give. <code>{ }</code> marks an input Lean works out by itself from the others (for example the type of the robots, once it knows the schedule). <code>[ ]</code> marks a requirement that Lean finds automatically, such as “the type is finite”.</div><div><b>What does <code>∀ t i, …</code> mean?</b>Several variables at once: it is short for <code>∀ t, ∀ i, …</code>.</div><div><b>Why <code>:=</code> and not <code>=</code>?</b><code>:=</code> <b>gives</b> a definition (or a proof): “is defined as”. <code>=</code> <b>states</b> that two things are equal, which may be true or false.</div></div></details></div><div class="prose"><p>The number of nodes needed is <code>2 W + 3 φ + 4</code>, where <code>W</code> is the reach of the pattern <code>P</code> plus the time <code>T</code>. The theorem therefore says: for every <i>f</i>, every <i>φ</i>, every number of colours and every algorithm, there is a <code>N₀</code> such that the algorithm fails on every ring of at least <code>N₀</code> nodes.</p></div></section>
+<section id="run"><header><div class="step">Run it</div><h2>Check it yourself</h2></header><div class="prose"><p>The last lines of the file ask Lean which axioms the two theorems use. The answer is <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>: the three axioms of Lean's standard library, and nothing else. In particular there is no <code>sorry</code>: the proof is complete.</p></div><div class="panel"><div class="muted">the last lines of <code>Lean/MobilityMatters/Theorems/RingCrashTerminating.lean</code></div><pre class="lean"><code>#print axioms MobilityMatters.Theorems.RingCrashTerminating.theoremA
+#print axioms MobilityMatters.Theorems.RingCrashTerminating.not_solves</code></pre></div><div class="prose"><p>To run the check yourself, in the root of the repository:</p></div><div class="panel"><pre><code>lake build MobilityMatters.Theorems.RingCrashTerminating</code></pre></div><div class="prose"><p>The file is part of the library, so <code>lake build</code> checks it too. The companion file <code>Lean/MobilityMatters/Theorems/RingCrash.lean</code> is the <i>perpetual</i> version of the same argument, and has its own page: <a href="crash-lean.html">crash-tolerant exploration, checked by Lean</a>.</p></div></section>
+<section id="limits"><header><div class="step">Limits</div><h2>What the formalisation does and does not say</h2></header><div class="prose"><ul><li>The theorem speaks about a fixed initial pattern, the way the survey's setting is described. Remark A.3 of the report removes that restriction, but only on the side of the paper, not in Lean.</li><li>The scheduler is FSYNC. The impossibility for the other schedulers follows from FSYNC, since an FSYNC run is also a legal run of the others.</li><li>The Lean file is the <i>terminating</i> version of the argument. The perpetual version, with the empty arc of nine nodes and the depth invariant, is in <a href="crash-lean.html">crash-lean.html</a>.</li><li>The colours are arbitrary: the proof never uses how many there are, only that a robot sees the colours of the robots around it.</li></ul></div></section>
+<p class="muted" style="padding-top:20px"><a href="index.html">← Home</a> · <a href="reports.html">All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · source: <code>Lean/MobilityMatters/Theorems/RingCrashTerminating.lean</code></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-31</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

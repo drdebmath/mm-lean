@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theorem 3 of [Bramas2023Chirality] (two robots, two colours, φ = 1, chirality): status and plan · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-working-notes">Working notes</a><span aria-hidden="true">›</span><span>Theorem 3 of [Bramas2023Chirality] (two robots, two colours, φ = 1, chirality): status and plan</span></nav>
+<header class="rep-head">
+<h1>Theorem 3 of [Bramas2023Chirality] (two robots, two colours, φ = 1, chirality): status and plan</h1>
+<div class="row">
+<span class="badge ">Working note</span>
+<span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/grid-perpetual-chirality-theorem3-plan.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">5 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#1-the-model">1. The model</a><a href="#2-literature">2. Literature</a><a href="#3-the-gap-a-marker-and-a-walker">3. The gap: a marker and a walker</a><a href="#4-why-the-gadget-stops-on-grids-with-an-even-side-and-what-a-proof-must-show">4. Why the gadget stops on grids with an even side, and what a proof must show</a><a href="#5-rows">5. Rows</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p><b>Target.</b> <code>lb_Bramas2023Chirality_grid_fsync_perpetual_chirality_1</code> over the generated model <code>assemblePerpChirality</code> (<code>Assemble/LuminousGridPerpetual.lean</code>):</p><pre><code>QuestionOn M (fun _ =&gt; True) (Bound.exact 2) (Bound.atMost (fun _ =&gt; 2)) Bound.finite Bound.finite</code></pre><p>This says that no algorithm of exactly two robots with at most two colours meets the goal (perpetual exploration, every admissible rotation scheduler) on every grid it admits (sides ≥ 2). The target also has a second use: it is the second conjunct of <code>optimal_colours_grid_fsync_perpetual_chirality</code>.</p><p><b>Status (5 Nov 2026): not proved. The published proof has a gap, and the statement is open.</b> What is proved here instead is a Lean certificate that the gap is real: two robots with two colours <b>do</b> perpetually explore the 11 × 11 grid in the generated model. Any proof of the obligation must therefore choose its grid's parity, and must handle the gadget described below.</p><section id="1-the-model"><header><h2>1. The model</h2></header><div class="prose"><p><code>assemblePerpChirality</code> works as follows. - <b>Robots and rules.</b> There are two robots, each with a light of <code>k ≤ 2</code> colours. The rule table is defined on the canonical views: the least of the four <b>rotated</b> copies of (own colour, own node's colour counts, four neighbours). A neighbour is a wall or a vector of colour counts. - <b>Scheduler.</b> FSYNC. In each round the scheduler gives each robot a rotation that realises its canonical view. - <b>Towers.</b> Towers are allowed. - <b>Start.</b> The start is designated per grid. - <b>Goal.</b> Every node is occupied infinitely often, under every admissible scheduler.</p><p>With φ = 1, a robot sees only its four neighbours, so diagonal nodes are invisible. Two facts about the scheduler follow, both for grids with sides ≥ 3: - <b>When the scheduler has a choice.</b> A view is rotation-symmetric only when the robot sees no wall and no robot on a neighbour. That covers a <i>free</i> robot, and the members of a tower in the open. - <b>Robots that see a wall or another robot.</b> Their move is determined by the rule.</p></div></section><section id="2-literature"><header><h2>2. Literature</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>Paper</th><th>Model</th><th>Result</th><th>Bearing</th></tr></thead><tbody><tr><td>Bramas, Lafourcade, Devismes, TCS 977 (2023), ICDCN 2021</td><td>FSYNC, φ = 1, common chirality, exclusive, opaque, self-inconsistent</td><td>Thm 3: two robots, two colours cannot perform perpetual exploration (PFGE). Thm 5: V^one_32 (2 robots, 3 colours) works.</td><td>The claim we want. The proof (pp. 19–21 of the TCS version) takes a grid ≥ 10 × 10 with an <b>even</b> number of lines or columns. After a crossing, it assumes the pair either stays in a bounded box, or leaves the wall straight back, or follows the wall to a corner. It never treats a <i>split</i> in which one robot leaves the other behind.</td></tr><tr><td>Rauch et al., NETYS 2021</td><td>no chirality, exclusive</td><td>2 robots fail, any number of colours</td><td>Different symmetry group (reflections help the adversary). Does not transfer: with chirality, 3 colours suffice.</td></tr><tr><td><code>proof/grid-two-robots.md</code> (ours)</td><td>no chirality, towers, terminating</td><td>2 robots fail</td><td>Its adversary uses <b>mirror choices</b> (reflections), which do not exist with chirality.</td></tr><tr><td>Bramas et al., SSS 2024 / TCS 2026 (async grid)</td><td>ASYNC</td><td>φ = 1 impossible for any team</td><td>Different scheduler.</td></tr></tbody></table></div><p>A web search (extended mode, Nov 2026) found no erratum and no later paper revisiting Theorem 3. Not accessed: the full text of the TCS 2026 async paper, and Google Scholar's citing papers.</p><p><b>Verdict.</b> - <b>The gap.</b> The published proof has a gap (confidence high: the Lean certificate below is a concrete run, on a grid ≥ 10 × 10, of exactly the kind the case analysis excludes). - <b>The theorem.</b> Whether the theorem is true is open: the paper's grid (an even side) does defeat our gadget.</p></div></section><section id="3-the-gap-a-marker-and-a-walker"><header><h2>3. The gap: a marker and a walker</h2></header><div class="prose"><p>The algorithm is <code>search/grid-perpetual/marker_walker.py</code>, and in Lean <code>mwAlgo</code>. It has two colours <code>0</code> and <code>1</code>. Frames: on a side, the wall is "up" and "right" is clockwise along the side; in the open, directions are taken relative to the other robot at <code>p</code>.</p><div class="table-wrap"><table><thead><tr><th>view</th><th>action</th></tr></thead><tbody><tr><td>free (no wall, no robot)</td><td>stay, flip colour (the <b>marker</b>)</td></tr><tr><td>open, 0 sees 1 at <code>p</code></td><td>step to <code>p</code> (follow)</td></tr><tr><td>open, 1 sees 0 at <code>p</code></td><td>step to <code>p+2</code> (lead)</td></tr><tr><td>open, 0 sees 0 at <code>p</code></td><td>step to <code>p+1</code>, become 1</td></tr><tr><td>open, 1 sees 1 at <code>p</code></td><td>step to <code>p+3</code></td></tr><tr><td>side, alone</td><td>step clockwise, flip colour (the <b>walker</b>)</td></tr><tr><td>corner, alone</td><td>colour 0: step clockwise, become 1; colour 1: stay, become 0</td></tr><tr><td>side, own 1, a 0 below</td><td>right, keep 1 (arrival)</td></tr><tr><td>side, own 1, a 0 on the left</td><td>right, become 0 (the walker leaves)</td></tr><tr><td>side, own 0, a 1 on the right</td><td>down, keep 0 (the marker steps in)</td></tr><tr><td>side, own 0, a 1 below</td><td>down, keep 0 (meeting (1,0): run inwards)</td></tr><tr><td>side, own 0, a 0 below</td><td>right, keep 0 (meeting (0,0))</td></tr><tr><td>side, own 1, a 1 below</td><td>left, become 0 (meeting (1,1))</td></tr><tr><td>anything else</td><td>stay</td></tr></tbody></table></div><p><b>One crossing, step by step.</b> 1. A <i>run</i> is the two robots in a column, colour 1 ahead, moving straight. 2. It reaches a wall. The robots split: colour 0 becomes the marker, free on the node next to the wall, where it flips its colour every round. 3. Colour 1 becomes the walker. It goes once round the whole boundary, flipping its colour at every step, with a one-round delay at a corner it reaches in colour 1. 4. The walker meets the marker again from the other side. On its return, the walker's colour is the parity <code>y mod 2</code> of the marker's column <code>y</code>. The marker's colour is the parity of the tour's duration, which is again <code>y mod 2</code>. 5. The meeting state is (0,0) when <code>y</code> is even and (1,1) when <code>y</code> is odd. The next run leaves the wall from column <code>y + 1</code> or <code>y − 1</code> respectively.</p><p><b>Why it marches on odd grids.</b> Rotating by π maps column <code>y</code> to <code>n − 1 − y</code>. - <b>When <code>n</code> is odd</b>, the parity of the column swaps on each crossing, and the column of the run marches by 2 every round trip. - <b>When <code>n</code> is even</b>, the run bounces between two columns.</p><p>The march turns at the corners, and in the end every node is visited.</p><p><b>Checks</b> (<code>search/grid-perpetual/check_marker_walker.py</code>, log <code>marker_walker.log</code>, 9 s): - every odd × odd grid with sides 5..21, square or not, is explored from a run heading north in some column; - the scheduler never has a choice, the robots never form a tower and never swap along an edge, so the run is also one of the paper's exclusive model; - no grid with an even side is explored.</p><p><b>Lean</b> (<code>MobilityMatters/Theorems/GridPerpetualMarkerWalker.lean</code>, builds in 25 s, axioms <code>propext, Classical.choice, Quot.sound</code>): - <code>Mw_rot</code> (<code>decide +kernel</code>, 10 000 cases): the rule commutes with the rotations; - <code>stepC_world</code>, <code>wstep_toC</code>, <code>runC_iter</code>: every admissible run is the iterate of a step on states; - <code>per_11</code>, <code>cov_11</code>, <code>apart_11</code> (kernel evaluation of one period, 1608 rounds): the start is periodic, the period covers the grid, and there is never a tower; - <code>mwAlgo_solves_11 : PerpC mwAlgo 11 11</code>, <code>mwAlgo_exclusive_11</code>; - <code>not_questionOn_11</code>: the obligation restricted to the class <code>{11 × 11}</code> is <b>false</b> in the generated model.</p></div></section><section id="4-why-the-gadget-stops-on-grids-with-an-even-side-and-what-a-proof-must-show"><header><h2>4. Why the gadget stops on grids with an even side, and what a proof must show</h2></header><div class="prose"><p><b>Parity bookkeeping.</b> With two colours, a lone walker's colour is a function on <code>Z/2</code>. - <b>Every such function is affine</b>, so all the parity bookkeeping of one tour is linear. - <b>Walker.</b> With "alternate and move" walking and any corner rule: - if the walker leaves every corner in a fixed colour, the walker's colour on return is <code>y + const</code>; - otherwise it is constant. - <b>Marker.</b> The tour's duration parity is <code>y + const</code>. The two sides of length <code>n</code> contribute <code>e(a₁) + e(a₃)</code>, in which <code>n</code> cancels.</p><p><b>Consequence for this family.</b> The meeting state depends only on <code>y mod 2</code>, never on the grid's parities. The shift <code>δ</code> it selects is fixed. - On a wall of even length, a march needs <code>δ₀, δ₁</code> both even and different. - On a wall of odd length, it needs <code>δ₀, δ₁</code> both odd and different. - Mixed parities end in a bounce.</p><p>So within this family, an algorithm marches on N × N only for one parity of N, and the adversary picks the other. This is an analysis of one family, not a proof. A proof of the obligation must show that <b>no</b> gadget gives the pair a usable memory of its column on the adversary's grid.</p><p><b>Plan for a proof</b> (each step is a lemma in the generated model; grid N × N, N chosen after the algorithm):</p><ol><li><b>Free robots.</b> A free robot's view is constant, so every rotation is admissible (<code>okC_of_const</code>, <code>nbhdG_lone</code> exist).<ul><li><i>Freeze</i>: if a robot is free at layer ≥ 3 (distance ≥ 3 from every wall), the scheduler keeps it on two nodes of layer ≥ 3. A boundary robot that enters layer 1 is then free and is frozen along layer 1. Both are confined: terminal.</li><li>Port the "freeze" of <code>GridTwoRobots*.lean</code> (Lemma 2 there) to rotation frames.</li></ul></li><li><b>Pairs in the open.</b><ul><li><i>Same colour</i>: the views are π-rotations of each other, so the middle point is fixed (Theorem 2's phase B, <code>GridPerpetualTwoOneColour.lean</code>).</li><li><i>Different colours, adjacent</i>: the step is <code>(x, d) ↦ (x + R_d g, d·f)</code>. If <code>f ≠ id</code>, the net displacement over a period of <code>f</code> is 0. If <code>f = id</code>, the pair translates by a fixed unit vector or swaps in place.</li><li><i>Towers in the open</i>: the scheduler separates them (both move) or orients the split (one moves).</li><li>Result: deep in the grid, only <b>runs</b> (straight, axis-parallel, a unique state up to rotation and translation) travel.</li></ul></li><li><b>Strip processes.</b> Near one wall and away from the corners, the dynamics is deterministic up to the scheduler's choices for free robots and open towers. Fix a policy that is equivariant under translation along the wall and under the grid's rotation group. Then the outcome of a run's arrival is one of:<ul><li>a bounded cycle;</li><li>a drift to a corner;</li><li>a run back at a fixed offset <code>δ</code>;</li><li>a <b>split</b>.</li></ul></li><li><b>Splits (the step the paper misses).</b><ul><li>The marker is free and either stationary, or moved by the scheduler to layer ≥ 3 (then step 1 applies).</li><li>The walker is a lone boundary robot (deterministic, period ≤ 2 in colour), or becomes free (then step 1 applies).</li><li>A tour returns to the marker in a state that is a function of <code>(y mod 2, m mod 2, n mod 2)</code> only. Prove it with the affine bookkeeping of §4, generalised to every walker and corner rule (finitely many, 10⁴ rule choices: a <code>decide</code> over the walker's rules is feasible).</li></ul></li><li><b>Macro dynamics.</b><ul><li>On N × N, the sequence of middle arrivals is <code>y ↦ y + δ(y mod 2)</code> on alternate walls, with <code>δ</code> independent of N.</li><li>Choose N's parity so that the column bounces (as in §4). The case analysis is over <code>δ(0), δ(1)</code> mod 2, plus the corner processes, which emit runs only within a bounded distance of a wall.</li><li>Conclude with the eventual periodicity of the whole (deterministic, finite) run: nodes deep in the grid and off the two bounce columns are not visited in the period.</li></ul></li><li><b>Assembly.</b> Use <code>QuestionOn.of_forall</code>: for each algorithm, take the N × N grid with N large and of the bad parity.</li></ol><p><b>Open risks.</b> - Step 4 must cover gadgets with several tours, towers at the wall, and markers at layer 2. - Step 5 must cover pairs whose meeting state also depends on the scheduler's free choices. An algorithm that encodes N's parity some other way would make the theorem <b>false</b>. - The honest status is <b>open</b>. A cheaper first experiment: a SAT or brute-force search over the ≈ 42 relevant views for a two-colour algorithm that explores <b>both</b> 10 × 10 and 11 × 11 (within the 10 CPU-minute budget, a guided search over the wall views only).</p></div></section><section id="5-rows"><header><h2>5. Rows</h2></header><div class="prose"><ul><li><code>lb_Bramas2023Chirality_grid_fsync_perpetual_chirality_1</code>: STATED ONLY.<ul><li>Note added: the published proof has a gap.</li><li><code>not_questionOn_11</code>: the obligation is false on the class <code>{11 × 11}</code>.</li></ul></li><li><code>optimal_colours_grid_fsync_perpetual_chirality</code>: STATED ONLY. Unchanged: the second conjunct is the obligation above.</li></ul></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/grid-perpetual-chirality-theorem3-plan.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

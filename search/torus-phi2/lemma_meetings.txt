@@ -1,0 +1,6 @@
+dy 0 bounded 8 -> [('EXIT', -2), ('EXIT', 4)]
+approach dy 0 branches 2
+   EXIT next dy 4 dir (0, 1) L at (1, 0) config ((1, 0), (3, 2), (4, 3), (5, 2)) rounds 6
+   EXIT next dy -2 dir (1, 0) L at (2, -1) config ((2, -1), (4, 1), (4, 3), (5, 2)) rounds 6
+approach dy -2 branches 1
+   EXIT next dy 2 dir (0, 1) L at (4, -2) config ((4, -2), (4, 2), (5, 3), (6, 2)) rounds 7

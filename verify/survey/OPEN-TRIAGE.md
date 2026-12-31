@@ -1,0 +1,77 @@
+# Triage of the survey's open questions (21 October 2026)
+
+Source: the `open` lists in `MobilityMatters/data/problems/*.json`. Excluded: the families
+`exploration-recolourable` and `map-construction`, and every question that our reports already
+attack (see `NEW-RESULTS.md`). The numbers `[n]` index the 176 open questions outside the two
+excluded families, listed in file order.
+
+The literature checks are quick sanity checks: web searches plus a reading of the local papers'
+conclusions. They are not the full check that `AGENTS.md` requires before a claim of novelty.
+
+## 1. Top 12 candidates, ranked
+
+| rank | family/variant | question (verbatim) | exact model | why tractable; likely attack | risk | literature check |
+|---|---|---|---|---|---|---|
+| 1 | exploration-luminous / torus-fsync-perpetual-phi2 [97] | "Can four oblivious robots with $\varphi = 2$ explore a torus perpetually without chirality?" | FSYNC; oblivious robots ($c = 1$); $\varphi = 2$; exclusive (no shared node, no swap on an edge); opaque; self-inconsistent frames (the adversary picks each robot's frame each round); torus sides $\ge k\varphi+1 = 9$; perpetual. The known bounds are 3 (impossible) and 5 (algorithm $A_4$). With chirality, 4 robots suffice. | Under FSYNC the adversary's only choice is the frames, so this is a finite game per torus. Our torus search code (SAT and enumeration, `search/torus/`) carries over. Attack: SAT or enumeration on a 9×9 and a 10×10 torus for a 4-robot rule set, then a structural impossibility (the frame adversary keeps the 4 robots in a symmetric or stuck pattern) or a general algorithm. | Medium. The 25-cell views make the rule space large, and the torus work showed that per-torus answers can differ from uniform ones (divisibility). | The source paper (Darwich et al., TCS 2023, conclusion) conjectures that **five are necessary**. Searches found no later result, only the 2025 HAL re-posting. Open. |
+| 2 | dispersion / base [17] (and rooted [20]) | "Can the memory be reduced to $O(\log k)$ bits, independent of $\Delta$, while keeping $O(k)$ time? Equivalently, is there an $\Omega(\log\Delta)$ memory lower bound for deterministic agents with identifiers? …" | Synchronous rounds; deterministic agents with identifiers; local communication; $k \le n$; static undirected port-labelled graph; memory per agent, identifier included. | A likely positive answer by **degree truncation**. A DFS head group of size $g$ at a node $v$ with $\deg(v) \ge g$ can finish at $v$: at most $k - g$ of $v$'s neighbours are occupied, so the first $k$ ports of $v$ lead to at least $g$ free nodes, and no port above $k$ is ever stored. All other expanded nodes have degree $< k$, so their stored ports take $O(\log k)$ bits. Attack: check that this composes with the $O(k)$-time algorithms (Sudo 2024; Kshemkalyani 2025: oscillation and merging), with group sizes known only locally (agents do not know $k$). The rooted case [20] looks easy. | Low (rooted) to medium (arbitrary starts, merging). | The survey notes that only the $\log k$ term has a proof. Kshemkalyani–Molla–Sharma (global model) assert $\Omega(\log\Delta)$ "when $\Delta > k$" with a hand-waving argument, and Molla 2019 proves it only under a port-visibility assumption. No $O(\log k)$ algorithm was found. Open. |
+| 3 | exploration-luminous / grid-async-perpetual-chirality-phi2 [92] | "Can two luminous robots with common chirality and $\varphi = 2$ explore a finite grid perpetually under ASYNC (or SSYNC)?" | Finite grid; common chirality; lights; $\varphi = 2$; exclusive; perpetual; SSYNC or ASYNC. Two robots with two colours work under FSYNC; three robots with two colours work under ASYNC. | Only two robots, so the state space is tiny. Attack: an SSYNC adversary argument in the style of Bramas 2023, Lemmas 2–3 (separate the robots, then use symmetric views), or a search for SSYNC- and ASYNC-robust rules on small grids, model-checked. Even an SSYNC impossibility would answer half of the question. | Medium. | Bramas et al. (FSYNC paper) and Bramas 2026 (ASYNC) leave it open. Searches found nothing later. |
+| 4 | dispersion / more-agents [26] (and [25]) | "Is $O(k)$ time possible for rooted configurations when $k > n$, matching the $k \le n$ case?" | Synchronous; local communication; static graph; $k > n$; balanced target of at most $\lceil k/n\rceil$ agents per node. The variant in the survey is anonymous and randomized; [25] asks for deterministic agents with identifiers. | Attack: phases. Run a rooted $O(n)$-time, $k \le n$ dispersion with a group of $n$ agents; the leftover group follows the DFS (or returns to the root) and then fills a second layer, and so on. There are $\lceil k/n\rceil$ phases of $O(n)$ rounds each, so $O(k)$ in total. The details to settle: detecting that a layer is full without knowing $n$, and memory. A lower bound: is $\Omega(k)$ even true when many agents cross an edge in one round? Probably only $\Omega(n + k/\Delta)$-type bounds hold, which is worth settling. | Low to medium. | Searches found no static-graph deterministic result for $k > n$. A related line is Moses–Redlich, *Capacitated nodes*, ICDCN 2024 (arXiv 2311.01511): capacity $\lceil k/n\rceil$ may already cover [25]. **That paper must be read first.** |
+| 5 | oblivious-exploration / ring-exclusive-perpetual [148] | "What is the minimum number of robots for exclusive perpetual exploration of a ring whose size is a multiple of 3, from every configuration without towers?" | ASYNC; oblivious; no chirality; deterministic; exclusive perpetual; every tower-free start. Three robots are impossible when $3 \mid n$; even teams are reportedly impossible (unverified); D'Angelo et al. handle 5 robots from rigid starts. | Candidate answer: 5, or 4 when $n$ is odd? Attack: exhaustive search of protocols for 4 and 5 robots on rings of size 12 and 15 (SSYNC first, then ASYNC model checking, as Bérard et al. did), then an evenly-spaced or symmetric-start impossibility for 4, and a generalisable protocol for 5. | Medium. Symmetric starts make 5 robots on $n = 15$ (or $5 \mid n$) delicate. | Blin et al. 2010, Bérard 2016, D'Angelo 2015 and the Ilcinkas survey leave it open. Searches found nothing newer. |
+| 6 | oblivious-exploration / ring [143] | "Can four robots explore and stop on every ring of odd size $n$ under ASYNC? Four suffice under SSYNC for odd $n > 7$; the question is posed in [Lamani2010Ring]." | ASYNC; oblivious; unlimited visibility; weak multiplicity detection; terminating; every tower-free start; odd $n$. | Attack: model-check the appendix algorithm *Exploration-odd* of Lamani et al. under ASYNC on odd $n \le 21$ (4 robots, small state space). A counterexample, and the structure of the stale-snapshot races, would guide either a repaired algorithm or an impossibility (ASYNC adversary on a tower move). Lights-free myopic results do not apply: the model here has full visibility. | Medium. | Bérard et al. (Distributed Computing 2016) checked other protocols. No four-robot ASYNC result was found. |
+| 7 | dynamic-exploration / ring [72] | "With a landmark but no chirality, is $O(n\log n)$ time necessary? [DiLuna2020Dynamic]" | FSYNC; 1-interval-connected dynamic ring; two anonymous agents; a landmark node; no chirality; explicit termination; $n$ unknown. With chirality the time is $\Theta(n)$. | The $\log n$ comes from direction-doubling (zig-zag). Attack: either an $O(n)$ algorithm (break the direction asymmetry using the landmark, then run the chirality algorithm) or an adversary lower bound $\Omega(n\log n)$ (block one edge so that each agent learns about one bit of orientation per doubling). Crisp and two-agent. | Medium. | Di Luna et al. (Distributed Computing) state it as open. Searches found no answer. |
+| 8 | ring-deployment / oriented [165] | "Is knowledge of $d$ necessary for exact deployment on an oriented ring? Which capabilities allow asynchronous exact deployment on unoriented rings? [Flocchini2008Deployment]" | Continuous ring; oriented; anonymous, oblivious, ASYNC sensors. **Note:** the survey's assumption "visibility unlimited" makes $d$ computable as perimeter$/n$, which trivialises the first part. In the paper, the unknown-$d$ protocols see only the two neighbours, or a fixed radius $v \ge 2d$. | With neighbour-only sensing: a locality/indistinguishability impossibility for finite-time exact deployment (a robot with equal gaps must stay; the final gap $L/n$ is a global quantity), or an exact protocol. Also fix the survey's model record. | Medium. Continuous dynamics; finite time versus convergence must be pinned down. | The TR (Flocchini–Prencipe–Santoro 2006) gives exact deployment with $d$ known and $\varepsilon$-approximate deployment without it. No later answer was found in a quick search. |
+| 9 | grid-async-stop [95] | "Close the gap between three and six robots for terminating grid exploration under ASYNC with $\varphi = 1$ and no chirality [Nagahama2022Grid]." | ASYNC; lights; $\varphi = 1$; no chirality; towers allowed; designated start at a corner; terminating. | We have FSYNC algorithms with 3 robots and 2 or 3 colours (`proof/grid-three-robots.md`, `proof/grid-two-robots.md`). Attack: make one of them ASYNC-safe (extra colours as phase flags, so that a robot moves only when the others' lights show that they have stopped), model-check on small grids, and reduce 6 to 4 or 3. The lower bound 3 is already proved (Theorem 1). | Medium. | Only Nagahama et al. 2022. Nothing newer was found. |
+| 10 | mutual-visibility / lights-ssync-nonrigid [135] | "Does the 2-colour algorithm work in non-rigid SSYNC without knowing $\delta$ [DiLuna2017Mutual]?" | Plane; point robots; lights; SSYNC; non-rigid moves (an unknown $\delta$); $n$ unknown. | A concrete algorithm to analyse: either find a non-rigid counterexample (the adversary stops a robot early so that 3 robots become collinear, or the termination test fires early) or a proof. Sharma–Busch–Mukhopadhyay 2015 claims 2 colours for SSYNC and ASYNC, rigid and non-rigid, which may settle the colour count. | Low to medium. | **Possibly already answered:** *Mutual visibility with an optimal number of colors* (Sharma et al., ALGOSENSORS 2015) has not been read. The survey itself notes that "later papers disagree on its setting". Read it first. |
+| 11 | dispersion / tree-rooted [32] (and collaborative-exploration / tree-n-agents [10]) | "For $k=n$ agents rooted on a tree of height $D$ much larger than $\sqrt{\log n}$, is $\Omega(D^2)$ time necessary? The known bound is existential in $D$ [Disser2020General]." | Synchronous; $k = n$; labelled nodes and global communication suffice for the lower bound; deterministic; rooted tree. | Attack: a lower-bound construction for every $D$ up to about $\sqrt n$. Glue copies of Disser's tree of height $\sqrt{\log n'}$, or use an adaptive-adversary "hidden heavy subtree" argument at each of $D$ levels. A clean counting/adversary argument may suffice. | Medium to high. | The survey says only the existential bound is known. Disser et al. 2020 has not been checked for follow-ups; check Cosson et al. 2024–26. |
+| 12 | oblivious-exploration / ring-randomized-ssync [147] | "How many moves (or rounds) do four probabilistic robots need to explore a ring of $n$ nodes and stop, and how does the time decrease when more robots are used? Posed in [Devismes2013Probabilistic], where termination is only shown to be finite." | SSYNC (atomic cycles); oblivious; randomized; four robots; $n > 8$; terminating. | The gathering phase is a Markov chain on gap vectors. Attack: compute exact expected hitting times for small $n$, guess the order (likely $\Theta(n^2)$ or exponential, depending on the coin rule), then prove it with a potential function or a random-walk coupling. The exploration phase is $O(n)$. | Medium. The answer depends on the scheduler's choice, so it needs a worst-case-scheduler Markov decision process. | No follow-up was found. Devismes et al. 2010 (*small rings*) has not been read. |
+
+Runners-up: [89] a task separating SSYNC from ASYNC for myopic luminous robots on rings (a
+contrived task may do); [16] separating $k$-ASYNC from SSYNC (Kirkpatrick et al.); [149] do
+coin flips help exclusive perpetual exploration; [146] SSYNC, $10 \mid n$ (6 robots probably
+impossible by a symmetric start, 7 robots needs a protocol for every $n$); [154] fault-tolerant
+patrolling of a segment for even $f$; [132] stationary leader election with chirality (very
+likely answered by Bazzi–Briones 2019: a unique leader is impossible exactly for $k$-symmetric
+systems, so this is a reading task); [117] 3 against 6 colours for rigid ASYNC rendezvous with
+external lights; [31] $O(\min(k, D^2))$ on rooted trees; [36] rectangular oriented grids.
+
+## 2. Judged intractable or famous
+
+- [6] Competitive ratio of collaborative tree exploration: a long-standing gap between
+  $\log k/\log\log k$ and $\log^2 k$.
+- [7] Do randomized algorithms help in collaborative tree exploration? Same line of work, deep.
+- [9] Polylogarithmic competitive asynchronous collaborative exploration: deep.
+- [11] $o(k)$-competitive collaborative exploration of graphs: a major open problem.
+- [14] Compression of amoebots for $2.17 \le \lambda \le 2+\sqrt2$: a statistical-physics-style
+  problem.
+- [15] Point convergence with limited visibility in full ASYNC: famous (Ando et al. lineage).
+- [29] Dispersion on trees in time $f(D)$ from arbitrary starts: open since 2018 and hard.
+- [73]–[76], [78]–[80] Gaps in disk evacuation: numerical optimisation that has resisted many
+  papers ([78] was dropped by us earlier).
+- [83] Line evacuation with $k = 2f+1$ faulty robots: a known hard gap.
+- [104] Constant gaps for periodic exploration with designer ports: an old gap.
+- [106], [108] Digraph exploration gaps (pebble, deficiency): old, deep.
+- [111] Polynomial Byzantine gathering with teams near $f+1$: hard.
+- [115] $\Omega(\Delta_0^2)$ for every limited-visibility gathering protocol: famous.
+- [119] Rendezvous with internal lights in ASYNC: open since 2016, well attacked.
+- [125], [126] Gathering of fat robots without chirality: long-standing.
+- [130] Linear-time deterministic leader election of amoebots without chirality: hard.
+- [134] Byzantine line search $B(3,1)$: a famous small open case that has resisted attempts.
+- [141] The near-gathering conjecture without axis agreement: a conjecture by experts.
+- [144] The gcd conjecture for oblivious ring exploration: famous since 2010.
+- [162]–[164] Optimal rendezvous in arbitrary graphs: Pelc's open problems.
+- [166] ASYNC scattering in the plane without multiplicity detection: "the" open problem.
+- [167] Mixing time of amoebot separation: Markov-chain mixing, hard.
+- [171], [172] Treasure hunt without backtracking, strongly universal traversal sequences:
+  complexity-theoretic.
+- [173] The $\log d$ factor in labelled treasure hunt: hard.
+- [174] $O(1)$-epoch uniform circle formation without lights: hard.
+
+## 3. Counts
+
+- Open questions in the data: 187. In the two excluded families: 11. Remaining: 176.
+- Already attacked by our reports: 11 ([18], [28], [51], [52], [87], [88], [90], [94], [96],
+  [99], [103]). Judged here: 165.
+- In the top 12 (counting the paired questions): 15. Runners-up: 9.
+- Intractable or famous: 36.
+- The other 105 are medium or vague: open-ended "extend to ASYNC, faults or Byzantine agents"
+  items, or questions without a crisp target.

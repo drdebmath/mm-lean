@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: TorusChiralPhi1Local.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-TorusChiralPhi1Local.html">Formalization</a> · <code>MobilityMatters/Theorems/TorusChiralPhi1Local.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Assemble.LuminousTorusPhi1</span>
+<span id="L4"><a href="#L4">   4</a> public import MobilityMatters.Theorems.TorusChiralTwoLocal</span>
+<span id="L5"><a href="#L5">   5</a> </span>
+<span id="L6"><a href="#L6">   6</a> @[expose] public section</span>
+<span id="L7"><a href="#L7">   7</a> </span>
+<span id="L8"><a href="#L8">   8</a> set_option linter.unusedSimpArgs false</span>
+<span id="L9"><a href="#L9">   9</a> set_option linter.unusedVariables false</span>
+<span id="L10"><a href="#L10">  10</a> </span>
+<span id="L11"><a href="#L11">  11</a> /-!</span>
+<span id="L12"><a href="#L12">  12</a> # Three robots with two colours explore every torus with chirality and `φ = 1`: the local part</span>
+<span id="L13"><a href="#L13">  13</a> </span>
+<span id="L14"><a href="#L14">  14</a> **Linkage to the survey (artifact audit, hub task 330).**  Class: a supporting lemma file (the rule</span>
+<span id="L15"><a href="#L15">  15</a> of c112 and its finite tables), used by `Theorems/TorusChiralPhi1Every.lean`, whose `c112_solves`</span>
+<span id="L16"><a href="#L16">  16</a> proves rows of `torus-fsync-perpetual-chirality` in `Survey/ExplorationLuminous/GeneratedTorusPhi1.lean`.</span>
+<span id="L17"><a href="#L17">  17</a> It proves no row itself.  Reachable (root import).</span>
+<span id="L18"><a href="#L18">  18</a> </span>
+<span id="L19"><a href="#L19">  19</a> The algorithm **c112** (three robots, two colours `A`, `B`, chirality), found by the exhaustive</span>
+<span id="L20"><a href="#L20">  20</a> search of `search/torus` (`chiral_found.log`, the second algorithm `FOUND`; the search model is</span>
+<span id="L21"><a href="#L21">  21</a> `φ = 1` with the four rotations), as an algorithm of the torus model with `φ = 1`</span>
+<span id="L22"><a href="#L22">  22</a> (`Assemble/LuminousTorusPhi1.lean`, chirality: the frames are the four rotations).  It is a</span>
+<span id="L23"><a href="#L23">  23</a> search-found algorithm, **not the paper&#x27;s `A₁`** (whose rules the paper gives only in figures).</span>
+<span id="L24"><a href="#L24">  24</a> Its rule reads the four neighbours of the canonical view, finds a rotation in which they are one</span>
+<span id="L25"><a href="#L25">  25</a> of its nine views, and moves along the image of the rule&#x27;s move.  It was checked in this model on</span>
+<span id="L26"><a href="#L26">  26</a> every torus with sides `4..12` in `search/torusphi1/cyc112.py`, which also prints its run.</span>
+<span id="L27"><a href="#L27">  27</a> </span>
+<span id="L28"><a href="#L28">  28</a> Its run is deterministic.  From the column `K` (`A`, `A`, `B` upwards) the robots make the</span>
+<span id="L29"><a href="#L29">  29</a> sets `S1`, `S2`, `S3`, then the vertical pair `A B` travels east along the row of the column</span>
+<span id="L30"><a href="#L30">  30</a> (`T k`: `A (k, 0)`, `B (k, 1)`), the lower `A` of the column having stayed behind at `(1, -1)` as</span>
+<span id="L31"><a href="#L31">  31</a> a landmark; when the pair is above the landmark the robots form the column again at `(1, -1)`,</span>
+<span id="L32"><a href="#L32">  32</a> `C + 3` rounds after the start, and the row of the column has been visited.</span>
+<span id="L33"><a href="#L33">  33</a> </span>
+<span id="L34"><a href="#L34">  34</a> The finite computations on the plane, on the **four neighbours** only:</span>
+<span id="L35"><a href="#L35">  35</a> </span>
+<span id="L36"><a href="#L36">  36</a> * `cmTab`: for the coloured occupancy patterns of the four neighbours that occur, the moves that</span>
+<span id="L37"><a href="#L37">  37</a>   the scheduler can force on the robot under the four rotations (`cmTab_spec`, by `decide`);</span>
+<span id="L38"><a href="#L38">  38</a> * the plane step on coloured sets of three robots (`succQ`, `stepOK`) and the steps of the cycle</span>
+<span id="L39"><a href="#L39">  39</a>   that are not travel (`chain_ok`), every set in a `3 × 3` box (`box2`).</span>
+<span id="L40"><a href="#L40">  40</a> -/</span>
+<span id="L41"><a href="#L41">  41</a> </span>
+<span id="L42"><a href="#L42">  42</a> namespace MobilityMatters.Theorems.TorusChiralPhi1Local</span>
+<span id="L43"><a href="#L43">  43</a> </span>
+<span id="L44"><a href="#L44">  44</a> open MobilityMatters.Assemble.LuminousTorus (act allFrames rotFrames slot TCell TConfig TMove)</span>
+<span id="L45"><a href="#L45">  45</a> open MobilityMatters.Assemble.LuminousTorusPhi1 (nb4 viewIn canonF TView TorusAlgo)</span>
+<span id="L46"><a href="#L46">  46</a> open MobilityMatters.Theorems.TorusQ4Local (P inv toMove noSwapB)</span>
+<span id="L47"><a href="#L47">  47</a> open MobilityMatters.Theorems.TorusChiralTwoLocal (Q cA cB colourOf sameSetQ occC combosQ)</span>
+<span id="L48"><a href="#L48">  48</a> </span>
+<span id="L49"><a href="#L49">  49</a> /-! ## The rule of c112 -/</span>
+<span id="L50"><a href="#L50">  50</a> </span>
+<span id="L51"><a href="#L51">  51</a> /-- The robots a view shows on the four neighbours, with their colours. -/</span>
+<span id="L52"><a href="#L52">  52</a> def visibleC (v : Fin 4 → TCell) : List Q :=</span>
+<span id="L53"><a href="#L53">  53</a>   (List.finRange 4).filterMap fun i =&gt;</span>
+<span id="L54"><a href="#L54">  54</a>     match colourOf (v i) with</span>
+<span id="L55"><a href="#L55">  55</a>     | some c =&gt; some (nb4 i, c)</span>
+<span id="L56"><a href="#L56">  56</a>     | none =&gt; none</span>
+<span id="L57"><a href="#L57">  57</a> </span>
+<span id="L58"><a href="#L58">  58</a> /-- **The nine rules of c112** (`search/torus3/chiral2.py`, `ALG[&#x27;c112&#x27;]`, keys</span>
+<span id="L59"><a href="#L59">  59</a> `(own, east, north, west, south)`): own colour, the neighbours (offset and colour), the move, the</span>
+<span id="L60"><a href="#L60">  60</a> new colour.  `A = 0`, `B = 1`; east `(1, 0)`, north `(0, 1)`. -/</span>
+<span id="L61"><a href="#L61">  61</a> def c112Rules : List (Fin 2 × List Q × P × Fin 2) :=</span>
+<span id="L62"><a href="#L62">  62</a>   [(cA, [((0, -1), cA)], (0, 0), cA),</span>
+<span id="L63"><a href="#L63">  63</a>    (cA, [((0, 1), cA), ((0, -1), cB)], (0, 0), cB),</span>
+<span id="L64"><a href="#L64">  64</a>    (cB, [((0, -1), cA)], (1, 0), cB),</span>
+<span id="L65"><a href="#L65">  65</a>    (cA, [((0, -1), cB)], (-1, 0), cA),</span>
+<span id="L66"><a href="#L66">  66</a>    (cB, [], (0, 0), cB),</span>
+<span id="L67"><a href="#L67">  67</a>    (cB, [((0, 1), cA), ((0, -1), cB)], (0, 1), cA),</span>
+<span id="L68"><a href="#L68">  68</a>    (cB, [((0, -1), cB)], (0, -1), cB),</span>
+<span id="L69"><a href="#L69">  69</a>    (cA, [((-1, 0), cA), ((0, -1), cB)], (0, 1), cA),</span>
+<span id="L70"><a href="#L70">  70</a>    (cA, [], (0, 0), cA)]</span>
+<span id="L71"><a href="#L71">  71</a> </span>
+<span id="L72"><a href="#L72">  72</a> /-- The move and the new colour of c112, in the frame of the view: the first rotation `h` that</span>
+<span id="L73"><a href="#L73">  73</a> carries the neighbours onto the view of a rule gives the image `h⁻¹` of the rule&#x27;s move. -/</span>
+<span id="L74"><a href="#L74">  74</a> def c112Find (own : Fin 2) (vis : List Q) : Option (P × Fin 2) :=</span>
+<span id="L75"><a href="#L75">  75</a>   (rotFrames.flatMap fun h =&gt; c112Rules.filterMap fun r =&gt;</span>
+<span id="L76"><a href="#L76">  76</a>       if r.1 = own ∧ sameSetQ (vis.map fun x =&gt; (act h x.1, x.2)) r.2.1 = true then</span>
+<span id="L77"><a href="#L77">  77</a>         some (act (inv h) r.2.2.1, r.2.2.2) else none).head?</span>
+<span id="L78"><a href="#L78">  78</a> </span>
+<span id="L79"><a href="#L79">  79</a> /-- **The rule of c112** (no rule applies: stay, same colour). -/</span>
+<span id="L80"><a href="#L80">  80</a> def c112Rule (v : TView 2) : Fin 2 × TMove :=</span>
+<span id="L81"><a href="#L81">  81</a>   match c112Find v.own (visibleC v.nb) with</span>
+<span id="L82"><a href="#L82">  82</a>   | some m =&gt; (m.2, toMove m.1)</span>
+<span id="L83"><a href="#L83">  83</a>   | none =&gt; (v.own, .stay)</span>
+<span id="L84"><a href="#L84">  84</a> </span>
+<span id="L85"><a href="#L85">  85</a> /-- The start: the column `A (0,0)`, `A (0,1)`, `B (0,2)`. -/</span>
+<span id="L86"><a href="#L86">  86</a> def c112Start (C R : ℕ) : TConfig C R 2 3 := fun i =&gt;</span>
+<span id="L87"><a href="#L87">  87</a>   match i.val with</span>
+<span id="L88"><a href="#L88">  88</a>   | 0 =&gt; ⟨((0 : ZMod C), (0 : ZMod R)), cA⟩</span>
+<span id="L89"><a href="#L89">  89</a>   | 1 =&gt; ⟨((0 : ZMod C), (1 : ZMod R)), cA⟩</span>
+<span id="L90"><a href="#L90">  90</a>   | _ =&gt; ⟨((0 : ZMod C), (2 : ZMod R)), cB⟩</span>
+<span id="L91"><a href="#L91">  91</a> </span>
+<span id="L92"><a href="#L92">  92</a> /-- **Algorithm c112** as an algorithm of the torus model with `φ = 1`: three robots, two</span>
+<span id="L93"><a href="#L93">  93</a> colours. -/</span>
+<span id="L94"><a href="#L94">  94</a> def c112Algo : TorusAlgo where</span>
+<span id="L95"><a href="#L95">  95</a>   robots := 3</span>
+<span id="L96"><a href="#L96">  96</a>   colours := 2</span>
+<span id="L97"><a href="#L97">  97</a>   robots_pos := by norm_num</span>
+<span id="L98"><a href="#L98">  98</a>   colours_pos := by norm_num</span>
+<span id="L99"><a href="#L99">  99</a>   rule := c112Rule</span>
+<span id="L100"><a href="#L100"> 100</a>   start := c112Start</span>
+<span id="L101"><a href="#L101"> 101</a> </span>
+<span id="L102"><a href="#L102"> 102</a> /-! ## Coloured patterns of the four neighbours and the moves they allow -/</span>
+<span id="L103"><a href="#L103"> 103</a> </span>
+<span id="L104"><a href="#L104"> 104</a> /-- The coloured occupancy of the four neighbours of the node `p`. -/</span>
+<span id="L105"><a href="#L105"> 105</a> def patOf (S : List Q) (p : P) : List (Option (Fin 2)) :=</span>
+<span id="L106"><a href="#L106"> 106</a>   (List.finRange 4).map fun i =&gt; occC S (p + nb4 i)</span>
+<span id="L107"><a href="#L107"> 107</a> </span>
+<span id="L108"><a href="#L108"> 108</a> /-- The index of a neighbour offset. -/</span>
+<span id="L109"><a href="#L109"> 109</a> def nbIdx (o : P) : Option ℕ := ((List.finRange 4).find? fun i =&gt; decide (nb4 i = o)).map (·.val)</span>
+<span id="L110"><a href="#L110"> 110</a> </span>
+<span id="L111"><a href="#L111"> 111</a> /-- The pattern `b`, read at the offset `o`. -/</span>
+<span id="L112"><a href="#L112"> 112</a> def optAt (b : List (Option (Fin 2))) (o : P) : Option (Fin 2) :=</span>
+<span id="L113"><a href="#L113"> 113</a>   match nbIdx o with</span>
+<span id="L114"><a href="#L114"> 114</a>   | some s =&gt; b.getD s none</span>
+<span id="L115"><a href="#L115"> 115</a>   | none =&gt; none</span>
+<span id="L116"><a href="#L116"> 116</a> </span>
+<span id="L117"><a href="#L117"> 117</a> /-- What a robot sees at the offset `o` when the robots around it are given by `occ`. -/</span>
+<span id="L118"><a href="#L118"> 118</a> def cellAtC (occ : P → Option (Fin 2)) (o : P) : TCell :=</span>
+<span id="L119"><a href="#L119"> 119</a>   .node (List.ofFn fun j : Fin 2 =&gt; if occ o = some j then 1 else 0)</span>
+<span id="L120"><a href="#L120"> 120</a> </span>
+<span id="L121"><a href="#L121"> 121</a> /-- The neighbourhood of a robot, from the coloured occupancy `b` of its four neighbours. -/</span>
+<span id="L122"><a href="#L122"> 122</a> def cellsOfC (b : List (Option (Fin 2))) : P → TCell := cellAtC (optAt b)</span>
+<span id="L123"><a href="#L123"> 123</a> </span>
+<span id="L124"><a href="#L124"> 124</a> /-- The world moves (offset, new colour) the scheduler can force on a robot of colour `own`</span>
+<span id="L125"><a href="#L125"> 125</a> whose neighbourhood is `N`, under the frames `F`. -/</span>
+<span id="L126"><a href="#L126"> 126</a> def movesC (F : List (Fin 8)) (own : Fin 2) (N : P → TCell) : List (P × Fin 2) :=</span>
+<span id="L127"><a href="#L127"> 127</a>   (F.filter fun g =&gt; decide (viewIn g N = canonF F N)).map fun g =&gt;</span>
+<span id="L128"><a href="#L128"> 128</a>     (act g (c112Rule ⟨own, [], canonF F N⟩).2.vec, (c112Rule ⟨own, [], canonF F N⟩).1)</span>
+<span id="L129"><a href="#L129"> 129</a> </span>
+<span id="L130"><a href="#L130"> 130</a> /-! ## The sets of the cycle -/</span>
+<span id="L131"><a href="#L131"> 131</a> </span>
+<span id="L132"><a href="#L132"> 132</a> /-- **The column**: `A (0,0)`, `A (0,1)`, `B (0,2)` (the start, and the end of every cycle). -/</span>
+<span id="L133"><a href="#L133"> 133</a> def K : List Q := [((0, 0), cA), ((0, 1), cA), ((0, 2), cB)]</span>
+<span id="L134"><a href="#L134"> 134</a> </span>
+<span id="L135"><a href="#L135"> 135</a> /-- The column at `(1, -1)`. -/</span>
+<span id="L136"><a href="#L136"> 136</a> def K&#x27; : List Q := [((1, -1), cA), ((1, 0), cA), ((1, 1), cB)]</span>
+<span id="L137"><a href="#L137"> 137</a> </span>
+<span id="L138"><a href="#L138"> 138</a> /-- The first set after the column. -/</span>
+<span id="L139"><a href="#L139"> 139</a> def S1 : List Q := [((0, 0), cA), ((0, 1), cB), ((1, 2), cB)]</span>
+<span id="L140"><a href="#L140"> 140</a> </span>
+<span id="L141"><a href="#L141"> 141</a> /-- The second set after the column. -/</span>
+<span id="L142"><a href="#L142"> 142</a> def S2 : List Q := [((1, 0), cA), ((1, 1), cB), ((1, 2), cB)]</span>
+<span id="L143"><a href="#L143"> 143</a> </span>
+<span id="L144"><a href="#L144"> 144</a> /-- The third set after the column. -/</span>
+<span id="L145"><a href="#L145"> 145</a> def S3 : List Q := [((2, 0), cA), ((1, 0), cA), ((1, 1), cB)]</span>
+<span id="L146"><a href="#L146"> 146</a> </span>
+<span id="L147"><a href="#L147"> 147</a> /-- **The travel**: the vertical pair `A (k, 0)`, `B (k, 1)` goes east, the landmark `A` at</span>
+<span id="L148"><a href="#L148"> 148</a> `(1, -1)`. -/</span>
+<span id="L149"><a href="#L149"> 149</a> def T (k : ℤ) : List Q := [((k, 0), cA), ((k, 1), cB), ((1, -1), cA)]</span>
+<span id="L150"><a href="#L150"> 150</a> </span>
+<span id="L151"><a href="#L151"> 151</a> /-- The pair of the travel alone. -/</span>
+<span id="L152"><a href="#L152"> 152</a> def PT : List Q := [((0, 0), cA), ((0, 1), cB)]</span>
+<span id="L153"><a href="#L153"> 153</a> </span>
+<span id="L154"><a href="#L154"> 154</a> /-- The landmark alone. -/</span>
+<span id="L155"><a href="#L155"> 155</a> def LA : List Q := [((0, 0), cA)]</span>
+<span id="L156"><a href="#L156"> 156</a> </span>
+<span id="L157"><a href="#L157"> 157</a> /-- **The moves of the 10 coloured patterns that occur** (own colour, the coloured occupancy of</span>
+<span id="L158"><a href="#L158"> 158</a> the four neighbours east, north, west, south; the world moves and new colours the scheduler can</span>
+<span id="L159"><a href="#L159"> 159</a> force under the four rotations).  Computed by `#eval` of `movesC` on the sets of the cycle;</span>
+<span id="L160"><a href="#L160"> 160</a> checked against the model by `cmTab_spec`. -/</span>
+<span id="L161"><a href="#L161"> 161</a> def cmTab : List ((Fin 2 × List (Option (Fin 2))) × List (P × Fin 2)) :=</span>
+<span id="L162"><a href="#L162"> 162</a>   [((0, [none, some 0, none, none]), [((0, 0), 0)]),</span>
+<span id="L163"><a href="#L163"> 163</a>    ((0, [none, some 1, none, some 0]), [((0, 0), 1)]),</span>
+<span id="L164"><a href="#L164"> 164</a>    ((1, [none, none, none, none]), [((0, 0), 1)]),</span>
+<span id="L165"><a href="#L165"> 165</a>    ((1, [none, some 1, none, some 0]), [((0, -1), 0)]),</span>
+<span id="L166"><a href="#L166"> 166</a>    ((1, [none, none, none, some 1]), [((0, -1), 1)]),</span>
+<span id="L167"><a href="#L167"> 167</a>    ((0, [none, none, some 0, none]), [((0, 0), 0)]),</span>
+<span id="L168"><a href="#L168"> 168</a>    ((0, [some 0, some 1, none, none]), [((0, -1), 0)]),</span>
+<span id="L169"><a href="#L169"> 169</a>    ((0, [none, some 1, none, none]), [((1, 0), 0)]),</span>
+<span id="L170"><a href="#L170"> 170</a>    ((1, [none, none, none, some 0]), [((1, 0), 1)]),</span>
+<span id="L171"><a href="#L171"> 171</a>    ((0, [none, none, none, none]), [((0, 0), 0)])]</span>
+<span id="L172"><a href="#L172"> 172</a> </span>
+<span id="L173"><a href="#L173"> 173</a> /-- The moves of the key `b` (from the table). -/</span>
+<span id="L174"><a href="#L174"> 174</a> def pm (b : Fin 2 × List (Option (Fin 2))) : List (P × Fin 2) :=</span>
+<span id="L175"><a href="#L175"> 175</a>   match cmTab.find? (fun e =&gt; decide (e.1 = b)) with</span>
+<span id="L176"><a href="#L176"> 176</a>   | some e =&gt; e.2</span>
+<span id="L177"><a href="#L177"> 177</a>   | none =&gt; []</span>
+<span id="L178"><a href="#L178"> 178</a> </span>
+<span id="L179"><a href="#L179"> 179</a> /-- Is the key `b` in the table? -/</span>
+<span id="L180"><a href="#L180"> 180</a> def inTab (b : Fin 2 × List (Option (Fin 2))) : Bool := cmTab.any fun e =&gt; decide (e.1 = b)</span>
+<span id="L181"><a href="#L181"> 181</a> </span>
+<span id="L182"><a href="#L182"> 182</a> /-- **The table is right**: for every pattern of the table, every move the scheduler can force on</span>
+<span id="L183"><a href="#L183"> 183</a> the robot under the four rotations (chirality) is a move of the table. -/</span>
+<span id="L184"><a href="#L184"> 184</a> theorem cmTab_spec : ∀ e ∈ cmTab, ∀ x ∈ movesC rotFrames e.1.1 (cellsOfC e.1.2), x ∈ e.2 := by</span>
+<span id="L185"><a href="#L185"> 185</a>   decide</span>
+<span id="L186"><a href="#L186"> 186</a> </span>
+<span id="L187"><a href="#L187"> 187</a> /-! ## The plane step on coloured sets -/</span>
+<span id="L188"><a href="#L188"> 188</a> </span>
+<span id="L189"><a href="#L189"> 189</a> /-- The robots (node and colour) a robot `x` of `S` may become. -/</span>
+<span id="L190"><a href="#L190"> 190</a> def optsQ (S : List Q) (x : Q) : List Q := (pm (x.2, patOf S x.1)).map fun m =&gt; (x.1 + m.1, m.2)</span>
+<span id="L191"><a href="#L191"> 191</a> </span>
+<span id="L192"><a href="#L192"> 192</a> /-- **The successors of the set `S`** (aligned with `S`), over every choice of the scheduler. -/</span>
+<span id="L193"><a href="#L193"> 193</a> def succQ (S : List Q) : List (List Q) := combosQ (S.map (optsQ S))</span>
+<span id="L194"><a href="#L194"> 194</a> </span>
+<span id="L195"><a href="#L195"> 195</a> /-- **A step from `S` is safe**: every robot sees a pattern of the table, and no choice of the</span>
+<span id="L196"><a href="#L196"> 196</a> scheduler produces a collision or a swap. -/</span>
+<span id="L197"><a href="#L197"> 197</a> def stepOK (S : List Q) : Bool :=</span>
+<span id="L198"><a href="#L198"> 198</a>   S.all (fun x =&gt; inTab (x.2, patOf S x.1)) &amp;&amp;</span>
+<span id="L199"><a href="#L199"> 199</a>     (succQ S).all fun D =&gt; decide (D.map Prod.fst).Nodup &amp;&amp; noSwapB (S.map Prod.fst) (D.map Prod.fst)</span>
+<span id="L200"><a href="#L200"> 200</a> </span>
+<span id="L201"><a href="#L201"> 201</a> /-- The nodes of `S` are within a `3 × 3` box. -/</span>
+<span id="L202"><a href="#L202"> 202</a> def box2 (S : List Q) : Bool :=</span>
+<span id="L203"><a href="#L203"> 203</a>   S.all fun p =&gt; S.all fun q =&gt;</span>
+<span id="L204"><a href="#L204"> 204</a>     decide (q.1.1 - p.1.1 ≤ 2 ∧ p.1.1 - q.1.1 ≤ 2 ∧ q.1.2 - p.1.2 ≤ 2 ∧ p.1.2 - q.1.2 ≤ 2)</span>
+<span id="L205"><a href="#L205"> 205</a> </span>
+<span id="L206"><a href="#L206"> 206</a> /-- **A safe step from `S` that always ends in `T`** (up to the order of the robots), from a set</span>
+<span id="L207"><a href="#L207"> 207</a> in a `3 × 3` box. -/</span>
+<span id="L208"><a href="#L208"> 208</a> def goesTo (S T : List Q) : Bool :=</span>
+<span id="L209"><a href="#L209"> 209</a>   stepOK S &amp;&amp; box2 S &amp;&amp; (succQ S).all fun S&#x27; =&gt; sameSetQ S&#x27; T</span>
+<span id="L210"><a href="#L210"> 210</a> </span>
+<span id="L211"><a href="#L211"> 211</a> /-- **The steps of the cycle that are not travel**: `K → S1 → S2 → S3 → T 2`, every step safe</span>
+<span id="L212"><a href="#L212"> 212</a> and in a `3 × 3` box, with a single successor. -/</span>
+<span id="L213"><a href="#L213"> 213</a> theorem chain_ok :</span>
+<span id="L214"><a href="#L214"> 214</a>     goesTo K S1 = true ∧ goesTo S1 S2 = true ∧ goesTo S2 S3 = true ∧ goesTo S3 (T 2) = true := by</span>
+<span id="L215"><a href="#L215"> 215</a>   decide</span>
+<span id="L216"><a href="#L216"> 216</a> </span>
+<span id="L217"><a href="#L217"> 217</a> /-- **The moves of the travel**: the pair steps east, the landmark stays; no other choice. -/</span>
+<span id="L218"><a href="#L218"> 218</a> theorem travel_pm :</span>
+<span id="L219"><a href="#L219"> 219</a>     pm (cA, patOf PT (0, 0)) = [((1, 0), cA)] ∧ pm (cB, patOf PT (0, 1)) = [((1, 0), cB)] ∧</span>
+<span id="L220"><a href="#L220"> 220</a>     pm (cA, patOf LA (0, 0)) = [((0, 0), cA)] := by</span>
+<span id="L221"><a href="#L221"> 221</a>   decide</span>
+<span id="L222"><a href="#L222"> 222</a> </span>
+<span id="L223"><a href="#L223"> 223</a> end MobilityMatters.Theorems.TorusChiralPhi1Local</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

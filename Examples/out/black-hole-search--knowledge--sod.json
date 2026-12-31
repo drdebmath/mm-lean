@@ -1,0 +1,234 @@
+{
+ "hash": "a0ac596a55d452facf93b766eaad87440c029bb5ade4298eb2d7ffa9da834d87",
+ "messages": [
+  {
+   "caption": "",
+   "data": "@Problems.SenseOfDirection : {V : Type u_1} →\n  {Λ : Type u_2} → {C : Type u_3} → SimpleGraph V → (V → V → Λ) → (List Λ → C) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 16
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.SenseOfDirection.{u_1, u_2, u_3} : {V : Type u_1} →\n  {Λ : Type u_2} → {C : Type u_3} → SimpleGraph V → (V → V → Λ) → (List Λ → C) → Prop :=\nfun {V} {Λ} {C} G lab c =>\n  ∀ (u v w : V) (p : G.Walk u v) (q : G.Walk u w),\n    c (List.map (fun d => lab d.toProd.1 d.toProd.2) p.darts) =\n        c (List.map (fun d => lab d.toProd.1 d.toProd.2) q.darts) ↔\n      v = w",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.LocatesBlackHole : {V : Type u_1} →\n  {k : ℕ} → (ℕ → Fin k → V) → V → (ℕ → Fin k → Prop) → (ℕ → Fin k → Option V) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.LocatesBlackHole.{u_1} : {V : Type u_1} →\n  {k : ℕ} → (ℕ → Fin k → V) → V → (ℕ → Fin k → Prop) → (ℕ → Fin k → Option V) → Prop :=\nfun {V} {k} pos bh alive answer =>\n  (∀ (t : ℕ) (a : Fin k), pos t a = bh → ∀ t' ≥ t, ¬alive t' a) ∧ ∃ T a, alive T a ∧ answer T a = some bh",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"black-hole-search/knowledge/sod\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"black-hole-search\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"async-sod\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "seconds": 5.9,
+ "exit": 0,
+ "wrong_messages": [
+  {
+   "caption": "",
+   "data": "Unknown identifier `Problems.SenseOfDirectionX`",
+   "endPos": {
+    "column": 34,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "lean.unknownIdentifier._namedError",
+   "pos": {
+    "column": 8,
+    "line": 16
+   },
+   "severity": "error"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.SenseOfDirection.{u_1, u_2, u_3} : {V : Type u_1} →\n  {Λ : Type u_2} → {C : Type u_3} → SimpleGraph V → (V → V → Λ) → (List Λ → C) → Prop :=\nfun {V} {Λ} {C} G lab c =>\n  ∀ (u v w : V) (p : G.Walk u v) (q : G.Walk u w),\n    c (List.map (fun d => lab d.toProd.1 d.toProd.2) p.darts) =\n        c (List.map (fun d => lab d.toProd.1 d.toProd.2) q.darts) ↔\n      v = w",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.LocatesBlackHole : {V : Type u_1} →\n  {k : ℕ} → (ℕ → Fin k → V) → V → (ℕ → Fin k → Prop) → (ℕ → Fin k → Option V) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.LocatesBlackHole.{u_1} : {V : Type u_1} →\n  {k : ℕ} → (ℕ → Fin k → V) → V → (ℕ → Fin k → Prop) → (ℕ → Fin k → Option V) → Prop :=\nfun {V} {k} pos bh alive answer =>\n  (∀ (t : ℕ) (a : Fin k), pos t a = bh → ∀ t' ≥ t, ¬alive t' a) ∧ ∃ T a, alive T a ∧ answer T a = some bh",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"black-hole-search/knowledge/sod\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"black-hole-search\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"async-sod\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "wrong_exit": 1
+}

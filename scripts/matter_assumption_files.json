@@ -1,0 +1,417 @@
+{
+ "note": "The split of the programmable-matter engine by assumption (13 Nov 2026, ownscratch/assumption-split-matter/inventory.md). For each value the engine reads: the slot of the assembler's Parts it fills, the survey's axis and value id, the Lean value of the axes record, the module that holds its meaning, the meaning's name, and the survey's assumption page (site/assumptions/a/<page>.html) it is the meaning of; the goal of each amoebot family (the hybrid one reads the space). Read by scripts/generate_models.py.",
+ "core": "MobilityMatters.Assemble.Matter.Core",
+ "parents": {
+  "orientation": "MobilityMatters.Assemble.Matter.Assumptions.Model.Orientation",
+  "scheduler": "MobilityMatters.Assemble.Matter.Assumptions.Model.Scheduler",
+  "memory": "MobilityMatters.Assemble.Matter.Assumptions.Model.Memory",
+  "algorithm": "MobilityMatters.Assemble.Matter.Assumptions.Model.Algorithm",
+  "shape": "MobilityMatters.Assemble.Matter.Assumptions.Model.Shape",
+  "connectivity": "MobilityMatters.Assemble.Matter.Assumptions.Model.Connectivity",
+  "activation": "MobilityMatters.Assemble.Matter.Assumptions.Family.ScatteringAmoebots.Activation",
+  "movement": "MobilityMatters.Assemble.Matter.Assumptions.Family.LeaderElectionAmoebots.Movement",
+  "space": "MobilityMatters.Assemble.Matter.Assumptions.Family.HybridShapeFormation.Space",
+  "mechanism": "MobilityMatters.Assemble.Matter.Assumptions.Family.CentralisedTransformations.Mechanism",
+  "goal": "MobilityMatters.Assemble.Matter.Assumptions.Goal"
+ },
+ "assemblers": {
+  "amoebot": {
+   "module": "MobilityMatters.Assemble.Matter.Amoebot",
+   "namespace": "MobilityMatters.Assemble.Matter.Amoebot",
+   "assemble": "Assemble.Matter.Amoebot.assembleT",
+   "parts": "Assemble.Matter.Amoebot.Parts",
+   "slots": [
+    "orientation",
+    "scheduler",
+    "activation",
+    "memory",
+    "shape",
+    "connectivity",
+    "movement",
+    "goal"
+   ],
+   "old": "assembleT",
+   "split_check": "assembleT_eq_amoebot",
+   "parts_of": "partsOf",
+   "survey": [
+    "programmable-matter"
+   ]
+  },
+  "centralised": {
+   "module": "MobilityMatters.Assemble.Matter.Centralised",
+   "namespace": "MobilityMatters.Assemble.Matter.Centralised",
+   "assemble": "Assemble.Matter.Centralised.assembleT",
+   "parts": "Assemble.Matter.Centralised.Parts",
+   "slots": [
+    "mechanism"
+   ],
+   "old": "assembleT",
+   "split_check": "assembleT_eq_centralised",
+   "parts_of": "centralPartsOf",
+   "survey": [
+    "centralised-transformations"
+   ]
+  }
+ },
+ "family_assembler": {
+  "centralised-transformations": "centralised"
+ },
+ "values": [
+  {
+   "slot": "orientation",
+   "axis": "orientation",
+   "value": "none",
+   "lean": ".none",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Model.Orientation.None",
+   "meaning": "Assemble.Matter.Assumptions.Model.Orientation.None.meaning",
+   "survey": [
+    "programmable-matter--orientation--none"
+   ]
+  },
+  {
+   "slot": "orientation",
+   "axis": "orientation",
+   "value": "chirality",
+   "lean": ".chirality",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Model.Orientation.Chirality",
+   "meaning": "Assemble.Matter.Assumptions.Model.Orientation.Chirality.meaning",
+   "survey": [
+    "programmable-matter--orientation--chirality"
+   ]
+  },
+  {
+   "slot": "orientation",
+   "axis": "orientation",
+   "value": "direction",
+   "lean": ".direction",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Model.Orientation.Direction",
+   "meaning": "Assemble.Matter.Assumptions.Model.Orientation.Direction.meaning",
+   "survey": [
+    "programmable-matter--orientation--direction"
+   ]
+  },
+  {
+   "slot": "orientation",
+   "axis": "orientation",
+   "value": "full",
+   "lean": ".full",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Model.Orientation.Full",
+   "meaning": "Assemble.Matter.Assumptions.Model.Orientation.Full.meaning",
+   "survey": [
+    "programmable-matter--orientation--full"
+   ]
+  },
+  {
+   "slot": "scheduler",
+   "axis": "scheduler",
+   "value": "weak",
+   "lean": ".weak",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Model.Scheduler.Weak",
+   "meaning": "Assemble.Matter.Assumptions.Model.Scheduler.Weak.meaning",
+   "survey": [
+    "programmable-matter--scheduler--weak"
+   ]
+  },
+  {
+   "slot": "scheduler",
+   "axis": "scheduler",
+   "value": "strong",
+   "lean": ".strong",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Model.Scheduler.Strong",
+   "meaning": "Assemble.Matter.Assumptions.Model.Scheduler.Strong.meaning",
+   "survey": [
+    "programmable-matter--scheduler--strong"
+   ]
+  },
+  {
+   "slot": "scheduler",
+   "axis": "scheduler",
+   "value": "sequential",
+   "lean": ".sequential",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Model.Scheduler.Sequential",
+   "meaning": "Assemble.Matter.Assumptions.Model.Scheduler.Sequential.meaning",
+   "survey": [
+    "programmable-matter--scheduler--sequential"
+   ]
+  },
+  {
+   "slot": "memory",
+   "axis": "memory",
+   "value": "oblivious",
+   "lean": ".oblivious",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Model.Memory.Oblivious",
+   "meaning": "Assemble.Matter.Assumptions.Model.Memory.Oblivious.meaning",
+   "survey": [
+    "programmable-matter--memory--oblivious"
+   ]
+  },
+  {
+   "slot": "memory",
+   "axis": "memory",
+   "value": "constant",
+   "lean": ".constant",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Model.Memory.Constant",
+   "meaning": "Assemble.Matter.Assumptions.Model.Memory.Constant.meaning",
+   "survey": [
+    "programmable-matter--memory--constant"
+   ]
+  },
+  {
+   "slot": "shape",
+   "axis": "shape",
+   "value": "holes",
+   "lean": ".holes",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Model.Shape.Holes",
+   "meaning": "Assemble.Matter.Assumptions.Model.Shape.Holes.meaning",
+   "survey": [
+    "programmable-matter--shape--holes"
+   ]
+  },
+  {
+   "slot": "shape",
+   "axis": "shape",
+   "value": "simply-connected",
+   "lean": ".simplyConnected",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Model.Shape.SimplyConnected",
+   "meaning": "Assemble.Matter.Assumptions.Model.Shape.SimplyConnected.meaning",
+   "survey": [
+    "programmable-matter--shape--simply-connected"
+   ]
+  },
+  {
+   "slot": "shape",
+   "axis": "shape",
+   "value": "any",
+   "lean": ".any",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Model.Shape.Any",
+   "meaning": "Assemble.Matter.Assumptions.Model.Shape.Any.meaning",
+   "survey": []
+  },
+  {
+   "slot": "connectivity",
+   "axis": "connectivity",
+   "value": "connected",
+   "lean": ".connected",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Model.Connectivity.Connected",
+   "meaning": "Assemble.Matter.Assumptions.Model.Connectivity.Connected.meaning",
+   "survey": [
+    "programmable-matter--connectivity--connected"
+   ]
+  },
+  {
+   "slot": "connectivity",
+   "axis": "connectivity",
+   "value": "may-disconnect",
+   "lean": ".mayDisconnect",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Model.Connectivity.MayDisconnect",
+   "meaning": "Assemble.Matter.Assumptions.Model.Connectivity.MayDisconnect.meaning",
+   "survey": [
+    "programmable-matter--connectivity--may-disconnect"
+   ]
+  },
+  {
+   "slot": "connectivity",
+   "axis": "connectivity",
+   "value": "free",
+   "lean": ".free",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Model.Connectivity.Free",
+   "meaning": "Assemble.Matter.Assumptions.Model.Connectivity.Free.meaning",
+   "survey": []
+  },
+  {
+   "slot": "activation",
+   "axis": "activation",
+   "value": "adversarial",
+   "lean": ".adversarial",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Family.ScatteringAmoebots.Activation.Adversarial",
+   "meaning": "Assemble.Matter.Assumptions.Family.ScatteringAmoebots.Activation.Adversarial.meaning",
+   "survey": [
+    "scattering-amoebots--activation--adversarial"
+   ]
+  },
+  {
+   "slot": "activation",
+   "axis": "activation",
+   "value": "event-driven",
+   "lean": ".eventDriven",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Family.ScatteringAmoebots.Activation.EventDriven",
+   "meaning": "Assemble.Matter.Assumptions.Family.ScatteringAmoebots.Activation.EventDriven.meaning",
+   "survey": [
+    "scattering-amoebots--activation--event-driven"
+   ]
+  },
+  {
+   "slot": "movement",
+   "axis": "movement",
+   "value": "stationary",
+   "lean": ".stationary",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Family.LeaderElectionAmoebots.Movement.Stationary",
+   "meaning": "Assemble.Matter.Assumptions.Family.LeaderElectionAmoebots.Movement.Stationary.meaning",
+   "survey": [
+    "leader-election-amoebots--movement--stationary"
+   ]
+  },
+  {
+   "slot": "movement",
+   "axis": "movement",
+   "value": "moving",
+   "lean": ".moving",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Family.LeaderElectionAmoebots.Movement.Moving",
+   "meaning": "Assemble.Matter.Assumptions.Family.LeaderElectionAmoebots.Movement.Moving.meaning",
+   "survey": [
+    "leader-election-amoebots--movement--moving"
+   ]
+  },
+  {
+   "slot": "space",
+   "axis": "space",
+   "value": "3d",
+   "lean": ".threeD",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Family.HybridShapeFormation.Space.ThreeD",
+   "meaning": "Assemble.Matter.Assumptions.Family.HybridShapeFormation.Space.ThreeD.meaning",
+   "survey": [
+    "hybrid-shape-formation--space--3d"
+   ]
+  },
+  {
+   "slot": "space",
+   "axis": "space",
+   "value": "2d",
+   "lean": ".twoD",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Family.HybridShapeFormation.Space.TwoD",
+   "meaning": "Assemble.Matter.Assumptions.Family.HybridShapeFormation.Space.TwoD.meaning",
+   "survey": [
+    "hybrid-shape-formation--space--2d"
+   ]
+  },
+  {
+   "slot": "mechanism",
+   "axis": "mechanism",
+   "value": "rotation",
+   "lean": ".rotation",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Family.CentralisedTransformations.Mechanism.Rotation",
+   "meaning": "Assemble.Matter.Assumptions.Family.CentralisedTransformations.Mechanism.Rotation.meaning",
+   "survey": [
+    "centralised-transformations--mechanism--rotation"
+   ]
+  },
+  {
+   "slot": "mechanism",
+   "axis": "mechanism",
+   "value": "sliding",
+   "lean": ".sliding",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Family.CentralisedTransformations.Mechanism.Sliding",
+   "meaning": "Assemble.Matter.Assumptions.Family.CentralisedTransformations.Mechanism.Sliding.meaning",
+   "survey": [
+    "centralised-transformations--mechanism--sliding"
+   ]
+  },
+  {
+   "slot": "algorithm",
+   "axis": "algorithm",
+   "value": "deterministic",
+   "lean": ".deterministic",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Model.Algorithm.Deterministic",
+   "meaning": "Assemble.Matter.Assumptions.Model.Algorithm.Deterministic.meaning",
+   "survey": [
+    "programmable-matter--algorithm--deterministic"
+   ]
+  },
+  {
+   "slot": "algorithm",
+   "axis": "algorithm",
+   "value": "randomized",
+   "lean": ".randomized",
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Model.Algorithm.Randomized",
+   "meaning": "Assemble.Matter.Assumptions.Model.Algorithm.Randomized.meaning",
+   "survey": [
+    "programmable-matter--algorithm--randomized"
+   ]
+  }
+ ],
+ "goals": {
+  "alignment-amoebots": {
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Goal.AlignmentAmoebots",
+   "meaning": "Assemble.Matter.Assumptions.Goal.AlignmentAmoebots.meaning",
+   "reads": []
+  },
+  "bridging-amoebots": {
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Goal.BridgingAmoebots",
+   "meaning": "Assemble.Matter.Assumptions.Goal.BridgingAmoebots.meaning",
+   "reads": []
+  },
+  "coating-amoebots": {
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Goal.CoatingAmoebots",
+   "meaning": "Assemble.Matter.Assumptions.Goal.CoatingAmoebots.meaning",
+   "reads": []
+  },
+  "compression-amoebots": {
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Goal.CompressionAmoebots",
+   "meaning": "Assemble.Matter.Assumptions.Goal.CompressionAmoebots.meaning",
+   "reads": []
+  },
+  "convex-hull-amoebots": {
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Goal.ConvexHullAmoebots",
+   "meaning": "Assemble.Matter.Assumptions.Goal.ConvexHullAmoebots.meaning",
+   "reads": []
+  },
+  "energy-distribution-amoebots": {
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Goal.EnergyDistributionAmoebots",
+   "meaning": "Assemble.Matter.Assumptions.Goal.EnergyDistributionAmoebots.meaning",
+   "reads": []
+  },
+  "hybrid-shape-formation": {
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Goal.HybridShapeFormation",
+   "meaning": "Assemble.Matter.Assumptions.Goal.HybridShapeFormation.meaning",
+   "reads": [
+    "space"
+   ]
+  },
+  "leader-election-amoebots": {
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Goal.LeaderElectionAmoebots",
+   "meaning": "Assemble.Matter.Assumptions.Goal.LeaderElectionAmoebots.meaning",
+   "reads": []
+  },
+  "scattering-amoebots": {
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Goal.ScatteringAmoebots",
+   "meaning": "Assemble.Matter.Assumptions.Goal.ScatteringAmoebots.meaning",
+   "reads": []
+  },
+  "separation-amoebots": {
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Goal.SeparationAmoebots",
+   "meaning": "Assemble.Matter.Assumptions.Goal.SeparationAmoebots.meaning",
+   "reads": []
+  },
+  "shape-formation-amoebots": {
+   "module": "MobilityMatters.Assemble.Matter.Assumptions.Goal.ShapeFormationAmoebots",
+   "meaning": "Assemble.Matter.Assumptions.Goal.ShapeFormationAmoebots.meaning",
+   "reads": [],
+   "variants": {
+    "deterministic": {
+     "module": "MobilityMatters.Assemble.Matter.Assumptions.Goal.ShapeFormationAmoebots.Deterministic",
+     "meaning": "Assemble.Matter.Assumptions.Goal.ShapeFormationAmoebots.Deterministic.meaning",
+     "reads": [],
+     "task": "hub task 1391"
+    },
+    "silbot-line": {
+     "module": "MobilityMatters.Assemble.Matter.Assumptions.Goal.ShapeFormationAmoebots.SilbotLine",
+     "meaning": "Assemble.Matter.Assumptions.Goal.ShapeFormationAmoebots.SilbotLine.meaning",
+     "reads": []
+    },
+    "silbot-chirality": {
+     "module": "MobilityMatters.Assemble.Matter.Assumptions.Goal.ShapeFormationAmoebots.SilbotLine",
+     "meaning": "Assemble.Matter.Assumptions.Goal.ShapeFormationAmoebots.SilbotLine.meaning",
+     "reads": []
+    }
+   }
+  }
+ },
+ "not_read": {
+  "algorithm": "recorded, not read: the Look-Compute-Move engine has no coin, so a randomized variant's model is the deterministic one (value files Model/Algorithm/<Value>.lean state the rules; no model imports them)",
+  "communication": "not in the engine: no variant with a model records it (circuits has no model)",
+  "fault budget": "built into the core: the model class is fault-free (MatterFaults.holdsRun 0 in Amoebot.env)",
+  "space outside hybrid-shape-formation": "read only by the goal of hybrid-shape-formation",
+  "mechanism outside centralised-transformations": "read only by the centralised assembler",
+  "the six model axes in centralised-transformations": "the centralised model reads only the mechanism"
+ }
+}

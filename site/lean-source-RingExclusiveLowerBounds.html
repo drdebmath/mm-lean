@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: RingExclusiveLowerBounds.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-RingExclusiveLowerBounds.html">Formalization</a> · <code>MobilityMatters/Theorems/RingExclusiveLowerBounds.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import Mathlib.Tactic</span>
+<span id="L4"><a href="#L4">   4</a> public import Mathlib.Data.Real.Basic</span>
+<span id="L5"><a href="#L5">   5</a> public import Mathlib.Combinatorics.SimpleGraph.Diam</span>
+<span id="L6"><a href="#L6">   6</a> public import Mathlib.Data.Fintype.Card</span>
+<span id="L7"><a href="#L7">   7</a> public import Mathlib.Data.Nat.Log</span>
+<span id="L8"><a href="#L8">   8</a> public import Mathlib.Analysis.SpecialFunctions.Log.Basic</span>
+<span id="L9"><a href="#L9">   9</a> public import Mathlib.Data.ZMod.Basic</span>
+<span id="L10"><a href="#L10">  10</a> public import Mathlib.Tactic.LinearCombination.Lemmas</span>
+<span id="L11"><a href="#L11">  11</a> public import Mathlib.Tactic.Ring.Basic</span>
+<span id="L12"><a href="#L12">  12</a> </span>
+<span id="L13"><a href="#L13">  13</a> @[expose] public section</span>
+<span id="L14"><a href="#L14">  14</a> </span>
+<span id="L15"><a href="#L15">  15</a> /-!</span>
+<span id="L16"><a href="#L16">  16</a> # Lower bounds for exclusive perpetual exploration of a ring</span>
+<span id="L17"><a href="#L17">  17</a> </span>
+<span id="L18"><a href="#L18">  18</a> **Linkage to the survey (artifact audit, hub task 330).**  Class: a result in its own model (the</span>
+<span id="L19"><a href="#L19">  19</a> FSYNC model of [BMPT10]) and a supporting lemma file.  User: `Survey/ObliviousExploration/Proofs.lean`</span>
+<span id="L20"><a href="#L20">  20</a> (`no_perpetual_exploration_evenlySpaced` for `lb_agents_ring_exclusive_perpetual_vacuous` and</span>
+<span id="L21"><a href="#L21">  21</a> `_small_vacuous`: the rows `obligation_lb_Blin2010Exclusive_ring_exclusive_perpetual_0`/`_1`,</span>
+<span id="L22"><a href="#L22">  22</a> recorded there as proved **vacuously**, in a library model, not over the generated model);</span>
+<span id="L23"><a href="#L23">  23</a> `Theorems/RingExclusiveMultiple10.lean` builds on its model.  Reachable (root import).</span>
+<span id="L24"><a href="#L24">  24</a> </span>
+<span id="L25"><a href="#L25">  25</a> This file formalises the two lower bounds of `proof/ring-exclusive-multiple-3.md` (the report</span>
+<span id="L26"><a href="#L26">  26</a> &quot;Exclusive perpetual exploration of rings whose size is a multiple of 3&quot;), in the model of</span>
+<span id="L27"><a href="#L27">  27</a> Blin, Milani, Potop-Butucaru and Tixeuil [BMPT10] and of the survey&#x27;s variant</span>
+<span id="L28"><a href="#L28">  28</a> `oblivious-exploration / ring-exclusive-perpetual`.</span>
+<span id="L29"><a href="#L29">  29</a> </span>
+<span id="L30"><a href="#L30">  30</a> &gt; **Lemma A** (evenly spaced; [Ilc19, Lemma 1], adapted to &quot;every robot visits every node&quot;).</span>
+<span id="L31"><a href="#L31">  31</a> &gt; If `k ∣ n` and `k &lt; n`, then `k` robots fail.</span>
+<span id="L32"><a href="#L32">  32</a> &gt;</span>
+<span id="L33"><a href="#L33">  33</a> &gt; **Lemma B** (even `k`; stated by [Ilc19] from [BMPT10]). If `k` is even and `k &lt; n`, then `k`</span>
+<span id="L34"><a href="#L34">  34</a> &gt; robots fail.</span>
+<span id="L35"><a href="#L35">  35</a> </span>
+<span id="L36"><a href="#L36">  36</a> Both lower bounds hold already under FSYNC, hence also under SSYNC and ASYNC: the adversary</span>
+<span id="L37"><a href="#L37">  37</a> plays FSYNC in both proofs, and an FSYNC execution is a special ASYNC execution.</span>
+<span id="L38"><a href="#L38">  38</a> </span>
+<span id="L39"><a href="#L39">  39</a> ## The model</span>
+<span id="L40"><a href="#L40">  40</a> </span>
+<span id="L41"><a href="#L41">  41</a> * **Ring.** An anonymous, unoriented ring of `n` nodes, written `ZMod n`. The two neighbours of a</span>
+<span id="L42"><a href="#L42">  42</a>   node are its clockwise and its counterclockwise neighbour; the ring has no orientation that the</span>
+<span id="L43"><a href="#L43">  43</a>   robots share, and the *reflection* `σ_a x = a - x` is the symmetry of the ring used below.</span>
+<span id="L44"><a href="#L44">  44</a> * **Robots.** `k` anonymous, oblivious robots, numbered in clockwise order.</span>
+<span id="L45"><a href="#L45">  45</a> * **Visibility.** Full visibility: a robot sees the whole ring. Its *view* is the ring seen from</span>
+<span id="L46"><a href="#L46">  46</a>   its node, that is the two readings of the gaps (the numbers of empty nodes between consecutive</span>
+<span id="L47"><a href="#L47">  47</a>   robots) in the two directions, given as an unordered pair. The two readings of a robot `i` are</span>
+<span id="L48"><a href="#L48">  48</a>   `readF c i` (clockwise) and `readB c i` (counterclockwise); they are equal exactly when the</span>
+<span id="L49"><a href="#L49">  49</a>   view is symmetric, that is when the robot cannot tell its two sides apart.</span>
+<span id="L50"><a href="#L50">  50</a> * **Algorithm.** An algorithm maps a view to *stay*, or to *move towards the first side*, or to</span>
+<span id="L51"><a href="#L51">  51</a>   *move towards the second side*. Since the view is an unordered pair of readings, the decision</span>
+<span id="L52"><a href="#L52">  52</a>   must not depend on the order in which the two readings are presented; this is the field</span>
+<span id="L53"><a href="#L53">  53</a>   `Algo.consistent`. The direction of a move is then determined by the *content* of the view,</span>
+<span id="L54"><a href="#L54">  54</a>   except when the view is symmetric: there the scheduler chooses the direction, as in</span>
+<span id="L55"><a href="#L55">  55</a>   [Flocchini2013Ring] and [BMPT10].</span>
+<span id="L56"><a href="#L56">  56</a> * **Scheduler.** FSYNC: in every round every robot looks, computes and moves. The scheduler</span>
+<span id="L57"><a href="#L57">  57</a>   chooses, for every robot with a symmetric view, the direction of its move.</span>
+<span id="L58"><a href="#L58">  58</a> * **Exclusive.** No two robots are ever on one node, and no two robots ever cross one edge in</span>
+<span id="L59"><a href="#L59">  59</a>   opposite directions.</span>
+<span id="L60"><a href="#L60">  60</a> * **Exclusive perpetual exploration.** Every robot visits every node infinitely often, and the</span>
+<span id="L61"><a href="#L61">  61</a>   execution is exclusive.</span>
+<span id="L62"><a href="#L62">  62</a> </span>
+<span id="L63"><a href="#L63">  63</a> The *configuration* records the node of every robot and, separately, the gaps between</span>
+<span id="L64"><a href="#L64">  64</a> consecutive robots. The two agree as long as no two robots have exchanged places across an edge</span>
+<span id="L65"><a href="#L65">  65</a> (which is a violation of exclusivity); keeping them apart is what lets the view be read off a</span>
+<span id="L66"><a href="#L66">  66</a> configuration in which two robots have met.</span>
+<span id="L67"><a href="#L67">  67</a> </span>
+<span id="L68"><a href="#L68">  68</a> ## The proof, in outline</span>
+<span id="L69"><a href="#L69">  69</a> </span>
+<span id="L70"><a href="#L70">  70</a> * **Lemma A.** From the evenly spaced start all the views are equal and symmetric, so all the</span>
+<span id="L71"><a href="#L71">  71</a>   robots make the same decision and the scheduler chooses their direction. The adversary sends</span>
+<span id="L72"><a href="#L72">  72</a>   all the robots clockwise in the even rounds and counterclockwise in the odd rounds: the</span>
+<span id="L73"><a href="#L73">  73</a>   configuration stays evenly spaced (the gaps are `m - 1 ≥ 1`, so no two robots ever meet and no</span>
+<span id="L74"><a href="#L74">  74</a>   two ever cross an edge), and every robot visits only the two nodes it oscillates between.</span>
+<span id="L75"><a href="#L75">  75</a>   Since `n ≥ 3`, one of them never visits some node.</span>
+<span id="L76"><a href="#L76">  76</a> * **Lemma B.** From a symmetric start, the two robots that are mirror images of each other have</span>
+<span id="L77"><a href="#L77">  77</a>   mirror images of each other&#x27;s views, hence the same decision, hence mirror images of each</span>
+<span id="L78"><a href="#L78">  78</a>   other&#x27;s moves: the scheduler sends them in opposite directions when their view is symmetric,</span>
+<span id="L79"><a href="#L79">  79</a>   and the content-determined directions are opposite when it is not. The adversary therefore</span>
+<span id="L80"><a href="#L80">  80</a>   keeps the configuration symmetric. A robot that reaches a node of the axis reaches it together</span>
+<span id="L81"><a href="#L81">  81</a>   with its mirror image, which is a collision; a robot that crosses an edge of the axis crosses</span>
+<span id="L82"><a href="#L82">  82</a>   it together with its mirror image, which is forbidden. So in an exclusive execution no robot</span>
+<span id="L83"><a href="#L83">  83</a>   ever leaves the half of the ring it started in, and some node is never visited.</span>
+<span id="L84"><a href="#L84">  84</a> </span>
+<span id="L85"><a href="#L85">  85</a> ## What is formalised, and what is not</span>
+<span id="L86"><a href="#L86">  86</a> </span>
+<span id="L87"><a href="#L87">  87</a> * **Lemma A** is proved in full: `no_perpetual_exploration_evenlySpaced`.</span>
+<span id="L88"><a href="#L88">  88</a> * **Lemma B** is proved for a symmetric configuration whose axis meets a node of the ring (the</span>
+<span id="L89"><a href="#L89">  89</a>   case of an odd number of nodes, and of an even number of nodes whose axis passes through two</span>
+<span id="L90"><a href="#L90">  90</a>   nodes): `no_perpetual_exploration_symmetric`. The second case of the report, in which the axis</span>
+<span id="L91"><a href="#L91">  91</a>   of an even ring crosses two *edges* and the argument is that a robot that crosses such an edge</span>
+<span id="L92"><a href="#L92">  92</a>   swaps with its mirror image, is **not** formalised here: it needs a description of the two</span>
+<span id="L93"><a href="#L93">  93</a>   halves of the ring, which the configuration of this file does not carry.</span>
+<span id="L94"><a href="#L94">  94</a> * The *construction* of the symmetric starting configuration (the report places the `k` robots in</span>
+<span id="L95"><a href="#L95">  95</a>   `k/2` mirror pairs avoiding the axis) is not formalised either: the theorems below are stated</span>
+<span id="L96"><a href="#L96">  96</a>   for every configuration that is symmetric in the two senses `Symmetric` and `Palindromic`, so</span>
+<span id="L97"><a href="#L97">  97</a>   they apply to the configuration the report constructs.</span>
+<span id="L98"><a href="#L98">  98</a> * The exclusivity of the adversary&#x27;s executions is not proved (the &quot;no two robots cross one</span>
+<span id="L99"><a href="#L99">  99</a>   edge&quot; part); the theorems show that the executions do not explore the ring perpetually, which</span>
+<span id="L100"><a href="#L100"> 100</a>   is what the lower bounds need, and the sanity lemma `run_evenlySpaced_distinct` shows that the</span>
+<span id="L101"><a href="#L101"> 101</a>   robots of the execution of Lemma A never meet.</span>
+<span id="L102"><a href="#L102"> 102</a> </span>
+<span id="L103"><a href="#L103"> 103</a> ## Correspondence</span>
+<span id="L104"><a href="#L104"> 104</a> </span>
+<span id="L105"><a href="#L105"> 105</a> | proof by hand (`proof/ring-exclusive-multiple-3.md`) | Lean declaration | status |</span>
+<span id="L106"><a href="#L106"> 106</a> | --- | --- | --- |</span>
+<span id="L107"><a href="#L107"> 107</a> | §1 the model: the ring, the robots, the view, the algorithm, the scheduler | `Config`, `readF`, `readB`, `Algo`, `dirOf`, `disp`, `step`, `Execution` | defined |</span>
+<span id="L108"><a href="#L108"> 108</a> | Lemma A: the evenly spaced configuration | `evenlySpaced` | defined |</span>
+<span id="L109"><a href="#L109"> 109</a> | Lemma A: &quot;all the robots have the same symmetric view&quot; | `readF_evenlySpaced`, `readB_evenlySpaced`, `symmetricView_evenlySpaced` | proved |</span>
+<span id="L110"><a href="#L110"> 110</a> | Lemma A: &quot;if it says &#x27;move&#x27;, the FSYNC scheduler moves all robots clockwise in odd rounds and counterclockwise in even rounds&quot; | `evenSched`, `evenDisp`, `evenShift` | defined (remark: the code moves clockwise when `t % 2 = 0`, i.e. in the even rounds of a run numbered from `0`, and counterclockwise in the odd ones; the report does not say whether its rounds start at `0` or `1`, and the argument does not depend on which parity goes clockwise: every robot alternates between two nodes either way) |</span>
+<span id="L111"><a href="#L111"> 111</a> | Lemma A: &quot;the configuration stays evenly spaced&quot; | `run_move` | proved |</span>
+<span id="L112"><a href="#L112"> 112</a> | Lemma A: &quot;if the algorithm says &#x27;stay&#x27;, nothing ever moves&quot; | `run_stay` | proved |</span>
+<span id="L113"><a href="#L113"> 113</a> | Lemma A: &quot;each robot visits only 2 nodes&quot; | `run_move`, `no_perpetual_exploration_evenlySpaced` | proved |</span>
+<span id="L114"><a href="#L114"> 114</a> | Lemma A (sanity): the robots never meet | `evenlySpaced_nodes_ne`, `run_evenlySpaced_distinct` | proved |</span>
+<span id="L115"><a href="#L115"> 115</a> | Lemma A: the conclusion | `no_perpetual_exploration_evenlySpaced` | proved |</span>
+<span id="L116"><a href="#L116"> 116</a> | Lemma B: the start (mirror pairs, no robot on the axis) | `Symmetric`, `Palindromic` | defined (hypotheses of the theorem) |</span>
+<span id="L117"><a href="#L117"> 117</a> | Lemma B: &quot;twins `x` and `σ(x)` have mirrored views&quot; | `palindromic_zmod`, `readF_twin`, `readF_twin&#x27;` | proved |</span>
+<span id="L118"><a href="#L118"> 118</a> | Lemma B: &quot;the scheduler picks mirrored directions&quot; | `symmSched`, `symmSched_twin`, `disp_asym`, `disp_twin` | `symmSched` defined; `symmSched_twin`, `disp_asym`, `disp_twin` proved |</span>
+<span id="L119"><a href="#L119"> 119</a> | Lemma B: &quot;the scheduler keeps the configuration `σ`-symmetric&quot; | `step_symmetric`, `run_symmetric` | proved |</span>
+<span id="L120"><a href="#L120"> 120</a> | Lemma B: &quot;a robot that enters `w` does so together with its twin, which is a collision&quot; | `no_perpetual_exploration_symmetric` | proved |</span>
+<span id="L121"><a href="#L121"> 121</a> | Lemma B: &quot;a robot that crosses `e_i` swaps with its twin&quot; | — | not formalised |</span>
+<span id="L122"><a href="#L122"> 122</a> | Lemma B: the conclusion | `no_perpetual_exploration_symmetric` | proved (axis meeting a node) |</span>
+<span id="L123"><a href="#L123"> 123</a> -/</span>
+<span id="L124"><a href="#L124"> 124</a> </span>
+<span id="L125"><a href="#L125"> 125</a> namespace MobilityMatters.Theorems.RingExclusiveLowerBounds</span>
+<span id="L126"><a href="#L126"> 126</a> </span>
+<span id="L127"><a href="#L127"> 127</a> open Finset</span>
+<span id="L128"><a href="#L128"> 128</a> </span>
+<span id="L129"><a href="#L129"> 129</a> variable {n k : ℕ}</span>
+<span id="L130"><a href="#L130"> 130</a> </span>
+<span id="L131"><a href="#L131"> 131</a> /-! ## The ring -/</span>
+<span id="L132"><a href="#L132"> 132</a> </span>
+<span id="L133"><a href="#L133"> 133</a> /-- The reflection of the ring about the axis `a`: it sends the node `x` to `a - x`. The axis of</span>
+<span id="L134"><a href="#L134"> 134</a> `σ_a` is the set of points fixed by it: for odd `n` it contains one node, for even `n` it</span>
+<span id="L135"><a href="#L135"> 135</a> contains two nodes or crosses two edges. -/</span>
+<span id="L136"><a href="#L136"> 136</a> def refl (a x : ZMod n) : ZMod n := a - x</span>
+<span id="L137"><a href="#L137"> 137</a> </span>
+<span id="L138"><a href="#L138"> 138</a> /-! ## The index of a robot -/</span>
+<span id="L139"><a href="#L139"> 139</a> </span>
+<span id="L140"><a href="#L140"> 140</a> /-- The robots are numbered `0, …, k-1` in clockwise order; `finZMod` identifies the number of a</span>
+<span id="L141"><a href="#L141"> 141</a> robot with its residue modulo `k`, which is what makes the cyclic arithmetic (the successor, the</span>
+<span id="L142"><a href="#L142"> 142</a> mirror image) easy. -/</span>
+<span id="L143"><a href="#L143"> 143</a> def finZMod (k : ℕ) (hk : 0 &lt; k) : Fin k ≃ ZMod k := by</span>
+<span id="L144"><a href="#L144"> 144</a>   letI : NeZero k := NeZero.of_pos hk</span>
+<span id="L145"><a href="#L145"> 145</a>   exact</span>
+<span id="L146"><a href="#L146"> 146</a>     { toFun := fun v =&gt; ((v.val : ℕ) : ZMod k)</span>
+<span id="L147"><a href="#L147"> 147</a>       invFun := fun z =&gt; ⟨z.val, ZMod.val_lt z⟩</span>
+<span id="L148"><a href="#L148"> 148</a>       left_inv := by</span>
+<span id="L149"><a href="#L149"> 149</a>         intro v</span>
+<span id="L150"><a href="#L150"> 150</a>         apply Fin.ext</span>
+<span id="L151"><a href="#L151"> 151</a>         simp [ZMod.val_natCast, Nat.mod_eq_of_lt v.isLt]</span>
+<span id="L152"><a href="#L152"> 152</a>       right_inv := by</span>
+<span id="L153"><a href="#L153"> 153</a>         intro z</span>
+<span id="L154"><a href="#L154"> 154</a>         apply ZMod.val_injective k</span>
+<span id="L155"><a href="#L155"> 155</a>         simp [ZMod.val_natCast, Nat.mod_eq_of_lt (ZMod.val_lt z)] }</span>
+<span id="L156"><a href="#L156"> 156</a> </span>
+<span id="L157"><a href="#L157"> 157</a> /-- The index of a robot, as a residue modulo `k`. -/</span>
+<span id="L158"><a href="#L158"> 158</a> def zidx {k : ℕ} (hk : 0 &lt; k) (i : Fin k) : ZMod k := (finZMod k hk) i</span>
+<span id="L159"><a href="#L159"> 159</a> </span>
+<span id="L160"><a href="#L160"> 160</a> /-- The robot with a given index. -/</span>
+<span id="L161"><a href="#L161"> 161</a> def ofzidx {k : ℕ} (hk : 0 &lt; k) (z : ZMod k) : Fin k := (finZMod k hk).symm z</span>
+<span id="L162"><a href="#L162"> 162</a> </span>
+<span id="L163"><a href="#L163"> 163</a> @[simp] theorem zidx_ofzidx {k : ℕ} (hk : 0 &lt; k) (z : ZMod k) : zidx hk (ofzidx hk z) = z := by</span>
+<span id="L164"><a href="#L164"> 164</a>   simp [zidx, ofzidx, Equiv.apply_symm_apply]</span>
+<span id="L165"><a href="#L165"> 165</a> </span>
+<span id="L166"><a href="#L166"> 166</a> @[simp] theorem ofzidx_zidx {k : ℕ} (hk : 0 &lt; k) (i : Fin k) : ofzidx hk (zidx hk i) = i := by</span>
+<span id="L167"><a href="#L167"> 167</a>   simp [zidx, ofzidx, Equiv.symm_apply_apply]</span>
+<span id="L168"><a href="#L168"> 168</a> </span>
+<span id="L169"><a href="#L169"> 169</a> /-- The clockwise successor of a robot: robot `i+1` is the next robot clockwise. -/</span>
+<span id="L170"><a href="#L170"> 170</a> def csucc {k : ℕ} (hk : 0 &lt; k) (i : Fin k) : Fin k := ofzidx hk (zidx hk i + 1)</span>
+<span id="L171"><a href="#L171"> 171</a> </span>
+<span id="L172"><a href="#L172"> 172</a> /-- The robot just before `i` clockwise. -/</span>
+<span id="L173"><a href="#L173"> 173</a> def cprev {k : ℕ} (hk : 0 &lt; k) (i : Fin k) : Fin k := ofzidx hk (zidx hk i - 1)</span>
+<span id="L174"><a href="#L174"> 174</a> </span>
+<span id="L175"><a href="#L175"> 175</a> /-- The mirror image of a robot in a symmetric configuration: the robots are numbered clockwise</span>
+<span id="L176"><a href="#L176"> 176</a> and a reflection reverses that order, so the mirror image of robot `i` is robot `k-1-i`. -/</span>
+<span id="L177"><a href="#L177"> 177</a> def twin {k : ℕ} (hk : 0 &lt; k) (i : Fin k) : Fin k := ⟨k - 1 - i.val, by omega⟩</span>
+<span id="L178"><a href="#L178"> 178</a> </span>
+<span id="L179"><a href="#L179"> 179</a> /-- The index of a robot is its number modulo `k`. -/</span>
+<span id="L180"><a href="#L180"> 180</a> theorem zidx_eq {k : ℕ} (hk : 0 &lt; k) (i : Fin k) : zidx hk i = ((i.val : ℕ) : ZMod k) := rfl</span>
+<span id="L181"><a href="#L181"> 181</a> </span>
+<span id="L182"><a href="#L182"> 182</a> @[simp] theorem zidx_csucc {k : ℕ} (hk : 0 &lt; k) (i : Fin k) :</span>
+<span id="L183"><a href="#L183"> 183</a>     zidx hk (csucc hk i) = zidx hk i + 1 := by</span>
+<span id="L184"><a href="#L184"> 184</a>   simp only [csucc, zidx_ofzidx]</span>
+<span id="L185"><a href="#L185"> 185</a> </span>
+<span id="L186"><a href="#L186"> 186</a> @[simp] theorem zidx_cprev {k : ℕ} (hk : 0 &lt; k) (i : Fin k) :</span>
+<span id="L187"><a href="#L187"> 187</a>     zidx hk (cprev hk i) = zidx hk i - 1 := by</span>
+<span id="L188"><a href="#L188"> 188</a>   simp only [cprev, zidx_ofzidx]</span>
+<span id="L189"><a href="#L189"> 189</a> </span>
+<span id="L190"><a href="#L190"> 190</a> @[simp] theorem zidx_twin {k : ℕ} (hk : 0 &lt; k) (i : Fin k) :</span>
+<span id="L191"><a href="#L191"> 191</a>     zidx hk (twin hk i) = -1 - zidx hk i := by</span>
+<span id="L192"><a href="#L192"> 192</a>   have hk1 : ((k - 1 : ℕ) : ZMod k) = -1 := by</span>
+<span id="L193"><a href="#L193"> 193</a>     have h2 : (k - 1 : ℕ) = (k : ℕ) - 1 := by omega</span>
+<span id="L194"><a href="#L194"> 194</a>     rw [h2, Nat.cast_sub (by omega), ZMod.natCast_self k]</span>
+<span id="L195"><a href="#L195"> 195</a>     ring</span>
+<span id="L196"><a href="#L196"> 196</a>   have h1 : ((k - 1 - i.val : ℕ) : ZMod k) = -1 - (i.val : ZMod k) := by</span>
+<span id="L197"><a href="#L197"> 197</a>     have h2 : (k - 1 - i.val : ℕ) = (k - 1) - i.val := by omega</span>
+<span id="L198"><a href="#L198"> 198</a>     rw [h2, Nat.cast_sub (by omega), hk1]</span>
+<span id="L199"><a href="#L199"> 199</a>   have h2 : zidx hk (twin hk i) = ((k - 1 - i.val : ℕ) : ZMod k) := by</span>
+<span id="L200"><a href="#L200"> 200</a>     rw [zidx_eq]</span>
+<span id="L201"><a href="#L201"> 201</a>     rfl</span>
+<span id="L202"><a href="#L202"> 202</a>   rw [h2, h1, zidx_eq]</span>
+<span id="L203"><a href="#L203"> 203</a> </span>
+<span id="L204"><a href="#L204"> 204</a> /-- The mirror image of a robot is a different robot, when the number of robots is even. -/</span>
+<span id="L205"><a href="#L205"> 205</a> theorem twin_ne_self {k : ℕ} (hk : 0 &lt; k) (he : Even k) (i : Fin k) : twin hk i ≠ i := by</span>
+<span id="L206"><a href="#L206"> 206</a>   intro h</span>
+<span id="L207"><a href="#L207"> 207</a>   have h1 : i.val = k - 1 - i.val := by</span>
+<span id="L208"><a href="#L208"> 208</a>     have h2 := congrArg Fin.val h</span>
+<span id="L209"><a href="#L209"> 209</a>     simpa [twin] using h2.symm</span>
+<span id="L210"><a href="#L210"> 210</a>   obtain ⟨r, hr⟩ := he</span>
+<span id="L211"><a href="#L211"> 211</a>   omega</span>
+<span id="L212"><a href="#L212"> 212</a> </span>
+<span id="L213"><a href="#L213"> 213</a> theorem csucc_injective {k : ℕ} (hk : 0 &lt; k) : Function.Injective (csucc hk) := by</span>
+<span id="L214"><a href="#L214"> 214</a>   intro i j h</span>
+<span id="L215"><a href="#L215"> 215</a>   have h&#x27; : zidx hk (csucc hk i) = zidx hk (csucc hk j) := congrArg (zidx hk) h</span>
+<span id="L216"><a href="#L216"> 216</a>   simp only [zidx_csucc] at h&#x27;</span>
+<span id="L217"><a href="#L217"> 217</a>   have h&#x27;&#x27; : zidx hk i = zidx hk j := by linear_combination h&#x27;</span>
+<span id="L218"><a href="#L218"> 218</a>   rw [← ofzidx_zidx hk i, ← ofzidx_zidx hk j, h&#x27;&#x27;]</span>
+<span id="L219"><a href="#L219"> 219</a> </span>
+<span id="L220"><a href="#L220"> 220</a> theorem csucc_cprev {k : ℕ} (hk : 0 &lt; k) (i : Fin k) : csucc hk (cprev hk i) = i := by</span>
+<span id="L221"><a href="#L221"> 221</a>   have h2 : zidx hk (csucc hk (cprev hk i)) = zidx hk i := by simp [csucc]</span>
+<span id="L222"><a href="#L222"> 222</a>   calc csucc hk (cprev hk i) = ofzidx hk (zidx hk (csucc hk (cprev hk i))) :=</span>
+<span id="L223"><a href="#L223"> 223</a>       (ofzidx_zidx hk _).symm</span>
+<span id="L224"><a href="#L224"> 224</a>     _ = ofzidx hk (zidx hk i) := by rw [h2]</span>
+<span id="L225"><a href="#L225"> 225</a>     _ = i := ofzidx_zidx hk i</span>
+<span id="L226"><a href="#L226"> 226</a> </span>
+<span id="L227"><a href="#L227"> 227</a> theorem csucc_surjective {k : ℕ} (hk : 0 &lt; k) : Function.Surjective (csucc hk) := by</span>
+<span id="L228"><a href="#L228"> 228</a>   intro i</span>
+<span id="L229"><a href="#L229"> 229</a>   exact ⟨cprev hk i, csucc_cprev hk i⟩</span>
+<span id="L230"><a href="#L230"> 230</a> </span>
+<span id="L231"><a href="#L231"> 231</a> /-! ## Configurations -/</span>
+<span id="L232"><a href="#L232"> 232</a> </span>
+<span id="L233"><a href="#L233"> 233</a> -- atlas: mobile-agents-on-graphs/topology/ring</span>
+<span id="L234"><a href="#L234"> 234</a> -- atlas: mobile-agents-on-graphs/ids/anonymous</span>
+<span id="L235"><a href="#L235"> 235</a> -- atlas: mobile-agents-on-graphs/direction/undirected</span>
+<span id="L236"><a href="#L236"> 236</a> -- atlas: mobile-agents-on-graphs/dynamics/static</span>
+<span id="L237"><a href="#L237"> 237</a> -- atlas: mobile-agents-on-graphs/communication/global</span>
+<span id="L238"><a href="#L238"> 238</a> /-- **A configuration of `k` anonymous robots on a ring of `n` nodes.** The robots are numbered in</span>
+<span id="L239"><a href="#L239"> 239</a> clockwise order. `nodes i` is the node of robot `i`; `gaps i` is the number of empty nodes</span>
+<span id="L240"><a href="#L240"> 240</a> between robot `i` and robot `i+1` (cyclically), which is what the robots see; `hsum` says that</span>
+<span id="L241"><a href="#L241"> 241</a> the robots and the gaps fill the ring.</span>
+<span id="L242"><a href="#L242"> 242</a> </span>
+<span id="L243"><a href="#L243"> 243</a> The two fields agree whenever the robots have never exchanged places across an edge. Keeping</span>
+<span id="L244"><a href="#L244"> 244</a> them apart is what allows the view of a robot to be read off a configuration in which two robots</span>
+<span id="L245"><a href="#L245"> 245</a> have met: at that point the cyclic order of the robots is no longer the one of the nodes. -/</span>
+<span id="L246"><a href="#L246"> 246</a> structure Config (n k : ℕ) where</span>
+<span id="L247"><a href="#L247"> 247</a>   /-- the node of every robot -/</span>
+<span id="L248"><a href="#L248"> 248</a>   nodes : Fin k → ZMod n</span>
+<span id="L249"><a href="#L249"> 249</a>   /-- the number of empty nodes between robot `i` and robot `i+1`, clockwise -/</span>
+<span id="L250"><a href="#L250"> 250</a>   gaps : Fin k → ℤ</span>
+<span id="L251"><a href="#L251"> 251</a>   /-- the robots and the gaps fill the ring -/</span>
+<span id="L252"><a href="#L252"> 252</a>   hsum : (∑ i : Fin k, (gaps i + 1)) = (n : ℤ)</span>
+<span id="L253"><a href="#L253"> 253</a> </span>
+<span id="L254"><a href="#L254"> 254</a> /-- The robots of the configuration are on distinct nodes. -/</span>
+<span id="L255"><a href="#L255"> 255</a> def NodesDistinct {n k : ℕ} (c : Config n k) : Prop := Function.Injective c.nodes</span>
+<span id="L256"><a href="#L256"> 256</a> </span>
+<span id="L257"><a href="#L257"> 257</a> /-- The first robot. -/</span>
+<span id="L258"><a href="#L258"> 258</a> def robot0 {k : ℕ} (hk : 0 &lt; k) : Fin k := ⟨0, hk⟩</span>
+<span id="L259"><a href="#L259"> 259</a> </span>
+<span id="L260"><a href="#L260"> 260</a> /-! ## The view of a robot -/</span>
+<span id="L261"><a href="#L261"> 261</a> </span>
+<span id="L262"><a href="#L262"> 262</a> /-- The gaps read by robot `i` in the clockwise direction: the gap after robot `i`, then the gap</span>
+<span id="L263"><a href="#L263"> 263</a> after its clockwise successor, and so on, `k` times. -/</span>
+<span id="L264"><a href="#L264"> 264</a> def readF {n k : ℕ} (hk : 0 &lt; k) (c : Config n k) (i : Fin k) : Fin k → ℤ :=</span>
+<span id="L265"><a href="#L265"> 265</a>   fun j =&gt; c.gaps (ofzidx hk (zidx hk i + zidx hk j))</span>
+<span id="L266"><a href="#L266"> 266</a> </span>
+<span id="L267"><a href="#L267"> 267</a> /-- The robot that comes just before `j` in the clockwise order. -/</span>
+<span id="L268"><a href="#L268"> 268</a> def prevFin {k : ℕ} (j : Fin k) : Fin k := ⟨k - 1 - j.val, by omega⟩</span>
+<span id="L269"><a href="#L269"> 269</a> </span>
+<span id="L270"><a href="#L270"> 270</a> /-- The reversal of a reading. -/</span>
+<span id="L271"><a href="#L271"> 271</a> def rev {k : ℕ} (f : Fin k → ℤ) : Fin k → ℤ := fun j =&gt; f (prevFin j)</span>
+<span id="L272"><a href="#L272"> 272</a> </span>
+<span id="L273"><a href="#L273"> 273</a> /-- The gaps read by robot `i` in the counterclockwise direction: the reversal of `readF`. -/</span>
+<span id="L274"><a href="#L274"> 274</a> def readB {n k : ℕ} (hk : 0 &lt; k) (c : Config n k) (i : Fin k) : Fin k → ℤ :=</span>
+<span id="L275"><a href="#L275"> 275</a>   rev (readF hk c i)</span>
+<span id="L276"><a href="#L276"> 276</a> </span>
+<span id="L277"><a href="#L277"> 277</a> /-- The view of robot `i` is symmetric: the two readings are equal, so the robot cannot tell its</span>
+<span id="L278"><a href="#L278"> 278</a> two sides apart. -/</span>
+<span id="L279"><a href="#L279"> 279</a> def SymmetricView {n k : ℕ} (hk : 0 &lt; k) (c : Config n k) (i : Fin k) : Prop :=</span>
+<span id="L280"><a href="#L280"> 280</a>   readF hk c i = readB hk c i</span>
+<span id="L281"><a href="#L281"> 281</a> </span>
+<span id="L282"><a href="#L282"> 282</a> /-! ## Algorithms -/</span>
+<span id="L283"><a href="#L283"> 283</a> </span>
+<span id="L284"><a href="#L284"> 284</a> /-- What a robot does after looking: it stays, or it moves towards the first of the two sides of</span>
+<span id="L285"><a href="#L285"> 285</a> its view, or towards the second. -/</span>
+<span id="L286"><a href="#L286"> 286</a> inductive Act where</span>
+<span id="L287"><a href="#L287"> 287</a>   /-- stay put -/</span>
+<span id="L288"><a href="#L288"> 288</a>   | stay</span>
+<span id="L289"><a href="#L289"> 289</a>   /-- move towards the first side of the view -/</span>
+<span id="L290"><a href="#L290"> 290</a>   | first</span>
+<span id="L291"><a href="#L291"> 291</a>   /-- move towards the second side of the view -/</span>
+<span id="L292"><a href="#L292"> 292</a>   | second</span>
+<span id="L293"><a href="#L293"> 293</a>   deriving DecidableEq, BEq</span>
+<span id="L294"><a href="#L294"> 294</a> </span>
+<span id="L295"><a href="#L295"> 295</a> namespace Act</span>
+<span id="L296"><a href="#L296"> 296</a> </span>
+<span id="L297"><a href="#L297"> 297</a> /-- Exchanging the two sides of a view. -/</span>
+<span id="L298"><a href="#L298"> 298</a> def swap : Act → Act</span>
+<span id="L299"><a href="#L299"> 299</a>   | .stay =&gt; .stay</span>
+<span id="L300"><a href="#L300"> 300</a>   | .first =&gt; .second</span>
+<span id="L301"><a href="#L301"> 301</a>   | .second =&gt; .first</span>
+<span id="L302"><a href="#L302"> 302</a> </span>
+<span id="L303"><a href="#L303"> 303</a> @[simp] theorem swap_swap (a : Act) : a.swap.swap = a := by cases a &lt;;&gt; rfl</span>
+<span id="L304"><a href="#L304"> 304</a> </span>
+<span id="L305"><a href="#L305"> 305</a> @[simp] theorem swap_stay : Act.stay.swap = Act.stay := rfl</span>
+<span id="L306"><a href="#L306"> 306</a> </span>
+<span id="L307"><a href="#L307"> 307</a> @[simp] theorem swap_first : Act.first.swap = Act.second := rfl</span>
+<span id="L308"><a href="#L308"> 308</a> </span>
+<span id="L309"><a href="#L309"> 309</a> @[simp] theorem swap_second : Act.second.swap = Act.first := rfl</span>
+<span id="L310"><a href="#L310"> 310</a> </span>
+<span id="L311"><a href="#L311"> 311</a> end Act</span>
+<span id="L312"><a href="#L312"> 312</a> </span>
+<span id="L313"><a href="#L313"> 313</a> -- atlas: mobile-agents-on-graphs/algorithm/deterministic</span>
+<span id="L314"><a href="#L314"> 314</a> /-- **An algorithm for oblivious robots on a ring.** It is given the two readings of its view, in</span>
+<span id="L315"><a href="#L315"> 315</a> some order, and decides to stay, or to move towards the first of the two sides of the view, or</span>
+<span id="L316"><a href="#L316"> 316</a> towards the second.</span>
+<span id="L317"><a href="#L317"> 317</a> </span>
+<span id="L318"><a href="#L318"> 318</a> The field `consistent` says that the decision does not depend on the order in which the two</span>
+<span id="L319"><a href="#L319"> 319</a> readings are presented: this is what makes the decision a function of the *view*, which is an</span>
+<span id="L320"><a href="#L320"> 320</a> unordered pair of readings, and what makes the direction of a move a property of the</span>
+<span id="L321"><a href="#L321"> 321</a> configuration rather than of the frame of the robot. -/</span>
+<span id="L322"><a href="#L322"> 322</a> structure Algo (k : ℕ) where</span>
+<span id="L323"><a href="#L323"> 323</a>   /-- the decision on a view, given as the two readings of it -/</span>
+<span id="L324"><a href="#L324"> 324</a>   decide : (Fin k → ℤ) → (Fin k → ℤ) → Act</span>
+<span id="L325"><a href="#L325"> 325</a>   /-- the decision does not depend on the order of the two readings -/</span>
+<span id="L326"><a href="#L326"> 326</a>   consistent : ∀ v w, v ≠ w → decide w v = (decide v w).swap</span>
+<span id="L327"><a href="#L327"> 327</a> </span>
+<span id="L328"><a href="#L328"> 328</a> /-- The direction of the move of a robot: `true` is clockwise. The direction is determined by the</span>
+<span id="L329"><a href="#L329"> 329</a> content of the view, unless the view is symmetric, in which case the scheduler chooses it. -/</span>
+<span id="L330"><a href="#L330"> 330</a> def dirOf {k : ℕ} (act : Act) (v w : Fin k → ℤ) (sched : Bool) : Bool :=</span>
+<span id="L331"><a href="#L331"> 331</a>   if v = w then sched else act == .first</span>
+<span id="L332"><a href="#L332"> 332</a> </span>
+<span id="L333"><a href="#L333"> 333</a> /-! ## One round -/</span>
+<span id="L334"><a href="#L334"> 334</a> </span>
+<span id="L335"><a href="#L335"> 335</a> /-- The displacement of robot `i` in one round: `0` if it stays, `+1` if it moves clockwise, `-1`</span>
+<span id="L336"><a href="#L336"> 336</a> if it moves counterclockwise. -/</span>
+<span id="L337"><a href="#L337"> 337</a> def disp {n k : ℕ} (hk : 0 &lt; k) (A : Algo k) (c : Config n k) (sched : Fin k → Bool)</span>
+<span id="L338"><a href="#L338"> 338</a>     (i : Fin k) : ℤ :=</span>
+<span id="L339"><a href="#L339"> 339</a>   match A.decide (readF hk c i) (readB hk c i) with</span>
+<span id="L340"><a href="#L340"> 340</a>   | .stay =&gt; 0</span>
+<span id="L341"><a href="#L341"> 341</a>   | act =&gt; if dirOf act (readF hk c i) (readB hk c i) (sched i) then 1 else -1</span>
+<span id="L342"><a href="#L342"> 342</a> </span>
+<span id="L343"><a href="#L343"> 343</a> /-- Summing over the cyclic successors is the same as summing over the robots. -/</span>
+<span id="L344"><a href="#L344"> 344</a> theorem sum_csucc {k : ℕ} (hk : 0 &lt; k) (f : Fin k → ℤ) :</span>
+<span id="L345"><a href="#L345"> 345</a>     (∑ j : Fin k, f (csucc hk j)) = ∑ i : Fin k, f i := by</span>
+<span id="L346"><a href="#L346"> 346</a>   classical</span>
+<span id="L347"><a href="#L347"> 347</a>   rw [Finset.sum_bij (s := (Finset.univ : Finset (Fin k))) (t := (Finset.univ : Finset (Fin k)))</span>
+<span id="L348"><a href="#L348"> 348</a>     (f := fun j =&gt; f (csucc hk j)) (g := fun i =&gt; f i)</span>
+<span id="L349"><a href="#L349"> 349</a>     (fun a _ =&gt; csucc hk a) (fun _ _ =&gt; Finset.mem_univ _)</span>
+<span id="L350"><a href="#L350"> 350</a>     (fun a₁ _ a₂ _ h =&gt; csucc_injective hk h)</span>
+<span id="L351"><a href="#L351"> 351</a>     (fun b _ =&gt; ⟨cprev hk b, Finset.mem_univ _, csucc_cprev hk b⟩)</span>
+<span id="L352"><a href="#L352"> 352</a>     (fun a _ =&gt; rfl)]</span>
+<span id="L353"><a href="#L353"> 353</a> </span>
+<span id="L354"><a href="#L354"> 354</a> /-- The configuration after one FSYNC round. Every robot moves at most one step; the gap between</span>
+<span id="L355"><a href="#L355"> 355</a> robot `j` and robot `j+1` shrinks by one when robot `j` moves clockwise and grows by one when</span>
+<span id="L356"><a href="#L356"> 356</a> robot `j+1` does. -/</span>
+<span id="L357"><a href="#L357"> 357</a> def step {n k : ℕ} (hk : 0 &lt; k) (A : Algo k) (c : Config n k) (sched : Fin k → Bool) :</span>
+<span id="L358"><a href="#L358"> 358</a>     Config n k where</span>
+<span id="L359"><a href="#L359"> 359</a>   nodes := fun i =&gt; c.nodes i + ((disp hk A c sched i : ℤ) : ZMod n)</span>
+<span id="L360"><a href="#L360"> 360</a>   gaps := fun j =&gt; c.gaps j - disp hk A c sched j + disp hk A c sched (csucc hk j)</span>
+<span id="L361"><a href="#L361"> 361</a>   hsum := by</span>
+<span id="L362"><a href="#L362"> 362</a>     have h : (∑ j : Fin k, (disp hk A c sched (csucc hk j) - disp hk A c sched j)) = 0 := by</span>
+<span id="L363"><a href="#L363"> 363</a>       rw [Finset.sum_sub_distrib, sum_csucc hk]</span>
+<span id="L364"><a href="#L364"> 364</a>       simp</span>
+<span id="L365"><a href="#L365"> 365</a>     calc (∑ i : Fin k, (c.gaps i - disp hk A c sched i + disp hk A c sched (csucc hk i) + 1))</span>
+<span id="L366"><a href="#L366"> 366</a>         = ∑ i : Fin k, (c.gaps i + 1 + (disp hk A c sched (csucc hk i) - disp hk A c sched i)) := by</span>
+<span id="L367"><a href="#L367"> 367</a>           apply Finset.sum_congr rfl</span>
+<span id="L368"><a href="#L368"> 368</a>           intro i hi</span>
+<span id="L369"><a href="#L369"> 369</a>           ring</span>
+<span id="L370"><a href="#L370"> 370</a>       _ = n := by rw [Finset.sum_add_distrib, c.hsum, h]; simp</span>
+<span id="L371"><a href="#L371"> 371</a> </span>
+<span id="L372"><a href="#L372"> 372</a> /-! ## Executions and goals -/</span>
+<span id="L373"><a href="#L373"> 373</a> </span>
+<span id="L374"><a href="#L374"> 374</a> -- atlas: oblivious-exploration/scheduler/fsync</span>
+<span id="L375"><a href="#L375"> 375</a> -- atlas: mobile-agents-on-graphs/faults/none</span>
+<span id="L376"><a href="#L376"> 376</a> /-- **An FSYNC execution.** In each round every robot looks at the configuration, computes, and</span>
+<span id="L377"><a href="#L377"> 377</a> moves; the scheduler chooses, for every robot whose view is symmetric, the direction of its move</span>
+<span id="L378"><a href="#L378"> 378</a> (the strategy `sched` may depend on the round and on the configuration). -/</span>
+<span id="L379"><a href="#L379"> 379</a> structure Execution {n k : ℕ} (hk : 0 &lt; k) (A : Algo k) (c₀ : Config n k) where</span>
+<span id="L380"><a href="#L380"> 380</a>   /-- the configurations -/</span>
+<span id="L381"><a href="#L381"> 381</a>   conf : ℕ → Config n k</span>
+<span id="L382"><a href="#L382"> 382</a>   /-- the scheduler&#x27;s strategy -/</span>
+<span id="L383"><a href="#L383"> 383</a>   sched : ℕ → Config n k → Fin k → Bool</span>
+<span id="L384"><a href="#L384"> 384</a>   /-- the initial configuration -/</span>
+<span id="L385"><a href="#L385"> 385</a>   start : conf 0 = c₀</span>
+<span id="L386"><a href="#L386"> 386</a>   /-- the rounds -/</span>
+<span id="L387"><a href="#L387"> 387</a>   step : ∀ t, conf (t + 1) = step hk A (conf t) (sched t (conf t))</span>
+<span id="L388"><a href="#L388"> 388</a> </span>
+<span id="L389"><a href="#L389"> 389</a> variable {hk : 0 &lt; k} {A : Algo k} {c₀ : Config n k}</span>
+<span id="L390"><a href="#L390"> 390</a> </span>
+<span id="L391"><a href="#L391"> 391</a> /-- Two robots cross one edge in opposite directions: robot `i` leaves the node of robot `j` while</span>
+<span id="L392"><a href="#L392"> 392</a> robot `j` takes it. -/</span>
+<span id="L393"><a href="#L393"> 393</a> def Cross {n k : ℕ} (c c&#x27; : Config n k) (i j : Fin k) : Prop :=</span>
+<span id="L394"><a href="#L394"> 394</a>   c.nodes j = c&#x27;.nodes i ∧ c.nodes i = c&#x27;.nodes j</span>
+<span id="L395"><a href="#L395"> 395</a> </span>
+<span id="L396"><a href="#L396"> 396</a> /-- The round from `c` to `c&#x27;` is exclusive: no two robots are on the same node afterwards, and</span>
+<span id="L397"><a href="#L397"> 397</a> no two robots cross one edge in opposite directions. -/</span>
+<span id="L398"><a href="#L398"> 398</a> def Exclusive {n k : ℕ} (c c&#x27; : Config n k) : Prop :=</span>
+<span id="L399"><a href="#L399"> 399</a>   Function.Injective c&#x27;.nodes ∧ ∀ i j, i ≠ j → ¬ Cross c c&#x27; i j</span>
+<span id="L400"><a href="#L400"> 400</a> </span>
+<span id="L401"><a href="#L401"> 401</a> /-- Every node is visited by every robot infinitely often. -/</span>
+<span id="L402"><a href="#L402"> 402</a> def ExploresPerpetually {n k : ℕ} {hk : 0 &lt; k} {A : Algo k} {c₀ : Config n k}</span>
+<span id="L403"><a href="#L403"> 403</a>     (e : Execution hk A c₀) : Prop :=</span>
+<span id="L404"><a href="#L404"> 404</a>   ∀ x : ZMod n, ∀ t, ∀ i, ∃ t&#x27; ≥ t, (e.conf t&#x27;).nodes i = x</span>
+<span id="L405"><a href="#L405"> 405</a> </span>
+<span id="L406"><a href="#L406"> 406</a> -- atlas: oblivious-exploration/goal/exclusive-perpetual</span>
+<span id="L407"><a href="#L407"> 407</a> /-- **Exclusive perpetual exploration** [BMPT10; Ilc19, §2.1]: every robot visits every node</span>
+<span id="L408"><a href="#L408"> 408</a> infinitely often, no two robots are ever on one node, and no two robots ever cross one edge in</span>
+<span id="L409"><a href="#L409"> 409</a> opposite directions. -/</span>
+<span id="L410"><a href="#L410"> 410</a> def ExclusivePerpetualExploration {n k : ℕ} {hk : 0 &lt; k} {A : Algo k} {c₀ : Config n k}</span>
+<span id="L411"><a href="#L411"> 411</a>     (e : Execution hk A c₀) : Prop :=</span>
+<span id="L412"><a href="#L412"> 412</a>   (∀ t, Exclusive (e.conf t) (e.conf (t + 1))) ∧ ExploresPerpetually e</span>
+<span id="L413"><a href="#L413"> 413</a> </span>
+<span id="L414"><a href="#L414"> 414</a> /-! ## The execution of the adversary -/</span>
+<span id="L415"><a href="#L415"> 415</a> </span>
+<span id="L416"><a href="#L416"> 416</a> /-- The configurations of an execution, given the scheduler&#x27;s strategy. -/</span>
+<span id="L417"><a href="#L417"> 417</a> def run {n k : ℕ} (hk : 0 &lt; k) (A : Algo k) (c₀ : Config n k)</span>
+<span id="L418"><a href="#L418"> 418</a>     (sched : ℕ → Config n k → Fin k → Bool) : ℕ → Config n k</span>
+<span id="L419"><a href="#L419"> 419</a>   | 0 =&gt; c₀</span>
+<span id="L420"><a href="#L420"> 420</a>   | t + 1 =&gt; step hk A (run hk A c₀ sched t) (sched t (run hk A c₀ sched t))</span>
+<span id="L421"><a href="#L421"> 421</a> </span>
+<span id="L422"><a href="#L422"> 422</a> /-- The execution of a given scheduler&#x27;s strategy. -/</span>
+<span id="L423"><a href="#L423"> 423</a> def Execution.ofRun {n k : ℕ} (hk : 0 &lt; k) (A : Algo k) (c₀ : Config n k)</span>
+<span id="L424"><a href="#L424"> 424</a>     (sched : ℕ → Config n k → Fin k → Bool) : Execution hk A c₀ where</span>
+<span id="L425"><a href="#L425"> 425</a>   conf := run hk A c₀ sched</span>
+<span id="L426"><a href="#L426"> 426</a>   sched := sched</span>
+<span id="L427"><a href="#L427"> 427</a>   start := rfl</span>
+<span id="L428"><a href="#L428"> 428</a>   step := fun t =&gt; rfl</span>
+<span id="L429"><a href="#L429"> 429</a> </span>
+<span id="L430"><a href="#L430"> 430</a> theorem Execution.ofRun_conf {n k : ℕ} (hk : 0 &lt; k) (A : Algo k) (c₀ : Config n k)</span>
+<span id="L431"><a href="#L431"> 431</a>     (sched : ℕ → Config n k → Fin k → Bool) (t : ℕ) :</span>
+<span id="L432"><a href="#L432"> 432</a>     (Execution.ofRun hk A c₀ sched).conf t = run hk A c₀ sched t := rfl</span>
+<span id="L433"><a href="#L433"> 433</a> </span>
+<span id="L434"><a href="#L434"> 434</a> /-! ## Lemma A: the evenly spaced start -/</span>
+<span id="L435"><a href="#L435"> 435</a> </span>
+<span id="L436"><a href="#L436"> 436</a> /-- **The evenly spaced configuration.** The `k` robots sit at the nodes `0, m, 2m, …` of the</span>
+<span id="L437"><a href="#L437"> 437</a> ring, where `m = n / k` is the distance between two consecutive robots. The report calls this the</span>
+<span id="L438"><a href="#L438"> 438</a> configuration in which &quot;all the robots have the same symmetric view&quot;</span>
+<span id="L439"><a href="#L439"> 439</a> (`proof/ring-exclusive-multiple-3.md`, Lemma A). -/</span>
+<span id="L440"><a href="#L440"> 440</a> def evenlySpaced (n k : ℕ) (hk : 0 &lt; k) (m : ℕ) (hm : k * m = n) : Config n k where</span>
+<span id="L441"><a href="#L441"> 441</a>   nodes := fun i =&gt; ((i.val * m : ℕ) : ZMod n)</span>
+<span id="L442"><a href="#L442"> 442</a>   gaps := fun _ =&gt; (m : ℤ) - 1</span>
+<span id="L443"><a href="#L443"> 443</a>   hsum := by</span>
+<span id="L444"><a href="#L444"> 444</a>     have h : (∑ i : Fin k, ((m : ℤ) - 1 + 1)) = (k : ℤ) * m := by</span>
+<span id="L445"><a href="#L445"> 445</a>       simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin]</span>
+<span id="L446"><a href="#L446"> 446</a>       push_cast</span>
+<span id="L447"><a href="#L447"> 447</a>       ring</span>
+<span id="L448"><a href="#L448"> 448</a>     rw [h]</span>
+<span id="L449"><a href="#L449"> 449</a>     exact_mod_cast hm</span>
+<span id="L450"><a href="#L450"> 450</a> </span>
+<span id="L451"><a href="#L451"> 451</a> /-- In the evenly spaced configuration every robot reads the same gaps. -/</span>
+<span id="L452"><a href="#L452"> 452</a> theorem readF_evenlySpaced {n k : ℕ} (hk : 0 &lt; k) (m : ℕ) (hm : k * m = n) (i j : Fin k) :</span>
+<span id="L453"><a href="#L453"> 453</a>     readF hk (evenlySpaced n k hk m hm) i j = (m : ℤ) - 1 := by</span>
+<span id="L454"><a href="#L454"> 454</a>   simp [readF, evenlySpaced]</span>
+<span id="L455"><a href="#L455"> 455</a> </span>
+<span id="L456"><a href="#L456"> 456</a> /-- In the evenly spaced configuration every robot reads the same gaps counterclockwise, too. -/</span>
+<span id="L457"><a href="#L457"> 457</a> theorem readB_evenlySpaced {n k : ℕ} (hk : 0 &lt; k) (m : ℕ) (hm : k * m = n) (i j : Fin k) :</span>
+<span id="L458"><a href="#L458"> 458</a>     readB hk (evenlySpaced n k hk m hm) i j = (m : ℤ) - 1 := by</span>
+<span id="L459"><a href="#L459"> 459</a>   simp [readB, rev, readF_evenlySpaced]</span>
+<span id="L460"><a href="#L460"> 460</a> </span>
+<span id="L461"><a href="#L461"> 461</a> /-- **The view of the evenly spaced configuration is symmetric**: the two readings of every robot</span>
+<span id="L462"><a href="#L462"> 462</a> are equal, so the robot cannot tell its two sides apart and the scheduler chooses its direction.</span>
+<span id="L463"><a href="#L463"> 463</a> This is the first step of the proof of Lemma A of the report. -/</span>
+<span id="L464"><a href="#L464"> 464</a> theorem symmetricView_evenlySpaced {n k : ℕ} (hk : 0 &lt; k) (m : ℕ) (hm : k * m = n) (i : Fin k) :</span>
+<span id="L465"><a href="#L465"> 465</a>     SymmetricView hk (evenlySpaced n k hk m hm) i := by</span>
+<span id="L466"><a href="#L466"> 466</a>   funext j</span>
+<span id="L467"><a href="#L467"> 467</a>   rw [readF_evenlySpaced, readB_evenlySpaced]</span>
+<span id="L468"><a href="#L468"> 468</a> </span>
+<span id="L469"><a href="#L469"> 469</a> /-- The decision of the algorithm on the view of the evenly spaced configuration: it is the same</span>
+<span id="L470"><a href="#L470"> 470</a> for every robot, since the views are the same. -/</span>
+<span id="L471"><a href="#L471"> 471</a> def evenAct {n k : ℕ} (hk : 0 &lt; k) (m : ℕ) (hm : k * m = n) (A : Algo k) : Act :=</span>
+<span id="L472"><a href="#L472"> 472</a>   A.decide (fun _ =&gt; (m : ℤ) - 1) (fun _ =&gt; (m : ℤ) - 1)</span>
+<span id="L473"><a href="#L473"> 473</a> </span>
+<span id="L474"><a href="#L474"> 474</a> theorem act_evenlySpaced {n k : ℕ} (hk : 0 &lt; k) (m : ℕ) (hm : k * m = n) (A : Algo k) (i : Fin k) :</span>
+<span id="L475"><a href="#L475"> 475</a>     A.decide (readF hk (evenlySpaced n k hk m hm) i) (readB hk (evenlySpaced n k hk m hm) i)</span>
+<span id="L476"><a href="#L476"> 476</a>       = evenAct hk m hm A := by</span>
+<span id="L477"><a href="#L477"> 477</a>   have h1 : readF hk (evenlySpaced n k hk m hm) i = fun _ =&gt; (m : ℤ) - 1 := by</span>
+<span id="L478"><a href="#L478"> 478</a>     funext j</span>
+<span id="L479"><a href="#L479"> 479</a>     rw [readF_evenlySpaced]</span>
+<span id="L480"><a href="#L480"> 480</a>   have h2 : readB hk (evenlySpaced n k hk m hm) i = fun _ =&gt; (m : ℤ) - 1 := by</span>
+<span id="L481"><a href="#L481"> 481</a>     funext j</span>
+<span id="L482"><a href="#L482"> 482</a>     rw [readB, rev, h1]</span>
+<span id="L483"><a href="#L483"> 483</a>   rw [h1, h2]</span>
+<span id="L484"><a href="#L484"> 484</a>   rfl</span>
+<span id="L485"><a href="#L485"> 485</a> </span>
+<span id="L486"><a href="#L486"> 486</a> /-- **In a configuration whose views are all symmetric, the scheduler chooses the direction of</span>
+<span id="L487"><a href="#L487"> 487</a> every robot.** This is the sentence of the report &quot;if such a robot moves, the scheduler chooses</span>
+<span id="L488"><a href="#L488"> 488</a> the direction&quot; (`proof/ring-exclusive-multiple-3.md`, §1). -/</span>
+<span id="L489"><a href="#L489"> 489</a> theorem disp_symm {n k : ℕ} (hk : 0 &lt; k) (A : Algo k) (c : Config n k) (sched : Fin k → Bool)</span>
+<span id="L490"><a href="#L490"> 490</a>     (i : Fin k) (hsym : readF hk c i = readB hk c i) :</span>
+<span id="L491"><a href="#L491"> 491</a>     disp hk A c sched i =</span>
+<span id="L492"><a href="#L492"> 492</a>       match A.decide (readF hk c i) (readB hk c i) with</span>
+<span id="L493"><a href="#L493"> 493</a>       | .stay =&gt; 0</span>
+<span id="L494"><a href="#L494"> 494</a>       | _ =&gt; if sched i then 1 else -1 := by</span>
+<span id="L495"><a href="#L495"> 495</a>   unfold disp</span>
+<span id="L496"><a href="#L496"> 496</a>   cases h : A.decide (readF hk c i) (readB hk c i) with</span>
+<span id="L497"><a href="#L497"> 497</a>   | stay =&gt; rfl</span>
+<span id="L498"><a href="#L498"> 498</a>   | first =&gt;</span>
+<span id="L499"><a href="#L499"> 499</a>     simp only [h, dirOf]</span>
+<span id="L500"><a href="#L500"> 500</a>     rw [hsym]</span>
+<span id="L501"><a href="#L501"> 501</a>     simp</span>
+<span id="L502"><a href="#L502"> 502</a>   | second =&gt;</span>
+<span id="L503"><a href="#L503"> 503</a>     simp only [h, dirOf]</span>
+<span id="L504"><a href="#L504"> 504</a>     rw [hsym]</span>
+<span id="L505"><a href="#L505"> 505</a>     simp</span>
+<span id="L506"><a href="#L506"> 506</a> </span>
+<span id="L507"><a href="#L507"> 507</a> /-- The scheduler&#x27;s strategy of Lemma A: all the robots move clockwise in the even rounds and</span>
+<span id="L508"><a href="#L508"> 508</a> counterclockwise in the odd ones. -/</span>
+<span id="L509"><a href="#L509"> 509</a> def evenSched (t : ℕ) (c : Config n k) (i : Fin k) : Bool := decide (t % 2 = 0)</span>
+<span id="L510"><a href="#L510"> 510</a> </span>
+<span id="L511"><a href="#L511"> 511</a> /-- The displacement of the robots of the evenly spaced configuration in round `t`: they all move</span>
+<span id="L512"><a href="#L512"> 512</a> one step clockwise in the even rounds and one step counterclockwise in the odd ones. -/</span>
+<span id="L513"><a href="#L513"> 513</a> def evenDisp (t : ℕ) : ℤ := if t % 2 = 0 then 1 else -1</span>
+<span id="L514"><a href="#L514"> 514</a> </span>
+<span id="L515"><a href="#L515"> 515</a> /-- The accumulated displacement of the robots after `t` rounds: they oscillate between two</span>
+<span id="L516"><a href="#L516"> 516</a> nodes. -/</span>
+<span id="L517"><a href="#L517"> 517</a> def evenShift (t : ℕ) : ℤ := if t % 2 = 0 then 0 else 1</span>
+<span id="L518"><a href="#L518"> 518</a> </span>
+<span id="L519"><a href="#L519"> 519</a> theorem evenShift_add {t : ℕ} : evenShift t + evenDisp t = evenShift (t + 1) := by</span>
+<span id="L520"><a href="#L520"> 520</a>   by_cases h : t % 2 = 0 &lt;;&gt; simp [evenShift, evenDisp, h] &lt;;&gt; omega</span>
+<span id="L521"><a href="#L521"> 521</a> </span>
+<span id="L522"><a href="#L522"> 522</a> /-- The configuration `c` is *evenly spaced by `s`*: the robots are at the nodes `i·m + s` and</span>
+<span id="L523"><a href="#L523"> 523</a> the gaps are `m-1`. -/</span>
+<span id="L524"><a href="#L524"> 524</a> def EvenlySpacedAt (n k : ℕ) (m : ℕ) (s : ℤ) (c : Config n k) : Prop :=</span>
+<span id="L525"><a href="#L525"> 525</a>   (∀ i, c.nodes i = (((i.val * m : ℤ) + s : ℤ) : ZMod n)) ∧ (∀ i, c.gaps i = (m : ℤ) - 1)</span>
+<span id="L526"><a href="#L526"> 526</a> </span>
+<span id="L527"><a href="#L527"> 527</a> /-- If all the gaps of a configuration are equal, all the robots read the same gaps. -/</span>
+<span id="L528"><a href="#L528"> 528</a> theorem readF_const {n k : ℕ} (hk : 0 &lt; k) (c : Config n k) (m : ℕ)</span>
+<span id="L529"><a href="#L529"> 529</a>     (hg : ∀ i, c.gaps i = (m : ℤ) - 1) (i j : Fin k) : readF hk c i j = (m : ℤ) - 1 := by</span>
+<span id="L530"><a href="#L530"> 530</a>   simp [readF, hg]</span>
+<span id="L531"><a href="#L531"> 531</a> </span>
+<span id="L532"><a href="#L532"> 532</a> /-- In an evenly spaced configuration all the robots have the same view, hence the same</span>
+<span id="L533"><a href="#L533"> 533</a> decision. -/</span>
+<span id="L534"><a href="#L534"> 534</a> theorem act_evenlySpacedAt {n k : ℕ} (hk : 0 &lt; k) (m : ℕ) (hm : k * m = n) (A : Algo k)</span>
+<span id="L535"><a href="#L535"> 535</a>     (c : Config n k) (hc : EvenlySpacedAt n k m 0 c) (i : Fin k) :</span>
+<span id="L536"><a href="#L536"> 536</a>     A.decide (readF hk c i) (readB hk c i) = evenAct hk m hm A := by</span>
+<span id="L537"><a href="#L537"> 537</a>   have h1 : readF hk c i = fun _ =&gt; (m : ℤ) - 1 := by</span>
+<span id="L538"><a href="#L538"> 538</a>     funext j</span>
+<span id="L539"><a href="#L539"> 539</a>     rw [readF_const hk c m hc.2 i j]</span>
+<span id="L540"><a href="#L540"> 540</a>   have h2 : readB hk c i = fun _ =&gt; (m : ℤ) - 1 := by</span>
+<span id="L541"><a href="#L541"> 541</a>     funext j</span>
+<span id="L542"><a href="#L542"> 542</a>     rw [readB, rev, h1]</span>
+<span id="L543"><a href="#L543"> 543</a>   rw [h1, h2]</span>
+<span id="L544"><a href="#L544"> 544</a>   rfl</span>
+<span id="L545"><a href="#L545"> 545</a> </span>
+<span id="L546"><a href="#L546"> 546</a> /-- In an evenly spaced configuration all the views are symmetric. -/</span>
+<span id="L547"><a href="#L547"> 547</a> theorem symmetricView_evenlySpacedAt {n k : ℕ} (hk : 0 &lt; k) (m : ℕ) (hm : k * m = n) (A : Algo k)</span>
+<span id="L548"><a href="#L548"> 548</a>     (c : Config n k) (hc : EvenlySpacedAt n k m 0 c) (i : Fin k) :</span>
+<span id="L549"><a href="#L549"> 549</a>     SymmetricView hk c i := by</span>
+<span id="L550"><a href="#L550"> 550</a>   funext j</span>
+<span id="L551"><a href="#L551"> 551</a>   rw [readF_const hk c m hc.2 i j, readB, rev]</span>
+<span id="L552"><a href="#L552"> 552</a>   rw [readF_const hk c m hc.2 i]</span>
+<span id="L553"><a href="#L553"> 553</a> </span>
+<span id="L554"><a href="#L554"> 554</a> /-- **If the algorithm decides to stay on the evenly spaced view, the robots never move.** -/</span>
+<span id="L555"><a href="#L555"> 555</a> theorem run_stay {n k : ℕ} (hk : 0 &lt; k) (m : ℕ) (hm : k * m = n) (A : Algo k)</span>
+<span id="L556"><a href="#L556"> 556</a>     (hstay : evenAct hk m hm A = .stay) (t : ℕ) :</span>
+<span id="L557"><a href="#L557"> 557</a>     EvenlySpacedAt n k m 0 (run hk A (evenlySpaced n k hk m hm) evenSched t) := by</span>
+<span id="L558"><a href="#L558"> 558</a>   induction t with</span>
+<span id="L559"><a href="#L559"> 559</a>   | zero =&gt;</span>
+<span id="L560"><a href="#L560"> 560</a>     refine ⟨fun i =&gt; ?_, fun i =&gt; ?_⟩</span>
+<span id="L561"><a href="#L561"> 561</a>     · simp [run, evenlySpaced, evenShift]</span>
+<span id="L562"><a href="#L562"> 562</a>     · simp [run, evenlySpaced]</span>
+<span id="L563"><a href="#L563"> 563</a>   | succ t ih =&gt;</span>
+<span id="L564"><a href="#L564"> 564</a>     rcases ih with ⟨hn, hg⟩</span>
+<span id="L565"><a href="#L565"> 565</a>     have hact : ∀ j, A.decide (readF hk (run hk A (evenlySpaced n k hk m hm) evenSched t) j)</span>
+<span id="L566"><a href="#L566"> 566</a>         (readB hk (run hk A (evenlySpaced n k hk m hm) evenSched t) j) = .stay := by</span>
+<span id="L567"><a href="#L567"> 567</a>       intro j</span>
+<span id="L568"><a href="#L568"> 568</a>       rw [act_evenlySpacedAt hk m hm A _ ⟨hn, hg⟩ j, hstay]</span>
+<span id="L569"><a href="#L569"> 569</a>     have hsym : ∀ j, readF hk (run hk A (evenlySpaced n k hk m hm) evenSched t) j</span>
+<span id="L570"><a href="#L570"> 570</a>         = readB hk (run hk A (evenlySpaced n k hk m hm) evenSched t) j := by</span>
+<span id="L571"><a href="#L571"> 571</a>       intro j</span>
+<span id="L572"><a href="#L572"> 572</a>       funext l</span>
+<span id="L573"><a href="#L573"> 573</a>       rw [readF_const hk _ m hg j l, readB, rev, readF_const hk _ m hg j]</span>
+<span id="L574"><a href="#L574"> 574</a>     have hdisp : ∀ j, disp hk A (run hk A (evenlySpaced n k hk m hm) evenSched t)</span>
+<span id="L575"><a href="#L575"> 575</a>         (evenSched t (run hk A (evenlySpaced n k hk m hm) evenSched t)) j = 0 := by</span>
+<span id="L576"><a href="#L576"> 576</a>       intro j</span>
+<span id="L577"><a href="#L577"> 577</a>       rw [disp_symm hk A _ _ j (hsym j), hact j]</span>
+<span id="L578"><a href="#L578"> 578</a>     refine ⟨?_, ?_⟩</span>
+<span id="L579"><a href="#L579"> 579</a>     · intro i</span>
+<span id="L580"><a href="#L580"> 580</a>       simp only [run, step, step]</span>
+<span id="L581"><a href="#L581"> 581</a>       rw [hdisp i, hn i]</span>
+<span id="L582"><a href="#L582"> 582</a>       simp</span>
+<span id="L583"><a href="#L583"> 583</a>     · intro i</span>
+<span id="L584"><a href="#L584"> 584</a>       simp only [run, step, step]</span>
+<span id="L585"><a href="#L585"> 585</a>       rw [hdisp i, hdisp (csucc hk i), hg i]</span>
+<span id="L586"><a href="#L586"> 586</a>       ring</span>
+<span id="L587"><a href="#L587"> 587</a> </span>
+<span id="L588"><a href="#L588"> 588</a> /-- **The adversary&#x27;s execution from the evenly spaced start.** If the algorithm does not decide</span>
+<span id="L589"><a href="#L589"> 589</a> to stay, all the robots move in the same direction, and the configuration stays evenly spaced,</span>
+<span id="L590"><a href="#L590"> 590</a> translated by one node every other round: every robot oscillates between two nodes. This is the</span>
+<span id="L591"><a href="#L591"> 591</a> second step of the proof of Lemma A of the report. -/</span>
+<span id="L592"><a href="#L592"> 592</a> theorem run_move {n k : ℕ} (hk : 0 &lt; k) (m : ℕ) (hm : k * m = n) (A : Algo k)</span>
+<span id="L593"><a href="#L593"> 593</a>     (hstay : evenAct hk m hm A ≠ .stay) (t : ℕ) :</span>
+<span id="L594"><a href="#L594"> 594</a>     EvenlySpacedAt n k m (evenShift t) (run hk A (evenlySpaced n k hk m hm) evenSched t) := by</span>
+<span id="L595"><a href="#L595"> 595</a>   induction t with</span>
+<span id="L596"><a href="#L596"> 596</a>   | zero =&gt;</span>
+<span id="L597"><a href="#L597"> 597</a>     refine ⟨fun i =&gt; ?_, fun i =&gt; ?_⟩</span>
+<span id="L598"><a href="#L598"> 598</a>     · simp [run, evenlySpaced, evenShift]</span>
+<span id="L599"><a href="#L599"> 599</a>     · simp [run, evenlySpaced]</span>
+<span id="L600"><a href="#L600"> 600</a>   | succ t ih =&gt;</span>
+<span id="L601"><a href="#L601"> 601</a>     rcases ih with ⟨hn, hg⟩</span>
+<span id="L602"><a href="#L602"> 602</a>     have hview : ∀ j, readF hk (run hk A (evenlySpaced n k hk m hm) evenSched t) j</span>
+<span id="L603"><a href="#L603"> 603</a>         = fun _ =&gt; (m : ℤ) - 1 := by</span>
+<span id="L604"><a href="#L604"> 604</a>       intro j</span>
+<span id="L605"><a href="#L605"> 605</a>       funext l</span>
+<span id="L606"><a href="#L606"> 606</a>       rw [readF_const hk _ m hg]</span>
+<span id="L607"><a href="#L607"> 607</a>     have hsym : ∀ j, readB hk (run hk A (evenlySpaced n k hk m hm) evenSched t) j</span>
+<span id="L608"><a href="#L608"> 608</a>         = fun _ =&gt; (m : ℤ) - 1 := by</span>
+<span id="L609"><a href="#L609"> 609</a>       intro j</span>
+<span id="L610"><a href="#L610"> 610</a>       funext l</span>
+<span id="L611"><a href="#L611"> 611</a>       rw [readB, rev, hview j]</span>
+<span id="L612"><a href="#L612"> 612</a>     have hsym&#x27; : ∀ j, readF hk (run hk A (evenlySpaced n k hk m hm) evenSched t) j</span>
+<span id="L613"><a href="#L613"> 613</a>         = readB hk (run hk A (evenlySpaced n k hk m hm) evenSched t) j := by</span>
+<span id="L614"><a href="#L614"> 614</a>       intro j</span>
+<span id="L615"><a href="#L615"> 615</a>       rw [hview j, hsym j]</span>
+<span id="L616"><a href="#L616"> 616</a>     have hact : ∀ j, A.decide (readF hk (run hk A (evenlySpaced n k hk m hm) evenSched t) j)</span>
+<span id="L617"><a href="#L617"> 617</a>           (readB hk (run hk A (evenlySpaced n k hk m hm) evenSched t) j) = evenAct hk m hm A := by</span>
+<span id="L618"><a href="#L618"> 618</a>       intro j</span>
+<span id="L619"><a href="#L619"> 619</a>       rw [hview j, hsym j]</span>
+<span id="L620"><a href="#L620"> 620</a>       rfl</span>
+<span id="L621"><a href="#L621"> 621</a>     have hdisp : ∀ j, disp hk A (run hk A (evenlySpaced n k hk m hm) evenSched t)</span>
+<span id="L622"><a href="#L622"> 622</a>           (fun l =&gt; evenSched t (run hk A (evenlySpaced n k hk m hm) evenSched t) l) j</span>
+<span id="L623"><a href="#L623"> 623</a>         = evenDisp t := by</span>
+<span id="L624"><a href="#L624"> 624</a>       intro j</span>
+<span id="L625"><a href="#L625"> 625</a>       rw [disp_symm hk A _ _ j (hsym&#x27; j), hact j]</span>
+<span id="L626"><a href="#L626"> 626</a>       cases he : evenAct hk m hm A with</span>
+<span id="L627"><a href="#L627"> 627</a>       | stay =&gt; exact (hstay he).elim</span>
+<span id="L628"><a href="#L628"> 628</a>       | first =&gt;</span>
+<span id="L629"><a href="#L629"> 629</a>         simp only [evenSched, decide_eq_true_eq]</span>
+<span id="L630"><a href="#L630"> 630</a>         rfl</span>
+<span id="L631"><a href="#L631"> 631</a>       | second =&gt;</span>
+<span id="L632"><a href="#L632"> 632</a>         simp only [evenSched, decide_eq_true_eq]</span>
+<span id="L633"><a href="#L633"> 633</a>         rfl</span>
+<span id="L634"><a href="#L634"> 634</a>     refine ⟨?_, ?_⟩</span>
+<span id="L635"><a href="#L635"> 635</a>     · intro i</span>
+<span id="L636"><a href="#L636"> 636</a>       simp only [run, step, step]</span>
+<span id="L637"><a href="#L637"> 637</a>       rw [hdisp i, hn i]</span>
+<span id="L638"><a href="#L638"> 638</a>       have h1 : ((i.val * m : ℤ) + evenShift t : ℤ) + (evenDisp t : ℤ)</span>
+<span id="L639"><a href="#L639"> 639</a>           = ((i.val * m : ℤ) + evenShift (t + 1) : ℤ) := by</span>
+<span id="L640"><a href="#L640"> 640</a>         rw [← evenShift_add]</span>
+<span id="L641"><a href="#L641"> 641</a>         ring</span>
+<span id="L642"><a href="#L642"> 642</a>       rw [← Int.cast_add, h1]</span>
+<span id="L643"><a href="#L643"> 643</a>     · intro i</span>
+<span id="L644"><a href="#L644"> 644</a>       simp only [run, step, step]</span>
+<span id="L645"><a href="#L645"> 645</a>       rw [hdisp i, hdisp (csucc hk i), hg i]</span>
+<span id="L646"><a href="#L646"> 646</a>       ring</span>
+<span id="L647"><a href="#L647"> 647</a> </span>
+<span id="L648"><a href="#L648"> 648</a> /-! ## Lemma A: the conclusion -/</span>
+<span id="L649"><a href="#L649"> 649</a> </span>
+<span id="L650"><a href="#L650"> 650</a> /-- Two residues of `ZMod n` with different representatives are different. -/</span>
+<span id="L651"><a href="#L651"> 651</a> lemma zmod_ne_of_val_ne {n : ℕ} {a b : ZMod n} (h : a.val ≠ b.val) : a ≠ b := by</span>
+<span id="L652"><a href="#L652"> 652</a>   intro he</span>
+<span id="L653"><a href="#L653"> 653</a>   exact h (congrArg ZMod.val he)</span>
+<span id="L654"><a href="#L654"> 654</a> </span>
+<span id="L655"><a href="#L655"> 655</a> /-- **The nodes of the evenly spaced configuration are distinct.** -/</span>
+<span id="L656"><a href="#L656"> 656</a> theorem evenlySpaced_nodes_ne {n k : ℕ} (hk : 0 &lt; k) (m : ℕ) (hm0 : 0 &lt; m) (hm : k * m = n) (s : ℤ)</span>
+<span id="L657"><a href="#L657"> 657</a>     (i j : Fin k) (hij : i ≠ j) :</span>
+<span id="L658"><a href="#L658"> 658</a>     (((i.val * m : ℤ) + s : ℤ) : ZMod n) ≠ (((j.val * m : ℤ) + s : ℤ) : ZMod n) := by</span>
+<span id="L659"><a href="#L659"> 659</a>   intro h</span>
+<span id="L660"><a href="#L660"> 660</a>   have hz : (((((i.val * m : ℤ) + s) - ((j.val * m : ℤ) + s)) : ℤ) : ZMod n) = 0 := by</span>
+<span id="L661"><a href="#L661"> 661</a>     rw [Int.cast_sub, ← h]</span>
+<span id="L662"><a href="#L662"> 662</a>     simp</span>
+<span id="L663"><a href="#L663"> 663</a>   have hdvd : (n : ℤ) ∣ (((i.val * m : ℤ) + s) - ((j.val * m : ℤ) + s)) :=</span>
+<span id="L664"><a href="#L664"> 664</a>     (ZMod.intCast_zmod_eq_zero_iff_dvd _ n).mp hz</span>
+<span id="L665"><a href="#L665"> 665</a>   have hdvd&#x27; : (k : ℤ) ∣ ((i.val : ℤ) - (j.val : ℤ)) := by</span>
+<span id="L666"><a href="#L666"> 666</a>     have h1 : ((i.val * m : ℤ) + s) - ((j.val * m : ℤ) + s)</span>
+<span id="L667"><a href="#L667"> 667</a>         = ((i.val : ℤ) - (j.val : ℤ)) * m := by ring</span>
+<span id="L668"><a href="#L668"> 668</a>     have h2 : (n : ℤ) = ((k : ℤ) * (m : ℤ)) := by exact_mod_cast hm.symm</span>
+<span id="L669"><a href="#L669"> 669</a>     rw [h1, h2] at hdvd</span>
+<span id="L670"><a href="#L670"> 670</a>     rw [mul_comm (k : ℤ) (m : ℤ), mul_comm ((i.val : ℤ) - (j.val : ℤ)) (m : ℤ)] at hdvd</span>
+<span id="L671"><a href="#L671"> 671</a>     exact (mul_dvd_mul_iff_left (by exact_mod_cast (Nat.ne_of_gt hm0) : (m : ℤ) ≠ 0)).mp hdvd</span>
+<span id="L672"><a href="#L672"> 672</a>   have hz&#x27; : ((i.val : ℤ) - (j.val : ℤ)) = 0 := by</span>
+<span id="L673"><a href="#L673"> 673</a>     apply Int.eq_zero_of_abs_lt_dvd hdvd&#x27;</span>
+<span id="L674"><a href="#L674"> 674</a>     have hi := i.isLt</span>
+<span id="L675"><a href="#L675"> 675</a>     have hj := j.isLt</span>
+<span id="L676"><a href="#L676"> 676</a>     rw [abs_lt]</span>
+<span id="L677"><a href="#L677"> 677</a>     constructor &lt;;&gt; omega</span>
+<span id="L678"><a href="#L678"> 678</a>   have : i.val = j.val := by omega</span>
+<span id="L679"><a href="#L679"> 679</a>   exact absurd (Fin.ext this) hij</span>
+<span id="L680"><a href="#L680"> 680</a> </span>
+<span id="L681"><a href="#L681"> 681</a> /-! ## Lemma A: the conclusion -/</span>
+<span id="L682"><a href="#L682"> 682</a> </span>
+<span id="L683"><a href="#L683"> 683</a> /-- On a ring of at least three nodes, the node `2` is neither `0` nor `1`. -/</span>
+<span id="L684"><a href="#L684"> 684</a> lemma zmod_two_ne {n : ℕ} (hn : 3 ≤ n) : ((2 : ℕ) : ZMod n) ≠ 0 ∧ ((2 : ℕ) : ZMod n) ≠ 1 := by</span>
+<span id="L685"><a href="#L685"> 685</a>   have h2 : ((2 : ℕ) : ZMod n).val = 2 := by</span>
+<span id="L686"><a href="#L686"> 686</a>     rw [ZMod.val_natCast, Nat.mod_eq_of_lt (by omega)]</span>
+<span id="L687"><a href="#L687"> 687</a>   have h0 : (0 : ZMod n).val = 0 := ZMod.val_zero</span>
+<span id="L688"><a href="#L688"> 688</a>   have h1 : (1 : ZMod n).val = 1 := ZMod.val_one&#x27;&#x27; (by omega)</span>
+<span id="L689"><a href="#L689"> 689</a>   exact ⟨zmod_ne_of_val_ne (by omega), zmod_ne_of_val_ne (by omega)⟩</span>
+<span id="L690"><a href="#L690"> 690</a> </span>
+<span id="L691"><a href="#L691"> 691</a> /-- The accumulated displacement of the robots is `0` or `1`: they oscillate between two</span>
+<span id="L692"><a href="#L692"> 692</a> nodes. -/</span>
+<span id="L693"><a href="#L693"> 693</a> theorem evenShift_range (t : ℕ) : evenShift t = 0 ∨ evenShift t = 1 := by</span>
+<span id="L694"><a href="#L694"> 694</a>   by_cases h : t % 2 = 0 &lt;;&gt; simp [evenShift, h]</span>
+<span id="L695"><a href="#L695"> 695</a> </span>
+<span id="L696"><a href="#L696"> 696</a> /-- **Sanity check: the robots of the evenly spaced execution never meet.** The nodes of the</span>
+<span id="L697"><a href="#L697"> 697</a> adversary&#x27;s execution from the evenly spaced start are distinct, because the distance between two</span>
+<span id="L698"><a href="#L698"> 698</a> robots is at least `m ≥ 2` and the whole configuration is translated rigidly. -/</span>
+<span id="L699"><a href="#L699"> 699</a> theorem run_evenlySpaced_distinct {n k : ℕ} (hk : 0 &lt; k) (hn : 3 ≤ n) (hdiv : k ∣ n) (hlt : k &lt; n)</span>
+<span id="L700"><a href="#L700"> 700</a>     (A : Algo k) (t : ℕ) (i j : Fin k) (hij : i ≠ j) :</span>
+<span id="L701"><a href="#L701"> 701</a>     (((run hk A (evenlySpaced n k hk (n / k) (Nat.mul_div_cancel&#x27; hdiv)) evenSched t).nodes i) ≠</span>
+<span id="L702"><a href="#L702"> 702</a>       ((run hk A (evenlySpaced n k hk (n / k) (Nat.mul_div_cancel&#x27; hdiv)) evenSched t).nodes j)) := by</span>
+<span id="L703"><a href="#L703"> 703</a>   set m := n / k with hmdef</span>
+<span id="L704"><a href="#L704"> 704</a>   have hm : k * m = n := by rw [hmdef]; exact Nat.mul_div_cancel&#x27; hdiv</span>
+<span id="L705"><a href="#L705"> 705</a>   have hm0 : 0 &lt; m := by</span>
+<span id="L706"><a href="#L706"> 706</a>     have hlt&#x27; : k &lt; k * m := by</span>
+<span id="L707"><a href="#L707"> 707</a>       rw [hm]</span>
+<span id="L708"><a href="#L708"> 708</a>       exact hlt</span>
+<span id="L709"><a href="#L709"> 709</a>     have hlt&#x27;&#x27; : 1 * k &lt; m * k := by</span>
+<span id="L710"><a href="#L710"> 710</a>       calc 1 * k = k := by ring</span>
+<span id="L711"><a href="#L711"> 711</a>         _ &lt; k * m := hlt&#x27;</span>
+<span id="L712"><a href="#L712"> 712</a>         _ = m * k := by ring</span>
+<span id="L713"><a href="#L713"> 713</a>     have : 1 &lt; m := (Nat.mul_lt_mul_right hk).mp hlt&#x27;&#x27;</span>
+<span id="L714"><a href="#L714"> 714</a>     omega</span>
+<span id="L715"><a href="#L715"> 715</a>   intro hcon</span>
+<span id="L716"><a href="#L716"> 716</a>   by_cases hstay : evenAct hk m hm A = .stay</span>
+<span id="L717"><a href="#L717"> 717</a>   · have h1 := (run_stay hk m hm A hstay t).1 i</span>
+<span id="L718"><a href="#L718"> 718</a>     have h2 := (run_stay hk m hm A hstay t).1 j</span>
+<span id="L719"><a href="#L719"> 719</a>     rw [h1, h2] at hcon</span>
+<span id="L720"><a href="#L720"> 720</a>     exact evenlySpaced_nodes_ne hk m hm0 hm (0 : ℤ) i j hij hcon</span>
+<span id="L721"><a href="#L721"> 721</a>   · have h1 := (run_move hk m hm A hstay t).1 i</span>
+<span id="L722"><a href="#L722"> 722</a>     have h2 := (run_move hk m hm A hstay t).1 j</span>
+<span id="L723"><a href="#L723"> 723</a>     rw [h1, h2] at hcon</span>
+<span id="L724"><a href="#L724"> 724</a>     exact evenlySpaced_nodes_ne hk m hm0 hm (evenShift t) i j hij hcon</span>
+<span id="L725"><a href="#L725"> 725</a> </span>
+<span id="L726"><a href="#L726"> 726</a> /-- **Lemma A (the evenly spaced start).** If `k` divides `n` and `k &lt; n`, then no algorithm</span>
+<span id="L727"><a href="#L727"> 727</a> explores the ring perpetually and exclusively from the evenly spaced start.</span>
+<span id="L728"><a href="#L728"> 728</a> </span>
+<span id="L729"><a href="#L729"> 729</a> This is Lemma A of `proof/ring-exclusive-multiple-3.md` (which is [Ilc19, Lemma 1] adapted to</span>
+<span id="L730"><a href="#L730"> 730</a> the goal &quot;every robot visits every node&quot;): the adversary sends all the robots clockwise in the</span>
+<span id="L731"><a href="#L731"> 731</a> even rounds and counterclockwise in the odd ones, so every robot oscillates between two nodes,</span>
+<span id="L732"><a href="#L732"> 732</a> and since `n ≥ 3` it never visits some node. -/</span>
+<span id="L733"><a href="#L733"> 733</a> theorem no_perpetual_exploration_evenlySpaced {n k : ℕ} (hk : 0 &lt; k) (hn : 3 ≤ n) (hdiv : k ∣ n)</span>
+<span id="L734"><a href="#L734"> 734</a>     (hlt : k &lt; n) (A : Algo k) :</span>
+<span id="L735"><a href="#L735"> 735</a>     ∃ e : Execution hk A (evenlySpaced n k hk (n / k) (Nat.mul_div_cancel&#x27; hdiv)),</span>
+<span id="L736"><a href="#L736"> 736</a>       ¬ ExclusivePerpetualExploration e := by</span>
+<span id="L737"><a href="#L737"> 737</a>   have hm : k * (n / k) = n := Nat.mul_div_cancel&#x27; hdiv</span>
+<span id="L738"><a href="#L738"> 738</a>   set m := n / k with hmdef</span>
+<span id="L739"><a href="#L739"> 739</a>   have hm&#x27; : k * m = n := by rw [hmdef]; exact hm</span>
+<span id="L740"><a href="#L740"> 740</a>   set c₀ : Config n k := evenlySpaced n k hk m hm&#x27; with hc₀</span>
+<span id="L741"><a href="#L741"> 741</a>   by_cases hstay : evenAct hk m hm&#x27; A = .stay</span>
+<span id="L742"><a href="#L742"> 742</a>   · -- the robots never move</span>
+<span id="L743"><a href="#L743"> 743</a>     refine ⟨Execution.ofRun hk A c₀ evenSched, fun h =&gt; ?_⟩</span>
+<span id="L744"><a href="#L744"> 744</a>     obtain ⟨_, hexp⟩ := h</span>
+<span id="L745"><a href="#L745"> 745</a>     have hnodes : ∀ t, (run hk A c₀ evenSched t).nodes (robot0 hk) = 0 := by</span>
+<span id="L746"><a href="#L746"> 746</a>       intro t</span>
+<span id="L747"><a href="#L747"> 747</a>       have h1 := (run_stay hk m hm&#x27; A hstay t).1 (robot0 hk)</span>
+<span id="L748"><a href="#L748"> 748</a>       rw [← hc₀] at h1</span>
+<span id="L749"><a href="#L749"> 749</a>       norm_num [robot0] at h1</span>
+<span id="L750"><a href="#L750"> 750</a>       exact h1</span>
+<span id="L751"><a href="#L751"> 751</a>     obtain ⟨hx0, hx1⟩ := zmod_two_ne hn</span>
+<span id="L752"><a href="#L752"> 752</a>     obtain ⟨t&#x27;, ht&#x27;, hnode⟩ := hexp ((2 : ℕ) : ZMod n) 0 (robot0 hk)</span>
+<span id="L753"><a href="#L753"> 753</a>     rw [Execution.ofRun_conf] at hnode</span>
+<span id="L754"><a href="#L754"> 754</a>     rw [hnodes t&#x27;] at hnode</span>
+<span id="L755"><a href="#L755"> 755</a>     exact hx0 hnode.symm</span>
+<span id="L756"><a href="#L756"> 756</a>   · -- the robots oscillate between two nodes</span>
+<span id="L757"><a href="#L757"> 757</a>     refine ⟨Execution.ofRun hk A c₀ evenSched, fun h =&gt; ?_⟩</span>
+<span id="L758"><a href="#L758"> 758</a>     obtain ⟨_, hexp⟩ := h</span>
+<span id="L759"><a href="#L759"> 759</a>     have hnodes : ∀ t, (run hk A c₀ evenSched t).nodes (robot0 hk) = 0</span>
+<span id="L760"><a href="#L760"> 760</a>         ∨ (run hk A c₀ evenSched t).nodes (robot0 hk) = 1 := by</span>
+<span id="L761"><a href="#L761"> 761</a>       intro t</span>
+<span id="L762"><a href="#L762"> 762</a>       have h1 := (run_move hk m hm&#x27; A hstay t).1 (robot0 hk)</span>
+<span id="L763"><a href="#L763"> 763</a>       rw [← hc₀] at h1</span>
+<span id="L764"><a href="#L764"> 764</a>       norm_num [robot0] at h1</span>
+<span id="L765"><a href="#L765"> 765</a>       rcases evenShift_range t with h2 | h2</span>
+<span id="L766"><a href="#L766"> 766</a>       · left</span>
+<span id="L767"><a href="#L767"> 767</a>         rw [h2] at h1</span>
+<span id="L768"><a href="#L768"> 768</a>         norm_num at h1</span>
+<span id="L769"><a href="#L769"> 769</a>         exact h1</span>
+<span id="L770"><a href="#L770"> 770</a>       · right</span>
+<span id="L771"><a href="#L771"> 771</a>         rw [h2] at h1</span>
+<span id="L772"><a href="#L772"> 772</a>         norm_num at h1</span>
+<span id="L773"><a href="#L773"> 773</a>         exact h1</span>
+<span id="L774"><a href="#L774"> 774</a>     obtain ⟨hx0, hx1⟩ := zmod_two_ne hn</span>
+<span id="L775"><a href="#L775"> 775</a>     obtain ⟨t&#x27;, ht&#x27;, hnode⟩ := hexp ((2 : ℕ) : ZMod n) 0 (robot0 hk)</span>
+<span id="L776"><a href="#L776"> 776</a>     rw [Execution.ofRun_conf] at hnode</span>
+<span id="L777"><a href="#L777"> 777</a>     rcases hnodes t&#x27; with h2 | h2</span>
+<span id="L778"><a href="#L778"> 778</a>     · exact hx0 ((h2.symm.trans hnode).symm)</span>
+<span id="L779"><a href="#L779"> 779</a>     · exact hx1 ((h2.symm.trans hnode).symm)</span>
+<span id="L780"><a href="#L780"> 780</a> </span>
+<span id="L781"><a href="#L781"> 781</a> /-! ## Lemma B: a symmetric start -/</span>
+<span id="L782"><a href="#L782"> 782</a> </span>
+<span id="L783"><a href="#L783"> 783</a> /-- The gap word of a configuration is *palindromic*: the gap after robot `j` is the gap after</span>
+<span id="L784"><a href="#L784"> 784</a> the mirror image of the robot that follows `j`. This is the combinatorial form of the symmetry of</span>
+<span id="L785"><a href="#L785"> 785</a> the configuration: a reflection reverses the clockwise order of the robots. -/</span>
+<span id="L786"><a href="#L786"> 786</a> def Palindromic {n k : ℕ} (hk : 0 &lt; k) (c : Config n k) : Prop :=</span>
+<span id="L787"><a href="#L787"> 787</a>   ∀ j : Fin k, c.gaps j = c.gaps (twin hk (csucc hk j))</span>
+<span id="L788"><a href="#L788"> 788</a> </span>
+<span id="L789"><a href="#L789"> 789</a> /-- The configuration `c` is *symmetric* about the axis `a`: the reflection `σ_a` sends the</span>
+<span id="L790"><a href="#L790"> 790</a> robot `i` to the robot `twin i`. -/</span>
+<span id="L791"><a href="#L791"> 791</a> def Symmetric {n k : ℕ} (hk : 0 &lt; k) (a : ZMod n) (c : Config n k) : Prop :=</span>
+<span id="L792"><a href="#L792"> 792</a>   ∀ i : Fin k, refl a (c.nodes i) = c.nodes (twin hk i)</span>
+<span id="L793"><a href="#L793"> 793</a> </span>
+<span id="L794"><a href="#L794"> 794</a> /-- The index of a robot determines it. -/</span>
+<span id="L795"><a href="#L795"> 795</a> theorem zidx_injective {k : ℕ} (hk : 0 &lt; k) : Function.Injective (zidx hk) := by</span>
+<span id="L796"><a href="#L796"> 796</a>   intro i j h</span>
+<span id="L797"><a href="#L797"> 797</a>   rw [← ofzidx_zidx hk i, ← ofzidx_zidx hk j]</span>
+<span id="L798"><a href="#L798"> 798</a>   exact congrArg (ofzidx hk) h</span>
+<span id="L799"><a href="#L799"> 799</a> </span>
+<span id="L800"><a href="#L800"> 800</a> /-- The index of a robot determines it. -/</span>
+<span id="L801"><a href="#L801"> 801</a> theorem ofzidx_inj_iff {k : ℕ} (hk : 0 &lt; k) {x y : ZMod k} :</span>
+<span id="L802"><a href="#L802"> 802</a>     ofzidx hk x = ofzidx hk y ↔ x = y := by</span>
+<span id="L803"><a href="#L803"> 803</a>   constructor</span>
+<span id="L804"><a href="#L804"> 804</a>   · intro h</span>
+<span id="L805"><a href="#L805"> 805</a>     rw [← zidx_ofzidx hk x, ← zidx_ofzidx hk y, h]</span>
+<span id="L806"><a href="#L806"> 806</a>   · intro h</span>
+<span id="L807"><a href="#L807"> 807</a>     rw [h]</span>
+<span id="L808"><a href="#L808"> 808</a> </span>
+<span id="L809"><a href="#L809"> 809</a> /-- The reversal of a reading is the reading of the other direction. -/</span>
+<span id="L810"><a href="#L810"> 810</a> theorem rev_apply {k : ℕ} (f : Fin k → ℤ) (j : Fin k) : rev f j = f (prevFin j) := rfl</span>
+<span id="L811"><a href="#L811"> 811</a> </span>
+<span id="L812"><a href="#L812"> 812</a> theorem rev_rev {k : ℕ} (f : Fin k → ℤ) : rev (rev f) = f := by</span>
+<span id="L813"><a href="#L813"> 813</a>   funext j</span>
+<span id="L814"><a href="#L814"> 814</a>   rw [rev_apply, rev_apply]</span>
+<span id="L815"><a href="#L815"> 815</a>   have h : prevFin (prevFin j) = j := by</span>
+<span id="L816"><a href="#L816"> 816</a>     apply Fin.ext</span>
+<span id="L817"><a href="#L817"> 817</a>     simp only [prevFin, Fin.val_mk]</span>
+<span id="L818"><a href="#L818"> 818</a>     omega</span>
+<span id="L819"><a href="#L819"> 819</a>   rw [h]</span>
+<span id="L820"><a href="#L820"> 820</a> </span>
+<span id="L821"><a href="#L821"> 821</a> /-- The index of the last robot is the index of `j` minus one. -/</span>
+<span id="L822"><a href="#L822"> 822</a> theorem zidx_rev {k : ℕ} (hk : 0 &lt; k) (j : Fin k) :</span>
+<span id="L823"><a href="#L823"> 823</a>     zidx hk (prevFin j) = -1 - zidx hk j := by</span>
+<span id="L824"><a href="#L824"> 824</a>   have hk1 : ((k - 1 : ℕ) : ZMod k) = -1 := by</span>
+<span id="L825"><a href="#L825"> 825</a>     have h2 : (k - 1 : ℕ) = (k : ℕ) - 1 := by omega</span>
+<span id="L826"><a href="#L826"> 826</a>     rw [h2, Nat.cast_sub (by omega), ZMod.natCast_self k]</span>
+<span id="L827"><a href="#L827"> 827</a>     ring</span>
+<span id="L828"><a href="#L828"> 828</a>   have h1 : ((k - 1 - j.val : ℕ) : ZMod k) = -1 - (j.val : ZMod k) := by</span>
+<span id="L829"><a href="#L829"> 829</a>     have h2 : (k - 1 - j.val : ℕ) = (k - 1) - j.val := by omega</span>
+<span id="L830"><a href="#L830"> 830</a>     rw [h2, Nat.cast_sub (by omega), hk1]</span>
+<span id="L831"><a href="#L831"> 831</a>   have h3 : zidx hk (prevFin j) = ((k - 1 - j.val : ℕ) : ZMod k) := by</span>
+<span id="L832"><a href="#L832"> 832</a>     rw [zidx_eq]</span>
+<span id="L833"><a href="#L833"> 833</a>     rfl</span>
+<span id="L834"><a href="#L834"> 834</a>   rw [h3, h1, zidx_eq]</span>
+<span id="L835"><a href="#L835"> 835</a> </span>
+<span id="L836"><a href="#L836"> 836</a> /-- The palindrome, in the form in which it is used: the gap at the index `x` is the gap at the</span>
+<span id="L837"><a href="#L837"> 837</a> index `-2-x`. -/</span>
+<span id="L838"><a href="#L838"> 838</a> theorem palindromic_zmod {n k : ℕ} (hk : 0 &lt; k) (c : Config n k) (hpal : Palindromic hk c)</span>
+<span id="L839"><a href="#L839"> 839</a>     (x : ZMod k) : c.gaps (ofzidx hk x) = c.gaps (ofzidx hk (-2 - x)) := by</span>
+<span id="L840"><a href="#L840"> 840</a>   calc c.gaps (ofzidx hk x) = c.gaps (twin hk (csucc hk (ofzidx hk x))) := hpal (ofzidx hk x)</span>
+<span id="L841"><a href="#L841"> 841</a>     _ = c.gaps (ofzidx hk (-2 - x)) := by</span>
+<span id="L842"><a href="#L842"> 842</a>       rw [← ofzidx_zidx hk (twin hk (csucc hk (ofzidx hk x)))]</span>
+<span id="L843"><a href="#L843"> 843</a>       apply congrArg c.gaps</span>
+<span id="L844"><a href="#L844"> 844</a>       apply congrArg (ofzidx hk)</span>
+<span id="L845"><a href="#L845"> 845</a>       rw [zidx_twin, zidx_csucc, zidx_ofzidx]</span>
+<span id="L846"><a href="#L846"> 846</a>       ring</span>
+<span id="L847"><a href="#L847"> 847</a> </span>
+<span id="L848"><a href="#L848"> 848</a> /-- **The mirror lemma**, one entry at a time. The view of the robot that is the mirror image of</span>
+<span id="L849"><a href="#L849"> 849</a> `i` is the mirror image of the view of `i`: its two readings are the two readings of `i`,</span>
+<span id="L850"><a href="#L850"> 850</a> exchanged. This is the step &quot;twins `x` and `σ(x)` have mirrored views&quot; of the proof of Lemma B of</span>
+<span id="L851"><a href="#L851"> 851</a> the report. -/</span>
+<span id="L852"><a href="#L852"> 852</a> theorem readF_twin&#x27; {n k : ℕ} (hk : 0 &lt; k) (c : Config n k) (hpal : Palindromic hk c) (i j : Fin k) :</span>
+<span id="L853"><a href="#L853"> 853</a>     readF hk c (twin hk i) j = rev (readF hk c i) j := by</span>
+<span id="L854"><a href="#L854"> 854</a>   rw [readF, rev, readF]</span>
+<span id="L855"><a href="#L855"> 855</a>   rw [palindromic_zmod hk c hpal (zidx hk (twin hk i) + zidx hk j)]</span>
+<span id="L856"><a href="#L856"> 856</a>   apply congrArg c.gaps</span>
+<span id="L857"><a href="#L857"> 857</a>   rw [ofzidx_inj_iff]</span>
+<span id="L858"><a href="#L858"> 858</a>   rw [zidx_twin, zidx_rev]</span>
+<span id="L859"><a href="#L859"> 859</a>   ring</span>
+<span id="L860"><a href="#L860"> 860</a> </span>
+<span id="L861"><a href="#L861"> 861</a> /-- **The mirror lemma.** -/</span>
+<span id="L862"><a href="#L862"> 862</a> theorem readF_twin {n k : ℕ} (hk : 0 &lt; k) (c : Config n k) (hpal : Palindromic hk c) (i : Fin k) :</span>
+<span id="L863"><a href="#L863"> 863</a>     readF hk c (twin hk i) = rev (readF hk c i) := by</span>
+<span id="L864"><a href="#L864"> 864</a>   funext j</span>
+<span id="L865"><a href="#L865"> 865</a>   exact readF_twin&#x27; hk c hpal i j</span>
+<span id="L866"><a href="#L866"> 866</a> </span>
+<span id="L867"><a href="#L867"> 867</a> /-- The mirror image of the mirror image of a robot is the robot itself. -/</span>
+<span id="L868"><a href="#L868"> 868</a> theorem twin_twin {k : ℕ} (hk : 0 &lt; k) (i : Fin k) : twin hk (twin hk i) = i := by</span>
+<span id="L869"><a href="#L869"> 869</a>   ext</span>
+<span id="L870"><a href="#L870"> 870</a>   simp [twin]</span>
+<span id="L871"><a href="#L871"> 871</a>   omega</span>
+<span id="L872"><a href="#L872"> 872</a> </span>
+<span id="L873"><a href="#L873"> 873</a> /-- The scheduler&#x27;s strategy of Lemma B: in a configuration whose view is symmetric, the two</span>
+<span id="L874"><a href="#L874"> 874</a> robots that are mirror images of each other are sent in opposite directions. -/</span>
+<span id="L875"><a href="#L875"> 875</a> def symmSched {n k : ℕ} (hk : 0 &lt; k) (c : Config n k) (i : Fin k) : Bool :=</span>
+<span id="L876"><a href="#L876"> 876</a>   i.val &lt; (twin hk i).val</span>
+<span id="L877"><a href="#L877"> 877</a> </span>
+<span id="L878"><a href="#L878"> 878</a> /-- The strategy of Lemma B sends the twins in opposite directions. -/</span>
+<span id="L879"><a href="#L879"> 879</a> theorem symmSched_twin {n k : ℕ} (hk : 0 &lt; k) (he : Even k) (c : Config n k) (i : Fin k) :</span>
+<span id="L880"><a href="#L880"> 880</a>     symmSched hk c (twin hk i) = ! symmSched hk c i := by</span>
+<span id="L881"><a href="#L881"> 881</a>   have hne : (twin hk i).val ≠ i.val := by</span>
+<span id="L882"><a href="#L882"> 882</a>     intro h</span>
+<span id="L883"><a href="#L883"> 883</a>     have h2 : twin hk i = i := Fin.ext h</span>
+<span id="L884"><a href="#L884"> 884</a>     exact (twin_ne_self hk he i) h2</span>
+<span id="L885"><a href="#L885"> 885</a>   have hinv : twin hk (twin hk i) = i := twin_twin hk i</span>
+<span id="L886"><a href="#L886"> 886</a>   have h1 : (twin hk (twin hk i)).val = i.val := by rw [hinv]</span>
+<span id="L887"><a href="#L887"> 887</a>   unfold symmSched</span>
+<span id="L888"><a href="#L888"> 888</a>   rw [h1]</span>
+<span id="L889"><a href="#L889"> 889</a>   by_cases h : i.val &lt; (twin hk i).val</span>
+<span id="L890"><a href="#L890"> 890</a>   · have h2 : ¬ (twin hk i).val &lt; i.val := by omega</span>
+<span id="L891"><a href="#L891"> 891</a>     simp [h, h2]</span>
+<span id="L892"><a href="#L892"> 892</a>   · have h2 : (twin hk i).val &lt; i.val := by omega</span>
+<span id="L893"><a href="#L893"> 893</a>     simp [h, h2]</span>
+<span id="L894"><a href="#L894"> 894</a> </span>
+<span id="L895"><a href="#L895"> 895</a> /-- In a configuration whose view is not symmetric, the direction of the move is determined by</span>
+<span id="L896"><a href="#L896"> 896</a> the content of the view, and the scheduler has no say. -/</span>
+<span id="L897"><a href="#L897"> 897</a> theorem disp_asym {n k : ℕ} (hk : 0 &lt; k) (A : Algo k) (c : Config n k) (sched : Fin k → Bool)</span>
+<span id="L898"><a href="#L898"> 898</a>     (i : Fin k) (hne : readF hk c i ≠ readB hk c i) :</span>
+<span id="L899"><a href="#L899"> 899</a>     disp hk A c sched i =</span>
+<span id="L900"><a href="#L900"> 900</a>       match A.decide (readF hk c i) (readB hk c i) with</span>
+<span id="L901"><a href="#L901"> 901</a>       | .stay =&gt; 0</span>
+<span id="L902"><a href="#L902"> 902</a>       | .first =&gt; 1</span>
+<span id="L903"><a href="#L903"> 903</a>       | .second =&gt; -1 := by</span>
+<span id="L904"><a href="#L904"> 904</a>   unfold disp</span>
+<span id="L905"><a href="#L905"> 905</a>   cases h : A.decide (readF hk c i) (readB hk c i) with</span>
+<span id="L906"><a href="#L906"> 906</a>   | stay =&gt; rfl</span>
+<span id="L907"><a href="#L907"> 907</a>   | first =&gt;</span>
+<span id="L908"><a href="#L908"> 908</a>     simp only [h, dirOf, if_neg hne]</span>
+<span id="L909"><a href="#L909"> 909</a>     rfl</span>
+<span id="L910"><a href="#L910"> 910</a>   | second =&gt;</span>
+<span id="L911"><a href="#L911"> 911</a>     simp only [h, dirOf, if_neg hne]</span>
+<span id="L912"><a href="#L912"> 912</a>     rfl</span>
+<span id="L913"><a href="#L913"> 913</a> </span>
+<span id="L914"><a href="#L914"> 914</a> /-- **The twins move in opposite directions.** This is the step &quot;the scheduler keeps the</span>
+<span id="L915"><a href="#L915"> 915</a> configuration `σ`-symmetric&quot; of the proof of Lemma B of the report. -/</span>
+<span id="L916"><a href="#L916"> 916</a> theorem disp_twin {n k : ℕ} (hk : 0 &lt; k) (he : Even k) (A : Algo k) (c : Config n k)</span>
+<span id="L917"><a href="#L917"> 917</a>     (hpal : Palindromic hk c) (i : Fin k) :</span>
+<span id="L918"><a href="#L918"> 918</a>     disp hk A c (symmSched hk c) (twin hk i) = - disp hk A c (symmSched hk c) i := by</span>
+<span id="L919"><a href="#L919"> 919</a>   have h1 : readF hk c (twin hk i) = rev (readF hk c i) := by</span>
+<span id="L920"><a href="#L920"> 920</a>     funext l</span>
+<span id="L921"><a href="#L921"> 921</a>     exact readF_twin&#x27; hk c hpal i l</span>
+<span id="L922"><a href="#L922"> 922</a>   have h2 : readB hk c (twin hk i) = readF hk c i := by</span>
+<span id="L923"><a href="#L923"> 923</a>     rw [readB, h1, rev_rev]</span>
+<span id="L924"><a href="#L924"> 924</a>   by_cases hsym : readF hk c i = readB hk c i</span>
+<span id="L925"><a href="#L925"> 925</a>   · -- the view is symmetric: the scheduler sends the twins in opposite directions</span>
+<span id="L926"><a href="#L926"> 926</a>     have h3 : readF hk c i = rev (readF hk c i) := by</span>
+<span id="L927"><a href="#L927"> 927</a>       rw [← readB]</span>
+<span id="L928"><a href="#L928"> 928</a>       exact hsym</span>
+<span id="L929"><a href="#L929"> 929</a>     have hsym&#x27; : readF hk c (twin hk i) = readB hk c (twin hk i) := by</span>
+<span id="L930"><a href="#L930"> 930</a>       rw [h1, h2, ← h3]</span>
+<span id="L931"><a href="#L931"> 931</a>     have hact : A.decide (readF hk c (twin hk i)) (readB hk c (twin hk i))</span>
+<span id="L932"><a href="#L932"> 932</a>         = A.decide (readF hk c i) (readB hk c i) := by</span>
+<span id="L933"><a href="#L933"> 933</a>       calc A.decide (readF hk c (twin hk i)) (readB hk c (twin hk i))</span>
+<span id="L934"><a href="#L934"> 934</a>           = A.decide (rev (readF hk c i)) (readF hk c i) := by rw [h1, h2]</span>
+<span id="L935"><a href="#L935"> 935</a>         _ = A.decide (readB hk c i) (readF hk c i) := by rw [readB]</span>
+<span id="L936"><a href="#L936"> 936</a>         _ = A.decide (readF hk c i) (readB hk c i) := by rw [hsym]</span>
+<span id="L937"><a href="#L937"> 937</a>     rw [disp_symm hk A c (symmSched hk c) (twin hk i) hsym&#x27;,</span>
+<span id="L938"><a href="#L938"> 938</a>       disp_symm hk A c (symmSched hk c) i hsym, hact]</span>
+<span id="L939"><a href="#L939"> 939</a>     cases h : A.decide (readF hk c i) (readB hk c i) with</span>
+<span id="L940"><a href="#L940"> 940</a>     | stay =&gt; simp [h]</span>
+<span id="L941"><a href="#L941"> 941</a>     | first =&gt;</span>
+<span id="L942"><a href="#L942"> 942</a>       rw [symmSched_twin hk he c i]</span>
+<span id="L943"><a href="#L943"> 943</a>       cases hb : symmSched hk c i &lt;;&gt; simp [hb]</span>
+<span id="L944"><a href="#L944"> 944</a>     | second =&gt;</span>
+<span id="L945"><a href="#L945"> 945</a>       rw [symmSched_twin hk he c i]</span>
+<span id="L946"><a href="#L946"> 946</a>       cases hb : symmSched hk c i &lt;;&gt; simp [hb]</span>
+<span id="L947"><a href="#L947"> 947</a>   · -- the view is not symmetric: the direction is determined by the content of the view</span>
+<span id="L948"><a href="#L948"> 948</a>     have hsym&#x27; : readF hk c (twin hk i) ≠ readB hk c (twin hk i) := by</span>
+<span id="L949"><a href="#L949"> 949</a>       intro heq</span>
+<span id="L950"><a href="#L950"> 950</a>       have hthis : rev (readF hk c i) = readF hk c i := by</span>
+<span id="L951"><a href="#L951"> 951</a>         calc rev (readF hk c i) = readF hk c (twin hk i) := h1.symm</span>
+<span id="L952"><a href="#L952"> 952</a>           _ = readB hk c (twin hk i) := heq</span>
+<span id="L953"><a href="#L953"> 953</a>           _ = readF hk c i := h2</span>
+<span id="L954"><a href="#L954"> 954</a>       have h4 : readB hk c i = readF hk c i := by</span>
+<span id="L955"><a href="#L955"> 955</a>         rw [readB, hthis]</span>
+<span id="L956"><a href="#L956"> 956</a>       exact hsym h4.symm</span>
+<span id="L957"><a href="#L957"> 957</a>     have hact : A.decide (readF hk c (twin hk i)) (readB hk c (twin hk i))</span>
+<span id="L958"><a href="#L958"> 958</a>         = (A.decide (readF hk c i) (readB hk c i)).swap := by</span>
+<span id="L959"><a href="#L959"> 959</a>       rw [h1, h2]</span>
+<span id="L960"><a href="#L960"> 960</a>       exact A.consistent (readF hk c i) (readB hk c i) hsym</span>
+<span id="L961"><a href="#L961"> 961</a>     rw [disp_asym hk A c (symmSched hk c) (twin hk i) hsym&#x27;,</span>
+<span id="L962"><a href="#L962"> 962</a>       disp_asym hk A c (symmSched hk c) i hsym, hact]</span>
+<span id="L963"><a href="#L963"> 963</a>     cases h : A.decide (readF hk c i) (readB hk c i) with</span>
+<span id="L964"><a href="#L964"> 964</a>     | stay =&gt; simp [h]</span>
+<span id="L965"><a href="#L965"> 965</a>     | first =&gt; simp [h]</span>
+<span id="L966"><a href="#L966"> 966</a>     | second =&gt; simp [h]</span>
+<span id="L967"><a href="#L967"> 967</a> </span>
+<span id="L968"><a href="#L968"> 968</a> /-- The reflection sends `x + d` to `σ(x) - d`. -/</span>
+<span id="L969"><a href="#L969"> 969</a> theorem refl_add {n : ℕ} (a x d : ZMod n) : refl a (x + d) = refl a x - d := by</span>
+<span id="L970"><a href="#L970"> 970</a>   simp only [refl]</span>
+<span id="L971"><a href="#L971"> 971</a>   ring</span>
+<span id="L972"><a href="#L972"> 972</a> </span>
+<span id="L973"><a href="#L973"> 973</a> /-- **The adversary keeps the configuration symmetric.** One round of the adversary&#x27;s execution</span>
+<span id="L974"><a href="#L974"> 974</a> from a symmetric configuration is symmetric again. -/</span>
+<span id="L975"><a href="#L975"> 975</a> theorem step_symmetric {n k : ℕ} (hk : 0 &lt; k) (he : Even k) (A : Algo k) (a : ZMod n) (c : Config n k)</span>
+<span id="L976"><a href="#L976"> 976</a>     (hsym : Symmetric hk a c) (hpal : Palindromic hk c) :</span>
+<span id="L977"><a href="#L977"> 977</a>     Symmetric hk a (step hk A c (symmSched hk c)) ∧ Palindromic hk (step hk A c (symmSched hk c)) := by</span>
+<span id="L978"><a href="#L978"> 978</a>   constructor</span>
+<span id="L979"><a href="#L979"> 979</a>   · intro i</span>
+<span id="L980"><a href="#L980"> 980</a>     simp only [step]</span>
+<span id="L981"><a href="#L981"> 981</a>     have hd := disp_twin hk he A c hpal i</span>
+<span id="L982"><a href="#L982"> 982</a>     have hnode := hsym i</span>
+<span id="L983"><a href="#L983"> 983</a>     rw [hd]</span>
+<span id="L984"><a href="#L984"> 984</a>     rw [refl_add, hnode, Int.cast_neg]</span>
+<span id="L985"><a href="#L985"> 985</a>     ring</span>
+<span id="L986"><a href="#L986"> 986</a>   · intro j</span>
+<span id="L987"><a href="#L987"> 987</a>     simp only [step]</span>
+<span id="L988"><a href="#L988"> 988</a>     have hd := disp_twin hk he A c hpal j</span>
+<span id="L989"><a href="#L989"> 989</a>     have hd2 := disp_twin hk he A c hpal (csucc hk j)</span>
+<span id="L990"><a href="#L990"> 990</a>     have hpal&#x27; := hpal j</span>
+<span id="L991"><a href="#L991"> 991</a>     have htw : twin hk (twin hk j) = j := twin_twin hk j</span>
+<span id="L992"><a href="#L992"> 992</a>     have hsucc : csucc hk (twin hk (csucc hk j)) = twin hk j := by</span>
+<span id="L993"><a href="#L993"> 993</a>       have hz : zidx hk (csucc hk (twin hk (csucc hk j))) = zidx hk (twin hk j) := by</span>
+<span id="L994"><a href="#L994"> 994</a>         rw [zidx_csucc, zidx_twin, zidx_csucc, zidx_twin]</span>
+<span id="L995"><a href="#L995"> 995</a>         ring</span>
+<span id="L996"><a href="#L996"> 996</a>       rw [← ofzidx_zidx hk (csucc hk (twin hk (csucc hk j))), hz]</span>
+<span id="L997"><a href="#L997"> 997</a>       exact ofzidx_zidx hk _</span>
+<span id="L998"><a href="#L998"> 998</a>     rw [hpal&#x27;, hd2, hsucc, hd]</span>
+<span id="L999"><a href="#L999"> 999</a>     ring</span>
+<span id="L1000"><a href="#L1000">1000</a> </span>
+<span id="L1001"><a href="#L1001">1001</a> /-- The scheduler&#x27;s strategy of Lemma B, as a strategy of the execution: it does not depend on</span>
+<span id="L1002"><a href="#L1002">1002</a> the round. -/</span>
+<span id="L1003"><a href="#L1003">1003</a> def symmSchedT {n k : ℕ} (hk : 0 &lt; k) (t : ℕ) (c : Config n k) (i : Fin k) : Bool :=</span>
+<span id="L1004"><a href="#L1004">1004</a>   symmSched hk c i</span>
+<span id="L1005"><a href="#L1005">1005</a> </span>
+<span id="L1006"><a href="#L1006">1006</a> theorem symmSchedT_eq {n k : ℕ} (hk : 0 &lt; k) (t : ℕ) (c : Config n k) :</span>
+<span id="L1007"><a href="#L1007">1007</a>     symmSchedT hk t c = symmSched hk c := by rfl</span>
+<span id="L1008"><a href="#L1008">1008</a> </span>
+<span id="L1009"><a href="#L1009">1009</a> /-- **The adversary keeps the configuration symmetric.** Every configuration of the adversary&#x27;s</span>
+<span id="L1010"><a href="#L1010">1010</a> execution from a symmetric start is symmetric again. -/</span>
+<span id="L1011"><a href="#L1011">1011</a> theorem run_symmetric {n k : ℕ} (hk : 0 &lt; k) (he : Even k) (A : Algo k) (a : ZMod n)</span>
+<span id="L1012"><a href="#L1012">1012</a>     (c₀ : Config n k) (hsym : Symmetric hk a c₀) (hpal : Palindromic hk c₀) (t : ℕ) :</span>
+<span id="L1013"><a href="#L1013">1013</a>     Symmetric hk a (run hk A c₀ (symmSchedT hk) t) ∧ Palindromic hk (run hk A c₀ (symmSchedT hk) t) := by</span>
+<span id="L1014"><a href="#L1014">1014</a>   induction t with</span>
+<span id="L1015"><a href="#L1015">1015</a>   | zero =&gt; exact ⟨hsym, hpal⟩</span>
+<span id="L1016"><a href="#L1016">1016</a>   | succ t ih =&gt;</span>
+<span id="L1017"><a href="#L1017">1017</a>     rcases ih with ⟨hs, hp⟩</span>
+<span id="L1018"><a href="#L1018">1018</a>     have hstep := step_symmetric hk he A a _ hs hp</span>
+<span id="L1019"><a href="#L1019">1019</a>     refine ⟨?_, ?_⟩</span>
+<span id="L1020"><a href="#L1020">1020</a>     · rw [run, symmSchedT_eq]</span>
+<span id="L1021"><a href="#L1021">1021</a>       exact hstep.1</span>
+<span id="L1022"><a href="#L1022">1022</a>     · rw [run, symmSchedT_eq]</span>
+<span id="L1023"><a href="#L1023">1023</a>       exact hstep.2</span>
+<span id="L1024"><a href="#L1024">1024</a> </span>
+<span id="L1025"><a href="#L1025">1025</a> /-- **Lemma B (an even number of robots).** Let the ring have `n ≥ 3` nodes and let `k` be an even</span>
+<span id="L1026"><a href="#L1026">1026</a> number of robots. If the configuration is symmetric about an axis of the ring and no robot lies on</span>
+<span id="L1027"><a href="#L1027">1027</a> the axis, then no algorithm explores the ring perpetually and exclusively: the adversary keeps the</span>
+<span id="L1028"><a href="#L1028">1028</a> configuration symmetric, and a robot that reaches a node of the axis reaches it together with its</span>
+<span id="L1029"><a href="#L1029">1029</a> mirror image, which is a collision.</span>
+<span id="L1030"><a href="#L1030">1030</a> </span>
+<span id="L1031"><a href="#L1031">1031</a> This is Lemma B of `proof/ring-exclusive-multiple-3.md` (stated by [Ilc19] from [BMPT10]). The</span>
+<span id="L1032"><a href="#L1032">1032</a> report starts from a configuration in which the `k` robots are placed in `k/2` mirror pairs, and</span>
+<span id="L1033"><a href="#L1033">1033</a> concludes that &quot;no robot ever stands on `w` or crosses `e_1` or `e_2`&quot;; the case formalised here</span>
+<span id="L1034"><a href="#L1034">1034</a> is the one in which the axis meets a node `w` of the ring, which is the case of an odd number of</span>
+<span id="L1035"><a href="#L1035">1035</a> nodes (and of an even number of nodes whose axis passes through two nodes). -/</span>
+<span id="L1036"><a href="#L1036">1036</a> theorem no_perpetual_exploration_symmetric {n k : ℕ} (hk : 0 &lt; k) (he : Even k) (hn : 3 ≤ n)</span>
+<span id="L1037"><a href="#L1037">1037</a>     (A : Algo k) (c₀ : Config n k) (a : ZMod n)</span>
+<span id="L1038"><a href="#L1038">1038</a>     (hsym : Symmetric hk a c₀) (hpal : Palindromic hk c₀)</span>
+<span id="L1039"><a href="#L1039">1039</a>     (hnodes : Function.Injective c₀.nodes)</span>
+<span id="L1040"><a href="#L1040">1040</a>     (haxis : ∃ w : ZMod n, refl a w = w) :</span>
+<span id="L1041"><a href="#L1041">1041</a>     ∃ e : Execution hk A c₀, ¬ ExclusivePerpetualExploration e := by</span>
+<span id="L1042"><a href="#L1042">1042</a>   obtain ⟨w, hw⟩ := haxis</span>
+<span id="L1043"><a href="#L1043">1043</a>   have hnoaxis : ∀ i, refl a (c₀.nodes i) ≠ c₀.nodes i := by</span>
+<span id="L1044"><a href="#L1044">1044</a>     intro i h</span>
+<span id="L1045"><a href="#L1045">1045</a>     have h1 := hsym i</span>
+<span id="L1046"><a href="#L1046">1046</a>     rw [h] at h1</span>
+<span id="L1047"><a href="#L1047">1047</a>     have h2 : twin hk i = i := hnodes h1.symm</span>
+<span id="L1048"><a href="#L1048">1048</a>     exact (twin_ne_self hk he i) h2</span>
+<span id="L1049"><a href="#L1049">1049</a>   have hclaim : ∀ t, (∀ t&#x27; &lt; t, Exclusive (run hk A c₀ (symmSchedT hk) t&#x27;)</span>
+<span id="L1050"><a href="#L1050">1050</a>         (run hk A c₀ (symmSchedT hk) (t&#x27; + 1))) →</span>
+<span id="L1051"><a href="#L1051">1051</a>       ∀ i, (run hk A c₀ (symmSchedT hk) t).nodes i ≠ w := by</span>
+<span id="L1052"><a href="#L1052">1052</a>     intro t</span>
+<span id="L1053"><a href="#L1053">1053</a>     induction t with</span>
+<span id="L1054"><a href="#L1054">1054</a>     | zero =&gt;</span>
+<span id="L1055"><a href="#L1055">1055</a>       intro _ i h</span>
+<span id="L1056"><a href="#L1056">1056</a>       have h1 : (run hk A c₀ (symmSchedT hk) 0).nodes i = c₀.nodes i := by simp [run]</span>
+<span id="L1057"><a href="#L1057">1057</a>       rw [h1] at h</span>
+<span id="L1058"><a href="#L1058">1058</a>       have h2 : refl a (c₀.nodes i) = c₀.nodes i := by</span>
+<span id="L1059"><a href="#L1059">1059</a>         rw [h, hw]</span>
+<span id="L1060"><a href="#L1060">1060</a>       exact hnoaxis i h2</span>
+<span id="L1061"><a href="#L1061">1061</a>     | succ t ih =&gt;</span>
+<span id="L1062"><a href="#L1062">1062</a>       intro hex i h</span>
+<span id="L1063"><a href="#L1063">1063</a>       have hex&#x27; : Exclusive (run hk A c₀ (symmSchedT hk) t) (run hk A c₀ (symmSchedT hk) (t + 1)) :=</span>
+<span id="L1064"><a href="#L1064">1064</a>         hex t (by omega)</span>
+<span id="L1065"><a href="#L1065">1065</a>       have hs1 := (run_symmetric hk he A a c₀ hsym hpal (t + 1)).1</span>
+<span id="L1066"><a href="#L1066">1066</a>       have htw : (run hk A c₀ (symmSchedT hk) (t + 1)).nodes (twin hk i)</span>
+<span id="L1067"><a href="#L1067">1067</a>           = refl a ((run hk A c₀ (symmSchedT hk) (t + 1)).nodes i) := (hs1 i).symm</span>
+<span id="L1068"><a href="#L1068">1068</a>       have h2 : (run hk A c₀ (symmSchedT hk) (t + 1)).nodes (twin hk i) = w := by</span>
+<span id="L1069"><a href="#L1069">1069</a>         rw [htw, h, hw]</span>
+<span id="L1070"><a href="#L1070">1070</a>       have h3 : (run hk A c₀ (symmSchedT hk) (t + 1)).nodes i</span>
+<span id="L1071"><a href="#L1071">1071</a>           = (run hk A c₀ (symmSchedT hk) (t + 1)).nodes (twin hk i) := by rw [h, h2]</span>
+<span id="L1072"><a href="#L1072">1072</a>       have h4 : i = twin hk i := hex&#x27;.1 h3</span>
+<span id="L1073"><a href="#L1073">1073</a>       exact (twin_ne_self hk he i) h4.symm</span>
+<span id="L1074"><a href="#L1074">1074</a>   refine ⟨Execution.ofRun hk A c₀ (symmSchedT hk), fun h =&gt; ?_⟩</span>
+<span id="L1075"><a href="#L1075">1075</a>   obtain ⟨hex, hexp⟩ := h</span>
+<span id="L1076"><a href="#L1076">1076</a>   have hwnever : ∀ t i, ((Execution.ofRun hk A c₀ (symmSchedT hk)).conf t).nodes i ≠ w := by</span>
+<span id="L1077"><a href="#L1077">1077</a>     intro t i</span>
+<span id="L1078"><a href="#L1078">1078</a>     have h1 := hclaim t (fun t&#x27; ht&#x27; =&gt; hex t&#x27;) i</span>
+<span id="L1079"><a href="#L1079">1079</a>     rwa [← Execution.ofRun_conf] at h1</span>
+<span id="L1080"><a href="#L1080">1080</a>   obtain ⟨t&#x27;, -, hnode⟩ := hexp w 0 (robot0 hk)</span>
+<span id="L1081"><a href="#L1081">1081</a>   exact hwnever t&#x27; (robot0 hk) hnode</span>
+<span id="L1082"><a href="#L1082">1082</a> </span>
+<span id="L1083"><a href="#L1083">1083</a> end MobilityMatters.Theorems.RingExclusiveLowerBounds</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

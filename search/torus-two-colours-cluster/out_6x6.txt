@@ -1,0 +1,197 @@
+=== torus 6 x 6 ===
+
+--- 5.1  straight, all three the same colour (S1) ---
+S1  rw=towards  mu=idle            x
+S1  rw=towards  mu=any             x
+S1  rw=away     mu=idle            A
+S1  rw=away     mu=any             A B+
+S1  rw=perp     mu=idle            A
+S1  rw=perp     mu=any             A B+ C-straight
+S1  rw=idle     mu=idle            C-straight
+S1  rw=idle     mu=any             A x
+
+--- 5.2  straight, the two ends the same colour (S3) ---
+S3  rw=towards  mu=idle            x
+S3  rw=towards  mu=any             x
+S3  rw=away     mu=idle            A
+S3  rw=away     mu=any             A B
+S3  rw=perp     mu=idle            A
+S3  rw=perp     mu=any             A B* C-straight
+S3  rw=idle     mu=idle            C-straight
+S3  rw=idle     mu=any             A x
+
+--- 5.3  bent, all three the same colour (B1) ---
+B1  ra=towards  mu=to_any          x
+B1  ra=towards  mu=from_both       x
+B1  ra=towards  mu=idle            x
+B1  ra=away     mu=to_any          B+
+B1  ra=away     mu=from_both       A
+B1  ra=away     mu=idle            A
+B1  ra=perp     mu=to_any          B+ C-straight x
+B1  ra=perp     mu=from_both       A B+ x
+B1  ra=perp     mu=idle            A x
+B1  ra=idle     mu=to_any          x
+B1  ra=idle     mu=from_both       A
+B1  ra=idle     mu=idle            C-bent
+
+--- 5.4  bent, the two ends the same colour (B3) ---
+B3  ra=towards  mu=to_any          x
+B3  ra=towards  mu=from_both       x
+B3  ra=towards  mu=idle            x
+B3  ra=away     mu=to_any          B*
+B3  ra=away     mu=from_both       A
+B3  ra=away     mu=idle            A
+B3  ra=perp     mu=to_any          B* C-straight x
+B3  ra=perp     mu=from_both       A B* x
+B3  ra=perp     mu=idle            A x
+B3  ra=idle     mu=to_any          x
+B3  ra=idle     mu=from_both       A
+B3  ra=idle     mu=idle            C-bent
+
+--- 5.5  straight, the two adjacent the same colour (S2) ---
+S2  mu=tW   rw=towards  se=towards  x
+S2  mu=tW   rw=towards  se=away     x
+S2  mu=tW   rw=towards  se=perp     x
+S2  mu=tW   rw=towards  se=idle     x
+S2  mu=tW   rw=away     se=towards  C-straight
+S2  mu=tW   rw=away     se=away     B+
+S2  mu=tW   rw=away     se=perp     B+
+S2  mu=tW   rw=away     se=idle     B+
+S2  mu=tW   rw=perp     se=towards  C-bent
+S2  mu=tW   rw=perp     se=away     B+
+S2  mu=tW   rw=perp     se=perp     B+
+S2  mu=tW   rw=perp     se=idle     B+
+S2  mu=tW   rw=idle     se=towards  x
+S2  mu=tW   rw=idle     se=away     x
+S2  mu=tW   rw=idle     se=perp     x
+S2  mu=tW   rw=idle     se=idle     x
+S2  mu=tE   rw=towards  se=towards  x
+S2  mu=tE   rw=towards  se=away     C-straight
+S2  mu=tE   rw=towards  se=perp     C-bent
+S2  mu=tE   rw=towards  se=idle     x
+S2  mu=tE   rw=away     se=towards  x
+S2  mu=tE   rw=away     se=away     B
+S2  mu=tE   rw=away     se=perp     B*
+S2  mu=tE   rw=away     se=idle     x
+S2  mu=tE   rw=perp     se=towards  x
+S2  mu=tE   rw=perp     se=away     B
+S2  mu=tE   rw=perp     se=perp     B*
+S2  mu=tE   rw=perp     se=idle     x
+S2  mu=tE   rw=idle     se=towards  x
+S2  mu=tE   rw=idle     se=away     B
+S2  mu=tE   rw=idle     se=perp     B*
+S2  mu=tE   rw=idle     se=idle     x
+S2  mu=perp rw=towards  se=towards  x
+S2  mu=perp rw=towards  se=away     B+
+S2  mu=perp rw=towards  se=perp     B+ C-bent
+S2  mu=perp rw=towards  se=idle     C-bent
+S2  mu=perp rw=away     se=towards  B*
+S2  mu=perp rw=away     se=away     A
+S2  mu=perp rw=away     se=perp     A B
+S2  mu=perp rw=away     se=idle     A
+S2  mu=perp rw=perp     se=towards  B C-bent
+S2  mu=perp rw=perp     se=away     A B+
+S2  mu=perp rw=perp     se=perp     A B* B+ C-straight
+S2  mu=perp rw=perp     se=idle     A B+
+S2  mu=perp rw=idle     se=towards  C-bent
+S2  mu=perp rw=idle     se=away     A
+S2  mu=perp rw=idle     se=perp     A B
+S2  mu=perp rw=idle     se=idle     A
+S2  mu=idle rw=towards  se=towards  x
+S2  mu=idle rw=towards  se=away     x
+S2  mu=idle rw=towards  se=perp     x
+S2  mu=idle rw=towards  se=idle     x
+S2  mu=idle rw=away     se=towards  x
+S2  mu=idle rw=away     se=away     A
+S2  mu=idle rw=away     se=perp     A
+S2  mu=idle rw=away     se=idle     B
+S2  mu=idle rw=perp     se=towards  x
+S2  mu=idle rw=perp     se=away     A
+S2  mu=idle rw=perp     se=perp     A
+S2  mu=idle rw=perp     se=idle     B
+S2  mu=idle rw=idle     se=towards  x
+S2  mu=idle rw=idle     se=away     B+
+S2  mu=idle rw=idle     se=perp     B+
+S2  mu=idle rw=idle     se=idle     C-straight
+
+--- 5.6  bent, the two adjacent the same colour (B2) ---
+B2  mu=toA    ra=towards  rb=towards  x
+B2  mu=toA    ra=towards  rb=away     x
+B2  mu=toA    ra=towards  rb=perp     x
+B2  mu=toA    ra=towards  rb=idle     x
+B2  mu=toA    ra=away     rb=towards  C-straight
+B2  mu=toA    ra=away     rb=away     B+
+B2  mu=toA    ra=away     rb=perp     B+ C-bent
+B2  mu=toA    ra=away     rb=idle     B+
+B2  mu=toA    ra=perp     rb=towards  C-bent
+B2  mu=toA    ra=perp     rb=away     B+
+B2  mu=toA    ra=perp     rb=perp     B+ C-straight x
+B2  mu=toA    ra=perp     rb=idle     B+ C-bent
+B2  mu=toA    ra=idle     rb=towards  x
+B2  mu=toA    ra=idle     rb=away     x
+B2  mu=toA    ra=idle     rb=perp     x
+B2  mu=toA    ra=idle     rb=idle     x
+B2  mu=toB    ra=towards  rb=towards  x
+B2  mu=toB    ra=towards  rb=away     C-straight
+B2  mu=toB    ra=towards  rb=perp     C-bent
+B2  mu=toB    ra=towards  rb=idle     x
+B2  mu=toB    ra=away     rb=towards  x
+B2  mu=toB    ra=away     rb=away     B*
+B2  mu=toB    ra=away     rb=perp     B
+B2  mu=toB    ra=away     rb=idle     x
+B2  mu=toB    ra=perp     rb=towards  x
+B2  mu=toB    ra=perp     rb=away     B C-bent
+B2  mu=toB    ra=perp     rb=perp     B* C-straight x
+B2  mu=toB    ra=perp     rb=idle     x
+B2  mu=toB    ra=idle     rb=towards  x
+B2  mu=toB    ra=idle     rb=away     B
+B2  mu=toB    ra=idle     rb=perp     B C-bent
+B2  mu=toB    ra=idle     rb=idle     x
+B2  mu=fromA  ra=towards  rb=towards  x
+B2  mu=fromA  ra=towards  rb=away     B+
+B2  mu=fromA  ra=towards  rb=perp     B+ C-bent
+B2  mu=fromA  ra=towards  rb=idle     C-bent
+B2  mu=fromA  ra=away     rb=towards  B
+B2  mu=fromA  ra=away     rb=away     A
+B2  mu=fromA  ra=away     rb=perp     A B*
+B2  mu=fromA  ra=away     rb=idle     A
+B2  mu=fromA  ra=perp     rb=towards  B
+B2  mu=fromA  ra=perp     rb=away     A
+B2  mu=fromA  ra=perp     rb=perp     A B* x
+B2  mu=fromA  ra=perp     rb=idle     A B
+B2  mu=fromA  ra=idle     rb=towards  C-straight
+B2  mu=fromA  ra=idle     rb=away     A
+B2  mu=fromA  ra=idle     rb=perp     B*
+B2  mu=fromA  ra=idle     rb=idle     A
+B2  mu=fromB  ra=towards  rb=towards  x
+B2  mu=fromB  ra=towards  rb=away     B+
+B2  mu=fromB  ra=towards  rb=perp     B+
+B2  mu=fromB  ra=towards  rb=idle     C-straight
+B2  mu=fromB  ra=away     rb=towards  B*
+B2  mu=fromB  ra=away     rb=away     A
+B2  mu=fromB  ra=away     rb=perp     A
+B2  mu=fromB  ra=away     rb=idle     A
+B2  mu=fromB  ra=perp     rb=towards  B C-bent
+B2  mu=fromB  ra=perp     rb=away     A B+
+B2  mu=fromB  ra=perp     rb=perp     A B+ x
+B2  mu=fromB  ra=perp     rb=idle     B* B+
+B2  mu=fromB  ra=idle     rb=towards  C-bent
+B2  mu=fromB  ra=idle     rb=away     A
+B2  mu=fromB  ra=idle     rb=perp     A B
+B2  mu=fromB  ra=idle     rb=idle     A
+B2  mu=idle   ra=towards  rb=towards  x
+B2  mu=idle   ra=towards  rb=away     x
+B2  mu=idle   ra=towards  rb=perp     x
+B2  mu=idle   ra=towards  rb=idle     x
+B2  mu=idle   ra=away     rb=towards  x
+B2  mu=idle   ra=away     rb=away     A
+B2  mu=idle   ra=away     rb=perp     A
+B2  mu=idle   ra=away     rb=idle     B*
+B2  mu=idle   ra=perp     rb=towards  x
+B2  mu=idle   ra=perp     rb=away     A
+B2  mu=idle   ra=perp     rb=perp     A x
+B2  mu=idle   ra=perp     rb=idle     B C-bent
+B2  mu=idle   ra=idle     rb=towards  x
+B2  mu=idle   ra=idle     rb=away     B+
+B2  mu=idle   ra=idle     rb=perp     B+ C-bent
+B2  mu=idle   ra=idle     rb=idle     C-bent

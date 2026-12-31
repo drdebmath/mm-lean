@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referee report: the middle lemma for even m, case m = 2 (f = 4, k = 12, K = 5) · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="report-patrolling-middle-lemma-even.html">The middle lemma for even m: the case m = 2 (f = 4, k = 12, K = 5)</a><span aria-hidden="true">›</span><span>Referee report</span></nav>
+<header class="rep-head">
+<h1>Referee report: the middle lemma for even m, case m = 2 (f = 4, k = 12, K = 5)</h1>
+<p class="ref-callout"><span class="ref-k">Referee report on</span><a href="report-patrolling-middle-lemma-even.html">The middle lemma for even m: the case m = 2 (f = 4, k = 12, K = 5)</a><span class="badge partial">Partly solved</span></p>
+<div class="row"><span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/patrolling-middle-lemma-even-review.md">source</a></span></div>
+<details class="contents" open><summary>Contents <span class="n">9 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#0-verdict-per-claim">0. Verdict per claim</a><a href="#1-lemma-a">1. Lemma A</a><a href="#2-theorem-n">2. Theorem N</a><a href="#3-theorem-f">3. Theorem F</a><a href="#4-m">4. (M)</a><a href="#5-theorem-g">5. Theorem G</a><a href="#6-my-own-evaluator-adversarial-tests-of-the-main-conjecture">6. My own evaluator: adversarial tests of the main conjecture</a><a href="#7-required-and-suggested-corrections">7. Required and suggested corrections</a><a href="#8-literature">8. Literature</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Report refereed: <code>proof/patrolling-middle-lemma-even.md</code>. I also read the working notes <code>search/patrolling-faulty/middle_even/sub/notes.md</code>. Background, already refereed: <code>proof/patrolling-middle-lemma-r2.md</code> (Lemma T, (0a)–(0d), G2), <code>proof/patrolling-middle-lemma-general.md</code> (G1′, the area bound, Lemma 3′, Theorem E) and their reviews.</p><p>My scripts are in <code>search/patrolling-faulty/middle_even/review/</code>. They use my own evaluator <code>rev.py</code>, written from scratch; it does not use <code>vev.c</code> or <code>vev.py</code>. In total they used about 8.5 CPU-minutes on one core.</p><section id="0-verdict-per-claim"><header><h2>0. Verdict per claim</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>claim</th><th>verdict</th></tr></thead><tbody><tr><td>Lemma A (i), (ii), (iii) = (*)</td><td><b>Correct.</b> I re-derived every line. Two small omissions (A1, A2).</td></tr><tr><td>Theorem N</td><td><b>Correct.</b> I re-derived Steps 1–5, including both reach computations of the Claim. Its constant is conservative (N1).</td></tr><tr><td>Theorem F (with the repair of §4.3)</td><td><b>Correct.</b> I re-derived (a)–(e). The repair $(\ell-\mu)^+/\mu$ is right, and so is its algebra.</td></tr><tr><td>The uncorrected charge for long doubles</td><td>It really is negative, so the gap was real. The number quoted for it is off (F1).</td></tr><tr><td>Corollary F1</td><td><b>Correct</b>, given the repair. Constants checked: $\mu\ge3-3.72\eta$ for $\eta\le1/8$.</td></tr><tr><td>Corollary F2</td><td><b>Correct.</b> The factor $(\mu+s)/\mu$ is harmless, which needs one line of justification (F2).</td></tr><tr><td>(M)</td><td><b>Correct.</b> "Exactly" should read "at most" (M1); that is the direction the proof uses.</td></tr><tr><td>Theorem G: certificate and algebra</td><td><b>Correct, verified exactly.</b> $\mu_G=\frac{21+\sqrt{401}}{16}$. One numerical slip that does not matter (G1).</td></tr><tr><td>Theorem G does not need the repair</td><td><b>True.</b> Even the uncorrected long-double coefficient is far above the threshold (G2).</td></tr><tr><td>Scaling: $\Lambda^4_{12}\ge\frac{21+\sqrt{401}}{37+\sqrt{401}}=\frac{47+2\sqrt{401}}{121}=0.719421\ldots&gt;5/7$</td><td><b>Correct.</b> It is conditional on Lemma T and the reduction, as stated.</td></tr><tr><td>Proposition P</td><td>Not claimed, so not refereed.</td></tr></tbody></table></div><p><b>Overall.</b> I find no error that affects a stated result. My confidence is about 92 % for Lemma A, 85 % for Theorem N, 85 % for Theorem F with Corollaries F1 and F2, and 88 % for Theorem G. Theorem G needs only (F) at $a=a'=1/8$ and (M), so it is somewhat safer than F in general. The "not refereed" banner can be replaced by a pointer to this review.</p></div></section><section id="1-lemma-a"><header><h2>1. Lemma A</h2></header><div class="prose"><ul><li><b>Count per robot.</b> For $q\ge2$ visitors in $(t,t+\mu]$, we have $t&lt;l(S_1)&lt;f(S_q)\le t+\mu$. Each turn at $1/2$ lasts at least 1, so $q-1&lt;\mu&lt;3$ and $q\le3$. In the window anchored at $x$, $f(S_p)-x\ge p$, so $p\le2$ and $Q$ has exactly 3 visitors. Since $f(U_3)-l(U_1)\ge2$, $l(U_1)\le x+1-\varepsilon$. ✓</li><li><b>(i).</b> The argument is correct. Simultaneous last visits are also excluded, because they would give $Q$ two last visits less than 1 apart. The report writes $x_0&lt;x_1&lt;\dots$ without saying this (<b>A1</b>, cosmetic).</li><li><b>(ii).</b> ✓</li><li><b>(iii).</b> $U_1,U_2,U_3$ are the segments ending at $x_{j+1},x_{j+3},x_{j+5}$. The segment ending at $x_{j-1}$ has no visit after $x_j$, and $x_{j+1}\in(x_j,x_j+1-\varepsilon]$. Then $f_{j+5}=x_{j+1}+2+e_{j+1}+h_{j+3}+e_{j+3}$, which gives (<i>). (</i>) at $j-1$ gives $\omega_j\le1-\varepsilon-d_{j-1}-e_{j+2}$. ✓</li><li><b>Use of Lemma T.</b> Lemma A needs (H3′) only at level $1/2$, in half-open windows (fact (0b)), with 1-Lipschitz paths whose consecutive segments are separated by touches of $\{0,1\}$. All of this holds for the truncated tokens of Lemma T with $\delta'&lt;1/2$ (G1′). One case is missing (<b>A2</b>). Lemma T allows an infinite segment, that is, a parked token. The report's proof silently assumes that both robots have infinitely many late last visits. Notes §1 handles the parked case: such a robot gives at most 1 visitor per window and the other at most 3, which is fewer than 5. Copy that sentence into §4.1.</li><li><b>Test.</b> <code>fm_check.py A</code> searched for schedules with $\mu_{1/2}&lt;3$, evaluated at level $1/2$ only, and checked (i), (ii) and (<i>) at every late index. Over about $9\times10^5$ evaluations there was no violation. The minimum slack of (</i>) is $0$ up to $10^{-14}$, so (*) is attained.</li></ul></div></section><section id="2-theorem-n"><header><h2>2. Theorem N</h2></header><div class="prose"><ul><li><b>Step 1.</b> $\sigma_{j+2}=\lnot\sigma_j$. Both phases give $\dots LLRR\dots$, and the first indices of all pairs have the same parity, so they belong to one robot $A$. ✓</li><li><b>Step 2.</b> In (1), $X_j$ never returns to $1/2$ after $x_{j+2}$, so $l_a(X_j)&lt;x_{j+2}$ and it then still has to climb $1/2-a$. ✓ $f_a(Y_j)\ge f_{1/2}(Y_j)+\tfrac12-a$. ✓ R-turns have no $a$-visits. ✓</li><li><b>Step 3 (the Claim).</b> I recomputed both reach bounds line by line:<ul><li>Case $\beta=\beta'_i$:<ul><li>$f_a(Y_{i+8})-\beta-\mu\ge1+\varepsilon-2a+\omega_{i+2}+\omega_{i+4}+e_{i+6}$;</li><li>$f_a(Y_{i+9})-\beta-\mu\ge d_i+1+\varepsilon-2a-\omega_i\ge d_{i-1}+d_i+2\varepsilon-2a\ge1+2\varepsilon-2a$.</li></ul></li><li>Case $\beta=\beta'_{i+1}$:<ul><li>$f_a(Y_{i+8})-\beta-\mu\ge1+\varepsilon-2a-(d_i+\omega_{i+1})+\omega_i+\omega_{i+2}+\omega_{i+4}+e_{i+6}$; by (*) at $i$, $d_i+\omega_{i+1}\le1-\varepsilon-e_{i+3}$, which gives the form of $(\Gamma)$;</li><li>$f_a(Y_{i+9})-\beta-\mu\ge1+\varepsilon-2a$. In this case it is not "the same computation" as in the first case, but it is easier. All $a$-visits of either robot up to $X_i$ (resp. $X_{i+1}$) are at most $\beta$, and nothing else can enter the window. ✓</li></ul></li></ul></li><li><b>Step 4.</b> $H$ is attained, because every token bounce has depth at least $\delta'$ and a turn is bounded ($e\le1-\varepsilon$). $H\le\delta'$ is excluded because $\delta'&lt;\varepsilon$. A bounce in $A$'s turn would give $\omega_{i+4}\ge2H$. ✓ The mirror image for R-pairs has the same form. ✓</li><li><b>Step 5.</b> ✓<ul><li><b>N1.</b> The boundary loss is at most $3(1-\varepsilon)$, not $6(1-\varepsilon)$. Only the last A-index loses two of its three occurrences and the one before it loses one. The stated bound is conservative.</li><li>$\sum_B\omega-\sum_A\omega=d_{j_0+2n}-d_{j_0}\le1-2\varepsilon$. ✓</li></ul></li></ul></div></section><section id="3-theorem-f"><header><h2>3. Theorem F</h2></header><div class="prose"><p>I re-derived it independently:</p><ul><li><b>(a) The event chain.</b><ul><li>After an $X$ departure, the next event is the top event at $l_c(X)$. Between them there is only an R-turn at $a$, which is not an event.</li><li>After a double left bounce $L$, the next event is the bottom event at $l_a(L)$. No R-turn at $c$ occurs inside $L$, because turns lie between distinct segments.</li></ul></li><li><b>(b) Costs.</b><ul><li>The wiggle case: from $B\ge O+(1-s)$ and $C\ge O+(1-s)$ we get $B+C-O\ge(1-s)+(B+C)/2$. ✓</li><li>Non-double: $A_e+2(D-\mathrm{lvl})\ge2D$. ✓</li><li>Double: $A_e+2(1-s)+\mathrm{hov}$. ✓</li></ul></li><li><b>(c) The count.</b> I checked every case of the mapping, including hovering left bounces whose entry event is in $W$ (absorbed by the free slot) or before $t$ (long). Every right bounce through $a$ is double, because $1-a\ge a'$. ✓</li><li><b>(d) Averaging.</b> A segment whose visits span $h$ meets $1+h/\mu$ tiling windows in expectation. The zones add up to $Z=\sum_c(A_e+B_e+C_e)$: the L-zone gives $A+B$, the $Y$-hover at $a$ is $C$ of the top event. ✓</li><li><b>(e) Combination.</b> The derivation is correct:<ul><li>$N_c\ge\frac{\mu}{\mu+s}[6J-(I_c+Q+\Lambda)/\mu-N_v-N_w-RB]$;</li><li>substituting into $2(J+1)\mu\ge N_c+I_c+Q/2+\sum_v+\sum_w$, the coefficients are $\kappa_3$ on $I_c$ and $\tfrac12-\tfrac1{\mu+s}\ge0$ on $Q$;</li><li>a non-long visible bounce gets $2D-1+\frac s{\mu+s}$;</li><li>a double gets $2\,\mathrm{lvl}-2s\kappa_3+\kappa_3\mathrm{hov}$.</li></ul></li><li><b>The repair.</b> Under the definition of $\mathrm{long}_a$ that the count actually needs ($s_e\le t$ and $l_a(L)&gt;t+\mu$), the time average is $(\ell-\mu)^+/\mu$. ✓<ul><li>With $\mathrm{hov}\le\ell-2\,\mathrm{lvl}-2+2s$, a long double gets $\frac{(\mu+s-2)\ell-\mu-2s+2+2\,\mathrm{lvl}}{\mu+s}$. This is exactly the report's expression. It increases in $\ell$ and is at least $2\,\mathrm{lvl}-2s\kappa_3$ at $\ell=\mu$. ✓</li><li>A long non-double gets $\kappa_3\ell\ge0$. ✓</li></ul></li><li><b>F1 (number quoted).</b> Without the repair, a long double gets $\frac{(\mu+s-2)\ell-2\mu+2-2s+2\,\mathrm{lvl}}{\mu+s}$.<ul><li>At $\ell\downarrow\mu$ this is about $-0.46$ for $s=1/4$, $\mu=\mu_G$ (about $-0.50$ after scaling), and down to about $-0.7$ as $s\to0$, $\mu=5/2$.</li><li>The report's "about $-1/3$" (§4.3) and "about $-0.41$ after scaling" (§4.5) are underestimates. The conclusions do not change: Corollary F1 does need the repair, and Theorem G does not (G2).</li></ul></li><li><b>Range of $\mu$.</b> F uses $\mu&lt;3$ only to bound costs (each robot has at least 2 visitors of $1/2$ per window). It uses $\mu+s\ge2$ for the sign of $Q$ and of the long terms.</li><li><b>Tests (<code>fm_check.py F</code>).</b> Adversarial local search over two random lanes, independent, mirrored or copied, with waits, wiggles, deep and shallow bounces. I set $\mu:=\max(\mu_a,\mu_c,\mu_{1/2})&lt;3$ and computed the stated lower-bound coefficients of every bounce directly from the path, including $\ell$ and the double/long classification.<ul><li>At $(a,a')=(1/8,1/8)$, $(0.05,0.2)$ and $(0.05,0.05)$, about $1.5\times10^6$ evaluations gave no violation. The minimum slack was $2s$, attained by alternations.</li><li>Family 1 is tight (slack $0$ to $10^{-15}$). Family 2 has slack $\to0$ as $s\to0$ (<code>fam_fm.py</code>).</li></ul></li></ul><p><b>Corollary F1.</b> - With $s=2\eta\le1/4$ and $\mu&lt;3$: $\kappa_3\le0.692$, so $\varphi_2\ge-0.77\eta$. - At most $\mu/(1-\eta)\le3.43$ doubles per window, and $(\mu+s)/\mu\le1.3$. Together these give $\mu\ge3-3.72\eta$. ✓ - State $\eta\le1/8$ in the corollary. The notes also say $3-4\eta$ and $3-7\eta$ in other places; harmonise them.</p><p><b>Corollary F2 (F2).</b> - For a non-long bounce, $\frac{\mu+s}{\mu}(2D-1+\frac s{\mu+s})=2D-1+\frac{2sD}{\mu}\ge2D-1$. So a negative $\sigma$ is not amplified. Without this identity the factor $1+s/\mu$ times a possibly $\Theta(1/a)$ count would break the limit. - A long bounce has $\kappa_3\ell\ge0.6\cdot2.5&gt;1\ge2D-1$, so the notes' caveat "long counted as $\min(2D-1,0)$" is unnecessary. - Add these two lines, and say that $\sigma$ is a liminf over horizons.</p></div></section><section id="4-m"><header><h2>4. (M)</h2></header><div class="prose"><ul><li>The identity is an inequality. A segment with $f\le t$, $l&gt;t+\mu$ and no visit in $W$ (a deep bounce that is away from $1/2$ during $W$) is counted as "hovering" but is not a visitor. So $\#\text{visitors}\le\dots$ (<b>M1</b>). That is the direction used. ✓</li><li>The algebra $5J\le N+H/\mu$, $2J\mu\ge N+E+H$ gives (M). ✓</li><li>A shallow bounce adds $2D$ to the excess of its turn (0c). ✓ A deep bounce has hover at least $2D-1$ (G2). ✓</li><li><b>Test (<code>fm_check.py M</code>).</b> With $\mu:=\mu_{1/2}&lt;3$, about $9\times10^5$ evaluations. The minimum slack was $5\times10^{-5}$, at $\mu\to5/2$, and there was no violation.</li><li><b>A bug of mine, recorded so the reader is not misled.</b> A first run reported negative slack. The cause was a segment counted twice at the period boundary in my checker. After the fix, the apparent violation gives slack $+0.071$, which I also verified by hand.</li></ul></div></section><section id="5-theorem-g"><header><h2>5. Theorem G</h2></header><div class="prose"><p><b>The certificate.</b> With $a=a'=1/8$ ($s=1/4$, $2\,\mathrm{lvl}=s$) and $\lambda=3-\frac1{4\mu}$: - <b>Shallow visible, not long.</b> $\Phi\ge\frac{(\mu+s)(2D-1)+s}{\mu}+2\lambda D$, which increases in $D$. At $D=1/8$, $\Phi\ge0\iff\lambda\ge3+\frac3{4\mu}-\frac1\mu=3-\frac1{4\mu}$. ✓ It is an equality there, so $\lambda$ is forced. - <b>Shallow visible, long; shallow invisible; deep non-double.</b> All terms are $\ge0$. ✓ - <b>Double ($D\ge7/8$).</b> The F part is $\frac{s(2-\mu-s)}{\mu}\ge-0.08$, and the M part is $\lambda(1-\frac1\mu)\cdot\frac34$. - <b>G1.</b> For $\mu\in[5/2,\mu_G)$ the M part is at least $2.9\cdot0.6\cdot0.75=1.305$. The report's factor $0.61$ holds only at $\mu=\mu_G$. Harmless. - <b>The sum.</b> $(2\mu-\tfrac{11}2)+(3-\tfrac1{4\mu})(2\mu-5)=8\mu-21+\tfrac5{4\mu}$, so $32\mu^2-84\mu+5\ge0$. Its roots are $\frac{84\pm\sqrt{6416}}{64}$ with $6416=16\cdot401$, so the larger root is $\frac{21+\sqrt{401}}{16}=2.5640603\ldots$ ✓ The smaller root is $\approx0.061$, so the quadratic is negative on $[5/2,\mu_G)$. ✓ - <b>G2.</b> Even with the uncorrected long-double coefficient, at worst about $-0.55$ after scaling (§3, F1), $\Phi\ge-0.55+1.305&gt;0$. So Theorem G does not depend on the repair. ✓ - <b>Other inputs.</b> G uses the area bound only to restrict $\mu$ to $[5/2,3)$. The certificate in fact works for every $\mu\ge1.75$ with $\mu+s\ge2$. - <b>Scaling.</b> $\mu_s\ge c\iff\Lambda\ge c/(1+c)$, so $\Lambda^4_{12}\ge\frac{21+\sqrt{401}}{37+\sqrt{401}}=\frac{47+2\sqrt{401}}{121}=0.7194212\ldots$, against $5/7=0.7142857$. ✓ - <b>Test of the three-level form.</b> Theorem G uses (H3′) only at levels $1/8,1/2,7/8$, so it implies that $\max(\mu_{1/8},\mu_{1/2},\mu_{7/8})\ge\mu_G$. <code>search.py g3</code> (90 s, about $10^6$ evaluations) found minimum $2.8750$. That schedule scores $3.12$ on a 401-level grid. This is consistent with G.</p></div></section><section id="6-my-own-evaluator-adversarial-tests-of-the-main-conjecture"><header><h2>6. My own evaluator: adversarial tests of the main conjecture</h2></header><div class="prose"><ul><li><b>The evaluator.</b> <code>rev.py</code> works on unrolled piecewise-linear lanes. It treats every segment as a distinct visitor and takes windows that start just after each visit.</li><li><b>Calibration.</b> It reproduces the two tight families: family 1 gives $3$ (at $1/2$); family 2 gives $3.000$ at every level, for $h=0.3,0.5,0.7$.</li><li><b>Searches for $\mu&lt;3$.</b> <code>search.py</code> mixes deep and shallow bounces, wiggles and waits, with independent, mirrored or copied lanes. Apart from the three-level runs above, my budget went to the F, M and Lemma A tests. I found nothing below 3, but my full-grid search was small, so it adds little beyond the report's searches.</li></ul></div></section><section id="7-required-and-suggested-corrections"><header><h2>7. Required and suggested corrections</h2></header><div class="prose"><ol><li><b>A2:</b> in Lemma A, add the parked-token case (notes §1).</li><li><b>M1:</b> in §4.4, change "exactly" to "at most".</li><li><b>F1:</b> in §4.3 and §4.5, correct the values for the uncorrected long-double charge: about $-0.46$ unscaled at $\mu_G$, $s=1/4$; about $-0.50$ to $-0.55$ scaled; down to about $-0.7$ as $s\to0$. The conclusions are unchanged.</li><li><b>F2:</b> in Corollary F2, add the identity $\frac{\mu+s}{\mu}(2D-1+\frac s{\mu+s})=2D-1+\frac{2sD}\mu$ and the remark on long bounces.</li><li><b>G1:</b> $0.61\to0.6$.</li><li><b>Minor:</b><ul><li><b>N1:</b> the constant $6(1-\varepsilon)$ can be $3(1-\varepsilon)$;</li><li><b>A1:</b> say that simultaneous last visits are excluded;</li><li>state $\eta\le1/8$ in Corollary F1;</li><li>in the Claim, the bound for $Y_{i+9}$ in the second case is $1+\varepsilon-2a$, by a separate (easier) computation.</li></ul></li></ol></div></section><section id="8-literature"><header><h2>8. Literature</h2></header><div class="prose"><p>I ran one more web search (fault-tolerant or unreliable patrolling of a segment, improvement over 5/7). It returned only the known sources: Czyzowicz et al. ("When patrolmen become corrupted", ISAAC 2015 / Algorithmica 2017), fence patrolling without faults (arXiv 1401.6070), and high-priority segments (arXiv 1910.01250). I agree with the report's verdict: no known improvement of $5/7$ for $f=4$, $k=12$. Confidence about 85 %.</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="report-patrolling-middle-lemma-even.html">← the report</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/patrolling-middle-lemma-even-review.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

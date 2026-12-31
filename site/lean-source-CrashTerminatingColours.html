@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: CrashTerminatingColours.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-CrashTerminatingColours.html">Formalization</a> · <code>MobilityMatters/Theorems/CrashTerminatingColours.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Theorems.RingCrashTerminating</span>
+<span id="L4"><a href="#L4">   4</a> </span>
+<span id="L5"><a href="#L5">   5</a> @[expose] public section</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> /-!</span>
+<span id="L8"><a href="#L8">   8</a> # Crash-tolerant terminating ring exploration: how many colours do the `f + 3` robots need?</span>
+<span id="L9"><a href="#L9">   9</a> </span>
+<span id="L10"><a href="#L10">  10</a> This file formalises part of the main theorem of the report</span>
+<span id="L11"><a href="#L11">  11</a> `proof/crash-terminating-colours.md` (*Crash-tolerant terminating ring exploration: how many</span>
+<span id="L12"><a href="#L12">  12</a> colours do the `f + 3` robots need?*), that is</span>
+<span id="L13"><a href="#L13">  13</a> </span>
+<span id="L14"><a href="#L14">  14</a> &gt; **Theorem C.** Let `f ≥ 0`, `κ ≥ 1`, `k = f + 3`.  Fix an algorithm `A` with `k` robots that</span>
+<span id="L15"><a href="#L15">  15</a> &gt; uses at most `κ` colours, started from a fixed pattern `P`, and suppose `A` is meant to solve</span>
+<span id="L16"><a href="#L16">  16</a> &gt; crash-tolerant **terminating** exploration under FSYNC with `φ = 1` on every ring with</span>
+<span id="L17"><a href="#L17">  17</a> &gt; `n ≥ n₀`.  If `2 κ + 1 ≤ f + 3`, then there is `N₀` such that on every ring with `n ≥ N₀`</span>
+<span id="L18"><a href="#L18">  18</a> &gt; some node is never visited (or the robots never stop).</span>
+<span id="L19"><a href="#L19">  19</a> </span>
+<span id="L20"><a href="#L20">  20</a> The setting is the survey&#x27;s *Rings, FSYNC, perpetual and terminating, up to `f` crashes*:</span>
+<span id="L21"><a href="#L21">  21</a> </span>
+<span id="L22"><a href="#L22">  22</a> * an anonymous, unoriented ring of `n` nodes; `k` identical robots with lights of `κ` colours;</span>
+<span id="L23"><a href="#L23">  23</a> * visibility `φ`: a robot sees the nodes at distance at most `φ`, with multiplicity detection;</span>
+<span id="L24"><a href="#L24">  24</a> * at most `f` robots crash; a crashed robot never moves again, keeps its colour, and looks</span>
+<span id="L25"><a href="#L25">  25</a>   exactly like a correct robot;</span>
+<span id="L26"><a href="#L26">  26</a> * the algorithm chooses the initial positions and colours (a fixed pattern `P`);</span>
+<span id="L27"><a href="#L27">  27</a> * **terminating exploration** means that every node is visited and that from some time on no</span>
+<span id="L28"><a href="#L28">  28</a>   correct robot moves or changes colour.</span>
+<span id="L29"><a href="#L29">  29</a> </span>
+<span id="L30"><a href="#L30">  30</a> ## Linkage (audit task 327)</span>
+<span id="L31"><a href="#L31">  31</a> </span>
+<span id="L32"><a href="#L32">  32</a> Class (c): partial results in its own model (the model of `RingCrashTerminating.lean`), with</span>
+<span id="L33"><a href="#L33">  33</a> no bridge to a generated row and no catalogue record linked. Its only user is</span>
+<span id="L34"><a href="#L34">  34</a> `crash_terminating_colours_ingredient` (`Survey/ExplorationLuminous/Proofs/Library.lean`),</span>
+<span id="L35"><a href="#L35">  35</a> which restates `pigeonhole_side`; `Survey/ExplorationLuminous/Proofs.lean` imports the file.</span>
+<span id="L36"><a href="#L36">  36</a> What is missing: Theorem C itself, the depth induction and Lemma E(ii) are NOT formalised (see</span>
+<span id="L37"><a href="#L37">  37</a> the table below), and nothing is stated over the generated model.</span>
+<span id="L38"><a href="#L38">  38</a> </span>
+<span id="L39"><a href="#L39">  39</a> ## The model</span>
+<span id="L40"><a href="#L40">  40</a> </span>
+<span id="L41"><a href="#L41">  41</a> The model is the one of `MobilityMatters/Theorems/RingCrashTerminating.lean`, which is imported</span>
+<span id="L42"><a href="#L42">  42</a> and reused unchanged: `Config`, `Algo`, `occ`, `view`, `move`, `act`, `Execution`, `Visits`,</span>
+<span id="L43"><a href="#L43">  43</a> `Terminates`, `TerminatingExploration`, `castC`, `runL`, `toRing`, `exists_gap`,</span>
+<span id="L44"><a href="#L44">  44</a> `exists_unvisited`, `dist`, `orient` and `lemmaC_step` are used as they are.  On top of them</span>
+<span id="L45"><a href="#L45">  45</a> this file adds</span>
+<span id="L46"><a href="#L46">  46</a> </span>
+<span id="L47"><a href="#L47">  47</a> * `ReflectConsistent`, the *reflection consistency* of the report&#x27;s §1: the algorithm&#x27;s table is</span>
+<span id="L48"><a href="#L48">  48</a>   indexed by the views **up to reflection**, so that a robot seeing a view `v` and a robot seeing</span>
+<span id="L49"><a href="#L49">  49</a>   the mirror `v*` get the same new colour and mirror-image movements.  This is the convention of</span>
+<span id="L50"><a href="#L50">  50</a>   [Ooshita2022Ring] that the report assumes; it is what makes the movement of a robot</span>
+<span id="L51"><a href="#L51">  51</a>   independent of the frame in which the adversary shows it the view (`act_pos_frame_indep`);</span>
+<span id="L52"><a href="#L52">  52</a> * `dep`, the **depth** of a node with respect to an arc: its distance to the nearer end of the</span>
+<span id="L53"><a href="#L53">  53</a>   arc plus one (so the ends of the arc have depth 1), and `0` outside the arc.  This is the</span>
+<span id="L54"><a href="#L54">  54</a>   report&#x27;s depth (the distance to the nearest node *outside* the arc);</span>
+<span id="L55"><a href="#L55">  55</a> * `Solves3`, the notion of solving crash-tolerant terminating exploration with `f + 3` robots.</span>
+<span id="L56"><a href="#L56">  56</a> </span>
+<span id="L57"><a href="#L57">  57</a> ## The proof, in outline</span>
+<span id="L58"><a href="#L58">  58</a> </span>
+<span id="L59"><a href="#L59">  59</a> 1. **The depth calculus** (`dep` and its lemmas): the depth of a node, the fact that a node of</span>
+<span id="L60"><a href="#L60">  60</a>    depth at least two has both neighbours inside the arc (`dep_ge_two`), so its view of radius</span>
+<span id="L61"><a href="#L61">  61</a>    one shows no robot outside the arc, the shape of the depth profile along the arc</span>
+<span id="L62"><a href="#L62">  62</a>    (`dep_shape_left`, `dep_shape_right`, `dep_shape_flat`, which are the three cases the report&#x27;s</span>
+<span id="L63"><a href="#L63">  63</a>    analysis of the deep views is built on), and the fact that one of the two neighbours of a node</span>
+<span id="L64"><a href="#L64">  64</a>    is exactly one step shallower (`dep_min_neighbours`), which is the adversary&#x27;s rule.</span>
+<span id="L65"><a href="#L65">  65</a> 2. **The reflection consistency** (`act_pos_frame_indep`, `act_pos_frame`): the node a robot moves</span>
+<span id="L66"><a href="#L66">  66</a>    to does not depend on the frame in which the adversary shows it the view.</span>
+<span id="L67"><a href="#L67">  67</a> 3. **The behaviour of a pair** (`pair_occupancy`, `pair_behaviour`): two adjacent robots of the</span>
+<span id="L68"><a href="#L68">  68</a>    same colour, which see nothing but one another, either both stay, or swap places, or separate</span>
+<span id="L69"><a href="#L69">  69</a>    by two nodes.  This is the report&#x27;s Lemma E(i).</span>
+<span id="L70"><a href="#L70">  70</a> 4. **Depth arithmetic for the deep adjacent case** (`separate_right`): if the depth invariant (J)</span>
+<span id="L71"><a href="#L71">  71</a>    holds for two adjacent nodes `v`, `v + 1` of depth at least two, it holds for `v - 1`, `v + 2`.</span>
+<span id="L72"><a href="#L72">  72</a>    This is the arithmetic part of items 1 to 4 of the report&#x27;s analysis; the lemma mentions no</span>
+<span id="L73"><a href="#L73">  73</a>    robot or colour, and the step &quot;the pair separates to `v - 1`, `v + 2`&quot; is not derived from</span>
+<span id="L74"><a href="#L74">  74</a>    `pair_behaviour`.</span>
+<span id="L75"><a href="#L75">  75</a> 5. **The pigeonhole** (`pigeonhole_in`, `pigeonhole_side`): if `2 κ + 1 ≤ k` robots are split into</span>
+<span id="L76"><a href="#L76">  76</a>    two sides, one side carries two robots of the *same* colour.  This is the report&#x27;s Step 4.</span>
+<span id="L77"><a href="#L77">  77</a> </span>
+<span id="L78"><a href="#L78">  78</a> ## What is *not* formalised here</span>
+<span id="L79"><a href="#L79">  79</a> </span>
+<span id="L80"><a href="#L80">  80</a> * The **assembly** of the depth lemma: the induction over the rounds that combines the three</span>
+<span id="L81"><a href="#L81">  81</a>   items above into &quot;the invariant (J) holds at all times&quot;.  Only the depth arithmetic of one</span>
+<span id="L82"><a href="#L82">  82</a>   round is formalised (`separate_right`); its link to the robots&#x27; moves and the induction have not</span>
+<span id="L83"><a href="#L83">  83</a>   been carried out.</span>
+<span id="L84"><a href="#L84">  84</a> * **Theorem C** itself: the adversary&#x27;s construction (Steps 1–6 of the report), the counting, and the</span>
+<span id="L85"><a href="#L85">  85</a>   conclusion `2 κ + 1 &gt; f + 3`.</span>
+<span id="L86"><a href="#L86">  86</a> * **Proposition D** of the report (the residue for `f = 1`).</span>
+<span id="L87"><a href="#L87">  87</a> </span>
+<span id="L88"><a href="#L88">  88</a> There is also a subtlety in the report&#x27;s Lemma D that the formalisation makes explicit: the two</span>
+<span id="L89"><a href="#L89">  89</a> robots of the pair must keep the *same colour* throughout the execution, otherwise they may</span>
+<span id="L90"><a href="#L90">  90</a> travel together as a differently coloured pair would (this is the report&#x27;s Lemma E(ii), and it is</span>
+<span id="L91"><a href="#L91">  91</a> the reason why the report&#x27;s Theorem C cannot be obtained from Lemma D verbatim).</span>
+<span id="L92"><a href="#L92">  92</a> </span>
+<span id="L93"><a href="#L93">  93</a> ## Correspondence</span>
+<span id="L94"><a href="#L94">  94</a> </span>
+<span id="L95"><a href="#L95">  95</a> | human proof (report `proof/crash-terminating-colours.md`) | Lean declaration | status |</span>
+<span id="L96"><a href="#L96">  96</a> |---|---|---|</span>
+<span id="L97"><a href="#L97">  97</a> | §1, the model: ring, robots with lights, crashes, FSYNC, terminating exploration | the model of `RingCrashTerminating.lean`, reused | proved |</span>
+<span id="L98"><a href="#L98">  98</a> | §1, the model: the algorithm&#x27;s table is indexed by the views up to reflection | `mview`, `mact`, `ReflectConsistent`, `act_pos_frame_indep`, `act_pos_frame` | proved |</span>
+<span id="L99"><a href="#L99">  99</a> | §1, the model: `Solves` for `f + 3` robots | `Solves3` | defined |</span>
+<span id="L100"><a href="#L100"> 100</a> | §1, the model: the adversary resolves a symmetric view | `act_pos_frame_indep`, `dep_min_neighbours` | proved |</span>
+<span id="L101"><a href="#L101"> 101</a> | §3.1, Lemma C: a lone robot can be confined | `lemmaC_step` of `RingCrashTerminating.lean`, reused | proved |</span>
+<span id="L102"><a href="#L102"> 102</a> | §3.2, Lemma D: the depth of a node, and its shape along the arc | `dep`, `dep_ge_two`, `dep_le_four`, `dep_shape_left`, `dep_shape_right`, `dep_shape_flat` | proved |</span>
+<span id="L103"><a href="#L103"> 103</a> | §3.2, Lemma D: the depth invariant (J) | `DepthInv` (definition), `depthInv_comm` | defined; symmetry proved |</span>
+<span id="L104"><a href="#L104"> 104</a> | §3.2, Lemma D: items 1 to 4, the analysis of the deep adjacent case | `separate_right` (depth arithmetic only: (J) at `v`, `v + 1`, both of depth `≥ 2`, gives (J) at `v - 1`, `v + 2`) | arithmetic step proved; the link to the robots (that a same-coloured pair is moved to `v - 1`, `v + 2`, from `pair_behaviour`) and the case analysis of the views: not formalised |</span>
+<span id="L105"><a href="#L105"> 105</a> | §3.2, Lemma D: the induction over the rounds | — | not formalised |</span>
+<span id="L106"><a href="#L106"> 106</a> | §3.3, Lemma E(i): two same-coloured robots behave alike | `pair_occupancy`, `pair_behaviour` | proved |</span>
+<span id="L107"><a href="#L107"> 107</a> | §3.3, Lemma E(ii): a differently coloured pair may travel | — | not formalised |</span>
+<span id="L108"><a href="#L108"> 108</a> | §4.1, Step 4: the pigeonhole on the two sides of the gap | `pigeonhole_in`, `pigeonhole_side` | proved |</span>
+<span id="L109"><a href="#L109"> 109</a> | §4.1, Steps 1–3: the line execution, the unbounded diameter, the long gap | `toRing`, `exists_gap` of `RingCrashTerminating.lean`, reused | proved |</span>
+<span id="L110"><a href="#L110"> 110</a> | §4.1, Step 5: the joint invariant `(H1)`, `(H2)`, `(H3)` | — | not formalised |</span>
+<span id="L111"><a href="#L111"> 111</a> | §4.1, Step 6: the counting | `exists_unvisited` of `RingCrashTerminating.lean`, reused | proved |</span>
+<span id="L112"><a href="#L112"> 112</a> | §4, Theorem C | — | not formalised |</span>
+<span id="L113"><a href="#L113"> 113</a> | §5, Proposition D: the residue for `f = 1` | — | not formalised |</span>
+<span id="L114"><a href="#L114"> 114</a> -/</span>
+<span id="L115"><a href="#L115"> 115</a> </span>
+<span id="L116"><a href="#L116"> 116</a> namespace MobilityMatters.Theorems.CrashTerminatingColours</span>
+<span id="L117"><a href="#L117"> 117</a> </span>
+<span id="L118"><a href="#L118"> 118</a> open MobilityMatters.Theorems.RingOblivious (Act)</span>
+<span id="L119"><a href="#L119"> 119</a> open MobilityMatters.Theorems.RingCrashTerminating</span>
+<span id="L120"><a href="#L120"> 120</a> </span>
+<span id="L121"><a href="#L121"> 121</a> universe u</span>
+<span id="L122"><a href="#L122"> 122</a> </span>
+<span id="L123"><a href="#L123"> 123</a> variable {G : Type} [CommRing G] [DecidableEq G] {Col : Type u} {k : ℕ}</span>
+<span id="L124"><a href="#L124"> 124</a> </span>
+<span id="L125"><a href="#L125"> 125</a> /-! ## The model -/</span>
+<span id="L126"><a href="#L126"> 126</a> </span>
+<span id="L127"><a href="#L127"> 127</a> /-- The **mirror of a view**: the view a robot sees in the frame opposite to the one in which it</span>
+<span id="L128"><a href="#L128"> 128</a> sees `v`.  Offsets are exchanged, so `mview v j = v (-j)`. -/</span>
+<span id="L129"><a href="#L129"> 129</a> def mview {Col : Type u} (v : ℤ → Multiset Col) : ℤ → Multiset Col := fun j =&gt; v (-j)</span>
+<span id="L130"><a href="#L130"> 130</a> </span>
+<span id="L131"><a href="#L131"> 131</a> /-- The **mirror of a movement**: &quot;go to the first neighbour&quot; and &quot;go to the second neighbour&quot; are</span>
+<span id="L132"><a href="#L132"> 132</a> exchanged, and &quot;stay&quot; is kept. -/</span>
+<span id="L133"><a href="#L133"> 133</a> def mact : Act → Act</span>
+<span id="L134"><a href="#L134"> 134</a>   | .stay =&gt; .stay</span>
+<span id="L135"><a href="#L135"> 135</a>   | .fst =&gt; .snd</span>
+<span id="L136"><a href="#L136"> 136</a>   | .snd =&gt; .fst</span>
+<span id="L137"><a href="#L137"> 137</a> </span>
+<span id="L138"><a href="#L138"> 138</a> /-- **Reflection consistency.**  The algorithm&#x27;s table is indexed by the views *up to reflection*:</span>
+<span id="L139"><a href="#L139"> 139</a> a robot that sees the view `v` and a robot that sees the mirror `v*` of the same view get the</span>
+<span id="L140"><a href="#L140"> 140</a> same new colour and mirror-image movements.</span>
+<span id="L141"><a href="#L141"> 141</a> </span>
+<span id="L142"><a href="#L142"> 142</a> This is the convention of [Ooshita2022Ring] that the report assumes (its §1: &quot;the algorithm is a</span>
+<span id="L143"><a href="#L143"> 143</a> deterministic table indexed by views up to reflection … a robot whose actual view is the mirror of</span>
+<span id="L144"><a href="#L144"> 144</a> a guard obeys the mirrored movement&quot;).  It is what makes the *absolute* movement of a robot</span>
+<span id="L145"><a href="#L145"> 145</a> independent of the frame in which the adversary shows it its view, and hence what makes the</span>
+<span id="L146"><a href="#L146"> 146</a> report&#x27;s Lemma E(i) (two robots of the same colour behave alike) true. -/</span>
+<span id="L147"><a href="#L147"> 147</a> def ReflectConsistent {Col : Type u} (A : Algo Col) : Prop :=</span>
+<span id="L148"><a href="#L148"> 148</a>   ∀ (col : Col) (v : ℤ → Multiset Col),</span>
+<span id="L149"><a href="#L149"> 149</a>     (A col v).1 = (A col (mview v)).1 ∧ mact (A col v).2 = (A col (mview v)).2</span>
+<span id="L150"><a href="#L150"> 150</a> </span>
+<span id="L151"><a href="#L151"> 151</a> /-- **Crash-tolerant terminating exploration on the ring of `n` nodes from the pattern `P`, with</span>
+<span id="L152"><a href="#L152"> 152</a> `f + 3` robots**: every fault-free execution terminates, and every execution in which at most</span>
+<span id="L153"><a href="#L153"> 153</a> `f` robots crash (all at one time `T`) visits every node.  This is the report&#x27;s `Solves`, for</span>
+<span id="L154"><a href="#L154"> 154</a> `f + 3` robots instead of `f + 2`. -/</span>
+<span id="L155"><a href="#L155"> 155</a> def Solves3 {Col : Type u} (A : Algo Col) (φ f n : ℕ) (P : Config ℤ Col (f + 3)) : Prop :=</span>
+<span id="L156"><a href="#L156"> 156</a>   (∀ e : Execution A φ (∅ : Finset (Fin (f + 3))) 0 (castC n P), Terminates e) ∧</span>
+<span id="L157"><a href="#L157"> 157</a>   ∀ C : Finset (Fin (f + 3)), C.card ≤ f → ∀ T, ∀ e : Execution A φ C T (castC n P), Visits e</span>
+<span id="L158"><a href="#L158"> 158</a> </span>
+<span id="L159"><a href="#L159"> 159</a> /-! ## The depth of a node with respect to an arc -/</span>
+<span id="L160"><a href="#L160"> 160</a> </span>
+<span id="L161"><a href="#L161"> 161</a> /-- The **inner distance** of the node `v` to the arc `[lo, hi]`: the distance to the nearer end</span>
+<span id="L162"><a href="#L162"> 162</a> of the arc, negative if `v` lies outside the arc. -/</span>
+<span id="L163"><a href="#L163"> 163</a> def inner (lo hi v : ℤ) : ℤ := min (v - lo) (hi - v)</span>
+<span id="L164"><a href="#L164"> 164</a> </span>
+<span id="L165"><a href="#L165"> 165</a> /-- The **depth** of the node `v` with respect to the arc `[lo, hi]`: its distance to the nearer</span>
+<span id="L166"><a href="#L166"> 166</a> end of the arc plus one (so that the ends of the arc have depth `1` and the middle of an arc of</span>
+<span id="L167"><a href="#L167"> 167</a> `9` nodes has depth `5`), and `0` if `v` lies outside the arc.</span>
+<span id="L168"><a href="#L168"> 168</a> </span>
+<span id="L169"><a href="#L169"> 169</a> This is the report&#x27;s depth (the distance to the nearest node *outside* the arc), §3.2 of</span>
+<span id="L170"><a href="#L170"> 170</a> `proof/crash-terminating-colours.md` and §&quot;Proof&quot; of `proof/crash-colours.md`. -/</span>
+<span id="L171"><a href="#L171"> 171</a> def dep (lo hi v : ℤ) : ℤ := max (inner lo hi v + 1) 0</span>
+<span id="L172"><a href="#L172"> 172</a> </span>
+<span id="L173"><a href="#L173"> 173</a> /-- The depth of a node inside the arc: the distance to the nearer end, plus one. -/</span>
+<span id="L174"><a href="#L174"> 174</a> lemma dep_inside {lo hi v : ℤ} (h1 : lo ≤ v) (h2 : v ≤ hi) :</span>
+<span id="L175"><a href="#L175"> 175</a>     dep lo hi v = min (v - lo) (hi - v) + 1 := by</span>
+<span id="L176"><a href="#L176"> 176</a>   have h : 0 ≤ min (v - lo) (hi - v) := by omega</span>
+<span id="L177"><a href="#L177"> 177</a>   rw [dep, inner, max_eq_left (by omega)]</span>
+<span id="L178"><a href="#L178"> 178</a> </span>
+<span id="L179"><a href="#L179"> 179</a> /-- The depth of a node outside the arc is `0`. -/</span>
+<span id="L180"><a href="#L180"> 180</a> lemma dep_outside {lo hi v : ℤ} (h : v &lt; lo ∨ hi &lt; v) : dep lo hi v = 0 := by</span>
+<span id="L181"><a href="#L181"> 181</a>   rcases h with h | h</span>
+<span id="L182"><a href="#L182"> 182</a>   · rw [dep, inner, min_def]</span>
+<span id="L183"><a href="#L183"> 183</a>     split_ifs with h1</span>
+<span id="L184"><a href="#L184"> 184</a>     · rw [max_eq_right (by omega)]</span>
+<span id="L185"><a href="#L185"> 185</a>     · rw [max_eq_right (by omega)]</span>
+<span id="L186"><a href="#L186"> 186</a>   · rw [dep, inner, min_def]</span>
+<span id="L187"><a href="#L187"> 187</a>     split_ifs with h1</span>
+<span id="L188"><a href="#L188"> 188</a>     · rw [max_eq_right (by omega)]</span>
+<span id="L189"><a href="#L189"> 189</a>     · rw [max_eq_right (by omega)]</span>
+<span id="L190"><a href="#L190"> 190</a> </span>
+<span id="L191"><a href="#L191"> 191</a> /-- The first end of the arc has depth `1`. -/</span>
+<span id="L192"><a href="#L192"> 192</a> lemma dep_lo {lo hi : ℤ} (h : lo ≤ hi) : dep lo hi lo = 1 := by</span>
+<span id="L193"><a href="#L193"> 193</a>   rw [dep_inside (by omega) h, min_eq_left (by omega)]</span>
+<span id="L194"><a href="#L194"> 194</a>   omega</span>
+<span id="L195"><a href="#L195"> 195</a> </span>
+<span id="L196"><a href="#L196"> 196</a> /-- The second end of the arc has depth `1`. -/</span>
+<span id="L197"><a href="#L197"> 197</a> lemma dep_hi {lo hi : ℤ} (h : lo ≤ hi) : dep lo hi hi = 1 := by</span>
+<span id="L198"><a href="#L198"> 198</a>   rw [dep_inside h (by omega), min_eq_right (by omega)]</span>
+<span id="L199"><a href="#L199"> 199</a>   omega</span>
+<span id="L200"><a href="#L200"> 200</a> </span>
+<span id="L201"><a href="#L201"> 201</a> /-- The depth is not a computable function (it involves a `min` and a `max` on the integers), so</span>
+<span id="L202"><a href="#L202"> 202</a> the comparisons between depths are decided classically.  Without this, the kernel would try to</span>
+<span id="L203"><a href="#L203"> 203</a> evaluate `dep` whenever it looks for a decidable instance, which is both slow and, for the</span>
+<span id="L204"><a href="#L204"> 204</a> `Int` order, unsuccessful. -/</span>
+<span id="L205"><a href="#L205"> 205</a> noncomputable local instance depthLeDecidable (lo hi v n : ℤ) : Decidable (dep lo hi v ≤ n) :=</span>
+<span id="L206"><a href="#L206"> 206</a>   Classical.propDecidable _</span>
+<span id="L207"><a href="#L207"> 207</a> </span>
+<span id="L208"><a href="#L208"> 208</a> /-- Likewise for the equalities between depths. -/</span>
+<span id="L209"><a href="#L209"> 209</a> noncomputable local instance depthEqDecidable (lo hi v n : ℤ) : Decidable (dep lo hi v = n) :=</span>
+<span id="L210"><a href="#L210"> 210</a>   Classical.propDecidable _</span>
+<span id="L211"><a href="#L211"> 211</a> </span>
+<span id="L212"><a href="#L212"> 212</a> /-- A node has depth at least `1` exactly when it lies in the arc. -/</span>
+<span id="L213"><a href="#L213"> 213</a> lemma dep_ge_one {lo hi v : ℤ} : 1 ≤ dep lo hi v ↔ lo ≤ v ∧ v ≤ hi := by</span>
+<span id="L214"><a href="#L214"> 214</a>   constructor</span>
+<span id="L215"><a href="#L215"> 215</a>   · intro h</span>
+<span id="L216"><a href="#L216"> 216</a>     rw [dep] at h</span>
+<span id="L217"><a href="#L217"> 217</a>     have h2 : 1 ≤ inner lo hi v + 1 := by</span>
+<span id="L218"><a href="#L218"> 218</a>       rcases le_max_iff.mp h with h2 | h2</span>
+<span id="L219"><a href="#L219"> 219</a>       · exact h2</span>
+<span id="L220"><a href="#L220"> 220</a>       · omega</span>
+<span id="L221"><a href="#L221"> 221</a>     have h3 : 0 ≤ inner lo hi v := by omega</span>
+<span id="L222"><a href="#L222"> 222</a>     rw [inner, min_def] at h3</span>
+<span id="L223"><a href="#L223"> 223</a>     split_ifs at h3 with h4 &lt;;&gt; omega</span>
+<span id="L224"><a href="#L224"> 224</a>   · rintro ⟨h1, h2⟩</span>
+<span id="L225"><a href="#L225"> 225</a>     have h3 : 0 ≤ inner lo hi v := by</span>
+<span id="L226"><a href="#L226"> 226</a>       rw [inner, min_def]; split_ifs &lt;;&gt; omega</span>
+<span id="L227"><a href="#L227"> 227</a>     rw [dep, max_eq_left (by omega)]</span>
+<span id="L228"><a href="#L228"> 228</a>     omega</span>
+<span id="L229"><a href="#L229"> 229</a> </span>
+<span id="L230"><a href="#L230"> 230</a> /-- A node has depth at least `2` exactly when it lies strictly inside the arc</span>
+<span id="L231"><a href="#L231"> 231</a> (`lo + 1 ≤ v ≤ hi - 1`).  Such a node sees no robot outside the arc. -/</span>
+<span id="L232"><a href="#L232"> 232</a> lemma dep_ge_two {lo hi v : ℤ} : 2 ≤ dep lo hi v ↔ lo + 1 ≤ v ∧ v ≤ hi - 1 := by</span>
+<span id="L233"><a href="#L233"> 233</a>   constructor</span>
+<span id="L234"><a href="#L234"> 234</a>   · intro h</span>
+<span id="L235"><a href="#L235"> 235</a>     rw [dep] at h</span>
+<span id="L236"><a href="#L236"> 236</a>     have h2 : 2 ≤ inner lo hi v + 1 := by</span>
+<span id="L237"><a href="#L237"> 237</a>       rcases le_max_iff.mp h with h2 | h2</span>
+<span id="L238"><a href="#L238"> 238</a>       · exact h2</span>
+<span id="L239"><a href="#L239"> 239</a>       · omega</span>
+<span id="L240"><a href="#L240"> 240</a>     have h3 : 1 ≤ inner lo hi v := by omega</span>
+<span id="L241"><a href="#L241"> 241</a>     rw [inner, min_def] at h3</span>
+<span id="L242"><a href="#L242"> 242</a>     split_ifs at h3 with h4 &lt;;&gt; omega</span>
+<span id="L243"><a href="#L243"> 243</a>   · rintro ⟨h1, h2⟩</span>
+<span id="L244"><a href="#L244"> 244</a>     have h3 : 1 ≤ inner lo hi v := by</span>
+<span id="L245"><a href="#L245"> 245</a>       rw [inner, min_def]; split_ifs &lt;;&gt; omega</span>
+<span id="L246"><a href="#L246"> 246</a>     rw [dep, max_eq_left (by omega)]</span>
+<span id="L247"><a href="#L247"> 247</a>     omega</span>
+<span id="L248"><a href="#L248"> 248</a> </span>
+<span id="L249"><a href="#L249"> 249</a> /-- A node has depth at most `4` exactly when it is not in the middle of the arc.</span>
+<span id="L250"><a href="#L250"> 250</a> No user yet: it is kept as the formalisation of the bound `≤ 4` of the invariant (J) cited in the</span>
+<span id="L251"><a href="#L251"> 251</a> correspondence table (§3.2, Lemma D), for the induction over the rounds that is not formalised. -/</span>
+<span id="L252"><a href="#L252"> 252</a> lemma dep_le_four {lo hi v : ℤ} : dep lo hi v ≤ 4 ↔ ¬ (lo + 4 ≤ v ∧ v ≤ hi - 4) := by</span>
+<span id="L253"><a href="#L253"> 253</a>   constructor</span>
+<span id="L254"><a href="#L254"> 254</a>   · intro h h2</span>
+<span id="L255"><a href="#L255"> 255</a>     rcases h2 with ⟨h1, h3⟩</span>
+<span id="L256"><a href="#L256"> 256</a>     rw [dep] at h</span>
+<span id="L257"><a href="#L257"> 257</a>     have h5 : 4 ≤ min (v - lo) (hi - v) := by omega</span>
+<span id="L258"><a href="#L258"> 258</a>     have h5&#x27; : 4 ≤ inner lo hi v := by rw [inner]; exact h5</span>
+<span id="L259"><a href="#L259"> 259</a>     have h6 : inner lo hi v + 1 ≤ max (inner lo hi v + 1) 0 := le_max_left _ _</span>
+<span id="L260"><a href="#L260"> 260</a>     omega</span>
+<span id="L261"><a href="#L261"> 261</a>   · intro h</span>
+<span id="L262"><a href="#L262"> 262</a>     by_cases hc : lo ≤ v ∧ v ≤ hi</span>
+<span id="L263"><a href="#L263"> 263</a>     · rw [dep_inside hc.1 hc.2]</span>
+<span id="L264"><a href="#L264"> 264</a>       rw [min_def]</span>
+<span id="L265"><a href="#L265"> 265</a>       split_ifs with h4 &lt;;&gt; omega</span>
+<span id="L266"><a href="#L266"> 266</a>     · rw [dep_outside (by omega)]; omega</span>
+<span id="L267"><a href="#L267"> 267</a> </span>
+<span id="L268"><a href="#L268"> 268</a> /-- In the left half of the arc, the depth of `v` is its distance to the left end, plus one. -/</span>
+<span id="L269"><a href="#L269"> 269</a> lemma dep_left_half {lo hi v : ℤ} (h1 : lo ≤ v) (h2 : v - lo ≤ hi - v) :</span>
+<span id="L270"><a href="#L270"> 270</a>     dep lo hi v = v - lo + 1 := by</span>
+<span id="L271"><a href="#L271"> 271</a>   rw [dep_inside h1 (by omega), min_eq_left h2]</span>
+<span id="L272"><a href="#L272"> 272</a> </span>
+<span id="L273"><a href="#L273"> 273</a> /-- In the right half of the arc, the depth of `v` is its distance to the right end, plus one. -/</span>
+<span id="L274"><a href="#L274"> 274</a> lemma dep_right_half {lo hi v : ℤ} (h1 : v ≤ hi) (h2 : hi - v ≤ v - lo) :</span>
+<span id="L275"><a href="#L275"> 275</a>     dep lo hi v = hi - v + 1 := by</span>
+<span id="L276"><a href="#L276"> 276</a>   rw [dep_inside (by omega) h1, min_eq_right h2]</span>
+<span id="L277"><a href="#L277"> 277</a> </span>
+<span id="L278"><a href="#L278"> 278</a> /-- The inner distance changes by at most one when a robot moves one step. -/</span>
+<span id="L279"><a href="#L279"> 279</a> lemma inner_step (lo hi v : ℤ) :</span>
+<span id="L280"><a href="#L280"> 280</a>     inner lo hi (v + 1) ≤ inner lo hi v + 1 ∧ inner lo hi v ≤ inner lo hi (v + 1) + 1 := by</span>
+<span id="L281"><a href="#L281"> 281</a>   have h1 : min (v + 1 - lo) (hi - (v + 1)) ≤ min (v - lo) (hi - v) + 1 := by</span>
+<span id="L282"><a href="#L282"> 282</a>     rw [min_def, min_def]</span>
+<span id="L283"><a href="#L283"> 283</a>     split_ifs &lt;;&gt; omega</span>
+<span id="L284"><a href="#L284"> 284</a>   have h2 : min (v - lo) (hi - v) ≤ min (v + 1 - lo) (hi - (v + 1)) + 1 := by</span>
+<span id="L285"><a href="#L285"> 285</a>     rw [min_def, min_def]</span>
+<span id="L286"><a href="#L286"> 286</a>     split_ifs &lt;;&gt; omega</span>
+<span id="L287"><a href="#L287"> 287</a>   rw [inner, inner]</span>
+<span id="L288"><a href="#L288"> 288</a>   exact ⟨h1, h2⟩</span>
+<span id="L289"><a href="#L289"> 289</a> </span>
+<span id="L290"><a href="#L290"> 290</a> /-- The depth changes by at most one when a robot moves one step to the right. -/</span>
+<span id="L291"><a href="#L291"> 291</a> lemma dep_step (lo hi v : ℤ) :</span>
+<span id="L292"><a href="#L292"> 292</a>     dep lo hi (v + 1) ≤ dep lo hi v + 1 ∧ dep lo hi v ≤ dep lo hi (v + 1) + 1 := by</span>
+<span id="L293"><a href="#L293"> 293</a>   have h := inner_step lo hi v</span>
+<span id="L294"><a href="#L294"> 294</a>   constructor</span>
+<span id="L295"><a href="#L295"> 295</a>   · rw [dep, dep]</span>
+<span id="L296"><a href="#L296"> 296</a>     refine max_le ?_ ?_</span>
+<span id="L297"><a href="#L297"> 297</a>     · calc inner lo hi (v + 1) + 1 ≤ inner lo hi v + 2 := by omega</span>
+<span id="L298"><a href="#L298"> 298</a>       _ ≤ max (inner lo hi v + 1) 0 + 1 := by</span>
+<span id="L299"><a href="#L299"> 299</a>         have := le_max_left (inner lo hi v + 1) 0</span>
+<span id="L300"><a href="#L300"> 300</a>         omega</span>
+<span id="L301"><a href="#L301"> 301</a>     · have := le_max_right (inner lo hi v + 1) 0</span>
+<span id="L302"><a href="#L302"> 302</a>       omega</span>
+<span id="L303"><a href="#L303"> 303</a>   · rw [dep, dep]</span>
+<span id="L304"><a href="#L304"> 304</a>     refine max_le ?_ ?_</span>
+<span id="L305"><a href="#L305"> 305</a>     · calc inner lo hi v + 1 ≤ inner lo hi (v + 1) + 2 := by omega</span>
+<span id="L306"><a href="#L306"> 306</a>       _ ≤ max (inner lo hi (v + 1) + 1) 0 + 1 := by</span>
+<span id="L307"><a href="#L307"> 307</a>         have := le_max_left (inner lo hi (v + 1) + 1) 0</span>
+<span id="L308"><a href="#L308"> 308</a>         omega</span>
+<span id="L309"><a href="#L309"> 309</a>     · have := le_max_right (inner lo hi (v + 1) + 1) 0</span>
+<span id="L310"><a href="#L310"> 310</a>       omega</span>
+<span id="L311"><a href="#L311"> 311</a> </span>
+<span id="L312"><a href="#L312"> 312</a> /-- The depth changes by at most one when a robot moves one step to the left. -/</span>
+<span id="L313"><a href="#L313"> 313</a> lemma dep_step_left (lo hi v : ℤ) :</span>
+<span id="L314"><a href="#L314"> 314</a>     dep lo hi (v - 1) ≤ dep lo hi v + 1 ∧ dep lo hi v ≤ dep lo hi (v - 1) + 1 := by</span>
+<span id="L315"><a href="#L315"> 315</a>   have h := dep_step lo hi (v - 1)</span>
+<span id="L316"><a href="#L316"> 316</a>   simp only [sub_add_cancel] at h</span>
+<span id="L317"><a href="#L317"> 317</a>   exact ⟨h.2, h.1⟩</span>
+<span id="L318"><a href="#L318"> 318</a> </span>
+<span id="L319"><a href="#L319"> 319</a> /-- The depth of the left neighbour of `v`, when `v` lies in the left half of the arc. -/</span>
+<span id="L320"><a href="#L320"> 320</a> lemma dep_prev_left {lo hi v : ℤ} (h1 : lo ≤ v) (h2 : v - lo ≤ hi - v) :</span>
+<span id="L321"><a href="#L321"> 321</a>     dep lo hi (v - 1) = v - lo := by</span>
+<span id="L322"><a href="#L322"> 322</a>   by_cases hlo : lo ≤ v - 1</span>
+<span id="L323"><a href="#L323"> 323</a>   · rw [dep_inside hlo (by omega : v - 1 ≤ hi), min_eq_left (by omega)]</span>
+<span id="L324"><a href="#L324"> 324</a>     omega</span>
+<span id="L325"><a href="#L325"> 325</a>   · rw [dep_outside (by omega)]</span>
+<span id="L326"><a href="#L326"> 326</a>     omega</span>
+<span id="L327"><a href="#L327"> 327</a> </span>
+<span id="L328"><a href="#L328"> 328</a> /-- For a node inside the arc, one of the two neighbours is exactly one step shallower.  This is</span>
+<span id="L329"><a href="#L329"> 329</a> the fact used by the adversary&#x27;s rule &quot;a robot with a symmetric view is moved one step</span>
+<span id="L330"><a href="#L330"> 330</a> shallower&quot;. -/</span>
+<span id="L331"><a href="#L331"> 331</a> lemma dep_min_neighbours {lo hi v : ℤ} (h : lo ≤ v ∧ v ≤ hi) :</span>
+<span id="L332"><a href="#L332"> 332</a>     min (dep lo hi (v - 1)) (dep lo hi (v + 1)) = dep lo hi v - 1 := by</span>
+<span id="L333"><a href="#L333"> 333</a>   by_cases hl : v - lo ≤ hi - v</span>
+<span id="L334"><a href="#L334"> 334</a>   · -- the left neighbour is the shallower one</span>
+<span id="L335"><a href="#L335"> 335</a>     have hprev : dep lo hi (v - 1) = v - lo := dep_prev_left h.1 hl</span>
+<span id="L336"><a href="#L336"> 336</a>     have hv : dep lo hi v = v - lo + 1 := dep_left_half h.1 hl</span>
+<span id="L337"><a href="#L337"> 337</a>     have hnext : v - lo ≤ dep lo hi (v + 1) := by</span>
+<span id="L338"><a href="#L338"> 338</a>       by_cases hhi : v + 1 ≤ hi</span>
+<span id="L339"><a href="#L339"> 339</a>       · rw [dep_inside (by omega) hhi]</span>
+<span id="L340"><a href="#L340"> 340</a>         rw [min_def]</span>
+<span id="L341"><a href="#L341"> 341</a>         split_ifs &lt;;&gt; omega</span>
+<span id="L342"><a href="#L342"> 342</a>       · rw [dep_outside (by omega)]</span>
+<span id="L343"><a href="#L343"> 343</a>         omega</span>
+<span id="L344"><a href="#L344"> 344</a>     rw [hprev, min_eq_left (by omega)]</span>
+<span id="L345"><a href="#L345"> 345</a>     omega</span>
+<span id="L346"><a href="#L346"> 346</a>   · -- the right neighbour is the shallower one</span>
+<span id="L347"><a href="#L347"> 347</a>     have hnext : dep lo hi (v + 1) = hi - v := by</span>
+<span id="L348"><a href="#L348"> 348</a>       by_cases hhi : v + 1 ≤ hi</span>
+<span id="L349"><a href="#L349"> 349</a>       · rw [dep_inside (by omega) hhi, min_eq_right (by omega)]</span>
+<span id="L350"><a href="#L350"> 350</a>         omega</span>
+<span id="L351"><a href="#L351"> 351</a>       · rw [dep_outside (by omega)]</span>
+<span id="L352"><a href="#L352"> 352</a>         omega</span>
+<span id="L353"><a href="#L353"> 353</a>     have hv : dep lo hi v = hi - v + 1 := dep_right_half h.2 (by omega)</span>
+<span id="L354"><a href="#L354"> 354</a>     have hprev : hi - v ≤ dep lo hi (v - 1) := by</span>
+<span id="L355"><a href="#L355"> 355</a>       by_cases hlo : lo ≤ v - 1</span>
+<span id="L356"><a href="#L356"> 356</a>       · rw [dep_inside hlo (by omega)]</span>
+<span id="L357"><a href="#L357"> 357</a>         rw [min_def]</span>
+<span id="L358"><a href="#L358"> 358</a>         split_ifs &lt;;&gt; omega</span>
+<span id="L359"><a href="#L359"> 359</a>       · rw [dep_outside (by omega)]</span>
+<span id="L360"><a href="#L360"> 360</a>         omega</span>
+<span id="L361"><a href="#L361"> 361</a>     rw [hnext, min_eq_right (by omega)]</span>
+<span id="L362"><a href="#L362"> 362</a>     omega</span>
+<span id="L363"><a href="#L363"> 363</a> </span>
+<span id="L364"><a href="#L364"> 364</a> /-- **The shape of the depth profile, left step.**  If the depth *increases* when one steps to</span>
+<span id="L365"><a href="#L365"> 365</a> the right, then one step to the left decreases it.  This is the first step of the report&#x27;s</span>
+<span id="L366"><a href="#L366"> 366</a> analysis of the deep views (`proof/crash-terminating-colours.md`, §3.2). -/</span>
+<span id="L367"><a href="#L367"> 367</a> lemma dep_shape_left {lo hi v : ℤ} (h : lo ≤ v ∧ v ≤ hi) (h1 : v + 1 ≤ hi)</span>
+<span id="L368"><a href="#L368"> 368</a>     (h&#x27; : dep lo hi (v + 1) = dep lo hi v + 1) : dep lo hi (v - 1) = dep lo hi v - 1 := by</span>
+<span id="L369"><a href="#L369"> 369</a>   by_cases hl : v - lo ≤ hi - v</span>
+<span id="L370"><a href="#L370"> 370</a>   · have hd : dep lo hi v = v - lo + 1 := dep_left_half h.1 hl</span>
+<span id="L371"><a href="#L371"> 371</a>     have hd1 : dep lo hi (v - 1) = v - lo := dep_prev_left h.1 hl</span>
+<span id="L372"><a href="#L372"> 372</a>     omega</span>
+<span id="L373"><a href="#L373"> 373</a>   · have hd : dep lo hi v = hi - v + 1 := dep_right_half h.2 (by omega)</span>
+<span id="L374"><a href="#L374"> 374</a>     have hd1 : dep lo hi (v + 1) ≤ hi - v := by</span>
+<span id="L375"><a href="#L375"> 375</a>       rw [dep_inside (by omega) h1, min_eq_right (by omega)]</span>
+<span id="L376"><a href="#L376"> 376</a>       omega</span>
+<span id="L377"><a href="#L377"> 377</a>     omega</span>
+<span id="L378"><a href="#L378"> 378</a> </span>
+<span id="L379"><a href="#L379"> 379</a> /-- **The shape of the depth profile, right step.**  If the depth *decreases* when one steps to</span>
+<span id="L380"><a href="#L380"> 380</a> the right, then two steps to the right decrease it by two.  This is the second step of the</span>
+<span id="L381"><a href="#L381"> 381</a> report&#x27;s analysis of the deep views. -/</span>
+<span id="L382"><a href="#L382"> 382</a> lemma dep_shape_right {lo hi v : ℤ} (h : lo ≤ v ∧ v ≤ hi) (h1 : v + 1 ≤ hi)</span>
+<span id="L383"><a href="#L383"> 383</a>     (h&#x27; : dep lo hi (v + 1) = dep lo hi v - 1) : dep lo hi (v + 2) = dep lo hi v - 2 := by</span>
+<span id="L384"><a href="#L384"> 384</a>   by_cases hl : v - lo ≤ hi - v</span>
+<span id="L385"><a href="#L385"> 385</a>   · have hd : dep lo hi v = v - lo + 1 := dep_left_half h.1 hl</span>
+<span id="L386"><a href="#L386"> 386</a>     have key : hi - v = v - lo := by</span>
+<span id="L387"><a href="#L387"> 387</a>       rw [dep_inside (by omega) h1] at h&#x27;</span>
+<span id="L388"><a href="#L388"> 388</a>       rw [min_def] at h&#x27;</span>
+<span id="L389"><a href="#L389"> 389</a>       split_ifs at h&#x27; with hx</span>
+<span id="L390"><a href="#L390"> 390</a>       · omega</span>
+<span id="L391"><a href="#L391"> 391</a>       · omega</span>
+<span id="L392"><a href="#L392"> 392</a>     by_cases hhi : v + 2 ≤ hi</span>
+<span id="L393"><a href="#L393"> 393</a>     · rw [dep_inside (by omega) hhi, min_eq_right (by omega)]</span>
+<span id="L394"><a href="#L394"> 394</a>       omega</span>
+<span id="L395"><a href="#L395"> 395</a>     · rw [dep_outside (by omega)]</span>
+<span id="L396"><a href="#L396"> 396</a>       omega</span>
+<span id="L397"><a href="#L397"> 397</a>   · have hd : dep lo hi v = hi - v + 1 := dep_right_half h.2 (by omega)</span>
+<span id="L398"><a href="#L398"> 398</a>     by_cases hhi : v + 2 ≤ hi</span>
+<span id="L399"><a href="#L399"> 399</a>     · rw [dep_inside (by omega) hhi, min_eq_right (by omega)]</span>
+<span id="L400"><a href="#L400"> 400</a>       omega</span>
+<span id="L401"><a href="#L401"> 401</a>     · rw [dep_outside (by omega)]</span>
+<span id="L402"><a href="#L402"> 402</a>       omega</span>
+<span id="L403"><a href="#L403"> 403</a> </span>
+<span id="L404"><a href="#L404"> 404</a> /-- **The shape of the depth profile, plateau.**  If the depth does not change when one steps to</span>
+<span id="L405"><a href="#L405"> 405</a> the right, then one step to the left and two steps to the right both decrease it by one.  This</span>
+<span id="L406"><a href="#L406"> 406</a> is the third step of the report&#x27;s analysis of the deep views. -/</span>
+<span id="L407"><a href="#L407"> 407</a> lemma dep_shape_flat {lo hi v : ℤ} (h : lo ≤ v ∧ v ≤ hi) (h1 : v + 1 ≤ hi)</span>
+<span id="L408"><a href="#L408"> 408</a>     (h&#x27; : dep lo hi (v + 1) = dep lo hi v) :</span>
+<span id="L409"><a href="#L409"> 409</a>     dep lo hi (v - 1) = dep lo hi v - 1 ∧ dep lo hi (v + 2) = dep lo hi v - 1 := by</span>
+<span id="L410"><a href="#L410"> 410</a>   by_cases hl : v - lo ≤ hi - v</span>
+<span id="L411"><a href="#L411"> 411</a>   · have hd : dep lo hi v = v - lo + 1 := dep_left_half h.1 hl</span>
+<span id="L412"><a href="#L412"> 412</a>     have key : hi - v - 1 = v - lo := by</span>
+<span id="L413"><a href="#L413"> 413</a>       rw [dep_inside (by omega) h1] at h&#x27;</span>
+<span id="L414"><a href="#L414"> 414</a>       rw [min_def] at h&#x27;</span>
+<span id="L415"><a href="#L415"> 415</a>       split_ifs at h&#x27; with hx</span>
+<span id="L416"><a href="#L416"> 416</a>       · omega</span>
+<span id="L417"><a href="#L417"> 417</a>       · omega</span>
+<span id="L418"><a href="#L418"> 418</a>     have hd1 : dep lo hi (v - 1) = v - lo := dep_prev_left h.1 hl</span>
+<span id="L419"><a href="#L419"> 419</a>     constructor</span>
+<span id="L420"><a href="#L420"> 420</a>     · omega</span>
+<span id="L421"><a href="#L421"> 421</a>     · by_cases hhi : v + 2 ≤ hi</span>
+<span id="L422"><a href="#L422"> 422</a>       · rw [dep_inside (by omega) hhi, min_eq_right (by omega)]</span>
+<span id="L423"><a href="#L423"> 423</a>         omega</span>
+<span id="L424"><a href="#L424"> 424</a>       · rw [dep_outside (by omega)]</span>
+<span id="L425"><a href="#L425"> 425</a>         omega</span>
+<span id="L426"><a href="#L426"> 426</a>   · have hd : dep lo hi v = hi - v + 1 := dep_right_half h.2 (by omega)</span>
+<span id="L427"><a href="#L427"> 427</a>     have hd1 : dep lo hi (v + 1) ≤ hi - v := by</span>
+<span id="L428"><a href="#L428"> 428</a>       rw [dep_inside (by omega) h1, min_eq_right (by omega)]</span>
+<span id="L429"><a href="#L429"> 429</a>       omega</span>
+<span id="L430"><a href="#L430"> 430</a>     omega</span>
+<span id="L431"><a href="#L431"> 431</a> </span>
+<span id="L432"><a href="#L432"> 432</a> /-! ## The model facts used by the depth lemma -/</span>
+<span id="L433"><a href="#L433"> 433</a> </span>
+<span id="L434"><a href="#L434"> 434</a> /-- The colours on the node `x`, when `i` is the only robot on that node. -/</span>
+<span id="L435"><a href="#L435"> 435</a> lemma occ_single {c : Config ℤ Col k} {i : Fin k} {x : ℤ} (h1 : (c i).1 = x)</span>
+<span id="L436"><a href="#L436"> 436</a>     (h2 : ∀ j, j ≠ i → (c j).1 ≠ x) : occ c x = {(c i).2} := by</span>
+<span id="L437"><a href="#L437"> 437</a>   have hfilter : (Finset.univ : Finset (Fin k)).filter fun j =&gt; (c j).1 = x = {i} := by</span>
+<span id="L438"><a href="#L438"> 438</a>     ext j</span>
+<span id="L439"><a href="#L439"> 439</a>     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]</span>
+<span id="L440"><a href="#L440"> 440</a>     constructor</span>
+<span id="L441"><a href="#L441"> 441</a>     · intro hj</span>
+<span id="L442"><a href="#L442"> 442</a>       by_contra hji</span>
+<span id="L443"><a href="#L443"> 443</a>       exact h2 j hji hj</span>
+<span id="L444"><a href="#L444"> 444</a>     · intro rfl</span>
+<span id="L445"><a href="#L445"> 445</a>       exact h1</span>
+<span id="L446"><a href="#L446"> 446</a>   show Multiset.map (fun j =&gt; (c j).2) (Finset.univ.filter fun j =&gt; (c j).1 = x).val = _</span>
+<span id="L447"><a href="#L447"> 447</a>   rw [hfilter]</span>
+<span id="L448"><a href="#L448"> 448</a>   simp</span>
+<span id="L449"><a href="#L449"> 449</a> </span>
+<span id="L450"><a href="#L450"> 450</a> /-- A robot that acts moves at most one step. -/</span>
+<span id="L451"><a href="#L451"> 451</a> lemma act_close {A : Algo Col} (φ : ℕ) (c : Config ℤ Col k) (i : Fin k) (ε : ℤ)</span>
+<span id="L452"><a href="#L452"> 452</a>     (hε : ε = 1 ∨ ε = -1) :</span>
+<span id="L453"><a href="#L453"> 453</a>     -1 ≤ (act A φ c i ε).1 - (c i).1 ∧ (act A φ c i ε).1 - (c i).1 ≤ 1 := by</span>
+<span id="L454"><a href="#L454"> 454</a>   unfold act</span>
+<span id="L455"><a href="#L455"> 455</a>   rcases move_cases (c i).1 _ hε (A (c i).2 (view φ c i ε)).2 with h | h | h &lt;;&gt; rw [h] &lt;;&gt;</span>
+<span id="L456"><a href="#L456"> 456</a>     omega</span>
+<span id="L457"><a href="#L457"> 457</a> </span>
+<span id="L458"><a href="#L458"> 458</a> /-- **Frame independence.**  If the algorithm is reflection-consistent, the node a robot moves to</span>
+<span id="L459"><a href="#L459"> 459</a> does not depend on the frame in which the adversary shows it the view.  This is what makes the</span>
+<span id="L460"><a href="#L460"> 460</a> report&#x27;s Lemma E(i) true: the two robots of a same-coloured pair, which see mirror images of one</span>
+<span id="L461"><a href="#L461"> 461</a> another, move in mirror-image ways, and hence swap places or separate. -/</span>
+<span id="L462"><a href="#L462"> 462</a> lemma act_pos_frame_indep {A : Algo Col} (hA : ReflectConsistent A) (φ : ℕ) {c : Config ℤ Col k}</span>
+<span id="L463"><a href="#L463"> 463</a>     {i : Fin k} : (act A φ c i 1).1 = (act A φ c i (-1)).1 := by</span>
+<span id="L464"><a href="#L464"> 464</a>   have hvm : view φ c i (-1) = mview (view φ c i 1) := by</span>
+<span id="L465"><a href="#L465"> 465</a>     funext j</span>
+<span id="L466"><a href="#L466"> 466</a>     simp [mview, view]</span>
+<span id="L467"><a href="#L467"> 467</a>   have hc2 : mact (A (c i).2 (view φ c i 1)).2 = (A (c i).2 (mview (view φ c i 1))).2 :=</span>
+<span id="L468"><a href="#L468"> 468</a>     (hA (c i).2 (view φ c i 1)).2</span>
+<span id="L469"><a href="#L469"> 469</a>   unfold act</span>
+<span id="L470"><a href="#L470"> 470</a>   rw [hvm, ← hc2]</span>
+<span id="L471"><a href="#L471"> 471</a>   generalize hA1 : A (c i).2 (view φ c i 1) = o</span>
+<span id="L472"><a href="#L472"> 472</a>   cases o with</span>
+<span id="L473"><a href="#L473"> 473</a>   | mk col&#x27; a0 =&gt;</span>
+<span id="L474"><a href="#L474"> 474</a>     simp only [Prod.fst, Prod.snd] at *</span>
+<span id="L475"><a href="#L475"> 475</a>     cases a0 &lt;;&gt; simp [mact, move] &lt;;&gt; omega</span>
+<span id="L476"><a href="#L476"> 476</a> </span>
+<span id="L477"><a href="#L477"> 477</a> /-- **Frame independence, for any frame.**  The node a robot moves to is the same in the two</span>
+<span id="L478"><a href="#L478"> 478</a> frames `+1` and `-1`; this is the version of `act_pos_frame_indep` used below. -/</span>
+<span id="L479"><a href="#L479"> 479</a> lemma act_pos_frame {A : Algo Col} (hA : ReflectConsistent A) (φ : ℕ) {c : Config ℤ Col k}</span>
+<span id="L480"><a href="#L480"> 480</a>     {i : Fin k} {ε : ℤ} (hε : ε = 1 ∨ ε = -1) :</span>
+<span id="L481"><a href="#L481"> 481</a>     (act A φ c i ε).1 = (act A φ c i 1).1 := by</span>
+<span id="L482"><a href="#L482"> 482</a>   rcases hε with rfl | rfl</span>
+<span id="L483"><a href="#L483"> 483</a>   · rfl</span>
+<span id="L484"><a href="#L484"> 484</a>   · exact (act_pos_frame_indep hA φ).symm</span>
+<span id="L485"><a href="#L485"> 485</a> </span>
+<span id="L486"><a href="#L486"> 486</a> /-- Two nodes of the line are at distance at least two.  The definition is a disjunction so that</span>
+<span id="L487"><a href="#L487"> 487</a> unfolding it never asks the kernel to evaluate a `natAbs`. -/</span>
+<span id="L488"><a href="#L488"> 488</a> def Far2 (x y : ℤ) : Prop := 2 ≤ x - y ∨ x - y ≤ -2</span>
+<span id="L489"><a href="#L489"> 489</a> </span>
+<span id="L490"><a href="#L490"> 490</a> /-- `Far2 x y` is the same as &quot;`x - y ≥ 2` or `x - y ≤ -2`&quot;. -/</span>
+<span id="L491"><a href="#L491"> 491</a> theorem far2_iff {x y : ℤ} : Far2 x y ↔ 2 ≤ x - y ∨ x - y ≤ -2 := Iff.rfl</span>
+<span id="L492"><a href="#L492"> 492</a> </span>
+<span id="L493"><a href="#L493"> 493</a> /-- If the two nodes are at distance at least two, their `natAbs` distance is at least two.</span>
+<span id="L494"><a href="#L494"> 494</a> (This was duplicated as `natAbs_ge_two`, stated with the unfolded disjunction; that copy had no</span>
+<span id="L495"><a href="#L495"> 495</a> user and was removed in hub task 689.) -/</span>
+<span id="L496"><a href="#L496"> 496</a> lemma far2_natAbs {x y : ℤ} (h : Far2 x y) : 2 ≤ (x - y).natAbs := by</span>
+<span id="L497"><a href="#L497"> 497</a>   cases h with</span>
+<span id="L498"><a href="#L498"> 498</a>   | inl h =&gt;</span>
+<span id="L499"><a href="#L499"> 499</a>     have h1 : (0 : ℤ) ≤ x - y := by omega</span>
+<span id="L500"><a href="#L500"> 500</a>     have h2 : ((x - y).natAbs : ℤ) = x - y := Int.natAbs_of_nonneg h1</span>
+<span id="L501"><a href="#L501"> 501</a>     have h3 : (2 : ℤ) ≤ ((x - y).natAbs : ℤ) := by omega</span>
+<span id="L502"><a href="#L502"> 502</a>     exact_mod_cast h3</span>
+<span id="L503"><a href="#L503"> 503</a>   | inr h =&gt;</span>
+<span id="L504"><a href="#L504"> 504</a>     have h1 : (0 : ℤ) ≤ -(x - y) := by omega</span>
+<span id="L505"><a href="#L505"> 505</a>     have h2 : ((-(x - y)).natAbs : ℤ) = -(x - y) := Int.natAbs_of_nonneg h1</span>
+<span id="L506"><a href="#L506"> 506</a>     have h3 : (x - y).natAbs = (-(x - y)).natAbs := (Int.natAbs_neg (x - y)).symm</span>
+<span id="L507"><a href="#L507"> 507</a>     have h4 : (2 : ℤ) ≤ ((x - y).natAbs : ℤ) := by omega</span>
+<span id="L508"><a href="#L508"> 508</a>     exact_mod_cast h4</span>
+<span id="L509"><a href="#L509"> 509</a> </span>
+<span id="L510"><a href="#L510"> 510</a> /-- Two nodes at distance at least two are different nodes. -/</span>
+<span id="L511"><a href="#L511"> 511</a> lemma far2_ne {x y : ℤ} (h : Far2 x y) : x ≠ y := by</span>
+<span id="L512"><a href="#L512"> 512</a>   rcases h with h&#x27; | h&#x27;</span>
+<span id="L513"><a href="#L513"> 513</a>   · intro hc</span>
+<span id="L514"><a href="#L514"> 514</a>     subst hc</span>
+<span id="L515"><a href="#L515"> 515</a>     omega</span>
+<span id="L516"><a href="#L516"> 516</a>   · intro hc</span>
+<span id="L517"><a href="#L517"> 517</a>     subst hc</span>
+<span id="L518"><a href="#L518"> 518</a>     omega</span>
+<span id="L519"><a href="#L519"> 519</a> </span>
+<span id="L520"><a href="#L520"> 520</a> /-- Two nodes at distance at least two differ by more than one step. -/</span>
+<span id="L521"><a href="#L521"> 521</a> lemma far2_ne_succ {x y : ℤ} (h : Far2 x y) : x ≠ y + 1 ∧ x ≠ y - 1 := by</span>
+<span id="L522"><a href="#L522"> 522</a>   constructor</span>
+<span id="L523"><a href="#L523"> 523</a>   · intro hc</span>
+<span id="L524"><a href="#L524"> 524</a>     subst hc</span>
+<span id="L525"><a href="#L525"> 525</a>     rcases h with h&#x27; | h&#x27;</span>
+<span id="L526"><a href="#L526"> 526</a>     · omega</span>
+<span id="L527"><a href="#L527"> 527</a>     · omega</span>
+<span id="L528"><a href="#L528"> 528</a>   · intro hc</span>
+<span id="L529"><a href="#L529"> 529</a>     subst hc</span>
+<span id="L530"><a href="#L530"> 530</a>     rcases h with h&#x27; | h&#x27;</span>
+<span id="L531"><a href="#L531"> 531</a>     · omega</span>
+<span id="L532"><a href="#L532"> 532</a>     · omega</span>
+<span id="L533"><a href="#L533"> 533</a> </span>
+<span id="L534"><a href="#L534"> 534</a> /-- The view of a robot of colour `col` that sees nobody but a robot of the same colour on its</span>
+<span id="L535"><a href="#L535"> 535</a> &quot;first&quot; neighbour. -/</span>
+<span id="L536"><a href="#L536"> 536</a> def partnerView {Col : Type u} (col : Col) : ℤ → Multiset Col :=</span>
+<span id="L537"><a href="#L537"> 537</a>   fun j =&gt; if j = 0 then {col} else if j = 1 then {col} else 0</span>
+<span id="L538"><a href="#L538"> 538</a> </span>
+<span id="L539"><a href="#L539"> 539</a> /-- **The occupancy facts of an isolated adjacent pair.**  If `b` and `c₂` are adjacent, have</span>
+<span id="L540"><a href="#L540"> 540</a> the same colour, and every other robot is at distance at least two from both of them, then the</span>
+<span id="L541"><a href="#L541"> 541</a> two robots are alone on their nodes and the two nodes just outside the pair are empty. -/</span>
+<span id="L542"><a href="#L542"> 542</a> lemma pair_occupancy {conf : Config ℤ Col k} {b c₂ : Fin k} (hne : b ≠ c₂)</span>
+<span id="L543"><a href="#L543"> 543</a>     (hv : (conf b).1 + 1 = (conf c₂).1) (hcol : (conf b).2 = (conf c₂).2)</span>
+<span id="L544"><a href="#L544"> 544</a>     (hnear : ∀ i, i ≠ b → i ≠ c₂ → Far2 (conf i).1 (conf b).1 ∧ Far2 (conf i).1 (conf c₂).1) :</span>
+<span id="L545"><a href="#L545"> 545</a>     occ conf (conf b).1 = {(conf b).2} ∧ occ conf (conf c₂).1 = {(conf b).2} ∧</span>
+<span id="L546"><a href="#L546"> 546</a>       occ conf ((conf b).1 + (-1 : ℤ)) = 0 ∧</span>
+<span id="L547"><a href="#L547"> 547</a>       occ conf ((conf c₂).1 + (-1 : ℤ)) = {(conf b).2} ∧</span>
+<span id="L548"><a href="#L548"> 548</a>       occ conf ((conf c₂).1 + 1) = 0 := by</span>
+<span id="L549"><a href="#L549"> 549</a>   have hoccb : occ conf (conf b).1 = {(conf b).2} := by</span>
+<span id="L550"><a href="#L550"> 550</a>     refine occ_single (i := b) rfl ?_</span>
+<span id="L551"><a href="#L551"> 551</a>     intro j hj</span>
+<span id="L552"><a href="#L552"> 552</a>     by_cases hic : j = c₂</span>
+<span id="L553"><a href="#L553"> 553</a>     · subst hic</span>
+<span id="L554"><a href="#L554"> 554</a>       omega</span>
+<span id="L555"><a href="#L555"> 555</a>     · obtain ⟨h1, h2⟩ := hnear j hj hic</span>
+<span id="L556"><a href="#L556"> 556</a>       exact far2_ne h1</span>
+<span id="L557"><a href="#L557"> 557</a>   have hoccb&#x27; : occ conf (conf c₂).1 = {(conf c₂).2} := by</span>
+<span id="L558"><a href="#L558"> 558</a>     refine occ_single (i := c₂) rfl ?_</span>
+<span id="L559"><a href="#L559"> 559</a>     intro j hj</span>
+<span id="L560"><a href="#L560"> 560</a>     by_cases hib : j = b</span>
+<span id="L561"><a href="#L561"> 561</a>     · subst hib</span>
+<span id="L562"><a href="#L562"> 562</a>       omega</span>
+<span id="L563"><a href="#L563"> 563</a>     · obtain ⟨h1, h2⟩ := hnear j hib hj</span>
+<span id="L564"><a href="#L564"> 564</a>       exact far2_ne h2</span>
+<span id="L565"><a href="#L565"> 565</a>   have hneighL : occ conf ((conf b).1 + (-1 : ℤ)) = 0 := by</span>
+<span id="L566"><a href="#L566"> 566</a>     refine occ_empty ?_</span>
+<span id="L567"><a href="#L567"> 567</a>     intro j hj</span>
+<span id="L568"><a href="#L568"> 568</a>     by_cases hib : j = b</span>
+<span id="L569"><a href="#L569"> 569</a>     · subst hib</span>
+<span id="L570"><a href="#L570"> 570</a>       omega</span>
+<span id="L571"><a href="#L571"> 571</a>     · by_cases hic : j = c₂</span>
+<span id="L572"><a href="#L572"> 572</a>       · subst hic</span>
+<span id="L573"><a href="#L573"> 573</a>         omega</span>
+<span id="L574"><a href="#L574"> 574</a>       · obtain ⟨h1, h2⟩ := hnear j hib hic</span>
+<span id="L575"><a href="#L575"> 575</a>         have hne : (conf j).1 ≠ (conf b).1 + (-1 : ℤ) := by</span>
+<span id="L576"><a href="#L576"> 576</a>           intro hc</span>
+<span id="L577"><a href="#L577"> 577</a>           have h3 : (conf j).1 = (conf b).1 - 1 := by omega</span>
+<span id="L578"><a href="#L578"> 578</a>           exact (far2_ne_succ h1).2 h3</span>
+<span id="L579"><a href="#L579"> 579</a>         exact hne hj</span>
+<span id="L580"><a href="#L580"> 580</a>   have hneighR : occ conf ((conf c₂).1 + 1) = 0 := by</span>
+<span id="L581"><a href="#L581"> 581</a>     refine occ_empty ?_</span>
+<span id="L582"><a href="#L582"> 582</a>     intro j hj</span>
+<span id="L583"><a href="#L583"> 583</a>     by_cases hib : j = b</span>
+<span id="L584"><a href="#L584"> 584</a>     · subst hib</span>
+<span id="L585"><a href="#L585"> 585</a>       omega</span>
+<span id="L586"><a href="#L586"> 586</a>     · by_cases hic : j = c₂</span>
+<span id="L587"><a href="#L587"> 587</a>       · subst hic</span>
+<span id="L588"><a href="#L588"> 588</a>         omega</span>
+<span id="L589"><a href="#L589"> 589</a>       · obtain ⟨h1, h2⟩ := hnear j hib hic</span>
+<span id="L590"><a href="#L590"> 590</a>         have hne : (conf j).1 ≠ (conf c₂).1 + 1 := by</span>
+<span id="L591"><a href="#L591"> 591</a>           intro hc</span>
+<span id="L592"><a href="#L592"> 592</a>           have h3 : (conf j).1 = (conf c₂).1 + 1 := by omega</span>
+<span id="L593"><a href="#L593"> 593</a>           exact (far2_ne_succ h2).1 h3</span>
+<span id="L594"><a href="#L594"> 594</a>         exact hne hj</span>
+<span id="L595"><a href="#L595"> 595</a>   have hneighL&#x27; : occ conf ((conf c₂).1 + (-1 : ℤ)) = {(conf b).2} := by</span>
+<span id="L596"><a href="#L596"> 596</a>     refine occ_single (i := b) ?_ ?_</span>
+<span id="L597"><a href="#L597"> 597</a>     · omega</span>
+<span id="L598"><a href="#L598"> 598</a>     · intro j hj</span>
+<span id="L599"><a href="#L599"> 599</a>       by_cases hib : j = b</span>
+<span id="L600"><a href="#L600"> 600</a>       · subst hib</span>
+<span id="L601"><a href="#L601"> 601</a>         omega</span>
+<span id="L602"><a href="#L602"> 602</a>       · by_cases hic : j = c₂</span>
+<span id="L603"><a href="#L603"> 603</a>         · subst hic</span>
+<span id="L604"><a href="#L604"> 604</a>           omega</span>
+<span id="L605"><a href="#L605"> 605</a>         · obtain ⟨h1, h2⟩ := hnear j hib hic</span>
+<span id="L606"><a href="#L606"> 606</a>           have hne : (conf j).1 ≠ (conf c₂).1 + (-1 : ℤ) := by</span>
+<span id="L607"><a href="#L607"> 607</a>             intro hc</span>
+<span id="L608"><a href="#L608"> 608</a>             have h3 : (conf j).1 = (conf c₂).1 - 1 := by omega</span>
+<span id="L609"><a href="#L609"> 609</a>             exact (far2_ne_succ h2).2 h3</span>
+<span id="L610"><a href="#L610"> 610</a>           exact hne</span>
+<span id="L611"><a href="#L611"> 611</a>   refine ⟨hoccb, ?_, hneighL, hneighL&#x27;, hneighR⟩</span>
+<span id="L612"><a href="#L612"> 612</a>   rw [hoccb&#x27;, hcol]</span>
+<span id="L613"><a href="#L613"> 613</a> </span>
+<span id="L614"><a href="#L614"> 614</a> /-- **The behaviour of an adjacent pair of the same colour.**  Suppose `b` and `c₂` are adjacent</span>
+<span id="L615"><a href="#L615"> 615</a> (the second one to the right of the first), have the same colour, and neither of them sees any</span>
+<span id="L616"><a href="#L616"> 616</a> robot but the other one.  Then in one round the two robots either both stay, or they swap places,</span>
+<span id="L617"><a href="#L617"> 617</a> or they separate by two nodes.</span>
+<span id="L618"><a href="#L618"> 618</a> </span>
+<span id="L619"><a href="#L619"> 619</a> This is the report&#x27;s Lemma E(i) (`proof/crash-terminating-colours.md`, §3.3): &quot;If they are</span>
+<span id="L620"><a href="#L620"> 620</a> adjacent and isolated, their views are mirror images of one another; since the table is</span>
+<span id="L621"><a href="#L621"> 621</a> reflection-consistent they receive mirror-image movements, so in each round they either both</span>
+<span id="L622"><a href="#L622"> 622</a> stay, or they move towards each other and swap, or they move apart.&quot; -/</span>
+<span id="L623"><a href="#L623"> 623</a> lemma pair_behaviour {A : Algo Col} (hA : ReflectConsistent A)</span>
+<span id="L624"><a href="#L624"> 624</a>     {conf : Config ℤ Col k} {b c₂ : Fin k}</span>
+<span id="L625"><a href="#L625"> 625</a>     (hcol : (conf b).2 = (conf c₂).2)</span>
+<span id="L626"><a href="#L626"> 626</a>     (hv : (conf b).1 + 1 = (conf c₂).1)</span>
+<span id="L627"><a href="#L627"> 627</a>     (hocc : occ conf (conf b).1 = {(conf b).2} ∧ occ conf (conf c₂).1 = {(conf b).2} ∧</span>
+<span id="L628"><a href="#L628"> 628</a>       occ conf ((conf b).1 + (-1 : ℤ)) = 0 ∧</span>
+<span id="L629"><a href="#L629"> 629</a>       occ conf ((conf c₂).1 + (-1 : ℤ)) = {(conf b).2} ∧</span>
+<span id="L630"><a href="#L630"> 630</a>       occ conf ((conf c₂).1 + 1) = 0)</span>
+<span id="L631"><a href="#L631"> 631</a>     (εb εc : ℤ) (hεb : εb = 1 ∨ εb = -1) (hεc : εc = 1 ∨ εc = -1) :</span>
+<span id="L632"><a href="#L632"> 632</a>     ((act A 1 conf b εb).1 = (conf b).1 ∧ (act A 1 conf c₂ εc).1 = (conf c₂).1) ∨</span>
+<span id="L633"><a href="#L633"> 633</a>     ((act A 1 conf b εb).1 = (conf c₂).1 ∧ (act A 1 conf c₂ εc).1 = (conf b).1) ∨</span>
+<span id="L634"><a href="#L634"> 634</a>     ((act A 1 conf b εb).1 = (conf b).1 - 1 ∧ (act A 1 conf c₂ εc).1 = (conf c₂).1 + 1) := by</span>
+<span id="L635"><a href="#L635"> 635</a>   obtain ⟨hoccb, hoccb&#x27;, hneighL, hneighL&#x27;, hneighR⟩ := hocc</span>
+<span id="L636"><a href="#L636"> 636</a>   -- the two robots see the same view</span>
+<span id="L637"><a href="#L637"> 637</a>   have hvb : view 1 conf b 1 = partnerView (conf b).2 := by</span>
+<span id="L638"><a href="#L638"> 638</a>     funext j</span>
+<span id="L639"><a href="#L639"> 639</a>     simp only [partnerView, view]</span>
+<span id="L640"><a href="#L640"> 640</a>     by_cases hj : j = 0</span>
+<span id="L641"><a href="#L641"> 641</a>     · subst hj</span>
+<span id="L642"><a href="#L642"> 642</a>       simp [hoccb]</span>
+<span id="L643"><a href="#L643"> 643</a>     · by_cases hj&#x27; : j = 1</span>
+<span id="L644"><a href="#L644"> 644</a>       · subst hj&#x27;</span>
+<span id="L645"><a href="#L645"> 645</a>         simp [hoccb&#x27;, hv]</span>
+<span id="L646"><a href="#L646"> 646</a>       · by_cases hj&#x27;&#x27; : j.natAbs ≤ 1</span>
+<span id="L647"><a href="#L647"> 647</a>         · have hjneg : j = -1 := by omega</span>
+<span id="L648"><a href="#L648"> 648</a>           subst hjneg</span>
+<span id="L649"><a href="#L649"> 649</a>           simp [hneighL]</span>
+<span id="L650"><a href="#L650"> 650</a>         · rw [ite_eq_right hj&#x27;&#x27;, ite_eq_right hj, ite_eq_right hj&#x27;]</span>
+<span id="L651"><a href="#L651"> 651</a>   have hvc : view 1 conf c₂ (-1) = partnerView (conf b).2 := by</span>
+<span id="L652"><a href="#L652"> 652</a>     funext j</span>
+<span id="L653"><a href="#L653"> 653</a>     simp only [partnerView, view]</span>
+<span id="L654"><a href="#L654"> 654</a>     by_cases hj : j = 0</span>
+<span id="L655"><a href="#L655"> 655</a>     · subst hj</span>
+<span id="L656"><a href="#L656"> 656</a>       simp [hoccb&#x27;]</span>
+<span id="L657"><a href="#L657"> 657</a>     · by_cases hj&#x27; : j = 1</span>
+<span id="L658"><a href="#L658"> 658</a>       · subst hj&#x27;</span>
+<span id="L659"><a href="#L659"> 659</a>         simp [hneighL&#x27;]</span>
+<span id="L660"><a href="#L660"> 660</a>       · by_cases hj&#x27;&#x27; : j.natAbs ≤ 1</span>
+<span id="L661"><a href="#L661"> 661</a>         · have hjneg : j = -1 := by omega</span>
+<span id="L662"><a href="#L662"> 662</a>           subst hjneg</span>
+<span id="L663"><a href="#L663"> 663</a>           simp [hneighR]</span>
+<span id="L664"><a href="#L664"> 664</a>         · rw [ite_eq_right hj&#x27;&#x27;, ite_eq_right hj, ite_eq_right hj&#x27;]</span>
+<span id="L665"><a href="#L665"> 665</a>   -- the action of the algorithm on that view</span>
+<span id="L666"><a href="#L666"> 666</a>   have hsame : A (conf b).2 (view 1 conf b 1) = A (conf b).2 (view 1 conf c₂ (-1)) := by</span>
+<span id="L667"><a href="#L667"> 667</a>     rw [hvb, hvc]</span>
+<span id="L668"><a href="#L668"> 668</a>   have hbpos : (act A 1 conf b 1).1 = (act A 1 conf b εb).1 :=</span>
+<span id="L669"><a href="#L669"> 669</a>     (act_pos_frame hA 1 (c := conf) (i := b) hεb).symm</span>
+<span id="L670"><a href="#L670"> 670</a>   have hcpos : (act A 1 conf c₂ (-1)).1 = (act A 1 conf c₂ εc).1 := by</span>
+<span id="L671"><a href="#L671"> 671</a>     calc (act A 1 conf c₂ (-1)).1 = (act A 1 conf c₂ 1).1 :=</span>
+<span id="L672"><a href="#L672"> 672</a>         (act_pos_frame_indep hA 1 (c := conf) (i := c₂)).symm</span>
+<span id="L673"><a href="#L673"> 673</a>       _ = (act A 1 conf c₂ εc).1 :=</span>
+<span id="L674"><a href="#L674"> 674</a>         (act_pos_frame hA 1 (c := conf) (i := c₂) hεc).symm</span>
+<span id="L675"><a href="#L675"> 675</a>   have hbact : act A 1 conf b 1 =</span>
+<span id="L676"><a href="#L676"> 676</a>       (move (conf b).1 1 (A (conf b).2 (partnerView (conf b).2)).2,</span>
+<span id="L677"><a href="#L677"> 677</a>         (A (conf b).2 (partnerView (conf b).2)).1) := by</span>
+<span id="L678"><a href="#L678"> 678</a>     simp [act, hvb]</span>
+<span id="L679"><a href="#L679"> 679</a>   have hcact : act A 1 conf c₂ (-1) =</span>
+<span id="L680"><a href="#L680"> 680</a>       (move (conf c₂).1 (-1) (A (conf b).2 (partnerView (conf b).2)).2,</span>
+<span id="L681"><a href="#L681"> 681</a>         (A (conf b).2 (partnerView (conf b).2)).1) := by</span>
+<span id="L682"><a href="#L682"> 682</a>     simp [act, hvc, hsame, hcol]</span>
+<span id="L683"><a href="#L683"> 683</a>   rw [← hbpos, ← hcpos, hbact, hcact]</span>
+<span id="L684"><a href="#L684"> 684</a>   generalize ha0 : (A (conf b).2 (partnerView (conf b).2)).2 = a0</span>
+<span id="L685"><a href="#L685"> 685</a>   generalize hcol&#x27; : (A (conf b).2 (partnerView (conf b).2)).1 = col&#x27;</span>
+<span id="L686"><a href="#L686"> 686</a>   cases a0 with</span>
+<span id="L687"><a href="#L687"> 687</a>   | stay =&gt; exact Or.inl ⟨rfl, rfl⟩</span>
+<span id="L688"><a href="#L688"> 688</a>   | fst =&gt; exact Or.inr (Or.inl ⟨by simp [move, hv], by simp only [move]; show (conf c₂).1 - 1 = (conf b).1; omega⟩)</span>
+<span id="L689"><a href="#L689"> 689</a>   | snd =&gt; exact Or.inr (Or.inr ⟨by simp [move], by simp [move]⟩)</span>
+<span id="L690"><a href="#L690"> 690</a> </span>
+<span id="L691"><a href="#L691"> 691</a> /-! ## Lemma D: the depth lemma -/</span>
+<span id="L692"><a href="#L692"> 692</a> </span>
+<span id="L693"><a href="#L693"> 693</a> /-- The **depth invariant (J)** of the report: both robots are at depth at most `4` in the arc,</span>
+<span id="L694"><a href="#L694"> 694</a> and at most one of them is at depth `3` or more.  This is the invariant of the proof of the</span>
+<span id="L695"><a href="#L695"> 695</a> report&#x27;s Lemma D (`proof/crash-terminating-colours.md`, §3.2). -/</span>
+<span id="L696"><a href="#L696"> 696</a> def DepthInv (lo hi : ℤ) (v w : ℤ) : Prop :=</span>
+<span id="L697"><a href="#L697"> 697</a>   dep lo hi v ≤ 4 ∧ dep lo hi w ≤ 4 ∧ (dep lo hi v ≤ 2 ∨ dep lo hi w ≤ 2)</span>
+<span id="L698"><a href="#L698"> 698</a> </span>
+<span id="L699"><a href="#L699"> 699</a> /-- The depth invariant is symmetric in the two robots. -/</span>
+<span id="L700"><a href="#L700"> 700</a> lemma depthInv_comm {lo hi v w : ℤ} : DepthInv lo hi v w ↔ DepthInv lo hi w v := by</span>
+<span id="L701"><a href="#L701"> 701</a>   constructor &lt;;&gt; intro h &lt;;&gt; rcases h with ⟨h1, h2, h3⟩</span>
+<span id="L702"><a href="#L702"> 702</a>   · refine ⟨h2, h1, ?_⟩</span>
+<span id="L703"><a href="#L703"> 703</a>     rcases h3 with h3 | h3</span>
+<span id="L704"><a href="#L704"> 704</a>     · exact Or.inr h3</span>
+<span id="L705"><a href="#L705"> 705</a>     · exact Or.inl h3</span>
+<span id="L706"><a href="#L706"> 706</a>   · refine ⟨h2, h1, ?_⟩</span>
+<span id="L707"><a href="#L707"> 707</a>     rcases h3 with h3 | h3</span>
+<span id="L708"><a href="#L708"> 708</a>     · exact Or.inr h3</span>
+<span id="L709"><a href="#L709"> 709</a>     · exact Or.inl h3</span>
+<span id="L710"><a href="#L710"> 710</a> </span>
+<span id="L711"><a href="#L711"> 711</a> /-- If a robot moves from `v` to a node at distance at most one, its depth increases by at most</span>
+<span id="L712"><a href="#L712"> 712</a> one. -/</span>
+<span id="L713"><a href="#L713"> 713</a> lemma dep_step_bound {lo hi v p : ℤ} (h : -1 ≤ p - v ∧ p - v ≤ 1) :</span>
+<span id="L714"><a href="#L714"> 714</a>     dep lo hi p ≤ dep lo hi v + 1 := by</span>
+<span id="L715"><a href="#L715"> 715</a>   classical</span>
+<span id="L716"><a href="#L716"> 716</a>   have h&#x27; : p = v - 1 ∨ p = v ∨ p = v + 1 := by omega</span>
+<span id="L717"><a href="#L717"> 717</a>   rcases h&#x27; with h&#x27; | h&#x27; | h&#x27;</span>
+<span id="L718"><a href="#L718"> 718</a>   · rw [h&#x27;]</span>
+<span id="L719"><a href="#L719"> 719</a>     exact (dep_step_left lo hi v).1</span>
+<span id="L720"><a href="#L720"> 720</a>   · rw [h&#x27;]</span>
+<span id="L721"><a href="#L721"> 721</a>     omega</span>
+<span id="L722"><a href="#L722"> 722</a>   · rw [h&#x27;]</span>
+<span id="L723"><a href="#L723"> 723</a>     exact (dep_step lo hi v).1</span>
+<span id="L724"><a href="#L724"> 724</a> </span>
+<span id="L725"><a href="#L725"> 725</a> /-- **Depth arithmetic for the deep adjacent case.**  For two adjacent nodes `v`, `v + 1` of the</span>
+<span id="L726"><a href="#L726"> 726</a> arc, both at depth at least two, if the invariant (J) holds for the positions `v`, `v + 1`, then</span>
+<span id="L727"><a href="#L727"> 727</a> it holds for the positions `v - 1`, `v + 2`.</span>
+<span id="L728"><a href="#L728"> 728</a> </span>
+<span id="L729"><a href="#L729"> 729</a> This is a statement about positions and `dep` only: it mentions no robot, colour, view or</span>
+<span id="L730"><a href="#L730"> 730</a> execution.  It is the arithmetic step that the report&#x27;s analysis of the deep views</span>
+<span id="L731"><a href="#L731"> 731</a> (`proof/crash-terminating-colours.md`, §3.2, Lemma D, items 1 to 4) needs once it is known that the</span>
+<span id="L732"><a href="#L732"> 732</a> pair separates to `v - 1` and `v + 2`.  What is missing: that in this case the two robots of the</span>
+<span id="L733"><a href="#L733"> 733</a> same colour are in fact moved to `v - 1` and `v + 2` (nothing links `pair_behaviour` to this</span>
+<span id="L734"><a href="#L734"> 734</a> lemma), the other outcomes of `pair_behaviour` (both stay, swap), and the case analysis of the</span>
+<span id="L735"><a href="#L735"> 735</a> views in items 1 to 4. -/</span>
+<span id="L736"><a href="#L736"> 736</a> lemma separate_right (lo hi : ℤ) (v : ℤ)</span>
+<span id="L737"><a href="#L737"> 737</a>     (hinv : DepthInv lo hi v (v + 1))</span>
+<span id="L738"><a href="#L738"> 738</a>     (hv2 : 2 ≤ dep lo hi v) (hw2 : 2 ≤ dep lo hi (v + 1)) :</span>
+<span id="L739"><a href="#L739"> 739</a>     DepthInv lo hi (v - 1) (v + 2) := by</span>
+<span id="L740"><a href="#L740"> 740</a>   classical</span>
+<span id="L741"><a href="#L741"> 741</a>   have hins : lo ≤ v ∧ v ≤ hi := by</span>
+<span id="L742"><a href="#L742"> 742</a>     rcases dep_ge_two.mp hv2 with ⟨h1, h2⟩</span>
+<span id="L743"><a href="#L743"> 743</a>     omega</span>
+<span id="L744"><a href="#L744"> 744</a>   have hins&#x27; : lo ≤ v + 1 ∧ v + 1 ≤ hi := by</span>
+<span id="L745"><a href="#L745"> 745</a>     rcases dep_ge_two.mp hw2 with ⟨h1, h2⟩</span>
+<span id="L746"><a href="#L746"> 746</a>     omega</span>
+<span id="L747"><a href="#L747"> 747</a>   have hins1 : lo ≤ v := hins.1</span>
+<span id="L748"><a href="#L748"> 748</a>   have hins2 : v ≤ hi := hins.2</span>
+<span id="L749"><a href="#L749"> 749</a>   have hv4 : dep lo hi v ≤ 4 := hinv.1</span>
+<span id="L750"><a href="#L750"> 750</a>   have hw4 : dep lo hi (v + 1) ≤ 4 := hinv.2.1</span>
+<span id="L751"><a href="#L751"> 751</a>   have h3 : dep lo hi v ≤ 2 ∨ dep lo hi (v + 1) ≤ 2 := hinv.2.2</span>
+<span id="L752"><a href="#L752"> 752</a>   have hstep1 : dep lo hi (v + 1) ≤ dep lo hi v + 1 := (dep_step lo hi v).1</span>
+<span id="L753"><a href="#L753"> 753</a>   have hstep2 : dep lo hi v ≤ dep lo hi (v + 1) + 1 := (dep_step lo hi v).2</span>
+<span id="L754"><a href="#L754"> 754</a>   have hcases : dep lo hi (v + 1) = dep lo hi v + 1 ∨ dep lo hi (v + 1) = dep lo hi v ∨</span>
+<span id="L755"><a href="#L755"> 755</a>       dep lo hi (v + 1) = dep lo hi v - 1 := by</span>
+<span id="L756"><a href="#L756"> 756</a>     cases Classical.em (dep lo hi (v + 1) ≤ dep lo hi v) with</span>
+<span id="L757"><a href="#L757"> 757</a>     | inl hle =&gt;</span>
+<span id="L758"><a href="#L758"> 758</a>       cases Classical.em (dep lo hi (v + 1) = dep lo hi v) with</span>
+<span id="L759"><a href="#L759"> 759</a>       | inl heq =&gt;</span>
+<span id="L760"><a href="#L760"> 760</a>         exact Or.inr (Or.inl heq)</span>
+<span id="L761"><a href="#L761"> 761</a>       | inr hne =&gt;</span>
+<span id="L762"><a href="#L762"> 762</a>         right</span>
+<span id="L763"><a href="#L763"> 763</a>         right</span>
+<span id="L764"><a href="#L764"> 764</a>         omega</span>
+<span id="L765"><a href="#L765"> 765</a>     | inr hgt =&gt;</span>
+<span id="L766"><a href="#L766"> 766</a>       left</span>
+<span id="L767"><a href="#L767"> 767</a>       omega</span>
+<span id="L768"><a href="#L768"> 768</a>   rcases hcases with h1 | h1 | h1</span>
+<span id="L769"><a href="#L769"> 769</a>   · -- the depth increases to the right: the right robot is pushed one step deeper</span>
+<span id="L770"><a href="#L770"> 770</a>     have h2 : dep lo hi (v - 1) = dep lo hi v - 1 := dep_shape_left (lo := lo) (hi := hi) (v := v) hins hins&#x27;.2 h1</span>
+<span id="L771"><a href="#L771"> 771</a>     have h4 : dep lo hi (v + 2) ≤ dep lo hi (v + 1) + 1 := by</span>
+<span id="L772"><a href="#L772"> 772</a>       exact dep_step_bound (lo := lo) (hi := hi) (v := v + 1) (p := v + 2) (by omega)</span>
+<span id="L773"><a href="#L773"> 773</a>     have hvle : dep lo hi v ≤ 2 := by</span>
+<span id="L774"><a href="#L774"> 774</a>       rcases h3 with h3 | h3</span>
+<span id="L775"><a href="#L775"> 775</a>       · exact h3</span>
+<span id="L776"><a href="#L776"> 776</a>       · omega</span>
+<span id="L777"><a href="#L777"> 777</a>     have h5 : dep lo hi (v - 1) ≤ 2 := by omega</span>
+<span id="L778"><a href="#L778"> 778</a>     refine ⟨?_, ?_, Or.inl h5⟩</span>
+<span id="L779"><a href="#L779"> 779</a>     · omega</span>
+<span id="L780"><a href="#L780"> 780</a>     · omega</span>
+<span id="L781"><a href="#L781"> 781</a>   · -- the depth is the same on the two nodes</span>
+<span id="L782"><a href="#L782"> 782</a>     have h4 : dep lo hi (v - 1) = dep lo hi v - 1 ∧ dep lo hi (v + 2) = dep lo hi v - 1 :=</span>
+<span id="L783"><a href="#L783"> 783</a>       dep_shape_flat (lo := lo) (hi := hi) (v := v) hins hins&#x27;.2 h1</span>
+<span id="L784"><a href="#L784"> 784</a>     have hvle : dep lo hi v ≤ 2 := by</span>
+<span id="L785"><a href="#L785"> 785</a>       rcases h3 with h3 | h3</span>
+<span id="L786"><a href="#L786"> 786</a>       · exact h3</span>
+<span id="L787"><a href="#L787"> 787</a>       · omega</span>
+<span id="L788"><a href="#L788"> 788</a>     have h5 : dep lo hi (v - 1) ≤ 2 := by omega</span>
+<span id="L789"><a href="#L789"> 789</a>     refine ⟨?_, ?_, Or.inl h5⟩</span>
+<span id="L790"><a href="#L790"> 790</a>     · omega</span>
+<span id="L791"><a href="#L791"> 791</a>     · omega</span>
+<span id="L792"><a href="#L792"> 792</a>   · -- the depth decreases to the right: the left robot is pushed one step deeper</span>
+<span id="L793"><a href="#L793"> 793</a>     have h2 : dep lo hi (v + 2) = dep lo hi v - 2 := dep_shape_right (lo := lo) (hi := hi) (v := v) hins hins&#x27;.2 h1</span>
+<span id="L794"><a href="#L794"> 794</a>     have h4 : dep lo hi (v - 1) ≤ dep lo hi v + 1 := by</span>
+<span id="L795"><a href="#L795"> 795</a>       exact dep_step_bound (lo := lo) (hi := hi) (v := v) (p := v - 1) (by omega)</span>
+<span id="L796"><a href="#L796"> 796</a>     have hvle : dep lo hi v ≤ 3 := by</span>
+<span id="L797"><a href="#L797"> 797</a>       rcases h3 with h3 | h3</span>
+<span id="L798"><a href="#L798"> 798</a>       · omega</span>
+<span id="L799"><a href="#L799"> 799</a>       · omega</span>
+<span id="L800"><a href="#L800"> 800</a>     have h5 : dep lo hi (v + 2) ≤ 2 := by omega</span>
+<span id="L801"><a href="#L801"> 801</a>     refine ⟨?_, ?_, Or.inr h5⟩</span>
+<span id="L802"><a href="#L802"> 802</a>     · omega</span>
+<span id="L803"><a href="#L803"> 803</a>     · omega</span>
+<span id="L804"><a href="#L804"> 804</a> </span>
+<span id="L805"><a href="#L805"> 805</a> /-! ## The pigeonhole -/</span>
+<span id="L806"><a href="#L806"> 806</a> </span>
+<span id="L807"><a href="#L807"> 807</a> /-- **The pigeonhole.**  If more than `κ` robots are given colours among `κ` possible colours, two</span>
+<span id="L808"><a href="#L808"> 808</a> of them have the same colour. -/</span>
+<span id="L809"><a href="#L809"> 809</a> theorem pigeonhole_in {κ k : ℕ} (c : Fin k → Fin κ) (S : Finset (Fin k))</span>
+<span id="L810"><a href="#L810"> 810</a>     (hS : κ &lt; S.card) : ∃ i j : Fin k, i ∈ S ∧ j ∈ S ∧ i ≠ j ∧ c i = c j := by</span>
+<span id="L811"><a href="#L811"> 811</a>   classical</span>
+<span id="L812"><a href="#L812"> 812</a>   by_contra h</span>
+<span id="L813"><a href="#L813"> 813</a>   have hinj : Set.InjOn c S := by</span>
+<span id="L814"><a href="#L814"> 814</a>     intro i hi j hj hij</span>
+<span id="L815"><a href="#L815"> 815</a>     by_contra hcon</span>
+<span id="L816"><a href="#L816"> 816</a>     exact h ⟨i, j, hi, hj, hcon, hij⟩</span>
+<span id="L817"><a href="#L817"> 817</a>   have hmaps : Set.MapsTo c S (Finset.image c S) := by</span>
+<span id="L818"><a href="#L818"> 818</a>     intro x hx</span>
+<span id="L819"><a href="#L819"> 819</a>     exact Finset.mem_coe.mpr ((Finset.mem_image).mpr ⟨x, Finset.mem_coe.mp hx, rfl⟩)</span>
+<span id="L820"><a href="#L820"> 820</a>   have h1 : S.card ≤ (Finset.image c S).card :=</span>
+<span id="L821"><a href="#L821"> 821</a>     Finset.card_le_card_of_injOn c hmaps hinj</span>
+<span id="L822"><a href="#L822"> 822</a>   have h2 : (Finset.image c S).card ≤ (Finset.univ : Finset (Fin κ)).card :=</span>
+<span id="L823"><a href="#L823"> 823</a>     Finset.card_le_card (by intro x hx; simp)</span>
+<span id="L824"><a href="#L824"> 824</a>   have h3 : (Finset.univ : Finset (Fin κ)).card = κ := Fintype.card_fin κ</span>
+<span id="L825"><a href="#L825"> 825</a>   omega</span>
+<span id="L826"><a href="#L826"> 826</a> </span>
+<span id="L827"><a href="#L827"> 827</a> /-- **The pigeonhole, on the two sides of a gap (the report&#x27;s Step 4).**  Suppose the `k = f + 3`</span>
+<span id="L828"><a href="#L828"> 828</a> robots are split by a gap into two non-empty sides of `L.card + R.card = k` robots, and</span>
+<span id="L829"><a href="#L829"> 829</a> `2 κ + 1 ≤ k`.  Then one of the two sides carries two robots of the *same* colour, which is</span>
+<span id="L830"><a href="#L830"> 830</a> the pair the report&#x27;s Lemma D needs. -/</span>
+<span id="L831"><a href="#L831"> 831</a> theorem pigeonhole_side {κ k : ℕ} (h : 2 * κ + 1 ≤ k) (c : Fin k → Fin κ)</span>
+<span id="L832"><a href="#L832"> 832</a>     (L R : Finset (Fin k)) (hcard : L.card + R.card = k)</span>
+<span id="L833"><a href="#L833"> 833</a>     (hL : L.Nonempty) (hR : R.Nonempty) :</span>
+<span id="L834"><a href="#L834"> 834</a>     (∃ i j : Fin k, i ∈ L ∧ j ∈ L ∧ i ≠ j ∧ c i = c j) ∨</span>
+<span id="L835"><a href="#L835"> 835</a>     (∃ i j : Fin k, i ∈ R ∧ j ∈ R ∧ i ≠ j ∧ c i = c j) := by</span>
+<span id="L836"><a href="#L836"> 836</a>   classical</span>
+<span id="L837"><a href="#L837"> 837</a>   rcases Nat.le_total (L.card) (R.card) with h&#x27; | h&#x27;</span>
+<span id="L838"><a href="#L838"> 838</a>   · right</span>
+<span id="L839"><a href="#L839"> 839</a>     have h4 : κ &lt; R.card := by omega</span>
+<span id="L840"><a href="#L840"> 840</a>     exact pigeonhole_in c R h4</span>
+<span id="L841"><a href="#L841"> 841</a>   · left</span>
+<span id="L842"><a href="#L842"> 842</a>     have h4 : κ &lt; L.card := by omega</span>
+<span id="L843"><a href="#L843"> 843</a>     exact pigeonhole_in c L h4</span>
+<span id="L844"><a href="#L844"> 844</a> </span>
+<span id="L845"><a href="#L845"> 845</a> end MobilityMatters.Theorems.CrashTerminatingColours</span>
+<span id="L846"><a href="#L846"> 846</a> </span>
+<span id="L847"><a href="#L847"> 847</a> #print axioms MobilityMatters.Theorems.CrashTerminatingColours.pair_behaviour</span>
+<span id="L848"><a href="#L848"> 848</a> #print axioms MobilityMatters.Theorems.CrashTerminatingColours.separate_right</span>
+<span id="L849"><a href="#L849"> 849</a> #print axioms MobilityMatters.Theorems.CrashTerminatingColours.pigeonhole_side</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

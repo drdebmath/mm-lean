@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: DispersionTerminating.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-DispersionTerminating.html">Formalization</a> · <code>MobilityMatters/Theorems/DispersionTerminating.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Theorems.DispersionRingInvisible</span>
+<span id="L4"><a href="#L4">   4</a> </span>
+<span id="L5"><a href="#L5">   5</a> @[expose] public section</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> /-!</span>
+<span id="L8"><a href="#L8">   8</a> # Explicit termination of dispersion in the base variant: the negative answer of</span>
+<span id="L9"><a href="#L9">   9</a> # `proof/dispersion-terminating.md`</span>
+<span id="L10"><a href="#L10">  10</a> </span>
+<span id="L11"><a href="#L11">  11</a> This file formalises the **negative** answer of the report `proof/dispersion-terminating.md`</span>
+<span id="L12"><a href="#L12">  12</a> (*Explicit termination of dispersion on arbitrary graphs: a negative answer in the</span>
+<span id="L13"><a href="#L13">  13</a> invisible-terminated-agent model, and the obstruction is exactly the `k = 1` instance*), namely</span>
+<span id="L14"><a href="#L14">  14</a> its **Theorem A**, its **Theorem B** (the dichotomy) and its **Corollary B.1**:</span>
+<span id="L15"><a href="#L15">  15</a> </span>
+<span id="L16"><a href="#L16">  16</a> &gt; **Theorem A.** Let `A` be an algorithm for the base variant that satisfies (K1) and that is</span>
+<span id="L17"><a href="#L17">  17</a> &gt; meant to solve dispersion **with explicit termination** (T1, hence also T2) from **arbitrary**</span>
+<span id="L18"><a href="#L18">  18</a> &gt; initial configurations, in `M_inv`.  Then `A` fails on some instance.  More precisely, there is</span>
+<span id="L19"><a href="#L19">  19</a> &gt; a failing instance of one of the following two shapes, on a ring `C_n`:</span>
+<span id="L20"><a href="#L20">  20</a> &gt;</span>
+<span id="L21"><a href="#L21">  21</a> &gt; * **(a) a rooted instance:** `n-1` agents, all starting at node `0` of `C_n`; or</span>
+<span id="L22"><a href="#L22">  22</a> &gt; * **(b) an instance with `k = n` agents:** `n-1` agents starting together at node `0` of `C_n`,</span>
+<span id="L23"><a href="#L23">  23</a> &gt;   and one agent, alone, starting at a node `u` at ring distance `≥ 2t+2` from node `0`, where</span>
+<span id="L24"><a href="#L24">  24</a> &gt;   `t` is the round in which the lone agent terminates.</span>
+<span id="L25"><a href="#L25">  25</a> &gt;</span>
+<span id="L26"><a href="#L26">  26</a> &gt; In case (b) the failure is *caused* by the lone agent: the `n-1` other agents behave exactly</span>
+<span id="L27"><a href="#L27">  27</a> &gt; as they would if the lone agent were not there, and the final configuration has two agents on</span>
+<span id="L28"><a href="#L28">  28</a> &gt; one node.</span>
+<span id="L29"><a href="#L29">  29</a> </span>
+<span id="L30"><a href="#L30">  30</a> &gt; **Corollary B.1.** For every algorithm in the base variant with explicit termination, the set</span>
+<span id="L31"><a href="#L31">  31</a> &gt; of instances on which it succeeds is a proper subset of the legal instances.  Explicit</span>
+<span id="L32"><a href="#L32">  32</a> &gt; termination is therefore impossible &quot;on all instances&quot;, and in particular impossible in `O(k)`</span>
+<span id="L33"><a href="#L33">  33</a> &gt; rounds without any knowledge of `k`, `m` or `Delta`.</span>
+<span id="L34"><a href="#L34">  34</a> </span>
+<span id="L35"><a href="#L35">  35</a> The report&#x27;s proof is the classical &quot;a small instance&#x27;s run embeds in a larger one&quot; argument</span>
+<span id="L36"><a href="#L36">  36</a> (Angluin 1980, Itai &amp; Rodeh 1990), with an *invisible* terminated agent playing the role of the</span>
+<span id="L37"><a href="#L37">  37</a> undetectable intruder.  The same argument in the **anonymous** model is formalised in</span>
+<span id="L38"><a href="#L38">  38</a> `MobilityMatters.Theorems.DispersionRingInvisible`; this file redoes it for the **base** variant</span>
+<span id="L39"><a href="#L39">  39</a> of the survey (agents with unique identifiers, local communication, synchronous rounds) and adds</span>
+<span id="L40"><a href="#L40">  40</a> the `O(k)` time requirement of the survey&#x27;s question.</span>
+<span id="L41"><a href="#L41">  41</a> </span>
+<span id="L42"><a href="#L42">  42</a> ## Linkage (audit task 327)</span>
+<span id="L43"><a href="#L43">  43</a> </span>
+<span id="L44"><a href="#L44">  44</a> Class (c): a result in its own model (the anonymous `M_inv` model of `DispersionRingInvisible`</span>
+<span id="L45"><a href="#L45">  45</a> with the coin carrying an identifier), not a proof of a generated row. Work-registry id</span>
+<span id="L46"><a href="#L46">  46</a> `dispersion-unique-id-invisible-stop-obstruction`, canonical theorems</span>
+<span id="L47"><a href="#L47">  47</a> `no_base_terminating_dispersion` and `no_base_terminating_dispersion_within`. No file imports it</span>
+<span id="L48"><a href="#L48">  48</a> except the umbrella `MobilityMatters.lean`, and no record of `data/statement-catalogue.json` is</span>
+<span id="L49"><a href="#L49">  49</a> proved from it. A bridge to the generated base model is missing. What differs: the instances</span>
+<span id="L50"><a href="#L50">  50</a> are rings only; terminated agents are invisible (`M_inv`), which is not an axis of the survey;</span>
+<span id="L51"><a href="#L51">  51</a> the rule is uniform (K1: no dependence on `n`, `m`, `k`, `Delta`, `D`); and the executions are</span>
+<span id="L52"><a href="#L52">  52</a> this file&#x27;s own, not those of the generated model. The statement over the Framework model with</span>
+<span id="L53"><a href="#L53">  53</a> the base assumptions, `no_terminating_dispersion_invisible_base`</span>
+<span id="L54"><a href="#L54">  54</a> (`Formalization/ObligationsDispersion.lean`), is derived from `DispersionRingInvisible.lean`</span>
+<span id="L55"><a href="#L55">  55</a> (anonymous agents), not from this file.</span>
+<span id="L56"><a href="#L56">  56</a> </span>
+<span id="L57"><a href="#L57">  57</a> ## The model</span>
+<span id="L58"><a href="#L58">  58</a> </span>
+<span id="L59"><a href="#L59">  59</a> The report&#x27;s model of the **base** variant of the survey (report, §1.1–§1.4):</span>
+<span id="L60"><a href="#L60">  60</a> </span>
+<span id="L61"><a href="#L61">  61</a> * a connected graph; the instances used by the proof are rings `C_n` (`n ≥ 3`), written `ZMod n`</span>
+<span id="L62"><a href="#L62">  62</a>   with the *oriented* port labelling (port `0` leads clockwise at every node), which the</span>
+<span id="L63"><a href="#L63">  63</a>   adversary is free to choose;</span>
+<span id="L64"><a href="#L64">  64</a> * `k ≤ n` agents with **pairwise distinct identifiers**; the identifiers are data of the</span>
+<span id="L65"><a href="#L65">  65</a>   instance, and the transition rule may **not** depend on `n`, `m`, `k`, `Delta` or `D`</span>
+<span id="L66"><a href="#L66">  66</a>   (the **uniformity** hypothesis (K1) of the report);</span>
+<span id="L67"><a href="#L67">  67</a> * **synchronous rounds** and **local communication**: an agent sees the agents co-located with</span>
+<span id="L68"><a href="#L68">  68</a>   it, and reads their memory;</span>
+<span id="L69"><a href="#L69">  69</a> * **no faults**;</span>
+<span id="L70"><a href="#L70">  70</a> * the model `M_inv`: a **terminated agent stays on its node for ever, never moves, never</span>
+<span id="L71"><a href="#L71">  71</a>   communicates, and cannot be told apart from an empty node** (Molla &amp; Moses 2019, Das, Bose &amp;</span>
+<span id="L72"><a href="#L72">  72</a>   Sau 2021);</span>
+<span id="L73"><a href="#L73">  73</a> * the **goal**: a *dispersed* configuration (at most one agent per node) **and** every agent</span>
+<span id="L74"><a href="#L74">  74</a>   explicitly terminated, within `C·k` rounds for an absolute constant `C` (hypothesis (K2) of the</span>
+<span id="L75"><a href="#L75">  75</a>   report: the time bound is a promise on *all* instances, including the instance with a single</span>
+<span id="L76"><a href="#L76">  76</a>   agent).</span>
+<span id="L77"><a href="#L77">  77</a> </span>
+<span id="L78"><a href="#L78">  78</a> The model of the anonymous file `DispersionRingInvisible` is reused as it stands: the &quot;coin&quot; of</span>
+<span id="L79"><a href="#L79">  79</a> the anonymous model is used here to carry the **identifier** of the agent, so that the rule of</span>
+<span id="L80"><a href="#L80">  80</a> the base variant sees</span>
+<span id="L81"><a href="#L81">  81</a> </span>
+<span id="L82"><a href="#L82">  82</a> * its own identifier (through its own coin), and</span>
+<span id="L83"><a href="#L83">  83</a> * the identifiers of the co-located **active** agents (through the view, which is the multiset</span>
+<span id="L84"><a href="#L84">  84</a>   of the `(state, coin)` of the other active agents at the agent&#x27;s node).</span>
+<span id="L85"><a href="#L85">  85</a> </span>
+<span id="L86"><a href="#L86">  86</a> Nothing else changes: the rule is still a fixed function of the local data, so an agent knows</span>
+<span id="L87"><a href="#L87">  87</a> neither `n`, nor `m`, nor `k`, nor `Delta`; the identifiers are the only instance-dependent</span>
+<span id="L88"><a href="#L88">  88</a> input, exactly as the report requires.</span>
+<span id="L89"><a href="#L89">  89</a> </span>
+<span id="L90"><a href="#L90">  90</a> **What is *not* modelled.** The report distinguishes two notions of explicit termination, (T1)</span>
+<span id="L91"><a href="#L91">  91</a> a local *reservation* and (T2) a *global certificate*; T2 implies T1.  The model of this file</span>
+<span id="L92"><a href="#L92">  92</a> records the *run-level* property — &quot;at some round `T`, every agent has stopped and the final</span>
+<span id="L93"><a href="#L93">  93</a> configuration is dispersed&quot; — which is what the negative result needs.  The epistemic part of T2</span>
+<span id="L94"><a href="#L94">  94</a> (an agent stops only when it *knows* that the configuration is dispersed) is not modelled; the</span>
+<span id="L95"><a href="#L95">  95</a> impossibility therefore holds a fortiori, since the requirement imposed on the algorithm here is</span>
+<span id="L96"><a href="#L96">  96</a> weaker than the one of the report.</span>
+<span id="L97"><a href="#L97">  97</a> </span>
+<span id="L98"><a href="#L98">  98</a> The **probabilistic** part of the report (Theorem A&#x27;, the bound `σ(A) ≤ 1/(1+p)`) is *not*</span>
+<span id="L99"><a href="#L99">  99</a> formalised: the base variant of the survey is deterministic, and the measure-theoretic</span>
+<span id="L100"><a href="#L100"> 100</a> machinery of the anonymous file&#x27;s counterpart is not needed for the deterministic statement.</span>
+<span id="L101"><a href="#L101"> 101</a> </span>
+<span id="L102"><a href="#L102"> 102</a> ## The proof, in outline</span>
+<span id="L103"><a href="#L103"> 103</a> </span>
+<span id="L104"><a href="#L104"> 104</a> The proof follows report, §3 and §4.1, step by step.</span>
+<span id="L105"><a href="#L105"> 105</a> </span>
+<span id="L106"><a href="#L106"> 106</a> 1. **Step 1 (the lone agent).**  The lone agent of the `k = 1` instance never meets anybody, so</span>
+<span id="L107"><a href="#L107"> 107</a>    its run on the universal cover `ℤ` depends only on its identifier, and *not* on `n`</span>
+<span id="L108"><a href="#L108"> 108</a>    (`step1_lone_terminates`, `step1_displacement`); this is the report&#x27;s Lemma 1.</span>
+<span id="L109"><a href="#L109"> 109</a> 2. **Step 2 (a big group).**  The `n-1` agents at node `0` disperse on `n-1` distinct nodes, so</span>
+<span id="L110"><a href="#L110"> 110</a>    one of them ends far from `0` (`step2_pigeonhole`); this is the report&#x27;s Lemma 4 and the</span>
+<span id="L111"><a href="#L111"> 111</a>    counting of a ball in a cycle.</span>
+<span id="L112"><a href="#L112"> 112</a> 3. **Step 3 (the combined instance).**  The lone agent is placed at `u := z* - x`, at ring</span>
+<span id="L113"><a href="#L113"> 113</a>    distance `≥ 2t+1` from the group (`step3_placement`), and the **coupling lemma**</span>
+<span id="L114"><a href="#L114"> 114</a>    (`step3_coupling`) says that the group behaves in the combined instance exactly as it</span>
+<span id="L115"><a href="#L115"> 115</a>    behaves in the instance without the lone agent (`group_as_in_G`), while the lone agent</span>
+<span id="L116"><a href="#L116"> 116</a>    terminates at `z*`.</span>
+<span id="L117"><a href="#L117"> 117</a> 4. **Step 4 (the conclusion).**  The lone agent has terminated *invisibly* on a node that the</span>
+<span id="L118"><a href="#L118"> 118</a>    group occupies, so the final configuration of the combined instance is not dispersed: the</span>
+<span id="L119"><a href="#L119"> 119</a>    instance fails (`step4_combined_fails`).  This is the report&#x27;s Lemma 3 and the end of the</span>
+<span id="L120"><a href="#L120"> 120</a>    proof of Theorem A.</span>
+<span id="L121"><a href="#L121"> 121</a> 5. **Theorem A and Corollary B.1.**  `failing_instance` and `no_base_terminating_dispersion`.</span>
+<span id="L122"><a href="#L122"> 122</a> 6. **The `O(k)` version.**  `failing_instance_within` and</span>
+<span id="L123"><a href="#L123"> 123</a>    `no_base_terminating_dispersion_within`: the failing instance has at most `6C+5` nodes and</span>
+<span id="L124"><a href="#L124"> 124</a>    exactly `k = n` agents, and the lone agent stops by round `C` (report, Remark 4.1.1).</span>
+<span id="L125"><a href="#L125"> 125</a> 7. **Theorem B (the dichotomy).**  `base_dichotomy`: either the lone agent of the `k = 1`</span>
+<span id="L126"><a href="#L126"> 126</a>    instance never terminates — and then the algorithm already fails on that instance — or it</span>
+<span id="L127"><a href="#L127"> 127</a>    terminates at some round `t`, and then the algorithm fails on a rooted instance or on a</span>
+<span id="L128"><a href="#L128"> 128</a>    ring with `k = n` agents.  In other words, **the obstruction is exactly the `k = 1`</span>
+<span id="L129"><a href="#L129"> 129</a>    instance**.</span>
+<span id="L130"><a href="#L130"> 130</a> </span>
+<span id="L131"><a href="#L131"> 131</a> ## Correspondence with the human proof</span>
+<span id="L132"><a href="#L132"> 132</a> </span>
+<span id="L133"><a href="#L133"> 133</a> | human proof (report `proof/dispersion-terminating.md`) | Lean declaration | status |</span>
+<span id="L134"><a href="#L134"> 134</a> |---|---|---|</span>
+<span id="L135"><a href="#L135"> 135</a> | §1.1–§1.4: the model of the base variant (identifiers, local communication, synchronous rounds, uniform rule, `M_inv`) | `BaseAlgo`, `baseCoins`, `startCfg`, `groupInstance`, `combInstance`, `groupCoins`, `combCoins` | proved |</span>
+<span id="L136"><a href="#L136"> 136</a> | §1.1 (K1): the rule does not depend on `n`, `m`, `k`, `Delta` | the type of `BaseAlgo` (the rule is a fixed function of the local data) | proved |</span>
+<span id="L137"><a href="#L137"> 137</a> | §1.4: the goal (dispersed configuration + every agent stopped) and the `O(k)` bound (K2) | `Succeeds`, `SucceedsWithin`, `SolvesBase`, `SolvesBaseWithin` | proved |</span>
+<span id="L138"><a href="#L138"> 138</a> | §3, Lemma 1: the lone agent&#x27;s run does not depend on `n` | `lone_dead_of_run`, `step1_lone_terminates`, `step1_lone_terminates_at`, `step1_displacement` | proved |</span>
+<span id="L139"><a href="#L139"> 139</a> | §3, Lemma 4 and §4.1: a final position of the group far from `0` | `step2_pigeonhole` | proved |</span>
+<span id="L140"><a href="#L140"> 140</a> | §3, Lemma 2: the coupling lemma (a distant lone agent is invisible to a group) | `step3_coupling` (the imported `coupling` / `coupling_aux`), `group_as_in_G` | proved |</span>
+<span id="L141"><a href="#L141"> 141</a> | §4.1: the placement `u := z* - x` and the separation `dist(u, 0) ≥ 2t+2` | `step3_placement` | proved |</span>
+<span id="L142"><a href="#L142"> 142</a> | §3, Lemma 3: a terminated agent wastes a node | `step4_combined_fails` (the imported `combined_run_fails`) | proved |</span>
+<span id="L143"><a href="#L143"> 143</a> | §4.1, Theorem A: the algorithm fails on a ring with `k = n` agents | `failing_instance` | proved |</span>
+<span id="L144"><a href="#L144"> 144</a> | §4.3, Theorem B: the dichotomy; the obstruction is the `k = 1` instance | `base_dichotomy` | proved |</span>
+<span id="L145"><a href="#L145"> 145</a> | §4.3, Corollary B.1: the algorithm succeeds on a proper subset of the instances | `no_base_terminating_dispersion` | proved |</span>
+<span id="L146"><a href="#L146"> 146</a> | §4.1, Remark 4.1.1: the `O(k)` bound makes the failing instance local (`n ≤ 6C+5`) | `failing_instance_within`, `no_base_terminating_dispersion_within` | proved |</span>
+<span id="L147"><a href="#L147"> 147</a> | §4.2, Theorem A&#x27;: the quantitative bound `σ(A) ≤ 1/(1+p)` | — | **not formalised** (measure theory) |</span>
+<span id="L148"><a href="#L148"> 148</a> | §4.4, Theorem C: knowing `k` gives a positive answer | — | **not formalised** (it is a positive statement, not an obstruction) |</span>
+<span id="L149"><a href="#L149"> 149</a> | §4.5: the model `M_det`, in which a terminated agent is detectable | — | **not formalised** (the report&#x27;s own caveat: the negative answer does not transfer) |</span>
+<span id="L150"><a href="#L150"> 150</a> </span>
+<span id="L151"><a href="#L151"> 151</a> Two constants differ from the report, harmlessly.  The report asks for the separation</span>
+<span id="L152"><a href="#L152"> 152</a> `dist(u, 0) ≥ 2t+2`, where `t` is the lone agent&#x27;s termination round; the separation `2t+1`</span>
+<span id="L153"><a href="#L153"> 153</a> used here (the one of the anonymous formalisation) is enough, because the two balls of radius</span>
+<span id="L154"><a href="#L154"> 154</a> `t` around `0` and around `u` are then still disjoint.  The report&#x27;s failing instance needs</span>
+<span id="L155"><a href="#L155"> 155</a> `n ≥ 6t+5` nodes; the one built here has `n = 6(t+1)+5` nodes, i.e. the same number up to the</span>
+<span id="L156"><a href="#L156"> 156</a> shift of the index of the termination round.</span>
+<span id="L157"><a href="#L157"> 157</a> -/</span>
+<span id="L158"><a href="#L158"> 158</a> </span>
+<span id="L159"><a href="#L159"> 159</a> namespace MobilityMatters.Theorems.DispersionTerminating</span>
+<span id="L160"><a href="#L160"> 160</a> </span>
+<span id="L161"><a href="#L161"> 161</a> open MobilityMatters.Theorems.DispersionRingInvisible</span>
+<span id="L162"><a href="#L162"> 162</a> </span>
+<span id="L163"><a href="#L163"> 163</a> /-! ## The model: the base variant of the dispersion problem -/</span>
+<span id="L164"><a href="#L164"> 164</a> </span>
+<span id="L165"><a href="#L165"> 165</a> variable {S : Type}</span>
+<span id="L166"><a href="#L166"> 166</a> </span>
+<span id="L167"><a href="#L167"> 167</a> /-- **An algorithm for the base variant of the dispersion problem.**</span>
+<span id="L168"><a href="#L168"> 168</a> </span>
+<span id="L169"><a href="#L169"> 169</a> The base variant of the survey gives every agent a **unique identifier** and lets the agents</span>
+<span id="L170"><a href="#L170"> 170</a> **communicate locally** (agents on the same node read each other&#x27;s memory).  Both are obtained</span>
+<span id="L171"><a href="#L171"> 171</a> from the model of the anonymous file `DispersionRingInvisible` by using the &quot;coin&quot; of that model</span>
+<span id="L172"><a href="#L172"> 172</a> to carry the **identifier** of the agent: the coin of agent `i` is the constant stream</span>
+<span id="L173"><a href="#L173"> 173</a> `fun _ =&gt; ids i`, so</span>
+<span id="L174"><a href="#L174"> 174</a> </span>
+<span id="L175"><a href="#L175"> 175</a> * the rule of the algorithm sees **its own identifier** through its own coin, and</span>
+<span id="L176"><a href="#L176"> 176</a> * the rule sees the **identifiers of the co-located active agents** through the view, which is</span>
+<span id="L177"><a href="#L177"> 177</a>   the multiset of the `(state, coin)` of the other active agents at the agent&#x27;s node.</span>
+<span id="L178"><a href="#L178"> 178</a> </span>
+<span id="L179"><a href="#L179"> 179</a> Nothing else changes, and in particular the rule is a *fixed* function of the local data: it</span>
+<span id="L180"><a href="#L180"> 180</a> mentions neither the number of nodes `n`, nor the number of edges `m`, nor the number of agents</span>
+<span id="L181"><a href="#L181"> 181</a> `k`, nor `Delta`.  This is the **uniformity** hypothesis (K1) of the report, and it is what makes</span>
+<span id="L182"><a href="#L182"> 182</a> the lone agent&#x27;s behaviour independent of the size of the ring.</span>
+<span id="L183"><a href="#L183"> 183</a> </span>
+<span id="L184"><a href="#L184"> 184</a> The identifiers are natural numbers, pairwise distinct within an instance; the *range* of the</span>
+<span id="L185"><a href="#L185"> 185</a> identifiers is irrelevant for the argument (report, Remark 4.1.3), because the rule is the same</span>
+<span id="L186"><a href="#L186"> 186</a> for every instance. -/</span>
+<span id="L187"><a href="#L187"> 187</a> abbrev BaseAlgo (S : Type) := Algo S ℕ</span>
+<span id="L188"><a href="#L188"> 188</a> </span>
+<span id="L189"><a href="#L189"> 189</a> variable {I G : Type} [Fintype I] [DecidableEq I] [DecidableEq G] [CommRing G]</span>
+<span id="L190"><a href="#L190"> 190</a> </span>
+<span id="L191"><a href="#L191"> 191</a> /-- The coins of an instance of the base variant: the &quot;coin&quot; of agent `i` is its identifier,</span>
+<span id="L192"><a href="#L192"> 192</a> which is constant in time. -/</span>
+<span id="L193"><a href="#L193"> 193</a> def baseCoins (ids : I → ℕ) : I → ℕ → ℕ := fun i _ =&gt; ids i</span>
+<span id="L194"><a href="#L194"> 194</a> </span>
+<span id="L195"><a href="#L195"> 195</a> /-- **The algorithm succeeds on the instance.**  Every agent has stopped by some round, and the</span>
+<span id="L196"><a href="#L196"> 196</a> final configuration is dispersed (the final positions are pairwise distinct).  This is the</span>
+<span id="L197"><a href="#L197"> 197</a> run-level form of the goal of the report (§1.4): a terminated agent stays on its node for ever,</span>
+<span id="L198"><a href="#L198"> 198</a> so it is part of the final configuration. -/</span>
+<span id="L199"><a href="#L199"> 199</a> def BaseSucceeds (A : BaseAlgo S) (ids : I → ℕ) (x : I → G) : Prop :=</span>
+<span id="L200"><a href="#L200"> 200</a>   Succeeds A (startCfg A x) (baseCoins ids)</span>
+<span id="L201"><a href="#L201"> 201</a> </span>
+<span id="L202"><a href="#L202"> 202</a> /-- **The algorithm solves the base variant with explicit termination.**  The hypothesis of</span>
+<span id="L203"><a href="#L203"> 203</a> Theorem A: on every ring `C_n` with `n ≥ 3`, from every initial configuration with `k` agents,</span>
+<span id="L204"><a href="#L204"> 204</a> `1 ≤ k ≤ n`, carrying pairwise distinct identifiers, the algorithm reaches a dispersed</span>
+<span id="L205"><a href="#L205"> 205</a> configuration in which every agent has stopped.</span>
+<span id="L206"><a href="#L206"> 206</a> </span>
+<span id="L207"><a href="#L207"> 207</a> The quantifier over the identifiers is what makes this the *base* variant: the same rule must</span>
+<span id="L208"><a href="#L208"> 208</a> work for every assignment of pairwise distinct identifiers to the agents. -/</span>
+<span id="L209"><a href="#L209"> 209</a> def SolvesBase (A : BaseAlgo S) : Prop :=</span>
+<span id="L210"><a href="#L210"> 210</a>   ∀ (I : Type) [Fintype I] [DecidableEq I] (n : ℕ) (ids : I → ℕ) (x : I → ZMod n),</span>
+<span id="L211"><a href="#L211"> 211</a>     3 ≤ n → 1 ≤ Fintype.card I → Fintype.card I ≤ n → Function.Injective ids →</span>
+<span id="L212"><a href="#L212"> 212</a>     BaseSucceeds A ids x</span>
+<span id="L213"><a href="#L213"> 213</a> </span>
+<span id="L214"><a href="#L214"> 214</a> /-- **The algorithm succeeds within `C·k` rounds.**  The same goal, with the time bound of the</span>
+<span id="L215"><a href="#L215"> 215</a> survey&#x27;s question: the dispersed configuration is reached *and* every agent has stopped by</span>
+<span id="L216"><a href="#L216"> 216</a> round `C · k`, where `k` is the number of agents of the instance.</span>
+<span id="L217"><a href="#L217"> 217</a> </span>
+<span id="L218"><a href="#L218"> 218</a> This is hypothesis (K2) of the report: the time complexity of an algorithm is the maximum</span>
+<span id="L219"><a href="#L219"> 219</a> number of steps until the execution reaches a legitimate configuration, the maximum being taken</span>
+<span id="L220"><a href="#L220"> 220</a> over all initial configurations; in particular the bound is a promise on the instance with a</span>
+<span id="L221"><a href="#L221"> 221</a> single agent, whose `k` is `1`. -/</span>
+<span id="L222"><a href="#L222"> 222</a> def SucceedsWithin (A : BaseAlgo S) (ids : I → ℕ) (x : I → G) (C : ℕ) : Prop :=</span>
+<span id="L223"><a href="#L223"> 223</a>   ∃ T, T ≤ C * Fintype.card I ∧</span>
+<span id="L224"><a href="#L224"> 224</a>     (∀ i, (run A (baseCoins ids) (startCfg A x) T i).2.dead = true) ∧</span>
+<span id="L225"><a href="#L225"> 225</a>     (∀ i j, i ≠ j → (run A (baseCoins ids) (startCfg A x) T i).1</span>
+<span id="L226"><a href="#L226"> 226</a>         ≠ (run A (baseCoins ids) (startCfg A x) T j).1)</span>
+<span id="L227"><a href="#L227"> 227</a> </span>
+<span id="L228"><a href="#L228"> 228</a> /-- **The algorithm solves the base variant with explicit termination in `O(k)` rounds.**  The</span>
+<span id="L229"><a href="#L229"> 229</a> hypothesis of the main theorem of this file: as `SolvesBase`, and with the additional promise</span>
+<span id="L230"><a href="#L230"> 230</a> that every agent has stopped by round `C · k`. -/</span>
+<span id="L231"><a href="#L231"> 231</a> def SolvesBaseWithin (A : BaseAlgo S) (C : ℕ) : Prop :=</span>
+<span id="L232"><a href="#L232"> 232</a>   ∀ (I : Type) [Fintype I] [DecidableEq I] (n : ℕ) (ids : I → ℕ) (x : I → ZMod n),</span>
+<span id="L233"><a href="#L233"> 233</a>     3 ≤ n → 1 ≤ Fintype.card I → Fintype.card I ≤ n → Function.Injective ids →</span>
+<span id="L234"><a href="#L234"> 234</a>     SucceedsWithin A ids x C</span>
+<span id="L235"><a href="#L235"> 235</a> </span>
+<span id="L236"><a href="#L236"> 236</a> /-- Success within `C·k` rounds implies success. -/</span>
+<span id="L237"><a href="#L237"> 237</a> theorem SucceedsWithin.succeeds {A : BaseAlgo S} {ids : I → ℕ} {x : I → G} {C : ℕ}</span>
+<span id="L238"><a href="#L238"> 238</a>     (h : SucceedsWithin A ids x C) : Succeeds A (startCfg A x) (baseCoins ids) := by</span>
+<span id="L239"><a href="#L239"> 239</a>   obtain ⟨T, _, hdead, hpos⟩ := h</span>
+<span id="L240"><a href="#L240"> 240</a>   exact ⟨T, fun i =&gt; ⟨hdead i, hpos⟩⟩</span>
+<span id="L241"><a href="#L241"> 241</a> </span>
+<span id="L242"><a href="#L242"> 242</a> /-! ## The instances of the report -/</span>
+<span id="L243"><a href="#L243"> 243</a> </span>
+<span id="L244"><a href="#L244"> 244</a> /-- The **`k = 1` instance** (the report&#x27;s instance `(L)`): a single agent, with identifier `0`,</span>
+<span id="L245"><a href="#L245"> 245</a> alone on the ring `C_n`. -/</span>
+<span id="L246"><a href="#L246"> 246</a> def loneInstance (A : BaseAlgo S) (n : ℕ) : Cfg (Fin 1) (ZMod n) S :=</span>
+<span id="L247"><a href="#L247"> 247</a>   startCfg A (fun _ =&gt; 0)</span>
+<span id="L248"><a href="#L248"> 248</a> </span>
+<span id="L249"><a href="#L249"> 249</a> /-- The **instance `(G)`** of the report: `m` agents, with identifiers `1, …, m`, all starting</span>
+<span id="L250"><a href="#L250"> 250</a> together at node `0` of the ring `C_n`. -/</span>
+<span id="L251"><a href="#L251"> 251</a> def groupInstance (A : BaseAlgo S) (m n : ℕ) : Cfg (Fin m) (ZMod n) S :=</span>
+<span id="L252"><a href="#L252"> 252</a>   startCfg A (fun _ =&gt; 0)</span>
+<span id="L253"><a href="#L253"> 253</a> </span>
+<span id="L254"><a href="#L254"> 254</a> /-- The **instance `(I)`** of the report: the `m` agents of the group at node `0`, and the lone</span>
+<span id="L255"><a href="#L255"> 255</a> agent, with identifier `0`, alone at node `u`.  It has `k = m + 1` agents on `m + 1` nodes, so</span>
+<span id="L256"><a href="#L256"> 256</a> `k = n`. -/</span>
+<span id="L257"><a href="#L257"> 257</a> def combInstance (A : BaseAlgo S) (m n : ℕ) (u : ZMod n) : Cfg (Option (Fin m)) (ZMod n) S :=</span>
+<span id="L258"><a href="#L258"> 258</a>   startCfg A (fun i =&gt; match i with</span>
+<span id="L259"><a href="#L259"> 259</a>     | none =&gt; u</span>
+<span id="L260"><a href="#L260"> 260</a>     | some _ =&gt; 0)</span>
+<span id="L261"><a href="#L261"> 261</a> </span>
+<span id="L262"><a href="#L262"> 262</a> /-- The identifier of the lone agent: `0`. -/</span>
+<span id="L263"><a href="#L263"> 263</a> def loneIds : Fin 1 → ℕ := fun _ =&gt; 0</span>
+<span id="L264"><a href="#L264"> 264</a> </span>
+<span id="L265"><a href="#L265"> 265</a> /-- The identifiers of the group: `1, …, m`.  They are pairwise distinct, and none of them is</span>
+<span id="L266"><a href="#L266"> 266</a> the identifier `0` of the lone agent. -/</span>
+<span id="L267"><a href="#L267"> 267</a> def groupIds (m : ℕ) : Fin m → ℕ := fun j =&gt; (j : ℕ) + 1</span>
+<span id="L268"><a href="#L268"> 268</a> </span>
+<span id="L269"><a href="#L269"> 269</a> /-- The identifiers of the combined instance: `0` for the lone agent, `1, …, m` for the group. -/</span>
+<span id="L270"><a href="#L270"> 270</a> def combIds (m : ℕ) : Option (Fin m) → ℕ := fun i =&gt; match i with</span>
+<span id="L271"><a href="#L271"> 271</a>   | none =&gt; 0</span>
+<span id="L272"><a href="#L272"> 272</a>   | some j =&gt; (j : ℕ) + 1</span>
+<span id="L273"><a href="#L273"> 273</a> </span>
+<span id="L274"><a href="#L274"> 274</a> /-- The coins of the group: the identifier of the agent, constant in time. -/</span>
+<span id="L275"><a href="#L275"> 275</a> def groupCoins (m : ℕ) : Fin m → ℕ → ℕ := fun j _ =&gt; groupIds m j</span>
+<span id="L276"><a href="#L276"> 276</a> </span>
+<span id="L277"><a href="#L277"> 277</a> /-- The coins of the combined instance. -/</span>
+<span id="L278"><a href="#L278"> 278</a> def combCoins (m : ℕ) : Option (Fin m) → ℕ → ℕ := fun i _ =&gt; combIds m i</span>
+<span id="L279"><a href="#L279"> 279</a> </span>
+<span id="L280"><a href="#L280"> 280</a> /-- The identifiers of the group are pairwise distinct. -/</span>
+<span id="L281"><a href="#L281"> 281</a> theorem groupIds_injective (m : ℕ) : Function.Injective (groupIds m) := by</span>
+<span id="L282"><a href="#L282"> 282</a>   intro a b hab</span>
+<span id="L283"><a href="#L283"> 283</a>   have h : (a : ℕ) + 1 = (b : ℕ) + 1 := by simpa [groupIds] using hab</span>
+<span id="L284"><a href="#L284"> 284</a>   apply Fin.ext</span>
+<span id="L285"><a href="#L285"> 285</a>   have hv : a.val = b.val := by omega</span>
+<span id="L286"><a href="#L286"> 286</a>   exact hv</span>
+<span id="L287"><a href="#L287"> 287</a> </span>
+<span id="L288"><a href="#L288"> 288</a> /-- The identifiers of the combined instance are pairwise distinct. -/</span>
+<span id="L289"><a href="#L289"> 289</a> theorem combIds_injective (m : ℕ) : Function.Injective (combIds m) := by</span>
+<span id="L290"><a href="#L290"> 290</a>   intro a b hab</span>
+<span id="L291"><a href="#L291"> 291</a>   cases a with</span>
+<span id="L292"><a href="#L292"> 292</a>   | none =&gt;</span>
+<span id="L293"><a href="#L293"> 293</a>     cases b with</span>
+<span id="L294"><a href="#L294"> 294</a>     | none =&gt; rfl</span>
+<span id="L295"><a href="#L295"> 295</a>     | some b =&gt; simp [combIds] at hab</span>
+<span id="L296"><a href="#L296"> 296</a>   | some a =&gt;</span>
+<span id="L297"><a href="#L297"> 297</a>     cases b with</span>
+<span id="L298"><a href="#L298"> 298</a>     | none =&gt; simp [combIds] at hab</span>
+<span id="L299"><a href="#L299"> 299</a>     | some b =&gt;</span>
+<span id="L300"><a href="#L300"> 300</a>       have h : (a : ℕ) + 1 = (b : ℕ) + 1 := by simpa [combIds] using hab</span>
+<span id="L301"><a href="#L301"> 301</a>       have hv : a.val = b.val := by omega</span>
+<span id="L302"><a href="#L302"> 302</a>       exact congrArg some (Fin.ext hv)</span>
+<span id="L303"><a href="#L303"> 303</a> </span>
+<span id="L304"><a href="#L304"> 304</a> /-- The coins of the combined instance are the coins of the group and of the lone agent, as</span>
+<span id="L305"><a href="#L305"> 305</a> the coupling lemma of the anonymous file expects. -/</span>
+<span id="L306"><a href="#L306"> 306</a> theorem combCoins_eq_instCoins (m : ℕ) :</span>
+<span id="L307"><a href="#L307"> 307</a>     combCoins m = instCoins (groupCoins m) (fun _ =&gt; 0) := by</span>
+<span id="L308"><a href="#L308"> 308</a>   funext i t</span>
+<span id="L309"><a href="#L309"> 309</a>   cases i with</span>
+<span id="L310"><a href="#L310"> 310</a>   | none =&gt; rfl</span>
+<span id="L311"><a href="#L311"> 311</a>   | some j =&gt; rfl</span>
+<span id="L312"><a href="#L312"> 312</a> </span>
+<span id="L313"><a href="#L313"> 313</a> /-- The group instance is the genuine instance of the report: `m` agents, with the identifiers</span>
+<span id="L314"><a href="#L314"> 314</a> `1, …, m`, all at node `0`. -/</span>
+<span id="L315"><a href="#L315"> 315</a> theorem groupInstance_eq (A : BaseAlgo S) (m n : ℕ) :</span>
+<span id="L316"><a href="#L316"> 316</a>     groupInstance A m n = startCfg A (fun _ =&gt; 0) := rfl</span>
+<span id="L317"><a href="#L317"> 317</a> </span>
+<span id="L318"><a href="#L318"> 318</a> /-- The coins of the group instance are the coins of the identifiers `1, …, m`. -/</span>
+<span id="L319"><a href="#L319"> 319</a> theorem groupCoins_eq (m : ℕ) : groupCoins m = baseCoins (groupIds m) := rfl</span>
+<span id="L320"><a href="#L320"> 320</a> </span>
+<span id="L321"><a href="#L321"> 321</a> /-- The combined instance is the genuine instance of the report: the `m` agents of the group at</span>
+<span id="L322"><a href="#L322"> 322</a> node `0` and the lone agent, with the identifier `0`, at node `u`. -/</span>
+<span id="L323"><a href="#L323"> 323</a> theorem combInstance_eq (A : BaseAlgo S) (m n : ℕ) (u : ZMod n) :</span>
+<span id="L324"><a href="#L324"> 324</a>     combInstance A m n u = startCfg A (fun i =&gt; match i with</span>
+<span id="L325"><a href="#L325"> 325</a>       | none =&gt; u</span>
+<span id="L326"><a href="#L326"> 326</a>       | some _ =&gt; 0) := rfl</span>
+<span id="L327"><a href="#L327"> 327</a> </span>
+<span id="L328"><a href="#L328"> 328</a> /-- The coins of the combined instance are the coins of the identifiers `0, 1, …, m`. -/</span>
+<span id="L329"><a href="#L329"> 329</a> theorem combCoins_eq (m : ℕ) : combCoins m = baseCoins (combIds m) := rfl</span>
+<span id="L330"><a href="#L330"> 330</a> </span>
+<span id="L331"><a href="#L331"> 331</a> /-! ## Step 1: the lone agent of the `k = 1` instance -/</span>
+<span id="L332"><a href="#L332"> 332</a> </span>
+<span id="L333"><a href="#L333"> 333</a> /-- **Step 1 of the report (the run on the ring is the run on the universal cover).**  The</span>
+<span id="L334"><a href="#L334"> 334</a> local information of a lone agent standing at node `a` of `C_n` after `r` rounds is the one of</span>
+<span id="L335"><a href="#L335"> 335</a> its run on the universal cover `ℤ`; in particular its termination flag is the same, and this</span>
+<span id="L336"><a href="#L336"> 336</a> does not depend on `n`.</span>
+<span id="L337"><a href="#L337"> 337</a> </span>
+<span id="L338"><a href="#L338"> 338</a> This is `lone_ring_run` of the anonymous file, read in the direction that is needed here. -/</span>
+<span id="L339"><a href="#L339"> 339</a> theorem lone_dead_of_run (A : BaseAlgo S) (n : ℕ) (a : ZMod n) (r : ℕ) :</span>
+<span id="L340"><a href="#L340"> 340</a>     (run A (loneCoins (fun _ =&gt; 0)) (loneCfg A a) r 0).2.dead = (loneLine A (fun _ =&gt; 0) r).2.dead := by</span>
+<span id="L341"><a href="#L341"> 341</a>   have h := lone_ring_run A (fun _ =&gt; 0) n a r</span>
+<span id="L342"><a href="#L342"> 342</a>   have h2 : (run A (loneCoins (fun _ =&gt; 0)) (loneCfg A a) r 0).2 = (loneLine A (fun _ =&gt; 0) r).2 := by</span>
+<span id="L343"><a href="#L343"> 343</a>     rw [h]</span>
+<span id="L344"><a href="#L344"> 344</a>   rw [h2]</span>
+<span id="L345"><a href="#L345"> 345</a> </span>
+<span id="L346"><a href="#L346"> 346</a> /-- **Step 1 of the report (Lemma 1: homogeneity; the universal cover).**  If the algorithm</span>
+<span id="L347"><a href="#L347"> 347</a> solves the base variant, then the lone agent of the `k = 1` instance terminates, and the round</span>
+<span id="L348"><a href="#L348"> 348</a> in which it terminates and its displacement do not depend on the size of the ring.</span>
+<span id="L349"><a href="#L349"> 349</a> </span>
+<span id="L350"><a href="#L350"> 350</a> The lone agent never meets anybody, so its view is always empty and its behaviour depends only</span>
+<span id="L351"><a href="#L351"> 351</a> on its own identifier; this is the &quot;the trajectory of `c` is a function of its identifier and</span>
+<span id="L352"><a href="#L352"> 352</a> its own coins only, and *not* of `n`&quot; of the report.  The run on the universal cover `ℤ` is</span>
+<span id="L353"><a href="#L353"> 353</a> `loneLine`, and `lone_ring_run` (of the anonymous file) says that the run on `C_n` is its image</span>
+<span id="L354"><a href="#L354"> 354</a> modulo `n`. -/</span>
+<span id="L355"><a href="#L355"> 355</a> theorem step1_lone_terminates (A : BaseAlgo S) (hsucc : SolvesBase A) :</span>
+<span id="L356"><a href="#L356"> 356</a>     ∃ T, (loneLine A (fun _ =&gt; 0) T).2.dead = true := by</span>
+<span id="L357"><a href="#L357"> 357</a>   obtain ⟨T, hT⟩ := hsucc (Fin 1) 3 (loneIds) (fun _ =&gt; (0 : ZMod 3))</span>
+<span id="L358"><a href="#L358"> 358</a>     (by omega) (by simp) (by simp) (by decide)</span>
+<span id="L359"><a href="#L359"> 359</a>   have h0 : (run A (loneCoins (fun _ =&gt; 0)) (loneCfg A (0 : ZMod 3)) T 0).2.dead = true := by</span>
+<span id="L360"><a href="#L360"> 360</a>     exact (hT 0).1</span>
+<span id="L361"><a href="#L361"> 361</a>   rw [lone_dead_of_run A 3 (0 : ZMod 3) T] at h0</span>
+<span id="L362"><a href="#L362"> 362</a>   exact ⟨T, h0⟩</span>
+<span id="L363"><a href="#L363"> 363</a> </span>
+<span id="L364"><a href="#L364"> 364</a> /-- **Step 1 of the report.**  The lone agent of the `k = 1` instance is alive at round `0` and</span>
+<span id="L365"><a href="#L365"> 365</a> terminates at some round `T ≥ 1`; this is the `t` of the report, with `t + 1 = T`. -/</span>
+<span id="L366"><a href="#L366"> 366</a> theorem step1_lone_terminates_at (A : BaseAlgo S) (hsucc : SolvesBase A) :</span>
+<span id="L367"><a href="#L367"> 367</a>     ∃ t, (loneLine A (fun _ =&gt; 0) (t + 1)).2.dead = true ∧</span>
+<span id="L368"><a href="#L368"> 368</a>       (loneLine A (fun _ =&gt; 0) 0).2.dead = false := by</span>
+<span id="L369"><a href="#L369"> 369</a>   obtain ⟨T, hT⟩ := step1_lone_terminates A hsucc</span>
+<span id="L370"><a href="#L370"> 370</a>   have hT1 : 1 ≤ T := by</span>
+<span id="L371"><a href="#L371"> 371</a>     have h0 : (loneLine A (fun _ =&gt; 0) 0).2.dead = false := rfl</span>
+<span id="L372"><a href="#L372"> 372</a>     by_contra hcon</span>
+<span id="L373"><a href="#L373"> 373</a>     have hT0 : T = 0 := by omega</span>
+<span id="L374"><a href="#L374"> 374</a>     subst hT0</span>
+<span id="L375"><a href="#L375"> 375</a>     exact absurd hT (by rw [h0]; simp)</span>
+<span id="L376"><a href="#L376"> 376</a>   have hteq : (T - 1 + 1 : ℕ) = T := by omega</span>
+<span id="L377"><a href="#L377"> 377</a>   have hdead : (loneLine A (fun _ =&gt; 0) (T - 1 + 1)).2.dead = true := by</span>
+<span id="L378"><a href="#L378"> 378</a>     rw [hteq]</span>
+<span id="L379"><a href="#L379"> 379</a>     exact hT</span>
+<span id="L380"><a href="#L380"> 380</a>   exact ⟨T - 1, hdead, rfl⟩</span>
+<span id="L381"><a href="#L381"> 381</a> </span>
+<span id="L382"><a href="#L382"> 382</a> /-- **Step 1 of the report (the displacement).**  In `t` rounds the lone agent moves at most `t`</span>
+<span id="L383"><a href="#L383"> 383</a> edges, so the displacement `d` of the report satisfies `|d| ≤ t`; this is what bounds the</span>
+<span id="L384"><a href="#L384"> 384</a> distance between the node on which the lone agent stops and its starting node. -/</span>
+<span id="L385"><a href="#L385"> 385</a> theorem step1_displacement (A : BaseAlgo S) (t : ℕ) :</span>
+<span id="L386"><a href="#L386"> 386</a>     Int.natAbs (loneLine A (fun _ =&gt; 0) (t + 1)).1 ≤ t + 1 :=</span>
+<span id="L387"><a href="#L387"> 387</a>   loneLine_speed A (fun _ =&gt; 0) (t + 1)</span>
+<span id="L388"><a href="#L388"> 388</a> </span>
+<span id="L389"><a href="#L389"> 389</a> /-- **Step 1 of the report, first case of Theorem B.**  If the lone agent of the `k = 1`</span>
+<span id="L390"><a href="#L390"> 390</a> instance never terminates, then the algorithm fails on that very instance: success requires</span>
+<span id="L391"><a href="#L391"> 391</a> every agent to terminate, and there is nobody to tell the lone agent that it may stop. -/</span>
+<span id="L392"><a href="#L392"> 392</a> theorem step1_lone_never_terminates_fails (A : BaseAlgo S)</span>
+<span id="L393"><a href="#L393"> 393</a>     (h : ∀ T, (loneLine A (fun _ =&gt; 0) T).2.dead = false) :</span>
+<span id="L394"><a href="#L394"> 394</a>     ¬ Succeeds A (loneInstance A 3) (baseCoins loneIds) := by</span>
+<span id="L395"><a href="#L395"> 395</a>   rintro ⟨T, hT⟩</span>
+<span id="L396"><a href="#L396"> 396</a>   have h0 : (run A (loneCoins (fun _ =&gt; 0)) (loneCfg A (0 : ZMod 3)) T 0).2.dead = true := by</span>
+<span id="L397"><a href="#L397"> 397</a>     exact (hT 0).1</span>
+<span id="L398"><a href="#L398"> 398</a>   rw [lone_dead_of_run A 3 (0 : ZMod 3) T] at h0</span>
+<span id="L399"><a href="#L399"> 399</a>   have hnot : ¬ ((loneLine A (fun _ =&gt; 0) T).2.dead = true) := by</span>
+<span id="L400"><a href="#L400"> 400</a>     intro hh</span>
+<span id="L401"><a href="#L401"> 401</a>     have hff : (loneLine A (fun _ =&gt; 0) T).2.dead = false := h T</span>
+<span id="L402"><a href="#L402"> 402</a>     rw [hff] at hh</span>
+<span id="L403"><a href="#L403"> 403</a>     exact Bool.false_ne_true hh</span>
+<span id="L404"><a href="#L404"> 404</a>   exact hnot h0</span>
+<span id="L405"><a href="#L405"> 405</a> </span>
+<span id="L406"><a href="#L406"> 406</a> /-! ## Step 2: a big group at node `0` -/</span>
+<span id="L407"><a href="#L407"> 407</a> </span>
+<span id="L408"><a href="#L408"> 408</a> /-- **Step 2 of the report (the group `(G)` succeeds).**  If the algorithm solves the base</span>
+<span id="L409"><a href="#L409"> 409</a> variant, then the `m` agents of the group disperse on `m` distinct nodes and all of them stop. -/</span>
+<span id="L410"><a href="#L410"> 410</a> theorem step2_group_succeeds (A : BaseAlgo S) (m n : ℕ) (hsucc : SolvesBase A)</span>
+<span id="L411"><a href="#L411"> 411</a>     (hm : 1 ≤ m) (hn3 : 3 ≤ n) (hn : m + 1 ≤ n) :</span>
+<span id="L412"><a href="#L412"> 412</a>     Succeeds A (groupInstance A m n) (groupCoins m) := by</span>
+<span id="L413"><a href="#L413"> 413</a>   have h := hsucc (Fin m) n (groupIds m) (fun _ =&gt; (0 : ZMod n))</span>
+<span id="L414"><a href="#L414"> 414</a>     (by omega) (by simp only [Fintype.card_fin]; omega)</span>
+<span id="L415"><a href="#L415"> 415</a>     (by simp only [Fintype.card_fin]; omega) (groupIds_injective m)</span>
+<span id="L416"><a href="#L416"> 416</a>   unfold BaseSucceeds at h</span>
+<span id="L417"><a href="#L417"> 417</a>   rw [groupInstance_eq, groupCoins_eq]</span>
+<span id="L418"><a href="#L418"> 418</a>   exact h</span>
+<span id="L419"><a href="#L419"> 419</a> </span>
+<span id="L420"><a href="#L420"> 420</a> /-- **Step 2 of the report (Lemma 4 and the pigeonhole).**  If the `m` agents of the group</span>
+<span id="L421"><a href="#L421"> 421</a> disperse on the ring `C_n` with `n = m + 1`, then one of them ends on a node at ring distance</span>
+<span id="L422"><a href="#L422"> 422</a> at least `3t+2` from node `0`.</span>
+<span id="L423"><a href="#L423"> 423</a> </span>
+<span id="L424"><a href="#L424"> 424</a> The proof is the counting of the report: the closed ball of radius `3t+1` around `0` has</span>
+<span id="L425"><a href="#L425"> 425</a> `6t+3` nodes, the group occupies `m` distinct nodes, and `m` is larger than that. -/</span>
+<span id="L426"><a href="#L426"> 426</a> theorem step2_pigeonhole (A : BaseAlgo S) (m n : ℕ) (hn : n = m + 1) (t : ℕ)</span>
+<span id="L427"><a href="#L427"> 427</a>     (hbig : 6 * (t + 1) + 4 ≤ m)</span>
+<span id="L428"><a href="#L428"> 428</a>     (hG : Succeeds A (groupInstance A m n) (groupCoins m)) :</span>
+<span id="L429"><a href="#L429"> 429</a>     ∃ (T2 : ℕ) (zstar : ZMod n) (j : Fin m),</span>
+<span id="L430"><a href="#L430"> 430</a>       rdist n zstar 0 ≥ 3 * (t + 1) + 2 ∧</span>
+<span id="L431"><a href="#L431"> 431</a>         (run A (groupCoins m) (groupInstance A m n) T2 j).1 = zstar ∧</span>
+<span id="L432"><a href="#L432"> 432</a>         (∀ j&#x27; : Fin m, (run A (groupCoins m) (groupInstance A m n) T2 j&#x27;).2.dead = true) := by</span>
+<span id="L433"><a href="#L433"> 433</a>   obtain ⟨T2, hT2⟩ := hG</span>
+<span id="L434"><a href="#L434"> 434</a>   let S : Finset (ZMod n) :=</span>
+<span id="L435"><a href="#L435"> 435</a>     (Finset.univ : Finset (Fin m)).image</span>
+<span id="L436"><a href="#L436"> 436</a>       fun j =&gt; (run A (groupCoins m) (groupInstance A m n) T2 j).1</span>
+<span id="L437"><a href="#L437"> 437</a>   have hinj : Function.Injective</span>
+<span id="L438"><a href="#L438"> 438</a>       (fun j : Fin m =&gt; (run A (groupCoins m) (groupInstance A m n) T2 j).1) := by</span>
+<span id="L439"><a href="#L439"> 439</a>     intro j1 j2 heq</span>
+<span id="L440"><a href="#L440"> 440</a>     by_contra hne</span>
+<span id="L441"><a href="#L441"> 441</a>     have h1 := (hT2 j1).2 j1 j2 hne</span>
+<span id="L442"><a href="#L442"> 442</a>     have heq&#x27; : (run A (groupCoins m) (groupInstance A m n) T2 j1).1</span>
+<span id="L443"><a href="#L443"> 443</a>         = (run A (groupCoins m) (groupInstance A m n) T2 j2).1 := heq</span>
+<span id="L444"><a href="#L444"> 444</a>     rw [heq&#x27;] at h1</span>
+<span id="L445"><a href="#L445"> 445</a>     exact h1 rfl</span>
+<span id="L446"><a href="#L446"> 446</a>   have hcardS : S.card = m := by</span>
+<span id="L447"><a href="#L447"> 447</a>     show ((Finset.univ : Finset (Fin m)).image</span>
+<span id="L448"><a href="#L448"> 448</a>         (fun j =&gt; (run A (groupCoins m) (groupInstance A m n) T2 j).1)).card = m</span>
+<span id="L449"><a href="#L449"> 449</a>     rw [Finset.card_image_of_injOn (Set.injOn_of_injective hinj)]</span>
+<span id="L450"><a href="#L450"> 450</a>     simp</span>
+<span id="L451"><a href="#L451"> 451</a>   letI : NeZero n := ⟨by omega⟩</span>
+<span id="L452"><a href="#L452"> 452</a>   have hbound : 2 * (3 * (t + 1) + 1) + 1 ≤ n := by omega</span>
+<span id="L453"><a href="#L453"> 453</a>   have hnear := card_near_zero (n := n) (3 * (t + 1) + 1) hbound</span>
+<span id="L454"><a href="#L454"> 454</a>   have hex : ∃ zstar ∈ S, rdist n zstar 0 ≥ 3 * (t + 1) + 2 := by</span>
+<span id="L455"><a href="#L455"> 455</a>     by_contra hcon</span>
+<span id="L456"><a href="#L456"> 456</a>     have hsub : S ⊆ Finset.univ.filter fun y : ZMod n =&gt; rdist n y 0 ≤ 3 * (t + 1) + 1 := by</span>
+<span id="L457"><a href="#L457"> 457</a>       intro y hy</span>
+<span id="L458"><a href="#L458"> 458</a>       have hlt : rdist n y 0 &lt; 3 * (t + 1) + 2 := by</span>
+<span id="L459"><a href="#L459"> 459</a>         by_contra hcon2</span>
+<span id="L460"><a href="#L460"> 460</a>         exact hcon ⟨y, hy, by omega⟩</span>
+<span id="L461"><a href="#L461"> 461</a>       simp only [Finset.mem_filter, Finset.mem_univ, true_and]</span>
+<span id="L462"><a href="#L462"> 462</a>       exact Nat.le_of_lt_succ hlt</span>
+<span id="L463"><a href="#L463"> 463</a>     have hle := Finset.card_le_card hsub</span>
+<span id="L464"><a href="#L464"> 464</a>     omega</span>
+<span id="L465"><a href="#L465"> 465</a>   obtain ⟨zstar, hzstarS, hzfar⟩ := hex</span>
+<span id="L466"><a href="#L466"> 466</a>   obtain ⟨j, hj, hjeq⟩ := Finset.mem_image.mp (show zstar ∈ (Finset.univ : Finset (Fin m)).image</span>
+<span id="L467"><a href="#L467"> 467</a>       (fun j =&gt; (run A (groupCoins m) (groupInstance A m n) T2 j).1) from hzstarS)</span>
+<span id="L468"><a href="#L468"> 468</a>   exact ⟨T2, zstar, j, hzfar, hjeq, fun j&#x27; =&gt; (hT2 j&#x27;).1⟩</span>
+<span id="L469"><a href="#L469"> 469</a> </span>
+<span id="L470"><a href="#L470"> 470</a> /-! ## Step 3: the combined instance and the coupling lemma -/</span>
+<span id="L471"><a href="#L471"> 471</a> </span>
+<span id="L472"><a href="#L472"> 472</a> /-- **Step 3 of the report (the placement of the lone agent).**  Let `zstar` be a final position</span>
+<span id="L473"><a href="#L473"> 473</a> of the group at ring distance `≥ 3t+2` from node `0`, and let `x` be the displacement of the</span>
+<span id="L474"><a href="#L474"> 474</a> lone agent of the `k = 1` instance.  Placing the lone agent at `u := zstar - x` puts it at ring</span>
+<span id="L475"><a href="#L475"> 475</a> distance `≥ 2t+1` from the group, and it stops on `zstar`.</span>
+<span id="L476"><a href="#L476"> 476</a> </span>
+<span id="L477"><a href="#L477"> 477</a> The separation `2t+1` is the one of the anonymous formalisation; the report asks for `2t+2`,</span>
+<span id="L478"><a href="#L478"> 478</a> which is stronger and is used for the same reason (the two balls of radius `t` around `0` and</span>
+<span id="L479"><a href="#L479"> 479</a> around `u` are disjoint). -/</span>
+<span id="L480"><a href="#L480"> 480</a> theorem step3_placement (A : BaseAlgo S) (m n : ℕ) (hn : n = m + 1) (t : ℕ) (zstar : ZMod n)</span>
+<span id="L481"><a href="#L481"> 481</a>     (hzfar : rdist n zstar 0 ≥ 3 * (t + 1) + 2) :</span>
+<span id="L482"><a href="#L482"> 482</a>     ∃ (ū : ℤ) (u : ZMod n), u = (ū : ZMod n) ∧ 2 * t + 1 ≤ ū ∧ ū + (2 * t + 1) ≤ n ∧</span>
+<span id="L483"><a href="#L483"> 483</a>       rdist n u 0 ≥ 2 * t + 1 ∧</span>
+<span id="L484"><a href="#L484"> 484</a>       u + ((loneLine A (fun _ =&gt; 0) (t + 1)).1 : ZMod n) = zstar := by</span>
+<span id="L485"><a href="#L485"> 485</a>   letI : NeZero n := ⟨by omega⟩</span>
+<span id="L486"><a href="#L486"> 486</a>   set x : ℤ := (loneLine A (fun _ =&gt; 0) (t + 1)).1 with hxdef</span>
+<span id="L487"><a href="#L487"> 487</a>   have hx1 : -(t + 1 : ℤ) ≤ x ∧ x ≤ (t + 1 : ℤ) := natAbs_bounds x (t + 1) (by</span>
+<span id="L488"><a href="#L488"> 488</a>     rw [hxdef]</span>
+<span id="L489"><a href="#L489"> 489</a>     exact loneLine_speed A (fun _ =&gt; 0) (t + 1))</span>
+<span id="L490"><a href="#L490"> 490</a>   have hzfar&#x27; : 3 * (t + 1) + 2 ≤ zstar.val ∧ zstar.val + (3 * (t + 1) + 2) ≤ n := by</span>
+<span id="L491"><a href="#L491"> 491</a>     have h := rdist_zero (n := n) zstar</span>
+<span id="L492"><a href="#L492"> 492</a>     rw [h] at hzfar</span>
+<span id="L493"><a href="#L493"> 493</a>     have hmin := le_min_iff.mp (show 3 * (t + 1) + 2 ≤ min zstar.val (n - zstar.val) from hzfar)</span>
+<span id="L494"><a href="#L494"> 494</a>     constructor</span>
+<span id="L495"><a href="#L495"> 495</a>     · exact hmin.1</span>
+<span id="L496"><a href="#L496"> 496</a>     · have hle2 := ZMod.val_le zstar</span>
+<span id="L497"><a href="#L497"> 497</a>       omega</span>
+<span id="L498"><a href="#L498"> 498</a>   have hz1 : (3 * (t + 1) + 2 : ℤ) ≤ (zstar.val : ℤ) := by exact_mod_cast hzfar&#x27;.1</span>
+<span id="L499"><a href="#L499"> 499</a>   have hz2 : (zstar.val : ℤ) + (3 * (t + 1) + 2 : ℤ) ≤ (n : ℤ) := by exact_mod_cast hzfar&#x27;.2</span>
+<span id="L500"><a href="#L500"> 500</a>   set ū : ℤ := (zstar.val : ℤ) - x with hūdef</span>
+<span id="L501"><a href="#L501"> 501</a>   set u : ZMod n := (ū : ZMod n) with hudef</span>
+<span id="L502"><a href="#L502"> 502</a>   have hfar1 : 2 * (t : ℤ) + 1 ≤ ū := by</span>
+<span id="L503"><a href="#L503"> 503</a>     rw [hūdef]</span>
+<span id="L504"><a href="#L504"> 504</a>     omega</span>
+<span id="L505"><a href="#L505"> 505</a>   have hfar2 : ū + (2 * (t : ℤ) + 1) ≤ n := by</span>
+<span id="L506"><a href="#L506"> 506</a>     rw [hūdef]</span>
+<span id="L507"><a href="#L507"> 507</a>     omega</span>
+<span id="L508"><a href="#L508"> 508</a>   -- the representative of `u` is `ū`</span>
+<span id="L509"><a href="#L509"> 509</a>   have hval : (u.val : ℤ) = ū := by</span>
+<span id="L510"><a href="#L510"> 510</a>     rw [hudef]</span>
+<span id="L511"><a href="#L511"> 511</a>     exact val_intCast_of_bounds n ū (by omega) (by omega)</span>
+<span id="L512"><a href="#L512"> 512</a>   have hdist : rdist n u 0 ≥ 2 * t + 1 := by</span>
+<span id="L513"><a href="#L513"> 513</a>     have h1&#x27; : (2 : ℤ) * (t : ℤ) + 1 ≤ (u.val : ℤ) := by rw [hval]; omega</span>
+<span id="L514"><a href="#L514"> 514</a>     have h2&#x27; : (u.val : ℤ) + (2 : ℤ) * (t : ℤ) + 1 ≤ (n : ℤ) := by rw [hval]; omega</span>
+<span id="L515"><a href="#L515"> 515</a>     have h1&#x27;&#x27; : 2 * t + 1 ≤ u.val := by exact_mod_cast h1&#x27;</span>
+<span id="L516"><a href="#L516"> 516</a>     have h2&#x27;&#x27; : u.val + (2 * t + 1) ≤ n := by exact_mod_cast h2&#x27;</span>
+<span id="L517"><a href="#L517"> 517</a>     exact (rdist_zero_ge u t).mpr ⟨h1&#x27;&#x27;, h2&#x27;&#x27;⟩</span>
+<span id="L518"><a href="#L518"> 518</a>   have hadd : u + ((loneLine A (fun _ =&gt; 0) (t + 1)).1 : ZMod n) = zstar := by</span>
+<span id="L519"><a href="#L519"> 519</a>     have hu : (u : ZMod n)</span>
+<span id="L520"><a href="#L520"> 520</a>         = (((zstar.val : ℤ) - (loneLine A (fun _ =&gt; 0) (t + 1)).1 : ℤ) : ZMod n) := by</span>
+<span id="L521"><a href="#L521"> 521</a>       simp only [hudef, hūdef, hxdef]</span>
+<span id="L522"><a href="#L522"> 522</a>     rw [hu]</span>
+<span id="L523"><a href="#L523"> 523</a>     rw [Int.cast_sub]</span>
+<span id="L524"><a href="#L524"> 524</a>     have hcast : ((zstar.val : ℤ) : ZMod n) = zstar := by</span>
+<span id="L525"><a href="#L525"> 525</a>       rw [Int.cast_natCast (R := ZMod n) zstar.val]</span>
+<span id="L526"><a href="#L526"> 526</a>       exact (ZMod.natCast_zmod_val zstar)</span>
+<span id="L527"><a href="#L527"> 527</a>     rw [hcast]</span>
+<span id="L528"><a href="#L528"> 528</a>     ring</span>
+<span id="L529"><a href="#L529"> 529</a>   exact ⟨ū, u, rfl, hfar1, hfar2, hdist, hadd⟩</span>
+<span id="L530"><a href="#L530"> 530</a> </span>
+<span id="L531"><a href="#L531"> 531</a> /-- **The coupling lemma of the report (Lemma 2).**  If the lone agent has terminated by round</span>
+<span id="L532"><a href="#L532"> 532</a> `t` in the `k = 1` instance, and it is placed at ring distance `≥ 2t+1` from the group, then</span>
+<span id="L533"><a href="#L533"> 533</a> every agent of the group behaves in the combined instance exactly as it behaves in the instance</span>
+<span id="L534"><a href="#L534"> 534</a> without the lone agent, and the lone agent follows its own trajectory: at round `r` it is on</span>
+<span id="L535"><a href="#L535"> 535</a> the node `u` plus the displacement it has on the universal cover.</span>
+<span id="L536"><a href="#L536"> 536</a> </span>
+<span id="L537"><a href="#L537"> 537</a> This is the `coupling` lemma of the anonymous file, applied to the base variant: the group</span>
+<span id="L538"><a href="#L538"> 538</a> carries the identifiers `1, …, m` and the lone agent the identifier `0`, and the coins of the</span>
+<span id="L539"><a href="#L539"> 539</a> combined instance are exactly those of the two separate runs. -/</span>
+<span id="L540"><a href="#L540"> 540</a> theorem step3_coupling (A : BaseAlgo S) (m n : ℕ) (hn : n = m + 1) (t : ℕ) (u : ZMod n)</span>
+<span id="L541"><a href="#L541"> 541</a>     (hfar : rdist n u 0 ≥ 2 * t + 1)</span>
+<span id="L542"><a href="#L542"> 542</a>     (hdead : (loneLine A (fun _ =&gt; 0) (t + 1)).2.dead = true) :</span>
+<span id="L543"><a href="#L543"> 543</a>     ∀ r : ℕ,</span>
+<span id="L544"><a href="#L544"> 544</a>       (∀ j : Fin m, (run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (combCfg A n u) r (some j)).1</span>
+<span id="L545"><a href="#L545"> 545</a>           = (run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (groupCfg A n) r (some j)).1 ∧</span>
+<span id="L546"><a href="#L546"> 546</a>         (run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (combCfg A n u) r (some j)).2</span>
+<span id="L547"><a href="#L547"> 547</a>           = (run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (groupCfg A n) r (some j)).2) ∧</span>
+<span id="L548"><a href="#L548"> 548</a>       ((run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (combCfg A n u) r none).1</span>
+<span id="L549"><a href="#L549"> 549</a>           = u + ((loneLine A (fun _ =&gt; 0) r).1 : ZMod n)) ∧</span>
+<span id="L550"><a href="#L550"> 550</a>       ((run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (combCfg A n u) r none).2</span>
+<span id="L551"><a href="#L551"> 551</a>           = (loneLine A (fun _ =&gt; 0) r).2) :=</span>
+<span id="L552"><a href="#L552"> 552</a>   coupling A m n hn (groupCoins m) (fun _ =&gt; 0) u t hfar hdead</span>
+<span id="L553"><a href="#L553"> 553</a> </span>
+<span id="L554"><a href="#L554"> 554</a> /-- **The group of the combined instance behaves exactly as the group of the instance `(G)`.**</span>
+<span id="L555"><a href="#L555"> 555</a> At every round, every agent of the group is on the same node and has the same local</span>
+<span id="L556"><a href="#L556"> 556</a> information in the combined instance `(I)` as in the instance `(G)` of `n-1` agents at node `0`.</span>
+<span id="L557"><a href="#L557"> 557</a> </span>
+<span id="L558"><a href="#L558"> 558</a> This is the sentence of the report that the failure of case (b) &quot;is *caused* by the lone</span>
+<span id="L559"><a href="#L559"> 559</a> agent: the `n-1` other agents behave exactly as they would if the lone agent were not there&quot;.</span>
+<span id="L560"><a href="#L560"> 560</a> It is the coupling lemma, together with the dummy lemma of the anonymous file (the isolated run</span>
+<span id="L561"><a href="#L561"> 561</a> of the group carries a terminated, invisible dummy agent, and is therefore the genuine</span>
+<span id="L562"><a href="#L562"> 562</a> instance). -/</span>
+<span id="L563"><a href="#L563"> 563</a> theorem group_as_in_G (A : BaseAlgo S) (m n : ℕ) (hn : n = m + 1) (t : ℕ) (u : ZMod n)</span>
+<span id="L564"><a href="#L564"> 564</a>     (hfar : rdist n u 0 ≥ 2 * t + 1)</span>
+<span id="L565"><a href="#L565"> 565</a>     (hdead : (loneLine A (fun _ =&gt; 0) (t + 1)).2.dead = true) :</span>
+<span id="L566"><a href="#L566"> 566</a>     ∀ (r : ℕ) (j : Fin m),</span>
+<span id="L567"><a href="#L567"> 567</a>       (run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (combCfg A n u) r (some j)).1</span>
+<span id="L568"><a href="#L568"> 568</a>         = (run A (groupCoins m) (groupInstance A m n) r j).1 ∧</span>
+<span id="L569"><a href="#L569"> 569</a>       (run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (combCfg A n u) r (some j)).2</span>
+<span id="L570"><a href="#L570"> 570</a>         = (run A (groupCoins m) (groupInstance A m n) r j).2 := by</span>
+<span id="L571"><a href="#L571"> 571</a>   intro r j</span>
+<span id="L572"><a href="#L572"> 572</a>   have hcouple := step3_coupling A m n hn t u hfar hdead r</span>
+<span id="L573"><a href="#L573"> 573</a>   have hd := groupCfg_eq_genuine A m n (groupCoins m) (fun _ =&gt; 0) (groupCoins m)</span>
+<span id="L574"><a href="#L574"> 574</a>     (fun _ _ =&gt; rfl) r j</span>
+<span id="L575"><a href="#L575"> 575</a>   exact ⟨(hcouple.1 j).1.trans hd.1, (hcouple.1 j).2.trans hd.2⟩</span>
+<span id="L576"><a href="#L576"> 576</a> </span>
+<span id="L577"><a href="#L577"> 577</a> /-! ## Step 4: the conclusion -/</span>
+<span id="L578"><a href="#L578"> 578</a> </span>
+<span id="L579"><a href="#L579"> 579</a> /-- **Step 4 of the report (Lemma 3: a terminated agent wastes a node).**  The combined</span>
+<span id="L580"><a href="#L580"> 580</a> instance fails: the lone agent has terminated *invisibly* on the node `zstar`, which the group</span>
+<span id="L581"><a href="#L581"> 581</a> also occupies, so the final configuration is not dispersed.</span>
+<span id="L582"><a href="#L582"> 582</a> </span>
+<span id="L583"><a href="#L583"> 583</a> The two ingredients are the coupling lemma (the group ends on `zstar` in the combined instance</span>
+<span id="L584"><a href="#L584"> 584</a> as it does in the instance without the lone agent) and the fact that a terminated agent stays</span>
+<span id="L585"><a href="#L585"> 585</a> on its node for ever and is invisible, so it cannot be told apart from an empty node. -/</span>
+<span id="L586"><a href="#L586"> 586</a> theorem step4_combined_fails (A : BaseAlgo S) (m n : ℕ) (hn : n = m + 1) (t : ℕ) (ū : ℤ)</span>
+<span id="L587"><a href="#L587"> 587</a>     (u : ZMod n) (zstar : ZMod n) (T2 : ℕ)</span>
+<span id="L588"><a href="#L588"> 588</a>     (hū : u = (ū : ZMod n)) (h1 : 2 * t + 1 ≤ ū) (h2 : ū + (2 * t + 1) ≤ n)</span>
+<span id="L589"><a href="#L589"> 589</a>     (hdead : (loneLine A (fun _ =&gt; 0) (t + 1)).2.dead = true)</span>
+<span id="L590"><a href="#L590"> 590</a>     (hGdead : ∀ j : Fin m,</span>
+<span id="L591"><a href="#L591"> 591</a>       (run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (groupCfg A n) T2 (some j)).2.dead = true)</span>
+<span id="L592"><a href="#L592"> 592</a>     (hzstar : ∃ j : Fin m,</span>
+<span id="L593"><a href="#L593"> 593</a>       (run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (groupCfg A n) T2 (some j)).1 = zstar)</span>
+<span id="L594"><a href="#L594"> 594</a>     (hzc : (run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (combCfg A n u) (t + 1) none).1 = zstar) :</span>
+<span id="L595"><a href="#L595"> 595</a>     ¬ Succeeds A (combInstance A m n u) (combCoins m) := by</span>
+<span id="L596"><a href="#L596"> 596</a>   have h := combined_run_fails A m n hn (groupCoins m) (fun _ =&gt; 0) u ū t hū h1 h2 hdead</span>
+<span id="L597"><a href="#L597"> 597</a>     zstar T2 hGdead hzstar hzc</span>
+<span id="L598"><a href="#L598"> 598</a>   intro hs</span>
+<span id="L599"><a href="#L599"> 599</a>   have hcfg : combInstance A m n u = combCfg (m := m) A n u := by</span>
+<span id="L600"><a href="#L600"> 600</a>     funext i</span>
+<span id="L601"><a href="#L601"> 601</a>     cases i with</span>
+<span id="L602"><a href="#L602"> 602</a>     | none =&gt; rfl</span>
+<span id="L603"><a href="#L603"> 603</a>     | some j =&gt; rfl</span>
+<span id="L604"><a href="#L604"> 604</a>   have hcoins : combCoins m = instCoins (groupCoins m) (fun _ =&gt; 0) := combCoins_eq_instCoins m</span>
+<span id="L605"><a href="#L605"> 605</a>   rw [hcfg, hcoins] at hs</span>
+<span id="L606"><a href="#L606"> 606</a>   exact h hs</span>
+<span id="L607"><a href="#L607"> 607</a> </span>
+<span id="L608"><a href="#L608"> 608</a> /-! ## Theorem A: the algorithm fails on a ring with `k = n` agents -/</span>
+<span id="L609"><a href="#L609"> 609</a> </span>
+<span id="L610"><a href="#L610"> 610</a> /-- **Theorem A of the report.**  If the algorithm solves the base variant with explicit</span>
+<span id="L611"><a href="#L611"> 611</a> termination on every instance, then it fails on an instance of shape (b) of the report: a ring</span>
+<span id="L612"><a href="#L612"> 612</a> `C_n` with `k = n` agents, `n-1` of them starting together at node `0`, and one starting</span>
+<span id="L613"><a href="#L613"> 613</a> alone, far away, at the node `u`.</span>
+<span id="L614"><a href="#L614"> 614</a> </span>
+<span id="L615"><a href="#L615"> 615</a> The instance built here has `n = 6(t+1)+5` nodes, where `t + 1` is the round in which the lone</span>
+<span id="L616"><a href="#L616"> 616</a> agent of the `k = 1` instance stops. -/</span>
+<span id="L617"><a href="#L617"> 617</a> theorem failing_instance (A : BaseAlgo S) (hsucc : SolvesBase A) :</span>
+<span id="L618"><a href="#L618"> 618</a>     ∃ (t m n : ℕ) (u : ZMod n), m = 6 * (t + 1) + 4 ∧ n = m + 1 ∧ 3 ≤ n ∧</span>
+<span id="L619"><a href="#L619"> 619</a>       ¬ Succeeds A (combInstance A m n u) (combCoins m) := by</span>
+<span id="L620"><a href="#L620"> 620</a>   -- Step 1: the lone agent of the `k = 1` instance terminates.</span>
+<span id="L621"><a href="#L621"> 621</a>   obtain ⟨t, hdead0, halive⟩ := step1_lone_terminates_at A hsucc</span>
+<span id="L622"><a href="#L622"> 622</a>   -- Step 2: the group of `n - 1` agents at node `0` disperses, and one of its agents ends</span>
+<span id="L623"><a href="#L623"> 623</a>   -- far from node `0`.</span>
+<span id="L624"><a href="#L624"> 624</a>   set m := 6 * (t + 1) + 4 with hm</span>
+<span id="L625"><a href="#L625"> 625</a>   set n := m + 1 with hn</span>
+<span id="L626"><a href="#L626"> 626</a>   have hG : Succeeds A (groupInstance A m n) (groupCoins m) :=</span>
+<span id="L627"><a href="#L627"> 627</a>     step2_group_succeeds A m n hsucc (by omega) (by omega) (by omega)</span>
+<span id="L628"><a href="#L628"> 628</a>   obtain ⟨T2, zstar, j, hzfar, hjgen, hGdeadgen⟩ :=</span>
+<span id="L629"><a href="#L629"> 629</a>     step2_pigeonhole A m n (by omega) t (by omega) hG</span>
+<span id="L630"><a href="#L630"> 630</a>   -- Step 3: the placement of the lone agent, and the coupling.</span>
+<span id="L631"><a href="#L631"> 631</a>   obtain ⟨ū, u, hū, hfar1, hfar2, hufar, hadd⟩ := step3_placement A m n (by omega) t zstar hzfar</span>
+<span id="L632"><a href="#L632"> 632</a>   -- The group agent on `zstar` in the isolated run of the group (which carries a dummy</span>
+<span id="L633"><a href="#L633"> 633</a>   -- agent): the dummy lemma transfers the genuine run to it.</span>
+<span id="L634"><a href="#L634"> 634</a>   have hdummy := groupCfg_eq_genuine A m n (groupCoins m) (fun _ =&gt; 0) (groupCoins m)</span>
+<span id="L635"><a href="#L635"> 635</a>     (fun _ _ =&gt; rfl)</span>
+<span id="L636"><a href="#L636"> 636</a>   have hj&#x27; : (run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (groupCfg A n) T2 (some j)).1</span>
+<span id="L637"><a href="#L637"> 637</a>       = zstar := by</span>
+<span id="L638"><a href="#L638"> 638</a>     rw [(hdummy T2 j).1]</span>
+<span id="L639"><a href="#L639"> 639</a>     exact hjgen</span>
+<span id="L640"><a href="#L640"> 640</a>   have hGdead : ∀ j : Fin m,</span>
+<span id="L641"><a href="#L641"> 641</a>       (run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (groupCfg A n) T2 (some j)).2.dead = true := by</span>
+<span id="L642"><a href="#L642"> 642</a>     intro j&#x27;</span>
+<span id="L643"><a href="#L643"> 643</a>     have h := (hdummy T2 j&#x27;).2</span>
+<span id="L644"><a href="#L644"> 644</a>     rw [h]</span>
+<span id="L645"><a href="#L645"> 645</a>     exact hGdeadgen j&#x27;</span>
+<span id="L646"><a href="#L646"> 646</a>   -- The lone agent stops on `zstar` in the combined instance.</span>
+<span id="L647"><a href="#L647"> 647</a>   have hzc : (run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (combCfg A n u) (t + 1) none).1</span>
+<span id="L648"><a href="#L648"> 648</a>       = zstar := by</span>
+<span id="L649"><a href="#L649"> 649</a>     have hcouple := step3_coupling A m n (by omega) t u hufar hdead0 (t + 1)</span>
+<span id="L650"><a href="#L650"> 650</a>     have hpos := (hcouple.2).1</span>
+<span id="L651"><a href="#L651"> 651</a>     rw [hpos, hadd]</span>
+<span id="L652"><a href="#L652"> 652</a>   -- Step 4: the combined instance fails.</span>
+<span id="L653"><a href="#L653"> 653</a>   refine ⟨t, m, n, u, by omega, by omega, by omega, ?_⟩</span>
+<span id="L654"><a href="#L654"> 654</a>   exact step4_combined_fails A m n (by omega) t ū u zstar T2 hū hfar1 hfar2 hdead0 hGdead</span>
+<span id="L655"><a href="#L655"> 655</a>     ⟨j, hj&#x27;⟩ hzc</span>
+<span id="L656"><a href="#L656"> 656</a> </span>
+<span id="L657"><a href="#L657"> 657</a> /-- **Corollary B.1 of the report.**  No uniform algorithm for the base variant solves</span>
+<span id="L658"><a href="#L658"> 658</a> dispersion with explicit termination on all legal instances.</span>
+<span id="L659"><a href="#L659"> 659</a> </span>
+<span id="L660"><a href="#L660"> 660</a> The hypothesis is `SolvesBase`: the algorithm succeeds on every ring `C_n` with `n ≥ 3`, from</span>
+<span id="L661"><a href="#L661"> 661</a> every initial configuration with `k` agents, `1 ≤ k ≤ n`, carrying pairwise distinct</span>
+<span id="L662"><a href="#L662"> 662</a> identifiers, the rule being uniform (it mentions neither `n`, nor `m`, nor `k`, nor `Delta`).</span>
+<span id="L663"><a href="#L663"> 663</a> The conclusion is that the algorithm fails on a ring with `k = n` agents, `n-1` of them</span>
+<span id="L664"><a href="#L664"> 664</a> starting together at node `0` and one starting alone, far away.</span>
+<span id="L665"><a href="#L665"> 665</a> </span>
+<span id="L666"><a href="#L666"> 666</a> This is the negative answer of the survey&#x27;s question &quot;Can all agents terminate explicitly in</span>
+<span id="L667"><a href="#L667"> 667</a> `O(k)` rounds without any knowledge of `k`, `m` or `Delta`?&quot;: it is negative already without</span>
+<span id="L668"><a href="#L668"> 668</a> any time bound. -/</span>
+<span id="L669"><a href="#L669"> 669</a> theorem no_base_terminating_dispersion (A : BaseAlgo S) : ¬ SolvesBase A := by</span>
+<span id="L670"><a href="#L670"> 670</a>   intro hsucc</span>
+<span id="L671"><a href="#L671"> 671</a>   obtain ⟨t, m, n, u, hm, hn, hn3, hfails⟩ := failing_instance A hsucc</span>
+<span id="L672"><a href="#L672"> 672</a>   have h : Succeeds A (combInstance A m n u) (combCoins m) := by</span>
+<span id="L673"><a href="#L673"> 673</a>     have h&#x27; := hsucc (Option (Fin m)) n (combIds m)</span>
+<span id="L674"><a href="#L674"> 674</a>       (fun i =&gt; match i with</span>
+<span id="L675"><a href="#L675"> 675</a>         | none =&gt; u</span>
+<span id="L676"><a href="#L676"> 676</a>         | some _ =&gt; 0)</span>
+<span id="L677"><a href="#L677"> 677</a>       (by omega) (by simp only [Fintype.card_option, Fintype.card_fin]; omega)</span>
+<span id="L678"><a href="#L678"> 678</a>       (by simp only [Fintype.card_option, Fintype.card_fin]; omega)</span>
+<span id="L679"><a href="#L679"> 679</a>       (combIds_injective m)</span>
+<span id="L680"><a href="#L680"> 680</a>     unfold BaseSucceeds at h&#x27;</span>
+<span id="L681"><a href="#L681"> 681</a>     rw [combInstance_eq, combCoins_eq]</span>
+<span id="L682"><a href="#L682"> 682</a>     exact h&#x27;</span>
+<span id="L683"><a href="#L683"> 683</a>   exact hfails h</span>
+<span id="L684"><a href="#L684"> 684</a> </span>
+<span id="L685"><a href="#L685"> 685</a> /-! ## The `O(k)` version -/</span>
+<span id="L686"><a href="#L686"> 686</a> </span>
+<span id="L687"><a href="#L687"> 687</a> /-- **The `O(k)` version of Theorem A (report, Remark 4.1.1).**  If the algorithm solves the base</span>
+<span id="L688"><a href="#L688"> 688</a> variant with explicit termination *in `C·k` rounds* on every instance, then it fails on an</span>
+<span id="L689"><a href="#L689"> 689</a> instance of shape (b) with at most `6C+5` nodes and exactly `k = n` agents.</span>
+<span id="L690"><a href="#L690"> 690</a> </span>
+<span id="L691"><a href="#L691"> 691</a> The reason is that the time bound is a promise on *all* instances (hypothesis (K2) of the</span>
+<span id="L692"><a href="#L692"> 692</a> report), in particular on the instance with a single agent: the lone agent must stop by round</span>
+<span id="L693"><a href="#L693"> 693</a> `C`, so the node it wastes is wasted within the first `C` rounds and the group only has to be</span>
+<span id="L694"><a href="#L694"> 694</a> `2C+2` away. -/</span>
+<span id="L695"><a href="#L695"> 695</a> theorem failing_instance_within (A : BaseAlgo S) (C : ℕ) (hsucc : SolvesBaseWithin A C) :</span>
+<span id="L696"><a href="#L696"> 696</a>     ∃ (t m n : ℕ) (u : ZMod n), m = 6 * (t + 1) + 4 ∧ n = m + 1 ∧ 3 ≤ n ∧</span>
+<span id="L697"><a href="#L697"> 697</a>       t + 1 ≤ C ∧ n ≤ 6 * C + 5 ∧</span>
+<span id="L698"><a href="#L698"> 698</a>       ¬ Succeeds A (combInstance A m n u) (combCoins m) := by</span>
+<span id="L699"><a href="#L699"> 699</a>   -- Step 1: the lone agent of the `k = 1` instance terminates, and it terminates by round `C`.</span>
+<span id="L700"><a href="#L700"> 700</a>   obtain ⟨T, hT⟩ := hsucc (Fin 1) 3 (loneIds) (fun _ =&gt; (0 : ZMod 3))</span>
+<span id="L701"><a href="#L701"> 701</a>     (by omega) (by simp) (by simp) (by decide)</span>
+<span id="L702"><a href="#L702"> 702</a>   have hTdead : (run A (baseCoins (loneIds)) (startCfg A (fun _ =&gt; (0 : ZMod 3))) T 0).2.dead = true :=</span>
+<span id="L703"><a href="#L703"> 703</a>     hT.2.1 0</span>
+<span id="L704"><a href="#L704"> 704</a>   have h0 : (run A (loneCoins (fun _ =&gt; 0)) (loneCfg A (0 : ZMod 3)) T 0).2.dead = true := by</span>
+<span id="L705"><a href="#L705"> 705</a>     exact hTdead</span>
+<span id="L706"><a href="#L706"> 706</a>   rw [lone_dead_of_run A 3 (0 : ZMod 3) T] at h0</span>
+<span id="L707"><a href="#L707"> 707</a>   have hdeadT : (loneLine A (fun _ =&gt; 0) T).2.dead = true := h0</span>
+<span id="L708"><a href="#L708"> 708</a>   have hT1 : 1 ≤ T := by</span>
+<span id="L709"><a href="#L709"> 709</a>     have halive : (loneLine A (fun _ =&gt; 0) 0).2.dead = false := rfl</span>
+<span id="L710"><a href="#L710"> 710</a>     by_contra hcon</span>
+<span id="L711"><a href="#L711"> 711</a>     have hT0 : T = 0 := by omega</span>
+<span id="L712"><a href="#L712"> 712</a>     subst hT0</span>
+<span id="L713"><a href="#L713"> 713</a>     have hnot : ¬ ((loneLine A (fun _ =&gt; 0) 0).2.dead = true) := by</span>
+<span id="L714"><a href="#L714"> 714</a>       intro hh</span>
+<span id="L715"><a href="#L715"> 715</a>       have hff : (loneLine A (fun _ =&gt; 0) 0).2.dead = false := halive</span>
+<span id="L716"><a href="#L716"> 716</a>       rw [hff] at hh</span>
+<span id="L717"><a href="#L717"> 717</a>       exact Bool.false_ne_true hh</span>
+<span id="L718"><a href="#L718"> 718</a>     exact hnot hdeadT</span>
+<span id="L719"><a href="#L719"> 719</a>   have hTbound : T ≤ C * Fintype.card (Fin 1) := hT.1</span>
+<span id="L720"><a href="#L720"> 720</a>   have hTbound&#x27; : T ≤ C := by simpa using hTbound</span>
+<span id="L721"><a href="#L721"> 721</a>   set t := T - 1 with ht</span>
+<span id="L722"><a href="#L722"> 722</a>   have hteq : (t + 1 : ℕ) = T := by omega</span>
+<span id="L723"><a href="#L723"> 723</a>   have hdead0 : (loneLine A (fun _ =&gt; 0) (t + 1)).2.dead = true := by</span>
+<span id="L724"><a href="#L724"> 724</a>     rw [hteq]</span>
+<span id="L725"><a href="#L725"> 725</a>     exact hdeadT</span>
+<span id="L726"><a href="#L726"> 726</a>   -- Step 2: the group of `n - 1` agents at node `0` disperses.</span>
+<span id="L727"><a href="#L727"> 727</a>   set m := 6 * (t + 1) + 4 with hm</span>
+<span id="L728"><a href="#L728"> 728</a>   set n := m + 1 with hn</span>
+<span id="L729"><a href="#L729"> 729</a>   have hG : Succeeds A (groupInstance A m n) (groupCoins m) := by</span>
+<span id="L730"><a href="#L730"> 730</a>     have h&#x27; := hsucc (Fin m) n (groupIds m) (fun _ =&gt; (0 : ZMod n))</span>
+<span id="L731"><a href="#L731"> 731</a>       (by omega) (by simp only [Fintype.card_fin]; omega)</span>
+<span id="L732"><a href="#L732"> 732</a>       (by simp only [Fintype.card_fin]; omega) (groupIds_injective m)</span>
+<span id="L733"><a href="#L733"> 733</a>     rw [groupInstance_eq, groupCoins_eq]</span>
+<span id="L734"><a href="#L734"> 734</a>     exact h&#x27;.succeeds</span>
+<span id="L735"><a href="#L735"> 735</a>   obtain ⟨T2, zstar, j, hzfar, hjgen, hGdeadgen⟩ :=</span>
+<span id="L736"><a href="#L736"> 736</a>     step2_pigeonhole A m n (by omega) t (by omega) hG</span>
+<span id="L737"><a href="#L737"> 737</a>   -- Step 3: the placement of the lone agent, and the coupling.</span>
+<span id="L738"><a href="#L738"> 738</a>   obtain ⟨ū, u, hū, hfar1, hfar2, hufar, hadd⟩ := step3_placement A m n (by omega) t zstar hzfar</span>
+<span id="L739"><a href="#L739"> 739</a>   have hdummy := groupCfg_eq_genuine A m n (groupCoins m) (fun _ =&gt; 0) (groupCoins m)</span>
+<span id="L740"><a href="#L740"> 740</a>     (fun _ _ =&gt; rfl)</span>
+<span id="L741"><a href="#L741"> 741</a>   have hj&#x27; : (run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (groupCfg A n) T2 (some j)).1</span>
+<span id="L742"><a href="#L742"> 742</a>       = zstar := by</span>
+<span id="L743"><a href="#L743"> 743</a>     rw [(hdummy T2 j).1]</span>
+<span id="L744"><a href="#L744"> 744</a>     exact hjgen</span>
+<span id="L745"><a href="#L745"> 745</a>   have hGdead : ∀ j : Fin m,</span>
+<span id="L746"><a href="#L746"> 746</a>       (run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (groupCfg A n) T2 (some j)).2.dead = true := by</span>
+<span id="L747"><a href="#L747"> 747</a>     intro j&#x27;</span>
+<span id="L748"><a href="#L748"> 748</a>     have h := (hdummy T2 j&#x27;).2</span>
+<span id="L749"><a href="#L749"> 749</a>     rw [h]</span>
+<span id="L750"><a href="#L750"> 750</a>     exact hGdeadgen j&#x27;</span>
+<span id="L751"><a href="#L751"> 751</a>   have hzc : (run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (combCfg A n u) (t + 1) none).1</span>
+<span id="L752"><a href="#L752"> 752</a>       = zstar := by</span>
+<span id="L753"><a href="#L753"> 753</a>     have hcouple := step3_coupling A m n (by omega) t u hufar hdead0 (t + 1)</span>
+<span id="L754"><a href="#L754"> 754</a>     have hpos := (hcouple.2).1</span>
+<span id="L755"><a href="#L755"> 755</a>     rw [hpos, hadd]</span>
+<span id="L756"><a href="#L756"> 756</a>   -- Step 4: the combined instance fails.</span>
+<span id="L757"><a href="#L757"> 757</a>   refine ⟨t, m, n, u, by omega, by omega, by omega, ?_, ?_, ?_⟩</span>
+<span id="L758"><a href="#L758"> 758</a>   · have hTb : t + 1 ≤ C := by omega</span>
+<span id="L759"><a href="#L759"> 759</a>     omega</span>
+<span id="L760"><a href="#L760"> 760</a>   · have hTb : t + 1 ≤ C := by omega</span>
+<span id="L761"><a href="#L761"> 761</a>     omega</span>
+<span id="L762"><a href="#L762"> 762</a>   · exact step4_combined_fails A m n (by omega) t ū u zstar T2 hū hfar1 hfar2 hdead0 hGdead</span>
+<span id="L763"><a href="#L763"> 763</a>       ⟨j, hj&#x27;⟩ hzc</span>
+<span id="L764"><a href="#L764"> 764</a> </span>
+<span id="L765"><a href="#L765"> 765</a> /-- **The main theorem: the survey&#x27;s question has a negative answer in the model `M_inv`.**</span>
+<span id="L766"><a href="#L766"> 766</a> No uniform algorithm for the base variant (unique identifiers, local communication, synchronous</span>
+<span id="L767"><a href="#L767"> 767</a> rounds) reaches a dispersed configuration *and* has every agent explicitly terminate, in `O(k)`</span>
+<span id="L768"><a href="#L768"> 768</a> rounds, with no agent knowing `k`, `m` or `Delta`.</span>
+<span id="L769"><a href="#L769"> 769</a> </span>
+<span id="L770"><a href="#L770"> 770</a> The hypothesis `SolvesBaseWithin A C` says: on every ring `C_n` with `n ≥ 3`, from every</span>
+<span id="L771"><a href="#L771"> 771</a> initial configuration with `k` agents, `1 ≤ k ≤ n`, carrying pairwise distinct identifiers,</span>
+<span id="L772"><a href="#L772"> 772</a> the algorithm reaches a dispersed configuration in which every agent has stopped, by round</span>
+<span id="L773"><a href="#L773"> 773</a> `C · k`; the rule is uniform, so no agent knows `n`, `m`, `k` or `Delta`; and a terminated</span>
+<span id="L774"><a href="#L774"> 774</a> agent is invisible and silent, so it cannot be told apart from an empty node (the model</span>
+<span id="L775"><a href="#L775"> 775</a> `M_inv`).</span>
+<span id="L776"><a href="#L776"> 776</a> </span>
+<span id="L777"><a href="#L777"> 777</a> The conclusion is that the algorithm fails on a legal instance: a ring with `k = n` agents,</span>
+<span id="L778"><a href="#L778"> 778</a> `n-1` of them starting together at node `0` and one starting alone, far away.  The lone agent</span>
+<span id="L779"><a href="#L779"> 779</a> must stop (it is alone, nobody can tell it that it may), and its early, invisible stop wastes</span>
+<span id="L780"><a href="#L780"> 780</a> the node that the group later occupies. -/</span>
+<span id="L781"><a href="#L781"> 781</a> theorem no_base_terminating_dispersion_within (A : BaseAlgo S) (C : ℕ) : ¬ SolvesBaseWithin A C := by</span>
+<span id="L782"><a href="#L782"> 782</a>   intro hsucc</span>
+<span id="L783"><a href="#L783"> 783</a>   obtain ⟨t, m, n, u, hm, hn, hn3, htC, hnC, hfails⟩ := failing_instance_within A C hsucc</span>
+<span id="L784"><a href="#L784"> 784</a>   have h : Succeeds A (combInstance A m n u) (combCoins m) := by</span>
+<span id="L785"><a href="#L785"> 785</a>     have h&#x27; := hsucc (Option (Fin m)) n (combIds m)</span>
+<span id="L786"><a href="#L786"> 786</a>       (fun i =&gt; match i with</span>
+<span id="L787"><a href="#L787"> 787</a>         | none =&gt; u</span>
+<span id="L788"><a href="#L788"> 788</a>         | some _ =&gt; 0)</span>
+<span id="L789"><a href="#L789"> 789</a>       (by omega) (by simp only [Fintype.card_option, Fintype.card_fin]; omega)</span>
+<span id="L790"><a href="#L790"> 790</a>       (by simp only [Fintype.card_option, Fintype.card_fin]; omega)</span>
+<span id="L791"><a href="#L791"> 791</a>       (combIds_injective m)</span>
+<span id="L792"><a href="#L792"> 792</a>     rw [combInstance_eq, combCoins_eq]</span>
+<span id="L793"><a href="#L793"> 793</a>     exact h&#x27;.succeeds</span>
+<span id="L794"><a href="#L794"> 794</a>   exact hfails h</span>
+<span id="L795"><a href="#L795"> 795</a> </span>
+<span id="L796"><a href="#L796"> 796</a> /-! ## Theorem B: the dichotomy; the obstruction is exactly the `k = 1` instance -/</span>
+<span id="L797"><a href="#L797"> 797</a> </span>
+<span id="L798"><a href="#L798"> 798</a> /-- **Theorem B of the report (the dichotomy).**  Exactly one of the following holds.</span>
+<span id="L799"><a href="#L799"> 799</a> </span>
+<span id="L800"><a href="#L800"> 800</a> * **(1)** The lone agent of the `k = 1` instance never terminates.  Then the algorithm already</span>
+<span id="L801"><a href="#L801"> 801</a>   fails on that instance, because success requires every agent to terminate and there is nobody</span>
+<span id="L802"><a href="#L802"> 802</a>   to tell the lone agent that it may stop (`step1_lone_never_terminates_fails`).</span>
+<span id="L803"><a href="#L803"> 803</a> * **(2)** The lone agent of the `k = 1` instance terminates, at some round `t`.  Then the</span>
+<span id="L804"><a href="#L804"> 804</a>   algorithm fails on an instance of shape (a) of the report (a rooted instance: the group of</span>
+<span id="L805"><a href="#L805"> 805</a>   `n-1` agents at node `0`) or on an instance of shape (b) (a ring with `k = n` agents, `n-1`</span>
+<span id="L806"><a href="#L806"> 806</a>   of them together at node `0` and one alone at distance `≥ 2t+1`).</span>
+<span id="L807"><a href="#L807"> 807</a> </span>
+<span id="L808"><a href="#L808"> 808</a> In particular the obstruction is **exactly** the `k = 1` instance: the lone agent must stop,</span>
+<span id="L809"><a href="#L809"> 809</a> and stopping it breaks another instance. -/</span>
+<span id="L810"><a href="#L810"> 810</a> theorem base_dichotomy (A : BaseAlgo S) :</span>
+<span id="L811"><a href="#L811"> 811</a>     (∀ T, (loneLine A (fun _ =&gt; 0) T).2.dead = false) ∨</span>
+<span id="L812"><a href="#L812"> 812</a>     (∃ (t : ℕ) (m n : ℕ) (u : ZMod n), n = m + 1 ∧</span>
+<span id="L813"><a href="#L813"> 813</a>       (loneLine A (fun _ =&gt; 0) (t + 1)).2.dead = true ∧</span>
+<span id="L814"><a href="#L814"> 814</a>       (¬ Succeeds A (groupInstance A m n) (groupCoins m) ∨</span>
+<span id="L815"><a href="#L815"> 815</a>         ¬ Succeeds A (combInstance A m n u) (combCoins m))) := by</span>
+<span id="L816"><a href="#L816"> 816</a>   by_cases hnever : ∃ T, (loneLine A (fun _ =&gt; 0) T).2.dead = true</span>
+<span id="L817"><a href="#L817"> 817</a>   · right</span>
+<span id="L818"><a href="#L818"> 818</a>     obtain ⟨T, hT⟩ := hnever</span>
+<span id="L819"><a href="#L819"> 819</a>     have hT1 : 1 ≤ T := by</span>
+<span id="L820"><a href="#L820"> 820</a>       have halive : (loneLine A (fun _ =&gt; 0) 0).2.dead = false := rfl</span>
+<span id="L821"><a href="#L821"> 821</a>       by_contra hcon</span>
+<span id="L822"><a href="#L822"> 822</a>       have hT0 : T = 0 := by omega</span>
+<span id="L823"><a href="#L823"> 823</a>       subst hT0</span>
+<span id="L824"><a href="#L824"> 824</a>       have hnot : ¬ ((loneLine A (fun _ =&gt; 0) 0).2.dead = true) := by</span>
+<span id="L825"><a href="#L825"> 825</a>         intro hh</span>
+<span id="L826"><a href="#L826"> 826</a>         have hff : (loneLine A (fun _ =&gt; 0) 0).2.dead = false := halive</span>
+<span id="L827"><a href="#L827"> 827</a>         rw [hff] at hh</span>
+<span id="L828"><a href="#L828"> 828</a>         exact Bool.false_ne_true hh</span>
+<span id="L829"><a href="#L829"> 829</a>       exact hnot hT</span>
+<span id="L830"><a href="#L830"> 830</a>     set t := T - 1 with ht</span>
+<span id="L831"><a href="#L831"> 831</a>     have hteq : (t + 1 : ℕ) = T := by omega</span>
+<span id="L832"><a href="#L832"> 832</a>     have hdead0 : (loneLine A (fun _ =&gt; 0) (t + 1)).2.dead = true := by</span>
+<span id="L833"><a href="#L833"> 833</a>       rw [hteq]</span>
+<span id="L834"><a href="#L834"> 834</a>       exact hT</span>
+<span id="L835"><a href="#L835"> 835</a>     set m := 6 * (t + 1) + 4 with hm</span>
+<span id="L836"><a href="#L836"> 836</a>     set n := m + 1 with hn</span>
+<span id="L837"><a href="#L837"> 837</a>     by_cases hG : Succeeds A (groupInstance A m n) (groupCoins m)</span>
+<span id="L838"><a href="#L838"> 838</a>     · obtain ⟨T2, zstar, j, hzfar, hjgen, hGdeadgen⟩ :=</span>
+<span id="L839"><a href="#L839"> 839</a>         step2_pigeonhole A m n (by omega) t (by omega) hG</span>
+<span id="L840"><a href="#L840"> 840</a>       obtain ⟨ū, u, hū, hfar1, hfar2, hufar, hadd⟩ :=</span>
+<span id="L841"><a href="#L841"> 841</a>         step3_placement A m n (by omega) t zstar hzfar</span>
+<span id="L842"><a href="#L842"> 842</a>       have hdummy := groupCfg_eq_genuine A m n (groupCoins m) (fun _ =&gt; 0) (groupCoins m)</span>
+<span id="L843"><a href="#L843"> 843</a>         (fun _ _ =&gt; rfl)</span>
+<span id="L844"><a href="#L844"> 844</a>       have hj&#x27; : (run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (groupCfg A n) T2 (some j)).1</span>
+<span id="L845"><a href="#L845"> 845</a>           = zstar := by</span>
+<span id="L846"><a href="#L846"> 846</a>         rw [(hdummy T2 j).1]</span>
+<span id="L847"><a href="#L847"> 847</a>         exact hjgen</span>
+<span id="L848"><a href="#L848"> 848</a>       have hGdead : ∀ j : Fin m,</span>
+<span id="L849"><a href="#L849"> 849</a>           (run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (groupCfg A n) T2 (some j)).2.dead = true := by</span>
+<span id="L850"><a href="#L850"> 850</a>         intro j&#x27;</span>
+<span id="L851"><a href="#L851"> 851</a>         have h := (hdummy T2 j&#x27;).2</span>
+<span id="L852"><a href="#L852"> 852</a>         rw [h]</span>
+<span id="L853"><a href="#L853"> 853</a>         exact hGdeadgen j&#x27;</span>
+<span id="L854"><a href="#L854"> 854</a>       have hzc : (run A (instCoins (groupCoins m) (fun _ =&gt; 0)) (combCfg A n u) (t + 1) none).1</span>
+<span id="L855"><a href="#L855"> 855</a>           = zstar := by</span>
+<span id="L856"><a href="#L856"> 856</a>         have hcouple := step3_coupling A m n (by omega) t u hufar hdead0 (t + 1)</span>
+<span id="L857"><a href="#L857"> 857</a>         have hpos := (hcouple.2).1</span>
+<span id="L858"><a href="#L858"> 858</a>         rw [hpos, hadd]</span>
+<span id="L859"><a href="#L859"> 859</a>       refine ⟨t, m, n, u, by omega, hdead0, Or.inr ?_⟩</span>
+<span id="L860"><a href="#L860"> 860</a>       exact step4_combined_fails A m n (by omega) t ū u zstar T2 hū hfar1 hfar2 hdead0 hGdead</span>
+<span id="L861"><a href="#L861"> 861</a>         ⟨j, hj&#x27;⟩ hzc</span>
+<span id="L862"><a href="#L862"> 862</a>     · exact ⟨t, m, n, 0, by omega, hdead0, Or.inl hG⟩</span>
+<span id="L863"><a href="#L863"> 863</a>   · left</span>
+<span id="L864"><a href="#L864"> 864</a>     intro T</span>
+<span id="L865"><a href="#L865"> 865</a>     have hne : (loneLine A (fun _ =&gt; 0) T).2.dead ≠ true := by</span>
+<span id="L866"><a href="#L866"> 866</a>       intro hh</span>
+<span id="L867"><a href="#L867"> 867</a>       exact hnever ⟨T, hh⟩</span>
+<span id="L868"><a href="#L868"> 868</a>     exact Bool.eq_false_of_not_eq_true hne</span>
+<span id="L869"><a href="#L869"> 869</a> </span>
+<span id="L870"><a href="#L870"> 870</a> /-! ## Correspondence with the human proof</span>
+<span id="L871"><a href="#L871"> 871</a> </span>
+<span id="L872"><a href="#L872"> 872</a> | human proof (report `proof/dispersion-terminating.md`) | Lean declaration | status |</span>
+<span id="L873"><a href="#L873"> 873</a> |---|---|---|</span>
+<span id="L874"><a href="#L874"> 874</a> | §1.1–§1.4: the model of the base variant | `BaseAlgo`, `baseCoins`, `startCfg`, `groupInstance`, `combInstance`, `groupCoins`, `combCoins` | proved |</span>
+<span id="L875"><a href="#L875"> 875</a> | §1.1 (K1): the rule does not depend on `n`, `m`, `k`, `Delta` | the type of `BaseAlgo` | proved |</span>
+<span id="L876"><a href="#L876"> 876</a> | §1.4: the goal, and the `O(k)` bound (K2) | `Succeeds`, `SucceedsWithin`, `SolvesBase`, `SolvesBaseWithin` | proved |</span>
+<span id="L877"><a href="#L877"> 877</a> | §3, Lemma 1: the lone agent&#x27;s run does not depend on `n` | `lone_dead_of_run`, `step1_lone_terminates`, `step1_lone_terminates_at`, `step1_displacement` | proved |</span>
+<span id="L878"><a href="#L878"> 878</a> | §3, Lemma 4: a final position of the group far from `0` | `step2_pigeonhole` | proved |</span>
+<span id="L879"><a href="#L879"> 879</a> | §3, Lemma 2: the coupling lemma | `step3_coupling`, `group_as_in_G` | proved |</span>
+<span id="L880"><a href="#L880"> 880</a> | §4.1: the placement `u := z* - x` | `step3_placement` | proved |</span>
+<span id="L881"><a href="#L881"> 881</a> | §3, Lemma 3: a terminated agent wastes a node | `step4_combined_fails` | proved |</span>
+<span id="L882"><a href="#L882"> 882</a> | §4.1, Theorem A | `failing_instance` | proved |</span>
+<span id="L883"><a href="#L883"> 883</a> | §4.3, Theorem B (the dichotomy) | `base_dichotomy` | proved |</span>
+<span id="L884"><a href="#L884"> 884</a> | §4.3, Corollary B.1 | `no_base_terminating_dispersion` | proved |</span>
+<span id="L885"><a href="#L885"> 885</a> | §4.1, Remark 4.1.1 (the `O(k)` bound) | `failing_instance_within`, `no_base_terminating_dispersion_within` | proved |</span>
+<span id="L886"><a href="#L886"> 886</a> | §4.2, Theorem A&#x27; (the quantitative bound) | — | not formalised (measure theory) |</span>
+<span id="L887"><a href="#L887"> 887</a> | §4.4, Theorem C (knowing `k` is enough) | — | not formalised (a positive statement) |</span>
+<span id="L888"><a href="#L888"> 888</a> | §4.5 (the model `M_det`) | — | not formalised (the negative answer does not transfer) |</span>
+<span id="L889"><a href="#L889"> 889</a> -/</span>
+<span id="L890"><a href="#L890"> 890</a> </span>
+<span id="L891"><a href="#L891"> 891</a> end MobilityMatters.Theorems.DispersionTerminating</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

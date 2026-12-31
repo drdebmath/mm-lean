@@ -1,0 +1,17 @@
+EC, random SSYNC with delta-moves: True
+EC 1-NestA: m: interval [0,1], moves 1 -> 2 at unit speed
+EC 1-NestA: f: interval [9/10, 19/20], looks at t=9/10, sees rho=19/21, destination 19/5; moves during (37/40, 19/20)
+EC 1-NestA: 1-NestA: f's interval nested in m's, one activation of f inside m's interval; e not activated.  m and f move simultaneously -> (P2) violated.
+MLCv k=1 c=6: 150 random k-ASYNC runs, no crossing; largest final distance 2.22e-16
+MLCv k=2 c=8: 150 random k-ASYNC runs, no crossing; largest final distance 4.44e-16
+MLCv k=3 c=10: 150 random k-ASYNC runs, no crossing; largest final distance 4.44e-16
+MLCv k=5 c=14: 150 random k-ASYNC runs, no crossing; largest final distance 6.66e-16
+MLCv c=2, 1-ASYNC schedule: final signed distance -0.25 (< 0: crossed)
+TF: B=(11,1.00) alpha= 33.69 deg convex=True CD-longest=True
+TF: B=(11,1.50) alpha= 38.66 deg convex=True CD-longest=True
+TF: B=(11,2.00) alpha= 45.00 deg convex=True CD-longest=True
+TF: B=(11,2.50) alpha= 53.13 deg convex=True CD-longest=True
+TF: B=(11,3.00) alpha= 63.43 deg convex=True CD-longest=True
+TF: B=(11,3.50) alpha= 75.96 deg convex=True CD-longest=True
+TF: B=(11,4.00) alpha= 90.00 deg convex=True CD-longest=True
+TF: B=(11,4.00) alpha= 90.00 deg convex=True CD-longest=True

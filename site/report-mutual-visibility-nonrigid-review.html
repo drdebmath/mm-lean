@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referee report: proof/mutual-visibility-nonrigid.md · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="report-mutual-visibility-nonrigid.html">Mutual visibility with two colours under non-rigid SSYNC: the algorithm <i>Shrink</i> collides; two colours suffice by another algorithm</a><span aria-hidden="true">›</span><span>Referee report</span></nav>
+<header class="rep-head">
+<h1>Referee report: <code>proof/mutual-visibility-nonrigid.md</code></h1>
+<p class="ref-callout"><span class="ref-k">Referee report on</span><a href="report-mutual-visibility-nonrigid.html">Mutual visibility with two colours under non-rigid SSYNC: the algorithm <i>Shrink</i> collides; two colours suffice by another algorithm</a><span class="badge partial">Partly solved</span></p>
+<div class="row"><span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/mutual-visibility-nonrigid-review.md">source</a></span></div>
+<details class="contents" open><summary>Contents <span class="n">6 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#verdict-per-claim">Verdict per claim</a><a href="#d-the-conjecture-quotation">(d) The conjecture: quotation</a><a href="#b-claim-2-independent-check">(b) Claim 2: independent check</a><a href="#corrections-and-gaps">Corrections and gaps</a><a href="#what-i-could-not-check">What I could not check</a><a href="#bottom-line">Bottom line</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Referee scripts: <code>Lean/search/mutual-visibility-nonrigid/review/</code>. They are written from scratch in exact <code>Fraction</code> arithmetic and do not import <code>shrink_sim.py</code>. - <code>replay.py</code>: Shrink transcribed from the paper, and the replay of Section 4.1. - <code>aftermath.py</code>: what happens after the collision. - <code>rigid_tie.py</code>: a side finding about line 19.</p><p>The total CPU time was under 2 seconds.</p><p>Sources read in full: - Di Luna et al., Inf. Comput. 2017 (<code>papers/DiLuna2017Mutual.pdf</code>): Sections 1–3, 6.4, 6.5 and 7. - Bhagat–Mukhopadhyaya, arXiv 1708.02825v1 (<code>papers/Bhagat2019Persistent.pdf</code>): the whole paper. - The survey entry <code>data/problems/mutual-visibility.json</code>.</p><section id="verdict-per-claim"><header><h2>Verdict per claim</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>Claim</th><th>Verdict</th></tr></thead><tbody><tr><td>(1) Bhagat–Mukhopadhyaya settle the colour question (2 colours, non-rigid SSYNC, $\delta$ and $n$ unknown)</td><td><b>Accepted, with caveats.</b> The model matches and the reduction from bit to light is sound. Their proofs are sketchy, so "medium" is a fairer confidence than "medium–high". Corrections C1–C3.</td></tr><tr><td>(2) Shrink, unchanged, collides under non-rigid SSYNC (4-robot execution)</td><td><b>Confirmed</b> by an independent exact replay. Every move is what the algorithm prescribes, under the stated resolution of "any edge". The scope must be stated more carefully (C4, C5). It can be strengthened to an outright failure of Mutual Visibility (C6).</td></tr><tr><td>(3) The patch is safe (sketch); liveness is open</td><td><b>Sketch acceptable in outline, with one real gap</b> (C7, which comes from line 19 of the paper itself) and two smaller ones (C8, C9).</td></tr><tr><td>(d) The paper states the conjecture</td><td><b>Confirmed</b>, verbatim (quoted below).</td></tr></tbody></table></div></div></section><section id="d-the-conjecture-quotation"><header><h2>(d) The conjecture: quotation</h2></header><div class="prose"><p>Di Luna et al., Section 7 (p. 55 of the local copy):</p><blockquote><p>"We conjecture that Algorithm 1, which uses only 2 colors and has been designed and proven correct for Rigid SSynch robots, can be applied with no changes also to Non-Rigid SSynch robots (we could prove that 2 colors are sufficient in this model under the assumption that the robots know δ)."</p></blockquote><p>Section 6.4 also asserts that "the invariants discussed in Section 3.2.1 keep holding" under non-rigid moves. The counterexample shows that the invariant about line 22 does not.</p></div></section><section id="b-claim-2-independent-check"><header><h2>(b) Claim 2: independent check</h2></header><div class="prose"><h3>Transcription</h3><p>My transcription of Algorithm 1 (paper p. 12) agrees with Section 1 of the report on lines 4–22, including: - $u=a/2$ and $\gamma=1/2$ at lines 12–13; - the strict "&lt;" at line 16; - line 19: "else if α + β = γ and r.position is closer to b than u then u ← r.position"; - $v=\gamma b$ and the move to $(u+v)/2$; - line 22: "Move to the midpoint of any edge of H".</p><h3>Replay (<code>replay.py</code>)</h3><ul><li><b>Round 0.</b> All three vertices make the default move. The result is the same under both handedness choices. The new positions are $C_1=(13/4,9/4)$, $A_1=(23/4,9/4)$ and $B_1=(4,9/2)$. $Q$ is strictly interior, it is seen by all three vertices, and all three show <i>Vertex</i>.</li><li><b>Round 1, $Q$.</b> Line 22 applies: $|V|=4$, $Q$ is not a vertex, and the others all show <i>Vertex</i>. The three edge midpoints are at squared distances $13/160$, $193/160$ and $13/10$. The report's "≈1.21" is $193/160$. So $M=(29/8,27/8)$ is the nearest one.</li><li><b>Round 1, $C_1$.</b> With $a=A_1-C_1$ and $b=B_1-C_1$, the levels are $A_1:1$, $B_1:1$, and $Q_1:(\alpha,\beta)=(1/10,2/5)$, so level $1/2$. Line 19 fires and the destination is $(297/80,261/80)$.<ul><li>With the opposite handedness, $C$ goes to $(83/20,27/10)$, and $Q$ would have to head for $\mathrm{mid}(C_1A_1)$ instead. So the adversary needs the handedness stated in the report.</li></ul></li><li><b>Interruption.</b> Stopping $Q$ halfway, at a travelled distance of $\sqrt{13/640}\approx0.1425$, puts it at the same point. <code>COLLISION</code> is confirmed.</li></ul><h3>Line 19 under both readings</h3><p>"Closer to b" can be read literally (Euclidean distance to $b$) or as intended (closer to $v$ along the level-$\gamma$ line). Both readings give $u=Q_1$ here, because $Q_1$ lies between $a/2$ and $b/2$ on the level-$1/2$ segment, at parameter $4/5$. So the counterexample does not depend on how line 19 is read.</p><h3>Legality of the interruption</h3><p>Legality is fine. The paper requires only that an interrupted robot moves at least $\delta$, and that $\delta$ is fixed by the adversary (§2.1). The scaling argument for every $\delta$ is valid, because every rule used is similarity-invariant.</p><p>Activations are also legal. $Q$ idles in round 0, and fairness only requires infinitely many activations.</p><h3>"Collision in the paper's sense"</h3><p>The report's Section 1 quotes §2.2 as "collision avoidance … is a requirement". The full sentence is:</p><blockquote><p>"collision avoidance <b>of robots with the same color</b> is a requirement for any solution protocol"</p></blockquote><p>The colliding robots here have different colours (<i>Vertex</i> and <i>Off</i>). The title, the abstract and Theorems 1.1/1.2 do say "without collisions", so the refutation stands on the paper's own standard. But the ellipsis hides the qualifier (C5).</p><p><b>Strengthening (C6).</b> The point can be made moot. <code>aftermath.py</code> continues the execution: - Round 2 activates $Q$ alone. $Q$ is now at a hull vertex (it shares the point with $C$), so it sets <i>Vertex</i>. It then sees only <i>Vertex</i> lights, itself included, and <b>terminates</b>. - Round 3 activates $C$, $A$ and $B$. Each of them sees only <i>Vertex</i> lights and <b>terminates</b>.</p><p>All four robots have terminated with two of them on one point. So Mutual Visibility, which requires $n$ distinct positions, <b>is not solved</b>. This holds under both semantics for a co-located robot, whether it is in the view or not. The paper's conjecture is therefore false even if collisions between differently coloured robots were tolerated.</p><h3>"Any edge": adversarial or frame-dependent?</h3><p>The paper's model is deterministic (§2.1: "executes a deterministic algorithm"). So "any edge" is the designer's choice, made as a function of the snapshot in the robot's local frame. The rigid proof (§3.2.1) is valid for every choice.</p><p>The counterexample therefore refutes the conjecture in the reading "Algorithm 1, with any resolution of line 22". It also refutes two concrete resolutions: - every frame-dependent resolution in which the adversary can make $C_1B_1$ the chosen edge; - the nearest-midpoint rule. This rule is worth stressing: it is the rule the same paper uses for Algorithm 2 (line 41, and p. 26: "it always chooses the closest of such midpoints").</p><p>It does <b>not</b> refute the reading "some resolution of 'any edge' works". The report's "patch" is itself such a resolution, so it is Algorithm 1 "with no changes" in that reading (C4).</p></div></section><section id="corrections-and-gaps"><header><h2>Corrections and gaps</h2></header><div class="prose"><p><b>C1 (claim 1; §0, §2.1, §2.2): name the memory model in the survey's terms.</b> - Bhagat–Mukhopadhyaya use the FSTATE model. The survey's terminology for this is an <i>internal light</i> (FSTA, <code>exploration-luminous.json</code> / <code>gathering.json</code>, after [Flocchini2016Constant]). - The precise statement is: a 1-bit FSTATE algorithm is a 2-colour <i>internal-light</i> algorithm. Its initial bit is 0 for every robot, which matches all lights <i>Off</i>. Hence it is also a 2-colour full-light algorithm. - The reduction is correct: in Di Luna's model a robot sees its own light. The answer is even slightly stronger than needed, because the other robots' lights are never read. - Also say that $Q$-type issues do not arise. Their algorithm never moves a robot that is not between two collinear robots.</p><p><b>C2 (claim 1; §2.1 table, §6): unresolved points in Bhagat–Mukhopadhyaya to disclose.</b> - <b>Randomness.</b> Type-1 moves "randomly choose" a line of collinearity and a direction (§III.D, Algorithm 1). In the survey's deterministic model this must be read as an arbitrary choice made by the adversary or the frame. The proof of Lemma 2 does not use probability, so the reading is plausible, but say so. - <b>Lemma 1, Case 1, is wrong as written.</b> It claims that the decrease of the distance $d^k_{ij}$ is at most $\tfrac{3}{34}d^k_{ij}$. Moving $r_i$ pivots the line $L_{ij}$, so $d^k_{ij}$ can change by about $\varepsilon|jk|/|ij|$. - It is repairable through the area: $\sigma_i\le d^i_{jk}/34$, so each robot changes the area by at most $1/34$ of it. The quadratic term is at most $4/1156$ of the area. - <b>Lemma 1, Case 2</b> (triples that are not mutually visible) argues through a "contained triangle". Containment is not preserved once the contained triangle's vertices move. - <b>Lemma 2</b> (liveness, cycles of lines of collinearity) is informal.</p><p>So the result is published but thinly proved. Lower the confidence from "medium–high" to "medium", and keep "not refereed". The report already says it is not refereed. The FAW 2019 version may contain fuller proofs, but I could not access it, and I could not confirm the LNCS volume number (11458) independently.</p><p><b>C3 (claim 1; §6): termination matches the model.</b> Their termination is local (§III.E: "A robot terminates … when it finds itself as a terminal robot"). Di Luna's definition (§2.1–2.2) allows this: - a terminated robot stays still forever; - the protocol must reach a configuration with distinct positions and no three collinear, and then terminate.</p><p>This is consistent with the report. Worth adding: if all robots are terminal, no three are collinear, because the middle robot of a collinear triple is non-terminal.</p><p><b>C4 (claim 2; §0 first bullet, §4.1, §4.2 heading): scope of the refutation.</b> - State that the refutation concerns Algorithm 1 under every admissible resolution of line 22, and in particular nearest-midpoint, the rule of the paper's own Algorithm 2. - Call §4.2 a <i>refinement</i> of line 22, not a change. If the refinement's liveness were proved, the conjecture would hold in the existential reading. - §0's sentence "This refutes, as literally stated, the conjecture" should read: "refutes the conjecture for Algorithm 1 as written, where 'any edge' is resolved by the robot's local view (adversarial frame) or by the nearest midpoint".</p><p><b>C5 (§1, "Collisions are forbidden"; §4.1 Remarks): restore the qualifier.</b> Restore "of robots with the same color" in the quotation from §2.2, and say that the paper's theorems claim freedom from all collisions. Then add C6.</p><p><b>C6 (§4.1): add the failure of Mutual Visibility.</b> Extend the execution by two rounds, as in <code>aftermath.py</code>. All four robots terminate, and $C$ and $Q$ share a point. This turns "a collision" into "Algorithm 1 does not solve Mutual Visibility", independently of which collisions count.</p><p><b>C7 (§1 line 19; §4.3 items 2, 3 and 4, first case): line 19 read literally is unsafe even in rigid SSYNC. The patch's safety sketch silently needs the intended reading.</b> - <code>rigid_tie.py</code> builds the counterexample: $p=(0,0)$, $a=(10,0)$, $b=(4,4)$, with two internal robots at level $1/4$: - $u_1$ at the foot of the perpendicular from $b$, so $u_1$ is Euclidean-closest to $b$; - $w=(u_1+v)/2$. - Activate only $p$, with a rigid move. Under the literal rule, $u=u_1$ and $p$ lands <b>on $w$</b>. This is a collision in the rigid model, and Theorem 3.1 fails as literally written. - The cause: the triangle $pab$ is obtuse at $b$, so Euclidean distance to $b$ is not monotone along the level-$\gamma$ line. - Under the intended reading (closest to $v=\gamma b$ along that line, as in Fig. 1(a)), there is no collision. - Consequences for the report: - Section 1 transcribes line 19 literally. Add a footnote that the intended reading is "closest to $v$", and that the literal one is a typo-level flaw of the paper. - §4.3 item 4, first case, argues "$d_c\neq Q$ because $v\neq Q$". That suffices only when $u=Q$. When $u\neq Q$, one needs that no level-$\gamma$ robot lies strictly between $u$ and $v$. This holds under the intended reading only. - Items 2 and 3 ("the rigid argument applies", "regions are disjoint as in the rigid case") inherit the same dependence. - The Section 4.1 counterexample is unaffected, as shown above.</p><p><b>C8 (§4.4): mid-execution configurations.</b> "A suffix is a rigid SSYNC execution … the rigid proof then gives termination" assumes that Theorem 3.1's proof applies from any configuration that satisfies the invariants, with lights that are not all <i>Off</i>. The rigid proof is stated from a start with all lights <i>Off</i>. Say that it uses only the invariants of §3.2.1, or check that it does. Also, the potential calculation for default moves is correct; I re-derived the bound $\Delta\Phi\le-\sum\lambda_i|g_i|^2/4$ including the cross terms.</p><p><b>C9 (§4.3, minor).</b> State explicitly two facts the sketch uses: - line 22 fires only for the unique internal robot, which is visible to every vertex. This follows from "Vertex ⇒ strict vertex": any second internal robot, or any robot on an edge, would show <i>Off</i> and be visible. - in SSYNC only end-of-round positions matter (§2.1: "atomically and instantly"), so crossing paths are not collisions.</p><p>Both are true, and the level argument in item 4 is complete over its three cases. I checked every combination of $\mathrm{level}_c(Q)$ and $\mathrm{level}_c(m)$ against $\gamma_c\le1/2$.</p><p><b>C10 (§2.1 table, minor).</b> The search result for Springer DOI 10.1007/978-3-030-24922-9_24 appears to be Bhagat–Gan Chaudhuri–Mukhopadhyaya, SIROCCO 2019 (ASYNC, FSTATE). According to its summary, it assumes <b>knowledge of $n$</b>. So it does not bear on the $n$-unknown question, and the table can say so instead of "not read". This is not verified: the Springer page redirected to a login.</p><p><b>C11 (survey data, for the editor).</b> The variant <code>lights-ssync-nonrigid</code> lists no <code>movement: non-rigid</code> assumption, unlike its siblings, which list <code>movement: rigid</code>. Worth adding when the entry is updated.</p></div></section><section id="what-i-could-not-check"><header><h2>What I could not check</h2></header><div class="prose"><ul><li>The FAW 2019 text of Bhagat–Mukhopadhyaya. I read only arXiv v1.</li><li>Sharma–Busch–Mukhopadhyay, ALGOSENSORS 2015, beyond what the report says.</li><li>The simulations of §5 (<code>shrink_sim.py</code>, <code>hp_sweep.py</code>, <code>hiprec.py</code>). I did not re-run them. They bear only on the liveness evidence, which the report marks as open.</li></ul></div></section><section id="bottom-line"><header><h2>Bottom line</h2></header><div class="prose"><ul><li><b>Claim 2 holds:</b> an explicit, exactly verified execution. Accept it after C4–C6. With C6 it is a genuine failure of Mutual Visibility, not only a collision.</li><li><b>Claim 1 holds:</b> two colours suffice, through the 1-bit internal-light algorithm of Bhagat–Mukhopadhyaya. Their proofs are weak in places (C2), so give it medium confidence.</li><li><b>Claim 3, the patch's safety:</b> acceptable as a sketch once it adopts the intended line-19 rule (C7). Its liveness remains open, as the report says.</li></ul></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="report-mutual-visibility-nonrigid.html">← the report</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/mutual-visibility-nonrigid-review.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

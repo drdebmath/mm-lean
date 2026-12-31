@@ -1,0 +1,145 @@
+# The split of the plane engine by assumption — report (13 Nov 2026)
+
+> **Stage C done (13 Nov 2026, later; uncommitted):** the event branch over the parts
+> (`Plane/EventCore.lean`, `Parts.events`), `composeT` (`Plane/Uniform.lean`), and the generator:
+> 59 of 63 models (+ the 4 `_program_lights` and the budget family) composed from their own
+> assumption files, each `= assembleT … := rfl`.  Details, measurements and checks:
+> `ownscratch/assumption-split-plane/report-C.md`.  Sections 1–8 below are the report of stages A–B.
+
+Inventory (written before any change): `inventory.md`.  **Nothing committed.**  Cumulative patch:
+`stage-B.patch` (tracked changes but `scratch/READY.txt`, plus the 52 new files of `new-files.txt`).
+Stages done: **A** (inventory) and **B** (core, assumption files, assembler, generic checks).
+Stage C (generator, proof files) **not started**; nothing generated changed.
+
+## 1. Inventory findings (details: `inventory.md`)
+* Engine `Assemble/Plane.lean` (4182 lines) + generic event model `PlaneEventModel.lean`; 5 families,
+  **63 variants**, all `assembleT axes_<v> goal_<v>` (4 gathering variants through
+  `PlaneArbitraryLights.assembleT`, a side engine on top of `assembleT`).  `RingDeploymentTeam` is not on
+  this engine.  Reverse closure 258 files; 117 proof files of the five families, all with the engine.
+* 11 survey axes, all of the model class (31 values; the site's
+  `mobile-robots-in-the-plane--<axis>--<value>` pages); the family part is the goal record.  Routing
+  fields chosen by the generator: `unit`, `atomicAsync`, `keepLight`, `terminate`, `crashAllButOne`,
+  `connectedGatheringStart`, `faultBudget`, `recorded`.  Identifiers are not assembled (read nowhere).
+* **The plane-specific obstacle:** the program type `PlaneProgram axes k` is indexed by the whole axes
+  record, and the system (hence the run type) reads opacity × body × visibility × multiplicity ×
+  memory × movement jointly.  These are *type-level* readings; the per-value split can only be of the
+  propositions and measures.
+* **Half the variants (31/63) are ASYNC with event runs**, whose semantics (`PlaneEventSolves/Meets/
+  TimeBound`) reads frames, faults, goal, movement paths and two routing fields jointly.
+* Proof side: 104 of 125 files use `unfold`/`change`/`show`; 50 name `assemble(T)`; 18 generic in
+  `axes`.  Definitional equality is mandatory, as in the search split.
+
+## 2. Design decision
+Search method (definitional equality, old order and nesting, interactions as arguments, guards as
+guards) plus: **the type layer is the core**, still indexed by the axes record; every proposition and
+measure of the model is a reading of a part; the event branch is an **argument** in this stage.
+
+## 3. What was done (Stage B)
+* **Core** `Assemble/Plane/Core.lean` (1 509 lines + epochs): 118 declarations moved verbatim (full
+  names kept; `move.py`): value types, ids, levels, `PlaneUnit`, `PlaneAxes`, family/goal records and
+  constructors, `Team`/`TeamOk`, `axisDefault`…`axesToAssumptions`, `PlaneInstance`/`PlaneWorld`,
+  `planeState`, `PlaneAlgo`/`PlaneProgram`, `PlaneBody.sight`, the sight/Look/system and its lemmas,
+  `PlaneAlgo.algorithm`, `PlaneRun`, `initialConf`, `PlaneAsync.*` and the round-robin events; the
+  type-level readings `PlaneMemory.access`, `PlaneMultiplicity.level`, `PlaneVisibility.visibility`,
+  `PlaneMovement.movement`; and (`move2.py`) the epochs `RoundEpoch`, `EpochsBetween` (+5 lemmas,
+  `exists_roundEpoch`, `exists_epochsBetween`).
+* **Goal predicates moved verbatim** into the goal files: `gatheringHolds`; `patternFormationHolds`;
+  the 11 mutual-visibility predicates/lemmas; the 4 scattering ones; `correctRobots` into the faults
+  axis file.  **Stayed in the engine** (old readings, used by the event layer and the proofs):
+  `PlaneBody.holds`, `PlaneScheduler.holds`, `PlaneFrames.group`, `PlaneFaults.holds/budget/runBudget`,
+  `PlaneRandomness.holds`, `PlaneIds.holds`, `PlaneOpacity.holds`, `WellFormed`, `holdsRun(From)`, time,
+  event layer, `assemble`, `assembleT`, sanity theorems, every `-- assembles:`/`-- atlas:` tag.
+  The engine (now 2 481 lines) imports the core, the faults axis file and four goal files.
+* **Assumption files** `Assemble/Plane/Assumptions/Model/<Axis>.lean` (11, the `Meaning` structure) and
+  `Model/<Axis>/<Value>.lean` (31, `meaning`); `Family/Goal.lean` and `Family/<Family>/Goal.lean` (5,
+  `meaning goal`).  Guards kept in old form, plain readings as lemmas: scheduler `eventGuard`
+  (`PlaneScheduler.<v> = .async`, `eventGuard_iff`), faults `isCrash` (`PlaneFaults.<v> = .crash`,
+  `isCrash_iff`).  Decidable `if`s on closed values are written plainly (`ifNone`, `colours`): they
+  reduce.  Interactions as arguments: the goal takes the faults meaning (`ifNone`, `correctly`,
+  `isCrash`, `crashBudget`) and the visibility meaning (connected start).  Table:
+  `scripts/plane_assumption_files.json` (generated by `write_assumptions.py`).
+* **Assembler** `Compose.lean`: `Parts`, `Parts.Fits` (the parts agree with the core's type-level
+  readings), `EventReadings`, `Readings`, `Admitted`, `TimeBound`, `leastBound`, `modelOf` (matches on no
+  value), `Parts.readings`, `compose`.
+* **Checks** `SplitCheck.lean` (root only): `<axis>Of_*` (every value's meaning = the old reading, by
+  `cases`/`rfl`, 19 theorems covering all 31 values), `partsOf_fits`, `oldReadings`, `oldEvents`,
+  **`assemble_eq_modelOf` (`rfl`)**, `Readings.ext'`, field equalities for every axes record and goal
+  (`wellFormed_eq` … `events_eq`, `cases` + `rfl`), `readings_eq`, **`assemble_eq_compose`** (every axes,
+  every goal).  Axioms: propext, Classical.choice, Quot.sound.
+
+## 4. Axis/value → file
+`Assemble/Plane/Assumptions/Model/`: `Body/{Point,Fat}`, `Scheduler/{Fsync,Ssync,Sequential,Async}`,
+`Memory/{Oblivious,Fsta,Fcom,Lights}`, `Frames/{None,Chirality,OneAxis,Compass}`,
+`Movement/{Rigid,NonRigid δ}`, `Multiplicity/{None,Weak,Strong}`, `Visibility/{Unlimited,Limited V}`,
+`Opacity/{Transparent,Opaque}`, `Faults/{None,Crash,Byzantine}`, `Algorithm/{Deterministic,Randomized}`,
+`Ids/{Anonymous,Homonymous ℓ,Unique}`; goals `Family/{Gathering,PatternFormation,MutualVisibility,
+UniformCircleFormation,Scattering}/Goal.lean`.
+
+## 5. Converted, decoupled, left
+Converted: **0 models** (Stage C not started); every one of the 63 is `compose` at its parts *as a
+theorem* (`assemble_eq_compose`, through `assembleT = (assemble …).teamFromInstance …`).
+Decoupled: none needed (`RingDeploymentTeam` was never on the engine).  Left: all 63 model files and
+all proof files unchanged.  **Edits to proof files: none.**
+
+## 6. Measurements (`measure.py` → `before.json`/`after.json`; CPU per file from the bench table)
+| set | before | after (Stage B) |
+|---|---|---|
+| model files with the old engine in their closure | 63 / 63 | 63 / 63 (Stage C not done) |
+| 63 model closures, median | 40 files / 18 891 lines / net 1.10 min | 48 files / 19 302 lines (+2 %) / net 1.10 |
+| 117 proof files with the old engine | 117 / 117 | 117 / 117 |
+| proof closures, median | 53 / 21 875 / net 1.39 | 61 / 22 286 (+2 %) / net 1.39 |
+
+Expected in Stage B: every model still reaches the assemblies through the old engine, which now
+imports the core, the faults axis file and four goal files (+8 raw files, +≈ 410 lines of headers and
+docs; the moved code is the same).  **Files rebuilt when one meaning changes:** scheduler `ssync`,
+faults `crash`, body `fat`, `Compose`: **4 files** each (the value file, `SplitCheck`, root,
+`Representatives`) — nothing reads them yet; axis file `Faults`: 270 (it holds `correctRobots`,
+imported by the engine); **core 309 files / 12.4 CPU-min**; old engine 258 → 259 / 12.4; event model
+260 → 261.  `coupling_report --variants` (statement change / model change / closure files·CPU,
+median): Gathering 14/32 · 13/100 · 181 → 189 / 10.5; MutualVisibility 11.5/13 · 6.5/8 · 84 → 92 / 3.0;
+PatternFormation 9/9 · 22/22 · 68 → 76 / 2.9; Scattering 9.5/10 · 7/7 · 72 → 80 / 2.8;
+UniformCircleFormation 9/10 · 6.5/7 · 73 → 81 / 2.8.  `check_closure --summary` (the assumption
+library counts as one file): Gathering median 54 → 55, MutualVisibility 47 → 48, PatternFormation
+51 → 52, Scattering 50.5 → 51, UniformCircleFormation 46 → 47; all 751 → 752 files (the +1 is a foreign
+untracked file), median 45.  **Allowlist 195 → 197 entries**: 40 raised by +1 and 2 added at 61
+(`Gathering/NakaiLineLive3`, `Gathering/OneColourLower`), cause written in each line (the plane
+assumption library enters the closure through `Assemble/Plane.lean`).  These rises disappear for the
+model files in Stage C and for each proof file once it no longer needs the old engine.
+
+## 7. What still imports the old engine
+Everything that did: 63 model files, the five family umbrellas, 125 proof-side files,
+`PlaneArbitraryLights`, `PlaneAsync`, `Plane/Sanity`, `Plane/FaultGoalSanity`; plus the new
+`SplitCheck.lean` (root only).  The new core, the 48 assumption files and `Compose.lean` do not.
+
+
+## 7b. Checks (after the last change, foreground)
+| check | result |
+|---|---|
+| `LEAN_NUM_THREADS=3 lake build MobilityMatters` | OK, 11 616 jobs (`build-B.log`) |
+| `audit_axioms` | **66 368** theorems, 0 non-standard (HEAD 66 262; **+106**: 104 in the new modules (`thm-new.txt`: 40 written — 31 in `SplitCheck`, 7 plain-reading lemmas of value files, 2 in `Compose` — and the automatic `mk.injEq`/`mk.inj`/`mk.sizeOf_spec` of the 16 new structures and equation lemmas), +2 equation lemmas realised elsewhere; the moved declarations count as before) |
+| `compare_claims --rev e87ac5cd` | 1876 IDENTICAL |
+| `compare_models` | exit 0: identical but the 107 converted earlier (no plane model changed) |
+| `check_reachable` | 2 problems, both **foreign untracked files**: `Survey/Dispersion/DirectedBFS.lean`, `Survey/ExplorationLuminous/DattaLower.lean` (not touched) |
+| `gen.py models --check` | every generated file is up to date |
+| `scripts/test_*.py` | bounds, sector, linked_source_drift, **ownership OK (no refresh needed)**; reachability fails only on the two foreign files |
+| `site/test_progress_snapshot.py` | OK |
+| headline | **477 of 1461** (progress page built into the scratchpad) |
+| `site/build_results.py` (output in the scratchpad) | every named declaration found (the page names `Admissible`, `PlaneFrames.holdsRun`, `assemble`, `assembleT_questionT_of_question`, all still in `Assemble/Plane.lean`); only "broken links" from the redirected folder; no site file written |
+| `check_closure.py` | exit 0, 752 files, 197 allow-listed |
+| sorry / native_decide / axiom in added text | none |
+
+
+## 8. Next (Stage C) and estimates
+1. **Event layer** (≈ 1 session): restate `PlaneEventSolves/Meets/TimeBound` over the parts (frames
+   group + unit, faults crash data, a goal's event reading `holdsEv(From)` per family file) so that
+   `EventReadings` comes from the parts; or, as a stop-gap, move it verbatim with the readings it uses
+   into a joint file under `Compose` (no closure gain for the 31 ASYNC variants).
+2. **`assembleT` over `compose`**: `composeT` (uniform programs, `planeUniformRun` over `modelOf`);
+   per variant `model_<v> = assembleT …` by `rfl` (to be checked: the uniform-run fallback uses the
+   idle program's admissibility proof, a term over `assemble`).
+3. **Generator** (`PLANE_SPLIT_FAMILIES`, `SplitCheckVariants`, `compare_models.py`) and the
+   **proof-file loop** (`need_import.py`, `fix_sites.py`): 117 proof files; expect ≈ 50 old-engine
+   imports and a few hundred axes-naming edits (the plane lemmas are stated over
+   `assemble axes goal` with implicit `axes` far more often than the search's); 1–2 sessions.
+4. **Restating the plane proofs over the parts**: 3–5 sessions (gathering alone has 90 proof files);
+   start with a small family (uniform circle formation: 3 proof files, or scattering: 2).

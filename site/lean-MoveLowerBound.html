@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every initially empty node costs a move · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-left:4px solid var(--accent);border-radius:8px;background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <a href="progress.html">Progress</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">About the formalisation</span><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<h1>Every initially empty node costs a move</h1><p class="lede">The Lean file <a href="lean-source-MoveLowerBound.html"><code>MoveLowerBound.lean</code></a>, with its module docstring and every documented theorem, definition and structure. The statements are the ones Lean checks; the links point to the report the file formalises and to the line of the source the declaration is on.</p><p class="muted"><a href="lean.html">All formalisations</a></p><div class="callout proved"><span class="callout-title">Main result</span><p><a href="#decl-exploration-requires-linear-moves"><code>exploration_requires_linear_moves</code></a> <span class="muted">· MoveLowerBound.lean, line 144</span></p><div class="prose"><p>In particular a team of at most half the nodes needs a linear number of moves. For the five-robot source upper bound this applies to every <code>n ≥ 10</code>.</p></div><pre class="lean"><code><span class="kw">theorem</span> exploration_requires_linear_moves [Fintype sys.Pos] {c : Run sys S}
+    (h : TeamExplores c) (hsmall : 2 * Fintype.card ι ≤ Fintype.card sys.Pos) :
+    ∃ T, Fintype.card sys.Pos ≤ 2 * totalMoves c T</code></pre><p class="muted"><a href="#decl-exploration-requires-linear-moves">Go to the entry</a> · <a href="lean-source-MoveLowerBound.html#L144">line 144</a></p></div><details class="why"><summary><span class="q" aria-hidden="true">?</span>How to read the Lean on this page</summary><div class="whybox"><div><b>Why is there a space between a function and its argument?</b><code>Run sys</code> means “Run applied to sys”, which school mathematics writes Run(sys). Lean writes applying a function with a <b>space</b> and no brackets, because it is used all the time. With several arguments, <code>Run sys S</code> means <code>(Run sys) S</code>: first Run is applied to sys, and the result is applied to the next argument. This is how a function of several inputs works in Lean. Here <code>Run</code> is applied to <code>sys</code>: types and statements can take inputs too, so <code>Run sys</code> is a single thing, read “Run of sys”. Brackets are only for grouping, and applying a function comes before every other operation: <code>Run sys = …</code> means <code>(Run sys) = …</code>.</div><div><b>What does the dot in <code>sys.Pos</code> mean?</b><code>sys.Pos</code> is <b>dot notation</b>: Lean looks at the type of <code>sys</code> and uses the definition called <code>Pos</code> that belongs to that type, with <code>sys</code> as its input. So it reads “Pos of sys”. It saves writing the full name.</div><div><b>What does the colon in <code>(c : Run sys S)</code> mean?</b>A colon means “has type”. <code>(c : Run sys S)</code> reads “c is of type Run sys S”. Every input and every expression in Lean has a type, and Lean checks that they fit together.</div><div><b>Why do some names contain dots, like <code>Fintype.card</code>?</b><code>Fintype.card</code> is a <b>full name</b>: the name <code>card</code> inside the group (namespace) <code>Fintype</code>. Libraries group related names this way, the way a file sits in a folder.</div><div><b>Why three kinds of brackets around the inputs?</b><code>( )</code> marks an input you give. <code>{ }</code> marks an input Lean works out by itself from the others (for example the type of the robots, once it knows the schedule). <code>[ ]</code> marks a requirement that Lean finds automatically, such as “the type is finite”.</div><div><b>What does <code>∃ t ≤ T, …</code> mean?</b>It reads “there is some t with t ≤ T such that …”. It is a shorthand for <code>∃ t, t ≤ T ∧ …</code>: the condition on the variable is written right after it.</div></div></details><div class="prose"><p>Lamani et al. 2010's linear move lower bound: each of the <code>n-k</code> initially empty nodes must be entered. The proof counts the actual <code>totalMoves</code> of the family's run, including simultaneous arrivals and towers, rather than the assembler's currently constant time field. No adjacency restriction is needed for the counting argument, so it applies to every execution in particular.</p><p>The result is a run-relative move bound, not a discharge of the generated cost obligation until that obligation's operational cost interface is repaired.</p></div><section id="decl-occupiedAt" class="decl"><header><h3><span class="badge">Definition</span> <code>occupiedAt</code> <span class="decl-meta muted">· <a href="lean-source-MoveLowerBound.html#L23">line 23</a></span></h3></header><div class="prose"><p>The occupied support at a round, with coincident robots counted once.</p></div><pre class="lean"><code><span class="kw">noncomputable</span> <span class="kw">def</span> occupiedAt (c : Run sys S) (t : ℕ) : Finset sys.Pos</code></pre></section><section id="decl-visitedUntil" class="decl"><header><h3><span class="badge">Definition</span> <code>visitedUntil</code> <span class="decl-meta muted">· <a href="lean-source-MoveLowerBound.html#L27">line 27</a></span></h3></header><div class="prose"><p>The set of nodes visited up to and including round <code>T</code>.</p></div><pre class="lean"><code><span class="kw">noncomputable</span> <span class="kw">def</span> visitedUntil (c : Run sys S) : ℕ → Finset sys.Pos</code></pre></section><section id="decl-movingRobots" class="decl"><header><h3><span class="badge">Definition</span> <code>movingRobots</code> <span class="decl-meta muted">· <a href="lean-source-MoveLowerBound.html#L32">line 32</a></span></h3></header><div class="prose"><p>Robots whose positions actually change in the indicated round.</p></div><pre class="lean"><code><span class="kw">noncomputable</span> <span class="kw">def</span> movingRobots (c : Run sys S) (t : ℕ) : Finset ι</code></pre></section><section id="decl-next-occupied-subset" class="decl"><header><h3><span class="badge proved">Theorem</span> <code>next_occupied_subset</code> <span class="decl-meta muted">· <a href="lean-source-MoveLowerBound.html#L64">line 64</a></span></h3></header><div class="prose"><p>A newly occupied node either was occupied before, or is the destination of a robot that actually moved. Simultaneous arrivals do not add extra credit.</p></div><pre class="lean"><code><span class="kw">theorem</span> next_occupied_subset (c : Run sys S) (t : ℕ) :
+    occupiedAt c (t + 1) ⊆ occupiedAt c t ∪
+      (movingRobots c t).image (nodeOf (c (t + 1)))</code></pre></section><section id="decl-visited-card-le-initial-add-moves" class="decl"><header><h3><span class="badge proved">Theorem</span> <code>visited_card_le_initial_add_moves</code> <span class="decl-meta muted">· <a href="lean-source-MoveLowerBound.html#L77">line 77</a></span></h3></header><div class="prose"><p>The exact accounting invariant for every prefix of the actual run.</p></div><pre class="lean"><code><span class="kw">theorem</span> visited_card_le_initial_add_moves (c : Run sys S) (T : ℕ) :
+    (visitedUntil c T).card ≤ (occupiedAt c 0).card + totalMoves c T</code></pre></section><section id="decl-initially-empty-le-moves" class="decl"><header><h3><span class="badge proved">Theorem</span> <code>initially_empty_le_moves</code> <span class="decl-meta muted">· <a href="lean-source-MoveLowerBound.html#L104">line 104</a></span></h3></header><div class="prose"><p>At a covering prefix, every initially empty node has cost a move. This counts initially occupied nodes exactly, so towers can only strengthen it.</p></div><pre class="lean"><code><span class="kw">theorem</span> initially_empty_le_moves [Fintype sys.Pos] (c : Run sys S) (T : ℕ)
+    (hcover : ∀ v : sys.Pos, ∃ t ≤ T, visitedIn (c t) v) :
+    Fintype.card sys.Pos - (occupiedAt c 0).card ≤ totalMoves c T</code></pre></section><section id="decl-nodes-sub-robots-le-moves" class="decl"><header><h3><span class="badge proved">Theorem</span> <code>nodes_sub_robots_le_moves</code> <span class="decl-meta muted">· <a href="lean-source-MoveLowerBound.html#L116">line 116</a></span></h3></header><div class="prose"><p>The source's <code>n-k</code> lower bound with the family's actual move measure.</p></div><pre class="lean"><code><span class="kw">theorem</span> nodes_sub_robots_le_moves [Fintype sys.Pos] (c : Run sys S) (T : ℕ)
+    (hcover : ∀ v : sys.Pos, ∃ t ≤ T, visitedIn (c t) v) :
+    Fintype.card sys.Pos - Fintype.card ι ≤ totalMoves c T</code></pre></section><section id="decl-covering-prefix-of-exploration" class="decl"><header><h3><span class="badge proved">Theorem</span> <code>covering_prefix_of_exploration</code> <span class="decl-meta muted">· <a href="lean-source-MoveLowerBound.html#L127">line 127</a></span></h3></header><div class="prose"><p>On a finite graph, collective exploration has a finite covering prefix. This is derived from the actual goal and finiteness, not supplied by an algorithm.</p></div><pre class="lean"><code><span class="kw">theorem</span> covering_prefix_of_exploration [Fintype sys.Pos] {c : Run sys S}
+    (h : TeamExplores c) : ∃ T, ∀ v : sys.Pos, ∃ t ≤ T, visitedIn (c t) v</code></pre></section><section id="decl-exploration-requires-nodes-sub-robots-moves" class="decl"><header><h3><span class="badge proved">Theorem</span> <code>exploration_requires_nodes_sub_robots_moves</code> <span class="decl-meta muted">· <a href="lean-source-MoveLowerBound.html#L136">line 136</a></span></h3></header><div class="prose"><p>Lamani et al.'s complete counting lower bound for every successful run, with the team's actual number of moves rather than a declared cost field.</p></div><pre class="lean"><code><span class="kw">theorem</span> exploration_requires_nodes_sub_robots_moves [Fintype sys.Pos]
+    {c : Run sys S} (h : TeamExplores c) :
+    ∃ T, Fintype.card sys.Pos - Fintype.card ι ≤ totalMoves c T</code></pre></section><section id="decl-exploration-requires-linear-moves" class="decl"><header><h3><span class="badge proved">Theorem</span> <code>exploration_requires_linear_moves</code> <span class="decl-meta muted">· <a href="lean-source-MoveLowerBound.html#L144">line 144</a></span></h3></header><div class="prose"><p>In particular a team of at most half the nodes needs a linear number of moves. For the five-robot source upper bound this applies to every <code>n ≥ 10</code>.</p></div><pre class="lean"><code><span class="kw">theorem</span> exploration_requires_linear_moves [Fintype sys.Pos] {c : Run sys S}
+    (h : TeamExplores c) (hsmall : 2 * Fintype.card ι ≤ Fintype.card sys.Pos) :
+    ∃ T, Fintype.card sys.Pos ≤ 2 * totalMoves c T</code></pre></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="reports.html">Reports</a></li><li><a href="index.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="index.html#problems">All problems</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Built 2026-10-26</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+</body>
+</html>

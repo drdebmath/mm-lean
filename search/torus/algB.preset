@@ -1,0 +1,14 @@
+# Algorithm B: 3 robots, 2 colours, visibility 1, no chirality (found by tsearch on 7x7, minimised to 9 rules).
+# Initial configuration: a line 1,2,2 (tsearch shape "0 0 1 0 1 2 0 2 2") along a side whose length is not divisible by 3.
+# Explores every C x R torus with 3 not dividing C or R (checked 4 <= C,R <= 40: algB_verify_4_40.txt).
+# Format: own E N W S move colour, in one frame; move 0=E 1=N 2=W 3=S, -1 = idle.
+# The engine extends each rule to all rotations/reflections of the view.
+1 0 0 0 2 3 1
+1 0 0 1 2 3 1
+1 0 1 0 2 -1 1
+1 0 0 0 1 -1 2
+2 0 0 0 0 -1 2
+2 0 0 0 1 1 2
+2 0 0 0 2 -1 1
+2 0 0 1 2 1 2
+2 0 1 0 2 0 2

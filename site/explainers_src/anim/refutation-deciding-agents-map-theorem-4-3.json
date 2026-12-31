@@ -1,0 +1,710 @@
+{
+ "title": "Two starts the agent cannot tell apart",
+ "claim": "Theorem 4.3 of Fraigniaud and Pelc (arXiv version): a lone agent that is given a map of the graph decides every decision problem, MAD1^map = Δ1.",
+ "basis": "The graph mapCheckG, the question of rootChordProblem (answers as in mapCheck_yes and mapCheck_no) and the two starts of mapCheck_simulation, from the article's section \"The example: an eight-cycle with chords\". The moves replay one example program, the walk by ports 2, 1, 1, chosen for this picture; the frames do not show the other programs, which mapCheck_simulation covers by induction on the rounds.",
+ "space": {
+  "nodes": [
+   {
+    "id": "a0",
+    "x": -0.4784,
+    "y": -1.1548
+   },
+   {
+    "id": "a1",
+    "x": 0.4784,
+    "y": -1.1548
+   },
+   {
+    "id": "a2",
+    "x": 1.1548,
+    "y": -0.4784
+   },
+   {
+    "id": "a3",
+    "x": 1.1548,
+    "y": 0.4784
+   },
+   {
+    "id": "a4",
+    "x": 0.4784,
+    "y": 1.1548
+   },
+   {
+    "id": "a5",
+    "x": -0.4784,
+    "y": 1.1548
+   },
+   {
+    "id": "a6",
+    "x": -1.1548,
+    "y": 0.4784
+   },
+   {
+    "id": "a7",
+    "x": -1.1548,
+    "y": -0.4784
+   },
+   {
+    "id": "b0",
+    "x": 3.2216,
+    "y": -1.1548
+   },
+   {
+    "id": "b1",
+    "x": 4.1784,
+    "y": -1.1548
+   },
+   {
+    "id": "b2",
+    "x": 4.8548,
+    "y": -0.4784
+   },
+   {
+    "id": "b3",
+    "x": 4.8548,
+    "y": 0.4784
+   },
+   {
+    "id": "b4",
+    "x": 4.1784,
+    "y": 1.1548
+   },
+   {
+    "id": "b5",
+    "x": 3.2216,
+    "y": 1.1548
+   },
+   {
+    "id": "b6",
+    "x": 2.5452,
+    "y": 0.4784
+   },
+   {
+    "id": "b7",
+    "x": 2.5452,
+    "y": -0.4784
+   }
+  ],
+  "edges": [
+   [
+    "a0",
+    "a1"
+   ],
+   [
+    "a1",
+    "a2"
+   ],
+   [
+    "a2",
+    "a3"
+   ],
+   [
+    "a3",
+    "a4"
+   ],
+   [
+    "a4",
+    "a5"
+   ],
+   [
+    "a5",
+    "a6"
+   ],
+   [
+    "a6",
+    "a7"
+   ],
+   [
+    "a7",
+    "a0"
+   ],
+   [
+    "a0",
+    "a2",
+    {
+     "dash": true
+    }
+   ],
+   [
+    "a1",
+    "a4",
+    {
+     "dash": true
+    }
+   ],
+   [
+    "a3",
+    "a6",
+    {
+     "dash": true
+    }
+   ],
+   [
+    "a5",
+    "a7",
+    {
+     "dash": true
+    }
+   ],
+   [
+    "b0",
+    "b1"
+   ],
+   [
+    "b1",
+    "b2"
+   ],
+   [
+    "b2",
+    "b3"
+   ],
+   [
+    "b3",
+    "b4"
+   ],
+   [
+    "b4",
+    "b5"
+   ],
+   [
+    "b5",
+    "b6"
+   ],
+   [
+    "b6",
+    "b7"
+   ],
+   [
+    "b7",
+    "b0"
+   ],
+   [
+    "b0",
+    "b2",
+    {
+     "dash": true
+    }
+   ],
+   [
+    "b1",
+    "b4",
+    {
+     "dash": true
+    }
+   ],
+   [
+    "b3",
+    "b6",
+    {
+     "dash": true
+    }
+   ],
+   [
+    "b5",
+    "b7",
+    {
+     "dash": true
+    }
+   ]
+  ],
+  "guides": [
+   {
+    "text": [
+     0.0,
+     -2.15,
+     "start: node 0"
+    ]
+   },
+   {
+    "text": [
+     3.7,
+     -2.15,
+     "start: node 1"
+    ]
+   },
+   {
+    "text": [
+     1.85,
+     3.05,
+     "the same graph in both pictures"
+    ]
+   },
+   {
+    "text": [
+     1.85,
+     3.33,
+     "ring edges: port 0 goes clockwise,"
+    ]
+   },
+   {
+    "text": [
+     1.85,
+     3.61,
+     "port 1 anticlockwise; dashed chords: port 2"
+    ]
+   },
+   {
+    "text": [
+     -0.6582,
+     -1.5291,
+     "0"
+    ]
+   },
+   {
+    "text": [
+     0.6582,
+     -1.5291,
+     "1"
+    ]
+   },
+   {
+    "text": [
+     1.5891,
+     -0.5982,
+     "2"
+    ]
+   },
+   {
+    "text": [
+     1.5891,
+     0.7182,
+     "3"
+    ]
+   },
+   {
+    "text": [
+     0.6582,
+     1.6491,
+     "4"
+    ]
+   },
+   {
+    "text": [
+     -0.6582,
+     1.6491,
+     "5"
+    ]
+   },
+   {
+    "text": [
+     -1.5891,
+     0.7182,
+     "6"
+    ]
+   },
+   {
+    "text": [
+     -1.5891,
+     -0.5982,
+     "7"
+    ]
+   },
+   {
+    "text": [
+     3.0418,
+     -1.5291,
+     "0"
+    ]
+   },
+   {
+    "text": [
+     4.3582,
+     -1.5291,
+     "1"
+    ]
+   },
+   {
+    "text": [
+     5.2891,
+     -0.5982,
+     "2"
+    ]
+   },
+   {
+    "text": [
+     5.2891,
+     0.7182,
+     "3"
+    ]
+   },
+   {
+    "text": [
+     4.3582,
+     1.6491,
+     "4"
+    ]
+   },
+   {
+    "text": [
+     3.0418,
+     1.6491,
+     "5"
+    ]
+   },
+   {
+    "text": [
+     2.1109,
+     0.7182,
+     "6"
+    ]
+   },
+   {
+    "text": [
+     2.1109,
+     -0.5982,
+     "7"
+    ]
+   }
+  ],
+  "bounds": [
+   -1.9,
+   -2.3,
+   5.6,
+   3.7
+  ]
+ },
+ "legend": [
+  {
+   "colour": "c1",
+   "label": "the agent (dashed ring: it has just moved)"
+  },
+  {
+   "mark": "good",
+   "label": "the two routes of the question meet: the answer is yes"
+  },
+  {
+   "mark": "bad",
+   "label": "they end at different nodes: the answer is no"
+  },
+  {
+   "mark": "used",
+   "label": "edge just used"
+  }
+ ],
+ "frames": [
+  {
+   "caption": "One agent, started at node 0 (left) or at node 1 (right) of the same graph; the thick ring marks its start. The numbers are for the reader only: the agent sees no node names, and its map does not show where it is.",
+   "robots": [
+    {
+     "id": "a",
+     "at": "a0",
+     "colour": "c1",
+     "state": "idle"
+    },
+    {
+     "id": "b",
+     "at": "b1",
+     "colour": "c1",
+     "state": "idle"
+    }
+   ],
+   "nodes": {
+    "a0": "target",
+    "b1": "target"
+   },
+   "edges": {}
+  },
+  {
+   "caption": "The question: does port 2 at the start lead to the node two port-0 steps ahead? From node 0 both ways reach node 2, so the answer is yes. From node 1 they reach nodes 3 and 4, so the answer is no.",
+   "robots": [
+    {
+     "id": "a",
+     "at": "a0",
+     "colour": "c1",
+     "state": "idle"
+    },
+    {
+     "id": "b",
+     "at": "b1",
+     "colour": "c1",
+     "state": "idle"
+    }
+   ],
+   "nodes": {
+    "a0": "target",
+    "b1": "target",
+    "a2": "good",
+    "b3": "bad",
+    "b4": "bad"
+   },
+   "edges": {
+    "a0-a1": "used",
+    "a1-a2": "used",
+    "a0-a2": "good",
+    "b1-b2": "used",
+    "b2-b3": "used",
+    "b1-b4": "bad"
+   }
+  },
+  {
+   "caption": "Before the first move both agents see the same thing: a node of degree 3 and no entry port. They hold the same map.",
+   "robots": [
+    {
+     "id": "a",
+     "at": "a0",
+     "colour": "c1",
+     "state": "idle"
+    },
+    {
+     "id": "b",
+     "at": "b1",
+     "colour": "c1",
+     "state": "idle"
+    }
+   ],
+   "nodes": {
+    "a0": "target",
+    "b1": "target"
+   },
+   "edges": {},
+   "guides": [
+    {
+     "text": [
+      0.0,
+      2.2,
+      "sees degree 3,"
+     ]
+    },
+    {
+     "text": [
+      0.0,
+      2.4800000000000004,
+      "no entry port"
+     ]
+    },
+    {
+     "text": [
+      3.7,
+      2.2,
+      "sees degree 3,"
+     ]
+    },
+    {
+     "text": [
+      3.7,
+      2.4800000000000004,
+      "no entry port"
+     ]
+    }
+   ]
+  },
+  {
+   "caption": "Round 1 of an example program: both agents leave by port 2, a chord. Left it goes from 0 to 2, right from 1 to 4. Both enter by port 2 and see degree 3.",
+   "robots": [
+    {
+     "id": "a",
+     "at": "a2",
+     "colour": "c1",
+     "state": "active"
+    },
+    {
+     "id": "b",
+     "at": "b4",
+     "colour": "c1",
+     "state": "active"
+    }
+   ],
+   "nodes": {
+    "a0": "target",
+    "b1": "target"
+   },
+   "edges": {
+    "a0-a2": "used",
+    "b1-b4": "used"
+   },
+   "guides": [
+    {
+     "text": [
+      0.0,
+      2.2,
+      "sees degree 3,"
+     ]
+    },
+    {
+     "text": [
+      0.0,
+      2.4800000000000004,
+      "entry port 2"
+     ]
+    },
+    {
+     "text": [
+      3.7,
+      2.2,
+      "sees degree 3,"
+     ]
+    },
+    {
+     "text": [
+      3.7,
+      2.4800000000000004,
+      "entry port 2"
+     ]
+    }
+   ]
+  },
+  {
+   "caption": "Round 2: both leave by port 1. Left the agent goes from 2 to 1, right from 4 to 3. Both enter by port 0 and see degree 3.",
+   "robots": [
+    {
+     "id": "a",
+     "at": "a1",
+     "colour": "c1",
+     "state": "active"
+    },
+    {
+     "id": "b",
+     "at": "b3",
+     "colour": "c1",
+     "state": "active"
+    }
+   ],
+   "nodes": {
+    "a0": "target",
+    "b1": "target"
+   },
+   "edges": {
+    "a1-a2": "used",
+    "b3-b4": "used"
+   },
+   "guides": [
+    {
+     "text": [
+      0.0,
+      2.2,
+      "sees degree 3,"
+     ]
+    },
+    {
+     "text": [
+      0.0,
+      2.4800000000000004,
+      "entry port 0"
+     ]
+    },
+    {
+     "text": [
+      3.7,
+      2.2,
+      "sees degree 3,"
+     ]
+    },
+    {
+     "text": [
+      3.7,
+      2.4800000000000004,
+      "entry port 0"
+     ]
+    }
+   ]
+  },
+  {
+   "caption": "Round 3: both leave by port 1 again. The left agent is back at its start, node 0; the right agent is at node 2, not at its start. Their observations are still the same: degree 3, entered by port 0.",
+   "robots": [
+    {
+     "id": "a",
+     "at": "a0",
+     "colour": "c1",
+     "state": "active"
+    },
+    {
+     "id": "b",
+     "at": "b2",
+     "colour": "c1",
+     "state": "active"
+    }
+   ],
+   "nodes": {
+    "a0": "target",
+    "b1": "target"
+   },
+   "edges": {
+    "a0-a1": "used",
+    "b2-b3": "used"
+   },
+   "guides": [
+    {
+     "text": [
+      0.0,
+      2.2,
+      "sees degree 3,"
+     ]
+    },
+    {
+     "text": [
+      0.0,
+      2.4800000000000004,
+      "entry port 0"
+     ]
+    },
+    {
+     "text": [
+      3.7,
+      2.2,
+      "sees degree 3,"
+     ]
+    },
+    {
+     "text": [
+      3.7,
+      2.4800000000000004,
+      "entry port 0"
+     ]
+    }
+   ]
+  },
+  {
+   "caption": "With the same map and the same observations in every round, the two agents are in the same state, so they announce the same decision, whatever the program. The start nodes are now coloured by the correct answer.",
+   "robots": [
+    {
+     "id": "a",
+     "at": "a0",
+     "colour": "c1",
+     "state": "idle"
+    },
+    {
+     "id": "b",
+     "at": "b2",
+     "colour": "c1",
+     "state": "idle"
+    }
+   ],
+   "nodes": {
+    "a0": "good",
+    "b1": "bad"
+   },
+   "edges": {},
+   "guides": [
+    {
+     "text": [
+      0.0,
+      2.2,
+      "sees degree 3,"
+     ]
+    },
+    {
+     "text": [
+      0.0,
+      2.4800000000000004,
+      "entry port 0"
+     ]
+    },
+    {
+     "text": [
+      3.7,
+      2.2,
+      "sees degree 3,"
+     ]
+    },
+    {
+     "text": [
+      3.7,
+      2.4800000000000004,
+      "entry port 0"
+     ]
+    }
+   ],
+   "fail": "The correct answer is yes at node 0 and no at node 1, so one of the two agents is wrong: a lone agent with a map does not decide this problem, and MAD1^map = Δ1 fails. The walk shown is one example; for every program the two runs agree in every round."
+  }
+ ]
+}

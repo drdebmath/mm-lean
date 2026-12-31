@@ -1,0 +1,234 @@
+{
+ "hash": "feaf3dbc4894faee95789e5694685277b7b82f1199ed4c8deec0e22b37ac7827",
+ "messages": [
+  {
+   "caption": "",
+   "data": "Assemble.Matter.Activation.holdsRun : Assemble.Matter.Activation →\n  Assemble.Matter.Scheduler →\n    {n : ℕ} →\n      {S : Type u_1} →\n        {alg : Common.Algorithm (Matter.amoebaSystem (Fin n)) S} →\n          Common.Execution (Matter.amoebaSystem (Fin n)) alg → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 16
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Assemble.Matter.Activation.holdsRun.{u_1} : Assemble.Matter.Activation →\n  Assemble.Matter.Scheduler →\n    {n : ℕ} →\n      {S : Type u_1} →\n        {alg : Common.Algorithm (Matter.amoebaSystem (Fin n)) S} →\n          Common.Execution (Matter.amoebaSystem (Fin n)) alg → Prop :=\nfun a s {n} {S} {alg} e =>\n  match a with\n  | Assemble.Matter.Activation.adversarial => s.holdsRun e\n  | Assemble.Matter.Activation.eventDriven =>\n    match s with\n    | Assemble.Matter.Scheduler.weak => Matter.EventDrivenAsync e\n    | Assemble.Matter.Scheduler.strong =>\n      (Matter.EventDrivenRounds e.sched fun t i => (e.conf t i).1.1) ∧\n        ∀ (t : ℕ) (i j : Fin n), i ∈ e.sched t → j ∈ e.sched t → i = j\n    | Assemble.Matter.Scheduler.sequential =>\n      (Matter.EventDrivenRounds e.sched fun t i => (e.conf t i).1.1) ∧\n        ∀ (t : ℕ) (i j : Fin n), i ∈ e.sched t → j ∈ e.sched t → i = j",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "Specs.ScattersParticles : (ℕ → Set Matter.Node) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.ScattersParticles : (ℕ → Set Matter.Node) → Prop :=\nfun S => ∃ T, (∀ x ∈ S T, ∀ y ∈ S T, ¬Matter.lattice.Adj x y) ∧ ∀ t ≥ T, S t = S T",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"scattering-amoebots/activation/event-driven\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"scattering-amoebots\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"event-driven\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "seconds": 0.7,
+ "exit": 0,
+ "wrong_messages": [
+  {
+   "caption": "",
+   "data": "Unknown constant `MobilityMatters.Assemble.Matter.Activation.holdsRunX`",
+   "endPos": {
+    "column": 44,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "lean.unknownIdentifier._namedError",
+   "pos": {
+    "column": 8,
+    "line": 16
+   },
+   "severity": "error"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Assemble.Matter.Activation.holdsRun.{u_1} : Assemble.Matter.Activation →\n  Assemble.Matter.Scheduler →\n    {n : ℕ} →\n      {S : Type u_1} →\n        {alg : Common.Algorithm (Matter.amoebaSystem (Fin n)) S} →\n          Common.Execution (Matter.amoebaSystem (Fin n)) alg → Prop :=\nfun a s {n} {S} {alg} e =>\n  match a with\n  | Assemble.Matter.Activation.adversarial => s.holdsRun e\n  | Assemble.Matter.Activation.eventDriven =>\n    match s with\n    | Assemble.Matter.Scheduler.weak => Matter.EventDrivenAsync e\n    | Assemble.Matter.Scheduler.strong =>\n      (Matter.EventDrivenRounds e.sched fun t i => (e.conf t i).1.1) ∧\n        ∀ (t : ℕ) (i j : Fin n), i ∈ e.sched t → j ∈ e.sched t → i = j\n    | Assemble.Matter.Scheduler.sequential =>\n      (Matter.EventDrivenRounds e.sched fun t i => (e.conf t i).1.1) ∧\n        ∀ (t : ℕ) (i j : Fin n), i ∈ e.sched t → j ∈ e.sched t → i = j",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "Specs.ScattersParticles : (ℕ → Set Matter.Node) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.ScattersParticles : (ℕ → Set Matter.Node) → Prop :=\nfun S => ∃ T, (∀ x ∈ S T, ∀ y ∈ S T, ¬Matter.lattice.Adj x y) ∧ ∀ t ≥ T, S t = S T",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"scattering-amoebots/activation/event-driven\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"scattering-amoebots\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"event-driven\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "wrong_exit": 1
+}

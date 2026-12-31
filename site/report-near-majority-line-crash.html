@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evacuation on the line, three robots, one crash fault: ratio 7.438 — 12 Nov 2026 · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-evacuation">Evacuation</a><span aria-hidden="true">›</span><span>Evacuation on the line, three robots, one crash fault: ratio <code>7.438</code> — 12 Nov 2026</span></nav>
+<header class="rep-head">
+<h1>Evacuation on the line, three robots, one crash fault: ratio <code>7.438</code> — 12 Nov 2026</h1>
+<div class="row">
+<span class="badge proved">Proved in Lean: ratio 7.438 for three robots, one crash</span>
+<span class="muted rep-links">survey: <a href="https://debasishpattanayak.com/mobility-matters/#/problem/evacuation">evacuation</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/near-majority-line-crash.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">6 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#1-what-the-source-proves-and-what-it-does-not">1. What the source proves, and what it does not</a><a href="#2-parameters-rational-search-near-majority-params-py">2. Parameters (rational; <code>search/near-majority/params.py</code>)</a><a href="#3-two-simplifications">3. Two simplifications</a><a href="#4-the-piece-table-search-near-majority-pieces-py">4. The piece table (<code>search/near-majority/pieces.py</code>)</a><a href="#5-lean-plan-mobilitymatters-survey-evacuationrows-nearmajority-lean">5. Lean plan (<code>MobilityMatters/Survey/EvacuationRows/NearMajority*.lean</code>)</a><a href="#6-what-is-certified-12-nov-2026">6. What is certified (12 Nov 2026)</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Row: <code>evacuation-tracker</code> row 75, <code>obligation_Czyzowicz2021NearMajority_line_crash_0</code> (<code>∀ k, k = 3 → RClaim M (Bound.exact k) Bound.finite Bound.finite (RBound.atMost (7438/1000))</code>, model <code>Evacuation.Models.model_line_crash</code>: wireless, crash faults, budget <code>f = 1</code>, one exit at <code>|x| ≥ 1</code> (<code>LineExit</code>), every robot the adversary has not made faulty must reach the exit by <code>T·|x|</code>).  Source: [Czyzowicz2021NearMajority] Theorem 3.2 (<code>7.437011</code>), arXiv v1 2605.08355.</p><section id="1-what-the-source-proves-and-what-it-does-not"><header><h2>1. What the source proves, and what it does not</h2></header><div class="prose"><p>The schedule (§3, <code>n = 3</code>): turning points <code>d_{i,j} = r^{2i/3}(−r)^j</code> and, between <code>d_{i,j}</code> and <code>d_{i,j+1}</code>, two sub-turning points <code>−a·d_{i,j}</code> and <code>(q(r−1) − r − a)·d_{i,j}</code>; the robots have "always been moving" (turning points for <code>j → −∞</code>).  Theorem 3.2 takes <code>q</code> by (3.18) (robot <code>i</code> is at its second sub-turning point exactly when robot <code>i + 2</code> reaches <code>d_{i,j}</code>) and <code>a</code> by (3.17) (the two scenarios balance), and states the ratio <code>R₁ = max(R_A, R_B)</code> with <code>R_A = 1 + 2(q + a)</code> (Lemma 3.9) and <code>R_B = 1 + 2qr^{2/3}/a</code> (Lemma 3.10); numerically <code>r = 6.833921</code>, <code>a = 1.699557</code>, <code>q = 1.518949</code>, <code>R₁ = 7.437011</code>.</p><p><b>Gap.</b>  The source analyses only the two <i>potential</i> worst cases (Scenarios A and B) and says so ("a nightmarish case analysis … is not the approach we take"); it does not show that no other target position or fault choice is worse.  The check below does, for our parameters, by exhaustive exact arithmetic, and the Lean proof follows its piece table.</p></div></section><section id="2-parameters-rational-search-near-majority-params-py"><header><h2>2. Parameters (rational; <code>search/near-majority/params.py</code>)</h2></header><div class="prose"><p><code>ρ = r^{1/3} = 93/49</code> (<code>r ≈ 6.836922</code>), <code>a = 17/10</code>, <code>q = (r + 1 − a)/(r + 1 − 2ρ) = 7220027/4754200</code> (3.18, exact).  Then <code>R_A = 7.437326</code>, <code>R_B = 7.436002</code>; budget <code>7.438</code> (margin <code>6.7·10⁻⁴</code>).  With <code>ρ</code> rational every turning point is a rational multiple of a power of <code>ρ</code>, and every inequality below is a linear inequality with rational coefficients.</p></div></section><section id="3-two-simplifications"><header><h2>3. Two simplifications</h2></header><div class="prose"><ul><li><b>One sequence.</b>  <code>d_{i,j} = (−ρ)^{3j + 2i}</code>: the main turning points of the three robots are the powers <code>e_g = (−ρ)^g</code>, taken in turn (robot <code>g mod 3</code> after relabelling).  Robot <code>i</code> visits <code>e_g</code> at the time <code>(2q − 1)ρ^g</code>, the sub-turning points <code>−a·e_g</code> at <code>(2q + a)ρ^g</code> and <code>(s − a)·e_g</code> at <code>(2q + a + s)ρ^g</code>, <code>s = q(r − 1) − r</code>, and then <code>e_{g+3}</code> at <code>(2q − 1)ρ^{g+3}</code>. So every window <code>ρ^g ≤ |x| &lt; ρ^{g+1}</code> looks the same up to the scale <code>ρ^g</code> and a relabelling: two window types (the exit on the side of <code>e_g</code> or opposite), <code>x = ±λρ^g</code>, <code>λ ∈ [1, ρ]</code>.</li><li><b>Any reliable visit will do.</b>  After the news at the time <code>S</code> a robot walks to the exit and arrives at <code>S + |p_i(S) − x|</code>, a non-decreasing function of <code>S</code> (<code>p_i</code> is 1-Lipschitz).  So for each fault choice it suffices to name <i>some</i> visit of the exit by a reliable robot, at a time <code>τ ≥ S</code>, and to bound <code>τ + |p_i(τ) − x|</code> for each reliable <code>i</code>.  No first-visit time has to be computed, and no "nobody was there earlier" has to be proved.</li></ul></div></section><section id="4-the-piece-table-search-near-majority-pieces-py"><header><h2>4. The piece table (<code>search/near-majority/pieces.py</code>)</h2></header><div class="prose"><p>Robots named by the window: robot <code>k</code> owns the stages <code>g + k + 3ℤ</code>; a leg <code>(g', ℓ)</code> is the leg of the owner of stage <code>g + g'</code> leaving its <code>ℓ</code>-th point of that stage.  On each piece, for each fault <code>F</code> (none or one robot): the witness <code>j</code> and its leg, and the leg of each reliable robot at the witness time; the ratio is affine-over-<code>λ</code> on a piece, so its sup is at an endpoint.</p><div class="table-wrap"><table><thead><tr><th>side</th><th>piece <code>λ ∈</code></th><th>worst</th><th>witnesses (<code>F</code>: robot, leg)</th></tr></thead><tbody><tr><td>same</td><td><code>[1, 1.000620]</code></td><td><b>7.437326</b> (A, <code>λ = 1</code>)</td><td><code>∅, 0, 1</code>: robot 2 on <code>(−1, 2)</code>; <code>2</code>: robot 1 on <code>(1, 0)</code></td></tr><tr><td>same</td><td><code>[1.000620, ρ]</code></td><td>7.434576</td><td>as above (robot 0 on its next leg)</td></tr><tr><td>opposite</td><td><code>[1, 1.595406]</code></td><td>5.337946</td><td><code>∅, 0, 2</code>: robot 1 on <code>(−2, 2)</code>; <code>1</code>: robot 0 on <code>(0, 0)</code></td></tr><tr><td>opposite</td><td><code>[1.595406, 1.7]</code></td><td>4.465424</td><td>as above (robot 2 on its next leg)</td></tr><tr><td>opposite</td><td><code>[1.7, ρ]</code></td><td><b>7.436002</b> (B, <code>λ = a⁺</code>)</td><td><code>∅, 0, 2</code>: robot 1 on <code>(−2, 2)</code>; <code>1</code>: robot 0 on <code>(0, 2)</code></td></tr></tbody></table></div><p>So the supremum over every target and every fault choice is <code>max(R_A, R_B) = 7.437326</code>, as the source says for its parameters; the two scenarios <b>are</b> the worst cases (checked here, not in the source).</p></div></section><section id="5-lean-plan-mobilitymatters-survey-evacuationrows-nearmajority-lean"><header><h2>5. Lean plan (<code>MobilityMatters/Survey/EvacuationRows/NearMajority*.lean</code>)</h2></header><div class="prose"><ul><li><b>A. Waypoint paths</b> (generic): waypoints <code>P n</code> at the times <code>T n</code> (<code>T 0 = 0</code>, strictly increasing, unbounded), <code>|P (n+1) − P n| ≤ T (n+1) − T n</code>; the position by linear interpolation (<code>Nat.find</code> of the leg).  Lemmas: on a leg the position is the interpolation; 1-Lipschitz; starts at <code>P 0</code>.</li><li><b>B. The schedule</b>: robot <code>i</code> owns the stages <code>g = −9 + i + 3m</code> (truncation: the scales below <code>ρ^{−6}</code> are never read for <code>|x| ≥ 1</code>); waypoint <code>0</code> the origin at time <code>0</code>, then the three points of each stage at their times (the first leg is slower than unit speed); the leg lemma "the owner of stage <code>h ≥ −6</code> is on its leg <code>(h, ℓ)</code> with this formula".</li><li><b>C. The window inequalities</b>: for each side and piece and fault, the witness visit and the bound <code>τ + |p_i(τ) − x| ≤ 7.438|x|</code>, uniform in the scale <code>ρ^g</code>; generated from the piece table as linear inequalities in <code>λ</code> with rational coefficients and checked by <code>linarith</code>/<code>norm_num</code>.</li><li><b>D. The strategy</b>: follow the schedule until <code>S</code> = the first visit by a robot outside the adversary's faulty set, then walk to the exit; admissibility (start, unit speed, line, wireless crash communication <code>CommOkF .crash</code>, truthful reports <code>FaultsOk .crash</code>, deterministic); the arrival monotonicity.</li><li><b>E. The row</b>: every <code>|x| ≥ 1</code> lies in a window <code>g ≥ 0</code>; the cover; <code>RClaim</code> with <code>T = 7.438</code>.</li></ul><p>Status (12 Nov 2026): <b>A, B, C done</b> (<code>NearMajority.lean</code>: <code>Waypoints</code>, <code>wpos_lip</code>, the schedule <code>way</code>, <code>leg_formula</code>, <code>on_leg</code>, <code>good_of_cert</code>; <code>NearMajorityCerts.lean</code>: the 20 generated certificates and <code>good_all</code>).  <b>D, E done</b> (<code>NearMajorityRow.lean</code>: <code>newsTime</code>, <code>nmStrategy</code>, <code>nm_admissible</code> — start, unit speed, line, <code>CommOkF .crash</code> with wireless news from a robot that is not faulty, truthful reports, deterministic — <code>nm_arrive</code>, <code>nm_solves</code>, and the row <code>obligation_Czyzowicz2021NearMajority_line_crash_0</code>, standard axioms only).  <b>Row 75 PROVED.</b></p></div></section><section id="6-what-is-certified-12-nov-2026"><header><h2>6. What is certified (12 Nov 2026)</h2></header><div class="prose"><ul><li>For the rational parameters of §2, <b>every</b> exit <code>|x| ≥ 1</code> and every choice of at most one faulty robot: every reliable robot is at the exit by <code>7.438|x|</code> (Lean, <code>good_all</code>, <code>nm_solves</code>).  The computed supremum for these parameters is <code>7.437326</code> (<code>R_A</code>, attained at the turning points), so the certificates have a margin of <code>6.7·10⁻⁴</code>.</li><li>Not certified: the source's own optimum <code>7.437011</code> at its irrational parameters (the rational <code>ρ = 93/49</code> is <code>0.00074</code> from the source's <code>r^{1/3}</code>), nor the claim that its choice of <code>(r, q, a)</code> is optimal (the source says it is not a full optimisation).  Our exact check confirms, for our parameters, the source's unproved claim that Scenarios A and B are the worst cases.</li><li>The paper's "always moving" idealisation is replaced by a truncation (robot <code>i</code> starts at stage <code>−9 + i</code>, joining its schedule at a speed below <code>1</code>); <code>LineExit</code> (<code>|x| ≥ 1</code>) keeps the small scales out of every bound.</li></ul></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/near-majority-line-crash.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

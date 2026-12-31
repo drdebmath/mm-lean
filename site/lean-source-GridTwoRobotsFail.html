@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: GridTwoRobotsFail.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-GridTwoRobotsFail.html">Formalization</a> · <code>MobilityMatters/Theorems/GridTwoRobotsFail.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Theorems.GridTwoRobotsPhases</span>
+<span id="L4"><a href="#L4">   4</a> </span>
+<span id="L5"><a href="#L5">   5</a> @[expose] public section</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> set_option linter.unusedVariables false</span>
+<span id="L8"><a href="#L8">   8</a> set_option linter.unusedSimpArgs false</span>
+<span id="L9"><a href="#L9">   9</a> </span>
+<span id="L10"><a href="#L10">  10</a> /-!</span>
+<span id="L11"><a href="#L11">  11</a> # Theorem 1 of the two-robot grid impossibility: the assembly</span>
+<span id="L12"><a href="#L12">  12</a> </span>
+<span id="L13"><a href="#L13">  13</a> Linkage (audit task 328): class (b), a supporting file of the proof of the generated row</span>
+<span id="L14"><a href="#L14">  14</a> `open_grid_fsync_stop_exploration_luminous_0` (record</span>
+<span id="L15"><a href="#L15">  15</a> `exploration-luminous/grid-fsync-stop/open/content-8c435d4577f0dd7bedda783a6ba979ab7df582ecb97dc8d0c2c9adac23235065`).</span>
+<span id="L16"><a href="#L16">  16</a> `fails_of_strip` is used by `GridTwoRobotsFinal.twoRobotsFail_of_strip`; `StripNS` (defined</span>
+<span id="L17"><a href="#L17">  17</a> here) is proved by `GridTwoRobotsStrip.stripNS`; together they give</span>
+<span id="L18"><a href="#L18">  18</a> `GridTwoRobotsTheorem.twoRobotsFail` and `open_question_answered`.  Reachable (root import).</span>
+<span id="L19"><a href="#L19">  19</a> </span>
+<span id="L20"><a href="#L20">  20</a> The assembly of Theorem 1 of `proof/grid-two-robots.md` §4.1 (two robots, any number of</span>
+<span id="L21"><a href="#L21">  21</a> colours, FSYNC, `φ = 1`, no chirality, towers allowed: some grid of the survey&#x27;s range is not</span>
+<span id="L22"><a href="#L22">  22</a> explored), in the general grid model (`Assemble/LuminousGrid.lean`).</span>
+<span id="L23"><a href="#L23">  23</a> </span>
+<span id="L24"><a href="#L24">  24</a> ## The strip lemma (`StripNS`)</span>
+<span id="L25"><a href="#L25">  25</a> </span>
+<span id="L26"><a href="#L26">  26</a> What Lemmas 5 and 6 of the report give, for one strip (the north and south walls), stated as a</span>
+<span id="L27"><a href="#L27">  27</a> hypothesis (it is proved in `GridTwoRobotsStrip.lean`, `stripNS`): an *NS-phase* (every robot in the columns `[3, N-4]`, so no robot sees the east or</span>
+<span id="L28"><a href="#L28">  28</a> west wall) that starts with the robots at distance at most 5, within `d0` of the north or</span>
+<span id="L29"><a href="#L29">  29</a> south wall, and with their columns at least `W` from the column `y` of a target node `(x, y)`</span>
+<span id="L30"><a href="#L30">  30</a> whose row `x` is deeper than `D`, can be continued by an admissible scheduler that never puts a</span>
+<span id="L31"><a href="#L31">  31</a> robot on the target, either for ever or until a round where some robot reaches the column 2</span>
+<span id="L32"><a href="#L32">  32</a> or `N - 3`, the robots then being within `D` of the north or south wall and at distance at most</span>
+<span id="L33"><a href="#L33">  33</a> 7.  (The report&#x27;s Lemma 5 bounds the depth outside runs, Lemma 6 keeps the runs in a window of</span>
+<span id="L34"><a href="#L34">  34</a> columns.)</span>
+<span id="L35"><a href="#L35">  35</a> </span>
+<span id="L36"><a href="#L36">  36</a> ## What is proved here (`fails_of_strip`)</span>
+<span id="L37"><a href="#L37">  37</a> </span>
+<span id="L38"><a href="#L38">  38</a> `StripNS alg` for a two-robot algorithm `alg` implies that `alg` fails on some `N × N` grid</span>
+<span id="L39"><a href="#L39">  39</a> (`fails_of_strip`).  `GridTwoRobotsFinal.twoRobotsFail_of_strip` turns this into</span>
+<span id="L40"><a href="#L40">  40</a> `TwoRobotsFail`, hence (by `GridOpen.agentComplexity_three_iff`) the number of robots of</span>
+<span id="L41"><a href="#L41">  41</a> `grid-fsync-stop` is exactly 3.</span>
+<span id="L42"><a href="#L42">  42</a> </span>
+<span id="L43"><a href="#L43">  43</a> * **The modes** (`Good`): separated robots (distance ≥ 6, frozen by Lemma 3,</span>
+<span id="L44"><a href="#L44">  44</a>   `separated_freeze`), the corner mode, the NS-mode (with `StripNS`) and the EW-mode (with</span>
+<span id="L45"><a href="#L45">  45</a>   `StripNS` for the transposed configuration, `runF_tr`).  Each mode ends in a good</span>
+<span id="L46"><a href="#L46">  46</a>   configuration of another mode (`phases_ok`), and the phases are iterated</span>
+<span id="L47"><a href="#L47">  47</a>   (`iterate_phases`).</span>
+<span id="L48"><a href="#L48">  48</a> * **The start**: robots far from the walls are handled by Lemma 4 (`centre`); its run ends in</span>
+<span id="L49"><a href="#L49">  49</a>   a good configuration, or it keeps the robots in a box.  Any other start is good.</span>
+<span id="L50"><a href="#L50">  50</a> * **The target** (`pick`): a node far from the walls and from the starting rows and columns</span>
+<span id="L51"><a href="#L51">  51</a>   (one of three candidates in each coordinate).  The grid is the square `N × N`, `N` chosen</span>
+<span id="L52"><a href="#L52">  52</a>   after the algorithm.</span>
+<span id="L53"><a href="#L53">  53</a> -/</span>
+<span id="L54"><a href="#L54">  54</a> </span>
+<span id="L55"><a href="#L55">  55</a> namespace MobilityMatters.Theorems.GridTwoRobotsFail</span>
+<span id="L56"><a href="#L56">  56</a> </span>
+<span id="L57"><a href="#L57">  57</a> open MobilityMatters.Theorems.GridThreeRobotsTwoColours (Dir syms nbrPos Move allNodes)</span>
+<span id="L58"><a href="#L58">  58</a> open MobilityMatters.Assemble.LuminousGrid</span>
+<span id="L59"><a href="#L59">  59</a> open MobilityMatters.Theorems.GridTwoRobotsGlobal</span>
+<span id="L60"><a href="#L60">  60</a> open MobilityMatters.Theorems.GridTwoRobotsCentre (Far toZ boxOK bandOK cz centre dist_stepG)</span>
+<span id="L61"><a href="#L61">  61</a> open MobilityMatters.Theorems.GridTwoRobotsSym</span>
+<span id="L62"><a href="#L62">  62</a> open MobilityMatters.Theorems.GridTwoRobotsPhases</span>
+<span id="L63"><a href="#L63">  63</a> </span>
+<span id="L64"><a href="#L64">  64</a> /-- The `L¹` distance of the grid. -/</span>
+<span id="L65"><a href="#L65">  65</a> local notation &quot;gdist&quot; =&gt; GridTwoRobotsGlobal.dist</span>
+<span id="L66"><a href="#L66">  66</a> </span>
+<span id="L67"><a href="#L67">  67</a> /-! ## Predicates on configurations -/</span>
+<span id="L68"><a href="#L68">  68</a> </span>
+<span id="L69"><a href="#L69">  69</a> section Pred</span>
+<span id="L70"><a href="#L70">  70</a> variable {k r : ℕ}</span>
+<span id="L71"><a href="#L71">  71</a> </span>
+<span id="L72"><a href="#L72">  72</a> def OnGrid (N : ℕ) (c : GConfig k r) : Prop := ∀ i, (c i).pos.1 &lt; N ∧ (c i).pos.2 &lt; N</span>
+<span id="L73"><a href="#L73">  73</a> def Close (d : ℕ) (c : GConfig k r) : Prop := ∀ i j, gdist (c i).pos (c j).pos ≤ d</span>
+<span id="L74"><a href="#L74">  74</a> /-- NS-mode: no robot sees the east or west wall (columns in `[3, N-4]`). -/</span>
+<span id="L75"><a href="#L75">  75</a> def NSc (N : ℕ) (c : GConfig k r) : Prop := ∀ i, 3 ≤ (c i).pos.2 ∧ (c i).pos.2 + 4 ≤ N</span>
+<span id="L76"><a href="#L76">  76</a> /-- EW-mode: rows in `[3, N-4]`. -/</span>
+<span id="L77"><a href="#L77">  77</a> def EWc (N : ℕ) (c : GConfig k r) : Prop := ∀ i, 3 ≤ (c i).pos.1 ∧ (c i).pos.1 + 4 ≤ N</span>
+<span id="L78"><a href="#L78">  78</a> def RowBand (N d : ℕ) (c : GConfig k r) : Prop := ∀ i, (c i).pos.1 ≤ d ∨ N ≤ (c i).pos.1 + 1 + d</span>
+<span id="L79"><a href="#L79">  79</a> def ColBand (N d : ℕ) (c : GConfig k r) : Prop := ∀ i, (c i).pos.2 ≤ d ∨ N ≤ (c i).pos.2 + 1 + d</span>
+<span id="L80"><a href="#L80">  80</a> def ColFar (W y : ℕ) (c : GConfig k r) : Prop := ∀ i, (c i).pos.2 + W ≤ y ∨ y + W ≤ (c i).pos.2</span>
+<span id="L81"><a href="#L81">  81</a> def RowFar (W x : ℕ) (c : GConfig k r) : Prop := ∀ i, (c i).pos.1 + W ≤ x ∨ x + W ≤ (c i).pos.1</span>
+<span id="L82"><a href="#L82">  82</a> /-- No robot on the target. -/</span>
+<span id="L83"><a href="#L83">  83</a> def Avoid (T : ℕ × ℕ) (c : GConfig k r) : Prop := ∀ i, (c i).pos ≠ T</span>
+<span id="L84"><a href="#L84">  84</a> </span>
+<span id="L85"><a href="#L85">  85</a> lemma dist_tr (p q : ℕ × ℕ) : gdist (trP p) (trP q) = gdist p q := by</span>
+<span id="L86"><a href="#L86">  86</a>   unfold GridTwoRobotsGlobal.dist trP; simp only; omega</span>
+<span id="L87"><a href="#L87">  87</a> </span>
+<span id="L88"><a href="#L88">  88</a> lemma onGrid_tr (N : ℕ) (c : GConfig k r) : OnGrid N (trC c) ↔ OnGrid N c := by</span>
+<span id="L89"><a href="#L89">  89</a>   unfold OnGrid; exact forall_congr&#x27; fun i =&gt; and_comm</span>
+<span id="L90"><a href="#L90">  90</a> </span>
+<span id="L91"><a href="#L91">  91</a> lemma close_tr (d : ℕ) (c : GConfig k r) : Close d (trC c) ↔ Close d c := by</span>
+<span id="L92"><a href="#L92">  92</a>   unfold Close</span>
+<span id="L93"><a href="#L93">  93</a>   exact forall_congr&#x27; fun i =&gt; forall_congr&#x27; fun j =&gt; by</span>
+<span id="L94"><a href="#L94">  94</a>     rw [show (trC c i).pos = trP (c i).pos from rfl, show (trC c j).pos = trP (c j).pos from rfl,</span>
+<span id="L95"><a href="#L95">  95</a>       dist_tr]</span>
+<span id="L96"><a href="#L96">  96</a> </span>
+<span id="L97"><a href="#L97">  97</a> lemma avoid_tr (x y : ℕ) (c : GConfig k r) : Avoid (y, x) (trC c) ↔ Avoid (x, y) c := by</span>
+<span id="L98"><a href="#L98">  98</a>   unfold Avoid</span>
+<span id="L99"><a href="#L99">  99</a>   refine forall_congr&#x27; fun i =&gt; ?_</span>
+<span id="L100"><a href="#L100"> 100</a>   show ¬ (trP (c i).pos = (y, x)) ↔ ¬ ((c i).pos = (x, y))</span>
+<span id="L101"><a href="#L101"> 101</a>   generalize (c i).pos = p</span>
+<span id="L102"><a href="#L102"> 102</a>   obtain ⟨a, b⟩ := p</span>
+<span id="L103"><a href="#L103"> 103</a>   simp [trP, and_comm]</span>
+<span id="L104"><a href="#L104"> 104</a> </span>
+<span id="L105"><a href="#L105"> 105</a> /-! ## The modes -/</span>
+<span id="L106"><a href="#L106"> 106</a> </span>
+<span id="L107"><a href="#L107"> 107</a> /-- **A good configuration** for the target `(x, y)`: on the grid, and separated (and not</span>
+<span id="L108"><a href="#L108"> 108</a> near the target), or in the corner mode, or in the NS-mode within `d0` of the north or south</span>
+<span id="L109"><a href="#L109"> 109</a> wall with the columns `W` away from `y`, or the same in the EW-mode. -/</span>
+<span id="L110"><a href="#L110"> 110</a> def Good (N d0 W x y : ℕ) (c : GConfig k r) : Prop :=</span>
+<span id="L111"><a href="#L111"> 111</a>   OnGrid N c ∧</span>
+<span id="L112"><a href="#L112"> 112</a>   (((∀ i j, i ≠ j → 6 ≤ gdist (c i).pos (c j).pos) ∧ ∀ i, 3 ≤ gdist (c i).pos (x, y)) ∨</span>
+<span id="L113"><a href="#L113"> 113</a>    (Close 5 c ∧ ¬ NSc N c ∧ ¬ EWc N c) ∨</span>
+<span id="L114"><a href="#L114"> 114</a>    (Close 5 c ∧ NSc N c ∧ RowBand N d0 c ∧ ColFar W y c) ∨</span>
+<span id="L115"><a href="#L115"> 115</a>    (Close 5 c ∧ EWc N c ∧ ColBand N d0 c ∧ RowFar W x c))</span>
+<span id="L116"><a href="#L116"> 116</a> </span>
+<span id="L117"><a href="#L117"> 117</a> lemma good_tr (N d0 W x y : ℕ) (c : GConfig k r) :</span>
+<span id="L118"><a href="#L118"> 118</a>     Good N d0 W y x (trC c) ↔ Good N d0 W x y c := by</span>
+<span id="L119"><a href="#L119"> 119</a>   unfold Good</span>
+<span id="L120"><a href="#L120"> 120</a>   rw [onGrid_tr, close_tr]</span>
+<span id="L121"><a href="#L121"> 121</a>   have e1 : (∀ i j, i ≠ j → 6 ≤ gdist (trC c i).pos (trC c j).pos) ↔</span>
+<span id="L122"><a href="#L122"> 122</a>       (∀ i j, i ≠ j → 6 ≤ gdist (c i).pos (c j).pos) := by</span>
+<span id="L123"><a href="#L123"> 123</a>     refine forall_congr&#x27; fun i =&gt; forall_congr&#x27; fun j =&gt; ?_</span>
+<span id="L124"><a href="#L124"> 124</a>     rw [show (trC c i).pos = trP (c i).pos from rfl, show (trC c j).pos = trP (c j).pos from rfl,</span>
+<span id="L125"><a href="#L125"> 125</a>       dist_tr]</span>
+<span id="L126"><a href="#L126"> 126</a>   have e2 : (∀ i, 3 ≤ gdist (trC c i).pos (y, x)) ↔ (∀ i, 3 ≤ gdist (c i).pos (x, y)) := by</span>
+<span id="L127"><a href="#L127"> 127</a>     refine forall_congr&#x27; fun i =&gt; ?_</span>
+<span id="L128"><a href="#L128"> 128</a>     rw [show (trC c i).pos = trP (c i).pos from rfl, show ((y, x) : ℕ × ℕ) = trP (x, y) from rfl,</span>
+<span id="L129"><a href="#L129"> 129</a>       dist_tr]</span>
+<span id="L130"><a href="#L130"> 130</a>   rw [e1, e2]</span>
+<span id="L131"><a href="#L131"> 131</a>   have h1 : NSc N (trC c) ↔ EWc N c := Iff.rfl</span>
+<span id="L132"><a href="#L132"> 132</a>   have h2 : EWc N (trC c) ↔ NSc N c := Iff.rfl</span>
+<span id="L133"><a href="#L133"> 133</a>   have h3 : RowBand N d0 (trC c) ↔ ColBand N d0 c := Iff.rfl</span>
+<span id="L134"><a href="#L134"> 134</a>   have h4 : ColBand N d0 (trC c) ↔ RowBand N d0 c := Iff.rfl</span>
+<span id="L135"><a href="#L135"> 135</a>   have h5 : ColFar W x (trC c) ↔ RowFar W x c := Iff.rfl</span>
+<span id="L136"><a href="#L136"> 136</a>   have h6 : RowFar W y (trC c) ↔ ColFar W y c := Iff.rfl</span>
+<span id="L137"><a href="#L137"> 137</a>   rw [h1, h2, h3, h4, h5, h6]</span>
+<span id="L138"><a href="#L138"> 138</a>   constructor</span>
+<span id="L139"><a href="#L139"> 139</a>   · rintro ⟨h0, h | ⟨a, b, c&#x27;⟩ | h | h⟩</span>
+<span id="L140"><a href="#L140"> 140</a>     · exact ⟨h0, Or.inl h⟩</span>
+<span id="L141"><a href="#L141"> 141</a>     · exact ⟨h0, Or.inr (Or.inl ⟨a, c&#x27;, b⟩)⟩</span>
+<span id="L142"><a href="#L142"> 142</a>     · exact ⟨h0, Or.inr (Or.inr (Or.inr h))⟩</span>
+<span id="L143"><a href="#L143"> 143</a>     · exact ⟨h0, Or.inr (Or.inr (Or.inl h))⟩</span>
+<span id="L144"><a href="#L144"> 144</a>   · rintro ⟨h0, h | ⟨a, b, c&#x27;⟩ | h | h⟩</span>
+<span id="L145"><a href="#L145"> 145</a>     · exact ⟨h0, Or.inl h⟩</span>
+<span id="L146"><a href="#L146"> 146</a>     · exact ⟨h0, Or.inr (Or.inl ⟨a, c&#x27;, b⟩)⟩</span>
+<span id="L147"><a href="#L147"> 147</a>     · exact ⟨h0, Or.inr (Or.inr (Or.inr h))⟩</span>
+<span id="L148"><a href="#L148"> 148</a>     · exact ⟨h0, Or.inr (Or.inr (Or.inl h))⟩</span>
+<span id="L149"><a href="#L149"> 149</a> </span>
+<span id="L150"><a href="#L150"> 150</a> end Pred</span>
+<span id="L151"><a href="#L151"> 151</a> </span>
+<span id="L152"><a href="#L152"> 152</a> /-! ## Basic facts -/</span>
+<span id="L153"><a href="#L153"> 153</a> </span>
+<span id="L154"><a href="#L154"> 154</a> lemma nbrPos_lt {m n : ℕ} {p q : ℕ × ℕ} {d : Dir} (h : nbrPos m n p d = some q) :</span>
+<span id="L155"><a href="#L155"> 155</a>     q.1 &lt; m ∧ q.2 &lt; n := by</span>
+<span id="L156"><a href="#L156"> 156</a>   obtain ⟨a, b⟩ := p</span>
+<span id="L157"><a href="#L157"> 157</a>   obtain ⟨q1, q2⟩ := q</span>
+<span id="L158"><a href="#L158"> 158</a>   fin_cases d</span>
+<span id="L159"><a href="#L159"> 159</a>   · by_cases ha : a = 0</span>
+<span id="L160"><a href="#L160"> 160</a>     · subst ha; simp [nbrPos] at h</span>
+<span id="L161"><a href="#L161"> 161</a>     · simp [nbrPos, ha] at h</span>
+<span id="L162"><a href="#L162"> 162</a>       obtain ⟨hc, rfl, rfl⟩ := h</span>
+<span id="L163"><a href="#L163"> 163</a>       simp only; omega</span>
+<span id="L164"><a href="#L164"> 164</a>   · simp [nbrPos] at h</span>
+<span id="L165"><a href="#L165"> 165</a>     obtain ⟨hc, rfl, rfl⟩ := h</span>
+<span id="L166"><a href="#L166"> 166</a>     simp only; omega</span>
+<span id="L167"><a href="#L167"> 167</a>   · simp [nbrPos] at h</span>
+<span id="L168"><a href="#L168"> 168</a>     obtain ⟨hc, rfl, rfl⟩ := h</span>
+<span id="L169"><a href="#L169"> 169</a>     simp only; omega</span>
+<span id="L170"><a href="#L170"> 170</a>   · by_cases hb : b = 0</span>
+<span id="L171"><a href="#L171"> 171</a>     · subst hb; simp [nbrPos] at h</span>
+<span id="L172"><a href="#L172"> 172</a>     · simp [nbrPos, hb] at h</span>
+<span id="L173"><a href="#L173"> 173</a>       obtain ⟨hc, rfl, rfl⟩ := h</span>
+<span id="L174"><a href="#L174"> 174</a>       simp only; omega</span>
+<span id="L175"><a href="#L175"> 175</a> </span>
+<span id="L176"><a href="#L176"> 176</a> section Alg</span>
+<span id="L177"><a href="#L177"> 177</a> variable {alg : GridAlgo}</span>
+<span id="L178"><a href="#L178"> 178</a> </span>
+<span id="L179"><a href="#L179"> 179</a> lemma onGrid_step (N : ℕ) (σ : Fin alg.robots → Dir → Dir) (c : GConfig alg.colours alg.robots)</span>
+<span id="L180"><a href="#L180"> 180</a>     (h : OnGrid N c) : OnGrid N (stepG alg N N σ c) := by</span>
+<span id="L181"><a href="#L181"> 181</a>   intro i</span>
+<span id="L182"><a href="#L182"> 182</a>   rw [stepG_pos]</span>
+<span id="L183"><a href="#L183"> 183</a>   generalize (alg.rule (viewG N N c i)).2 = mv</span>
+<span id="L184"><a href="#L184"> 184</a>   cases mv with</span>
+<span id="L185"><a href="#L185"> 185</a>   | stay =&gt; exact h i</span>
+<span id="L186"><a href="#L186"> 186</a>   | step d =&gt;</span>
+<span id="L187"><a href="#L187"> 187</a>     simp only [newPos]</span>
+<span id="L188"><a href="#L188"> 188</a>     cases hq : nbrPos N N (c i).pos (σ i d) with</span>
+<span id="L189"><a href="#L189"> 189</a>     | none =&gt; exact h i</span>
+<span id="L190"><a href="#L190"> 190</a>     | some q =&gt; exact nbrPos_lt hq</span>
+<span id="L191"><a href="#L191"> 191</a> </span>
+<span id="L192"><a href="#L192"> 192</a> lemma onGrid_runF (N : ℕ) (c : GConfig alg.colours alg.robots)</span>
+<span id="L193"><a href="#L193"> 193</a>     (σ : ℕ → Fin alg.robots → Dir → Dir) (h : OnGrid N c) :</span>
+<span id="L194"><a href="#L194"> 194</a>     ∀ t, OnGrid N (runF alg N N c σ t) := by</span>
+<span id="L195"><a href="#L195"> 195</a>   intro t</span>
+<span id="L196"><a href="#L196"> 196</a>   induction t with</span>
+<span id="L197"><a href="#L197"> 197</a>   | zero =&gt; exact h</span>
+<span id="L198"><a href="#L198"> 198</a>   | succ t ih =&gt; exact onGrid_step N (σ t) _ ih</span>
+<span id="L199"><a href="#L199"> 199</a> </span>
+<span id="L200"><a href="#L200"> 200</a> lemma move_runF (N : ℕ) (c : GConfig alg.colours alg.robots)</span>
+<span id="L201"><a href="#L201"> 201</a>     (σ : ℕ → Fin alg.robots → Dir → Dir) (t : ℕ) (i : Fin alg.robots) :</span>
+<span id="L202"><a href="#L202"> 202</a>     gdist (runF alg N N c σ t i).pos (runF alg N N c σ (t + 1) i).pos ≤ 1 :=</span>
+<span id="L203"><a href="#L203"> 203</a>   dist_stepG alg N N (σ t) _ i</span>
+<span id="L204"><a href="#L204"> 204</a> </span>
+<span id="L205"><a href="#L205"> 205</a> lemma two_robots (h2 : alg.robots = 2) :</span>
+<span id="L206"><a href="#L206"> 206</a>     ∃ i0 i1 : Fin alg.robots, i0 ≠ i1 ∧ ∀ x, x = i0 ∨ x = i1 := by</span>
+<span id="L207"><a href="#L207"> 207</a>   refine ⟨⟨0, by omega⟩, ⟨1, by omega⟩, by simp [Fin.ext_iff], fun x =&gt; ?_⟩</span>
+<span id="L208"><a href="#L208"> 208</a>   have := x.2</span>
+<span id="L209"><a href="#L209"> 209</a>   rcases (show x.val = 0 ∨ x.val = 1 by omega) with h | h</span>
+<span id="L210"><a href="#L210"> 210</a>   · exact Or.inl (Fin.ext h)</span>
+<span id="L211"><a href="#L211"> 211</a>   · exact Or.inr (Fin.ext h)</span>
+<span id="L212"><a href="#L212"> 212</a> </span>
+<span id="L213"><a href="#L213"> 213</a> lemma close_or_sep (h2 : alg.robots = 2) (c : GConfig alg.colours alg.robots) :</span>
+<span id="L214"><a href="#L214"> 214</a>     Close 5 c ∨ ∀ i j, i ≠ j → 6 ≤ gdist (c i).pos (c j).pos := by</span>
+<span id="L215"><a href="#L215"> 215</a>   obtain ⟨i0, i1, h01, hall⟩ := two_robots h2</span>
+<span id="L216"><a href="#L216"> 216</a>   by_cases hc : gdist (c i0).pos (c i1).pos ≤ 5</span>
+<span id="L217"><a href="#L217"> 217</a>   · left</span>
+<span id="L218"><a href="#L218"> 218</a>     intro i j</span>
+<span id="L219"><a href="#L219"> 219</a>     rcases hall i with rfl | rfl &lt;;&gt; rcases hall j with rfl | rfl</span>
+<span id="L220"><a href="#L220"> 220</a>     · rw [GridTwoRobotsGlobal.dist_self]; omega</span>
+<span id="L221"><a href="#L221"> 221</a>     · exact hc</span>
+<span id="L222"><a href="#L222"> 222</a>     · rw [GridTwoRobotsGlobal.dist_comm]; exact hc</span>
+<span id="L223"><a href="#L223"> 223</a>     · rw [GridTwoRobotsGlobal.dist_self]; omega</span>
+<span id="L224"><a href="#L224"> 224</a>   · right</span>
+<span id="L225"><a href="#L225"> 225</a>     intro i j hij</span>
+<span id="L226"><a href="#L226"> 226</a>     rcases hall i with rfl | rfl &lt;;&gt; rcases hall j with rfl | rfl</span>
+<span id="L227"><a href="#L227"> 227</a>     · exact absurd rfl hij</span>
+<span id="L228"><a href="#L228"> 228</a>     · omega</span>
+<span id="L229"><a href="#L229"> 229</a>     · rw [GridTwoRobotsGlobal.dist_comm]; omega</span>
+<span id="L230"><a href="#L230"> 230</a>     · exact absurd rfl hij</span>
+<span id="L231"><a href="#L231"> 231</a> </span>
+<span id="L232"><a href="#L232"> 232</a> end Alg</span>
+<span id="L233"><a href="#L233"> 233</a> </span>
+<span id="L234"><a href="#L234"> 234</a> section Bands</span>
+<span id="L235"><a href="#L235"> 235</a> variable {k r : ℕ}</span>
+<span id="L236"><a href="#L236"> 236</a> </span>
+<span id="L237"><a href="#L237"> 237</a> lemma colBand_of_notNS {N d : ℕ} {c : GConfig k r} (hcl : Close d c) (hns : ¬ NSc N c) :</span>
+<span id="L238"><a href="#L238"> 238</a>     ColBand N (d + 3) c := by</span>
+<span id="L239"><a href="#L239"> 239</a>   unfold NSc at hns</span>
+<span id="L240"><a href="#L240"> 240</a>   push Not at hns</span>
+<span id="L241"><a href="#L241"> 241</a>   obtain ⟨i, hi⟩ := hns</span>
+<span id="L242"><a href="#L242"> 242</a>   intro j</span>
+<span id="L243"><a href="#L243"> 243</a>   have := hcl i j</span>
+<span id="L244"><a href="#L244"> 244</a>   unfold GridTwoRobotsGlobal.dist at this</span>
+<span id="L245"><a href="#L245"> 245</a>   by_cases h : 3 ≤ (c i).pos.2</span>
+<span id="L246"><a href="#L246"> 246</a>   · have := hi h; right; omega</span>
+<span id="L247"><a href="#L247"> 247</a>   · left; omega</span>
+<span id="L248"><a href="#L248"> 248</a> </span>
+<span id="L249"><a href="#L249"> 249</a> lemma rowBand_of_notEW {N d : ℕ} {c : GConfig k r} (hcl : Close d c) (hew : ¬ EWc N c) :</span>
+<span id="L250"><a href="#L250"> 250</a>     RowBand N (d + 3) c := by</span>
+<span id="L251"><a href="#L251"> 251</a>   unfold EWc at hew</span>
+<span id="L252"><a href="#L252"> 252</a>   push Not at hew</span>
+<span id="L253"><a href="#L253"> 253</a>   obtain ⟨i, hi⟩ := hew</span>
+<span id="L254"><a href="#L254"> 254</a>   intro j</span>
+<span id="L255"><a href="#L255"> 255</a>   have := hcl i j</span>
+<span id="L256"><a href="#L256"> 256</a>   unfold GridTwoRobotsGlobal.dist at this</span>
+<span id="L257"><a href="#L257"> 257</a>   by_cases h : 3 ≤ (c i).pos.1</span>
+<span id="L258"><a href="#L258"> 258</a>   · have := hi h; right; omega</span>
+<span id="L259"><a href="#L259"> 259</a>   · left; omega</span>
+<span id="L260"><a href="#L260"> 260</a> </span>
+<span id="L261"><a href="#L261"> 261</a> lemma rowBand_mono {N d e : ℕ} {c : GConfig k r} (h : RowBand N d c) (hde : d ≤ e) :</span>
+<span id="L262"><a href="#L262"> 262</a>     RowBand N e c := fun i =&gt; by rcases h i with h | h &lt;;&gt; [left; right] &lt;;&gt; omega</span>
+<span id="L263"><a href="#L263"> 263</a> </span>
+<span id="L264"><a href="#L264"> 264</a> lemma colBand_mono {N d e : ℕ} {c : GConfig k r} (h : ColBand N d c) (hde : d ≤ e) :</span>
+<span id="L265"><a href="#L265"> 265</a>     ColBand N e c := fun i =&gt; by rcases h i with h | h &lt;;&gt; [left; right] &lt;;&gt; omega</span>
+<span id="L266"><a href="#L266"> 266</a> </span>
+<span id="L267"><a href="#L267"> 267</a> lemma rowBand_step {N d : ℕ} {c c&#x27; : GConfig k r} (h : RowBand N d c)</span>
+<span id="L268"><a href="#L268"> 268</a>     (hm : ∀ i, gdist (c i).pos (c&#x27; i).pos ≤ 1) : RowBand N (d + 1) c&#x27; := fun i =&gt; by</span>
+<span id="L269"><a href="#L269"> 269</a>   have := hm i; unfold GridTwoRobotsGlobal.dist at this; rcases h i with h | h &lt;;&gt; [left; right] &lt;;&gt; omega</span>
+<span id="L270"><a href="#L270"> 270</a> </span>
+<span id="L271"><a href="#L271"> 271</a> lemma colBand_step {N d : ℕ} {c c&#x27; : GConfig k r} (h : ColBand N d c)</span>
+<span id="L272"><a href="#L272"> 272</a>     (hm : ∀ i, gdist (c i).pos (c&#x27; i).pos ≤ 1) : ColBand N (d + 1) c&#x27; := fun i =&gt; by</span>
+<span id="L273"><a href="#L273"> 273</a>   have := hm i; unfold GridTwoRobotsGlobal.dist at this; rcases h i with h | h &lt;;&gt; [left; right] &lt;;&gt; omega</span>
+<span id="L274"><a href="#L274"> 274</a> </span>
+<span id="L275"><a href="#L275"> 275</a> lemma close_step {d : ℕ} {c c&#x27; : GConfig k r} (h : Close d c)</span>
+<span id="L276"><a href="#L276"> 276</a>     (hm : ∀ i, gdist (c i).pos (c&#x27; i).pos ≤ 1) : Close (d + 2) c&#x27; := fun i j =&gt; by</span>
+<span id="L277"><a href="#L277"> 277</a>   have h1 := hm i; have h2 := hm j; have h3 := h i j</span>
+<span id="L278"><a href="#L278"> 278</a>   have e1 := GridTwoRobotsGlobal.dist_tri (c&#x27; i).pos (c i).pos (c&#x27; j).pos</span>
+<span id="L279"><a href="#L279"> 279</a>   have e2 := GridTwoRobotsGlobal.dist_tri (c i).pos (c j).pos (c&#x27; j).pos</span>
+<span id="L280"><a href="#L280"> 280</a>   rw [GridTwoRobotsGlobal.dist_comm (c&#x27; i).pos (c i).pos] at e1</span>
+<span id="L281"><a href="#L281"> 281</a>   omega</span>
+<span id="L282"><a href="#L282"> 282</a> </span>
+<span id="L283"><a href="#L283"> 283</a> lemma avoid_of_rowBand {N d x y : ℕ} {c : GConfig k r} (h : RowBand N d c) (hx : d &lt; x)</span>
+<span id="L284"><a href="#L284"> 284</a>     (hx&#x27; : x + 1 + d &lt; N) : Avoid (x, y) c := fun i e =&gt; by</span>
+<span id="L285"><a href="#L285"> 285</a>   have := h i; rw [e] at this; simp only at this; omega</span>
+<span id="L286"><a href="#L286"> 286</a> </span>
+<span id="L287"><a href="#L287"> 287</a> lemma avoid_of_colBand {N d x y : ℕ} {c : GConfig k r} (h : ColBand N d c) (hy : d &lt; y)</span>
+<span id="L288"><a href="#L288"> 288</a>     (hy&#x27; : y + 1 + d &lt; N) : Avoid (x, y) c := fun i e =&gt; by</span>
+<span id="L289"><a href="#L289"> 289</a>   have := h i; rw [e] at this; simp only at this; omega</span>
+<span id="L290"><a href="#L290"> 290</a> </span>
+<span id="L291"><a href="#L291"> 291</a> lemma far_of_rowBand {N d x y : ℕ} {c : GConfig k r} (h : RowBand N d c) (hx : d + 3 ≤ x)</span>
+<span id="L292"><a href="#L292"> 292</a>     (hx&#x27; : x + 4 + d ≤ N) : ∀ i, 3 ≤ gdist (c i).pos (x, y) := fun i =&gt; by</span>
+<span id="L293"><a href="#L293"> 293</a>   have := h i; unfold GridTwoRobotsGlobal.dist; simp only; omega</span>
+<span id="L294"><a href="#L294"> 294</a> </span>
+<span id="L295"><a href="#L295"> 295</a> lemma far_of_colBand {N d x y : ℕ} {c : GConfig k r} (h : ColBand N d c) (hy : d + 3 ≤ y)</span>
+<span id="L296"><a href="#L296"> 296</a>     (hy&#x27; : y + 4 + d ≤ N) : ∀ i, 3 ≤ gdist (c i).pos (x, y) := fun i =&gt; by</span>
+<span id="L297"><a href="#L297"> 297</a>   have := h i; unfold GridTwoRobotsGlobal.dist; simp only; omega</span>
+<span id="L298"><a href="#L298"> 298</a> </span>
+<span id="L299"><a href="#L299"> 299</a> lemma colFar_of_colBand {N d W y : ℕ} {c : GConfig k r} (h : ColBand N d c) (hy : d + W ≤ y)</span>
+<span id="L300"><a href="#L300"> 300</a>     (hy&#x27; : y + W + d + 1 ≤ N) : ColFar W y c := fun i =&gt; by</span>
+<span id="L301"><a href="#L301"> 301</a>   rcases h i with h | h &lt;;&gt; [left; right] &lt;;&gt; omega</span>
+<span id="L302"><a href="#L302"> 302</a> </span>
+<span id="L303"><a href="#L303"> 303</a> lemma rowFar_of_rowBand {N d W x : ℕ} {c : GConfig k r} (h : RowBand N d c) (hx : d + W ≤ x)</span>
+<span id="L304"><a href="#L304"> 304</a>     (hx&#x27; : x + W + d + 1 ≤ N) : RowFar W x c := fun i =&gt; by</span>
+<span id="L305"><a href="#L305"> 305</a>   rcases h i with h | h &lt;;&gt; [left; right] &lt;;&gt; omega</span>
+<span id="L306"><a href="#L306"> 306</a> </span>
+<span id="L307"><a href="#L307"> 307</a> end Bands</span>
+<span id="L308"><a href="#L308"> 308</a> </span>
+<span id="L309"><a href="#L309"> 309</a> /-! ## The strip lemma (Lemmas 5 and 6 of the report), as a hypothesis -/</span>
+<span id="L310"><a href="#L310"> 310</a> </span>
+<span id="L311"><a href="#L311"> 311</a> /-- **The strip lemma** for the north and south walls (Lemmas 5 and 6 of the report). -/</span>
+<span id="L312"><a href="#L312"> 312</a> def StripNS (alg : GridAlgo) : Prop :=</span>
+<span id="L313"><a href="#L313"> 313</a>   ∀ d0 : ℕ, ∃ D W N0 : ℕ, ∀ N, N0 ≤ N → ∀ (c : GConfig alg.colours alg.robots) (x y : ℕ),</span>
+<span id="L314"><a href="#L314"> 314</a>     OnGrid N c → NSc N c → Close 5 c → RowBand N d0 c → ColFar W y c →</span>
+<span id="L315"><a href="#L315"> 315</a>     D &lt; x → x + D + 1 &lt; N →</span>
+<span id="L316"><a href="#L316"> 316</a>     ∃ σ, AdmF alg N N c σ ∧</span>
+<span id="L317"><a href="#L317"> 317</a>       ((∀ t, Avoid (x, y) (runF alg N N c σ t)) ∨</span>
+<span id="L318"><a href="#L318"> 318</a>         ∃ t1, 0 &lt; t1 ∧ (∀ t &lt; t1, Avoid (x, y) (runF alg N N c σ t)) ∧</span>
+<span id="L319"><a href="#L319"> 319</a>           ¬ NSc N (runF alg N N c σ t1) ∧ RowBand N D (runF alg N N c σ t1) ∧</span>
+<span id="L320"><a href="#L320"> 320</a>           Close 7 (runF alg N N c σ t1))</span>
+<span id="L321"><a href="#L321"> 321</a> </span>
+<span id="L322"><a href="#L322"> 322</a> /-! ## The phases -/</span>
+<span id="L323"><a href="#L323"> 323</a> </span>
+<span id="L324"><a href="#L324"> 324</a> section Phases</span>
+<span id="L325"><a href="#L325"> 325</a> variable {alg : GridAlgo} (h2 : alg.robots = 2) (N d0 W x y : ℕ)</span>
+<span id="L326"><a href="#L326"> 326</a> </span>
+<span id="L327"><a href="#L327"> 327</a> /-- **Separated robots** (Lemma 3): frozen near their nodes, so they never reach the target. -/</span>
+<span id="L328"><a href="#L328"> 328</a> lemma sep_phase (hN : 2 ≤ N) (c : GConfig alg.colours alg.robots) (hon : OnGrid N c)</span>
+<span id="L329"><a href="#L329"> 329</a>     (hsep : ∀ i j, i ≠ j → 6 ≤ gdist (c i).pos (c j).pos) (hT : ∀ i, 3 ≤ gdist (c i).pos (x, y)) :</span>
+<span id="L330"><a href="#L330"> 330</a>     ∃ σ, AdmF alg N N c σ ∧ ∀ t, Avoid (x, y) (runF alg N N c σ t) := by</span>
+<span id="L331"><a href="#L331"> 331</a>   obtain ⟨σ0, -⟩ := admF_exists alg N N c</span>
+<span id="L332"><a href="#L332"> 332</a>   obtain ⟨σ, hσ, -, hfrz⟩ := separated_freeze (withStart alg c) N N hN hN σ0 0</span>
+<span id="L333"><a href="#L333"> 333</a>     (fun t ht =&gt; absurd ht (Nat.not_lt_zero t)) (fun i =&gt; hon i) hsep</span>
+<span id="L334"><a href="#L334"> 334</a>   refine ⟨σ, (adm_withStart alg N N c σ).mp hσ, fun t i e =&gt; ?_⟩</span>
+<span id="L335"><a href="#L335"> 335</a>   have h1 := hfrz t (Nat.zero_le t) i</span>
+<span id="L336"><a href="#L336"> 336</a>   have h1&#x27; : gdist (runF alg N N c σ0 0 i).pos (runF alg N N c σ t i).pos ≤ 2 := by</span>
+<span id="L337"><a href="#L337"> 337</a>     have := runG_withStart alg N N c σ t</span>
+<span id="L338"><a href="#L338"> 338</a>     rw [runG_withStart] at h1</span>
+<span id="L339"><a href="#L339"> 339</a>     rw [← this]; exact h1</span>
+<span id="L340"><a href="#L340"> 340</a>   have h3 := hT i</span>
+<span id="L341"><a href="#L341"> 341</a>   have h4 := GridTwoRobotsGlobal.dist_tri (c i).pos (runF alg N N c σ t i).pos (x, y)</span>
+<span id="L342"><a href="#L342"> 342</a>   rw [e, GridTwoRobotsGlobal.dist_self] at h4</span>
+<span id="L343"><a href="#L343"> 343</a>   have : gdist (c i).pos (x, y) ≤ 2 := by</span>
+<span id="L344"><a href="#L344"> 344</a>     have h5 : gdist (c i).pos (runF alg N N c σ t i).pos ≤ 2 := h1&#x27;</span>
+<span id="L345"><a href="#L345"> 345</a>     rw [e] at h5; exact h5</span>
+<span id="L346"><a href="#L346"> 346</a>   omega</span>
+<span id="L347"><a href="#L347"> 347</a> </span>
+<span id="L348"><a href="#L348"> 348</a> /-- The hypotheses on the target used by the phases. -/</span>
+<span id="L349"><a href="#L349"> 349</a> structure TargetOK (N d0 W D x y : ℕ) : Prop where</span>
+<span id="L350"><a href="#L350"> 350</a>   hd0 : 9 ≤ d0</span>
+<span id="L351"><a href="#L351"> 351</a>   hx : D + W + d0 + 20 ≤ x</span>
+<span id="L352"><a href="#L352"> 352</a>   hx&#x27; : x + D + W + d0 + 20 ≤ N</span>
+<span id="L353"><a href="#L353"> 353</a>   hy : D + W + d0 + 20 ≤ y</span>
+<span id="L354"><a href="#L354"> 354</a>   hy&#x27; : y + D + W + d0 + 20 ≤ N</span>
+<span id="L355"><a href="#L355"> 355</a> </span>
+<span id="L356"><a href="#L356"> 356</a> lemma TargetOK.swap {N d0 W D x y : ℕ} (h : TargetOK N d0 W D x y) : TargetOK N d0 W D y x :=</span>
+<span id="L357"><a href="#L357"> 357</a>   ⟨h.hd0, h.hy, h.hy&#x27;, h.hx, h.hx&#x27;⟩</span>
+<span id="L358"><a href="#L358"> 358</a> </span>
+<span id="L359"><a href="#L359"> 359</a> include h2 in</span>
+<span id="L360"><a href="#L360"> 360</a> /-- A configuration reached from a corner, an NS-phase or an EW-phase (distance at most 7, in</span>
+<span id="L361"><a href="#L361"> 361</a> a corner band or a strip band) is good. -/</span>
+<span id="L362"><a href="#L362"> 362</a> lemma good_of_close7 {D : ℕ} (hT : TargetOK N d0 W D x y) (c : GConfig alg.colours alg.robots)</span>
+<span id="L363"><a href="#L363"> 363</a>     (hon : OnGrid N c) (hcl : Close 7 c)</span>
+<span id="L364"><a href="#L364"> 364</a>     (hband : (RowBand N D c ∧ ¬ NSc N c) ∨ (ColBand N D c ∧ ¬ EWc N c) ∨</span>
+<span id="L365"><a href="#L365"> 365</a>       (RowBand N 9 c ∧ ColBand N 9 c)) :</span>
+<span id="L366"><a href="#L366"> 366</a>     Good N d0 W x y c := by</span>
+<span id="L367"><a href="#L367"> 367</a>   obtain ⟨hd0, hx, hx&#x27;, hy, hy&#x27;⟩ := hT</span>
+<span id="L368"><a href="#L368"> 368</a>   refine ⟨hon, ?_⟩</span>
+<span id="L369"><a href="#L369"> 369</a>   rcases close_or_sep h2 c with h5 | hsep</span>
+<span id="L370"><a href="#L370"> 370</a>   · right</span>
+<span id="L371"><a href="#L371"> 371</a>     by_cases hns : NSc N c</span>
+<span id="L372"><a href="#L372"> 372</a>     · by_cases hew : EWc N c</span>
+<span id="L373"><a href="#L373"> 373</a>       · -- both strip modes: the band says which</span>
+<span id="L374"><a href="#L374"> 374</a>         rcases hband with ⟨hb, hn⟩ | ⟨hb, hn⟩ | ⟨hb1, hb2⟩</span>
+<span id="L375"><a href="#L375"> 375</a>         · exact absurd hns hn</span>
+<span id="L376"><a href="#L376"> 376</a>         · exact absurd hew hn</span>
+<span id="L377"><a href="#L377"> 377</a>         · right; left</span>
+<span id="L378"><a href="#L378"> 378</a>           exact ⟨h5, hns, rowBand_mono hb1 (by omega),</span>
+<span id="L379"><a href="#L379"> 379</a>             colFar_of_colBand hb2 (by omega) (by omega)⟩</span>
+<span id="L380"><a href="#L380"> 380</a>       · -- NS-mode, not EW: rows near a wall</span>
+<span id="L381"><a href="#L381"> 381</a>         have hr := rowBand_of_notEW h5 hew</span>
+<span id="L382"><a href="#L382"> 382</a>         right; left</span>
+<span id="L383"><a href="#L383"> 383</a>         refine ⟨h5, hns, rowBand_mono hr (by omega), ?_⟩</span>
+<span id="L384"><a href="#L384"> 384</a>         rcases hband with ⟨hb, hn⟩ | ⟨hb, hn⟩ | ⟨hb1, hb2⟩</span>
+<span id="L385"><a href="#L385"> 385</a>         · exact absurd hns hn</span>
+<span id="L386"><a href="#L386"> 386</a>         · exact colFar_of_colBand hb (by omega) (by omega)</span>
+<span id="L387"><a href="#L387"> 387</a>         · exact colFar_of_colBand hb2 (by omega) (by omega)</span>
+<span id="L388"><a href="#L388"> 388</a>     · have hc := colBand_of_notNS h5 hns</span>
+<span id="L389"><a href="#L389"> 389</a>       by_cases hew : EWc N c</span>
+<span id="L390"><a href="#L390"> 390</a>       · right; right</span>
+<span id="L391"><a href="#L391"> 391</a>         refine ⟨h5, hew, colBand_mono hc (by omega), ?_⟩</span>
+<span id="L392"><a href="#L392"> 392</a>         rcases hband with ⟨hb, hn⟩ | ⟨hb, hn⟩ | ⟨hb1, hb2⟩</span>
+<span id="L393"><a href="#L393"> 393</a>         · exact rowFar_of_rowBand hb (by omega) (by omega)</span>
+<span id="L394"><a href="#L394"> 394</a>         · exact absurd hew hn</span>
+<span id="L395"><a href="#L395"> 395</a>         · exact rowFar_of_rowBand hb1 (by omega) (by omega)</span>
+<span id="L396"><a href="#L396"> 396</a>       · left; exact ⟨h5, hns, hew⟩</span>
+<span id="L397"><a href="#L397"> 397</a>   · left</span>
+<span id="L398"><a href="#L398"> 398</a>     refine ⟨hsep, ?_⟩</span>
+<span id="L399"><a href="#L399"> 399</a>     rcases hband with ⟨hb, -⟩ | ⟨hb, -⟩ | ⟨hb, -⟩</span>
+<span id="L400"><a href="#L400"> 400</a>     · exact far_of_rowBand hb (by omega) (by omega)</span>
+<span id="L401"><a href="#L401"> 401</a>     · exact far_of_colBand hb (by omega) (by omega)</span>
+<span id="L402"><a href="#L402"> 402</a>     · exact far_of_rowBand hb (by omega) (by omega)</span>
+<span id="L403"><a href="#L403"> 403</a> </span>
+<span id="L404"><a href="#L404"> 404</a> include h2 in</span>
+<span id="L405"><a href="#L405"> 405</a> /-- **The corner mode**: the canonical scheduler, until the robots leave the corner. -/</span>
+<span id="L406"><a href="#L406"> 406</a> lemma corner_phase {D : ℕ} (hT : TargetOK N d0 W D x y) (c : GConfig alg.colours alg.robots)</span>
+<span id="L407"><a href="#L407"> 407</a>     (hon : OnGrid N c) (hcl : Close 5 c) (hns : ¬ NSc N c) (hew : ¬ EWc N c) :</span>
+<span id="L408"><a href="#L408"> 408</a>     ∃ σ e, PhaseOK N N (Good N d0 W x y) (Avoid (x, y)) c σ e := by</span>
+<span id="L409"><a href="#L409"> 409</a>   obtain ⟨σ, hσ⟩ := admF_exists alg N N c</span>
+<span id="L410"><a href="#L410"> 410</a>   set R := runF alg N N c σ with hR</span>
+<span id="L411"><a href="#L411"> 411</a>   have hband : ∀ t, Close 5 (R t) → ¬ NSc N (R t) → ¬ EWc N (R t) →</span>
+<span id="L412"><a href="#L412"> 412</a>       RowBand N 8 (R t) ∧ ColBand N 8 (R t) := fun t h1 h2 h3 =&gt;</span>
+<span id="L413"><a href="#L413"> 413</a>     ⟨rowBand_of_notEW h1 h3, colBand_of_notNS h1 h2⟩</span>
+<span id="L414"><a href="#L414"> 414</a>   have hsafe : ∀ t, Close 5 (R t) → ¬ NSc N (R t) → ¬ EWc N (R t) → Avoid (x, y) (R t) :=</span>
+<span id="L415"><a href="#L415"> 415</a>     fun t h1 h2 h3 =&gt; avoid_of_rowBand (hband t h1 h2 h3).1 (by have := hT.hx; omega)</span>
+<span id="L416"><a href="#L416"> 416</a>       (by have := hT.hx&#x27;; omega)</span>
+<span id="L417"><a href="#L417"> 417</a>   by_cases hall : ∀ t, Close 5 (R t) ∧ ¬ NSc N (R t) ∧ ¬ EWc N (R t)</span>
+<span id="L418"><a href="#L418"> 418</a>   · exact ⟨σ, none, hσ, fun t =&gt; hsafe t (hall t).1 (hall t).2.1 (hall t).2.2⟩</span>
+<span id="L419"><a href="#L419"> 419</a>   · push Not at hall</span>
+<span id="L420"><a href="#L420"> 420</a>     classical</span>
+<span id="L421"><a href="#L421"> 421</a>     have hex : ∃ t, ¬ (Close 5 (R t) ∧ ¬ NSc N (R t) ∧ ¬ EWc N (R t)) := by</span>
+<span id="L422"><a href="#L422"> 422</a>       obtain ⟨t, ht⟩ := hall</span>
+<span id="L423"><a href="#L423"> 423</a>       exact ⟨t, fun ⟨a, b, c⟩ =&gt; by</span>
+<span id="L424"><a href="#L424"> 424</a>         by_cases hb : NSc N (R t)</span>
+<span id="L425"><a href="#L425"> 425</a>         · exact b hb</span>
+<span id="L426"><a href="#L426"> 426</a>         · exact c (ht a hb)⟩</span>
+<span id="L427"><a href="#L427"> 427</a>     set t1 := Nat.find hex with ht1</span>
+<span id="L428"><a href="#L428"> 428</a>     have hpos : 0 &lt; t1 := by</span>
+<span id="L429"><a href="#L429"> 429</a>       by_contra h0</span>
+<span id="L430"><a href="#L430"> 430</a>       have : t1 = 0 := by omega</span>
+<span id="L431"><a href="#L431"> 431</a>       have := Nat.find_spec hex</span>
+<span id="L432"><a href="#L432"> 432</a>       rw [← ht1, show t1 = 0 by omega] at this</span>
+<span id="L433"><a href="#L433"> 433</a>       exact this ⟨hcl, hns, hew⟩</span>
+<span id="L434"><a href="#L434"> 434</a>     have hbefore : ∀ t &lt; t1, Close 5 (R t) ∧ ¬ NSc N (R t) ∧ ¬ EWc N (R t) := by</span>
+<span id="L435"><a href="#L435"> 435</a>       intro t ht</span>
+<span id="L436"><a href="#L436"> 436</a>       have := Nat.find_min hex ht</span>
+<span id="L437"><a href="#L437"> 437</a>       by_contra h; exact this h</span>
+<span id="L438"><a href="#L438"> 438</a>     refine ⟨σ, some t1, hσ, hpos, fun t ht =&gt; ?_, ?_⟩</span>
+<span id="L439"><a href="#L439"> 439</a>     · obtain ⟨a, b, c⟩ := hbefore t ht</span>
+<span id="L440"><a href="#L440"> 440</a>       exact hsafe t a b c</span>
+<span id="L441"><a href="#L441"> 441</a>     · obtain ⟨a, b, c&#x27;⟩ := hbefore (t1 - 1) (by omega)</span>
+<span id="L442"><a href="#L442"> 442</a>       have hb := hband (t1 - 1) a b c&#x27;</span>
+<span id="L443"><a href="#L443"> 443</a>       have hm : ∀ i, gdist (R (t1 - 1) i).pos (R t1 i).pos ≤ 1 := by</span>
+<span id="L444"><a href="#L444"> 444</a>         intro i</span>
+<span id="L445"><a href="#L445"> 445</a>         have := move_runF N c σ (t1 - 1) i</span>
+<span id="L446"><a href="#L446"> 446</a>         rw [show t1 - 1 + 1 = t1 by omega] at this</span>
+<span id="L447"><a href="#L447"> 447</a>         exact this</span>
+<span id="L448"><a href="#L448"> 448</a>       exact good_of_close7 h2 N d0 W x y hT (R t1) (onGrid_runF N c σ hon t1) (close_step a hm)</span>
+<span id="L449"><a href="#L449"> 449</a>         (Or.inr (Or.inr ⟨rowBand_step hb.1 hm, colBand_step hb.2 hm⟩))</span>
+<span id="L450"><a href="#L450"> 450</a> </span>
+<span id="L451"><a href="#L451"> 451</a> variable {D N0 : ℕ}</span>
+<span id="L452"><a href="#L452"> 452</a>   (hstrip : ∀ N, N0 ≤ N → ∀ (c : GConfig alg.colours alg.robots) (x y : ℕ),</span>
+<span id="L453"><a href="#L453"> 453</a>     OnGrid N c → NSc N c → Close 5 c → RowBand N d0 c → ColFar W y c →</span>
+<span id="L454"><a href="#L454"> 454</a>     D &lt; x → x + D + 1 &lt; N →</span>
+<span id="L455"><a href="#L455"> 455</a>     ∃ σ, AdmF alg N N c σ ∧</span>
+<span id="L456"><a href="#L456"> 456</a>       ((∀ t, Avoid (x, y) (runF alg N N c σ t)) ∨</span>
+<span id="L457"><a href="#L457"> 457</a>         ∃ t1, 0 &lt; t1 ∧ (∀ t &lt; t1, Avoid (x, y) (runF alg N N c σ t)) ∧</span>
+<span id="L458"><a href="#L458"> 458</a>           ¬ NSc N (runF alg N N c σ t1) ∧ RowBand N D (runF alg N N c σ t1) ∧</span>
+<span id="L459"><a href="#L459"> 459</a>           Close 7 (runF alg N N c σ t1)))</span>
+<span id="L460"><a href="#L460"> 460</a> </span>
+<span id="L461"><a href="#L461"> 461</a> include h2 hstrip in</span>
+<span id="L462"><a href="#L462"> 462</a> /-- **The NS-mode** (the strip lemma). -/</span>
+<span id="L463"><a href="#L463"> 463</a> lemma ns_phase (hN : N0 ≤ N) (hT : TargetOK N d0 W D x y) (c : GConfig alg.colours alg.robots)</span>
+<span id="L464"><a href="#L464"> 464</a>     (hon : OnGrid N c) (hcl : Close 5 c) (hns : NSc N c) (hrb : RowBand N d0 c)</span>
+<span id="L465"><a href="#L465"> 465</a>     (hcf : ColFar W y c) :</span>
+<span id="L466"><a href="#L466"> 466</a>     ∃ σ e, PhaseOK N N (Good N d0 W x y) (Avoid (x, y)) c σ e := by</span>
+<span id="L467"><a href="#L467"> 467</a>   obtain ⟨σ, hσ, hres⟩ := hstrip N hN c x y hon hns hcl hrb hcf</span>
+<span id="L468"><a href="#L468"> 468</a>     (by have := hT.hx; omega) (by have := hT.hx&#x27;; omega)</span>
+<span id="L469"><a href="#L469"> 469</a>   rcases hres with hall | ⟨t1, hpos, hsafe, hns1, hrb1, hcl1⟩</span>
+<span id="L470"><a href="#L470"> 470</a>   · exact ⟨σ, none, hσ, hall⟩</span>
+<span id="L471"><a href="#L471"> 471</a>   · exact ⟨σ, some t1, hσ, hpos, hsafe,</span>
+<span id="L472"><a href="#L472"> 472</a>       good_of_close7 h2 N d0 W x y hT _ (onGrid_runF N c σ hon t1) hcl1 (Or.inl ⟨hrb1, hns1⟩)⟩</span>
+<span id="L473"><a href="#L473"> 473</a> </span>
+<span id="L474"><a href="#L474"> 474</a> include h2 hstrip in</span>
+<span id="L475"><a href="#L475"> 475</a> /-- **The EW-mode**: the strip lemma for the transposed configuration. -/</span>
+<span id="L476"><a href="#L476"> 476</a> lemma ew_phase (hN : N0 ≤ N) (hT : TargetOK N d0 W D x y) (c : GConfig alg.colours alg.robots)</span>
+<span id="L477"><a href="#L477"> 477</a>     (hon : OnGrid N c) (hcl : Close 5 c) (hew : EWc N c) (hcb : ColBand N d0 c)</span>
+<span id="L478"><a href="#L478"> 478</a>     (hrf : RowFar W x c) :</span>
+<span id="L479"><a href="#L479"> 479</a>     ∃ σ e, PhaseOK N N (Good N d0 W x y) (Avoid (x, y)) c σ e := by</span>
+<span id="L480"><a href="#L480"> 480</a>   obtain ⟨σ&#x27;, e, hσ&#x27;, hres⟩ := ns_phase h2 N d0 W y x hstrip hN hT.swap (trC c)</span>
+<span id="L481"><a href="#L481"> 481</a>     ((onGrid_tr N c).mpr hon) ((close_tr 5 c).mpr hcl) hew hcb hrf</span>
+<span id="L482"><a href="#L482"> 482</a>   have hrun : ∀ t, runF alg N N c (trS σ&#x27;) t = trC (runF alg N N (trC c) σ&#x27; t) := by</span>
+<span id="L483"><a href="#L483"> 483</a>     intro t</span>
+<span id="L484"><a href="#L484"> 484</a>     have := runF_tr (alg := alg) N (trC c) σ&#x27; t</span>
+<span id="L485"><a href="#L485"> 485</a>     rw [trC_trC] at this</span>
+<span id="L486"><a href="#L486"> 486</a>     exact this</span>
+<span id="L487"><a href="#L487"> 487</a>   refine ⟨trS σ&#x27;, e, ?_, ?_⟩</span>
+<span id="L488"><a href="#L488"> 488</a>   · have := admF_tr (alg := alg) N (trC c) σ&#x27; hσ&#x27;</span>
+<span id="L489"><a href="#L489"> 489</a>     rw [trC_trC] at this</span>
+<span id="L490"><a href="#L490"> 490</a>     exact this</span>
+<span id="L491"><a href="#L491"> 491</a>   · cases e with</span>
+<span id="L492"><a href="#L492"> 492</a>     | none =&gt;</span>
+<span id="L493"><a href="#L493"> 493</a>       intro t</span>
+<span id="L494"><a href="#L494"> 494</a>       rw [hrun]</span>
+<span id="L495"><a href="#L495"> 495</a>       exact (avoid_tr y x _).mpr (hres t)</span>
+<span id="L496"><a href="#L496"> 496</a>     | some t1 =&gt;</span>
+<span id="L497"><a href="#L497"> 497</a>       obtain ⟨hpos, hsafe, hgood⟩ := hres</span>
+<span id="L498"><a href="#L498"> 498</a>       refine ⟨hpos, fun t ht =&gt; ?_, ?_⟩</span>
+<span id="L499"><a href="#L499"> 499</a>       · rw [hrun]</span>
+<span id="L500"><a href="#L500"> 500</a>         exact (avoid_tr y x _).mpr (hsafe t ht)</span>
+<span id="L501"><a href="#L501"> 501</a>       · rw [hrun]</span>
+<span id="L502"><a href="#L502"> 502</a>         exact (good_tr N d0 W y x _).mpr hgood</span>
+<span id="L503"><a href="#L503"> 503</a> </span>
+<span id="L504"><a href="#L504"> 504</a> include h2 hstrip in</span>
+<span id="L505"><a href="#L505"> 505</a> /-- **Every good configuration starts a phase.** -/</span>
+<span id="L506"><a href="#L506"> 506</a> theorem phases_ok (hN : N0 ≤ N) (hN2 : 2 ≤ N) (hT : TargetOK N d0 W D x y) :</span>
+<span id="L507"><a href="#L507"> 507</a>     ∀ c : GConfig alg.colours alg.robots, Good N d0 W x y c →</span>
+<span id="L508"><a href="#L508"> 508</a>       ∃ σ e, PhaseOK (alg := alg) N N (Good N d0 W x y) (Avoid (x, y)) c σ e := by</span>
+<span id="L509"><a href="#L509"> 509</a>   intro c ⟨hon, hc⟩</span>
+<span id="L510"><a href="#L510"> 510</a>   rcases hc with ⟨hsep, hfar⟩ | ⟨h5, hns, hew⟩ | ⟨h5, hns, hrb, hcf⟩ | ⟨h5, hew, hcb, hrf⟩</span>
+<span id="L511"><a href="#L511"> 511</a>   · obtain ⟨σ, hσ, hs⟩ := sep_phase N x y hN2 c hon hsep hfar</span>
+<span id="L512"><a href="#L512"> 512</a>     exact ⟨σ, none, hσ, hs⟩</span>
+<span id="L513"><a href="#L513"> 513</a>   · exact corner_phase h2 N d0 W x y hT c hon h5 hns hew</span>
+<span id="L514"><a href="#L514"> 514</a>   · exact ns_phase h2 N d0 W x y hstrip hN hT c hon h5 hns hrb hcf</span>
+<span id="L515"><a href="#L515"> 515</a>   · exact ew_phase h2 N d0 W x y hstrip hN hT c hon h5 hew hcb hrf</span>
+<span id="L516"><a href="#L516"> 516</a> </span>
+<span id="L517"><a href="#L517"> 517</a> end Phases</span>
+<span id="L518"><a href="#L518"> 518</a> </span>
+<span id="L519"><a href="#L519"> 519</a> /-! ## The start and the target -/</span>
+<span id="L520"><a href="#L520"> 520</a> </span>
+<span id="L521"><a href="#L521"> 521</a> /-- One of three candidates is far from two given values. -/</span>
+<span id="L522"><a href="#L522"> 522</a> lemma pick (a b M : ℕ) : ∃ x, 2 * M ≤ x ∧ x ≤ 6 * M ∧ (x + M ≤ a ∨ a + M ≤ x) ∧</span>
+<span id="L523"><a href="#L523"> 523</a>     (x + M ≤ b ∨ b + M ≤ x) := by</span>
+<span id="L524"><a href="#L524"> 524</a>   by_cases h1 : (2 * M + M ≤ a ∨ a + M ≤ 2 * M) ∧ (2 * M + M ≤ b ∨ b + M ≤ 2 * M)</span>
+<span id="L525"><a href="#L525"> 525</a>   · exact ⟨2 * M, le_rfl, by omega, h1⟩</span>
+<span id="L526"><a href="#L526"> 526</a>   by_cases h3 : (4 * M + M ≤ a ∨ a + M ≤ 4 * M) ∧ (4 * M + M ≤ b ∨ b + M ≤ 4 * M)</span>
+<span id="L527"><a href="#L527"> 527</a>   · exact ⟨4 * M, by omega, by omega, h3⟩</span>
+<span id="L528"><a href="#L528"> 528</a>   refine ⟨6 * M, by omega, le_rfl, ?_, ?_⟩ &lt;;&gt; omega</span>
+<span id="L529"><a href="#L529"> 529</a> </span>
+<span id="L530"><a href="#L530"> 530</a> section Start</span>
+<span id="L531"><a href="#L531"> 531</a> variable {alg : GridAlgo} (h2 : alg.robots = 2)</span>
+<span id="L532"><a href="#L532"> 532</a> </span>
+<span id="L533"><a href="#L533"> 533</a> include h2 in</span>
+<span id="L534"><a href="#L534"> 534</a> /-- **The start**: a start that is not far from every wall (with the robots close) is good. -/</span>
+<span id="L535"><a href="#L535"> 535</a> lemma start_good (N d0 W x y R M : ℕ) (hd0 : R + 10 ≤ d0) (hM : W + 3 ≤ M)</span>
+<span id="L536"><a href="#L536"> 536</a>     (c : GConfig alg.colours alg.robots) (hon : OnGrid N c)</span>
+<span id="L537"><a href="#L537"> 537</a>     (hxr : ∀ i, (c i).pos.1 + M ≤ x ∨ x + M ≤ (c i).pos.1)</span>
+<span id="L538"><a href="#L538"> 538</a>     (hyc : ∀ i, (c i).pos.2 + M ≤ y ∨ y + M ≤ (c i).pos.2) :</span>
+<span id="L539"><a href="#L539"> 539</a>     Good N d0 W x y c ∨ (Close 5 c ∧ ∀ i, Far N N R (c i).pos) := by</span>
+<span id="L540"><a href="#L540"> 540</a>   have hcf : ColFar W y c := fun i =&gt; by rcases hyc i with h | h &lt;;&gt; [left; right] &lt;;&gt; omega</span>
+<span id="L541"><a href="#L541"> 541</a>   have hrf : RowFar W x c := fun i =&gt; by rcases hxr i with h | h &lt;;&gt; [left; right] &lt;;&gt; omega</span>
+<span id="L542"><a href="#L542"> 542</a>   rcases close_or_sep h2 c with h5 | hsep</span>
+<span id="L543"><a href="#L543"> 543</a>   · by_cases hc : ∀ i, Far N N R (c i).pos</span>
+<span id="L544"><a href="#L544"> 544</a>     · exact Or.inr ⟨h5, hc⟩</span>
+<span id="L545"><a href="#L545"> 545</a>     · left</span>
+<span id="L546"><a href="#L546"> 546</a>       push Not at hc</span>
+<span id="L547"><a href="#L547"> 547</a>       obtain ⟨i, hi⟩ := hc</span>
+<span id="L548"><a href="#L548"> 548</a>       refine ⟨hon, Or.inr ?_⟩</span>
+<span id="L549"><a href="#L549"> 549</a>       by_cases hns : NSc N c</span>
+<span id="L550"><a href="#L550"> 550</a>       · by_cases hrb : RowBand N d0 c</span>
+<span id="L551"><a href="#L551"> 551</a>         · exact Or.inr (Or.inl ⟨h5, hns, hrb, hcf⟩)</span>
+<span id="L552"><a href="#L552"> 552</a>         · unfold RowBand at hrb</span>
+<span id="L553"><a href="#L553"> 553</a>           push Not at hrb</span>
+<span id="L554"><a href="#L554"> 554</a>           obtain ⟨j, hj1, hj2⟩ := hrb</span>
+<span id="L555"><a href="#L555"> 555</a>           have hrow : ∀ l, d0 ≤ (c l).pos.1 + 5 ∧ (c l).pos.1 + d0 ≤ N + 4 := by</span>
+<span id="L556"><a href="#L556"> 556</a>             intro l</span>
+<span id="L557"><a href="#L557"> 557</a>             have := h5 j l</span>
+<span id="L558"><a href="#L558"> 558</a>             unfold GridTwoRobotsGlobal.dist at this</span>
+<span id="L559"><a href="#L559"> 559</a>             omega</span>
+<span id="L560"><a href="#L560"> 560</a>           have hi&#x27; := hrow i</span>
+<span id="L561"><a href="#L561"> 561</a>           have hcol : (c i).pos.2 &lt; R ∨ N ≤ (c i).pos.2 + R := by</span>
+<span id="L562"><a href="#L562"> 562</a>             unfold Far at hi</span>
+<span id="L563"><a href="#L563"> 563</a>             by_contra hh</span>
+<span id="L564"><a href="#L564"> 564</a>             push Not at hh</span>
+<span id="L565"><a href="#L565"> 565</a>             exact hi ⟨by omega, by omega, hh.1, hh.2⟩</span>
+<span id="L566"><a href="#L566"> 566</a>           refine Or.inr (Or.inr ⟨h5, fun l =&gt; ?_, fun l =&gt; ?_, hrf⟩)</span>
+<span id="L567"><a href="#L567"> 567</a>           · have := hrow l; constructor &lt;;&gt; omega</span>
+<span id="L568"><a href="#L568"> 568</a>           · have := h5 i l</span>
+<span id="L569"><a href="#L569"> 569</a>             unfold GridTwoRobotsGlobal.dist at this</span>
+<span id="L570"><a href="#L570"> 570</a>             rcases hcol with h | h &lt;;&gt; [left; right] &lt;;&gt; omega</span>
+<span id="L571"><a href="#L571"> 571</a>       · have hcb := colBand_of_notNS h5 hns</span>
+<span id="L572"><a href="#L572"> 572</a>         by_cases hew : EWc N c</span>
+<span id="L573"><a href="#L573"> 573</a>         · exact Or.inr (Or.inr ⟨h5, hew, colBand_mono hcb (by omega), hrf⟩)</span>
+<span id="L574"><a href="#L574"> 574</a>         · exact Or.inl ⟨h5, hns, hew⟩</span>
+<span id="L575"><a href="#L575"> 575</a>   · left</span>
+<span id="L576"><a href="#L576"> 576</a>     refine ⟨hon, Or.inl ⟨hsep, fun i =&gt; ?_⟩⟩</span>
+<span id="L577"><a href="#L577"> 577</a>     have := hxr i</span>
+<span id="L578"><a href="#L578"> 578</a>     unfold GridTwoRobotsGlobal.dist</span>
+<span id="L579"><a href="#L579"> 579</a>     simp only</span>
+<span id="L580"><a href="#L580"> 580</a>     omega</span>
+<span id="L581"><a href="#L581"> 581</a> </span>
+<span id="L582"><a href="#L582"> 582</a> end Start</span>
+<span id="L583"><a href="#L583"> 583</a> </span>
+<span id="L584"><a href="#L584"> 584</a> /-! ## The theorem -/</span>
+<span id="L585"><a href="#L585"> 585</a> </span>
+<span id="L586"><a href="#L586"> 586</a> /-- **Theorem 1 of the report, from the strip lemma**: an algorithm of two robots for which the</span>
+<span id="L587"><a href="#L587"> 587</a> strip lemma holds does not explore some square grid and terminate. -/</span>
+<span id="L588"><a href="#L588"> 588</a> theorem fails_of_strip (alg : GridAlgo) (h2 : alg.robots = 2) (hS : StripNS alg) :</span>
+<span id="L589"><a href="#L589"> 589</a>     ∃ N, 3 ≤ N ∧ ¬ SolvesGrid alg N N := by</span>
+<span id="L590"><a href="#L590"> 590</a>   obtain ⟨B, hB⟩ := centre alg h2</span>
+<span id="L591"><a href="#L591"> 591</a>   set Bn : ℕ := B.toNat with hBn</span>
+<span id="L592"><a href="#L592"> 592</a>   have hBB : B ≤ (Bn : ℤ) := Int.self_le_toNat B</span>
+<span id="L593"><a href="#L593"> 593</a>   set R : ℕ := 2 * Bn + 12 with hR</span>
+<span id="L594"><a href="#L594"> 594</a>   set d0 : ℕ := R + 10 with hd0</span>
+<span id="L595"><a href="#L595"> 595</a>   obtain ⟨D, W, N0, hstrip⟩ := hS d0</span>
+<span id="L596"><a href="#L596"> 596</a>   set M : ℕ := D + W + d0 + 2 * Bn + 40 with hM</span>
+<span id="L597"><a href="#L597"> 597</a>   set N : ℕ := N0 + 8 * M + 8 with hN</span>
+<span id="L598"><a href="#L598"> 598</a>   refine ⟨N, by omega, ?_⟩</span>
+<span id="L599"><a href="#L599"> 599</a>   rintro ⟨hon, hsol⟩</span>
+<span id="L600"><a href="#L600"> 600</a>   set s := alg.start N N with hs</span>
+<span id="L601"><a href="#L601"> 601</a>   have hons : OnGrid N s := fun i =&gt; hon i</span>
+<span id="L602"><a href="#L602"> 602</a>   obtain ⟨i0, i1, h01, hall⟩ := two_robots h2</span>
+<span id="L603"><a href="#L603"> 603</a>   obtain ⟨x, hx1, hx2, hx3, hx4⟩ := pick (s i0).pos.1 (s i1).pos.1 M</span>
+<span id="L604"><a href="#L604"> 604</a>   obtain ⟨y, hy1, hy2, hy3, hy4⟩ := pick (s i0).pos.2 (s i1).pos.2 M</span>
+<span id="L605"><a href="#L605"> 605</a>   have hxr : ∀ i, (s i).pos.1 + M ≤ x ∨ x + M ≤ (s i).pos.1 := by</span>
+<span id="L606"><a href="#L606"> 606</a>     intro i; rcases hall i with rfl | rfl &lt;;&gt; omega</span>
+<span id="L607"><a href="#L607"> 607</a>   have hyc : ∀ i, (s i).pos.2 + M ≤ y ∨ y + M ≤ (s i).pos.2 := by</span>
+<span id="L608"><a href="#L608"> 608</a>     intro i; rcases hall i with rfl | rfl &lt;;&gt; omega</span>
+<span id="L609"><a href="#L609"> 609</a>   have hT : TargetOK N d0 W D x y := ⟨by omega, by omega, by omega, by omega, by omega⟩</span>
+<span id="L610"><a href="#L610"> 610</a>   have hph := phases_ok h2 N d0 W x y hstrip (by omega) (by omega) hT</span>
+<span id="L611"><a href="#L611"> 611</a>   have hit := iterate_phases N N (Good N d0 W x y) (Avoid (x, y)) hph</span>
+<span id="L612"><a href="#L612"> 612</a>   -- a scheduler that avoids the target from the start</span>
+<span id="L613"><a href="#L613"> 613</a>   have hmain : ∃ σ, AdmF alg N N s σ ∧ ∀ t, Avoid (x, y) (runF alg N N s σ t) := by</span>
+<span id="L614"><a href="#L614"> 614</a>     rcases start_good h2 N d0 W x y R M (by omega) (by omega) s hons hxr hyc with hg | ⟨h5, hfar⟩</span>
+<span id="L615"><a href="#L615"> 615</a>     · exact hit s hg</span>
+<span id="L616"><a href="#L616"> 616</a>     · -- Lemma 4 (the centre)</span>
+<span id="L617"><a href="#L617"> 617</a>       obtain ⟨σ0, hσ0⟩ := admF_exists alg N N s</span>
+<span id="L618"><a href="#L618"> 618</a>       have hfar3 : ∀ i, Far N N 3 (runG alg N N σ0 0 i).pos := by</span>
+<span id="L619"><a href="#L619"> 619</a>         intro i; have := hfar i; show Far N N 3 (s i).pos; unfold Far at this ⊢; omega</span>
+<span id="L620"><a href="#L620"> 620</a>       have hd7 : ∀ i j, gdist (runG alg N N σ0 0 i).pos (runG alg N N σ0 0 j).pos ≤ 7 := by</span>
+<span id="L621"><a href="#L621"> 621</a>         intro i j; have := h5 i j; show gdist (s i).pos (s j).pos ≤ 7; omega</span>
+<span id="L622"><a href="#L622"> 622</a>       obtain ⟨σ1, hσ1, -, ρ, hcase⟩ := hB N N σ0 0 (fun t ht =&gt; absurd ht (Nat.not_lt_zero t))</span>
+<span id="L623"><a href="#L623"> 623</a>         hfar3 hd7</span>
+<span id="L624"><a href="#L624"> 624</a>       have hσ1&#x27; := (adm_iff alg N N σ1).mp hσ1</span>
+<span id="L625"><a href="#L625"> 625</a>       have hrun : ∀ t, runG alg N N σ1 t = runF alg N N s σ1 t := runG_eq alg N N σ1</span>
+<span id="L626"><a href="#L626"> 626</a>       rcases hcase with hA | ⟨j, t2, -, hband, -, hnear, hd1⟩</span>
+<span id="L627"><a href="#L627"> 627</a>       · refine ⟨σ1, hσ1&#x27;, fun t i e =&gt; ?_⟩</span>
+<span id="L628"><a href="#L628"> 628</a>         have h1 := hA t (Nat.zero_le t) i</span>
+<span id="L629"><a href="#L629"> 629</a>         have h0 := hA 0 le_rfl i0</span>
+<span id="L630"><a href="#L630"> 630</a>         rw [hrun] at h1</span>
+<span id="L631"><a href="#L631"> 631</a>         rw [hrun] at h0</span>
+<span id="L632"><a href="#L632"> 632</a>         rw [e] at h1</span>
+<span id="L633"><a href="#L633"> 633</a>         have hs0 : runF alg N N s σ1 0 = s := rfl</span>
+<span id="L634"><a href="#L634"> 634</a>         rw [hs0] at h0</span>
+<span id="L635"><a href="#L635"> 635</a>         have := hxr i0</span>
+<span id="L636"><a href="#L636"> 636</a>         unfold boxOK GridTwoRobotsCentre.toZ at h1 h0</span>
+<span id="L637"><a href="#L637"> 637</a>         simp only at h1 h0</span>
+<span id="L638"><a href="#L638"> 638</a>         omega</span>
+<span id="L639"><a href="#L639"> 639</a>       · -- the band, then a good configuration at `t2`</span>
+<span id="L640"><a href="#L640"> 640</a>         have hb : ∀ t, t ≤ t2 → ∀ i, (j = true → (runF alg N N s σ1 t i).pos.2 ≤ (s i0).pos.2 + 2 * Bn ∧</span>
+<span id="L641"><a href="#L641"> 641</a>             (s i0).pos.2 ≤ (runF alg N N s σ1 t i).pos.2 + 2 * Bn) ∧</span>
+<span id="L642"><a href="#L642"> 642</a>             (j = false → (runF alg N N s σ1 t i).pos.1 ≤ (s i0).pos.1 + 2 * Bn ∧</span>
+<span id="L643"><a href="#L643"> 643</a>             (s i0).pos.1 ≤ (runF alg N N s σ1 t i).pos.1 + 2 * Bn) := by</span>
+<span id="L644"><a href="#L644"> 644</a>           intro t ht i</span>
+<span id="L645"><a href="#L645"> 645</a>           have h1 := hband t (Nat.zero_le t) ht i</span>
+<span id="L646"><a href="#L646"> 646</a>           have h0 := hband 0 le_rfl (Nat.zero_le t2) i0</span>
+<span id="L647"><a href="#L647"> 647</a>           rw [hrun] at h1 h0</span>
+<span id="L648"><a href="#L648"> 648</a>           have hs0 : runF alg N N s σ1 0 = s := rfl</span>
+<span id="L649"><a href="#L649"> 649</a>           rw [hs0] at h0</span>
+<span id="L650"><a href="#L650"> 650</a>           unfold bandOK cz GridTwoRobotsCentre.toZ at h1 h0</span>
+<span id="L651"><a href="#L651"> 651</a>           cases j &lt;;&gt; simp at h1 h0 ⊢ &lt;;&gt; omega</span>
+<span id="L652"><a href="#L652"> 652</a>         have hsafe : ∀ t, t ≤ t2 → Avoid (x, y) (runF alg N N s σ1 t) := by</span>
+<span id="L653"><a href="#L653"> 653</a>           intro t ht i e</span>
+<span id="L654"><a href="#L654"> 654</a>           have := hb t ht i</span>
+<span id="L655"><a href="#L655"> 655</a>           rw [e] at this</span>
+<span id="L656"><a href="#L656"> 656</a>           simp only at this</span>
+<span id="L657"><a href="#L657"> 657</a>           have h3 := hxr i0</span>
+<span id="L658"><a href="#L658"> 658</a>           have h4 := hyc i0</span>
+<span id="L659"><a href="#L659"> 659</a>           cases j &lt;;&gt; simp at this &lt;;&gt; omega</span>
+<span id="L660"><a href="#L660"> 660</a>         set c2 := runF alg N N s σ1 t2 with hc2</span>
+<span id="L661"><a href="#L661"> 661</a>         have hon2 : OnGrid N c2 := onGrid_runF N s σ1 hons t2</span>
+<span id="L662"><a href="#L662"> 662</a>         have hcl2 : Close 5 c2 := by</span>
+<span id="L663"><a href="#L663"> 663</a>           intro i&#x27; j&#x27;; have h := hd1 i&#x27; j&#x27;; simp only [hrun] at h; rw [← hc2] at h; omega</span>
+<span id="L664"><a href="#L664"> 664</a>         obtain ⟨i2, hi2⟩ := hnear</span>
+<span id="L665"><a href="#L665"> 665</a>         rw [hrun, ← hc2] at hi2</span>
+<span id="L666"><a href="#L666"> 666</a>         have hfar0 := hfar i0</span>
+<span id="L667"><a href="#L667"> 667</a>         unfold Far at hfar0 hi2</span>
+<span id="L668"><a href="#L668"> 668</a>         have hgood : Good N d0 W x y c2 := by</span>
+<span id="L669"><a href="#L669"> 669</a>           refine ⟨hon2, Or.inr (Or.inr ?_)⟩</span>
+<span id="L670"><a href="#L670"> 670</a>           cases j</span>
+<span id="L671"><a href="#L671"> 671</a>           · -- rows stay near the start: the EW-mode</span>
+<span id="L672"><a href="#L672"> 672</a>             have hb2 : ∀ i, (c2 i).pos.1 ≤ (s i0).pos.1 + 2 * Bn ∧</span>
+<span id="L673"><a href="#L673"> 673</a>                 (s i0).pos.1 ≤ (c2 i).pos.1 + 2 * Bn := fun i =&gt; (hb t2 le_rfl i).2 rfl</span>
+<span id="L674"><a href="#L674"> 674</a>             have hr2 := hb2 i2</span>
+<span id="L675"><a href="#L675"> 675</a>             have hcol : (c2 i2).pos.2 &lt; 3 ∨ N ≤ (c2 i2).pos.2 + 3 := by</span>
+<span id="L676"><a href="#L676"> 676</a>               by_contra hh; push Not at hh; exact hi2 ⟨by omega, by omega, hh.1, hh.2⟩</span>
+<span id="L677"><a href="#L677"> 677</a>             right</span>
+<span id="L678"><a href="#L678"> 678</a>             refine ⟨hcl2, fun i =&gt; ?_, fun i =&gt; ?_, fun i =&gt; ?_⟩</span>
+<span id="L679"><a href="#L679"> 679</a>             · have := hb2 i; constructor &lt;;&gt; omega</span>
+<span id="L680"><a href="#L680"> 680</a>             · have := hcl2 i2 i</span>
+<span id="L681"><a href="#L681"> 681</a>               unfold GridTwoRobotsGlobal.dist at this</span>
+<span id="L682"><a href="#L682"> 682</a>               rcases hcol with h | h &lt;;&gt; [left; right] &lt;;&gt; omega</span>
+<span id="L683"><a href="#L683"> 683</a>             · have := hb2 i; have := hxr i0</span>
+<span id="L684"><a href="#L684"> 684</a>               rcases this with h | h &lt;;&gt; [left; right] &lt;;&gt; omega</span>
+<span id="L685"><a href="#L685"> 685</a>           · -- columns stay near the start: the NS-mode</span>
+<span id="L686"><a href="#L686"> 686</a>             have hb2 : ∀ i, (c2 i).pos.2 ≤ (s i0).pos.2 + 2 * Bn ∧</span>
+<span id="L687"><a href="#L687"> 687</a>                 (s i0).pos.2 ≤ (c2 i).pos.2 + 2 * Bn := fun i =&gt; (hb t2 le_rfl i).1 rfl</span>
+<span id="L688"><a href="#L688"> 688</a>             have hr2 := hb2 i2</span>
+<span id="L689"><a href="#L689"> 689</a>             have hrow : (c2 i2).pos.1 &lt; 3 ∨ N ≤ (c2 i2).pos.1 + 3 := by</span>
+<span id="L690"><a href="#L690"> 690</a>               by_contra hh; push Not at hh; exact hi2 ⟨hh.1, hh.2, by omega, by omega⟩</span>
+<span id="L691"><a href="#L691"> 691</a>             left</span>
+<span id="L692"><a href="#L692"> 692</a>             refine ⟨hcl2, fun i =&gt; ?_, fun i =&gt; ?_, fun i =&gt; ?_⟩</span>
+<span id="L693"><a href="#L693"> 693</a>             · have := hb2 i; constructor &lt;;&gt; omega</span>
+<span id="L694"><a href="#L694"> 694</a>             · have := hcl2 i2 i</span>
+<span id="L695"><a href="#L695"> 695</a>               unfold GridTwoRobotsGlobal.dist at this</span>
+<span id="L696"><a href="#L696"> 696</a>               rcases hrow with h | h &lt;;&gt; [left; right] &lt;;&gt; omega</span>
+<span id="L697"><a href="#L697"> 697</a>             · have := hb2 i; have := hyc i0</span>
+<span id="L698"><a href="#L698"> 698</a>               rcases this with h | h &lt;;&gt; [left; right] &lt;;&gt; omega</span>
+<span id="L699"><a href="#L699"> 699</a>         obtain ⟨σ2, hσ2, hsafe2⟩ := hit c2 hgood</span>
+<span id="L700"><a href="#L700"> 700</a>         refine ⟨glue alg σ1 σ2 t2, admF_glue N N s σ1 σ2 t2 hσ1&#x27; hσ2, fun t =&gt; ?_⟩</span>
+<span id="L701"><a href="#L701"> 701</a>         by_cases ht : t ≤ t2</span>
+<span id="L702"><a href="#L702"> 702</a>         · rw [runF_glue_pre N N s σ1 σ2 t2 t ht]; exact hsafe t ht</span>
+<span id="L703"><a href="#L703"> 703</a>         · obtain ⟨u, rfl⟩ : ∃ u, t = t2 + u := ⟨t - t2, by omega⟩</span>
+<span id="L704"><a href="#L704"> 704</a>           rw [runF_glue_post]; exact hsafe2 u</span>
+<span id="L705"><a href="#L705"> 705</a>   obtain ⟨σ, hσ, hav⟩ := hmain</span>
+<span id="L706"><a href="#L706"> 706</a>   obtain ⟨T, -, hvis⟩ := hsol σ ((adm_iff alg N N σ).mpr hσ)</span>
+<span id="L707"><a href="#L707"> 707</a>   obtain ⟨t, -, i, hi⟩ := mem_visitedG (hvis (mem_allNodes (show x &lt; N by omega)</span>
+<span id="L708"><a href="#L708"> 708</a>     (show y &lt; N by omega)))</span>
+<span id="L709"><a href="#L709"> 709</a>   rw [runG_eq] at hi</span>
+<span id="L710"><a href="#L710"> 710</a>   exact hav t i hi</span>
+<span id="L711"><a href="#L711"> 711</a> </span>
+<span id="L712"><a href="#L712"> 712</a> end MobilityMatters.Theorems.GridTwoRobotsFail</span>
+<span id="L713"><a href="#L713"> 713</a> </span>
+<span id="L714"><a href="#L714"> 714</a> #print axioms MobilityMatters.Theorems.GridTwoRobotsFail.fails_of_strip</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

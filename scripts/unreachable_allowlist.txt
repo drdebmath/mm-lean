@@ -1,0 +1,42 @@
+# Modules under MobilityMatters/ that no library root imports (12 Nov 2026).
+# They compiled in the per-file benchmark of 12 Nov 2026 (ownscratch/bench/times.tsv, exit 0),
+# but `lake build` does not check them: import each one or remove it, then drop its line.
+# `scripts/check_reachable.py` fails on any unreachable module not listed here.
+# Format: `Module  # reason`; the reason is required.
+MobilityMatters.Formalization.ContractExamples  # examples of the framework shapes, not part of the library
+MobilityMatters.Formalization.TimingExamples  # examples of the framework shapes, not part of the library
+MobilityMatters.Matter.CyclicPortEquivalence  # amoebot cyclic-port development, not wired into the matter assembler
+MobilityMatters.Matter.CyclicPortMovement  # amoebot cyclic-port development, not wired into the matter assembler
+MobilityMatters.Matter.CyclicPortObservationCoverage  # amoebot cyclic-port development, not wired into the matter assembler
+MobilityMatters.Matter.CyclicPortProgram  # amoebot cyclic-port development, not wired into the matter assembler
+MobilityMatters.Survey.ObliviousExploration.ExecutableRepairedWitness  # earlier oblivious-exploration adapter (repaired/serial models), superseded by the generated models
+MobilityMatters.Survey.ObliviousExploration.RepairedRingThreshold  # earlier oblivious-exploration adapter (repaired/serial models), superseded by the generated models
+MobilityMatters.Survey.ObliviousExploration.RepairedScopedModel  # earlier oblivious-exploration adapter (repaired/serial models), superseded by the generated models
+MobilityMatters.Survey.ObliviousExploration.RepairedThreeWitness  # earlier oblivious-exploration adapter (repaired/serial models), superseded by the generated models
+MobilityMatters.Survey.ObliviousExploration.RingAsyncImpossibilities  # earlier oblivious-exploration adapter (repaired/serial models), superseded by the generated models
+MobilityMatters.Survey.ObliviousExploration.RingAsyncMultiplicity  # earlier oblivious-exploration adapter (repaired/serial models), superseded by the generated models
+MobilityMatters.Survey.ObliviousExploration.RingExclusiveViews  # earlier oblivious-exploration adapter (repaired/serial models), superseded by the generated models
+MobilityMatters.Survey.ObliviousExploration.RingRoundAsyncAdapter  # earlier oblivious-exploration adapter (repaired/serial models), superseded by the generated models
+MobilityMatters.Survey.ObliviousExploration.RingSafetyAdapter  # earlier oblivious-exploration adapter (repaired/serial models), superseded by the generated models
+MobilityMatters.Survey.ObliviousExploration.SerialAsyncScopedModel  # earlier oblivious-exploration adapter (repaired/serial models), superseded by the generated models
+MobilityMatters.Survey.ObliviousExploration.SerialBatchAdapter  # earlier oblivious-exploration adapter (repaired/serial models), superseded by the generated models
+MobilityMatters.Survey.Rendezvous  # umbrella module of the family; the library imports the family files directly
+MobilityMatters.Theorems.FiniteDeterministicOrbit  # standalone development that compiles; not yet imported
+MobilityMatters.Theorems.GraphAgentFiniteCoverage  # standalone development that compiles; not yet imported
+MobilityMatters.Theorems.IncreasingDFSStack  # standalone development that compiles; not yet imported
+MobilityMatters.Theorems.TreesEveryN  # standalone development that compiles; not yet imported
+MobilityMatters.Variants.Dispersion.ArbitrarySweep  # variant development not wired to a generated model
+MobilityMatters.Variants.Dispersion.RootedSweep  # variant development not wired to a generated model
+MobilityMatters.Variants.Exploration.CycleControl  # variant development not wired to a generated model
+MobilityMatters.Variants.Exploration.PathSweep  # variant development not wired to a generated model
+MobilityMatters.Variants.Exploration.Stop  # variant development not wired to a generated model
+MobilityMatters.Variants.Gathering.MidpointLimits  # variant development not wired to a generated model
+MobilityMatters.Variants.Gathering.MidpointSchedules  # variant development not wired to a generated model
+MobilityMatters.Variants.Gathering.TwoSsync  # variant development not wired to a generated model
+MobilityMatters.Variants.ObliviousExploration.CorrectedThreeExecutable  # variant development not wired to a generated model
+MobilityMatters.Variants.ObliviousExploration.CorrectedThreeViewOrder  # variant development not wired to a generated model
+MobilityMatters.Variants.Rendezvous.CycleSymmetry  # variant development not wired to a generated model
+MobilityMatters.Theorems.TreesEveryNPumping  # work in progress of another session (appeared 12 Nov 2026, untracked): continuation of TreesEveryN, compiles, no sorry; import with TreesEveryN when that report is formalised
+MobilityMatters.Survey.Dispersion.DirectedDFS  # hub task 2 (blocked): docstring only, no declarations; documents the counterexample family to Lemma 16 of [Italiano2022Directed] (audit proof/hub-audit-2026-11-13.md)
+MobilityMatters.Survey.BlackHoleSearch.TokensProtocol  # hub task 10 (submitted, review "check", not accepted): token-model audit; import when accepted
+MobilityMatters.Survey.ExplorationLuminous.GridAsyncPhi2.A1Thin.Width1  # hub task 671 (cancelled task 606): comment-only record, no import, no declaration; the statement is believed false for long lines (obstruction: hub task 630)

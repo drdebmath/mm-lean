@@ -1,0 +1,330 @@
+{
+ "hash": "01ee186799ab2c6be26457276d3ded060a79dfbbcb9c811c89a69ff21da94418",
+ "messages": [
+  {
+   "caption": "",
+   "data": "Assemble.GraphRobots.Topology : Type",
+   "endPos": {
+    "column": 6,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 16
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "inductive MobilityMatters.Assemble.GraphRobots.Topology : Type\nnumber of parameters: 0\nconstructors:\nMobilityMatters.Assemble.GraphRobots.Topology.arbitrary : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.ring : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.tree : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.grid : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.torus : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.triangular : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.complete : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.hypercube : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.bipartite : Assemble.GraphRobots.Topology",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Problems.ExplorePerpetual : {V : Type u_1} → (ℕ → V) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.ExplorePerpetual.{u_1} : {V : Type u_1} → (ℕ → V) → Prop :=\nfun {V} w => ∀ (v : V), ∃ t, w t = v",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"mobile-agents-on-graphs/topology/ring\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"oblivious-exploration\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"ring\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Graphs.IsTreeTopology.isBipartite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "endPos": {
+    "column": 6,
+    "line": 33
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 33
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Graphs.IsGrid.isBipartite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "endPos": {
+    "column": 6,
+    "line": 34
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 34
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Graphs.IsHypercube.isBipartite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "endPos": {
+    "column": 6,
+    "line": 35
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 35
+   },
+   "severity": "information"
+  }
+ ],
+ "seconds": 49.7,
+ "exit": 0,
+ "wrong_messages": [
+  {
+   "caption": "",
+   "data": "Unknown identifier `Assemble.GraphRobots.TopologyX`",
+   "endPos": {
+    "column": 38,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "lean.unknownIdentifier._namedError",
+   "pos": {
+    "column": 8,
+    "line": 16
+   },
+   "severity": "error"
+  },
+  {
+   "caption": "",
+   "data": "inductive MobilityMatters.Assemble.GraphRobots.Topology : Type\nnumber of parameters: 0\nconstructors:\nMobilityMatters.Assemble.GraphRobots.Topology.arbitrary : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.ring : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.tree : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.grid : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.torus : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.triangular : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.complete : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.hypercube : Assemble.GraphRobots.Topology\nMobilityMatters.Assemble.GraphRobots.Topology.bipartite : Assemble.GraphRobots.Topology",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Problems.ExplorePerpetual : {V : Type u_1} → (ℕ → V) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.ExplorePerpetual.{u_1} : {V : Type u_1} → (ℕ → V) → Prop :=\nfun {V} w => ∀ (v : V), ∃ t, w t = v",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"mobile-agents-on-graphs/topology/ring\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"oblivious-exploration\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"ring\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Graphs.IsTreeTopology.isBipartite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "endPos": {
+    "column": 6,
+    "line": 33
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 33
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Graphs.IsGrid.isBipartite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "endPos": {
+    "column": 6,
+    "line": 34
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 34
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Graphs.IsHypercube.isBipartite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "endPos": {
+    "column": 6,
+    "line": 35
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 35
+   },
+   "severity": "information"
+  }
+ ],
+ "wrong_exit": 1
+}

@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: TorusChiralTwoEvery.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-TorusChiralTwoEvery.html">Formalization</a> · <code>MobilityMatters/Theorems/TorusChiralTwoEvery.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Theorems.TorusChiralTwoTorus</span>
+<span id="L4"><a href="#L4">   4</a> </span>
+<span id="L5"><a href="#L5">   5</a> @[expose] public section</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> set_option linter.unusedSimpArgs false</span>
+<span id="L8"><a href="#L8">   8</a> set_option linter.unusedVariables false</span>
+<span id="L9"><a href="#L9">   9</a> set_option linter.unusedSectionVars false</span>
+<span id="L10"><a href="#L10">  10</a> </span>
+<span id="L11"><a href="#L11">  11</a> /-!</span>
+<span id="L12"><a href="#L12">  12</a> # Three robots with two colours explore every torus with chirality (`φ = 2`)</span>
+<span id="L13"><a href="#L13">  13</a> </span>
+<span id="L14"><a href="#L14">  14</a> **Linkage to the survey (artifact audit, hub task 330).**  Class: a supporting file of a proof of</span>
+<span id="L15"><a href="#L15">  15</a> generated rows.  `c121_solves` is used by `Survey/ExplorationLuminous/GeneratedTorusChiralTwo.lean`</span>
+<span id="L16"><a href="#L16">  16</a> for the row `obligation_Darwich2023Torus_torus_fsync_perpetual_chirality_phi2_0`</span>
+<span id="L17"><a href="#L17">  17</a> (`result_A1_chirality_phi2`) and the upper half of</span>
+<span id="L18"><a href="#L18">  18</a> `obligation_optimal_colours_torus_fsync_perpetual_chirality_phi2`</span>
+<span id="L19"><a href="#L19">  19</a> (`optimal_colours_chirality_phi2_upper`); its lemmas (`realAt_map`, `realAt_relift`, …) are also</span>
+<span id="L20"><a href="#L20">  20</a> used by `Theorems/TorusChiralPhi1Every.lean`.  c121 is search-found, not the paper&#x27;s `A₁`.</span>
+<span id="L21"><a href="#L21">  21</a> Reachable (root import).</span>
+<span id="L22"><a href="#L22">  22</a> </span>
+<span id="L23"><a href="#L23">  23</a> The algorithm **c121** (three robots, two colours `A`, `B`; `Theorems/TorusChiralTwoLocal.lean`,</span>
+<span id="L24"><a href="#L24">  24</a> found by the search of `search/torus`) **explores every `C × R` torus with `C, R ≥ 7`</span>
+<span id="L25"><a href="#L25">  25</a> perpetually**, with exclusivity, under every admissible scheduler of the torus model of</span>
+<span id="L26"><a href="#L26">  26</a> `Assemble/LuminousTorus.lean` (`φ = 2`) **with chirality** (the frames are the four rotations):</span>
+<span id="L27"><a href="#L27">  27</a> `c121_solves`.  The sides `C, R ≥ 7 = 2 · 3 + 1` are exactly the tori the model lets an</span>
+<span id="L28"><a href="#L28">  28</a> algorithm of three robots admit.</span>
+<span id="L29"><a href="#L29">  29</a> </span>
+<span id="L30"><a href="#L30">  30</a> The proof follows the one of A₂ (`TorusThreeEvery`):</span>
+<span id="L31"><a href="#L31">  31</a> </span>
+<span id="L32"><a href="#L32">  32</a> * **the cycle** (`cycle`): from the column `K` (`A`, `B`, `B` upwards) at the base point `X`,</span>
+<span id="L33"><a href="#L33">  33</a>   two rounds of turn (`T1`, `T2`); the horizontal pair `A B` travels north along the columns</span>
+<span id="L34"><a href="#L34">  34</a>   `-1`, `0` (`V k`, `stepV`) and arrives under its landmark (`Va j`); the vertical pair travels</span>
+<span id="L35"><a href="#L35">  35</a>   west along the rows `-2`, `-1` (`H k`, `stepH`) and arrives east of its landmark (`Ha j`); two</span>
+<span id="L36"><a href="#L36">  36</a>   rounds of end (`E1`, `E2`), and after `C + R - 1` rounds the robots form the column again at</span>
+<span id="L37"><a href="#L37">  37</a>   `X + (0, -2)`; meanwhile every node of the rows `-1` and `-2` of `X` was visited;</span>
+<span id="L38"><a href="#L38">  38</a> * **exclusivity** (`phase_inj`, `phase_step`): every configuration of the run is one of the sets</span>
+<span id="L39"><a href="#L39">  39</a>   of the cycle, lifted faithfully;</span>
+<span id="L40"><a href="#L40">  40</a> * **perpetual exploration** (`c121_explores`): the `n`-th cycle visits the rows `-2n - 1` and</span>
+<span id="L41"><a href="#L41">  41</a>   `-2n - 2`, so every row is visited again and again.</span>
+<span id="L42"><a href="#L42">  42</a> </span>
+<span id="L43"><a href="#L43">  43</a> The run is deterministic: every robot of every set of the cycle sees a pattern with a single</span>
+<span id="L44"><a href="#L44">  44</a> move under the four rotations (`cmTab_spec`).</span>
+<span id="L45"><a href="#L45">  45</a> -/</span>
+<span id="L46"><a href="#L46">  46</a> </span>
+<span id="L47"><a href="#L47">  47</a> namespace MobilityMatters.Theorems.TorusChiralTwoEvery</span>
+<span id="L48"><a href="#L48">  48</a> </span>
+<span id="L49"><a href="#L49">  49</a> open MobilityMatters.Assemble.LuminousTorus MobilityMatters.Theorems.TorusChiralTwoLocal</span>
+<span id="L50"><a href="#L50">  50</a>   MobilityMatters.Theorems.TorusChiralTwoTorus</span>
+<span id="L51"><a href="#L51">  51</a> open MobilityMatters.Theorems.TorusQ4Local (P)</span>
+<span id="L52"><a href="#L52">  52</a> open MobilityMatters.Theorems.TorusQ4Torus (proj shift_proj proj_add proj_eq_iff proj_add_cancel</span>
+<span id="L53"><a href="#L53">  53</a>   nearOffsets FaithfulS)</span>
+<span id="L54"><a href="#L54">  54</a> </span>
+<span id="L55"><a href="#L55">  55</a> variable {C R : ℕ}</span>
+<span id="L56"><a href="#L56">  56</a> </span>
+<span id="L57"><a href="#L57">  57</a> /-! ## Generic steps -/</span>
+<span id="L58"><a href="#L58">  58</a> </span>
+<span id="L59"><a href="#L59">  59</a> /-- Mapping the lifted robots by a map `φ` that keeps the nodes of `S` apart. -/</span>
+<span id="L60"><a href="#L60">  60</a> lemma realAt_map {c c&#x27; : TConfig C R 2 3} {X : P} {S T : List Q} (φ : Q → Q)</span>
+<span id="L61"><a href="#L61">  61</a>     (hT : T = S.map φ) (hinjS : ∀ x ∈ S, ∀ y ∈ S, (φ x).1 = (φ y).1 → x = y) {rel : Fin 3 → P}</span>
+<span id="L62"><a href="#L62">  62</a>     (himg : ∀ x, x ∈ S ↔ ∃ i, (rel i, (c i).col) = x) (hinj : Function.Injective rel)</span>
+<span id="L63"><a href="#L63">  63</a>     (hc&#x27; : ∀ i, (c&#x27; i).pos = proj C R (X + (φ (rel i, (c i).col)).1) ∧</span>
+<span id="L64"><a href="#L64">  64</a>       (c&#x27; i).col = (φ (rel i, (c i).col)).2) : RealAt c&#x27; X T := by</span>
+<span id="L65"><a href="#L65">  65</a>   refine ⟨fun i =&gt; (φ (rel i, (c i).col)).1, fun i =&gt; (hc&#x27; i).1, fun i j hij =&gt; ?_, fun x =&gt; ?_⟩</span>
+<span id="L66"><a href="#L66">  66</a>   · exact hinj (congrArg Prod.fst (hinjS _ (rel_mem himg i) _ (rel_mem himg j) hij))</span>
+<span id="L67"><a href="#L67">  67</a>   · have hcol : ∀ i, ((φ (rel i, (c i).col)).1, (c&#x27; i).col) = φ (rel i, (c i).col) := by</span>
+<span id="L68"><a href="#L68">  68</a>       intro i; rw [(hc&#x27; i).2]</span>
+<span id="L69"><a href="#L69">  69</a>     simp only [hcol]</span>
+<span id="L70"><a href="#L70">  70</a>     rw [hT, List.mem_map]</span>
+<span id="L71"><a href="#L71">  71</a>     constructor</span>
+<span id="L72"><a href="#L72">  72</a>     · rintro ⟨y, hy, rfl⟩</span>
+<span id="L73"><a href="#L73">  73</a>       obtain ⟨i, rfl⟩ := (himg y).mp hy</span>
+<span id="L74"><a href="#L74">  74</a>       exact ⟨i, rfl⟩</span>
+<span id="L75"><a href="#L75">  75</a>     · rintro ⟨i, rfl⟩</span>
+<span id="L76"><a href="#L76">  76</a>       exact ⟨_, rel_mem himg i, rfl⟩</span>
+<span id="L77"><a href="#L77">  77</a> </span>
+<span id="L78"><a href="#L78">  78</a> /-- **A determined round**: when every robot sees a pattern of the table with a single move,</span>
+<span id="L79"><a href="#L79">  79</a> the robot makes that move and takes that colour. -/</span>
+<span id="L80"><a href="#L80">  80</a> theorem step_det (F : List (Fin 8)) (hF : F = rotFrames)</span>
+<span id="L81"><a href="#L81">  81</a>     {c : TConfig C R 2 3} {X : P} {S : List Q} (σ : Fin 3 → Fin 8) (hσ : Adm F c σ)</span>
+<span id="L82"><a href="#L82">  82</a>     {rel : Fin 3 → P} (hc : ∀ i, (c i).pos = proj C R (X + rel i)) (hinj : Function.Injective rel)</span>
+<span id="L83"><a href="#L83">  83</a>     (himg : ∀ x, x ∈ S ↔ ∃ i, (rel i, (c i).col) = x) (hfa : FaithfulS C R (S.map Prod.fst))</span>
+<span id="L84"><a href="#L84">  84</a>     (mv : Fin 3 → P × Fin 2) (hmv : ∀ i, pm ((c i).col, patOf S (rel i)) = [mv i]) :</span>
+<span id="L85"><a href="#L85">  85</a>     ∀ i, (tstep F σ c i).pos = proj C R (X + (rel i + (mv i).1)) ∧</span>
+<span id="L86"><a href="#L86">  86</a>       (tstep F σ c i).col = (mv i).2 := by</span>
+<span id="L87"><a href="#L87">  87</a>   intro i</span>
+<span id="L88"><a href="#L88">  88</a>   have h := move_mem F hF hc hinj himg hfa i (σ i) (hσ i).1 (hσ i).2 (inTab_of_pm (hmv i))</span>
+<span id="L89"><a href="#L89">  89</a>   rw [hmv i, List.mem_singleton] at h</span>
+<span id="L90"><a href="#L90">  90</a>   refine ⟨?_, ?_⟩</span>
+<span id="L91"><a href="#L91">  91</a>   · rw [tstep_pos, hc, shift_proj, ← add_assoc, ← congrArg Prod.fst h]</span>
+<span id="L92"><a href="#L92">  92</a>   · rw [tstep_col, ← congrArg Prod.snd h]</span>
+<span id="L93"><a href="#L93">  93</a> </span>
+<span id="L94"><a href="#L94">  94</a> /-- No swap, from the moves. -/</span>
+<span id="L95"><a href="#L95">  95</a> lemma noSwap_of {c c&#x27; : TConfig C R 2 3} {X : P} {S : List Q} {rel : Fin 3 → P}</span>
+<span id="L96"><a href="#L96">  96</a>     (hc : ∀ i, (c i).pos = proj C R (X + rel i))</span>
+<span id="L97"><a href="#L97">  97</a>     (himg : ∀ x, x ∈ S ↔ ∃ i, (rel i, (c i).col) = x) (hfa : FaithfulS C R (S.map Prod.fst))</span>
+<span id="L98"><a href="#L98">  98</a>     (d : Fin 3 → P) (hc&#x27; : ∀ i, (c&#x27; i).pos = proj C R (X + (rel i + d i)))</span>
+<span id="L99"><a href="#L99">  99</a>     (hd : ∀ i, d i ∈ nearOffsets)</span>
+<span id="L100"><a href="#L100"> 100</a>     (hns : ∀ i j, i ≠ j → rel i + d i = rel j → rel j + d j = rel i → False) : NoSwap c c&#x27; := by</span>
+<span id="L101"><a href="#L101"> 101</a>   intro i j hij ⟨h1, h2⟩</span>
+<span id="L102"><a href="#L102"> 102</a>   rw [hc&#x27; i, hc j, proj_add_cancel] at h1</span>
+<span id="L103"><a href="#L103"> 103</a>   rw [hc&#x27; j, hc i, proj_add_cancel] at h2</span>
+<span id="L104"><a href="#L104"> 104</a>   exact hns i j hij (hfa _ (relpos_mem himg i) _ (relpos_mem himg j) _ (hd i) h1)</span>
+<span id="L105"><a href="#L105"> 105</a>     (hfa _ (relpos_mem himg j) _ (relpos_mem himg i) _ (hd j) h2)</span>
+<span id="L106"><a href="#L106"> 106</a> </span>
+<span id="L107"><a href="#L107"> 107</a> /-- **A determined round on a faithful set**: every robot `x` of `S` sees a pattern with the</span>
+<span id="L108"><a href="#L108"> 108</a> single move `d x`; the robots go to the images, which are apart and do not swap. -/</span>
+<span id="L109"><a href="#L109"> 109</a> theorem step_map (F : List (Fin 8)) (hF : F = rotFrames) {c : TConfig C R 2 3} {X : P}</span>
+<span id="L110"><a href="#L110"> 110</a>     {S T : List Q} (σ : Fin 3 → Fin 8) (hσ : Adm F c σ) (h : RealAt c X S)</span>
+<span id="L111"><a href="#L111"> 111</a>     (hfa : FaithfulS C R (S.map Prod.fst)) (d : Q → P × Fin 2)</span>
+<span id="L112"><a href="#L112"> 112</a>     (hd : ∀ x ∈ S, pm (x.2, patOf S x.1) = [d x])</span>
+<span id="L113"><a href="#L113"> 113</a>     (hT : T = S.map fun x =&gt; (x.1 + (d x).1, (d x).2))</span>
+<span id="L114"><a href="#L114"> 114</a>     (hpos : ∀ x ∈ S, ∀ y ∈ S, x.1 + (d x).1 = y.1 + (d y).1 → x = y)</span>
+<span id="L115"><a href="#L115"> 115</a>     (hns : ∀ x ∈ S, ∀ y ∈ S, x ≠ y → x.1 + (d x).1 = y.1 → y.1 + (d y).1 = x.1 → False) :</span>
+<span id="L116"><a href="#L116"> 116</a>     RealAt (tstep F σ c) X T ∧ NoSwap c (tstep F σ c) := by</span>
+<span id="L117"><a href="#L117"> 117</a>   obtain ⟨rel, hc, hinj, himg⟩ := h</span>
+<span id="L118"><a href="#L118"> 118</a>   have hstep := step_det F hF σ hσ hc hinj himg hfa (fun i =&gt; d (rel i, (c i).col))</span>
+<span id="L119"><a href="#L119"> 119</a>     (fun i =&gt; hd _ (rel_mem himg i))</span>
+<span id="L120"><a href="#L120"> 120</a>   refine ⟨realAt_map (fun x =&gt; (x.1 + (d x).1, (d x).2)) hT hpos himg hinj (fun i =&gt; hstep i), ?_⟩</span>
+<span id="L121"><a href="#L121"> 121</a>   apply noSwap_of hc himg hfa (fun i =&gt; (d (rel i, (c i).col)).1) (fun i =&gt; (hstep i).1)</span>
+<span id="L122"><a href="#L122"> 122</a>   · intro i</span>
+<span id="L123"><a href="#L123"> 123</a>     exact pm_near _ _ (by rw [hd _ (rel_mem himg i)]; exact List.mem_singleton_self _)</span>
+<span id="L124"><a href="#L124"> 124</a>   · intro i j hij e1 e2</span>
+<span id="L125"><a href="#L125"> 125</a>     exact hns _ (rel_mem himg i) _ (rel_mem himg j)</span>
+<span id="L126"><a href="#L126"> 126</a>       (fun h =&gt; hij (hinj (congrArg Prod.fst h))) e1 e2</span>
+<span id="L127"><a href="#L127"> 127</a> </span>
+<span id="L128"><a href="#L128"> 128</a> /-- **The relift**: the same configuration, with some lifted nodes moved by periods of the</span>
+<span id="L129"><a href="#L129"> 129</a> torus. -/</span>
+<span id="L130"><a href="#L130"> 130</a> lemma realAt_relift {c : TConfig C R 2 3} {X : P} {S T : List Q} (h : RealAt c X S)</span>
+<span id="L131"><a href="#L131"> 131</a>     (φ : Q → Q) (hφ : ∀ x ∈ S, (φ x).2 = x.2 ∧ proj C R (φ x).1 = proj C R x.1)</span>
+<span id="L132"><a href="#L132"> 132</a>     (hinjS : ∀ x ∈ S, ∀ y ∈ S, (φ x).1 = (φ y).1 → x = y) (hT : T = S.map φ) :</span>
+<span id="L133"><a href="#L133"> 133</a>     RealAt c X T := by</span>
+<span id="L134"><a href="#L134"> 134</a>   obtain ⟨rel, hc, hinj, himg⟩ := h</span>
+<span id="L135"><a href="#L135"> 135</a>   refine realAt_map φ hT hinjS himg hinj (fun i =&gt; ⟨?_, (hφ _ (rel_mem himg i)).1.symm⟩)</span>
+<span id="L136"><a href="#L136"> 136</a>   rw [proj_add, (hφ _ (rel_mem himg i)).2, ← proj_add, hc]</span>
+<span id="L137"><a href="#L137"> 137</a> </span>
+<span id="L138"><a href="#L138"> 138</a> /-! ## Patterns of the travels -/</span>
+<span id="L139"><a href="#L139"> 139</a> </span>
+<span id="L140"><a href="#L140"> 140</a> lemma occC_append_far (S : List Q) (x : Q) (u : P) (h : x.1 ≠ u) :</span>
+<span id="L141"><a href="#L141"> 141</a>     occC (S ++ [x]) u = occC S u := by</span>
+<span id="L142"><a href="#L142"> 142</a>   unfold occC</span>
+<span id="L143"><a href="#L143"> 143</a>   rw [List.find?_append]</span>
+<span id="L144"><a href="#L144"> 144</a>   simp [h]</span>
+<span id="L145"><a href="#L145"> 145</a> </span>
+<span id="L146"><a href="#L146"> 146</a> lemma patOf_append_far (S : List Q) (x : Q) (p : P) (h : ∀ s : Fin 12, p + slot s ≠ x.1) :</span>
+<span id="L147"><a href="#L147"> 147</a>     patOf (S ++ [x]) p = patOf S p := by</span>
+<span id="L148"><a href="#L148"> 148</a>   unfold patOf</span>
+<span id="L149"><a href="#L149"> 149</a>   apply List.map_congr_left</span>
+<span id="L150"><a href="#L150"> 150</a>   intro s _</span>
+<span id="L151"><a href="#L151"> 151</a>   exact occC_append_far _ _ _ (Ne.symm (h s))</span>
+<span id="L152"><a href="#L152"> 152</a> </span>
+<span id="L153"><a href="#L153"> 153</a> lemma patOf_cons_far (S : List Q) (x : Q) (p : P) (h : ∀ s : Fin 12, p + slot s ≠ x.1) :</span>
+<span id="L154"><a href="#L154"> 154</a>     patOf (x :: S) p = patOf S p := by</span>
+<span id="L155"><a href="#L155"> 155</a>   unfold patOf</span>
+<span id="L156"><a href="#L156"> 156</a>   apply List.map_congr_left</span>
+<span id="L157"><a href="#L157"> 157</a>   intro s _</span>
+<span id="L158"><a href="#L158"> 158</a>   rw [occC_cons, if_neg (Ne.symm (h s))]</span>
+<span id="L159"><a href="#L159"> 159</a> </span>
+<span id="L160"><a href="#L160"> 160</a> lemma occC_map_shift (S : List Q) (v u : P) :</span>
+<span id="L161"><a href="#L161"> 161</a>     occC (S.map fun x =&gt; (x.1 + v, x.2)) (u + v) = occC S u := by</span>
+<span id="L162"><a href="#L162"> 162</a>   unfold occC</span>
+<span id="L163"><a href="#L163"> 163</a>   rw [List.find?_map]</span>
+<span id="L164"><a href="#L164"> 164</a>   simp only [Function.comp_def, add_left_inj, Option.map_map]</span>
+<span id="L165"><a href="#L165"> 165</a> </span>
+<span id="L166"><a href="#L166"> 166</a> lemma patOf_map_shift (S : List Q) (v p : P) :</span>
+<span id="L167"><a href="#L167"> 167</a>     patOf (S.map fun x =&gt; (x.1 + v, x.2)) (p + v) = patOf S p := by</span>
+<span id="L168"><a href="#L168"> 168</a>   unfold patOf</span>
+<span id="L169"><a href="#L169"> 169</a>   apply List.map_congr_left</span>
+<span id="L170"><a href="#L170"> 170</a>   intro s _</span>
+<span id="L171"><a href="#L171"> 171</a>   rw [show p + v + slot s = p + slot s + v by abel, occC_map_shift]</span>
+<span id="L172"><a href="#L172"> 172</a> </span>
+<span id="L173"><a href="#L173"> 173</a> lemma slot_l1 : ∀ s : Fin 12, (slot s).1 + (slot s).2 ≤ 2 ∧ (slot s).1 - (slot s).2 ≤ 2 ∧</span>
+<span id="L174"><a href="#L174"> 174</a>     -(slot s).1 + (slot s).2 ≤ 2 ∧ -(slot s).1 - (slot s).2 ≤ 2 := by decide</span>
+<span id="L175"><a href="#L175"> 175</a> </span>
+<span id="L176"><a href="#L176"> 176</a> lemma far_of {p q : P} (h : 3 ≤ (q.1 - p.1) + (q.2 - p.2) ∨ 3 ≤ (q.1 - p.1) - (q.2 - p.2) ∨</span>
+<span id="L177"><a href="#L177"> 177</a>     3 ≤ -(q.1 - p.1) + (q.2 - p.2) ∨ 3 ≤ -(q.1 - p.1) - (q.2 - p.2)) :</span>
+<span id="L178"><a href="#L178"> 178</a>     ∀ s : Fin 12, p + slot s ≠ q := by</span>
+<span id="L179"><a href="#L179"> 179</a>   intro s hs</span>
+<span id="L180"><a href="#L180"> 180</a>   have := slot_l1 s</span>
+<span id="L181"><a href="#L181"> 181</a>   rw [Prod.ext_iff] at hs</span>
+<span id="L182"><a href="#L182"> 182</a>   simp only [Prod.fst_add, Prod.snd_add] at hs</span>
+<span id="L183"><a href="#L183"> 183</a>   omega</span>
+<span id="L184"><a href="#L184"> 184</a> </span>
+<span id="L185"><a href="#L185"> 185</a> /-- The pattern of a robot of a pair `Pr` shifted by `v`, with a far landmark `x` behind. -/</span>
+<span id="L186"><a href="#L186"> 186</a> lemma pat_pair (Pr : List Q) (v : P) (x : Q) (p : P) (h : ∀ s : Fin 12, p + v + slot s ≠ x.1) :</span>
+<span id="L187"><a href="#L187"> 187</a>     patOf (Pr.map (fun y =&gt; (y.1 + v, y.2)) ++ [x]) (p + v) = patOf Pr p := by</span>
+<span id="L188"><a href="#L188"> 188</a>   rw [patOf_append_far _ _ _ h, patOf_map_shift]</span>
+<span id="L189"><a href="#L189"> 189</a> </span>
+<span id="L190"><a href="#L190"> 190</a> /-- The pattern of a far landmark. -/</span>
+<span id="L191"><a href="#L191"> 191</a> lemma pat_land (a b : Q) (u : P) (ha : ∀ s : Fin 12, u + slot s ≠ a.1)</span>
+<span id="L192"><a href="#L192"> 192</a>     (hb : ∀ s : Fin 12, u + slot s ≠ b.1) : patOf [a, b, (u, cB)] u = patOf Bo (0, 0) := by</span>
+<span id="L193"><a href="#L193"> 193</a>   rw [patOf_cons_far _ _ _ ha, patOf_cons_far _ _ _ hb]</span>
+<span id="L194"><a href="#L194"> 194</a>   have : ([(u, cB)] : List Q) = Bo.map fun x =&gt; (x.1 + u, x.2) := by simp [Bo]</span>
+<span id="L195"><a href="#L195"> 195</a>   rw [this]</span>
+<span id="L196"><a href="#L196"> 196</a>   convert patOf_map_shift Bo u (0, 0) using 2</span>
+<span id="L197"><a href="#L197"> 197</a>   simp</span>
+<span id="L198"><a href="#L198"> 198</a> </span>
+<span id="L199"><a href="#L199"> 199</a> lemma V_split (k : ℤ) : V k = PV.map (fun y =&gt; (y.1 + (-1, k), y.2)) ++ [((-1, -1), cB)] := by</span>
+<span id="L200"><a href="#L200"> 200</a>   simp only [V, PV, List.map_cons, List.map_nil, List.cons_append, List.nil_append,</span>
+<span id="L201"><a href="#L201"> 201</a>     Prod.mk_add_mk, zero_add]</span>
+<span id="L202"><a href="#L202"> 202</a>   norm_num</span>
+<span id="L203"><a href="#L203"> 203</a> </span>
+<span id="L204"><a href="#L204"> 204</a> lemma H_split (k : ℤ) : H k = PH.map (fun y =&gt; (y.1 + (-k, -2), y.2)) ++ [((0, -1), cB)] := by</span>
+<span id="L205"><a href="#L205"> 205</a>   simp only [H, PH, List.map_cons, List.map_nil, List.cons_append, List.nil_append,</span>
+<span id="L206"><a href="#L206"> 206</a>     Prod.mk_add_mk, zero_add]</span>
+<span id="L207"><a href="#L207"> 207</a>   norm_num</span>
+<span id="L208"><a href="#L208"> 208</a> </span>
+<span id="L209"><a href="#L209"> 209</a> lemma patV_A {k : ℤ} (hk : 2 ≤ k) : patOf (V k) (-1, k) = patOf PV (0, 0) := by</span>
+<span id="L210"><a href="#L210"> 210</a>   rw [V_split, patOf_append_far _ _ _ (far_of (by simp; omega))]</span>
+<span id="L211"><a href="#L211"> 211</a>   convert patOf_map_shift PV (-1, k) (0, 0) using 2</span>
+<span id="L212"><a href="#L212"> 212</a>   simp</span>
+<span id="L213"><a href="#L213"> 213</a> </span>
+<span id="L214"><a href="#L214"> 214</a> lemma patV_B {k : ℤ} (hk : 2 ≤ k) : patOf (V k) (0, k) = patOf PV (1, 0) := by</span>
+<span id="L215"><a href="#L215"> 215</a>   rw [V_split, patOf_append_far _ _ _ (far_of (by simp; omega))]</span>
+<span id="L216"><a href="#L216"> 216</a>   convert patOf_map_shift PV (-1, k) (1, 0) using 2</span>
+<span id="L217"><a href="#L217"> 217</a>   simp</span>
+<span id="L218"><a href="#L218"> 218</a> </span>
+<span id="L219"><a href="#L219"> 219</a> lemma patV_L {k : ℤ} (hk : 2 ≤ k) : patOf (V k) (-1, -1) = patOf Bo (0, 0) := by</span>
+<span id="L220"><a href="#L220"> 220</a>   unfold V</span>
+<span id="L221"><a href="#L221"> 221</a>   exact pat_land _ _ _ (far_of (by simp; omega)) (far_of (by simp; omega))</span>
+<span id="L222"><a href="#L222"> 222</a> </span>
+<span id="L223"><a href="#L223"> 223</a> lemma patH_A {k : ℤ} (hk : 3 ≤ k) : patOf (H k) (-k, -2) = patOf PH (0, 0) := by</span>
+<span id="L224"><a href="#L224"> 224</a>   rw [H_split, patOf_append_far _ _ _ (far_of (by simp; omega))]</span>
+<span id="L225"><a href="#L225"> 225</a>   convert patOf_map_shift PH (-k, -2) (0, 0) using 2</span>
+<span id="L226"><a href="#L226"> 226</a>   simp</span>
+<span id="L227"><a href="#L227"> 227</a> </span>
+<span id="L228"><a href="#L228"> 228</a> lemma patH_B {k : ℤ} (hk : 3 ≤ k) : patOf (H k) (-k, -1) = patOf PH (0, 1) := by</span>
+<span id="L229"><a href="#L229"> 229</a>   rw [H_split, patOf_append_far _ _ _ (far_of (by simp; omega))]</span>
+<span id="L230"><a href="#L230"> 230</a>   convert patOf_map_shift PH (-k, -2) (0, 1) using 2</span>
+<span id="L231"><a href="#L231"> 231</a>   ext &lt;;&gt; simp</span>
+<span id="L232"><a href="#L232"> 232</a> </span>
+<span id="L233"><a href="#L233"> 233</a> lemma patH_L {k : ℤ} (hk : 3 ≤ k) : patOf (H k) (0, -1) = patOf Bo (0, 0) := by</span>
+<span id="L234"><a href="#L234"> 234</a>   unfold H</span>
+<span id="L235"><a href="#L235"> 235</a>   exact pat_land _ _ _ (far_of (by simp; omega)) (far_of (by simp; omega))</span>
+<span id="L236"><a href="#L236"> 236</a> </span>
+<span id="L237"><a href="#L237"> 237</a> /-! ## Faithful sets of the cycle -/</span>
+<span id="L238"><a href="#L238"> 238</a> </span>
+<span id="L239"><a href="#L239"> 239</a> lemma faithful_V (hC : 7 ≤ C) (hR : 7 ≤ R) {k : ℤ} (hk : 3 ≤ k) (hk&#x27; : k ≤ (R : ℤ) - 4) :</span>
+<span id="L240"><a href="#L240"> 240</a>     FaithfulS C R ((V k).map Prod.fst) := by</span>
+<span id="L241"><a href="#L241"> 241</a>   apply faithful_of_sep7 hC hR</span>
+<span id="L242"><a href="#L242"> 242</a>   intro p hp q hq</span>
+<span id="L243"><a href="#L243"> 243</a>   simp only [V, List.map_cons, List.map_nil, List.mem_cons, List.not_mem_nil, or_false] at hp hq</span>
+<span id="L244"><a href="#L244"> 244</a>   rcases hp with rfl | rfl | rfl &lt;;&gt; rcases hq with rfl | rfl | rfl &lt;;&gt;</span>
+<span id="L245"><a href="#L245"> 245</a>   simp only [Sep7] &lt;;&gt; omega</span>
+<span id="L246"><a href="#L246"> 246</a> </span>
+<span id="L247"><a href="#L247"> 247</a> lemma faithful_H (hC : 7 ≤ C) (hR : 7 ≤ R) {k : ℤ} (hk : 2 ≤ k) (hk&#x27; : k ≤ (C : ℤ) - 3) :</span>
+<span id="L248"><a href="#L248"> 248</a>     FaithfulS C R ((H k).map Prod.fst) := by</span>
+<span id="L249"><a href="#L249"> 249</a>   apply faithful_of_sep7 hC hR</span>
+<span id="L250"><a href="#L250"> 250</a>   intro p hp q hq</span>
+<span id="L251"><a href="#L251"> 251</a>   simp only [H, List.map_cons, List.map_nil, List.mem_cons, List.not_mem_nil, or_false] at hp hq</span>
+<span id="L252"><a href="#L252"> 252</a>   rcases hp with rfl | rfl | rfl &lt;;&gt; rcases hq with rfl | rfl | rfl &lt;;&gt;</span>
+<span id="L253"><a href="#L253"> 253</a>   simp only [Sep7] &lt;;&gt; omega</span>
+<span id="L254"><a href="#L254"> 254</a> </span>
+<span id="L255"><a href="#L255"> 255</a> lemma box_of_goes {S T : List Q} (h : goesTo S T = true) : box4 S = true := by</span>
+<span id="L256"><a href="#L256"> 256</a>   simp only [goesTo, Bool.and_eq_true] at h</span>
+<span id="L257"><a href="#L257"> 257</a>   exact h.1.2</span>
+<span id="L258"><a href="#L258"> 258</a> </span>
+<span id="L259"><a href="#L259"> 259</a> /-! ## The steps of the cycle -/</span>
+<span id="L260"><a href="#L260"> 260</a> </span>
+<span id="L261"><a href="#L261"> 261</a> section steps</span>
+<span id="L262"><a href="#L262"> 262</a> </span>
+<span id="L263"><a href="#L263"> 263</a> variable (F : List (Fin 8)) (hF : F = rotFrames) (hC : 7 ≤ C) (hR : 7 ≤ R)</span>
+<span id="L264"><a href="#L264"> 264</a>   {c : TConfig C R 2 3} (σ : Fin 3 → Fin 8) (hσ : Adm F c σ)</span>
+<span id="L265"><a href="#L265"> 265</a> include hF hC hR hσ</span>
+<span id="L266"><a href="#L266"> 266</a> </span>
+<span id="L267"><a href="#L267"> 267</a> /-- **A round of the vertical travel**: the horizontal pair steps north, the landmark stays. -/</span>
+<span id="L268"><a href="#L268"> 268</a> theorem stepV {X : P} {k : ℤ} (hk : 3 ≤ k) (hk&#x27; : k ≤ (R : ℤ) - 5) (h : RealAt c X (V k)) :</span>
+<span id="L269"><a href="#L269"> 269</a>     RealAt (tstep F σ c) X (V (k + 1)) ∧ NoSwap c (tstep F σ c) := by</span>
+<span id="L270"><a href="#L270"> 270</a>   have hk1 : k ≠ -1 := by omega</span>
+<span id="L271"><a href="#L271"> 271</a>   obtain ⟨pA, pB, -, -, pL⟩ := travel_pm</span>
+<span id="L272"><a href="#L272"> 272</a>   refine step_map F hF σ hσ h (faithful_V hC hR hk (by omega))</span>
+<span id="L273"><a href="#L273"> 273</a>     (fun x =&gt; if x.1 = ((-1, -1) : P) then ((0, 0), cB) else ((0, 1), x.2)) ?_ ?_ ?_ ?_</span>
+<span id="L274"><a href="#L274"> 274</a>   · intro x hx</span>
+<span id="L275"><a href="#L275"> 275</a>     simp only [V, List.mem_cons, List.not_mem_nil, or_false] at hx</span>
+<span id="L276"><a href="#L276"> 276</a>     rcases hx with rfl | rfl | rfl</span>
+<span id="L277"><a href="#L277"> 277</a>     · show pm (cA, patOf (V k) (-1, k)) = _</span>
+<span id="L278"><a href="#L278"> 278</a>       rw [patV_A (by omega), pA]; simp [hk1]</span>
+<span id="L279"><a href="#L279"> 279</a>     · show pm (cB, patOf (V k) (0, k)) = _</span>
+<span id="L280"><a href="#L280"> 280</a>       rw [patV_B (by omega), pB]; simp</span>
+<span id="L281"><a href="#L281"> 281</a>     · show pm (cB, patOf (V k) (-1, -1)) = _</span>
+<span id="L282"><a href="#L282"> 282</a>       rw [patV_L (by omega), pL]; simp</span>
+<span id="L283"><a href="#L283"> 283</a>   · simp [V, hk1]</span>
+<span id="L284"><a href="#L284"> 284</a>   · intro x hx y hy hxy</span>
+<span id="L285"><a href="#L285"> 285</a>     simp only [V, List.mem_cons, List.not_mem_nil, or_false] at hx hy</span>
+<span id="L286"><a href="#L286"> 286</a>     rcases hx with rfl | rfl | rfl &lt;;&gt; rcases hy with rfl | rfl | rfl &lt;;&gt;</span>
+<span id="L287"><a href="#L287"> 287</a>       simp [hk1, Prod.ext_iff] at hxy ⊢ &lt;;&gt; omega</span>
+<span id="L288"><a href="#L288"> 288</a>   · intro x hx y hy hne e1 e2</span>
+<span id="L289"><a href="#L289"> 289</a>     simp only [V, List.mem_cons, List.not_mem_nil, or_false] at hx hy</span>
+<span id="L290"><a href="#L290"> 290</a>     rcases hx with rfl | rfl | rfl &lt;;&gt; rcases hy with rfl | rfl | rfl &lt;;&gt;</span>
+<span id="L291"><a href="#L291"> 291</a>       simp [hk1, Prod.ext_iff] at hne e1 e2 &lt;;&gt; omega</span>
+<span id="L292"><a href="#L292"> 292</a> </span>
+<span id="L293"><a href="#L293"> 293</a> /-- **A round of the horizontal travel**: the vertical pair steps west, the landmark stays. -/</span>
+<span id="L294"><a href="#L294"> 294</a> theorem stepH {X : P} {k : ℤ} (hk : 3 ≤ k) (hk&#x27; : k ≤ (C : ℤ) - 4) (h : RealAt c X (H k)) :</span>
+<span id="L295"><a href="#L295"> 295</a>     RealAt (tstep F σ c) X (H (k + 1)) ∧ NoSwap c (tstep F σ c) := by</span>
+<span id="L296"><a href="#L296"> 296</a>   have hk0 : k ≠ 0 := by omega</span>
+<span id="L297"><a href="#L297"> 297</a>   obtain ⟨-, -, pA, pB, pL⟩ := travel_pm</span>
+<span id="L298"><a href="#L298"> 298</a>   refine step_map F hF σ hσ h (faithful_H hC hR (by omega) (by omega))</span>
+<span id="L299"><a href="#L299"> 299</a>     (fun x =&gt; if x.1 = ((0, -1) : P) then ((0, 0), cB) else ((-1, 0), x.2)) ?_ ?_ ?_ ?_</span>
+<span id="L300"><a href="#L300"> 300</a>   · intro x hx</span>
+<span id="L301"><a href="#L301"> 301</a>     simp only [H, List.mem_cons, List.not_mem_nil, or_false] at hx</span>
+<span id="L302"><a href="#L302"> 302</a>     rcases hx with rfl | rfl | rfl</span>
+<span id="L303"><a href="#L303"> 303</a>     · show pm (cA, patOf (H k) (-k, -2)) = _</span>
+<span id="L304"><a href="#L304"> 304</a>       rw [patH_A hk, pA]; simp</span>
+<span id="L305"><a href="#L305"> 305</a>     · show pm (cB, patOf (H k) (-k, -1)) = _</span>
+<span id="L306"><a href="#L306"> 306</a>       rw [patH_B hk, pB]; simp [hk0]</span>
+<span id="L307"><a href="#L307"> 307</a>     · show pm (cB, patOf (H k) (0, -1)) = _</span>
+<span id="L308"><a href="#L308"> 308</a>       rw [patH_L hk, pL]; simp</span>
+<span id="L309"><a href="#L309"> 309</a>   · simp [H, hk0]; ring</span>
+<span id="L310"><a href="#L310"> 310</a>   · intro x hx y hy hxy</span>
+<span id="L311"><a href="#L311"> 311</a>     simp only [H, List.mem_cons, List.not_mem_nil, or_false] at hx hy</span>
+<span id="L312"><a href="#L312"> 312</a>     rcases hx with rfl | rfl | rfl &lt;;&gt; rcases hy with rfl | rfl | rfl &lt;;&gt;</span>
+<span id="L313"><a href="#L313"> 313</a>       simp [hk0, Prod.ext_iff] at hxy ⊢ &lt;;&gt; omega</span>
+<span id="L314"><a href="#L314"> 314</a>   · intro x hx y hy hne e1 e2</span>
+<span id="L315"><a href="#L315"> 315</a>     simp only [H, List.mem_cons, List.not_mem_nil, or_false] at hx hy</span>
+<span id="L316"><a href="#L316"> 316</a>     rcases hx with rfl | rfl | rfl &lt;;&gt; rcases hy with rfl | rfl | rfl &lt;;&gt;</span>
+<span id="L317"><a href="#L317"> 317</a>       simp [hk0, Prod.ext_iff] at hne e1 e2</span>
+<span id="L318"><a href="#L318"> 318</a> </span>
+<span id="L319"><a href="#L319"> 319</a> /-- A step of the chain. -/</span>
+<span id="L320"><a href="#L320"> 320</a> theorem step_chain {X : P} {S T : List Q} (hg : goesTo S T = true) (h : RealAt c X S) :</span>
+<span id="L321"><a href="#L321"> 321</a>     RealAt (tstep F σ c) X T ∧ NoSwap c (tstep F σ c) :=</span>
+<span id="L322"><a href="#L322"> 322</a>   step_goes F hF hC hR σ hσ h hg</span>
+<span id="L323"><a href="#L323"> 323</a> </span>
+<span id="L324"><a href="#L324"> 324</a> end steps</span>
+<span id="L325"><a href="#L325"> 325</a> </span>
+<span id="L326"><a href="#L326"> 326</a> /-! ## The relifts -/</span>
+<span id="L327"><a href="#L327"> 327</a> </span>
+<span id="L328"><a href="#L328"> 328</a> /-- **The relift of the vertical travel**: the pair `R - 3` rows above the landmark is the pair</span>
+<span id="L329"><a href="#L329"> 329</a> three rows below the next copy of the landmark. -/</span>
+<span id="L330"><a href="#L330"> 330</a> theorem relift_V (hR : 7 ≤ R) {c : TConfig C R 2 3} {X : P} (h : RealAt c X (V ((R : ℤ) - 4))) :</span>
+<span id="L331"><a href="#L331"> 331</a>     RealAt c (X + ((0 : ℤ), (R : ℤ))) (Va 3) := by</span>
+<span id="L332"><a href="#L332"> 332</a>   have hR1 : (R : ℤ) - 4 ≠ -1 := by omega</span>
+<span id="L333"><a href="#L333"> 333</a>   apply realAt_shift</span>
+<span id="L334"><a href="#L334"> 334</a>   refine realAt_relift h (fun x =&gt; if x.1 = ((-1, -1) : P) then (x.1 + ((0 : ℤ), (R : ℤ)), x.2) else x)</span>
+<span id="L335"><a href="#L335"> 335</a>     ?_ ?_ ?_</span>
+<span id="L336"><a href="#L336"> 336</a>   · intro x hx</span>
+<span id="L337"><a href="#L337"> 337</a>     simp only [V, List.mem_cons, List.not_mem_nil, or_false] at hx</span>
+<span id="L338"><a href="#L338"> 338</a>     rcases hx with rfl | rfl | rfl &lt;;&gt; simp [hR1, proj]</span>
+<span id="L339"><a href="#L339"> 339</a>   · intro x hx y hy hxy</span>
+<span id="L340"><a href="#L340"> 340</a>     simp only [V, List.mem_cons, List.not_mem_nil, or_false] at hx hy</span>
+<span id="L341"><a href="#L341"> 341</a>     rcases hx with rfl | rfl | rfl &lt;;&gt; rcases hy with rfl | rfl | rfl &lt;;&gt;</span>
+<span id="L342"><a href="#L342"> 342</a>       simp [hR1, Prod.ext_iff] at hxy ⊢ &lt;;&gt; omega</span>
+<span id="L343"><a href="#L343"> 343</a>   · simp [V, Va, hR1]; ring</span>
+<span id="L344"><a href="#L344"> 344</a> </span>
+<span id="L345"><a href="#L345"> 345</a> /-- **The relift of the horizontal travel**: the pair `C - 3` columns west of the landmark is</span>
+<span id="L346"><a href="#L346"> 346</a> the pair three columns east of the next copy of the landmark. -/</span>
+<span id="L347"><a href="#L347"> 347</a> theorem relift_H (hC : 7 ≤ C) {c : TConfig C R 2 3} {X : P} (h : RealAt c X (H ((C : ℤ) - 3))) :</span>
+<span id="L348"><a href="#L348"> 348</a>     RealAt c (X + (-(C : ℤ), 0)) (Ha 3) := by</span>
+<span id="L349"><a href="#L349"> 349</a>   have hC1 : (3 : ℤ) - C ≠ 0 := by omega</span>
+<span id="L350"><a href="#L350"> 350</a>   have hC2 : -((C : ℤ) - 3) ≠ 0 := by omega</span>
+<span id="L351"><a href="#L351"> 351</a>   apply realAt_shift</span>
+<span id="L352"><a href="#L352"> 352</a>   refine realAt_relift h (fun x =&gt; if x.1 = ((0, -1) : P) then (x.1 + (-(C : ℤ), 0), x.2) else x)</span>
+<span id="L353"><a href="#L353"> 353</a>     ?_ ?_ ?_</span>
+<span id="L354"><a href="#L354"> 354</a>   · intro x hx</span>
+<span id="L355"><a href="#L355"> 355</a>     simp only [H, List.mem_cons, List.not_mem_nil, or_false] at hx</span>
+<span id="L356"><a href="#L356"> 356</a>     rcases hx with rfl | rfl | rfl &lt;;&gt; simp [hC1, hC2, proj]</span>
+<span id="L357"><a href="#L357"> 357</a>   · intro x hx y hy hxy</span>
+<span id="L358"><a href="#L358"> 358</a>     simp only [H, List.mem_cons, List.not_mem_nil, or_false] at hx hy</span>
+<span id="L359"><a href="#L359"> 359</a>     rcases hx with rfl | rfl | rfl &lt;;&gt; rcases hy with rfl | rfl | rfl &lt;;&gt;</span>
+<span id="L360"><a href="#L360"> 360</a>       simp [hC1, hC2, Prod.ext_iff] at hxy ⊢ &lt;;&gt; omega</span>
+<span id="L361"><a href="#L361"> 361</a>   · simp [H, Ha, hC1, hC2]; ring</span>
+<span id="L362"><a href="#L362"> 362</a> </span>
+<span id="L363"><a href="#L363"> 363</a> lemma K&#x27;_eq : K&#x27; = K.map fun x =&gt; (x.1 + (0, -2), x.2) := by decide</span>
+<span id="L364"><a href="#L364"> 364</a> </span>
+<span id="L365"><a href="#L365"> 365</a> /-! ## The phase invariant -/</span>
+<span id="L366"><a href="#L366"> 366</a> </span>
+<span id="L367"><a href="#L367"> 367</a> /-- **The phase invariant**: the configuration is one of the sets of the cycle. -/</span>
+<span id="L368"><a href="#L368"> 368</a> def Phase (C R : ℕ) (c : TConfig C R 2 3) : Prop :=</span>
+<span id="L369"><a href="#L369"> 369</a>   ∃ X : P, RealAt c X K ∨ RealAt c X T1 ∨ RealAt c X T2 ∨</span>
+<span id="L370"><a href="#L370"> 370</a>     (∃ k : ℤ, 3 ≤ k ∧ k ≤ (R : ℤ) - 4 ∧ RealAt c X (V k)) ∨</span>
+<span id="L371"><a href="#L371"> 371</a>     (∃ j : ℤ, 1 ≤ j ∧ j ≤ 2 ∧ RealAt c X (Va j)) ∨</span>
+<span id="L372"><a href="#L372"> 372</a>     (∃ k : ℤ, 2 ≤ k ∧ k ≤ (C : ℤ) - 3 ∧ RealAt c X (H k)) ∨</span>
+<span id="L373"><a href="#L373"> 373</a>     (∃ j : ℤ, 1 ≤ j ∧ j ≤ 2 ∧ RealAt c X (Ha j)) ∨</span>
+<span id="L374"><a href="#L374"> 374</a>     RealAt c X E1 ∨ RealAt c X E2</span>
+<span id="L375"><a href="#L375"> 375</a> </span>
+<span id="L376"><a href="#L376"> 376</a> lemma inj_of {c : TConfig C R 2 3} {X : P} {S : List Q} (h : RealAt c X S)</span>
+<span id="L377"><a href="#L377"> 377</a>     (hfa : FaithfulS C R (S.map Prod.fst)) : ∀ i j, (c i).pos = (c j).pos → i = j := by</span>
+<span id="L378"><a href="#L378"> 378</a>   obtain ⟨rel, hc, hinj, himg⟩ := h</span>
+<span id="L379"><a href="#L379"> 379</a>   exact pos_inj hc hinj himg hfa</span>
+<span id="L380"><a href="#L380"> 380</a> </span>
+<span id="L381"><a href="#L381"> 381</a> lemma inj_goes (hC : 7 ≤ C) (hR : 7 ≤ R) {c : TConfig C R 2 3} {X : P} {S T : List Q}</span>
+<span id="L382"><a href="#L382"> 382</a>     (h : RealAt c X S) (hg : goesTo S T = true) : ∀ i j, (c i).pos = (c j).pos → i = j :=</span>
+<span id="L383"><a href="#L383"> 383</a>   inj_of h (faithful_box4 hC hR S (box_of_goes hg))</span>
+<span id="L384"><a href="#L384"> 384</a> </span>
+<span id="L385"><a href="#L385"> 385</a> /-- **In every phase the robots are on distinct nodes.** -/</span>
+<span id="L386"><a href="#L386"> 386</a> theorem phase_inj (hC : 7 ≤ C) (hR : 7 ≤ R) {c : TConfig C R 2 3} (h : Phase C R c) :</span>
+<span id="L387"><a href="#L387"> 387</a>     ∀ i j, (c i).pos = (c j).pos → i = j := by</span>
+<span id="L388"><a href="#L388"> 388</a>   obtain ⟨gK, g1, g2, gVa3, gVa2, gVa1, gH2, gHa3, gHa2, gHa1, gE1, gE2⟩ := chain_ok</span>
+<span id="L389"><a href="#L389"> 389</a>   obtain ⟨X, hK | hT1 | hT2 | ⟨k, hk, hk&#x27;, hV⟩ | ⟨j, hj, hj&#x27;, hVa⟩ | ⟨k, hk, hk&#x27;, hH⟩ |</span>
+<span id="L390"><a href="#L390"> 390</a>     ⟨j, hj, hj&#x27;, hHa⟩ | hE1 | hE2⟩ := h</span>
+<span id="L391"><a href="#L391"> 391</a>   · exact inj_goes hC hR hK gK</span>
+<span id="L392"><a href="#L392"> 392</a>   · exact inj_goes hC hR hT1 g1</span>
+<span id="L393"><a href="#L393"> 393</a>   · exact inj_goes hC hR hT2 g2</span>
+<span id="L394"><a href="#L394"> 394</a>   · exact inj_of hV (faithful_V hC hR hk hk&#x27;)</span>
+<span id="L395"><a href="#L395"> 395</a>   · rcases (by omega : j = 1 ∨ j = 2) with rfl | rfl</span>
+<span id="L396"><a href="#L396"> 396</a>     · exact inj_goes hC hR hVa gVa1</span>
+<span id="L397"><a href="#L397"> 397</a>     · exact inj_goes hC hR hVa gVa2</span>
+<span id="L398"><a href="#L398"> 398</a>   · exact inj_of hH (faithful_H hC hR hk hk&#x27;)</span>
+<span id="L399"><a href="#L399"> 399</a>   · rcases (by omega : j = 1 ∨ j = 2) with rfl | rfl</span>
+<span id="L400"><a href="#L400"> 400</a>     · exact inj_goes hC hR hHa gHa1</span>
+<span id="L401"><a href="#L401"> 401</a>     · exact inj_goes hC hR hHa gHa2</span>
+<span id="L402"><a href="#L402"> 402</a>   · exact inj_goes hC hR hE1 gE1</span>
+<span id="L403"><a href="#L403"> 403</a>   · exact inj_goes hC hR hE2 gE2</span>
+<span id="L404"><a href="#L404"> 404</a> </span>
+<span id="L405"><a href="#L405"> 405</a> /-- **The phase invariant is kept by every round, and no two robots swap.** -/</span>
+<span id="L406"><a href="#L406"> 406</a> theorem phase_step (F : List (Fin 8)) (hF : F = rotFrames)</span>
+<span id="L407"><a href="#L407"> 407</a>     (hC : 7 ≤ C) (hR : 7 ≤ R) {c : TConfig C R 2 3} (σ : Fin 3 → Fin 8) (hσ : Adm F c σ)</span>
+<span id="L408"><a href="#L408"> 408</a>     (h : Phase C R c) : Phase C R (tstep F σ c) ∧ NoSwap c (tstep F σ c) := by</span>
+<span id="L409"><a href="#L409"> 409</a>   obtain ⟨gK, g1, g2, gVa3, gVa2, gVa1, gH2, gHa3, gHa2, gHa1, gE1, gE2⟩ := chain_ok</span>
+<span id="L410"><a href="#L410"> 410</a>   have sc := fun {X : P} {S T : List Q} (hg : goesTo S T = true) (h : RealAt c X S) =&gt;</span>
+<span id="L411"><a href="#L411"> 411</a>     step_chain F hF hC hR σ hσ hg h</span>
+<span id="L412"><a href="#L412"> 412</a>   obtain ⟨X, hK | hT1 | hT2 | ⟨k, hk, hk&#x27;, hV⟩ | ⟨j, hj, hj&#x27;, hVa⟩ | ⟨k, hk, hk&#x27;, hH⟩ |</span>
+<span id="L413"><a href="#L413"> 413</a>     ⟨j, hj, hj&#x27;, hHa⟩ | hE1 | hE2⟩ := h</span>
+<span id="L414"><a href="#L414"> 414</a>   · obtain ⟨h&#x27;, hsw⟩ := sc gK hK</span>
+<span id="L415"><a href="#L415"> 415</a>     exact ⟨⟨X, Or.inr (Or.inl h&#x27;)⟩, hsw⟩</span>
+<span id="L416"><a href="#L416"> 416</a>   · obtain ⟨h&#x27;, hsw⟩ := sc g1 hT1</span>
+<span id="L417"><a href="#L417"> 417</a>     exact ⟨⟨X, Or.inr (Or.inr (Or.inl h&#x27;))⟩, hsw⟩</span>
+<span id="L418"><a href="#L418"> 418</a>   · obtain ⟨h&#x27;, hsw⟩ := sc g2 hT2</span>
+<span id="L419"><a href="#L419"> 419</a>     exact ⟨⟨X, Or.inr (Or.inr (Or.inr (Or.inl ⟨3, le_refl _, by omega, h&#x27;⟩)))⟩, hsw⟩</span>
+<span id="L420"><a href="#L420"> 420</a>   · by_cases hl : k = (R : ℤ) - 4</span>
+<span id="L421"><a href="#L421"> 421</a>     · subst hl</span>
+<span id="L422"><a href="#L422"> 422</a>       obtain ⟨h&#x27;, hsw⟩ := sc gVa3 (relift_V hR hV)</span>
+<span id="L423"><a href="#L423"> 423</a>       exact ⟨⟨_, Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨2, by omega, le_refl _, h&#x27;⟩))))⟩, hsw⟩</span>
+<span id="L424"><a href="#L424"> 424</a>     · obtain ⟨h&#x27;, hsw⟩ := stepV F hF hC hR σ hσ hk (by omega) hV</span>
+<span id="L425"><a href="#L425"> 425</a>       exact ⟨⟨X, Or.inr (Or.inr (Or.inr (Or.inl ⟨k + 1, by omega, by omega, h&#x27;⟩)))⟩, hsw⟩</span>
+<span id="L426"><a href="#L426"> 426</a>   · rcases (by omega : j = 1 ∨ j = 2) with rfl | rfl</span>
+<span id="L427"><a href="#L427"> 427</a>     · obtain ⟨h&#x27;, hsw⟩ := sc gVa1 hVa</span>
+<span id="L428"><a href="#L428"> 428</a>       exact ⟨⟨X, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl</span>
+<span id="L429"><a href="#L429"> 429</a>         ⟨2, le_refl _, by omega, h&#x27;⟩)))))⟩, hsw⟩</span>
+<span id="L430"><a href="#L430"> 430</a>     · obtain ⟨h&#x27;, hsw⟩ := sc gVa2 hVa</span>
+<span id="L431"><a href="#L431"> 431</a>       exact ⟨⟨X, Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨1, le_refl _, by omega, h&#x27;⟩))))⟩, hsw⟩</span>
+<span id="L432"><a href="#L432"> 432</a>   · by_cases h2 : k = 2</span>
+<span id="L433"><a href="#L433"> 433</a>     · subst h2</span>
+<span id="L434"><a href="#L434"> 434</a>       obtain ⟨h&#x27;, hsw⟩ := sc gH2 hH</span>
+<span id="L435"><a href="#L435"> 435</a>       exact ⟨⟨X, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl</span>
+<span id="L436"><a href="#L436"> 436</a>         ⟨3, by omega, by omega, h&#x27;⟩)))))⟩, hsw⟩</span>
+<span id="L437"><a href="#L437"> 437</a>     · by_cases hl : k = (C : ℤ) - 3</span>
+<span id="L438"><a href="#L438"> 438</a>       · subst hl</span>
+<span id="L439"><a href="#L439"> 439</a>         obtain ⟨h&#x27;, hsw⟩ := sc gHa3 (relift_H hC hH)</span>
+<span id="L440"><a href="#L440"> 440</a>         exact ⟨⟨_, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl</span>
+<span id="L441"><a href="#L441"> 441</a>           ⟨2, by omega, le_refl _, h&#x27;⟩))))))⟩, hsw⟩</span>
+<span id="L442"><a href="#L442"> 442</a>       · obtain ⟨h&#x27;, hsw⟩ := stepH F hF hC hR σ hσ (by omega) (by omega) hH</span>
+<span id="L443"><a href="#L443"> 443</a>         exact ⟨⟨X, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl</span>
+<span id="L444"><a href="#L444"> 444</a>           ⟨k + 1, by omega, by omega, h&#x27;⟩)))))⟩, hsw⟩</span>
+<span id="L445"><a href="#L445"> 445</a>   · rcases (by omega : j = 1 ∨ j = 2) with rfl | rfl</span>
+<span id="L446"><a href="#L446"> 446</a>     · obtain ⟨h&#x27;, hsw⟩ := sc gHa1 hHa</span>
+<span id="L447"><a href="#L447"> 447</a>       exact ⟨⟨X, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h&#x27;)))))))⟩, hsw⟩</span>
+<span id="L448"><a href="#L448"> 448</a>     · obtain ⟨h&#x27;, hsw⟩ := sc gHa2 hHa</span>
+<span id="L449"><a href="#L449"> 449</a>       exact ⟨⟨X, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl</span>
+<span id="L450"><a href="#L450"> 450</a>         ⟨1, le_refl _, by omega, h&#x27;⟩))))))⟩, hsw⟩</span>
+<span id="L451"><a href="#L451"> 451</a>   · obtain ⟨h&#x27;, hsw⟩ := sc gE1 hE1</span>
+<span id="L452"><a href="#L452"> 452</a>     exact ⟨⟨X, Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h&#x27;)))))))⟩, hsw⟩</span>
+<span id="L453"><a href="#L453"> 453</a>   · obtain ⟨h&#x27;, hsw⟩ := sc gE2 hE2</span>
+<span id="L454"><a href="#L454"> 454</a>     rw [K&#x27;_eq] at h&#x27;</span>
+<span id="L455"><a href="#L455"> 455</a>     exact ⟨⟨_, Or.inl (realAt_shift _ h&#x27;)⟩, hsw⟩</span>
+<span id="L456"><a href="#L456"> 456</a> </span>
+<span id="L457"><a href="#L457"> 457</a> /-! ## The start -/</span>
+<span id="L458"><a href="#L458"> 458</a> </span>
+<span id="L459"><a href="#L459"> 459</a> /-- **The start of c121 is the column `K`** at the origin. -/</span>
+<span id="L460"><a href="#L460"> 460</a> theorem start_real : RealAt (c121Start C R) (0, 0) K := by</span>
+<span id="L461"><a href="#L461"> 461</a>   refine ⟨![(0, 0), (0, 1), (0, 2)], fun i =&gt; ?_, fun i j h =&gt; ?_, fun x =&gt; ?_⟩</span>
+<span id="L462"><a href="#L462"> 462</a>   · fin_cases i &lt;;&gt; simp [c121Start, proj]</span>
+<span id="L463"><a href="#L463"> 463</a>   · fin_cases i &lt;;&gt; fin_cases j &lt;;&gt; simp [Prod.ext_iff] at h ⊢</span>
+<span id="L464"><a href="#L464"> 464</a>   · simp only [K, List.mem_cons, List.not_mem_nil, or_false, Fin.exists_fin_succ,</span>
+<span id="L465"><a href="#L465"> 465</a>       Fin.exists_fin_zero]</span>
+<span id="L466"><a href="#L466"> 466</a>     constructor</span>
+<span id="L467"><a href="#L467"> 467</a>     · rintro (rfl | rfl | rfl)</span>
+<span id="L468"><a href="#L468"> 468</a>       · left; rfl</span>
+<span id="L469"><a href="#L469"> 469</a>       · right; left; rfl</span>
+<span id="L470"><a href="#L470"> 470</a>       · right; right; rfl</span>
+<span id="L471"><a href="#L471"> 471</a>     · rintro (h | h | h)</span>
+<span id="L472"><a href="#L472"> 472</a>       · exact Or.inl h.symm</span>
+<span id="L473"><a href="#L473"> 473</a>       · exact Or.inr (Or.inl h.symm)</span>
+<span id="L474"><a href="#L474"> 474</a>       · exact Or.inr (Or.inr h.symm)</span>
+<span id="L475"><a href="#L475"> 475</a> </span>
+<span id="L476"><a href="#L476"> 476</a> /-! ## The run -/</span>
+<span id="L477"><a href="#L477"> 477</a> </span>
+<span id="L478"><a href="#L478"> 478</a> section run</span>
+<span id="L479"><a href="#L479"> 479</a> </span>
+<span id="L480"><a href="#L480"> 480</a> variable (C R) (F : List (Fin 8)) (hF : F = rotFrames) (hC : 7 ≤ C) (hR : 7 ≤ R)</span>
+<span id="L481"><a href="#L481"> 481</a>   (σ : ℕ → Fin 3 → Fin 8) (hσ : AdmissibleT F c121Algo C R σ)</span>
+<span id="L482"><a href="#L482"> 482</a> </span>
+<span id="L483"><a href="#L483"> 483</a> /-- The run of c121 under the scheduler `σ`. -/</span>
+<span id="L484"><a href="#L484"> 484</a> abbrev run (t : ℕ) : TConfig C R 2 3 := runT F c121Algo C R σ t</span>
+<span id="L485"><a href="#L485"> 485</a> </span>
+<span id="L486"><a href="#L486"> 486</a> lemma run_succ (t : ℕ) : run C R F σ (t + 1) = tstep F (σ t) (run C R F σ t) := rfl</span>
+<span id="L487"><a href="#L487"> 487</a> </span>
+<span id="L488"><a href="#L488"> 488</a> include hσ in</span>
+<span id="L489"><a href="#L489"> 489</a> lemma adm (t : ℕ) : Adm F (run C R F σ t) (σ t) := fun i =&gt; hσ t i</span>
+<span id="L490"><a href="#L490"> 490</a> </span>
+<span id="L491"><a href="#L491"> 491</a> include hF hC hR hσ in</span>
+<span id="L492"><a href="#L492"> 492</a> /-- **Every configuration of the run is in a phase.** -/</span>
+<span id="L493"><a href="#L493"> 493</a> theorem phase_all : ∀ t, Phase C R (run C R F σ t)</span>
+<span id="L494"><a href="#L494"> 494</a>   | 0 =&gt; ⟨(0, 0), Or.inl start_real⟩</span>
+<span id="L495"><a href="#L495"> 495</a>   | t + 1 =&gt; (phase_step F hF hC hR (σ t) (adm C R F σ hσ t) (phase_all t)).1</span>
+<span id="L496"><a href="#L496"> 496</a> </span>
+<span id="L497"><a href="#L497"> 497</a> /-- The node `q` is visited between the rounds `t0` and `t1`. -/</span>
+<span id="L498"><a href="#L498"> 498</a> def VisIn (t0 t1 : ℕ) (q : Pos C R) : Prop := ∃ t, t0 ≤ t ∧ t ≤ t1 ∧ ∃ i, (run C R F σ t i).pos = q</span>
+<span id="L499"><a href="#L499"> 499</a> </span>
+<span id="L500"><a href="#L500"> 500</a> /-- A robot of a realised set visits its node. -/</span>
+<span id="L501"><a href="#L501"> 501</a> lemma visIn_of_real {t0 t1 t : ℕ} (ht : t0 ≤ t ∧ t ≤ t1) {B : P} {S : List Q}</span>
+<span id="L502"><a href="#L502"> 502</a>     (h : RealAt (run C R F σ t) B S) {u : P} (hu : ∃ col, (u, col) ∈ S) {q : Pos C R}</span>
+<span id="L503"><a href="#L503"> 503</a>     (hq : proj C R (B + u) = q) : VisIn C R F σ t0 t1 q := by</span>
+<span id="L504"><a href="#L504"> 504</a>   obtain ⟨rel, hc, hinj, himg⟩ := h</span>
+<span id="L505"><a href="#L505"> 505</a>   obtain ⟨col, hcol⟩ := hu</span>
+<span id="L506"><a href="#L506"> 506</a>   obtain ⟨i, hi⟩ := (himg _).mp hcol</span>
+<span id="L507"><a href="#L507"> 507</a>   refine ⟨t, ht.1, ht.2, i, ?_⟩</span>
+<span id="L508"><a href="#L508"> 508</a>   rw [hc i, ← hq, show rel i = u from congrArg Prod.fst hi]</span>
+<span id="L509"><a href="#L509"> 509</a> </span>
+<span id="L510"><a href="#L510"> 510</a> lemma proj_col {X B : P} {u x r : ℤ} (hB : ∃ a b : ℤ, B = X + (a * C, b * R))</span>
+<span id="L511"><a href="#L511"> 511</a>     (hu : ∃ m : ℤ, x = u + m * C) : proj C R (B + (u, r)) = proj C R (X + (x, r)) := by</span>
+<span id="L512"><a href="#L512"> 512</a>   obtain ⟨a, b, rfl⟩ := hB</span>
+<span id="L513"><a href="#L513"> 513</a>   obtain ⟨m, rfl⟩ := hu</span>
+<span id="L514"><a href="#L514"> 514</a>   rw [proj_eq_iff]</span>
+<span id="L515"><a href="#L515"> 515</a>   simp only [Prod.fst_add, Prod.snd_add]</span>
+<span id="L516"><a href="#L516"> 516</a>   exact ⟨⟨m - a, by ring⟩, ⟨-b, by ring⟩⟩</span>
+<span id="L517"><a href="#L517"> 517</a> </span>
+<span id="L518"><a href="#L518"> 518</a> include hF hC hR hσ in</span>
+<span id="L519"><a href="#L519"> 519</a> /-- **The vertical travel**: from `V 3`, the pair is `3 + m` rows above after `m` rounds. -/</span>
+<span id="L520"><a href="#L520"> 520</a> theorem travelV_run (t0 : ℕ) (X : P) (h : RealAt (run C R F σ t0) X (V 3)) :</span>
+<span id="L521"><a href="#L521"> 521</a>     ∀ m : ℕ, m ≤ R - 7 → RealAt (run C R F σ (t0 + m)) X (V (3 + m)) := by</span>
+<span id="L522"><a href="#L522"> 522</a>   intro m</span>
+<span id="L523"><a href="#L523"> 523</a>   induction m with</span>
+<span id="L524"><a href="#L524"> 524</a>   | zero =&gt; intro _; simpa using h</span>
+<span id="L525"><a href="#L525"> 525</a>   | succ m ih =&gt;</span>
+<span id="L526"><a href="#L526"> 526</a>     intro hm</span>
+<span id="L527"><a href="#L527"> 527</a>     have hprev := ih (by omega)</span>
+<span id="L528"><a href="#L528"> 528</a>     rw [show (3 : ℤ) + ((m + 1 : ℕ) : ℤ) = 3 + m + 1 by push_cast; ring,</span>
+<span id="L529"><a href="#L529"> 529</a>       show t0 + (m + 1) = t0 + m + 1 by ring, run_succ]</span>
+<span id="L530"><a href="#L530"> 530</a>     exact (stepV F hF hC hR (σ _) (adm C R F σ hσ _) (by omega) (by omega) hprev).1</span>
+<span id="L531"><a href="#L531"> 531</a> </span>
+<span id="L532"><a href="#L532"> 532</a> include hF hC hR hσ in</span>
+<span id="L533"><a href="#L533"> 533</a> /-- **The horizontal travel**: from `H 3`, the pair is `3 + m` columns west after `m` rounds. -/</span>
+<span id="L534"><a href="#L534"> 534</a> theorem travelH_run (t0 : ℕ) (X : P) (h : RealAt (run C R F σ t0) X (H 3)) :</span>
+<span id="L535"><a href="#L535"> 535</a>     ∀ m : ℕ, m ≤ C - 6 → RealAt (run C R F σ (t0 + m)) X (H (3 + m)) := by</span>
+<span id="L536"><a href="#L536"> 536</a>   intro m</span>
+<span id="L537"><a href="#L537"> 537</a>   induction m with</span>
+<span id="L538"><a href="#L538"> 538</a>   | zero =&gt; intro _; simpa using h</span>
+<span id="L539"><a href="#L539"> 539</a>   | succ m ih =&gt;</span>
+<span id="L540"><a href="#L540"> 540</a>     intro hm</span>
+<span id="L541"><a href="#L541"> 541</a>     have hprev := ih (by omega)</span>
+<span id="L542"><a href="#L542"> 542</a>     rw [show (3 : ℤ) + ((m + 1 : ℕ) : ℤ) = 3 + m + 1 by push_cast; ring,</span>
+<span id="L543"><a href="#L543"> 543</a>       show t0 + (m + 1) = t0 + m + 1 by ring, run_succ]</span>
+<span id="L544"><a href="#L544"> 544</a>     exact (stepH F hF hC hR (σ _) (adm C R F σ hσ _) (by omega) (by omega) hprev).1</span>
+<span id="L545"><a href="#L545"> 545</a> </span>
+<span id="L546"><a href="#L546"> 546</a> include hF hC hR hσ in</span>
+<span id="L547"><a href="#L547"> 547</a> /-- **One cycle**: from the column at `X`, after `C + R - 1` rounds the robots form the column at</span>
+<span id="L548"><a href="#L548"> 548</a> `X + (0, -2)`, and every node of the rows `-1` and `-2` of `X` was visited. -/</span>
+<span id="L549"><a href="#L549"> 549</a> theorem cycle (t0 : ℕ) (X : P) (h : RealAt (run C R F σ t0) X K) :</span>
+<span id="L550"><a href="#L550"> 550</a>     RealAt (run C R F σ (t0 + (C + R - 1))) (X + (0, -2)) K ∧</span>
+<span id="L551"><a href="#L551"> 551</a>       ∀ x r : ℤ, (r = -1 ∨ r = -2) →</span>
+<span id="L552"><a href="#L552"> 552</a>         VisIn C R F σ t0 (t0 + (C + R - 1)) (proj C R (X + (x, r))) := by</span>
+<span id="L553"><a href="#L553"> 553</a>   obtain ⟨gK, g1, g2, gVa3, gVa2, gVa1, gH2, gHa3, gHa2, gHa1, gE1, gE2⟩ := chain_ok</span>
+<span id="L554"><a href="#L554"> 554</a>   have sc := fun (t : ℕ) {B : P} {S T : List Q} (hg : goesTo S T = true)</span>
+<span id="L555"><a href="#L555"> 555</a>       (h : RealAt (run C R F σ t) B S) =&gt;</span>
+<span id="L556"><a href="#L556"> 556</a>     (step_chain F hF hC hR (σ t) (adm C R F σ hσ t) hg h).1</span>
+<span id="L557"><a href="#L557"> 557</a>   have hT1 : RealAt (run C R F σ (t0 + 1)) X T1 := sc _ gK h</span>
+<span id="L558"><a href="#L558"> 558</a>   have hT2 : RealAt (run C R F σ (t0 + 2)) X T2 := sc _ g1 hT1</span>
+<span id="L559"><a href="#L559"> 559</a>   have hV3 : RealAt (run C R F σ (t0 + 3)) X (V 3) := sc _ g2 hT2</span>
+<span id="L560"><a href="#L560"> 560</a>   have hVl : RealAt (run C R F σ (t0 + (R - 4))) X (V ((R : ℤ) - 4)) := by</span>
+<span id="L561"><a href="#L561"> 561</a>     have := travelV_run C R F hF hC hR σ hσ (t0 + 3) X hV3 (R - 7) le_rfl</span>
+<span id="L562"><a href="#L562"> 562</a>     rw [show t0 + 3 + (R - 7) = t0 + (R - 4) by omega,</span>
+<span id="L563"><a href="#L563"> 563</a>       show (3 : ℤ) + ((R - 7 : ℕ) : ℤ) = (R : ℤ) - 4 by</span>
+<span id="L564"><a href="#L564"> 564</a>         push_cast [Nat.cast_sub (by omega : 7 ≤ R)]; ring] at this</span>
+<span id="L565"><a href="#L565"> 565</a>     exact this</span>
+<span id="L566"><a href="#L566"> 566</a>   set X1 : P := X + ((0 : ℤ), (R : ℤ)) with hX1</span>
+<span id="L567"><a href="#L567"> 567</a>   have hVa3 : RealAt (run C R F σ (t0 + (R - 4))) X1 (Va 3) := relift_V hR hVl</span>
+<span id="L568"><a href="#L568"> 568</a>   have hVa2 : RealAt (run C R F σ (t0 + (R - 3))) X1 (Va 2) := by</span>
+<span id="L569"><a href="#L569"> 569</a>     rw [show t0 + (R - 3) = t0 + (R - 4) + 1 by omega]; exact sc _ gVa3 hVa3</span>
+<span id="L570"><a href="#L570"> 570</a>   have hVa1 : RealAt (run C R F σ (t0 + (R - 2))) X1 (Va 1) := by</span>
+<span id="L571"><a href="#L571"> 571</a>     rw [show t0 + (R - 2) = t0 + (R - 3) + 1 by omega]; exact sc _ gVa2 hVa2</span>
+<span id="L572"><a href="#L572"> 572</a>   have hH2 : RealAt (run C R F σ (t0 + (R - 1))) X1 (H 2) := by</span>
+<span id="L573"><a href="#L573"> 573</a>     rw [show t0 + (R - 1) = t0 + (R - 2) + 1 by omega]; exact sc _ gVa1 hVa1</span>
+<span id="L574"><a href="#L574"> 574</a>   have hH3 : RealAt (run C R F σ (t0 + R)) X1 (H 3) := by</span>
+<span id="L575"><a href="#L575"> 575</a>     rw [show t0 + R = t0 + (R - 1) + 1 by omega]; exact sc _ gH2 hH2</span>
+<span id="L576"><a href="#L576"> 576</a>   have htr := travelH_run C R F hF hC hR σ hσ (t0 + R) X1 hH3</span>
+<span id="L577"><a href="#L577"> 577</a>   have hHl : RealAt (run C R F σ (t0 + R + (C - 6))) X1 (H ((C : ℤ) - 3)) := by</span>
+<span id="L578"><a href="#L578"> 578</a>     have := htr (C - 6) le_rfl</span>
+<span id="L579"><a href="#L579"> 579</a>     rw [show (3 : ℤ) + ((C - 6 : ℕ) : ℤ) = (C : ℤ) - 3 by</span>
+<span id="L580"><a href="#L580"> 580</a>         push_cast [Nat.cast_sub (by omega : 6 ≤ C)]; ring] at this</span>
+<span id="L581"><a href="#L581"> 581</a>     exact this</span>
+<span id="L582"><a href="#L582"> 582</a>   set X2 : P := X1 + (-(C : ℤ), 0) with hX2</span>
+<span id="L583"><a href="#L583"> 583</a>   have hHa3 : RealAt (run C R F σ (t0 + R + (C - 6))) X2 (Ha 3) := relift_H hC hHl</span>
+<span id="L584"><a href="#L584"> 584</a>   have hHa2 : RealAt (run C R F σ (t0 + R + (C - 5))) X2 (Ha 2) := by</span>
+<span id="L585"><a href="#L585"> 585</a>     rw [show t0 + R + (C - 5) = t0 + R + (C - 6) + 1 by omega]; exact sc _ gHa3 hHa3</span>
+<span id="L586"><a href="#L586"> 586</a>   have hHa1 : RealAt (run C R F σ (t0 + R + (C - 4))) X2 (Ha 1) := by</span>
+<span id="L587"><a href="#L587"> 587</a>     rw [show t0 + R + (C - 4) = t0 + R + (C - 5) + 1 by omega]; exact sc _ gHa2 hHa2</span>
+<span id="L588"><a href="#L588"> 588</a>   have hE1 : RealAt (run C R F σ (t0 + R + (C - 3))) X2 E1 := by</span>
+<span id="L589"><a href="#L589"> 589</a>     rw [show t0 + R + (C - 3) = t0 + R + (C - 4) + 1 by omega]; exact sc _ gHa1 hHa1</span>
+<span id="L590"><a href="#L590"> 590</a>   have hE2 : RealAt (run C R F σ (t0 + R + (C - 2))) X2 E2 := by</span>
+<span id="L591"><a href="#L591"> 591</a>     rw [show t0 + R + (C - 2) = t0 + R + (C - 3) + 1 by omega]; exact sc _ gE1 hE1</span>
+<span id="L592"><a href="#L592"> 592</a>   have hK&#x27; : RealAt (run C R F σ (t0 + (C + R - 1))) X2 K&#x27; := by</span>
+<span id="L593"><a href="#L593"> 593</a>     rw [show t0 + (C + R - 1) = t0 + R + (C - 2) + 1 by omega]; exact sc _ gE2 hE2</span>
+<span id="L594"><a href="#L594"> 594</a>   rw [K&#x27;_eq] at hK&#x27;</span>
+<span id="L595"><a href="#L595"> 595</a>   have hB1 : ∃ a b : ℤ, X1 = X + (a * C, b * R) := ⟨0, 1, by rw [hX1]; simp⟩</span>
+<span id="L596"><a href="#L596"> 596</a>   have hB2 : ∃ a b : ℤ, X2 = X + (a * C, b * R) :=</span>
+<span id="L597"><a href="#L597"> 597</a>     ⟨-1, 1, by rw [hX2, hX1]; ext &lt;;&gt; simp⟩</span>
+<span id="L598"><a href="#L598"> 598</a>   refine ⟨realAt_proj (realAt_shift _ hK&#x27;) ?_, ?_⟩</span>
+<span id="L599"><a href="#L599"> 599</a>   · obtain ⟨a, b, hab⟩ := hB2</span>
+<span id="L600"><a href="#L600"> 600</a>     rw [hab, proj_eq_iff]</span>
+<span id="L601"><a href="#L601"> 601</a>     simp only [Prod.fst_add, Prod.snd_add]</span>
+<span id="L602"><a href="#L602"> 602</a>     exact ⟨⟨-a, by ring⟩, ⟨-b, by ring⟩⟩</span>
+<span id="L603"><a href="#L603"> 603</a>   · intro x r hr</span>
+<span id="L604"><a href="#L604"> 604</a>     have hC0 : (0 : ℤ) &lt; C := by omega</span>
+<span id="L605"><a href="#L605"> 605</a>     have hy0 := Int.emod_nonneg x (by omega : (C : ℤ) ≠ 0)</span>
+<span id="L606"><a href="#L606"> 606</a>     have hy1 := Int.emod_lt_of_pos x hC0</span>
+<span id="L607"><a href="#L607"> 607</a>     have hd := Int.emod_add_mul_ediv x C</span>
+<span id="L608"><a href="#L608"> 608</a>     set y := x % C with hy</span>
+<span id="L609"><a href="#L609"> 609</a>     set q := x / C with hq</span>
+<span id="L610"><a href="#L610"> 610</a>     have mH : ∀ k : ℤ, ∃ col, ((-k, r), col) ∈ H k := fun k =&gt; by</span>
+<span id="L611"><a href="#L611"> 611</a>       rcases hr with rfl | rfl</span>
+<span id="L612"><a href="#L612"> 612</a>       · exact ⟨cB, by simp [H]⟩</span>
+<span id="L613"><a href="#L613"> 613</a>       · exact ⟨cA, by simp [H]⟩</span>
+<span id="L614"><a href="#L614"> 614</a>     by_cases hy0&#x27; : y = 0</span>
+<span id="L615"><a href="#L615"> 615</a>     · -- the end `E1`: the column `0`</span>
+<span id="L616"><a href="#L616"> 616</a>       refine visIn_of_real C R F σ (t := t0 + R + (C - 3)) ⟨by omega, by omega⟩ hE1 (u := (0, r))</span>
+<span id="L617"><a href="#L617"> 617</a>         ?_ (proj_col C R hB2 ⟨q, by linear_combination -hd + hy0&#x27;⟩)</span>
+<span id="L618"><a href="#L618"> 618</a>       rcases hr with rfl | rfl</span>
+<span id="L619"><a href="#L619"> 619</a>       · exact ⟨cA, by simp [E1]⟩</span>
+<span id="L620"><a href="#L620"> 620</a>       · exact ⟨cA, by simp [E1]⟩</span>
+<span id="L621"><a href="#L621"> 621</a>     by_cases hy12 : y ≤ 2</span>
+<span id="L622"><a href="#L622"> 622</a>     · -- the arrival `Ha y`</span>
+<span id="L623"><a href="#L623"> 623</a>       have mHa : ∀ j : ℤ, ∃ col, ((j, r), col) ∈ Ha j := fun j =&gt; by</span>
+<span id="L624"><a href="#L624"> 624</a>         rcases hr with rfl | rfl</span>
+<span id="L625"><a href="#L625"> 625</a>         · exact ⟨cB, by simp [Ha]⟩</span>
+<span id="L626"><a href="#L626"> 626</a>         · exact ⟨cA, by simp [Ha]⟩</span>
+<span id="L627"><a href="#L627"> 627</a>       rcases (by omega : y = 1 ∨ y = 2) with h1 | h2</span>
+<span id="L628"><a href="#L628"> 628</a>       · exact visIn_of_real C R F σ (t := t0 + R + (C - 4)) ⟨by omega, by omega⟩ hHa1</span>
+<span id="L629"><a href="#L629"> 629</a>           (h1 ▸ mHa y) (proj_col C R hB2 ⟨q, by linear_combination -hd + h1⟩)</span>
+<span id="L630"><a href="#L630"> 630</a>       · exact visIn_of_real C R F σ (t := t0 + R + (C - 5)) ⟨by omega, by omega⟩ hHa2</span>
+<span id="L631"><a href="#L631"> 631</a>           (h2 ▸ mHa y) (proj_col C R hB2 ⟨q, by linear_combination -hd + h2⟩)</span>
+<span id="L632"><a href="#L632"> 632</a>     by_cases hyl : y = (C : ℤ) - 1</span>
+<span id="L633"><a href="#L633"> 633</a>     · -- the arrival `Va 1`: the column `-1`</span>
+<span id="L634"><a href="#L634"> 634</a>       refine visIn_of_real C R F σ (t := t0 + (R - 2)) ⟨by omega, by omega⟩ hVa1 (u := (-1, r))</span>
+<span id="L635"><a href="#L635"> 635</a>         ?_ (proj_col C R hB1 ⟨q + 1, by linear_combination -hd + hyl⟩)</span>
+<span id="L636"><a href="#L636"> 636</a>       rcases hr with rfl | rfl</span>
+<span id="L637"><a href="#L637"> 637</a>       · exact ⟨cB, by simp [Va]⟩</span>
+<span id="L638"><a href="#L638"> 638</a>       · exact ⟨cA, by simp [Va]⟩</span>
+<span id="L639"><a href="#L639"> 639</a>     by_cases hy2 : y = (C : ℤ) - 2</span>
+<span id="L640"><a href="#L640"> 640</a>     · exact visIn_of_real C R F σ (t := t0 + (R - 1)) ⟨by omega, by omega⟩ hH2 (mH 2)</span>
+<span id="L641"><a href="#L641"> 641</a>         (proj_col C R hB1 ⟨q + 1, by linear_combination -hd + hy2⟩)</span>
+<span id="L642"><a href="#L642"> 642</a>     · -- the travel `H k`, `k = C - y`</span>
+<span id="L643"><a href="#L643"> 643</a>       have hm : ((C : ℤ) - y - 3).toNat ≤ C - 6 := by omega</span>
+<span id="L644"><a href="#L644"> 644</a>       have hHk := htr _ hm</span>
+<span id="L645"><a href="#L645"> 645</a>       rw [show (3 : ℤ) + (((C : ℤ) - y - 3).toNat : ℤ) = (C : ℤ) - y by</span>
+<span id="L646"><a href="#L646"> 646</a>         rw [Int.toNat_of_nonneg (by omega)]; ring] at hHk</span>
+<span id="L647"><a href="#L647"> 647</a>       exact visIn_of_real C R F σ (t := t0 + R + ((C : ℤ) - y - 3).toNat) ⟨by omega, by omega⟩</span>
+<span id="L648"><a href="#L648"> 648</a>         hHk (mH _) (proj_col C R hB1 ⟨q + 1, by linear_combination -hd⟩)</span>
+<span id="L649"><a href="#L649"> 649</a> </span>
+<span id="L650"><a href="#L650"> 650</a> include hF hC hR hσ in</span>
+<span id="L651"><a href="#L651"> 651</a> /-- **The column after `n` cycles** is at `(0, -2n)`. -/</span>
+<span id="L652"><a href="#L652"> 652</a> theorem column_at : ∀ n : ℕ, RealAt (run C R F σ (n * (C + R - 1))) (0, -(2 * n : ℤ)) K</span>
+<span id="L653"><a href="#L653"> 653</a>   | 0 =&gt; by</span>
+<span id="L654"><a href="#L654"> 654</a>     simp only [zero_mul, Nat.cast_zero, mul_zero, neg_zero]</span>
+<span id="L655"><a href="#L655"> 655</a>     exact start_real</span>
+<span id="L656"><a href="#L656"> 656</a>   | n + 1 =&gt; by</span>
+<span id="L657"><a href="#L657"> 657</a>     have := (cycle C R F hF hC hR σ hσ _ _ (column_at n)).1</span>
+<span id="L658"><a href="#L658"> 658</a>     rw [show n * (C + R - 1) + (C + R - 1) = (n + 1) * (C + R - 1) by ring] at this</span>
+<span id="L659"><a href="#L659"> 659</a>     have e : ((0 : ℤ), -(2 * ((n + 1 : ℕ) : ℤ))) = ((0 : ℤ), -(2 * (n : ℤ))) + (0, -2) := by</span>
+<span id="L660"><a href="#L660"> 660</a>       ext &lt;;&gt; simp; ring</span>
+<span id="L661"><a href="#L661"> 661</a>     rw [e]; exact this</span>
+<span id="L662"><a href="#L662"> 662</a> </span>
+<span id="L663"><a href="#L663"> 663</a> include hF hC hR hσ in</span>
+<span id="L664"><a href="#L664"> 664</a> /-- **Perpetual exploration**: every node of the torus is visited at arbitrarily late rounds. -/</span>
+<span id="L665"><a href="#L665"> 665</a> theorem c121_explores : ∀ v : Pos C R, ∀ T : ℕ, ∃ t, T ≤ t ∧ ∃ i, (run C R F σ t i).pos = v := by</span>
+<span id="L666"><a href="#L666"> 666</a>   intro v T</span>
+<span id="L667"><a href="#L667"> 667</a>   have : NeZero C := ⟨by omega⟩</span>
+<span id="L668"><a href="#L668"> 668</a>   have : NeZero R := ⟨by omega⟩</span>
+<span id="L669"><a href="#L669"> 669</a>   have hv2 := v.2.val_lt</span>
+<span id="L670"><a href="#L670"> 670</a>   set w : ℕ := R - v.2.val with hw</span>
+<span id="L671"><a href="#L671"> 671</a>   set n : ℕ := R * T + (w - 1) / 2 with hn</span>
+<span id="L672"><a href="#L672"> 672</a>   set r : ℤ := -((w : ℤ) - 2 * (((w - 1) / 2 : ℕ) : ℤ)) with hr</span>
+<span id="L673"><a href="#L673"> 673</a>   have hr12 : r = -1 ∨ r = -2 := by omega</span>
+<span id="L674"><a href="#L674"> 674</a>   obtain ⟨-, hrow⟩ := cycle C R F hF hC hR σ hσ _ _ (column_at C R F hF hC hR σ hσ n)</span>
+<span id="L675"><a href="#L675"> 675</a>   obtain ⟨t, ht0, -, i, hi⟩ := hrow (v.1.val : ℤ) r hr12</span>
+<span id="L676"><a href="#L676"> 676</a>   refine ⟨t, ?_, i, ?_⟩</span>
+<span id="L677"><a href="#L677"> 677</a>   · have : T ≤ n := by</span>
+<span id="L678"><a href="#L678"> 678</a>       have : T ≤ R * T := Nat.le_mul_of_pos_left T (by omega)</span>
+<span id="L679"><a href="#L679"> 679</a>       omega</span>
+<span id="L680"><a href="#L680"> 680</a>     have : n ≤ n * (C + R - 1) := Nat.le_mul_of_pos_right n (by omega)</span>
+<span id="L681"><a href="#L681"> 681</a>     omega</span>
+<span id="L682"><a href="#L682"> 682</a>   · rw [hi]</span>
+<span id="L683"><a href="#L683"> 683</a>     ext</span>
+<span id="L684"><a href="#L684"> 684</a>     · simp [proj]</span>
+<span id="L685"><a href="#L685"> 685</a>     · simp only [proj, zero_add, Prod.snd_add]</span>
+<span id="L686"><a href="#L686"> 686</a>       rw [show -(2 * (n : ℤ)) + r = ((v.2.val : ℕ) : ℤ) - ((R * (2 * T + 1) : ℕ) : ℤ) by</span>
+<span id="L687"><a href="#L687"> 687</a>         rw [hr, hn, hw]; push_cast [Nat.cast_sub (by omega : v.2.val ≤ R)]; ring]</span>
+<span id="L688"><a href="#L688"> 688</a>       push_cast</span>
+<span id="L689"><a href="#L689"> 689</a>       simp</span>
+<span id="L690"><a href="#L690"> 690</a> </span>
+<span id="L691"><a href="#L691"> 691</a> end run</span>
+<span id="L692"><a href="#L692"> 692</a> </span>
+<span id="L693"><a href="#L693"> 693</a> /-- **c121 solves perpetual exploration with exclusivity on every torus with sides at least</span>
+<span id="L694"><a href="#L694"> 694</a> seven**, with chirality (`F = rotFrames`). -/</span>
+<span id="L695"><a href="#L695"> 695</a> theorem c121_solves (C R : ℕ) (hC : 7 ≤ C) (hR : 7 ≤ R) : SolvesTorus rotFrames c121Algo C R := by</span>
+<span id="L696"><a href="#L696"> 696</a>   have hF : rotFrames = rotFrames := rfl</span>
+<span id="L697"><a href="#L697"> 697</a>   refine ⟨fun i j h =&gt; ?_, fun σ hσ =&gt; ⟨fun t i j h =&gt; ?_, fun t i j hij =&gt; ?_, ?_⟩⟩</span>
+<span id="L698"><a href="#L698"> 698</a>   · exact inj_goes hC hR (start_real (C := C) (R := R)) chain_ok.1 i j h</span>
+<span id="L699"><a href="#L699"> 699</a>   · exact phase_inj hC hR (phase_all C R rotFrames hF hC hR σ hσ t) i j h</span>
+<span id="L700"><a href="#L700"> 700</a>   · exact (phase_step rotFrames hF hC hR (σ t) (adm C R rotFrames σ hσ t)</span>
+<span id="L701"><a href="#L701"> 701</a>       (phase_all C R rotFrames hF hC hR σ hσ t)).2 i j hij</span>
+<span id="L702"><a href="#L702"> 702</a>   · exact c121_explores C R rotFrames hF hC hR σ hσ</span>
+<span id="L703"><a href="#L703"> 703</a> </span>
+<span id="L704"><a href="#L704"> 704</a> end MobilityMatters.Theorems.TorusChiralTwoEvery</span>
+<span id="L705"><a href="#L705"> 705</a> </span>
+<span id="L706"><a href="#L706"> 706</a> #print axioms MobilityMatters.Theorems.TorusChiralTwoEvery.c121_solves</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

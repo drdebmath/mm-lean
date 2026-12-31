@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: GridPerpetualTwoColourTableSolves.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-GridPerpetualTwoColourTableSolves.html">Formalization</a> · <code>MobilityMatters/Theorems/GridPerpetualTwoColourTableSolves.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Theorems.GridPerpetualTwoColourTableThin</span>
+<span id="L4"><a href="#L4">   4</a> public import MobilityMatters.Theorems.GridPerpetualTwoColourTableTwo</span>
+<span id="L5"><a href="#L5">   5</a> </span>
+<span id="L6"><a href="#L6">   6</a> @[expose] public section</span>
+<span id="L7"><a href="#L7">   7</a> </span>
+<span id="L8"><a href="#L8">   8</a> set_option linter.unusedSimpArgs false</span>
+<span id="L9"><a href="#L9">   9</a> set_option linter.unusedVariables false</span>
+<span id="L10"><a href="#L10">  10</a> </span>
+<span id="L11"><a href="#L11">  11</a> /-!</span>
+<span id="L12"><a href="#L12">  12</a> # Two robots with two colours explore every grid perpetually (`φ = 1`, chirality)</span>
+<span id="L13"><a href="#L13">  13</a> </span>
+<span id="L14"><a href="#L14">  14</a> Linkage (audit task 327): class (a), a proof of the generated row. The bridge is</span>
+<span id="L15"><a href="#L15">  15</a> `Survey/ExplorationLuminous/GeneratedGridPerpetualRefute.lean` (`twoColAlgo_admitted`), which</span>
+<span id="L16"><a href="#L16">  16</a> uses `twoColAlgo_solves` to refute the obligation</span>
+<span id="L17"><a href="#L17">  17</a> `lb_Bramas2023Chirality_grid_fsync_perpetual_chirality_1` ([Bramas2023Chirality], Theorem 3,</span>
+<span id="L18"><a href="#L18">  18</a> which this file contradicts in the generated model). Caveat, not settled: the start `s0 m n`</span>
+<span id="L19"><a href="#L19">  19</a> depends on the grid size (several branches); the refutation stands for the generated model,</span>
+<span id="L20"><a href="#L20">  20</a> whose `start` may depend on `m` and `n`, but whether the paper&#x27;s model admits such starts has</span>
+<span id="L21"><a href="#L21">  21</a> not been checked, so this is not yet a refutation of the paper&#x27;s theorem. Catalogue record:</span>
+<span id="L22"><a href="#L22">  22</a> `exploration-luminous/grid-fsync-perpetual-chirality/lower_bound/Bramas2023Chirality#eb751469b5cdc6163909a578db8e668cf8bc4af274725d0703ad183c37dad7e5`.</span>
+<span id="L23"><a href="#L23">  23</a> </span>
+<span id="L24"><a href="#L24">  24</a> The algorithm `twoColAlgo` (the 30-view table `Rw` of `GridPerpetualTwoColourTable.lean`, two</span>
+<span id="L25"><a href="#L25">  25</a> robots, two colours) meets the goal of the generated model `assemblePerpChirality` on **every**</span>
+<span id="L26"><a href="#L26">  26</a> `m × n` grid with `m, n ≥ 2` (`twoColAlgo_solves`), from the designated start `s0 m n`:</span>
+<span id="L27"><a href="#L27">  27</a> </span>
+<span id="L28"><a href="#L28">  28</a> * both sides at most `5`: the pair &quot;colour `0` on `(0, 0)`, colour `1` on `(0, 1)`&quot;; the run is</span>
+<span id="L29"><a href="#L29">  29</a>   checked by the kernel (`small_ok`: after `20` rounds it is on a cycle that occupies every node);</span>
+<span id="L30"><a href="#L30">  30</a> * two rows: `E2 0` (`tour_closed2`); two columns: its quarter turn;</span>
+<span id="L31"><a href="#L31">  31</a> * three rows: `Z3` (`tour_closed3`); three columns: its quarter turn;</span>
+<span id="L32"><a href="#L32">  32</a> * otherwise (both sides at least four, not both at most five): `Zs (m - 4)` (`tour_closed`).</span>
+<span id="L33"><a href="#L33">  33</a> </span>
+<span id="L34"><a href="#L34">  34</a> The run of the model, under every admissible scheduler, is the iterate of `nextS`</span>
+<span id="L35"><a href="#L35">  35</a> (`runC_iter`), so a closed tour that occupies every node gives perpetual exploration.</span>
+<span id="L36"><a href="#L36">  36</a> -/</span>
+<span id="L37"><a href="#L37">  37</a> </span>
+<span id="L38"><a href="#L38">  38</a> namespace MobilityMatters.Theorems.GridPerpetualTwoColourTable</span>
+<span id="L39"><a href="#L39">  39</a> </span>
+<span id="L40"><a href="#L40">  40</a> open MobilityMatters.Formalization</span>
+<span id="L41"><a href="#L41">  41</a> open MobilityMatters.Theorems.GridThreeRobotsTwoColours (Dir rot nbrPos Move allNodes)</span>
+<span id="L42"><a href="#L42">  42</a> open MobilityMatters.Assemble.LuminousGrid (GCell GBot GConfig countG contentG nbhdG GridAlgo</span>
+<span id="L43"><a href="#L43">  43</a>   StartOnGrid)</span>
+<span id="L44"><a href="#L44">  44</a> open MobilityMatters.Assemble.LuminousGridVariants (rots canonR viewR stepC runC AdmissibleC moveG)</span>
+<span id="L45"><a href="#L45">  45</a> open MobilityMatters.Assemble.LuminousGridPerpetual</span>
+<span id="L46"><a href="#L46">  46</a> open MobilityMatters.Theorems.GridPerpetualVTwo22 (sig sig_lt)</span>
+<span id="L47"><a href="#L47">  47</a> </span>
+<span id="L48"><a href="#L48">  48</a> /-! ## The designated starts -/</span>
+<span id="L49"><a href="#L49">  49</a> </span>
+<span id="L50"><a href="#L50">  50</a> /-- The pair of a grid with three rows, on column `1`. -/</span>
+<span id="L51"><a href="#L51">  51</a> def Z3 : St := ⟨(0, 1), 1, (1, 1), 0⟩</span>
+<span id="L52"><a href="#L52">  52</a> </span>
+<span id="L53"><a href="#L53">  53</a> /-- **The designated start** of the `m × n` grid. -/</span>
+<span id="L54"><a href="#L54">  54</a> def s0 (m n : ℕ) : St :=</span>
+<span id="L55"><a href="#L55">  55</a>   if m ≤ 5 ∧ n ≤ 5 then ⟨(0, 0), 0, (0, 1), 1⟩</span>
+<span id="L56"><a href="#L56">  56</a>   else if m = 2 then E2 0</span>
+<span id="L57"><a href="#L57">  57</a>   else if n = 2 then sigS 2 m (E2 0)</span>
+<span id="L58"><a href="#L58">  58</a>   else if m = 3 then Z3</span>
+<span id="L59"><a href="#L59">  59</a>   else if n = 3 then sigS 3 m Z3</span>
+<span id="L60"><a href="#L60">  60</a>   else Zs (m - 4)</span>
+<span id="L61"><a href="#L61">  61</a> </span>
+<span id="L62"><a href="#L62">  62</a> /-- **The algorithm**: two robots, two colours, the rule `Rw` on the classes of the canonical</span>
+<span id="L63"><a href="#L63">  63</a> view. -/</span>
+<span id="L64"><a href="#L64">  64</a> def twoColAlgo : GridAlgo where</span>
+<span id="L65"><a href="#L65">  65</a>   robots := 2</span>
+<span id="L66"><a href="#L66">  66</a>   colours := 2</span>
+<span id="L67"><a href="#L67">  67</a>   robots_pos := by norm_num</span>
+<span id="L68"><a href="#L68">  68</a>   colours_pos := by norm_num</span>
+<span id="L69"><a href="#L69">  69</a>   rule v := Rw v.own (tw v.self) (fun j =&gt; cl (v.nb j))</span>
+<span id="L70"><a href="#L70">  70</a>   start m n := toC (s0 m n)</span>
+<span id="L71"><a href="#L71">  71</a> </span>
+<span id="L72"><a href="#L72">  72</a> lemma stepC_world (m n : ℕ) (σ : Fin twoColAlgo.robots → Dir → Dir) (c : GConfig 2 2)</span>
+<span id="L73"><a href="#L73">  73</a>     (hσ : ∀ i, σ i ∈ rots ∧ ∀ j, nbhdG m n c (c i).pos (σ i j) = canonR (nbhdG m n c (c i).pos) j) :</span>
+<span id="L74"><a href="#L74">  74</a>     stepC twoColAlgo m n σ c = wstep m n c :=</span>
+<span id="L75"><a href="#L75">  75</a>   funext fun i =&gt; world_move m n _ _ _ _ _ (hσ i).1 (hσ i).2</span>
+<span id="L76"><a href="#L76">  76</a> </span>
+<span id="L77"><a href="#L77">  77</a> /-- **The run is the iterate of `nextS`**, for every admissible scheduler. -/</span>
+<span id="L78"><a href="#L78">  78</a> theorem runC_iter (m n : ℕ) (σ : ℕ → Fin twoColAlgo.robots → Dir → Dir)</span>
+<span id="L79"><a href="#L79">  79</a>     (hσ : AdmissibleC twoColAlgo m n σ) :</span>
+<span id="L80"><a href="#L80">  80</a>     ∀ t, runC twoColAlgo m n σ t = toC ((nextS m n)^[t] (s0 m n)) := by</span>
+<span id="L81"><a href="#L81">  81</a>   intro t</span>
+<span id="L82"><a href="#L82">  82</a>   induction t with</span>
+<span id="L83"><a href="#L83">  83</a>   | zero =&gt; rfl</span>
+<span id="L84"><a href="#L84">  84</a>   | succ t ih =&gt;</span>
+<span id="L85"><a href="#L85">  85</a>     have hσt := hσ t</span>
+<span id="L86"><a href="#L86">  86</a>     rw [ih] at hσt</span>
+<span id="L87"><a href="#L87">  87</a>     show stepC twoColAlgo m n (σ t) (runC twoColAlgo m n σ t) = _</span>
+<span id="L88"><a href="#L88">  88</a>     rw [ih, stepC_world m n (σ t) _ hσt, wstep_toC, Function.iterate_succ_apply&#x27;]</span>
+<span id="L89"><a href="#L89">  89</a> </span>
+<span id="L90"><a href="#L90">  90</a> /-! ## The small grids -/</span>
+<span id="L91"><a href="#L91">  91</a> </span>
+<span id="L92"><a href="#L92">  92</a> /-- The period of the run on the small grids (sides `2 … 5`), after `20` rounds. -/</span>
+<span id="L93"><a href="#L93">  93</a> def Psmall (m n : ℕ) : ℕ :=</span>
+<span id="L94"><a href="#L94">  94</a>   match m, n with</span>
+<span id="L95"><a href="#L95">  95</a>   | 2, 2 =&gt; 2 | 2, 3 =&gt; 6 | 2, 4 =&gt; 6 | 2, 5 =&gt; 8</span>
+<span id="L96"><a href="#L96">  96</a>   | 3, 2 =&gt; 6 | 3, 3 =&gt; 32 | 3, 4 =&gt; 46 | 3, 5 =&gt; 38</span>
+<span id="L97"><a href="#L97">  97</a>   | 4, 2 =&gt; 6 | 4, 3 =&gt; 46 | 4, 4 =&gt; 64 | 4, 5 =&gt; 56</span>
+<span id="L98"><a href="#L98">  98</a>   | 5, 2 =&gt; 8 | 5, 3 =&gt; 38 | 5, 4 =&gt; 56 | 5, 5 =&gt; 44</span>
+<span id="L99"><a href="#L99">  99</a>   | _, _ =&gt; 1</span>
+<span id="L100"><a href="#L100"> 100</a> </span>
+<span id="L101"><a href="#L101"> 101</a> /-- `s` comes back after `P` rounds, and the `P + 1` states from `s` occupy every node. -/</span>
+<span id="L102"><a href="#L102"> 102</a> def cyc (m n P : ℕ) (s : St) : Bool :=</span>
+<span id="L103"><a href="#L103"> 103</a>   decide ((nextS m n)^[P] s = s) &amp;&amp;</span>
+<span id="L104"><a href="#L104"> 104</a>     (List.range m).all fun x =&gt; (List.range n).all fun y =&gt;</span>
+<span id="L105"><a href="#L105"> 105</a>       (List.iterate (nextS m n) s (P + 1)).any fun u =&gt; decide (u.p = (x, y)) || decide (u.q = (x, y))</span>
+<span id="L106"><a href="#L106"> 106</a> </span>
+<span id="L107"><a href="#L107"> 107</a> lemma tour_of_cyc {m n P : ℕ} {s : St} (h : cyc m n P s = true) :</span>
+<span id="L108"><a href="#L108"> 108</a>     Tour m n s s (fun v =&gt; v.1 &lt; m ∧ v.2 &lt; n) := by</span>
+<span id="L109"><a href="#L109"> 109</a>   unfold cyc at h</span>
+<span id="L110"><a href="#L110"> 110</a>   simp only [Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true, List.mem_range,</span>
+<span id="L111"><a href="#L111"> 111</a>     List.any_eq_true, Bool.or_eq_true] at h</span>
+<span id="L112"><a href="#L112"> 112</a>   obtain ⟨hP, hc⟩ := h</span>
+<span id="L113"><a href="#L113"> 113</a>   refine ⟨P, Or.inl hP, fun v ⟨h1, h2⟩ =&gt; ?_⟩</span>
+<span id="L114"><a href="#L114"> 114</a>   obtain ⟨u, hu, hvu⟩ := hc v.1 h1 v.2 h2</span>
+<span id="L115"><a href="#L115"> 115</a>   obtain ⟨i, hi, rfl⟩ := List.mem_iterate.1 hu</span>
+<span id="L116"><a href="#L116"> 116</a>   refine ⟨i, by omega, ?_⟩</span>
+<span id="L117"><a href="#L117"> 117</a>   rcases hvu with e | e</span>
+<span id="L118"><a href="#L118"> 118</a>   · left; simpa using e</span>
+<span id="L119"><a href="#L119"> 119</a>   · right; simpa using e</span>
+<span id="L120"><a href="#L120"> 120</a> </span>
+<span id="L121"><a href="#L121"> 121</a> -- the kernel evaluates the runs on the sixteen small grids</span>
+<span id="L122"><a href="#L122"> 122</a> set_option maxRecDepth 100000 in</span>
+<span id="L123"><a href="#L123"> 123</a> lemma small_ok : ∀ i j : Fin 4, cyc (i.val + 2) (j.val + 2) (Psmall (i.val + 2) (j.val + 2))</span>
+<span id="L124"><a href="#L124"> 124</a>     ((nextS (i.val + 2) (j.val + 2))^[20] ⟨(0, 0), 0, (0, 1), 1⟩) = true := by</span>
+<span id="L125"><a href="#L125"> 125</a>   decide +kernel</span>
+<span id="L126"><a href="#L126"> 126</a> </span>
+<span id="L127"><a href="#L127"> 127</a> /-! ## Every grid -/</span>
+<span id="L128"><a href="#L128"> 128</a> </span>
+<span id="L129"><a href="#L129"> 129</a> /-- From the start, after `T` rounds, a closed tour that occupies every node. -/</span>
+<span id="L130"><a href="#L130"> 130</a> def Good (m n : ℕ) : Prop :=</span>
+<span id="L131"><a href="#L131"> 131</a>   ∃ T s, (nextS m n)^[T] (s0 m n) = s ∧ Tour m n s s (fun v =&gt; v.1 &lt; m ∧ v.2 &lt; n)</span>
+<span id="L132"><a href="#L132"> 132</a> </span>
+<span id="L133"><a href="#L133"> 133</a> lemma onG_E2 {n : ℕ} (hn : 3 ≤ n) : OnG 2 n (E2 0) := by unfold OnG E2; simp; omega</span>
+<span id="L134"><a href="#L134"> 134</a> lemma onG_Z3 {n : ℕ} (hn : 3 ≤ n) : OnG 3 n Z3 := by unfold OnG Z3; simp; omega</span>
+<span id="L135"><a href="#L135"> 135</a> </span>
+<span id="L136"><a href="#L136"> 136</a> lemma good (m n : ℕ) (hm : 2 ≤ m) (hn : 2 ≤ n) : Good m n := by</span>
+<span id="L137"><a href="#L137"> 137</a>   by_cases hs : m ≤ 5 ∧ n ≤ 5</span>
+<span id="L138"><a href="#L138"> 138</a>   · refine ⟨20, _, rfl, ?_⟩</span>
+<span id="L139"><a href="#L139"> 139</a>     have := small_ok ⟨m - 2, by omega⟩ ⟨n - 2, by omega⟩</span>
+<span id="L140"><a href="#L140"> 140</a>     simp only [show m - 2 + 2 = m by omega, show n - 2 + 2 = n by omega] at this</span>
+<span id="L141"><a href="#L141"> 141</a>     unfold s0; rw [if_pos hs]</span>
+<span id="L142"><a href="#L142"> 142</a>     exact tour_of_cyc this</span>
+<span id="L143"><a href="#L143"> 143</a>   refine ⟨0, s0 m n, rfl, ?_⟩</span>
+<span id="L144"><a href="#L144"> 144</a>   unfold s0</span>
+<span id="L145"><a href="#L145"> 145</a>   rw [if_neg hs]</span>
+<span id="L146"><a href="#L146"> 146</a>   by_cases h2 : m = 2</span>
+<span id="L147"><a href="#L147"> 147</a>   · subst h2; rw [if_pos rfl]; exact tour_closed2 (by omega)</span>
+<span id="L148"><a href="#L148"> 148</a>   rw [if_neg h2]</span>
+<span id="L149"><a href="#L149"> 149</a>   by_cases h2&#x27; : n = 2</span>
+<span id="L150"><a href="#L150"> 150</a>   · subst h2&#x27;; rw [if_pos rfl]</span>
+<span id="L151"><a href="#L151"> 151</a>     refine tour_mono (tour_sig&#x27; (m := m) (n := 2) (W := fun _ =&gt; True) (onG_E2 (by omega))</span>
+<span id="L152"><a href="#L152"> 152</a>       (tour_closed2 (n := m) (by omega)) (fun v h1 h2 _ =&gt; ⟨by simp; omega, by simp; omega⟩))</span>
+<span id="L153"><a href="#L153"> 153</a>       (fun v ⟨h1, h2⟩ =&gt; ⟨h1, h2, trivial⟩)</span>
+<span id="L154"><a href="#L154"> 154</a>   rw [if_neg h2&#x27;]</span>
+<span id="L155"><a href="#L155"> 155</a>   by_cases h3 : m = 3</span>
+<span id="L156"><a href="#L156"> 156</a>   · subst h3; rw [if_pos rfl]; exact tour_closed3 (by omega)</span>
+<span id="L157"><a href="#L157"> 157</a>   rw [if_neg h3]</span>
+<span id="L158"><a href="#L158"> 158</a>   by_cases h3&#x27; : n = 3</span>
+<span id="L159"><a href="#L159"> 159</a>   · subst h3&#x27;; rw [if_pos rfl]</span>
+<span id="L160"><a href="#L160"> 160</a>     refine tour_mono (tour_sig&#x27; (m := m) (n := 3) (W := fun _ =&gt; True) (onG_Z3 (by omega))</span>
+<span id="L161"><a href="#L161"> 161</a>       (tour_closed3 (n := m) (by omega)) (fun v h1 h2 _ =&gt; ⟨by simp; omega, by simp; omega⟩))</span>
+<span id="L162"><a href="#L162"> 162</a>       (fun v ⟨h1, h2⟩ =&gt; ⟨h1, h2, trivial⟩)</span>
+<span id="L163"><a href="#L163"> 163</a>   rw [if_neg h3&#x27;]</span>
+<span id="L164"><a href="#L164"> 164</a>   exact tour_closed (k := m - 4) (l := n - 4) (by omega) (by omega) (by omega)</span>
+<span id="L165"><a href="#L165"> 165</a> </span>
+<span id="L166"><a href="#L166"> 166</a> lemma s0_on (m n : ℕ) (hm : 2 ≤ m) (hn : 2 ≤ n) : OnG m n (s0 m n) := by</span>
+<span id="L167"><a href="#L167"> 167</a>   unfold s0</span>
+<span id="L168"><a href="#L168"> 168</a>   by_cases hs : m ≤ 5 ∧ n ≤ 5</span>
+<span id="L169"><a href="#L169"> 169</a>   · rw [if_pos hs]; unfold OnG; simp; omega</span>
+<span id="L170"><a href="#L170"> 170</a>   rw [if_neg hs]</span>
+<span id="L171"><a href="#L171"> 171</a>   by_cases h2 : m = 2</span>
+<span id="L172"><a href="#L172"> 172</a>   · subst h2; rw [if_pos rfl]; exact onG_E2 (by omega)</span>
+<span id="L173"><a href="#L173"> 173</a>   rw [if_neg h2]</span>
+<span id="L174"><a href="#L174"> 174</a>   by_cases h2&#x27; : n = 2</span>
+<span id="L175"><a href="#L175"> 175</a>   · subst h2&#x27;; rw [if_pos rfl]; exact onG_sig (onG_E2 (by omega))</span>
+<span id="L176"><a href="#L176"> 176</a>   rw [if_neg h2&#x27;]</span>
+<span id="L177"><a href="#L177"> 177</a>   by_cases h3 : m = 3</span>
+<span id="L178"><a href="#L178"> 178</a>   · subst h3; rw [if_pos rfl]; exact onG_Z3 (by omega)</span>
+<span id="L179"><a href="#L179"> 179</a>   rw [if_neg h3]</span>
+<span id="L180"><a href="#L180"> 180</a>   by_cases h3&#x27; : n = 3</span>
+<span id="L181"><a href="#L181"> 181</a>   · subst h3&#x27;; rw [if_pos rfl]; exact onG_sig (onG_Z3 (by omega))</span>
+<span id="L182"><a href="#L182"> 182</a>   rw [if_neg h3&#x27;]</span>
+<span id="L183"><a href="#L183"> 183</a>   exact onG_Zs (by omega) (by omega)</span>
+<span id="L184"><a href="#L184"> 184</a> </span>
+<span id="L185"><a href="#L185"> 185</a> /-- **Two robots with two colours explore every grid with at least two rows and two columns</span>
+<span id="L186"><a href="#L186"> 186</a> perpetually** (FSYNC, `φ = 1`, common chirality), for every admissible scheduler. -/</span>
+<span id="L187"><a href="#L187"> 187</a> theorem twoColAlgo_solves (m n : ℕ) (hm : 2 ≤ m) (hn : 2 ≤ n) : PerpC twoColAlgo m n := by</span>
+<span id="L188"><a href="#L188"> 188</a>   obtain ⟨T, s, hT, htour⟩ := good m n hm hn</span>
+<span id="L189"><a href="#L189"> 189</a>   have hon := s0_on m n hm hn</span>
+<span id="L190"><a href="#L190"> 190</a>   refine ⟨fun i =&gt; ?_, fun σ hσ =&gt; ?_⟩</span>
+<span id="L191"><a href="#L191"> 191</a>   · obtain ⟨h1, h2, h3, h4⟩ := hon</span>
+<span id="L192"><a href="#L192"> 192</a>     fin_cases i</span>
+<span id="L193"><a href="#L193"> 193</a>     · exact ⟨h1, h2⟩</span>
+<span id="L194"><a href="#L194"> 194</a>     · exact ⟨h3, h4⟩</span>
+<span id="L195"><a href="#L195"> 195</a>   · intro u hu t</span>
+<span id="L196"><a href="#L196"> 196</a>     obtain ⟨x, y⟩ := u</span>
+<span id="L197"><a href="#L197"> 197</a>     have hu&#x27; : x &lt; m ∧ y &lt; n := by simpa [allNodes, Finset.mem_product] using hu</span>
+<span id="L198"><a href="#L198"> 198</a>     obtain ⟨t&#x27;, ht&#x27;, ho⟩ := often_of_tour hm hn htour (x, y) hu&#x27;.1 hu&#x27;.2 t</span>
+<span id="L199"><a href="#L199"> 199</a>     refine ⟨T + t&#x27;, by omega, ?_⟩</span>
+<span id="L200"><a href="#L200"> 200</a>     rw [runC_iter m n σ hσ, show T + t&#x27; = t&#x27; + T by omega, Function.iterate_add_apply, hT]</span>
+<span id="L201"><a href="#L201"> 201</a>     rcases ho with e | e</span>
+<span id="L202"><a href="#L202"> 202</a>     · exact ⟨⟨0, by decide⟩, e⟩</span>
+<span id="L203"><a href="#L203"> 203</a>     · exact ⟨⟨1, by decide⟩, e⟩</span>
+<span id="L204"><a href="#L204"> 204</a> </span>
+<span id="L205"><a href="#L205"> 205</a> end MobilityMatters.Theorems.GridPerpetualTwoColourTable</span>
+<span id="L206"><a href="#L206"> 206</a> </span>
+<span id="L207"><a href="#L207"> 207</a> #print axioms MobilityMatters.Theorems.GridPerpetualTwoColourTable.twoColAlgo_solves</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

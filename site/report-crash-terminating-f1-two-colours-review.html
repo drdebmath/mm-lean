@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referee report: proof/crash-terminating-f1-two-colours.md · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="report-crash-terminating-f1-two-colours.html">Crash-tolerant terminating ring exploration with one crash: four robots and two colours suffice</a><span aria-hidden="true">›</span><span>Referee report</span></nav>
+<header class="rep-head">
+<h1>Referee report: <code>proof/crash-terminating-f1-two-colours.md</code></h1>
+<p class="ref-callout"><span class="ref-k">Referee report on</span><a href="report-crash-terminating-f1-two-colours.html">Crash-tolerant terminating ring exploration with one crash: four robots and two colours suffice</a><span class="badge proved">Solved</span></p>
+<div class="row"><span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/crash-terminating-f1-two-colours-review.md">source</a></span></div>
+<details class="contents" open><summary>Contents <span class="n">7 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#0-verdict">0. Verdict</a><a href="#1-the-model-checked-against-the-papers">1. The model (checked against the papers)</a><a href="#2-independent-computer-check">2. Independent computer check</a><a href="#3-the-hand-proof">3. The hand proof</a><a href="#4-theorem-f-of-crash-terminating-colours-f1-md">4. Theorem F of <code>crash-terminating-colours-f1.md</code></a><a href="#5-literature">5. Literature</a><a href="#6-errors-and-fixes">6. Errors and fixes</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Referee: independent agent, 22 October 2026. Scripts: <code>search/crash-f1-two/review/</code> (<code>refsim.py</code>, <code>checks.py</code>, <code>weak.py</code>, <code>theoremF.py</code>, <code>alg2_enabled.py</code>). Total CPU used: about 5 s, on one core.</p><section id="0-verdict"><header><h2>0. Verdict</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>Claim</th><th>Verdict</th><th>Confidence</th></tr></thead><tbody><tr><td><b>Theorem 1.</b> PAIRS from $GWWG$ does terminating exploration with at most one crash, under FSYNC with $\varphi=1$, for $n\ge4$, where "terminating" means that no correct robot is enabled.</td><td><b>Correct.</b> The hand proof (§4.2–4.3) is right for $n\ge6$. My own simulator confirms it for $4\le n\le 200$, for every crash (each robot, each time, before Look or between Compute and Move).</td><td>high (≈97%)</td></tr><tr><td>Time bounds: $\lfloor n/2\rfloor+1$ rounds without a crash, $n+1$ with one.</td><td><b>Correct.</b> Checked exactly for $4\le n\le200$.</td><td>high</td></tr><tr><td><b>Theorem 1′.</b> PAIRS+R4 terminates strictly: no robot at all, crashed robots included, is enabled.</td><td><b>Correct.</b> The case list of §4.4 is complete. Checked for $4\le n\le200$.</td><td>high</td></tr><tr><td><b>Corollary.</b> Algorithm 2 of [Ooshita2022Ring], unchanged and started from $GWWG$, has exactly the executions of PAIRS: <code>0WW</code> and <code>GWG</code> are never enabled.</td><td><b>Correct.</b> The search covers every crash and phase, and every direction the adversary could choose. Neither rule is enabled for any robot, crashed or not, for $4\le n\le60$.</td><td>high</td></tr><tr><td>$c_T(1)=2$ (with Theorem B of <code>crash-terminating.md</code>)</td><td><b>Correct.</b></td><td>high</td></tr><tr><td><b>Correction:</b> Theorem F of <code>crash-terminating-colours-f1.md</code> is false.</td><td><b>Correct</b>, and the faulty step is located correctly. The list of statements that fall with it is <b>incomplete</b> (E1 below).</td><td>certain</td></tr><tr><td>Lemma H and Theorem C of <code>crash-terminating-colours.md</code>, and <code>Theorems/CrashTerminatingColours.lean</code>, are unaffected.</td><td><b>Correct.</b> See §4.</td><td>high</td></tr><tr><td>Novelty</td><td>No published answer found (§5).</td><td>≈85%, agree</td></tr></tbody></table></div><p>The main claims stand. The errors are minor and editorial (E1–E4).</p></div></section><section id="1-the-model-checked-against-the-papers"><header><h2>1. The model (checked against the papers)</h2></header><div class="prose"><ul><li><b>Views and guards.</b> [Ooshita2022Ring] §2.2 and §2.4: the view is $(c_r, M_{i-1}, M_i, M_{i+1})$, where $M_i$ includes the robot itself. A rule fires iff the forward or the backward view <i>equals</i> the guard.<ul><li>So a single-colour middle column matches only a lone robot. The report's fact (T), that towers freeze, is the paper's convention and not an extra assumption.</li><li>Towers are allowed: Algorithm 2 itself ends in a tower (Fig. 2(g)).</li><li>Strong multiplicity detection is built into "multiset".</li><li>Symmetric views: the scheduler picks the direction. In [Ooshita2024Crash] §2.1 it does so "independently" for each robot.</li><li>No guard of PAIRS or PAIRS+R4 is symmetric, so no direction choice ever arises. My simulator branches on every symmetric moving view anyway.</li></ul></li><li><b>Crashes</b> ([Ooshita2024Crash] §2.1).<ul><li>A robot can crash "between two consecutive phases". After that it never changes colour or position, stays visible, and cannot be told apart from a correct robot.</li><li>In FSYNC every robot Looks at the same snapshot. So the only crash timings that differ are "before Look of round $t$" and "between Compute and Move" (new colour, no move).</li><li>I search both. Since PAIRS never changes a colour, they coincide for PAIRS, as the report says. For Algorithm 2 the Compute/Move crash matters only for <code>0WW</code>, which never fires.</li></ul></li><li><b>Termination.</b> Def. 2 of [Ooshita2022Ring] reads "a suffix in which no robots are enabled". [Ooshita2024Crash] defines only perpetual exploration (Def. 1), and its §5 poses the terminating question without a definition.<ul><li>The report's reading ("no correct robot enabled") is the brief's.</li><li>Theorem 1′ also meets the literal reading. So the result holds under both, and the definitional question does not matter.</li></ul></li><li><b>Start and $n$.</b> The start is chosen by the algorithm, the same $GWWG$ for every $n$, and $n$ is unknown. This is as in both papers.</li></ul></div></section><section id="2-independent-computer-check"><header><h2>2. Independent computer check</h2></header><div class="prose"><p><code>review/refsim.py</code> was written from scratch from the paper's text, not from <code>sim.py</code>.</p><p><b>How it works.</b> - It matches guards as $(L,(X)S,R)$ against both frames, with the exact multiset of the own node. - It raises an error if a view matches two rules. - It runs a depth-first search over every adversary choice: whether and when to crash one robot, in which phase, and every direction for a symmetric moving view. - The state is (positions, colours, crashed robot, visited set). Grey/black colouring detects non-termination: a cycle through which a correct robot is enabled.</p><p><b>Results.</b></p><div class="table-wrap"><table><thead><tr><th>Rule set (from $GWWG$)</th><th>$n$</th><th>Failures (unvisited or cycle)</th><th>Terminal states where a crashed robot is still enabled</th></tr></thead><tbody><tr><td>PAIRS</td><td>4–60</td><td>0</td><td>2 per even $n$ (Case A2 with $d(c)=0$ and its mirror), none for odd $n$</td></tr><tr><td>PAIRS+R4</td><td>4–60</td><td>0</td><td>0</td></tr><tr><td>Algorithm 2 (5 rules)</td><td>4–60</td><td>0</td><td>same as PAIRS</td></tr><tr><td>Algorithm 2 + R4</td><td>4–60</td><td>0</td><td>0</td></tr></tbody></table></div><p><b>Further checks</b> (<code>checks.py</code>, <code>weak.py</code>, <code>alg2_enabled.py</code>, <code>theoremF.py</code>): - <b>Exact times.</b> PAIRS and PAIRS+R4 for $4\le n\le 200$, every crash $(r,c)$ with $c\le t_{\mathrm{ff}}+2$: 0 failures, the fault-free time is $\le\lfloor n/2\rfloor+1$, and the time with a crash is $\le n+1$. PAIRS leaves a crashed robot enabled in exactly 198 runs; PAIRS+R4 in none. Both counts are as the report says. - <b>Weak multiplicity</b> (the content of a node seen as a set): 0 failures for $4\le n\le60$, for both rule sets. The report's caveat is right. - <b>The simulator detects failures.</b> - Deleting <code>GWW</code> or <code>0WG</code> from PAIRS makes it fail for every $n\ge6$ or $n\ge7$. - Algorithm 2 with 3 robots from <code>WWW</code>, <code>GWW</code> and <code>GWG</code> passes without faults for $3\le n\le 39$, and fails with one crash on every size, as expected. - <b>Algorithm 2 never uses its other two rules.</b> <code>0WW</code> and <code>GWG</code> are never enabled for any robot, crashed or not, in any reachable state ($4\le n\le60$).</p><p><b>The authors' code.</b> - <code>sim.py</code> and <code>try_r4.py</code> are correct for PAIRS. - <code>alg2.py</code> checks only frozen configurations with an unvisited node. It has no cycle check, but it does not need one: once <code>0WW</code> and <code>GWG</code> never fire, the executions are those of PAIRS, which <code>sim.py</code> checks. - Its <code>FIRED</code> wrapper also inspects crashed robots, which is harmless (it only makes the check stronger).</p></div></section><section id="3-the-hand-proof"><header><h2>3. The hand proof</h2></header><div class="prose"><p>I checked every step of §4.2–4.4 line by line. The details:</p><ul><li><b>(F) and the meeting.</b><ul><li>(F) is correct.</li><li>Even $n$: the meeting configuration is $W\,G\,G\,W$ and ends in two towers.</li><li>Odd $n$: it ends as $W\{G,G\}W$, and the $W$'s are frozen because the side column $\{G,G\}\neq\{G\}$.</li><li>Termination comes at $n/2-1$ (even $n$) or $(n-3)/2$ (odd $n$).</li></ul></li><li><b>Case A1</b> ($a$ crashes at time $c$).<ul><li>Node $c+2\ne -c$ because $n\ge 2c+4&gt;2c+2$.</li><li>For $d(c)=1$, $b$ enters $m=-c-1$ and then freezes by Lemma S.</li></ul></li><li><b>Case A2</b> ($a'$ crashes at time $c$).<ul><li>For $c=0$, $b'$ starts adjacent to the crashed $a'$. Its first move is by mirrored R3, not by R2. The report's "B moves to $b'@c+3$, $b@c+4$" is still right, and Lemma T is used only afterwards.</li><li>For $d(c)\ge3$, $-c-2\ne c+4$ holds because equality means $d(c)=2$.</li><li>The arrival views $(\{W\},(G),\{G\})$ and $(\{G\},(G),\varnothing)$ match no guard, and neither does $(\{G,W\},(G),\varnothing)$.</li><li>The sub-cases $d(c)=2,1,0$ are all correct.</li></ul></li><li><b>Coverage.</b> At every crash time the unvisited set is the far arc. The surviving team sweeps that arc before it stops.</li><li><b>R4 (§4.4).</b><ul><li>The view $(\{W\},(G),\{G,W\})$ arises only in A2 with $d(c)=0$ and in A1 with $d(c)\ge1$. The latter includes $d(c)=1$, where the swap happens at $m$; I checked this sub-case by hand.</li><li>R4 never fires without a fault, and it never fires in A2 with $d(c)\ge1$: the lone $a$ there sees $(\{G\},(G),\varnothing)$ and then $(\{G,W\},(G),\varnothing)$.</li></ul></li><li><b>Small $n$.</b> The computer covers $n=4,5$.<ul><li>$n=4$: everything is visited at time 0, and the $W$'s merge by R3.</li><li>$n=5$: both $G$'s move into node 4.</li></ul></li></ul></div></section><section id="4-theorem-f-of-crash-terminating-colours-f1-md"><header><h2>4. Theorem F of <code>crash-terminating-colours-f1.md</code></h2></header><div class="prose"><p><b>It is false.</b> PAIRS meets its hypotheses 1–3: 1. it contains (R1) and (R2) exactly as in its §3; 2. its only rules for an own colour $G$ are R1 and its mirror, so no blocked-leader view matches; 3. every guard has a single-robot middle column, so no tower view matches.</p><p><b>The adversary of Theorem F, run on PAIRS</b> (<code>theoremF.py</code>). Here $T=16$ (the first time the line diameter exceeds 33) and $N_0=62$. At time $T$ the positions are $-16,-15,18,19$, and the gap arc is $[-14,17]$, 32 nodes. - All 32 gap nodes were visited before time $T$. - With the crash of the robot at $p_1$ at time $T$, every ring with $62\le n\le201$ is fully explored and terminates: for example $n=62$ by round 43 and $n=100$ by round 81.</p><p><b>The faulty step</b> is in §4.5 ("Counting") and in the last paragraph of the proof of Theorem F. The proof lists "the nodes visited before time $T$" among the visited nodes, and then asserts without argument that the gap arc $[p_2+1,p_3-1]$ "is in none of these" / "was never visited by anybody".</p><p>That is false in general, not only for PAIRS: - The robots at $p_2$ and $p_3$ reached those nodes by unit steps from the pattern span $[0,L-1]$. - So every gap node outside the pattern span lies on the walk of one of them. - Hence at most the empty nodes of the initial pattern can be unvisited, i.e. at most $L-4$ nodes. This is far from the claimed $\ge31$.</p><p>The report's §4.6 gives this explanation correctly. The same false claim appears in the statement of Lemma I ("covered everything except the gap arc").</p><p><b>What else falls.</b> The report's list is: Theorem F, Lemma I (its counting part), Consequence I.1, Remark F.3, Corollary F.2. All of these do fall. <b>E1 (the list is incomplete).</b> The following fall as well: - <b>Consequence I.2</b> ("the pair must survive the first passage"). PAIRS's pair is frozen at the first passage, and the algorithm succeeds. - <b>Corollary F.1, items 2 and 3</b> (a successful table must match a blocked-leader view and a tower view). PAIRS matches neither. - The <b>summary paragraph after the table</b> in that report's header: requirements (a)–(d) are all refuted by PAIRS. - <b>§6</b>: its table row "our Theorem F shows that the obvious candidate tables fail", and items 2 and 3 of its list. - <b>§9</b>, wherever it builds on these statements.</p><p><b>What still stands.</b> Lemma I's direction claim (the survivor travels away from the region and laps the ring) and Lemma K (the shape of the passage) are correct as descriptions.</p><p><b>Unaffected.</b> - <i>Lemma H</i> (a parallel residue is refuted without any crash). It is correct: two parallel pairs translate rigidly, so the diameter is bounded. PAIRS is antiparallel, which is consistent. - <i>Theorem C and Proposition D</i> of <code>crash-terminating-colours.md</code>. - Step 6 of Theorem C bounds the visited set before $T$ correctly, by $[-T,L+T]$, and its confinement does not need the gap to be unvisited. - Theorem C concerns $\kappa=2$ only for $f\ge2$. - Proposition D says only that the residue is two adjacent G–W pairs. PAIRS's residue has exactly that shape. - <code>MobilityMatters/Theorems/CrashTerminatingColours.lean</code> formalises parts of Theorem C (depth calculus, pair behaviour, pigeonhole). It states Proposition D as "not formalised" and contains nothing from the f1 report.</p><p><b>Files that state the old status and need an update</b> (main session): - <code>README.md</code> line 187; - <code>verify/survey/NEW-RESULTS.md</code> line 13; - <code>AGENTS.md</code>, the paragraphs "crash-tolerant exploration needs … the smallest open case is $f=1$ with two colours" and "<code>proof/crash-terminating-colours-f1.md</code> (… not settled …)"; - the site page generated from <code>crash-terminating-colours-f1</code> by <code>site/build_reports.py</code>, after that report is corrected.</p></div></section><section id="5-literature"><header><h2>5. Literature</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>Paper</th><th>Model</th><th>Result</th><th>Answers the question?</th></tr></thead><tbody><tr><td>Ooshita &amp; Tixeuil, Inf. Comput. 2022 (arXiv 1805.03965)</td><td>ring, $\varphi=1$, FSYNC/SSYNC/ASYNC, no faults, towers allowed</td><td>terminating: 3 robots with 2 colours under FSYNC (Alg. 2); 2 robots impossible</td><td>No: no crashes. It supplies the rules.</td></tr><tr><td>Ooshita et al., OPODIS 2024 (LIPIcs 12)</td><td>ring, $f$ crashes, $\varphi\ge1$</td><td>perpetual: $f+2$ robots under FSYNC with $3f+2$ colours; §5 asks the terminating question</td><td>Poses it; no answer</td></tr><tr><td>Ooshita, Kakugawa, Kamei, Shibata, PDAA/CANDAR-W 2025 (IEEE 11318901)</td><td>same, perpetual</td><td>trade-offs $(6f+3,1)$, $(4f+2,2)$, $(2f+2,O(\log f))$</td><td>No: perpetual only</td></tr><tr><td>Ooshita, <i>Ring exploration of myopic luminous robots with visibility more than one</i>, Inf. Comput. 2023</td><td>$\varphi\ge2$, no faults</td><td>—</td><td>No</td></tr></tbody></table></div><p><b>Search.</b> One extended web search, plus Ooshita's publication page as returned by it. It found no paper on crash-tolerant <i>terminating</i> exploration. The newest listed item is a 2026 SIROCCO paper on uniform deployment.</p><p><b>Verdict.</b> Very likely new (≈85%).</p><p><b>Not accessed:</b> DBLP, Google Scholar directly, and late-2026 proceedings.</p></div></section><section id="6-errors-and-fixes"><header><h2>6. Errors and fixes</h2></header><div class="prose"><ul><li><b>E1 (the list of refuted statements).</b> §0 and §4.6 should also list Consequence I.2, Corollary F.1 (items 2 and 3), the header requirements (a)–(d), and §6 items 2 and 3 of <code>crash-terminating-colours-f1.md</code>. §7 item 4 should list <code>README.md</code> and <code>verify/survey/NEW-RESULTS.md</code> as well as <code>AGENTS.md</code>.</li><li><b>E2 (inconsistency).</b> The §0 table says "Hand proof for $n\ge8$", while §4.2 and Theorem 1 say $n\ge6$. The proof is valid for $n\ge6$: odd $n$ needs $t_1\ge1$, i.e. $n\ge7$, and $n=6$ is even. Write $n\ge6$ throughout.</li><li><b>E3 (wording, §4.3 A2 with $c=0$).</b> In round 0, $b'$ moves by mirrored R3, because the crashed $a'$ is adjacent to it, and not by R2. The configuration stated is correct. Say "(R3 if $c=0$)" as in Case A1.</li><li><b>E4 (wording, §4.4).</b> "This view occurs in only three situations" is followed by a third item in which it does <i>not</i> occur. Say "two situations", and keep item 3 as a remark.</li></ul><p>None of these affects the validity of Theorem 1, Theorem 1′, the Corollary, or the refutation of Theorem F.</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="report-crash-terminating-f1-two-colours.html">← the report</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/crash-terminating-f1-two-colours-review.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

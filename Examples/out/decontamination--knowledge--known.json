@@ -1,0 +1,234 @@
+{
+ "hash": "9c0c321d641c0043e1ad1bb43d5b4afdf2cf63e99dc39cf10fcbcb644962ba14",
+ "messages": [
+  {
+   "caption": "",
+   "data": "@Problems.KnowsMap : {V : Type u_1} → {W : Type u_2} → SimpleGraph V → SimpleGraph W → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 16
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.KnowsMap.{u_1, u_2} : {V : Type u_1} →\n  {W : Type u_2} → SimpleGraph V → SimpleGraph W → Prop :=\nfun {V} {W} G M => Nonempty (G ≃g M)",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.Decontaminates : {V : Type u_1} → {k : ℕ} → SimpleGraph V → (ℕ → Fin k → V) → (ℕ → Set V) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.Decontaminates.{u_1} : {V : Type u_1} →\n  {k : ℕ} → SimpleGraph V → (ℕ → Fin k → V) → (ℕ → Set V) → Prop :=\nfun {V} {k} G pos C =>\n  C 0 = (Set.range (pos 0))ᶜ ∧\n    (∀ (t : ℕ), C (t + 1) = Specs.recontaminate G (C t) (Set.range (pos (t + 1)))) ∧ ∃ T, C T = ∅",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"decontamination/knowledge/known\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"decontamination\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"trees\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "seconds": 6.2,
+ "exit": 0,
+ "wrong_messages": [
+  {
+   "caption": "",
+   "data": "Unknown identifier `Problems.KnowsMapX`",
+   "endPos": {
+    "column": 26,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "lean.unknownIdentifier._namedError",
+   "pos": {
+    "column": 8,
+    "line": 16
+   },
+   "severity": "error"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.KnowsMap.{u_1, u_2} : {V : Type u_1} →\n  {W : Type u_2} → SimpleGraph V → SimpleGraph W → Prop :=\nfun {V} {W} G M => Nonempty (G ≃g M)",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.Decontaminates : {V : Type u_1} → {k : ℕ} → SimpleGraph V → (ℕ → Fin k → V) → (ℕ → Set V) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.Decontaminates.{u_1} : {V : Type u_1} →\n  {k : ℕ} → SimpleGraph V → (ℕ → Fin k → V) → (ℕ → Set V) → Prop :=\nfun {V} {k} G pos C =>\n  C 0 = (Set.range (pos 0))ᶜ ∧\n    (∀ (t : ℕ), C (t + 1) = Specs.recontaminate G (C t) (Set.range (pos (t + 1)))) ∧ ∃ T, C T = ∅",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"decontamination/knowledge/known\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"decontamination\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"trees\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "wrong_exit": 1
+}

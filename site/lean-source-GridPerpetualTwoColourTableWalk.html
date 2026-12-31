@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: GridPerpetualTwoColourTableWalk.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-GridPerpetualTwoColourTableWalk.html">Formalization</a> · <code>MobilityMatters/Theorems/GridPerpetualTwoColourTableWalk.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Theorems.GridPerpetualTwoColourTable</span>
+<span id="L4"><a href="#L4">   4</a> </span>
+<span id="L5"><a href="#L5">   5</a> @[expose] public section</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> set_option linter.unusedSimpArgs false</span>
+<span id="L8"><a href="#L8">   8</a> set_option linter.unusedVariables false</span>
+<span id="L9"><a href="#L9">   9</a> set_option linter.unnecessarySeqFocus false</span>
+<span id="L10"><a href="#L10">  10</a> </span>
+<span id="L11"><a href="#L11">  11</a> /-!</span>
+<span id="L12"><a href="#L12">  12</a> # The two-colour table: one round at a time, and the crossings</span>
+<span id="L13"><a href="#L13">  13</a> </span>
+<span id="L14"><a href="#L14">  14</a> Linkage (audit task 328): class (b), a supporting file of the two-colour table family.  Its users</span>
+<span id="L15"><a href="#L15">  15</a> are `GridPerpetualTwoColourTableMain.lean` and `GridPerpetualTwoColourTableTwo.lean`, both for</span>
+<span id="L16"><a href="#L16">  16</a> `twoColAlgo_solves` (`GridPerpetualTwoColourTableSolves.lean`, class (a)), which the bridge</span>
+<span id="L17"><a href="#L17">  17</a> `Survey/ExplorationLuminous/GeneratedGridPerpetualRefute.lean` (`twoColAlgo_admitted`,</span>
+<span id="L18"><a href="#L18">  18</a> `not_lb_colours_chirality`) uses to refute</span>
+<span id="L19"><a href="#L19">  19</a> `obligation_lb_Bramas2023Chirality_grid_fsync_perpetual_chirality_1` (record</span>
+<span id="L20"><a href="#L20">  20</a> `exploration-luminous/grid-fsync-perpetual-chirality/lower_bound/Bramas2023Chirality#eb751469b5cdc6163909a578db8e668cf8bc4af274725d0703ad183c37dad7e5`).</span>
+<span id="L21"><a href="#L21">  21</a> Also imported by `Survey/ExplorationLuminous/GridTwoColourFixed.lean` (the fixed-start port to</span>
+<span id="L22"><a href="#L22">  22</a> `model_grid_fsync_stop_chirality`).  Reachable (root import).</span>
+<span id="L23"><a href="#L23">  23</a> </span>
+<span id="L24"><a href="#L24">  24</a> Companion of `GridPerpetualTwoColourTable.lean`.  Notation: rows grow southwards, directions</span>
+<span id="L25"><a href="#L25">  25</a> `0` north, `1` east, `2` south, `3` west; `SR c` is the pair of robots on row `1`, columns `c` and</span>
+<span id="L26"><a href="#L26">  26</a> `c + 1`, colours `0` and `1` (it runs south); `NR c` is the pair on row `m - 2`, columns `c` and</span>
+<span id="L27"><a href="#L27">  27</a> `c + 1`, colours `1` and `0` (it runs north).</span>
+<span id="L28"><a href="#L28">  28</a> </span>
+<span id="L29"><a href="#L29">  29</a> * **One round** (`mvR_adj`, `mvR_far`, `nextS_mk`): the move of a robot is the rule applied to</span>
+<span id="L30"><a href="#L30">  30</a>   the walls it sees and to the other robot, if it is a neighbour.</span>
+<span id="L31"><a href="#L31">  31</a> * **The crossing** `V1`: from `SR c` (`1 ≤ c ≤ n - 4`) the run reaches `NR (n - 3 - c)` in</span>
+<span id="L32"><a href="#L32">  32</a>   `m + n + 1` rounds: the pair runs south (`m - 2` rounds), splits on the south wall (one round),</span>
+<span id="L33"><a href="#L33">  33</a>   the two robots walk to the two corners and back, each on its own (`n - 3` rounds), and meet</span>
+<span id="L34"><a href="#L34">  34</a>   again at the mirror place, from which they leave northwards (five rounds).  On the way, the</span>
+<span id="L35"><a href="#L35">  35</a>   columns `c`, `c + 1` and the whole south row are occupied.</span>
+<span id="L36"><a href="#L36">  36</a> * **The turn** `T`: from `SR (n - 3)` the run reaches the pair `Z` on column `1`, rows `m - 4`,</span>
+<span id="L37"><a href="#L37">  37</a>   `m - 3`, which runs east (`m ≥ 4`).</span>
+<span id="L38"><a href="#L38">  38</a> -/</span>
+<span id="L39"><a href="#L39">  39</a> </span>
+<span id="L40"><a href="#L40">  40</a> namespace MobilityMatters.Theorems.GridPerpetualTwoColourTable</span>
+<span id="L41"><a href="#L41">  41</a> </span>
+<span id="L42"><a href="#L42">  42</a> open MobilityMatters.Theorems.GridThreeRobotsTwoColours (Dir rot nbrPos Move allNodes)</span>
+<span id="L43"><a href="#L43">  43</a> open MobilityMatters.Assemble.LuminousGrid (GCell GBot GConfig countG contentG nbhdG GridAlgo</span>
+<span id="L44"><a href="#L44">  44</a>   StartOnGrid)</span>
+<span id="L45"><a href="#L45">  45</a> open MobilityMatters.Assemble.LuminousGridVariants (moveG)</span>
+<span id="L46"><a href="#L46">  46</a> open MobilityMatters.Theorems.GridPerpetualVTwo22 (sig nbr_sig sig_lt)</span>
+<span id="L47"><a href="#L47">  47</a> open MobilityMatters.Theorems.GridPerpetualVOne32 (nb0 nb1 nb2 nb3 nbr_cases ex ex0 ex1 ex2 ex3)</span>
+<span id="L48"><a href="#L48">  48</a> </span>
+<span id="L49"><a href="#L49">  49</a> /-! ## One round, robot by robot -/</span>
+<span id="L50"><a href="#L50">  50</a> </span>
+<span id="L51"><a href="#L51">  51</a> def robC (c : Fin 2) : Cl := if c = 0 then .r0 else .r1</span>
+<span id="L52"><a href="#L52">  52</a> </span>
+<span id="L53"><a href="#L53">  53</a> def e4 (a b c d : Bool) : Dir → Bool := fun j =&gt;</span>
+<span id="L54"><a href="#L54">  54</a>   if j.val = 0 then a else if j.val = 1 then b else if j.val = 2 then c else d</span>
+<span id="L55"><a href="#L55">  55</a> </span>
+<span id="L56"><a href="#L56">  56</a> /-- What a robot sees: the walls `e` (`true`: a node), the other robot (colour `cb`) at `r`. -/</span>
+<span id="L57"><a href="#L57">  57</a> def gW (e : Dir → Bool) (r : Option Dir) (cb : Fin 2) : Dir → Cl := fun d =&gt;</span>
+<span id="L58"><a href="#L58">  58</a>   if r = some d then robC cb else if e d then .emp else .wall</span>
+<span id="L59"><a href="#L59">  59</a> </span>
+<span id="L60"><a href="#L60">  60</a> lemma ex_e4&#x27; {m n r c : ℕ} (hr : r &lt; m) (hc : c &lt; n) :</span>
+<span id="L61"><a href="#L61">  61</a>     ex m n (r, c) = e4 (decide (1 ≤ r)) (decide (c + 1 &lt; n)) (decide (r + 1 &lt; m))</span>
+<span id="L62"><a href="#L62">  62</a>       (decide (1 ≤ c)) := by</span>
+<span id="L63"><a href="#L63">  63</a>   funext d</span>
+<span id="L64"><a href="#L64">  64</a>   fin_cases d</span>
+<span id="L65"><a href="#L65">  65</a>   · show ex m n (r, c) 0 = _</span>
+<span id="L66"><a href="#L66">  66</a>     rw [ex0 hr hc]; rfl</span>
+<span id="L67"><a href="#L67">  67</a>   · show ex m n (r, c) 1 = _</span>
+<span id="L68"><a href="#L68">  68</a>     rw [ex1 hr hc]; rfl</span>
+<span id="L69"><a href="#L69">  69</a>   · show ex m n (r, c) 2 = _</span>
+<span id="L70"><a href="#L70">  70</a>     rw [ex2 hr hc]; rfl</span>
+<span id="L71"><a href="#L71">  71</a>   · show ex m n (r, c) 3 = _</span>
+<span id="L72"><a href="#L72">  72</a>     rw [ex3 hr hc]; rfl</span>
+<span id="L73"><a href="#L73">  73</a> </span>
+<span id="L74"><a href="#L74">  74</a> lemma ex_e4 {m n r c : ℕ} (hr : r &lt; m) (hc : c &lt; n) {b0 b1 b2 b3 : Bool}</span>
+<span id="L75"><a href="#L75">  75</a>     (h0 : decide (1 ≤ r) = b0) (h1 : decide (c + 1 &lt; n) = b1) (h2 : decide (r + 1 &lt; m) = b2)</span>
+<span id="L76"><a href="#L76">  76</a>     (h3 : decide (1 ≤ c) = b3) : ex m n (r, c) = e4 b0 b1 b2 b3 := by</span>
+<span id="L77"><a href="#L77">  77</a>   funext d</span>
+<span id="L78"><a href="#L78">  78</a>   fin_cases d</span>
+<span id="L79"><a href="#L79">  79</a>   · show ex m n (r, c) 0 = e4 b0 b1 b2 b3 0</span>
+<span id="L80"><a href="#L80">  80</a>     rw [ex0 hr hc, h0]; rfl</span>
+<span id="L81"><a href="#L81">  81</a>   · show ex m n (r, c) 1 = e4 b0 b1 b2 b3 1</span>
+<span id="L82"><a href="#L82">  82</a>     rw [ex1 hr hc, h1]; rfl</span>
+<span id="L83"><a href="#L83">  83</a>   · show ex m n (r, c) 2 = e4 b0 b1 b2 b3 2</span>
+<span id="L84"><a href="#L84">  84</a>     rw [ex2 hr hc, h2]; rfl</span>
+<span id="L85"><a href="#L85">  85</a>   · show ex m n (r, c) 3 = e4 b0 b1 b2 b3 3</span>
+<span id="L86"><a href="#L86">  86</a>     rw [ex3 hr hc, h3]; rfl</span>
+<span id="L87"><a href="#L87">  87</a> </span>
+<span id="L88"><a href="#L88">  88</a> lemma tw_fc {s : St} {x y : ℕ × ℕ} (hs : (s.p = x ∧ s.q = y) ∨ (s.q = x ∧ s.p = y))</span>
+<span id="L89"><a href="#L89">  89</a>     (hxy : x ≠ y) : tw (fc s x) = false := by</span>
+<span id="L90"><a href="#L90">  90</a>   obtain ⟨p, a, q, b⟩ := s</span>
+<span id="L91"><a href="#L91">  91</a>   simp only at hs</span>
+<span id="L92"><a href="#L92">  92</a>   unfold fc tw</span>
+<span id="L93"><a href="#L93">  93</a>   rcases hs with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ &lt;;&gt; fin_cases a &lt;;&gt; fin_cases b &lt;;&gt;</span>
+<span id="L94"><a href="#L94">  94</a>     simp [hxy, Ne.symm hxy]</span>
+<span id="L95"><a href="#L95">  95</a> </span>
+<span id="L96"><a href="#L96">  96</a> /-- The class of a neighbour `z` of the robot on `x`, when the other robot (colour `cb`) is on</span>
+<span id="L97"><a href="#L97">  97</a> `y`. -/</span>
+<span id="L98"><a href="#L98">  98</a> lemma cl_fc {s : St} {x y z : ℕ × ℕ} {cb : Fin 2}</span>
+<span id="L99"><a href="#L99">  99</a>     (hs : (s.p = x ∧ s.q = y ∧ s.b = cb) ∨ (s.q = x ∧ s.p = y ∧ s.a = cb)) (hzx : z ≠ x)</span>
+<span id="L100"><a href="#L100"> 100</a>     (hxy : x ≠ y) : cl (fc s z) = if z = y then robC cb else .emp := by</span>
+<span id="L101"><a href="#L101"> 101</a>   obtain ⟨p, a, q, b⟩ := s</span>
+<span id="L102"><a href="#L102"> 102</a>   simp only at hs</span>
+<span id="L103"><a href="#L103"> 103</a>   rcases hs with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩</span>
+<span id="L104"><a href="#L104"> 104</a>   · by_cases hz : z = q</span>
+<span id="L105"><a href="#L105"> 105</a>     · subst hz; unfold fc cl robC; fin_cases a &lt;;&gt; fin_cases b &lt;;&gt; simp [hxy]</span>
+<span id="L106"><a href="#L106"> 106</a>     · unfold fc cl; simp [hz, hzx, Ne.symm hz, Ne.symm hzx]</span>
+<span id="L107"><a href="#L107"> 107</a>   · by_cases hz : z = p</span>
+<span id="L108"><a href="#L108"> 108</a>     · subst hz; unfold fc cl robC; fin_cases a &lt;;&gt; fin_cases b &lt;;&gt; simp [hxy]</span>
+<span id="L109"><a href="#L109"> 109</a>     · unfold fc cl; simp [hz, hzx, Ne.symm hz, Ne.symm hzx]</span>
+<span id="L110"><a href="#L110"> 110</a> </span>
+<span id="L111"><a href="#L111"> 111</a> lemma nbr_ne {m n : ℕ} {x z : ℕ × ℕ} {d : Dir} (h : nbrPos m n x d = some z) : z ≠ x := by</span>
+<span id="L112"><a href="#L112"> 112</a>   obtain ⟨-, -, h⟩ := nbr_cases m n x z d h</span>
+<span id="L113"><a href="#L113"> 113</a>   intro h&#x27;; subst h&#x27;; omega</span>
+<span id="L114"><a href="#L114"> 114</a> </span>
+<span id="L115"><a href="#L115"> 115</a> lemma nbr_inj&#x27; {m n : ℕ} {x y : ℕ × ℕ} {d d&#x27; : Dir} (h : nbrPos m n x d = some y)</span>
+<span id="L116"><a href="#L116"> 116</a>     (h&#x27; : nbrPos m n x d&#x27; = some y) : d = d&#x27; := by</span>
+<span id="L117"><a href="#L117"> 117</a>   obtain ⟨-, -, h1⟩ := nbr_cases m n x y d h</span>
+<span id="L118"><a href="#L118"> 118</a>   obtain ⟨-, -, h2⟩ := nbr_cases m n x y d&#x27; h&#x27;</span>
+<span id="L119"><a href="#L119"> 119</a>   rcases h1 with ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ &lt;;&gt;</span>
+<span id="L120"><a href="#L120"> 120</a>   rcases h2 with ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ &lt;;&gt; first | rfl | omega</span>
+<span id="L121"><a href="#L121"> 121</a> </span>
+<span id="L122"><a href="#L122"> 122</a> /-- The robot on `x` (colour `c`) sees the other robot (colour `cb`) on its neighbour `y` in the</span>
+<span id="L123"><a href="#L123"> 123</a> direction `d0`. -/</span>
+<span id="L124"><a href="#L124"> 124</a> lemma mvR_adj {m n : ℕ} {s : St} {x y : ℕ × ℕ} {c cb c&#x27; : Fin 2} {d0 : Dir} {e : Dir → Bool}</span>
+<span id="L125"><a href="#L125"> 125</a>     {mv : Move}</span>
+<span id="L126"><a href="#L126"> 126</a>     (hs : (s.p = x ∧ s.q = y ∧ s.b = cb) ∨ (s.q = x ∧ s.p = y ∧ s.a = cb))</span>
+<span id="L127"><a href="#L127"> 127</a>     (hy : nbrPos m n x d0 = some y) (he : ex m n x = e)</span>
+<span id="L128"><a href="#L128"> 128</a>     (hR : Rw c false (gW e (some d0) cb) = (c&#x27;, mv)) :</span>
+<span id="L129"><a href="#L129"> 129</a>     mvR m n s x c = moveG m n x (c&#x27;, mv) id := by</span>
+<span id="L130"><a href="#L130"> 130</a>   have hxy : x ≠ y := fun h =&gt; nbr_ne hy h.symm</span>
+<span id="L131"><a href="#L131"> 131</a>   unfold mvR</span>
+<span id="L132"><a href="#L132"> 132</a>   have htw : tw (fc s x) = false := by</span>
+<span id="L133"><a href="#L133"> 133</a>     apply tw_fc (y := y) _ hxy</span>
+<span id="L134"><a href="#L134"> 134</a>     rcases hs with ⟨h1, h2, -⟩ | ⟨h1, h2, -⟩</span>
+<span id="L135"><a href="#L135"> 135</a>     · exact Or.inl ⟨h1, h2⟩</span>
+<span id="L136"><a href="#L136"> 136</a>     · exact Or.inr ⟨h1, h2⟩</span>
+<span id="L137"><a href="#L137"> 137</a>   have hg : (fun d =&gt; cl (fn m n s x d)) = gW e (some d0) cb := by</span>
+<span id="L138"><a href="#L138"> 138</a>     funext d</span>
+<span id="L139"><a href="#L139"> 139</a>     unfold fn gW</span>
+<span id="L140"><a href="#L140"> 140</a>     rw [← he]</span>
+<span id="L141"><a href="#L141"> 141</a>     cases hz : nbrPos m n x d with</span>
+<span id="L142"><a href="#L142"> 142</a>     | none =&gt;</span>
+<span id="L143"><a href="#L143"> 143</a>       have : ¬ (some d0 = some d) := by</span>
+<span id="L144"><a href="#L144"> 144</a>         intro h; simp only [Option.some.injEq] at h; subst h; rw [hy] at hz; cases hz</span>
+<span id="L145"><a href="#L145"> 145</a>       simp [this, ex, hz, cl]</span>
+<span id="L146"><a href="#L146"> 146</a>     | some z =&gt;</span>
+<span id="L147"><a href="#L147"> 147</a>       simp only</span>
+<span id="L148"><a href="#L148"> 148</a>       rw [cl_fc hs (nbr_ne hz) hxy]</span>
+<span id="L149"><a href="#L149"> 149</a>       by_cases hzy : z = y</span>
+<span id="L150"><a href="#L150"> 150</a>       · subst hzy</span>
+<span id="L151"><a href="#L151"> 151</a>         have : d0 = d := nbr_inj&#x27; hy hz</span>
+<span id="L152"><a href="#L152"> 152</a>         simp [this]</span>
+<span id="L153"><a href="#L153"> 153</a>       · have : ¬ (some d0 = some d) := by</span>
+<span id="L154"><a href="#L154"> 154</a>           intro h; simp only [Option.some.injEq] at h; subst h; rw [hy] at hz</span>
+<span id="L155"><a href="#L155"> 155</a>           exact hzy (Option.some.inj hz).symm</span>
+<span id="L156"><a href="#L156"> 156</a>         simp [this, hzy, ex, hz]</span>
+<span id="L157"><a href="#L157"> 157</a>   rw [htw, hg, hR]</span>
+<span id="L158"><a href="#L158"> 158</a> </span>
+<span id="L159"><a href="#L159"> 159</a> /-- The robot on `x` (colour `c`) does not see the other robot. -/</span>
+<span id="L160"><a href="#L160"> 160</a> lemma mvR_far {m n : ℕ} {s : St} {x y : ℕ × ℕ} {c cb c&#x27; : Fin 2} {e : Dir → Bool} {mv : Move}</span>
+<span id="L161"><a href="#L161"> 161</a>     (hs : (s.p = x ∧ s.q = y ∧ s.b = cb) ∨ (s.q = x ∧ s.p = y ∧ s.a = cb)) (hxy : x ≠ y)</span>
+<span id="L162"><a href="#L162"> 162</a>     (hfar : ∀ d, nbrPos m n x d ≠ some y) (he : ex m n x = e)</span>
+<span id="L163"><a href="#L163"> 163</a>     (hR : Rw c false (gW e none 0) = (c&#x27;, mv)) :</span>
+<span id="L164"><a href="#L164"> 164</a>     mvR m n s x c = moveG m n x (c&#x27;, mv) id := by</span>
+<span id="L165"><a href="#L165"> 165</a>   have hR&#x27; : Rw c false (gW e none cb) = (c&#x27;, mv) := by</span>
+<span id="L166"><a href="#L166"> 166</a>     rw [← hR]; congr 1</span>
+<span id="L167"><a href="#L167"> 167</a>   clear hR</span>
+<span id="L168"><a href="#L168"> 168</a>   unfold mvR</span>
+<span id="L169"><a href="#L169"> 169</a>   have htw : tw (fc s x) = false := by</span>
+<span id="L170"><a href="#L170"> 170</a>     apply tw_fc (y := y) _ hxy</span>
+<span id="L171"><a href="#L171"> 171</a>     rcases hs with ⟨h1, h2, -⟩ | ⟨h1, h2, -⟩</span>
+<span id="L172"><a href="#L172"> 172</a>     · exact Or.inl ⟨h1, h2⟩</span>
+<span id="L173"><a href="#L173"> 173</a>     · exact Or.inr ⟨h1, h2⟩</span>
+<span id="L174"><a href="#L174"> 174</a>   have hg : (fun d =&gt; cl (fn m n s x d)) = gW e none cb := by</span>
+<span id="L175"><a href="#L175"> 175</a>     funext d</span>
+<span id="L176"><a href="#L176"> 176</a>     unfold fn gW</span>
+<span id="L177"><a href="#L177"> 177</a>     rw [← he]</span>
+<span id="L178"><a href="#L178"> 178</a>     cases hz : nbrPos m n x d with</span>
+<span id="L179"><a href="#L179"> 179</a>     | none =&gt; simp [ex, hz, cl]</span>
+<span id="L180"><a href="#L180"> 180</a>     | some z =&gt;</span>
+<span id="L181"><a href="#L181"> 181</a>       simp only</span>
+<span id="L182"><a href="#L182"> 182</a>       rw [cl_fc hs (nbr_ne hz) hxy]</span>
+<span id="L183"><a href="#L183"> 183</a>       have hzy : z ≠ y := fun h&#x27; =&gt; hfar d (by rw [hz, h&#x27;])</span>
+<span id="L184"><a href="#L184"> 184</a>       simp [hzy, ex, hz]</span>
+<span id="L185"><a href="#L185"> 185</a>   rw [htw, hg, hR&#x27;]</span>
+<span id="L186"><a href="#L186"> 186</a> </span>
+<span id="L187"><a href="#L187"> 187</a> lemma far_of {m n : ℕ} {x y : ℕ × ℕ}</span>
+<span id="L188"><a href="#L188"> 188</a>     (h : ¬ ((y.1 + 1 = x.1 ∧ y.2 = x.2) ∨ (y.1 = x.1 ∧ y.2 = x.2 + 1) ∨</span>
+<span id="L189"><a href="#L189"> 189</a>       (y.1 = x.1 + 1 ∧ y.2 = x.2) ∨ (y.1 = x.1 ∧ y.2 + 1 = x.2))) :</span>
+<span id="L190"><a href="#L190"> 190</a>     ∀ d, nbrPos m n x d ≠ some y := by</span>
+<span id="L191"><a href="#L191"> 191</a>   intro d hd</span>
+<span id="L192"><a href="#L192"> 192</a>   obtain ⟨-, -, h&#x27;⟩ := nbr_cases m n x y d hd</span>
+<span id="L193"><a href="#L193"> 193</a>   apply h</span>
+<span id="L194"><a href="#L194"> 194</a>   rcases h&#x27; with ⟨-, h1⟩ | ⟨-, h1⟩ | ⟨-, h1⟩ | ⟨-, h1⟩</span>
+<span id="L195"><a href="#L195"> 195</a>   · exact Or.inl h1</span>
+<span id="L196"><a href="#L196"> 196</a>   · exact Or.inr (Or.inl h1)</span>
+<span id="L197"><a href="#L197"> 197</a>   · exact Or.inr (Or.inr (Or.inl h1))</span>
+<span id="L198"><a href="#L198"> 198</a>   · exact Or.inr (Or.inr (Or.inr h1))</span>
+<span id="L199"><a href="#L199"> 199</a> </span>
+<span id="L200"><a href="#L200"> 200</a> lemma moveG_step {m n : ℕ} {x z : ℕ × ℕ} {d : Dir} (h : nbrPos m n x d = some z) (c : Fin 2) :</span>
+<span id="L201"><a href="#L201"> 201</a>     moveG m n x (c, .step d) id = ⟨z, c⟩ := by</span>
+<span id="L202"><a href="#L202"> 202</a>   simp only [moveG, id, h]</span>
+<span id="L203"><a href="#L203"> 203</a> </span>
+<span id="L204"><a href="#L204"> 204</a> lemma moveG_stay {m n : ℕ} (x : ℕ × ℕ) (c : Fin 2) : moveG m n x (c, .stay) id = ⟨x, c⟩ := rfl</span>
+<span id="L205"><a href="#L205"> 205</a> </span>
+<span id="L206"><a href="#L206"> 206</a> lemma nextS_mk {m n : ℕ} {x y x&#x27; y&#x27; : ℕ × ℕ} {a b a&#x27; b&#x27; : Fin 2}</span>
+<span id="L207"><a href="#L207"> 207</a>     (h0 : mvR m n ⟨x, a, y, b⟩ x a = ⟨x&#x27;, a&#x27;⟩) (h1 : mvR m n ⟨x, a, y, b⟩ y b = ⟨y&#x27;, b&#x27;⟩) :</span>
+<span id="L208"><a href="#L208"> 208</a>     nextS m n ⟨x, a, y, b⟩ = ⟨x&#x27;, a&#x27;, y&#x27;, b&#x27;⟩ := by</span>
+<span id="L209"><a href="#L209"> 209</a>   unfold nextS</span>
+<span id="L210"><a href="#L210"> 210</a>   simp only</span>
+<span id="L211"><a href="#L211"> 211</a>   rw [h0, h1]</span>
+<span id="L212"><a href="#L212"> 212</a> </span>
+<span id="L213"><a href="#L213"> 213</a> /-- The walls around `(r, c)`. -/</span>
+<span id="L214"><a href="#L214"> 214</a> macro &quot;exs&quot; : term =&gt; `(ex_e4&#x27; (by omega) (by omega))</span>
+<span id="L215"><a href="#L215"> 215</a> </span>
+<span id="L216"><a href="#L216"> 216</a> /-- The rule, once the walls are decided by `omega`. -/</span>
+<span id="L217"><a href="#L217"> 217</a> macro &quot;trule&quot; : tactic =&gt; `(tactic| (simp (disch := omega) only [decide_eq_true, decide_eq_false]</span>
+<span id="L218"><a href="#L218"> 218</a>   &lt;;&gt; decide))</span>
+<span id="L219"><a href="#L219"> 219</a> </span>
+<span id="L220"><a href="#L220"> 220</a> /-- The other robot is not a neighbour, by `omega`. -/</span>
+<span id="L221"><a href="#L221"> 221</a> macro &quot;farr&quot; : term =&gt; `(far_of (by simp only; omega))</span>
+<span id="L222"><a href="#L222"> 222</a> </span>
+<span id="L223"><a href="#L223"> 223</a> /-- Robot `0` sees robot `1` on its neighbour in the direction `d`, then moves. -/</span>
+<span id="L224"><a href="#L224"> 224</a> macro &quot;padj&quot; d:term:max nb:term:max mvnb:term:max : term =&gt;</span>
+<span id="L225"><a href="#L225"> 225</a>   `(Eq.trans (mvR_adj (d0 := $d) (Or.inl ⟨rfl, rfl, rfl⟩) $nb exs (by trule)) (moveG_step $mvnb _))</span>
+<span id="L226"><a href="#L226"> 226</a> </span>
+<span id="L227"><a href="#L227"> 227</a> /-- Robot `1` sees robot `0` on its neighbour in the direction `d`, then moves. -/</span>
+<span id="L228"><a href="#L228"> 228</a> macro &quot;qadj&quot; d:term:max nb:term:max mvnb:term:max : term =&gt;</span>
+<span id="L229"><a href="#L229"> 229</a>   `(Eq.trans (mvR_adj (d0 := $d) (Or.inr ⟨rfl, rfl, rfl⟩) $nb exs (by trule)) (moveG_step $mvnb _))</span>
+<span id="L230"><a href="#L230"> 230</a> </span>
+<span id="L231"><a href="#L231"> 231</a> /-- Robot `0` sees robot `1` on its neighbour in the direction `d`, and stays. -/</span>
+<span id="L232"><a href="#L232"> 232</a> macro &quot;padjs&quot; d:term:max nb:term:max : term =&gt;</span>
+<span id="L233"><a href="#L233"> 233</a>   `(Eq.trans (mvR_adj (d0 := $d) (Or.inl ⟨rfl, rfl, rfl⟩) $nb exs (by trule)) (moveG_stay _ _))</span>
+<span id="L234"><a href="#L234"> 234</a> </span>
+<span id="L235"><a href="#L235"> 235</a> /-- Robot `1` sees robot `0` on its neighbour in the direction `d`, and stays. -/</span>
+<span id="L236"><a href="#L236"> 236</a> macro &quot;qadjs&quot; d:term:max nb:term:max : term =&gt;</span>
+<span id="L237"><a href="#L237"> 237</a>   `(Eq.trans (mvR_adj (d0 := $d) (Or.inr ⟨rfl, rfl, rfl⟩) $nb exs (by trule)) (moveG_stay _ _))</span>
+<span id="L238"><a href="#L238"> 238</a> </span>
+<span id="L239"><a href="#L239"> 239</a> /-- Robot `0` does not see robot `1`, then moves. -/</span>
+<span id="L240"><a href="#L240"> 240</a> macro &quot;pfar&quot; mvnb:term:max : term =&gt;</span>
+<span id="L241"><a href="#L241"> 241</a>   `(Eq.trans (mvR_far (Or.inl ⟨rfl, rfl, rfl⟩) (by simp only [ne_eq, Prod.mk.injEq]; omega) farr exs</span>
+<span id="L242"><a href="#L242"> 242</a>     (by trule)) (moveG_step $mvnb _))</span>
+<span id="L243"><a href="#L243"> 243</a> </span>
+<span id="L244"><a href="#L244"> 244</a> /-- Robot `1` does not see robot `0`, then moves. -/</span>
+<span id="L245"><a href="#L245"> 245</a> macro &quot;qfar&quot; mvnb:term:max : term =&gt;</span>
+<span id="L246"><a href="#L246"> 246</a>   `(Eq.trans (mvR_far (Or.inr ⟨rfl, rfl, rfl⟩) (by simp only [ne_eq, Prod.mk.injEq]; omega) farr exs</span>
+<span id="L247"><a href="#L247"> 247</a>     (by trule)) (moveG_step $mvnb _))</span>
+<span id="L248"><a href="#L248"> 248</a> </span>
+<span id="L249"><a href="#L249"> 249</a> /-- Robot `0` does not see robot `1`, and stays. -/</span>
+<span id="L250"><a href="#L250"> 250</a> macro &quot;pfars&quot; : term =&gt;</span>
+<span id="L251"><a href="#L251"> 251</a>   `(Eq.trans (mvR_far (Or.inl ⟨rfl, rfl, rfl⟩) (by simp only [ne_eq, Prod.mk.injEq]; omega) farr exs</span>
+<span id="L252"><a href="#L252"> 252</a>     (by trule)) (moveG_stay _ _))</span>
+<span id="L253"><a href="#L253"> 253</a> </span>
+<span id="L254"><a href="#L254"> 254</a> /-- Robot `1` does not see robot `0`, and stays. -/</span>
+<span id="L255"><a href="#L255"> 255</a> macro &quot;qfars&quot; : term =&gt;</span>
+<span id="L256"><a href="#L256"> 256</a>   `(Eq.trans (mvR_far (Or.inr ⟨rfl, rfl, rfl⟩) (by simp only [ne_eq, Prod.mk.injEq]; omega) farr exs</span>
+<span id="L257"><a href="#L257"> 257</a>     (by trule)) (moveG_stay _ _))</span>
+<span id="L258"><a href="#L258"> 258</a> </span>
+<span id="L259"><a href="#L259"> 259</a> section steps</span>
+<span id="L260"><a href="#L260"> 260</a> </span>
+<span id="L261"><a href="#L261"> 261</a> variable {m n : ℕ}</span>
+<span id="L262"><a href="#L262"> 262</a> </span>
+<span id="L263"><a href="#L263"> 263</a> /-! ### The run south, and the split -/</span>
+<span id="L264"><a href="#L264"> 264</a> </span>
+<span id="L265"><a href="#L265"> 265</a> /-- **The run south** (in the open). -/</span>
+<span id="L266"><a href="#L266"> 266</a> lemma st_run {r c : ℕ} (h1 : 1 ≤ r) (h2 : r + 1 &lt; m) (h3 : 1 ≤ c) (h4 : c + 2 &lt; n) :</span>
+<span id="L267"><a href="#L267"> 267</a>     nextS m n ⟨(r, c), 0, (r, c + 1), 1⟩ = ⟨(r + 1, c), 0, (r + 1, c + 1), 1⟩ :=</span>
+<span id="L268"><a href="#L268"> 268</a>   nextS_mk (padj 1 (nb1 (by omega) (by omega)) (nb2 (by omega) (by omega)))</span>
+<span id="L269"><a href="#L269"> 269</a>     (qadj 3 (nb3 (by omega) (by omega) (by omega)) (nb2 (by omega) (by omega)))</span>
+<span id="L270"><a href="#L270"> 270</a> </span>
+<span id="L271"><a href="#L271"> 271</a> /-- The south run from row `1` reaches row `1 + k`. -/</span>
+<span id="L272"><a href="#L272"> 272</a> lemma iter_run {c : ℕ} (h3 : 1 ≤ c) (h4 : c + 2 &lt; n) :</span>
+<span id="L273"><a href="#L273"> 273</a>     ∀ k, 1 + k &lt; m → (nextS m n)^[k] ⟨(1, c), 0, (1, c + 1), 1⟩ =</span>
+<span id="L274"><a href="#L274"> 274</a>       ⟨(1 + k, c), 0, (1 + k, c + 1), 1⟩ := by</span>
+<span id="L275"><a href="#L275"> 275</a>   intro k</span>
+<span id="L276"><a href="#L276"> 276</a>   induction k with</span>
+<span id="L277"><a href="#L277"> 277</a>   | zero =&gt; intro _; rfl</span>
+<span id="L278"><a href="#L278"> 278</a>   | succ k ih =&gt;</span>
+<span id="L279"><a href="#L279"> 279</a>     intro hk</span>
+<span id="L280"><a href="#L280"> 280</a>     rw [Function.iterate_succ_apply&#x27;, ih (by omega), st_run (by omega) (by omega) h3 h4]</span>
+<span id="L281"><a href="#L281"> 281</a>     simp only [St.mk.injEq, Prod.mk.injEq, and_true, true_and]; omega</span>
+<span id="L282"><a href="#L282"> 282</a> </span>
+<span id="L283"><a href="#L283"> 283</a> /-- **The split** on the south wall (row `r + 1`, the last one). -/</span>
+<span id="L284"><a href="#L284"> 284</a> lemma st_split {r c : ℕ} (hm : r + 2 = m) (h1 : 1 ≤ r + 1) (h4 : c + 4 ≤ n) :</span>
+<span id="L285"><a href="#L285"> 285</a>     nextS m n ⟨(r + 1, c + 1), 0, (r + 1, c + 2), 1⟩ = ⟨(r + 1, c), 0, (r + 1, c + 3), 1⟩ :=</span>
+<span id="L286"><a href="#L286"> 286</a>   nextS_mk (padj 1 (nb1 (by omega) (by omega)) (nb3 (by omega) (by omega) (by omega)))</span>
+<span id="L287"><a href="#L287"> 287</a>     (qadj 3 (nb3 (by omega) (by omega) (by omega)) (nb1 (by omega) (by omega)))</span>
+<span id="L288"><a href="#L288"> 288</a> </span>
+<span id="L289"><a href="#L289"> 289</a> /-! ### A robot alone on the south wall -/</span>
+<span id="L290"><a href="#L290"> 290</a> </span>
+<span id="L291"><a href="#L291"> 291</a> /-- The walk of a robot alone on the south row: colour `0` walks west, colour `1` east; in a</span>
+<span id="L292"><a href="#L292"> 292</a> corner it turns back and changes its colour. -/</span>
+<span id="L293"><a href="#L293"> 293</a> def Ls (n : ℕ) (x : ℕ × Fin 2) : ℕ × Fin 2 :=</span>
+<span id="L294"><a href="#L294"> 294</a>   if x.2 = 0 then (if x.1 = 0 then (1, 1) else (x.1 - 1, 0))</span>
+<span id="L295"><a href="#L295"> 295</a>   else (if x.1 + 1 = n then (x.1 - 1, 0) else (x.1 + 1, 1))</span>
+<span id="L296"><a href="#L296"> 296</a> </span>
+<span id="L297"><a href="#L297"> 297</a> /-- The states of the walk that occur: colour `0` never in the south-east corner, colour `1`</span>
+<span id="L298"><a href="#L298"> 298</a> never in the south-west corner. -/</span>
+<span id="L299"><a href="#L299"> 299</a> def LsOk (n : ℕ) (x : ℕ × Fin 2) : Prop := x.1 &lt; n ∧ (x.2 = 0 → x.1 + 1 &lt; n) ∧ (x.2 = 1 → 1 ≤ x.1)</span>
+<span id="L300"><a href="#L300"> 300</a> </span>
+<span id="L301"><a href="#L301"> 301</a> lemma lone_S {r y : ℕ} {s : St} {c : Fin 2} {z : ℕ × ℕ} {cz : Fin 2} (hm : r + 2 = m)</span>
+<span id="L302"><a href="#L302"> 302</a>     (hn : 3 ≤ n) (hv : LsOk n (y, c))</span>
+<span id="L303"><a href="#L303"> 303</a>     (hs : (s.p = (r + 1, y) ∧ s.q = z ∧ s.b = cz) ∨ (s.q = (r + 1, y) ∧ s.p = z ∧ s.a = cz))</span>
+<span id="L304"><a href="#L304"> 304</a>     (hz : (r + 1, y) ≠ z) (hfar : ∀ d, nbrPos m n (r + 1, y) d ≠ some z) :</span>
+<span id="L305"><a href="#L305"> 305</a>     mvR m n s (r + 1, y) c = ⟨(r + 1, (Ls n (y, c)).1), (Ls n (y, c)).2⟩ := by</span>
+<span id="L306"><a href="#L306"> 306</a>   obtain ⟨hy, h0, h1⟩ := hv</span>
+<span id="L307"><a href="#L307"> 307</a>   obtain rfl | rfl : c = 0 ∨ c = 1 := by fin_cases c &lt;;&gt; simp</span>
+<span id="L308"><a href="#L308"> 308</a>   · simp only at h0 h1 ⊢</span>
+<span id="L309"><a href="#L309"> 309</a>     have hy&#x27; : y + 1 &lt; n := by simpa using h0</span>
+<span id="L310"><a href="#L310"> 310</a>     by_cases hy0 : y = 0</span>
+<span id="L311"><a href="#L311"> 311</a>     · subst hy0</span>
+<span id="L312"><a href="#L312"> 312</a>       have hL : Ls n (0, 0) = (1, 1) := by simp [Ls]</span>
+<span id="L313"><a href="#L313"> 313</a>       rw [hL]</span>
+<span id="L314"><a href="#L314"> 314</a>       exact Eq.trans (mvR_far hs hz hfar exs (by trule)) (moveG_step (nb1 (by omega) (by omega)) _)</span>
+<span id="L315"><a href="#L315"> 315</a>     · obtain ⟨y&#x27;, rfl⟩ : ∃ y&#x27;, y = y&#x27; + 1 := ⟨y - 1, by omega⟩</span>
+<span id="L316"><a href="#L316"> 316</a>       have hL : Ls n (y&#x27; + 1, 0) = (y&#x27;, 0) := by simp [Ls]</span>
+<span id="L317"><a href="#L317"> 317</a>       rw [hL]</span>
+<span id="L318"><a href="#L318"> 318</a>       exact Eq.trans (mvR_far hs hz hfar exs (by trule))</span>
+<span id="L319"><a href="#L319"> 319</a>         (moveG_step (nb3 (by omega) (by omega) (by omega)) _)</span>
+<span id="L320"><a href="#L320"> 320</a>   · simp only at h0 h1 ⊢</span>
+<span id="L321"><a href="#L321"> 321</a>     have hy1 : 1 ≤ y := by simpa using h1</span>
+<span id="L322"><a href="#L322"> 322</a>     by_cases hyn : y + 1 = n</span>
+<span id="L323"><a href="#L323"> 323</a>     · have hL : Ls n (y, 1) = (y - 1, 0) := by simp [Ls, hyn]</span>
+<span id="L324"><a href="#L324"> 324</a>       rw [hL]</span>
+<span id="L325"><a href="#L325"> 325</a>       exact Eq.trans (mvR_far hs hz hfar exs (by trule))</span>
+<span id="L326"><a href="#L326"> 326</a>         (moveG_step (nb3 (by omega) (by omega) (by omega)) _)</span>
+<span id="L327"><a href="#L327"> 327</a>     · have hL : Ls n (y, 1) = (y + 1, 1) := by simp [Ls, hyn]</span>
+<span id="L328"><a href="#L328"> 328</a>       rw [hL]</span>
+<span id="L329"><a href="#L329"> 329</a>       exact Eq.trans (mvR_far hs hz hfar exs (by trule)) (moveG_step (nb1 (by omega) (by omega)) _)</span>
+<span id="L330"><a href="#L330"> 330</a> </span>
+<span id="L331"><a href="#L331"> 331</a> lemma lsOk_next {n : ℕ} (hn : 2 ≤ n) {x : ℕ × Fin 2} (h : LsOk n x) : LsOk n (Ls n x) := by</span>
+<span id="L332"><a href="#L332"> 332</a>   obtain ⟨y, c⟩ := x</span>
+<span id="L333"><a href="#L333"> 333</a>   obtain ⟨hy, h0, h1⟩ := h</span>
+<span id="L334"><a href="#L334"> 334</a>   fin_cases c &lt;;&gt; simp only [Ls] at h0 h1 ⊢ &lt;;&gt; split_ifs &lt;;&gt; simp_all [LsOk] &lt;;&gt; omega</span>
+<span id="L335"><a href="#L335"> 335</a> </span>
+<span id="L336"><a href="#L336"> 336</a> /-- **Two robots alone on the south wall** walk independently. -/</span>
+<span id="L337"><a href="#L337"> 337</a> lemma st_lone2 {r y z : ℕ} {a b : Fin 2} (hm : r + 2 = m) (hn : 3 ≤ n) (hy : LsOk n (y, a))</span>
+<span id="L338"><a href="#L338"> 338</a>     (hz : LsOk n (z, b)) (hyz : y + 2 ≤ z ∨ z + 2 ≤ y) :</span>
+<span id="L339"><a href="#L339"> 339</a>     nextS m n ⟨(r + 1, y), a, (r + 1, z), b⟩ =</span>
+<span id="L340"><a href="#L340"> 340</a>       ⟨(r + 1, (Ls n (y, a)).1), (Ls n (y, a)).2, (r + 1, (Ls n (z, b)).1), (Ls n (z, b)).2⟩ :=</span>
+<span id="L341"><a href="#L341"> 341</a>   nextS_mk (lone_S hm hn hy (Or.inl ⟨rfl, rfl, rfl⟩) (by simp; omega) (far_of (by simp; omega)))</span>
+<span id="L342"><a href="#L342"> 342</a>     (lone_S hm hn hz (Or.inr ⟨rfl, rfl, rfl⟩) (by simp; omega) (far_of (by simp; omega)))</span>
+<span id="L343"><a href="#L343"> 343</a> </span>
+<span id="L344"><a href="#L344"> 344</a> /-! ### The two walkers of a crossing -/</span>
+<span id="L345"><a href="#L345"> 345</a> </span>
+<span id="L346"><a href="#L346"> 346</a> /-- The west walker, from column `c` with colour `0`. -/</span>
+<span id="L347"><a href="#L347"> 347</a> def pw (c t : ℕ) : ℕ × Fin 2 := if t ≤ c then (c - t, 0) else (t - c, 1)</span>
+<span id="L348"><a href="#L348"> 348</a> </span>
+<span id="L349"><a href="#L349"> 349</a> /-- The east walker, from column `c + 3` with colour `1`, on a row of `n` nodes. -/</span>
+<span id="L350"><a href="#L350"> 350</a> def qw (n c t : ℕ) : ℕ × Fin 2 := if t + c + 4 ≤ n then (c + 3 + t, 1) else (2 * n - 5 - c - t, 0)</span>
+<span id="L351"><a href="#L351"> 351</a> </span>
+<span id="L352"><a href="#L352"> 352</a> lemma pw_ok {n c t : ℕ} (hc : c + 4 ≤ n) (ht : t + 3 ≤ n) : LsOk n (pw c t) := by</span>
+<span id="L353"><a href="#L353"> 353</a>   unfold pw LsOk</span>
+<span id="L354"><a href="#L354"> 354</a>   by_cases h : t ≤ c</span>
+<span id="L355"><a href="#L355"> 355</a>   · rw [if_pos h]; simp; omega</span>
+<span id="L356"><a href="#L356"> 356</a>   · rw [if_neg h]; simp; omega</span>
+<span id="L357"><a href="#L357"> 357</a> </span>
+<span id="L358"><a href="#L358"> 358</a> lemma qw_ok {n c t : ℕ} (hc : c + 4 ≤ n) (ht : t + 3 ≤ n) : LsOk n (qw n c t) := by</span>
+<span id="L359"><a href="#L359"> 359</a>   unfold qw LsOk</span>
+<span id="L360"><a href="#L360"> 360</a>   by_cases h : t + c + 4 ≤ n</span>
+<span id="L361"><a href="#L361"> 361</a>   · rw [if_pos h]; simp; omega</span>
+<span id="L362"><a href="#L362"> 362</a>   · rw [if_neg h]; simp; omega</span>
+<span id="L363"><a href="#L363"> 363</a> </span>
+<span id="L364"><a href="#L364"> 364</a> lemma pw_next {n c t : ℕ} (hc : c + 4 ≤ n) (ht : t + 3 ≤ n) : Ls n (pw c t) = pw c (t + 1) := by</span>
+<span id="L365"><a href="#L365"> 365</a>   unfold pw Ls</span>
+<span id="L366"><a href="#L366"> 366</a>   rcases lt_trichotomy t c with h | h | h</span>
+<span id="L367"><a href="#L367"> 367</a>   · rw [if_pos (le_of_lt h), if_pos (show t + 1 ≤ c by omega)]</span>
+<span id="L368"><a href="#L368"> 368</a>     simp only [ite_true]</span>
+<span id="L369"><a href="#L369"> 369</a>     rw [if_neg (show c - t ≠ 0 by omega)]</span>
+<span id="L370"><a href="#L370"> 370</a>     simp only [Prod.mk.injEq, and_true]; omega</span>
+<span id="L371"><a href="#L371"> 371</a>   · subst h</span>
+<span id="L372"><a href="#L372"> 372</a>     rw [if_pos le_rfl, if_neg (show ¬ t + 1 ≤ t by omega)]</span>
+<span id="L373"><a href="#L373"> 373</a>     simp</span>
+<span id="L374"><a href="#L374"> 374</a>   · rw [if_neg (show ¬ t ≤ c by omega), if_neg (show ¬ t + 1 ≤ c by omega)]</span>
+<span id="L375"><a href="#L375"> 375</a>     simp only [Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, ite_false, one_ne_zero]</span>
+<span id="L376"><a href="#L376"> 376</a>     rw [if_neg (show ¬ t - c + 1 = n by omega)]</span>
+<span id="L377"><a href="#L377"> 377</a>     simp only [Prod.mk.injEq, and_true]; omega</span>
+<span id="L378"><a href="#L378"> 378</a> </span>
+<span id="L379"><a href="#L379"> 379</a> lemma qw_next {n c t : ℕ} (hc : c + 4 ≤ n) (ht : t + 4 ≤ n) :</span>
+<span id="L380"><a href="#L380"> 380</a>     Ls n (qw n c t) = qw n c (t + 1) := by</span>
+<span id="L381"><a href="#L381"> 381</a>   unfold qw Ls</span>
+<span id="L382"><a href="#L382"> 382</a>   by_cases h1 : t + c + 4 ≤ n</span>
+<span id="L383"><a href="#L383"> 383</a>   · rw [if_pos h1]</span>
+<span id="L384"><a href="#L384"> 384</a>     simp only [Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, ite_false, one_ne_zero]</span>
+<span id="L385"><a href="#L385"> 385</a>     by_cases h2 : t + c + 4 = n</span>
+<span id="L386"><a href="#L386"> 386</a>     · rw [if_pos (show c + 3 + t + 1 = n by omega), if_neg (show ¬ t + 1 + c + 4 ≤ n by omega)]</span>
+<span id="L387"><a href="#L387"> 387</a>       simp only [Prod.mk.injEq, and_true]; omega</span>
+<span id="L388"><a href="#L388"> 388</a>     · rw [if_neg (show ¬ c + 3 + t + 1 = n by omega), if_pos (show t + 1 + c + 4 ≤ n by omega)]</span>
+<span id="L389"><a href="#L389"> 389</a>       simp only [Prod.mk.injEq, and_true]; omega</span>
+<span id="L390"><a href="#L390"> 390</a>   · rw [if_neg h1, if_neg (show ¬ t + 1 + c + 4 ≤ n by omega)]</span>
+<span id="L391"><a href="#L391"> 391</a>     simp only [ite_true]</span>
+<span id="L392"><a href="#L392"> 392</a>     rw [if_neg (show 2 * n - 5 - c - t ≠ 0 by omega)]</span>
+<span id="L393"><a href="#L393"> 393</a>     simp only [Prod.mk.injEq, and_true]; omega</span>
+<span id="L394"><a href="#L394"> 394</a> </span>
+<span id="L395"><a href="#L395"> 395</a> lemma pw_qw_far {n c t : ℕ} (hc : c + 4 ≤ n) (ht : t + 4 ≤ n) :</span>
+<span id="L396"><a href="#L396"> 396</a>     (pw c t).1 + 2 ≤ (qw n c t).1 ∨ (qw n c t).1 + 2 ≤ (pw c t).1 := by</span>
+<span id="L397"><a href="#L397"> 397</a>   left</span>
+<span id="L398"><a href="#L398"> 398</a>   unfold pw qw</span>
+<span id="L399"><a href="#L399"> 399</a>   by_cases h1 : t ≤ c &lt;;&gt; by_cases h2 : t + c + 4 ≤ n &lt;;&gt; simp only [h1, h2, if_true, if_false] &lt;;&gt;</span>
+<span id="L400"><a href="#L400"> 400</a>     omega</span>
+<span id="L401"><a href="#L401"> 401</a> </span>
+<span id="L402"><a href="#L402"> 402</a> /-- The walkers&#x27; state at time `t`. -/</span>
+<span id="L403"><a href="#L403"> 403</a> def wst (r n c t : ℕ) : St :=</span>
+<span id="L404"><a href="#L404"> 404</a>   ⟨(r + 1, (pw c t).1), (pw c t).2, (r + 1, (qw n c t).1), (qw n c t).2⟩</span>
+<span id="L405"><a href="#L405"> 405</a> </span>
+<span id="L406"><a href="#L406"> 406</a> /-- **The walk of a crossing**: from the split (columns `c`, `c + 3`) to the meeting (columns</span>
+<span id="L407"><a href="#L407"> 407</a> `n - 3 - c`, `n - 2 - c`), in `n - 3` rounds. -/</span>
+<span id="L408"><a href="#L408"> 408</a> lemma tour_walkers {r c : ℕ} (hm : r + 2 = m) (hc : c + 4 ≤ n) :</span>
+<span id="L409"><a href="#L409"> 409</a>     Tour m n (wst r n c 0) (wst r n c (n - 3))</span>
+<span id="L410"><a href="#L410"> 410</a>       (fun v =&gt; ∃ i ≤ n - 3, Occ (wst r n c i) v) :=</span>
+<span id="L411"><a href="#L411"> 411</a>   tour_walk (wst r n c) (n - 3) (fun i hi =&gt; by</span>
+<span id="L412"><a href="#L412"> 412</a>     have e := st_lone2 (m := m) (r := r) (y := (pw c i).1) (a := (pw c i).2) (z := (qw n c i).1)</span>
+<span id="L413"><a href="#L413"> 413</a>       (b := (qw n c i).2) hm (by omega) (pw_ok hc (by omega)) (qw_ok hc (by omega))</span>
+<span id="L414"><a href="#L414"> 414</a>       (pw_qw_far hc (by omega))</span>
+<span id="L415"><a href="#L415"> 415</a>     rw [pw_next hc (by omega), qw_next hc (by omega)] at e</span>
+<span id="L416"><a href="#L416"> 416</a>     exact e)</span>
+<span id="L417"><a href="#L417"> 417</a> </span>
+<span id="L418"><a href="#L418"> 418</a> lemma wst_zero {r n c : ℕ} (hc : c + 4 ≤ n) : wst r n c 0 = ⟨(r + 1, c), 0, (r + 1, c + 3), 1⟩ := by</span>
+<span id="L419"><a href="#L419"> 419</a>   simp [wst, pw, qw, hc]</span>
+<span id="L420"><a href="#L420"> 420</a> </span>
+<span id="L421"><a href="#L421"> 421</a> lemma wst_end {r n c : ℕ} (hc : c + 4 ≤ n) :</span>
+<span id="L422"><a href="#L422"> 422</a>     wst r n c (n - 3) = ⟨(r + 1, n - 3 - c), 1, (r + 1, n - 2 - c), 0⟩ := by</span>
+<span id="L423"><a href="#L423"> 423</a>   unfold wst pw qw</span>
+<span id="L424"><a href="#L424"> 424</a>   have h1 : ¬ n - 3 ≤ c := by omega</span>
+<span id="L425"><a href="#L425"> 425</a>   have h2 : ¬ n - 3 + c + 4 ≤ n := by omega</span>
+<span id="L426"><a href="#L426"> 426</a>   simp only [h1, h2, if_false, St.mk.injEq, Prod.mk.injEq, true_and, and_true]</span>
+<span id="L427"><a href="#L427"> 427</a>   omega</span>
+<span id="L428"><a href="#L428"> 428</a> </span>
+<span id="L429"><a href="#L429"> 429</a> /-- The walkers occupy the whole south row. -/</span>
+<span id="L430"><a href="#L430"> 430</a> lemma walkers_cover {r n c y : ℕ} (hc : c + 4 ≤ n) (hy : y &lt; n) (hy&#x27; : y ≠ c + 1)</span>
+<span id="L431"><a href="#L431"> 431</a>     (hy&#x27;&#x27; : y ≠ c + 2) : ∃ i ≤ n - 3, Occ (wst r n c i) (r + 1, y) := by</span>
+<span id="L432"><a href="#L432"> 432</a>   by_cases h : y ≤ c</span>
+<span id="L433"><a href="#L433"> 433</a>   · refine ⟨c - y, by omega, Or.inl ?_⟩</span>
+<span id="L434"><a href="#L434"> 434</a>     unfold wst pw; simp; omega</span>
+<span id="L435"><a href="#L435"> 435</a>   · refine ⟨y - c - 3, by omega, Or.inr ?_⟩</span>
+<span id="L436"><a href="#L436"> 436</a>     unfold wst qw</span>
+<span id="L437"><a href="#L437"> 437</a>     have : y - c - 3 + c + 4 ≤ n := by omega</span>
+<span id="L438"><a href="#L438"> 438</a>     simp [this]; omega</span>
+<span id="L439"><a href="#L439"> 439</a> </span>
+<span id="L440"><a href="#L440"> 440</a> /-! ### The meeting -/</span>
+<span id="L441"><a href="#L441"> 441</a> </span>
+<span id="L442"><a href="#L442"> 442</a> lemma st_meet1 {r y : ℕ} (hm : r + 2 = m) (hy : y + 4 ≤ n) :</span>
+<span id="L443"><a href="#L443"> 443</a>     nextS m n ⟨(r + 1, y + 1), 1, (r + 1, y + 2), 0⟩ = ⟨(r + 1, y), 0, (r + 1, y + 1), 0⟩ :=</span>
+<span id="L444"><a href="#L444"> 444</a>   nextS_mk (padj 1 (nb1 (by omega) (by omega)) (nb3 (by omega) (by omega) (by omega)))</span>
+<span id="L445"><a href="#L445"> 445</a>     (qadj 3 (nb3 (by omega) (by omega) (by omega)) (nb3 (by omega) (by omega) (by omega)))</span>
+<span id="L446"><a href="#L446"> 446</a> </span>
+<span id="L447"><a href="#L447"> 447</a> lemma st_meet2 {r y : ℕ} (hm : r + 2 = m) (h1 : 1 ≤ y) (hy : y + 3 ≤ n) :</span>
+<span id="L448"><a href="#L448"> 448</a>     nextS m n ⟨(r + 1, y), 0, (r + 1, y + 1), 0⟩ = ⟨(r + 1, y), 1, (r, y + 1), 0⟩ :=</span>
+<span id="L449"><a href="#L449"> 449</a>   nextS_mk (padjs 1 (nb1 (by omega) (by omega)))</span>
+<span id="L450"><a href="#L450"> 450</a>     (qadj 3 (nb3 (by omega) (by omega) (by omega)) (nb0 (by omega) (by omega) (by omega)))</span>
+<span id="L451"><a href="#L451"> 451</a> </span>
+<span id="L452"><a href="#L452"> 452</a> lemma st_meet3 {r y : ℕ} (hm : r + 2 = m) (h1 : 1 ≤ y) (hr : 1 ≤ r) (hy : y + 3 ≤ n) :</span>
+<span id="L453"><a href="#L453"> 453</a>     nextS m n ⟨(r + 1, y), 1, (r, y + 1), 0⟩ = ⟨(r + 1, y + 1), 1, (r, y + 1), 1⟩ :=</span>
+<span id="L454"><a href="#L454"> 454</a>   nextS_mk (pfar (nb1 (by omega) (by omega))) qfars</span>
+<span id="L455"><a href="#L455"> 455</a> </span>
+<span id="L456"><a href="#L456"> 456</a> lemma st_meet4 {r y : ℕ} (hm : r + 2 = m) (h1 : 1 ≤ y) (hr : 1 ≤ r) (hy : y + 3 ≤ n) :</span>
+<span id="L457"><a href="#L457"> 457</a>     nextS m n ⟨(r + 1, y + 1), 1, (r, y + 1), 1⟩ = ⟨(r + 1, y), 1, (r + 1, y + 1), 1⟩ :=</span>
+<span id="L458"><a href="#L458"> 458</a>   nextS_mk (padj 0 (nb0 (by omega) (by omega) (by omega)) (nb3 (by omega) (by omega) (by omega)))</span>
+<span id="L459"><a href="#L459"> 459</a>     (qadj 2 (nb2 (by omega) (by omega)) (nb2 (by omega) (by omega)))</span>
+<span id="L460"><a href="#L460"> 460</a> </span>
+<span id="L461"><a href="#L461"> 461</a> lemma st_meet5 {r y : ℕ} (hm : r + 2 = m) (h1 : 1 ≤ y) (hr : 1 ≤ r) (hy : y + 3 ≤ n) :</span>
+<span id="L462"><a href="#L462"> 462</a>     nextS m n ⟨(r + 1, y), 1, (r + 1, y + 1), 1⟩ = ⟨(r, y), 1, (r, y + 1), 0⟩ :=</span>
+<span id="L463"><a href="#L463"> 463</a>   nextS_mk (padj 1 (nb1 (by omega) (by omega)) (nb0 (by omega) (by omega) (by omega)))</span>
+<span id="L464"><a href="#L464"> 464</a>     (qadj 3 (nb3 (by omega) (by omega) (by omega)) (nb0 (by omega) (by omega) (by omega)))</span>
+<span id="L465"><a href="#L465"> 465</a> </span>
+<span id="L466"><a href="#L466"> 466</a> /-! ### The crossing `V1` -/</span>
+<span id="L467"><a href="#L467"> 467</a> </span>
+<span id="L468"><a href="#L468"> 468</a> /-- What a crossing occupies: the south row, and the two columns of the run below row `0`. -/</span>
+<span id="L469"><a href="#L469"> 469</a> def Cv (m n c : ℕ) (v : ℕ × ℕ) : Prop :=</span>
+<span id="L470"><a href="#L470"> 470</a>   (v.1 + 1 = m ∧ v.2 &lt; n) ∨ (1 ≤ v.1 ∧ v.1 &lt; m ∧ (v.2 = c ∨ v.2 = c + 1))</span>
+<span id="L471"><a href="#L471"> 471</a> </span>
+<span id="L472"><a href="#L472"> 472</a> lemma tour_cast {s t s&#x27; t&#x27; : St} {V : ℕ × ℕ → Prop} (h : Tour m n s t V) (hs : s = s&#x27;)</span>
+<span id="L473"><a href="#L473"> 473</a>     (ht : t = t&#x27;) : Tour m n s&#x27; t&#x27; V := by subst hs; subst ht; exact h</span>
+<span id="L474"><a href="#L474"> 474</a> </span>
+<span id="L475"><a href="#L475"> 475</a> lemma tour_iter (k : ℕ) (s : St) :</span>
+<span id="L476"><a href="#L476"> 476</a>     Tour m n s ((nextS m n)^[k] s) (fun v =&gt; ∃ i ≤ k, Occ ((nextS m n)^[i] s) v) :=</span>
+<span id="L477"><a href="#L477"> 477</a>   ⟨k, Or.inl rfl, fun v h =&gt; h⟩</span>
+<span id="L478"><a href="#L478"> 478</a> </span>
+<span id="L479"><a href="#L479"> 479</a> /-- The south run and the split: from `SR (c + 1)` to the two walkers on the south row. -/</span>
+<span id="L480"><a href="#L480"> 480</a> lemma tour_runsplit {r c : ℕ} (hm : r + 2 = m) (hc : c + 4 ≤ n) :</span>
+<span id="L481"><a href="#L481"> 481</a>     Tour m n ⟨(1, c + 1), 0, (1, c + 2), 1⟩ ⟨(r + 1, c), 0, (r + 1, c + 3), 1⟩</span>
+<span id="L482"><a href="#L482"> 482</a>       (fun v =&gt; (1 ≤ v.1 ∧ v.1 &lt; m ∧ (v.2 = c + 1 ∨ v.2 = c + 2))) := by</span>
+<span id="L483"><a href="#L483"> 483</a>   have h1 := tour_iter (m := m) (n := n) r ⟨(1, c + 1), 0, (1, c + 2), 1⟩</span>
+<span id="L484"><a href="#L484"> 484</a>   have e1 : (nextS m n)^[r] ⟨(1, c + 1), 0, (1, c + 2), 1⟩ = ⟨(r + 1, c + 1), 0, (r + 1, c + 2), 1⟩ := by</span>
+<span id="L485"><a href="#L485"> 485</a>     rw [iter_run (m := m) (n := n) (c := c + 1) (by omega) (by omega) r (by omega)]</span>
+<span id="L486"><a href="#L486"> 486</a>     simp only [St.mk.injEq, Prod.mk.injEq, and_true, true_and]; omega</span>
+<span id="L487"><a href="#L487"> 487</a>   rw [e1] at h1</span>
+<span id="L488"><a href="#L488"> 488</a>   have h2 := tour_step (st_split (m := m) (n := n) (r := r) (c := c) hm (by omega) (by omega))</span>
+<span id="L489"><a href="#L489"> 489</a>   refine tour_mono (tour_trans h1 h2) (fun v hv =&gt; ?_)</span>
+<span id="L490"><a href="#L490"> 490</a>   obtain ⟨x, y⟩ := v</span>
+<span id="L491"><a href="#L491"> 491</a>   obtain ⟨hv1, hv2, hv3⟩ := hv</span>
+<span id="L492"><a href="#L492"> 492</a>   simp only at hv1 hv2 hv3</span>
+<span id="L493"><a href="#L493"> 493</a>   refine Or.inl ⟨x - 1, by omega, ?_⟩</span>
+<span id="L494"><a href="#L494"> 494</a>   rw [iter_run (m := m) (n := n) (c := c + 1) (by omega) (by omega) (x - 1) (by omega)]</span>
+<span id="L495"><a href="#L495"> 495</a>   unfold Occ</span>
+<span id="L496"><a href="#L496"> 496</a>   rcases hv3 with rfl | rfl</span>
+<span id="L497"><a href="#L497"> 497</a>   · left; simp only [Prod.mk.injEq, and_true]; omega</span>
+<span id="L498"><a href="#L498"> 498</a>   · right; simp only [Prod.mk.injEq, and_true]; omega</span>
+<span id="L499"><a href="#L499"> 499</a> </span>
+<span id="L500"><a href="#L500"> 500</a> /-- **The crossing `V1`**: from `SR (c + 1)` to `NR (n - 4 - c)`, for `c + 5 ≤ n`, on a grid of</span>
+<span id="L501"><a href="#L501"> 501</a> `m = r + 2 ≥ 3` rows.  It occupies the south row and the columns `c + 1`, `c + 2`. -/</span>
+<span id="L502"><a href="#L502"> 502</a> lemma tour_V1 {r c : ℕ} (hm : r + 2 = m) (hr : 1 ≤ r) (hc : c + 5 ≤ n) :</span>
+<span id="L503"><a href="#L503"> 503</a>     Tour m n ⟨(1, c + 1), 0, (1, c + 2), 1⟩ ⟨(r, n - 4 - c), 1, (r, n - 3 - c), 0⟩</span>
+<span id="L504"><a href="#L504"> 504</a>       (Cv m n (c + 1)) := by</span>
+<span id="L505"><a href="#L505"> 505</a>   have h1 := tour_runsplit (m := m) (n := n) (r := r) (c := c) hm (by omega)</span>
+<span id="L506"><a href="#L506"> 506</a>   have h2 := tour_cast (tour_walkers (m := m) (n := n) (r := r) (c := c) hm (by omega)) (wst_zero (n := n) (by omega))</span>
+<span id="L507"><a href="#L507"> 507</a>     (wst_end (n := n) (by omega))</span>
+<span id="L508"><a href="#L508"> 508</a>   obtain ⟨y, hy⟩ : ∃ y, y + 1 = n - 3 - c := ⟨n - 4 - c, by omega⟩</span>
+<span id="L509"><a href="#L509"> 509</a>   have e1 : (⟨(r + 1, n - 3 - c), 1, (r + 1, n - 2 - c), 0⟩ : St) =</span>
+<span id="L510"><a href="#L510"> 510</a>       ⟨(r + 1, y + 1), 1, (r + 1, y + 2), 0⟩ := by</span>
+<span id="L511"><a href="#L511"> 511</a>     simp only [St.mk.injEq, Prod.mk.injEq, and_true, true_and]; omega</span>
+<span id="L512"><a href="#L512"> 512</a>   rw [e1] at h2</span>
+<span id="L513"><a href="#L513"> 513</a>   have h3 := tour_step (st_meet1 (m := m) (n := n) (r := r) (y := y) hm (by omega))</span>
+<span id="L514"><a href="#L514"> 514</a>   have h4 := tour_step (st_meet2 (m := m) (n := n) (r := r) (y := y) hm (by omega) (by omega))</span>
+<span id="L515"><a href="#L515"> 515</a>   have h5 := tour_step (st_meet3 (m := m) (n := n) (r := r) (y := y) hm (by omega) hr (by omega))</span>
+<span id="L516"><a href="#L516"> 516</a>   have h6 := tour_step (st_meet4 (m := m) (n := n) (r := r) (y := y) hm (by omega) hr (by omega))</span>
+<span id="L517"><a href="#L517"> 517</a>   have h7 := tour_step (st_meet5 (m := m) (n := n) (r := r) (y := y) hm (by omega) hr (by omega))</span>
+<span id="L518"><a href="#L518"> 518</a>   have e2 : (⟨(r, y), 1, (r, y + 1), 0⟩ : St) = ⟨(r, n - 4 - c), 1, (r, n - 3 - c), 0⟩ := by</span>
+<span id="L519"><a href="#L519"> 519</a>     simp only [St.mk.injEq, Prod.mk.injEq, and_true, true_and]; omega</span>
+<span id="L520"><a href="#L520"> 520</a>   rw [e2] at h7</span>
+<span id="L521"><a href="#L521"> 521</a>   refine tour_mono (tour_trans h1 (tour_trans h2 (tour_trans h3 (tour_trans h4 (tour_trans h5</span>
+<span id="L522"><a href="#L522"> 522</a>     (tour_trans h6 h7)))))) (fun v hv =&gt; ?_)</span>
+<span id="L523"><a href="#L523"> 523</a>   obtain ⟨x, z⟩ := v</span>
+<span id="L524"><a href="#L524"> 524</a>   rcases hv with ⟨hx, hz⟩ | ⟨hx1, hx2, hz⟩</span>
+<span id="L525"><a href="#L525"> 525</a>   · simp only at hx hz</span>
+<span id="L526"><a href="#L526"> 526</a>     by_cases hz1 : z = c + 1</span>
+<span id="L527"><a href="#L527"> 527</a>     · exact Or.inl ⟨by simp; omega, by simp; omega, by simp; omega⟩</span>
+<span id="L528"><a href="#L528"> 528</a>     · by_cases hz2 : z = c + 2</span>
+<span id="L529"><a href="#L529"> 529</a>       · exact Or.inl ⟨by simp; omega, by simp; omega, by simp; omega⟩</span>
+<span id="L530"><a href="#L530"> 530</a>       · right; left</span>
+<span id="L531"><a href="#L531"> 531</a>         have := walkers_cover (r := r) (n := n) (c := c) (y := z) (by omega) hz hz1 hz2</span>
+<span id="L532"><a href="#L532"> 532</a>         rw [show x = r + 1 by omega]</span>
+<span id="L533"><a href="#L533"> 533</a>         exact this</span>
+<span id="L534"><a href="#L534"> 534</a>   · simp only at hx1 hx2 hz</span>
+<span id="L535"><a href="#L535"> 535</a>     exact Or.inl ⟨hx1, hx2, by omega⟩</span>
+<span id="L536"><a href="#L536"> 536</a> </span>
+<span id="L537"><a href="#L537"> 537</a> /-! ### The turn `T` -/</span>
+<span id="L538"><a href="#L538"> 538</a> </span>
+<span id="L539"><a href="#L539"> 539</a> lemma st_t2 {r : ℕ} (hm : r + 2 = m) (hr : 1 ≤ r) (hn : 4 ≤ n) :</span>
+<span id="L540"><a href="#L540"> 540</a>     nextS m n ⟨(r + 1, 0), 0, (r + 1, 1), 0⟩ = ⟨(r, 0), 0, (r, 1), 0⟩ :=</span>
+<span id="L541"><a href="#L541"> 541</a>   nextS_mk (padj 1 (nb1 (by omega) (by omega)) (nb0 (by omega) (by omega) (by omega)))</span>
+<span id="L542"><a href="#L542"> 542</a>     (qadj 3 (nb3 (by omega) (by omega) (by omega)) (nb0 (by omega) (by omega) (by omega)))</span>
+<span id="L543"><a href="#L543"> 543</a> </span>
+<span id="L544"><a href="#L544"> 544</a> lemma st_t3 {k : ℕ} (hk : k + 2 &lt; m) (hn : 4 ≤ n) :</span>
+<span id="L545"><a href="#L545"> 545</a>     nextS m n ⟨(k + 1, 0), 0, (k + 1, 1), 0⟩ = ⟨(k, 0), 1, (k, 1), 1⟩ :=</span>
+<span id="L546"><a href="#L546"> 546</a>   nextS_mk (padj 1 (nb1 (by omega) (by omega)) (nb0 (by omega) (by omega) (by omega)))</span>
+<span id="L547"><a href="#L547"> 547</a>     (qadj 3 (nb3 (by omega) (by omega) (by omega)) (nb0 (by omega) (by omega) (by omega)))</span>
+<span id="L548"><a href="#L548"> 548</a> </span>
+<span id="L549"><a href="#L549"> 549</a> lemma st_t4 {k : ℕ} (hk : k + 2 &lt; m) (hn : 4 ≤ n) :</span>
+<span id="L550"><a href="#L550"> 550</a>     nextS m n ⟨(k + 1, 0), 1, (k + 1, 1), 1⟩ = ⟨(k, 0), 1, (k + 1, 0), 1⟩ :=</span>
+<span id="L551"><a href="#L551"> 551</a>   nextS_mk (padj 1 (nb1 (by omega) (by omega)) (nb0 (by omega) (by omega) (by omega)))</span>
+<span id="L552"><a href="#L552"> 552</a>     (qadj 3 (nb3 (by omega) (by omega) (by omega)) (nb3 (by omega) (by omega) (by omega)))</span>
+<span id="L553"><a href="#L553"> 553</a> </span>
+<span id="L554"><a href="#L554"> 554</a> lemma st_t5 {k : ℕ} (hk1 : 1 ≤ k) (hk : k + 2 &lt; m) (hn : 4 ≤ n) :</span>
+<span id="L555"><a href="#L555"> 555</a>     nextS m n ⟨(k, 0), 1, (k + 1, 0), 1⟩ = ⟨(k, 1), 1, (k + 1, 1), 0⟩ :=</span>
+<span id="L556"><a href="#L556"> 556</a>   nextS_mk (padj 2 (nb2 (by omega) (by omega)) (nb1 (by omega) (by omega)))</span>
+<span id="L557"><a href="#L557"> 557</a>     (qadj 0 (nb0 (by omega) (by omega) (by omega)) (nb1 (by omega) (by omega)))</span>
+<span id="L558"><a href="#L558"> 558</a> </span>
+<span id="L559"><a href="#L559"> 559</a> lemma st_t5c (hm : 3 ≤ m) (hn : 4 ≤ n) :</span>
+<span id="L560"><a href="#L560"> 560</a>     nextS m n ⟨(0, 0), 1, (1, 0), 1⟩ = ⟨(0, 1), 1, (1, 1), 0⟩ :=</span>
+<span id="L561"><a href="#L561"> 561</a>   nextS_mk (padj 2 (nb2 (by omega) (by omega)) (nb1 (by omega) (by omega)))</span>
+<span id="L562"><a href="#L562"> 562</a>     (qadj 0 (nb0 (by omega) (by omega) (by omega)) (nb1 (by omega) (by omega)))</span>
+<span id="L563"><a href="#L563"> 563</a> </span>
+<span id="L564"><a href="#L564"> 564</a> /-- The pair on column `1`, rows `k`, `k + 1`, colours `1`, `0`: it runs east. -/</span>
+<span id="L565"><a href="#L565"> 565</a> def Zs (k : ℕ) : St := ⟨(k, 1), 1, (k + 1, 1), 0⟩</span>
+<span id="L566"><a href="#L566"> 566</a> </span>
+<span id="L567"><a href="#L567"> 567</a> /-- What the turn occupies besides `Cv`: columns `0`, `1` of the rows `k … k + 2`. -/</span>
+<span id="L568"><a href="#L568"> 568</a> def Ct (k : ℕ) (v : ℕ × ℕ) : Prop := k ≤ v.1 ∧ v.1 ≤ k + 2 ∧ v.2 ≤ 1</span>
+<span id="L569"><a href="#L569"> 569</a> </span>
+<span id="L570"><a href="#L570"> 570</a> /-- **The turn `T`**: from `SR (n - 3)` to `Zs (m - 4)`, on a grid with `m = k + 4 ≥ 4` rows and</span>
+<span id="L571"><a href="#L571"> 571</a> `n ≥ 4` columns. -/</span>
+<span id="L572"><a href="#L572"> 572</a> lemma tour_T {k : ℕ} (hm : k + 4 = m) (hn : 4 ≤ n) :</span>
+<span id="L573"><a href="#L573"> 573</a>     Tour m n ⟨(1, n - 3), 0, (1, n - 2), 1⟩ (Zs k) (fun v =&gt; Cv m n (n - 3) v ∨ Ct k v) := by</span>
+<span id="L574"><a href="#L574"> 574</a>   have h1 := tour_runsplit (m := m) (n := n) (r := k + 2) (c := n - 4) (by omega) (by omega)</span>
+<span id="L575"><a href="#L575"> 575</a>   have e0 : (⟨(1, n - 4 + 1), 0, (1, n - 4 + 2), 1⟩ : St) = ⟨(1, n - 3), 0, (1, n - 2), 1⟩ := by</span>
+<span id="L576"><a href="#L576"> 576</a>     simp only [St.mk.injEq, Prod.mk.injEq, and_true, true_and]; omega</span>
+<span id="L577"><a href="#L577"> 577</a>   rw [e0] at h1</span>
+<span id="L578"><a href="#L578"> 578</a>   have h2 := tour_cast (tour_walkers (m := m) (n := n) (r := k + 2) (c := n - 4) (by omega)</span>
+<span id="L579"><a href="#L579"> 579</a>     (by omega)) (wst_zero (n := n) (by omega)) (wst_end (n := n) (by omega))</span>
+<span id="L580"><a href="#L580"> 580</a>   have e1 : (⟨(k + 2 + 1, n - 3 - (n - 4)), 1, (k + 2 + 1, n - 2 - (n - 4)), 0⟩ : St) =</span>
+<span id="L581"><a href="#L581"> 581</a>       ⟨(k + 2 + 1, 0 + 1), 1, (k + 2 + 1, 0 + 2), 0⟩ := by</span>
+<span id="L582"><a href="#L582"> 582</a>     simp only [St.mk.injEq, Prod.mk.injEq, and_true, true_and]; omega</span>
+<span id="L583"><a href="#L583"> 583</a>   rw [e1] at h2</span>
+<span id="L584"><a href="#L584"> 584</a>   have h3 := tour_step (st_meet1 (m := m) (n := n) (r := k + 2) (y := 0) (by omega) (by omega))</span>
+<span id="L585"><a href="#L585"> 585</a>   have h4 := tour_step (st_t2 (m := m) (n := n) (r := k + 2) (by omega) (by omega) hn)</span>
+<span id="L586"><a href="#L586"> 586</a>   have h5 := tour_step (st_t3 (m := m) (n := n) (k := k + 1) (by omega) hn)</span>
+<span id="L587"><a href="#L587"> 587</a>   have h6 := tour_step (st_t4 (m := m) (n := n) (k := k) (by omega) hn)</span>
+<span id="L588"><a href="#L588"> 588</a>   have h7 : Tour m n ⟨(k, 0), 1, (k + 1, 0), 1⟩ (Zs k)</span>
+<span id="L589"><a href="#L589"> 589</a>       (fun v =&gt; Occ ⟨(k, 0), 1, (k + 1, 0), 1⟩ v ∨ Occ (Zs k) v) := by</span>
+<span id="L590"><a href="#L590"> 590</a>     rcases Nat.eq_zero_or_pos k with rfl | hk</span>
+<span id="L591"><a href="#L591"> 591</a>     · exact tour_step (st_t5c (m := m) (n := n) (by omega) hn)</span>
+<span id="L592"><a href="#L592"> 592</a>     · exact tour_step (st_t5 (m := m) (n := n) (k := k) hk (by omega) hn)</span>
+<span id="L593"><a href="#L593"> 593</a>   refine tour_mono (tour_trans h1 (tour_trans h2 (tour_trans h3 (tour_trans h4 (tour_trans h5</span>
+<span id="L594"><a href="#L594"> 594</a>     (tour_trans h6 h7)))))) (fun v hv =&gt; ?_)</span>
+<span id="L595"><a href="#L595"> 595</a>   obtain ⟨x, z⟩ := v</span>
+<span id="L596"><a href="#L596"> 596</a>   rcases hv with ⟨⟨hx, hz⟩ | ⟨hx1, hx2, hz⟩⟩ | ⟨hx1, hx2, hz⟩</span>
+<span id="L597"><a href="#L597"> 597</a>   · simp only at hx hz</span>
+<span id="L598"><a href="#L598"> 598</a>     by_cases hz1 : z = n - 4 + 1</span>
+<span id="L599"><a href="#L599"> 599</a>     · exact Or.inl ⟨by simp; omega, by simp; omega, by simp; omega⟩</span>
+<span id="L600"><a href="#L600"> 600</a>     · by_cases hz2 : z = n - 4 + 2</span>
+<span id="L601"><a href="#L601"> 601</a>       · exact Or.inl ⟨by simp; omega, by simp; omega, by simp; omega⟩</span>
+<span id="L602"><a href="#L602"> 602</a>       · right; left</span>
+<span id="L603"><a href="#L603"> 603</a>         have := walkers_cover (r := k + 2) (n := n) (c := n - 4) (y := z) (by omega) hz hz1 hz2</span>
+<span id="L604"><a href="#L604"> 604</a>         rw [show x = k + 2 + 1 by omega]</span>
+<span id="L605"><a href="#L605"> 605</a>         exact this</span>
+<span id="L606"><a href="#L606"> 606</a>   · simp only at hx1 hx2 hz</span>
+<span id="L607"><a href="#L607"> 607</a>     exact Or.inl ⟨hx1, hx2, by omega⟩</span>
+<span id="L608"><a href="#L608"> 608</a>   · simp only at hx1 hx2 hz</span>
+<span id="L609"><a href="#L609"> 609</a>     unfold Occ Zs</span>
+<span id="L610"><a href="#L610"> 610</a>     rcases (show x = k ∨ x = k + 1 ∨ x = k + 2 by omega) with rfl | rfl | rfl &lt;;&gt;</span>
+<span id="L611"><a href="#L611"> 611</a>       rcases (show z = 0 ∨ z = 1 by omega) with rfl | rfl</span>
+<span id="L612"><a href="#L612"> 612</a>     · right; right; right; right; right; right; left; simp</span>
+<span id="L613"><a href="#L613"> 613</a>     · right; right; right; right; right; right; right; left; simp</span>
+<span id="L614"><a href="#L614"> 614</a>     · right; right; right; right; right; left; simp</span>
+<span id="L615"><a href="#L615"> 615</a>     · right; right; right; right; right; left; simp</span>
+<span id="L616"><a href="#L616"> 616</a>     · right; right; right; right; left; simp</span>
+<span id="L617"><a href="#L617"> 617</a>     · right; right; right; right; left; simp</span>
+<span id="L618"><a href="#L618"> 618</a> </span>
+<span id="L619"><a href="#L619"> 619</a> /-! ### The crossing northwards, the image of `V1` by the half turn -/</span>
+<span id="L620"><a href="#L620"> 620</a> </span>
+<span id="L621"><a href="#L621"> 621</a> /-- A tour carried by the half turn, with its occupied nodes read back. -/</span>
+<span id="L622"><a href="#L622"> 622</a> lemma tour_psi&#x27; {s t : St} {V W : ℕ × ℕ → Prop} (hs : OnG m n s) (h : Tour m n s t V)</span>
+<span id="L623"><a href="#L623"> 623</a>     (hW : ∀ v : ℕ × ℕ, v.1 &lt; m → v.2 &lt; n → W v → V (m - 1 - v.1, n - 1 - v.2)) :</span>
+<span id="L624"><a href="#L624"> 624</a>     Tour m n (psiS m n s) (psiS m n t) (fun v =&gt; v.1 &lt; m ∧ v.2 &lt; n ∧ W v) := by</span>
+<span id="L625"><a href="#L625"> 625</a>   refine tour_mono (tour_psi hs h) (fun v ⟨h1, h2, h3⟩ =&gt; ⟨(m - 1 - v.1, n - 1 - v.2), hW v h1 h2 h3, ?_⟩)</span>
+<span id="L626"><a href="#L626"> 626</a>   rw [psi_eq m n _ (by simp; omega) (by simp; omega)]</span>
+<span id="L627"><a href="#L627"> 627</a>   obtain ⟨x, y⟩ := v</span>
+<span id="L628"><a href="#L628"> 628</a>   simp only at h1 h2 ⊢</span>
+<span id="L629"><a href="#L629"> 629</a>   simp only [Prod.mk.injEq]; omega</span>
+<span id="L630"><a href="#L630"> 630</a> </span>
+<span id="L631"><a href="#L631"> 631</a> /-- **The crossing northwards**: from `NR (n - 3 - c)` to `SR (c + 2)` (the image of `V1` by the</span>
+<span id="L632"><a href="#L632"> 632</a> half turn); it occupies the north row and the columns `n - 3 - c`, `n - 2 - c` above row</span>
+<span id="L633"><a href="#L633"> 633</a> `m - 1`. -/</span>
+<span id="L634"><a href="#L634"> 634</a> lemma tour_N {r c : ℕ} (hm : r + 2 = m) (hr : 1 ≤ r) (hc : c + 5 ≤ n) :</span>
+<span id="L635"><a href="#L635"> 635</a>     Tour m n ⟨(r, n - 3 - c), 1, (r, n - 2 - c), 0⟩ ⟨(1, c + 2), 0, (1, c + 3), 1⟩</span>
+<span id="L636"><a href="#L636"> 636</a>       (fun v =&gt; v.1 &lt; m ∧ v.2 &lt; n ∧ Cv m n (c + 1) (m - 1 - v.1, n - 1 - v.2)) := by</span>
+<span id="L637"><a href="#L637"> 637</a>   have h := tour_psi&#x27; (m := m) (n := n) (W := fun v =&gt; Cv m n (c + 1) (m - 1 - v.1, n - 1 - v.2))</span>
+<span id="L638"><a href="#L638"> 638</a>     (by unfold OnG; simp; omega) (tour_V1 (m := m) (n := n) (r := r) (c := c) hm hr hc)</span>
+<span id="L639"><a href="#L639"> 639</a>     (fun v _ _ h =&gt; h)</span>
+<span id="L640"><a href="#L640"> 640</a>   rw [psiS_eq m n _ (by unfold OnG; simp; omega), psiS_eq m n _ (by unfold OnG; simp; omega)] at h</span>
+<span id="L641"><a href="#L641"> 641</a>   have e1 : (⟨(m - 1 - 1, n - 1 - (c + 1)), 0, (m - 1 - 1, n - 1 - (c + 2)), 1⟩ : St) =</span>
+<span id="L642"><a href="#L642"> 642</a>       swap ⟨(r, n - 3 - c), 1, (r, n - 2 - c), 0⟩ := by</span>
+<span id="L643"><a href="#L643"> 643</a>     simp only [swap, St.mk.injEq, Prod.mk.injEq, and_true, true_and]; omega</span>
+<span id="L644"><a href="#L644"> 644</a>   have e2 : (⟨(m - 1 - r, n - 1 - (n - 4 - c)), 1, (m - 1 - r, n - 1 - (n - 3 - c)), 0⟩ : St) =</span>
+<span id="L645"><a href="#L645"> 645</a>       swap ⟨(1, c + 2), 0, (1, c + 3), 1⟩ := by</span>
+<span id="L646"><a href="#L646"> 646</a>     simp only [swap, St.mk.injEq, Prod.mk.injEq, and_true, true_and]; omega</span>
+<span id="L647"><a href="#L647"> 647</a>   simp only at h</span>
+<span id="L648"><a href="#L648"> 648</a>   rw [e1, e2] at h</span>
+<span id="L649"><a href="#L649"> 649</a>   exact tour_swap_end (tour_swap_start h)</span>
+<span id="L650"><a href="#L650"> 650</a> </span>
+<span id="L651"><a href="#L651"> 651</a> /-! ### The sweep of the columns -/</span>
+<span id="L652"><a href="#L652"> 652</a> </span>
+<span id="L653"><a href="#L653"> 653</a> /-- What the crossings from `SR c` to the end of a sweep occupy (`d = n - 3 - c`): the south row</span>
+<span id="L654"><a href="#L654"> 654</a> and the columns `c … n - 4 + d % 2` below the north row, if a crossing south happens; the north</span>
+<span id="L655"><a href="#L655"> 655</a> row and the columns `2 + d % 2 … n - 2 - c` above the south row, if a crossing north happens. -/</span>
+<span id="L656"><a href="#L656"> 656</a> def CS (m n c d : ℕ) (v : ℕ × ℕ) : Prop :=</span>
+<span id="L657"><a href="#L657"> 657</a>   v.1 &lt; m ∧ v.2 &lt; n ∧ ((1 ≤ d ∧ (v.1 + 1 = m ∨ (c ≤ v.2 ∧ v.2 + 4 ≤ n + d % 2 ∧ 1 ≤ v.1))) ∨</span>
+<span id="L658"><a href="#L658"> 658</a>     (2 ≤ d ∧ (v.1 = 0 ∨ (2 + d % 2 ≤ v.2 ∧ v.2 + 2 + c ≤ n ∧ v.1 + 2 ≤ m))))</span>
+<span id="L659"><a href="#L659"> 659</a> </span>
+<span id="L660"><a href="#L660"> 660</a> /-- **A sweep of the columns, from `SR c`**: crossings south and north alternate, the column of the</span>
+<span id="L661"><a href="#L661"> 661</a> crossing south grows by two, until `SR (n - 3)` or `NR 1`. -/</span>
+<span id="L662"><a href="#L662"> 662</a> lemma chainS {r : ℕ} (hm : r + 2 = m) (hr : 1 ≤ r) : ∀ d c, c + 3 + d = n → 1 ≤ c →</span>
+<span id="L663"><a href="#L663"> 663</a>     Tour m n ⟨(1, c), 0, (1, c + 1), 1⟩</span>
+<span id="L664"><a href="#L664"> 664</a>       (if d % 2 = 0 then ⟨(1, n - 3), 0, (1, n - 2), 1⟩ else ⟨(r, 1), 1, (r, 2), 0⟩)</span>
+<span id="L665"><a href="#L665"> 665</a>       (CS m n c d) := by</span>
+<span id="L666"><a href="#L666"> 666</a>   intro d</span>
+<span id="L667"><a href="#L667"> 667</a>   induction d using Nat.strong_induction_on with</span>
+<span id="L668"><a href="#L668"> 668</a>   | _ d ih =&gt;</span>
+<span id="L669"><a href="#L669"> 669</a>     intro c hd hc</span>
+<span id="L670"><a href="#L670"> 670</a>     match d, ih with</span>
+<span id="L671"><a href="#L671"> 671</a>     | 0, _ =&gt;</span>
+<span id="L672"><a href="#L672"> 672</a>       refine tour_mono (tour_cast (tour_refl m n _) rfl (by simp; omega)) (fun v hv =&gt; ?_)</span>
+<span id="L673"><a href="#L673"> 673</a>       unfold CS at hv; omega</span>
+<span id="L674"><a href="#L674"> 674</a>     | 1, _ =&gt;</span>
+<span id="L675"><a href="#L675"> 675</a>       have h := tour_V1 (m := m) (n := n) (r := r) (c := c - 1) hm hr (by omega)</span>
+<span id="L676"><a href="#L676"> 676</a>       refine tour_mono (tour_cast h (by simp; omega) (by simp; omega)) (fun v hv =&gt; ?_)</span>
+<span id="L677"><a href="#L677"> 677</a>       unfold CS at hv; unfold Cv; omega</span>
+<span id="L678"><a href="#L678"> 678</a>     | d + 2, ih =&gt;</span>
+<span id="L679"><a href="#L679"> 679</a>       have h1 := tour_V1 (m := m) (n := n) (r := r) (c := c - 1) hm hr (by omega)</span>
+<span id="L680"><a href="#L680"> 680</a>       have h2 := tour_N (m := m) (n := n) (r := r) (c := c) hm hr (by omega)</span>
+<span id="L681"><a href="#L681"> 681</a>       have h3 := ih d (by omega) (c + 2) (by omega) (by omega)</span>
+<span id="L682"><a href="#L682"> 682</a>       have e1 : (⟨(1, c - 1 + 1), 0, (1, c - 1 + 2), 1⟩ : St) = ⟨(1, c), 0, (1, c + 1), 1⟩ := by</span>
+<span id="L683"><a href="#L683"> 683</a>         simp only [St.mk.injEq, Prod.mk.injEq, and_true, true_and]; omega</span>
+<span id="L684"><a href="#L684"> 684</a>       have e2 : (⟨(r, n - 4 - (c - 1)), 1, (r, n - 3 - (c - 1)), 0⟩ : St) =</span>
+<span id="L685"><a href="#L685"> 685</a>           ⟨(r, n - 3 - c), 1, (r, n - 2 - c), 0⟩ := by</span>
+<span id="L686"><a href="#L686"> 686</a>         simp only [St.mk.injEq, Prod.mk.injEq, and_true, true_and]; omega</span>
+<span id="L687"><a href="#L687"> 687</a>       rw [e1, e2] at h1</span>
+<span id="L688"><a href="#L688"> 688</a>       have e3 : (if (d + 2) % 2 = 0 then (⟨(1, n - 3), 0, (1, n - 2), 1⟩ : St)</span>
+<span id="L689"><a href="#L689"> 689</a>           else ⟨(r, 1), 1, (r, 2), 0⟩) =</span>
+<span id="L690"><a href="#L690"> 690</a>           if d % 2 = 0 then ⟨(1, n - 3), 0, (1, n - 2), 1⟩ else ⟨(r, 1), 1, (r, 2), 0⟩ := by</span>
+<span id="L691"><a href="#L691"> 691</a>         rw [show (d + 2) % 2 = d % 2 by omega]</span>
+<span id="L692"><a href="#L692"> 692</a>       rw [e3]</span>
+<span id="L693"><a href="#L693"> 693</a>       refine tour_mono (tour_trans h1 (tour_trans h2 h3)) (fun v hv =&gt; ?_)</span>
+<span id="L694"><a href="#L694"> 694</a>       obtain ⟨x, y⟩ := v</span>
+<span id="L695"><a href="#L695"> 695</a>       unfold CS at hv h3 ⊢</span>
+<span id="L696"><a href="#L696"> 696</a>       unfold Cv</span>
+<span id="L697"><a href="#L697"> 697</a>       simp only at hv ⊢</span>
+<span id="L698"><a href="#L698"> 698</a>       omega</span>
+<span id="L699"><a href="#L699"> 699</a> </span>
+<span id="L700"><a href="#L700"> 700</a> /-! ### The run north along the west wall, and the turn of a grid with four columns -/</span>
+<span id="L701"><a href="#L701"> 701</a> </span>
+<span id="L702"><a href="#L702"> 702</a> lemma st_wr {k : ℕ} (hk : k + 2 &lt; m) (hn : 3 ≤ n) :</span>
+<span id="L703"><a href="#L703"> 703</a>     nextS m n ⟨(k + 1, 0), 1, (k + 1, 1), 0⟩ = ⟨(k, 0), 1, (k, 1), 0⟩ :=</span>
+<span id="L704"><a href="#L704"> 704</a>   nextS_mk (padj 1 (nb1 (by omega) (by omega)) (nb0 (by omega) (by omega) (by omega)))</span>
+<span id="L705"><a href="#L705"> 705</a>     (qadj 3 (nb3 (by omega) (by omega) (by omega)) (nb0 (by omega) (by omega) (by omega)))</span>
+<span id="L706"><a href="#L706"> 706</a> </span>
+<span id="L707"><a href="#L707"> 707</a> lemma iter_wr {r : ℕ} (hr : r + 2 = m) (hn : 3 ≤ n) : ∀ j ≤ r,</span>
+<span id="L708"><a href="#L708"> 708</a>     (nextS m n)^[j] ⟨(r, 0), 1, (r, 1), 0⟩ = ⟨(r - j, 0), 1, (r - j, 1), 0⟩ := by</span>
+<span id="L709"><a href="#L709"> 709</a>   intro j</span>
+<span id="L710"><a href="#L710"> 710</a>   induction j with</span>
+<span id="L711"><a href="#L711"> 711</a>   | zero =&gt; intro _; rfl</span>
+<span id="L712"><a href="#L712"> 712</a>   | succ j ih =&gt;</span>
+<span id="L713"><a href="#L713"> 713</a>     intro hj</span>
+<span id="L714"><a href="#L714"> 714</a>     rw [Function.iterate_succ_apply&#x27;, ih (by omega)]</span>
+<span id="L715"><a href="#L715"> 715</a>     have e : (⟨(r - j, 0), 1, (r - j, 1), 0⟩ : St) = ⟨(r - (j + 1) + 1, 0), 1, (r - (j + 1) + 1, 1), 0⟩ := by</span>
+<span id="L716"><a href="#L716"> 716</a>       simp only [St.mk.injEq, Prod.mk.injEq, and_true, true_and]; omega</span>
+<span id="L717"><a href="#L717"> 717</a>     rw [e, st_wr (by omega) hn]</span>
+<span id="L718"><a href="#L718"> 718</a> </span>
+<span id="L719"><a href="#L719"> 719</a> lemma st_s4a (hm : 3 ≤ m) (hn : 4 ≤ n) :</span>
+<span id="L720"><a href="#L720"> 720</a>     nextS m n ⟨(0, 0), 1, (0, 1), 0⟩ = ⟨(0, 1), 0, (0, 2), 0⟩ :=</span>
+<span id="L721"><a href="#L721"> 721</a>   nextS_mk (padj 1 (nb1 (by omega) (by omega)) (nb1 (by omega) (by omega)))</span>
+<span id="L722"><a href="#L722"> 722</a>     (qadj 3 (nb3 (by omega) (by omega) (by omega)) (nb1 (by omega) (by omega)))</span>
+<span id="L723"><a href="#L723"> 723</a> </span>
+<span id="L724"><a href="#L724"> 724</a> lemma st_s4b (hm : 3 ≤ m) (hn : 4 ≤ n) :</span>
+<span id="L725"><a href="#L725"> 725</a>     nextS m n ⟨(0, 1), 0, (0, 2), 0⟩ = ⟨(1, 1), 0, (0, 2), 1⟩ :=</span>
+<span id="L726"><a href="#L726"> 726</a>   nextS_mk (padj 1 (nb1 (by omega) (by omega)) (nb2 (by omega) (by omega)))</span>
+<span id="L727"><a href="#L727"> 727</a>     (qadjs 3 (nb3 (by omega) (by omega) (by omega)))</span>
+<span id="L728"><a href="#L728"> 728</a> </span>
+<span id="L729"><a href="#L729"> 729</a> lemma st_s4c (hm : 3 ≤ m) (hn : 4 ≤ n) :</span>
+<span id="L730"><a href="#L730"> 730</a>     nextS m n ⟨(1, 1), 0, (0, 2), 1⟩ = ⟨(1, 1), 1, (0, 1), 1⟩ :=</span>
+<span id="L731"><a href="#L731"> 731</a>   nextS_mk pfars (qfar (nb3 (by omega) (by omega) (by omega)))</span>
+<span id="L732"><a href="#L732"> 732</a> </span>
+<span id="L733"><a href="#L733"> 733</a> lemma st_s4d (hm : 3 ≤ m) (hn : 4 ≤ n) :</span>
+<span id="L734"><a href="#L734"> 734</a>     nextS m n ⟨(1, 1), 1, (0, 1), 1⟩ = ⟨(0, 1), 1, (0, 2), 1⟩ :=</span>
+<span id="L735"><a href="#L735"> 735</a>   nextS_mk (padj 0 (nb0 (by omega) (by omega) (by omega)) (nb0 (by omega) (by omega) (by omega)))</span>
+<span id="L736"><a href="#L736"> 736</a>     (qadj 2 (nb2 (by omega) (by omega)) (nb1 (by omega) (by omega)))</span>
+<span id="L737"><a href="#L737"> 737</a> </span>
+<span id="L738"><a href="#L738"> 738</a> lemma st_s4e (hm : 3 ≤ m) (hn : 4 ≤ n) :</span>
+<span id="L739"><a href="#L739"> 739</a>     nextS m n ⟨(0, 1), 1, (0, 2), 1⟩ = ⟨(1, 1), 0, (1, 2), 1⟩ :=</span>
+<span id="L740"><a href="#L740"> 740</a>   nextS_mk (padj 1 (nb1 (by omega) (by omega)) (nb2 (by omega) (by omega)))</span>
+<span id="L741"><a href="#L741"> 741</a>     (qadj 3 (nb3 (by omega) (by omega) (by omega)) (nb2 (by omega) (by omega)))</span>
+<span id="L742"><a href="#L742"> 742</a> </span>
+<span id="L743"><a href="#L743"> 743</a> /-- **The turn of a grid with four columns** (or more): from `NR 0` (on column `0` and `1`) to</span>
+<span id="L744"><a href="#L744"> 744</a> `SR 1`: the pair runs north along the west wall, and turns at the top. -/</span>
+<span id="L745"><a href="#L745"> 745</a> lemma tour_S4 {r : ℕ} (hm : r + 2 = m) (hr : 1 ≤ r) (hn : 4 ≤ n) :</span>
+<span id="L746"><a href="#L746"> 746</a>     Tour m n ⟨(r, 0), 1, (r, 1), 0⟩ ⟨(1, 1), 0, (1, 2), 1⟩</span>
+<span id="L747"><a href="#L747"> 747</a>       (fun v =&gt; (v.2 ≤ 1 ∧ v.1 ≤ r) ∨ (v.1 ≤ 1 ∧ v.2 = 2)) := by</span>
+<span id="L748"><a href="#L748"> 748</a>   have h1 := tour_iter (m := m) (n := n) r ⟨(r, 0), 1, (r, 1), 0⟩</span>
+<span id="L749"><a href="#L749"> 749</a>   rw [iter_wr hm (by omega) r le_rfl, Nat.sub_self] at h1</span>
+<span id="L750"><a href="#L750"> 750</a>   have h2 := tour_step (st_s4a (m := m) (n := n) (by omega) hn)</span>
+<span id="L751"><a href="#L751"> 751</a>   have h3 := tour_step (st_s4b (m := m) (n := n) (by omega) hn)</span>
+<span id="L752"><a href="#L752"> 752</a>   have h4 := tour_step (st_s4c (m := m) (n := n) (by omega) hn)</span>
+<span id="L753"><a href="#L753"> 753</a>   have h5 := tour_step (st_s4d (m := m) (n := n) (by omega) hn)</span>
+<span id="L754"><a href="#L754"> 754</a>   have h6 := tour_step (st_s4e (m := m) (n := n) (by omega) hn)</span>
+<span id="L755"><a href="#L755"> 755</a>   refine tour_mono (tour_trans h1 (tour_trans h2 (tour_trans h3 (tour_trans h4 (tour_trans h5</span>
+<span id="L756"><a href="#L756"> 756</a>     h6))))) (fun v hv =&gt; ?_)</span>
+<span id="L757"><a href="#L757"> 757</a>   obtain ⟨x, y⟩ := v</span>
+<span id="L758"><a href="#L758"> 758</a>   rcases hv with ⟨hy, hx⟩ | ⟨hx, hy⟩</span>
+<span id="L759"><a href="#L759"> 759</a>   · simp only at hy hx</span>
+<span id="L760"><a href="#L760"> 760</a>     left</span>
+<span id="L761"><a href="#L761"> 761</a>     refine ⟨r - x, by omega, ?_⟩</span>
+<span id="L762"><a href="#L762"> 762</a>     rw [iter_wr hm (by omega) (r - x) (by omega)]</span>
+<span id="L763"><a href="#L763"> 763</a>     unfold Occ</span>
+<span id="L764"><a href="#L764"> 764</a>     rcases (show y = 0 ∨ y = 1 by omega) with rfl | rfl</span>
+<span id="L765"><a href="#L765"> 765</a>     · left; simp only [Prod.mk.injEq, and_true]; omega</span>
+<span id="L766"><a href="#L766"> 766</a>     · right; simp only [Prod.mk.injEq, and_true]; omega</span>
+<span id="L767"><a href="#L767"> 767</a>   · simp only at hx hy</span>
+<span id="L768"><a href="#L768"> 768</a>     subst hy</span>
+<span id="L769"><a href="#L769"> 769</a>     rcases (show x = 0 ∨ x = 1 by omega) with rfl | rfl</span>
+<span id="L770"><a href="#L770"> 770</a>     · right; left; right; unfold Occ; simp</span>
+<span id="L771"><a href="#L771"> 771</a>     · right; right; right; right; right; right; unfold Occ; simp</span>
+<span id="L772"><a href="#L772"> 772</a> </span>
+<span id="L773"><a href="#L773"> 773</a> /-- What a sweep&#x27;s phase occupies. -/</span>
+<span id="L774"><a href="#L774"> 774</a> def PhC (m n : ℕ) (v : ℕ × ℕ) : Prop :=</span>
+<span id="L775"><a href="#L775"> 775</a>   (n = 4 ∧ ((v.2 ≤ 1 ∧ v.1 + 2 ≤ m) ∨ (v.1 ≤ 1 ∧ v.2 = 2))) ∨</span>
+<span id="L776"><a href="#L776"> 776</a>     (6 ≤ n ∧ v.1 &lt; m ∧ v.2 &lt; n ∧ Cv m n 2 (m - 1 - v.1, n - 1 - v.2)) ∨</span>
+<span id="L777"><a href="#L777"> 777</a>     (6 ≤ n ∧ CS m n 3 (n - 6) v)</span>
+<span id="L778"><a href="#L778"> 778</a> </span>
+<span id="L779"><a href="#L779"> 779</a> /-- **The phase of a sweep of the columns**: from `NR (n - 4)` to `SR (n - 3)` (`n` even) or to</span>
+<span id="L780"><a href="#L780"> 780</a> its image by the half turn (`n` odd), for `n ≥ 4`. -/</span>
+<span id="L781"><a href="#L781"> 781</a> lemma tour_phase {r : ℕ} (hm : r + 2 = m) (hr : 1 ≤ r) (hn : 4 ≤ n) :</span>
+<span id="L782"><a href="#L782"> 782</a>     Tour m n ⟨(r, n - 4), 1, (r, n - 3), 0⟩</span>
+<span id="L783"><a href="#L783"> 783</a>       (if n % 2 = 0 then ⟨(1, n - 3), 0, (1, n - 2), 1⟩</span>
+<span id="L784"><a href="#L784"> 784</a>         else psiS m n ⟨(1, n - 3), 0, (1, n - 2), 1⟩) (PhC m n) := by</span>
+<span id="L785"><a href="#L785"> 785</a>   rcases (show n = 4 ∨ n = 5 ∨ 6 ≤ n by omega) with rfl | rfl | h6</span>
+<span id="L786"><a href="#L786"> 786</a>   · refine tour_mono (tour_S4 hm hr le_rfl) (fun v hv =&gt; ?_)</span>
+<span id="L787"><a href="#L787"> 787</a>     unfold PhC at hv</span>
+<span id="L788"><a href="#L788"> 788</a>     rcases hv with ⟨-, hv⟩ | ⟨h, -⟩ | ⟨h, -⟩</span>
+<span id="L789"><a href="#L789"> 789</a>     · omega</span>
+<span id="L790"><a href="#L790"> 790</a>     · omega</span>
+<span id="L791"><a href="#L791"> 791</a>     · omega</span>
+<span id="L792"><a href="#L792"> 792</a>   · rw [if_neg (by norm_num), psiS_eq m 5 _ (by refine ⟨?_, ?_, ?_, ?_⟩ &lt;;&gt; simp &lt;;&gt; omega)]</span>
+<span id="L793"><a href="#L793"> 793</a>     refine ⟨0, Or.inr ?_, fun v hv =&gt; ?_⟩</span>
+<span id="L794"><a href="#L794"> 794</a>     · simp only [Function.iterate_zero, id_eq, swap, St.mk.injEq, Prod.mk.injEq, and_true,</span>
+<span id="L795"><a href="#L795"> 795</a>         true_and]; omega</span>
+<span id="L796"><a href="#L796"> 796</a>     · unfold PhC at hv; omega</span>
+<span id="L797"><a href="#L797"> 797</a>   · have h1 := tour_N (m := m) (n := n) (r := r) (c := 1) hm hr (by omega)</span>
+<span id="L798"><a href="#L798"> 798</a>     have h2 := chainS (m := m) (n := n) hm hr (n - 6) 3 (by omega) (by omega)</span>
+<span id="L799"><a href="#L799"> 799</a>     have e1 : (⟨(r, n - 3 - 1), 1, (r, n - 2 - 1), 0⟩ : St) = ⟨(r, n - 4), 1, (r, n - 3), 0⟩ := by</span>
+<span id="L800"><a href="#L800"> 800</a>       simp only [St.mk.injEq, Prod.mk.injEq, and_true, true_and]; omega</span>
+<span id="L801"><a href="#L801"> 801</a>     rw [e1] at h1</span>
+<span id="L802"><a href="#L802"> 802</a>     have h3 : Tour m n (if (n - 6) % 2 = 0 then (⟨(1, n - 3), 0, (1, n - 2), 1⟩ : St)</span>
+<span id="L803"><a href="#L803"> 803</a>         else ⟨(r, 1), 1, (r, 2), 0⟩)</span>
+<span id="L804"><a href="#L804"> 804</a>         (if n % 2 = 0 then ⟨(1, n - 3), 0, (1, n - 2), 1⟩</span>
+<span id="L805"><a href="#L805"> 805</a>           else psiS m n ⟨(1, n - 3), 0, (1, n - 2), 1⟩) (fun _ =&gt; False) := by</span>
+<span id="L806"><a href="#L806"> 806</a>       by_cases hp : n % 2 = 0</span>
+<span id="L807"><a href="#L807"> 807</a>       · rw [if_pos (show (n - 6) % 2 = 0 by omega), if_pos hp]; exact tour_of_eq rfl</span>
+<span id="L808"><a href="#L808"> 808</a>       · rw [if_neg (show ¬ (n - 6) % 2 = 0 by omega), if_neg hp,</span>
+<span id="L809"><a href="#L809"> 809</a>           psiS_eq m n _ (by unfold OnG; simp; omega)]</span>
+<span id="L810"><a href="#L810"> 810</a>         refine ⟨0, Or.inr ?_, fun v hv =&gt; hv.elim⟩</span>
+<span id="L811"><a href="#L811"> 811</a>         simp only [Function.iterate_zero, id_eq, swap, St.mk.injEq, Prod.mk.injEq, and_true,</span>
+<span id="L812"><a href="#L812"> 812</a>           true_and]; omega</span>
+<span id="L813"><a href="#L813"> 813</a>     refine tour_mono (tour_trans h1 (tour_trans h2 h3)) (fun v hv =&gt; ?_)</span>
+<span id="L814"><a href="#L814"> 814</a>     unfold PhC at hv</span>
+<span id="L815"><a href="#L815"> 815</a>     rcases hv with ⟨h, -⟩ | hv | ⟨-, hv⟩</span>
+<span id="L816"><a href="#L816"> 816</a>     · omega</span>
+<span id="L817"><a href="#L817"> 817</a>     · exact Or.inl ⟨hv.2.1, hv.2.2.1, hv.2.2.2⟩</span>
+<span id="L818"><a href="#L818"> 818</a>     · exact Or.inr (Or.inl hv)</span>
+<span id="L819"><a href="#L819"> 819</a> </span>
+<span id="L820"><a href="#L820"> 820</a> end steps</span>
+<span id="L821"><a href="#L821"> 821</a> </span>
+<span id="L822"><a href="#L822"> 822</a> </span>
+<span id="L823"><a href="#L823"> 823</a> </span>
+<span id="L824"><a href="#L824"> 824</a> </span>
+<span id="L825"><a href="#L825"> 825</a> </span>
+<span id="L826"><a href="#L826"> 826</a> end MobilityMatters.Theorems.GridPerpetualTwoColourTable</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

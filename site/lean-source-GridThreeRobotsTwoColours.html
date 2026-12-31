@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: GridThreeRobotsTwoColours.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-GridThreeRobotsTwoColours.html">Formalization</a> · <code>MobilityMatters/Theorems/GridThreeRobotsTwoColours.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import Mathlib.Data.Fin.Basic</span>
+<span id="L4"><a href="#L4">   4</a> public import Mathlib.Data.Finset.Basic</span>
+<span id="L5"><a href="#L5">   5</a> public import Mathlib.Data.Finset.Max</span>
+<span id="L6"><a href="#L6">   6</a> public import Mathlib.Data.Fintype.Card</span>
+<span id="L7"><a href="#L7">   7</a> public import Mathlib.Data.Fintype.Pi</span>
+<span id="L8"><a href="#L8">   8</a> public import Mathlib.Data.Fintype.Prod</span>
+<span id="L9"><a href="#L9">   9</a> public import Mathlib.Tactic.FinCases</span>
+<span id="L10"><a href="#L10">  10</a> public import Mathlib.Tactic.NormNum</span>
+<span id="L11"><a href="#L11">  11</a> </span>
+<span id="L12"><a href="#L12">  12</a> @[expose] public section</span>
+<span id="L13"><a href="#L13">  13</a> </span>
+<span id="L14"><a href="#L14">  14</a> set_option linter.unusedVariables false</span>
+<span id="L15"><a href="#L15">  15</a> </span>
+<span id="L16"><a href="#L16">  16</a> /-!</span>
+<span id="L17"><a href="#L17">  17</a> # Three robots with two colours explore a grid terminally (FSYNC, `φ = 1`, no chirality)</span>
+<span id="L18"><a href="#L18">  18</a> </span>
+<span id="L19"><a href="#L19">  19</a> Linkage (audit task 328): class (b), the base model and algorithm of the three-robot grid</span>
+<span id="L20"><a href="#L20">  20</a> files, in its own model (`Cell`, `step`, `stepAdv`; not the generated `model_grid_fsync_stop`).</span>
+<span id="L21"><a href="#L21">  21</a> Users: `GridThreeRobotsTwoColoursAll.lean` (the phase argument), `GridThreeRobotsStrips.lean`</span>
+<span id="L22"><a href="#L22">  22</a> (→ `GridThreeRobotsThreeColours.lean`, `GridThreeRobotsTwoColoursEvery.lean`, whose bridges to the</span>
+<span id="L23"><a href="#L23">  23</a> generated model are `Assemble/LuminousGrid.lean` and `Assemble/LuminousGridVariants.lean`; rows `obligation_Nagahama2022Grid_grid_fsync_stop_0` (record `exploration-luminous/grid-fsync-stop/result/Nagahama2022Grid#5c0ffddcf6147ffcc32501d250b67a986a8ee772903ce1df3c82e6dca6c5982f`), `_stop_1` (record `exploration-luminous/grid-fsync-stop/result/Nagahama2022Grid#d8f9298caa494c87e1273a20399530fccca1b79b68e0e38f0b3b2cb180e526ce`), `_stop_chirality_1` (record `exploration-luminous/grid-fsync-stop-chirality/result/Nagahama2022Grid#93131907bb943607691e2982d70b212eba44153a008c5407e30fe100c55ff560`) and `_stop_phi2_0` (record `exploration-luminous/grid-fsync-stop-phi2/result/Nagahama2022Grid#b13ceb98e34b0971eba4005db70a7fbcf5da0c02c97835092e0d3c159b088ac8`)),</span>
+<span id="L24"><a href="#L24">  24</a> `GridThreeRobotsTwoColoursRange.lean`, `GridTwoRobots.lean`, and the library-model discharge</span>
+<span id="L25"><a href="#L25">  25</a> `Survey/ExplorationLuminous/Proofs/GridLibrary.lean` (`gridLibraryModel`; superseded by</span>
+<span id="L26"><a href="#L26">  26</a> `Survey/ExplorationLuminous/GeneratedGrid.lean` over the generated model).  The general claim</span>
+<span id="L27"><a href="#L27">  27</a> `ThreeRobotsTwoColoursExplore`, stated here, is proved for all `m ≥ 4`, `n ≥ 3` by</span>
+<span id="L28"><a href="#L28">  28</a> `GridThreeRobotsTwoColoursAll.explores_and_terminates_all`.  Reachable (root import).</span>
+<span id="L29"><a href="#L29">  29</a> </span>
+<span id="L30"><a href="#L30">  30</a> This file formalises **result (B)** of the report `proof/grid-two-robots.md`</span>
+<span id="L31"><a href="#L31">  31</a> (*Terminating grid exploration, FSYNC, phi = 1, no chirality: two robots are impossible;</span>
+<span id="L32"><a href="#L32">  32</a> three robots with two colours suffice*), Section 4.2.</span>
+<span id="L33"><a href="#L33">  33</a> </span>
+<span id="L34"><a href="#L34">  34</a> The report&#x27;s result:</span>
+<span id="L35"><a href="#L35">  35</a> </span>
+<span id="L36"><a href="#L36">  36</a> &gt; **(B) Three robots with two colours suffice.** The algorithm has 2 colours and 23 enabled</span>
+<span id="L37"><a href="#L37">  37</a> &gt; views (Section 4.2, where they are listed; code `search/grid2/alg32.py`).  It uses towers and</span>
+<span id="L38"><a href="#L38">  38</a> &gt; starts from a fixed configuration at a corner.  It is deterministic: no move is ever decided</span>
+<span id="L39"><a href="#L39">  39</a> &gt; by the scheduler.  Every `m x n` grid with `4 &lt;= m &lt;= 30` and `3 &lt;= n &lt;= 30` is explored and</span>
+<span id="L40"><a href="#L40">  40</a> &gt; the robots terminate (756 grids, machine check).  [...]  A phase-by-phase argument extends</span>
+<span id="L41"><a href="#L41">  41</a> &gt; this to all such grids.</span>
+<span id="L42"><a href="#L42">  42</a> </span>
+<span id="L43"><a href="#L43">  43</a> ## The model</span>
+<span id="L44"><a href="#L44">  44</a> </span>
+<span id="L45"><a href="#L45">  45</a> The model of Nagahama, Ooshita and Inoue (IJNC 12(1), 2022, Sections 2.1-2.3), as in Section 1</span>
+<span id="L46"><a href="#L46">  46</a> of the report.</span>
+<span id="L47"><a href="#L47">  47</a> </span>
+<span id="L48"><a href="#L48">  48</a> * The grid has `m` rows and `n` columns; a node is a pair `(row, column)` with `row &lt; m` and</span>
+<span id="L49"><a href="#L49">  49</a>   `column &lt; n`.  Rows are numbered from north and columns from west, for exposition only.</span>
+<span id="L50"><a href="#L50">  50</a> * Three robots (`Fin 3`) carry a light with **two colours**, `W` (white) and `K` (black), and</span>
+<span id="L51"><a href="#L51">  51</a>   no other memory.  Several robots may share a node (a **tower**), and the model allows</span>
+<span id="L52"><a href="#L52">  52</a>   swaps along an edge.</span>
+<span id="L53"><a href="#L53">  53</a> * Rounds are **FSYNC**: in every round every robot looks, computes and moves.</span>
+<span id="L54"><a href="#L54">  54</a> * The **view** (`φ = 1`) of a robot is its own colour, the multiset of colours on its own node,</span>
+<span id="L55"><a href="#L55">  55</a>   and the multisets of colours on its four neighbours.  A neighbour that does not exist is</span>
+<span id="L56"><a href="#L56">  56</a>   shown as a **wall**.  A node holds at most three robots, so a node has one of the eleven</span>
+<span id="L57"><a href="#L57">  57</a>   contents `Cell`.</span>
+<span id="L58"><a href="#L58">  58</a> * **No chirality.**  The robot cannot tell which of the eight symmetries of the square is the</span>
+<span id="L59"><a href="#L59">  59</a>   true one.  A **frame** is such a symmetry; the scheduler picks, for every robot and every</span>
+<span id="L60"><a href="#L60">  60</a>   round, the frame that realises the robot&#x27;s view.  The rule table is written on the</span>
+<span id="L61"><a href="#L61">  61</a>   **canonical** view, the least of the eight permuted copies of the neighbourhood (as in</span>
+<span id="L62"><a href="#L62">  62</a>   `search/grid2/model.py`), and the direction the rule chooses is a direction of the canonical</span>
+<span id="L63"><a href="#L63">  63</a>   frame.  The world direction of that move is the one the scheduler&#x27;s frame assigns to it.</span>
+<span id="L64"><a href="#L64">  64</a> * **Terminating exploration.**  Every node is visited, and eventually no robot moves nor</span>
+<span id="L65"><a href="#L65">  65</a>   changes colour.</span>
+<span id="L66"><a href="#L66">  66</a> </span>
+<span id="L67"><a href="#L67">  67</a> ## The algorithm</span>
+<span id="L68"><a href="#L68">  68</a> </span>
+<span id="L69"><a href="#L69">  69</a> The rule table is transcribed from `search/grid2/alg32.py` (lines 13-21 hold the seven extra</span>
+<span id="L70"><a href="#L70">  70</a> views of the column-0 hand-over, lines 22-26 the dispatch) and from `search/grid2/main2.py`</span>
+<span id="L71"><a href="#L71">  71</a> (lines 16-62 hold the rules of the main phase).  `viewTable` lists, for the 37 canonical views</span>
+<span id="L72"><a href="#L72">  72</a> that occur in the executions (23 of them *enabled*, the other 14 no-ops), the action the</span>
+<span id="L73"><a href="#L73">  73</a> algorithm takes; `viewTable_correct` checks the transcription against it.  The machine check</span>
+<span id="L74"><a href="#L74">  74</a> also verifies that the execution uses no other view than these 37, so the execution of this</span>
+<span id="L75"><a href="#L75">  75</a> file is an execution of the code `search/grid2/alg32.py`.</span>
+<span id="L76"><a href="#L76">  76</a> </span>
+<span id="L77"><a href="#L77">  77</a> Every rule of the main phase comes with the reason why it is **determined by the view** (a</span>
+<span id="L78"><a href="#L78">  78</a> `DirChoice`): the direction is always either the unique neighbour of some content, the</span>
+<span id="L79"><a href="#L79">  79</a> opposite of such a neighbour, or the opposite of the unique wall whose opposite neighbour is</span>
+<span id="L80"><a href="#L80">  80</a> an empty node.  This is what makes the move of the robot independent of the frame.</span>
+<span id="L81"><a href="#L81">  81</a> </span>
+<span id="L82"><a href="#L82">  82</a> ## What is proved here</span>
+<span id="L83"><a href="#L83">  83</a> </span>
+<span id="L84"><a href="#L84">  84</a> * `choice_valid`: every choice of the rule table is determined by the view.</span>
+<span id="L85"><a href="#L85">  85</a> * `frames_agree`: **no move is ever decided by the scheduler**.  Every frame that realises</span>
+<span id="L86"><a href="#L86">  86</a>   the canonical view gives the same world direction.</span>
+<span id="L87"><a href="#L87">  87</a> * `stepAdv_eq_step`, `runAdv_eq_run`: the round of the game, and hence the whole execution,</span>
+<span id="L88"><a href="#L88">  88</a>   does not depend on the scheduler&#x27;s frames.</span>
+<span id="L89"><a href="#L89">  89</a> * `grid_ok`, `explores_and_terminates`, `explores_and_terminates_for_every_scheduler`: from</span>
+<span id="L90"><a href="#L90">  90</a>   the fixed start, on every grid with `4 ≤ m ≤ 7` and `3 ≤ n ≤ 7`, the algorithm explores</span>
+<span id="L91"><a href="#L91">  91</a>   every node and the robots stop forever, *for every choice of the scheduler*.  The kernel</span>
+<span id="L92"><a href="#L92">  92</a>   checks this.</span>
+<span id="L93"><a href="#L93">  93</a> * `explores_terminates_and_ends_at_corner`: on those grids the robots also end in the final</span>
+<span id="L94"><a href="#L94">  94</a>   tower at the north-east corner, the end of the last phase of the report.</span>
+<span id="L95"><a href="#L95">  95</a> * `checkGrid_two_columns_false`: the machine check is not vacuous — it fails on the</span>
+<span id="L96"><a href="#L96">  96</a>   two-column grids, where the algorithm does not explore the grid.</span>
+<span id="L97"><a href="#L97">  97</a> * `canonicalScheduler_admissible`, `explores_and_terminates_canonical_scheduler`: the</span>
+<span id="L98"><a href="#L98">  98</a>   &quot;every scheduler&quot; statement is not vacuous either — the canonical scheduler of the</span>
+<span id="L99"><a href="#L99">  99</a>   simulation is one admissible choice of frames.</span>
+<span id="L100"><a href="#L100"> 100</a> * `ThreeRobotsTwoColoursExplore`: the general claim (all `m ≥ 4`, `n ≥ 3`), stated but not</span>
+<span id="L101"><a href="#L101"> 101</a>   proved here; the report&#x27;s phase argument (Section 4.2) is the proof, formalised in</span>
+<span id="L102"><a href="#L102"> 102</a>   `GridThreeRobotsTwoColoursAll.lean` (`explores_and_terminates_all`).</span>
+<span id="L103"><a href="#L103"> 103</a> </span>
+<span id="L104"><a href="#L104"> 104</a> ## Correspondence</span>
+<span id="L105"><a href="#L105"> 105</a> </span>
+<span id="L106"><a href="#L106"> 106</a> | the report `proof/grid-two-robots.md` | Lean | status |</span>
+<span id="L107"><a href="#L107"> 107</a> |---|---|---|</span>
+<span id="L108"><a href="#L108"> 108</a> | §1, the model of Nagahama, Ooshita and Inoue (IJNC 2022, §2.1-2.3) | `Colour`, `Cell`, `View`, `Config`, `step` | proved |</span>
+<span id="L109"><a href="#L109"> 109</a> | §1, the view at `φ = 1`, walls shown as &quot;bottom&quot; | `viewOf`, `neighbourhood`, `Cell.wall` | proved |</span>
+<span id="L110"><a href="#L110"> 110</a> | §1, no chirality: the scheduler picks the frame among the eight symmetries | `syms`, `canon`, `canonFrame`, `stepAdv` | proved |</span>
+<span id="L111"><a href="#L111"> 111</a> | §1, towers allowed | `contentAt`, `Cell.wk`, `Cell.w2k` | proved |</span>
+<span id="L112"><a href="#L112"> 112</a> | §1, terminating exploration: every node visited, all robots stop for ever | `ThreeRobotsTwoColoursExplore` | proved here for `4 ≤ m ≤ 7`, `3 ≤ n ≤ 7`; for all grids in `GridThreeRobotsTwoColoursAll.lean` |</span>
+<span id="L113"><a href="#L113"> 113</a> | §4.2, the rule table (code `search/grid2/alg32.py`) | `mainChoice`, `extraTable`, `choice`, `action` | proved |</span>
+<span id="L114"><a href="#L114"> 114</a> | §4.2, the 23 enabled views of the 37 views that occur | `viewTable`, `viewTable_correct`, `viewTable_enabled` | proved |</span>
+<span id="L115"><a href="#L115"> 115</a> | §4.2, &quot;no move is ever decided by the scheduler&quot; | `choice_valid`, `frames_agree`, `stepAdv_eq_step`, `runAdv_eq_run` | proved |</span>
+<span id="L116"><a href="#L116"> 116</a> | §4.2, the start: `K` at `(0,0)`, `W` at `(2,0)`, `K` at `(3,0)` | `start` | proved |</span>
+<span id="L117"><a href="#L117"> 117</a> | §4.2, the machine check of the grids | `checkAll_eq`, `grid_ok` | proved for `4 ≤ m ≤ 7`, `3 ≤ n ≤ 7` (the report checks up to `30 × 30`) |</span>
+<span id="L118"><a href="#L118"> 118</a> | §4.2, the last phase leaves the three robots in the final tower at the north-east corner | `finalConfig`, `explores_terminates_and_ends_at_corner` | proved for `4 ≤ m ≤ 7`, `3 ≤ n ≤ 7` |</span>
+<span id="L119"><a href="#L119"> 119</a> | §4.2, the **phase argument**: the marker on the north wall, the pair shuttling down and up the column, the tower shifting east, the column-0 hand-over | `ThreeRobotsTwoColoursExplore` (stated) | not here: proved in `GridThreeRobotsTwoColoursAll.lean` |</span>
+<span id="L120"><a href="#L120"> 120</a> -/</span>
+<span id="L121"><a href="#L121"> 121</a> </span>
+<span id="L122"><a href="#L122"> 122</a> namespace MobilityMatters.Theorems.GridThreeRobotsTwoColours</span>
+<span id="L123"><a href="#L123"> 123</a> </span>
+<span id="L124"><a href="#L124"> 124</a> /-! ## The model -/</span>
+<span id="L125"><a href="#L125"> 125</a> </span>
+<span id="L126"><a href="#L126"> 126</a> /-- The two colours of the algorithm: white (`W`) and black (`K`). -/</span>
+<span id="L127"><a href="#L127"> 127</a> inductive Colour where</span>
+<span id="L128"><a href="#L128"> 128</a>   | W</span>
+<span id="L129"><a href="#L129"> 129</a>   | K</span>
+<span id="L130"><a href="#L130"> 130</a>   deriving DecidableEq, Repr</span>
+<span id="L131"><a href="#L131"> 131</a> </span>
+<span id="L132"><a href="#L132"> 132</a> instance : Fintype Colour where</span>
+<span id="L133"><a href="#L133"> 133</a>   elems := {Colour.W, Colour.K}</span>
+<span id="L134"><a href="#L134"> 134</a>   complete := by intro c; cases c &lt;;&gt; simp</span>
+<span id="L135"><a href="#L135"> 135</a> </span>
+<span id="L136"><a href="#L136"> 136</a> /-- The content of a node, as a robot sees it: a **wall** (a node that does not exist), an</span>
+<span id="L137"><a href="#L137"> 137</a> empty node, or a node holding white and black robots.  There are only three robots, so the</span>
+<span id="L138"><a href="#L138"> 138</a> eleven constructors below are all the possibilities. -/</span>
+<span id="L139"><a href="#L139"> 139</a> inductive Cell where</span>
+<span id="L140"><a href="#L140"> 140</a>   /-- A wall: the neighbour does not exist. -/</span>
+<span id="L141"><a href="#L141"> 141</a>   | wall</span>
+<span id="L142"><a href="#L142"> 142</a>   /-- An empty node. -/</span>
+<span id="L143"><a href="#L143"> 143</a>   | empty</span>
+<span id="L144"><a href="#L144"> 144</a>   /-- One white robot. -/</span>
+<span id="L145"><a href="#L145"> 145</a>   | w1</span>
+<span id="L146"><a href="#L146"> 146</a>   /-- One black robot. -/</span>
+<span id="L147"><a href="#L147"> 147</a>   | k1</span>
+<span id="L148"><a href="#L148"> 148</a>   /-- Two white robots. -/</span>
+<span id="L149"><a href="#L149"> 149</a>   | w2</span>
+<span id="L150"><a href="#L150"> 150</a>   /-- Two black robots. -/</span>
+<span id="L151"><a href="#L151"> 151</a>   | k2</span>
+<span id="L152"><a href="#L152"> 152</a>   /-- One white and one black robot: a tower `{W, K}`. -/</span>
+<span id="L153"><a href="#L153"> 153</a>   | wk</span>
+<span id="L154"><a href="#L154"> 154</a>   /-- Three white robots. -/</span>
+<span id="L155"><a href="#L155"> 155</a>   | w3</span>
+<span id="L156"><a href="#L156"> 156</a>   /-- Three black robots. -/</span>
+<span id="L157"><a href="#L157"> 157</a>   | k3</span>
+<span id="L158"><a href="#L158"> 158</a>   /-- Two white and one black robot. -/</span>
+<span id="L159"><a href="#L159"> 159</a>   | w2k</span>
+<span id="L160"><a href="#L160"> 160</a>   /-- One white and two black robots. -/</span>
+<span id="L161"><a href="#L161"> 161</a>   | wk2</span>
+<span id="L162"><a href="#L162"> 162</a>   deriving DecidableEq, Repr</span>
+<span id="L163"><a href="#L163"> 163</a> </span>
+<span id="L164"><a href="#L164"> 164</a> instance : Fintype Cell where</span>
+<span id="L165"><a href="#L165"> 165</a>   elems := {Cell.wall, Cell.empty, Cell.w1, Cell.k1, Cell.w2, Cell.k2, Cell.wk,</span>
+<span id="L166"><a href="#L166"> 166</a>     Cell.w3, Cell.k3, Cell.w2k, Cell.wk2}</span>
+<span id="L167"><a href="#L167"> 167</a>   complete := by intro c; cases c &lt;;&gt; simp</span>
+<span id="L168"><a href="#L168"> 168</a> </span>
+<span id="L169"><a href="#L169"> 169</a> /-- The number of robots on a node with this content. -/</span>
+<span id="L170"><a href="#L170"> 170</a> def Cell.count : Cell → Nat</span>
+<span id="L171"><a href="#L171"> 171</a>   | .wall =&gt; 0</span>
+<span id="L172"><a href="#L172"> 172</a>   | .empty =&gt; 0</span>
+<span id="L173"><a href="#L173"> 173</a>   | .w1 =&gt; 1</span>
+<span id="L174"><a href="#L174"> 174</a>   | .k1 =&gt; 1</span>
+<span id="L175"><a href="#L175"> 175</a>   | .w2 =&gt; 2</span>
+<span id="L176"><a href="#L176"> 176</a>   | .k2 =&gt; 2</span>
+<span id="L177"><a href="#L177"> 177</a>   | .wk =&gt; 2</span>
+<span id="L178"><a href="#L178"> 178</a>   | .w3 =&gt; 3</span>
+<span id="L179"><a href="#L179"> 179</a>   | .k3 =&gt; 3</span>
+<span id="L180"><a href="#L180"> 180</a>   | .w2k =&gt; 3</span>
+<span id="L181"><a href="#L181"> 181</a>   | .wk2 =&gt; 3</span>
+<span id="L182"><a href="#L182"> 182</a> </span>
+<span id="L183"><a href="#L183"> 183</a> /-- The content of a node holding `w` white and `k` black robots, where `w + k ≤ 3`. -/</span>
+<span id="L184"><a href="#L184"> 184</a> def Cell.ofCounts : (w k : Nat) → w + k ≤ 3 → Cell := fun w k _ =&gt;</span>
+<span id="L185"><a href="#L185"> 185</a>   if w = 0 then</span>
+<span id="L186"><a href="#L186"> 186</a>     if k = 0 then .empty else if k = 1 then .k1 else if k = 2 then .k2 else .k3</span>
+<span id="L187"><a href="#L187"> 187</a>   else if w = 1 then</span>
+<span id="L188"><a href="#L188"> 188</a>     if k = 0 then .w1 else if k = 1 then .wk else .wk2</span>
+<span id="L189"><a href="#L189"> 189</a>   else if w = 2 then</span>
+<span id="L190"><a href="#L190"> 190</a>     if k = 0 then .w2 else .w2k</span>
+<span id="L191"><a href="#L191"> 191</a>   else .w3</span>
+<span id="L192"><a href="#L192"> 192</a> </span>
+<span id="L193"><a href="#L193"> 193</a> /-- The four directions of the square: north, east, south and west. -/</span>
+<span id="L194"><a href="#L194"> 194</a> abbrev Dir := Fin 4</span>
+<span id="L195"><a href="#L195"> 195</a> </span>
+<span id="L196"><a href="#L196"> 196</a> /-- The direction opposite to `d`. -/</span>
+<span id="L197"><a href="#L197"> 197</a> def opp (d : Dir) : Dir := ⟨(d.val + 2) % 4, by omega⟩</span>
+<span id="L198"><a href="#L198"> 198</a> </span>
+<span id="L199"><a href="#L199"> 199</a> /-- The rotation of the square by `k` steps. -/</span>
+<span id="L200"><a href="#L200"> 200</a> def rot (k d : Dir) : Dir := ⟨(d.val + k.val) % 4, by omega⟩</span>
+<span id="L201"><a href="#L201"> 201</a> </span>
+<span id="L202"><a href="#L202"> 202</a> /-- The reflection of the square that maps north to `k`. -/</span>
+<span id="L203"><a href="#L203"> 203</a> def refl (k d : Dir) : Dir := ⟨(k.val + 4 - d.val) % 4, by omega⟩</span>
+<span id="L204"><a href="#L204"> 204</a> </span>
+<span id="L205"><a href="#L205"> 205</a> /-- The eight symmetries of the square, as permutations of the four directions: the four</span>
+<span id="L206"><a href="#L206"> 206</a> rotations and the four reflections.  This is the list `SYMS` of `search/grid2/model.py`. -/</span>
+<span id="L207"><a href="#L207"> 207</a> def syms : List (Dir → Dir) :=</span>
+<span id="L208"><a href="#L208"> 208</a>   [rot 0, rot 1, rot 2, rot 3, refl 0, refl 1, refl 2, refl 3]</span>
+<span id="L209"><a href="#L209"> 209</a> </span>
+<span id="L210"><a href="#L210"> 210</a> /-- A **view**: what a robot sees in a round.  Its own colour, the content of its own node,</span>
+<span id="L211"><a href="#L211"> 211</a> and the contents of its four neighbours, listed in the **canonical** frame: north, east,</span>
+<span id="L212"><a href="#L212"> 212</a> south, west. -/</span>
+<span id="L213"><a href="#L213"> 213</a> structure View where</span>
+<span id="L214"><a href="#L214"> 214</a>   /-- The colour of the robot. -/</span>
+<span id="L215"><a href="#L215"> 215</a>   own : Colour</span>
+<span id="L216"><a href="#L216"> 216</a>   /-- The content of the node the robot is on. -/</span>
+<span id="L217"><a href="#L217"> 217</a>   self : Cell</span>
+<span id="L218"><a href="#L218"> 218</a>   /-- The contents of the four neighbours, in the canonical frame. -/</span>
+<span id="L219"><a href="#L219"> 219</a>   nb : Dir → Cell</span>
+<span id="L220"><a href="#L220"> 220</a> </span>
+<span id="L221"><a href="#L221"> 221</a> /-- The neighbourhood with north, east, south and west as given. -/</span>
+<span id="L222"><a href="#L222"> 222</a> def nb4 (a b c d : Cell) : Dir → Cell :=</span>
+<span id="L223"><a href="#L223"> 223</a>   Fin.cases a (fun i =&gt; Fin.cases b (fun j =&gt; Fin.cases c (fun _ =&gt; d) j) i)</span>
+<span id="L224"><a href="#L224"> 224</a> </span>
+<span id="L225"><a href="#L225"> 225</a> /-- The equivalence between a view and the triple of its fields, for the `Fintype` instance. -/</span>
+<span id="L226"><a href="#L226"> 226</a> def View.equiv : View ≃ (Colour × (Cell × (Dir → Cell))) where</span>
+<span id="L227"><a href="#L227"> 227</a>   toFun v := (v.own, v.self, v.nb)</span>
+<span id="L228"><a href="#L228"> 228</a>   invFun p := ⟨p.1, p.2.1, p.2.2⟩</span>
+<span id="L229"><a href="#L229"> 229</a>   left_inv := by intro v; rfl</span>
+<span id="L230"><a href="#L230"> 230</a>   right_inv := by intro p; rfl</span>
+<span id="L231"><a href="#L231"> 231</a> </span>
+<span id="L232"><a href="#L232"> 232</a> instance : Fintype View :=</span>
+<span id="L233"><a href="#L233"> 233</a>   Fintype.ofEquiv (Colour × (Cell × (Dir → Cell))) View.equiv.symm</span>
+<span id="L234"><a href="#L234"> 234</a> </span>
+<span id="L235"><a href="#L235"> 235</a> instance : DecidableEq View := fun a b =&gt;</span>
+<span id="L236"><a href="#L236"> 236</a>   decidable_of_iff (View.equiv a = View.equiv b)</span>
+<span id="L237"><a href="#L237"> 237</a>     (⟨fun h =&gt; View.equiv.injective h, fun h =&gt; congrArg View.equiv h⟩)</span>
+<span id="L238"><a href="#L238"> 238</a> </span>
+<span id="L239"><a href="#L239"> 239</a> /-! ### The eight symmetries -/</span>
+<span id="L240"><a href="#L240"> 240</a> </span>
+<span id="L241"><a href="#L241"> 241</a> /-- Every symmetry of the square is a bijection of the four directions. -/</span>
+<span id="L242"><a href="#L242"> 242</a> theorem syms_bijective : ∀ σ ∈ syms, Function.Injective σ ∧ Function.Surjective σ := by</span>
+<span id="L243"><a href="#L243"> 243</a>   have h : (syms.all fun σ =&gt; Function.Injective σ) = true := by decide</span>
+<span id="L244"><a href="#L244"> 244</a>   have h2 : (syms.all fun σ =&gt; Function.Surjective σ) = true := by decide</span>
+<span id="L245"><a href="#L245"> 245</a>   intro σ hσ</span>
+<span id="L246"><a href="#L246"> 246</a>   have hall := List.all_eq_true.mp h</span>
+<span id="L247"><a href="#L247"> 247</a>   have hall2 := List.all_eq_true.mp h2</span>
+<span id="L248"><a href="#L248"> 248</a>   exact ⟨of_decide_eq_true (hall σ hσ), of_decide_eq_true (hall2 σ hσ)⟩</span>
+<span id="L249"><a href="#L249"> 249</a> </span>
+<span id="L250"><a href="#L250"> 250</a> /-- Every symmetry of the square sends the opposite direction to the opposite direction. -/</span>
+<span id="L251"><a href="#L251"> 251</a> theorem syms_opp : ∀ σ ∈ syms, ∀ i, σ (opp i) = opp (σ i) := by</span>
+<span id="L252"><a href="#L252"> 252</a>   have h : (syms.all fun σ =&gt; (List.finRange 4).all fun i =&gt; σ (opp i) == opp (σ i)) = true := by</span>
+<span id="L253"><a href="#L253"> 253</a>     decide</span>
+<span id="L254"><a href="#L254"> 254</a>   intro σ hσ i</span>
+<span id="L255"><a href="#L255"> 255</a>   have hall := List.all_eq_true.mp h</span>
+<span id="L256"><a href="#L256"> 256</a>   have hall2 := List.all_eq_true.mp (hall σ hσ)</span>
+<span id="L257"><a href="#L257"> 257</a>   exact of_decide_eq_true (hall2 i (by simp))</span>
+<span id="L258"><a href="#L258"> 258</a> </span>
+<span id="L259"><a href="#L259"> 259</a> /-! ### The canonical view -/</span>
+<span id="L260"><a href="#L260"> 260</a> </span>
+<span id="L261"><a href="#L261"> 261</a> /-- The key of a content of a node, used to order the contents as `search/grid2/model.py`</span>
+<span id="L262"><a href="#L262"> 262</a> does: a wall is larger than any node (`NONE_KEY = (99,)`), and two nodes are compared by the</span>
+<span id="L263"><a href="#L263"> 263</a> number of white robots and then of black ones. -/</span>
+<span id="L264"><a href="#L264"> 264</a> def Cell.key : Cell → Nat × Nat</span>
+<span id="L265"><a href="#L265"> 265</a>   | .wall =&gt; (99, 0)</span>
+<span id="L266"><a href="#L266"> 266</a>   | .empty =&gt; (0, 0)</span>
+<span id="L267"><a href="#L267"> 267</a>   | .w1 =&gt; (1, 0)</span>
+<span id="L268"><a href="#L268"> 268</a>   | .k1 =&gt; (0, 1)</span>
+<span id="L269"><a href="#L269"> 269</a>   | .w2 =&gt; (2, 0)</span>
+<span id="L270"><a href="#L270"> 270</a>   | .k2 =&gt; (0, 2)</span>
+<span id="L271"><a href="#L271"> 271</a>   | .wk =&gt; (1, 1)</span>
+<span id="L272"><a href="#L272"> 272</a>   | .w3 =&gt; (3, 0)</span>
+<span id="L273"><a href="#L273"> 273</a>   | .k3 =&gt; (0, 3)</span>
+<span id="L274"><a href="#L274"> 274</a>   | .w2k =&gt; (2, 1)</span>
+<span id="L275"><a href="#L275"> 275</a>   | .wk2 =&gt; (1, 2)</span>
+<span id="L276"><a href="#L276"> 276</a> </span>
+<span id="L277"><a href="#L277"> 277</a> /-- The order on the contents of a node. -/</span>
+<span id="L278"><a href="#L278"> 278</a> def cellLt (a b : Cell) : Bool :=</span>
+<span id="L279"><a href="#L279"> 279</a>   decide (a.key.1 &lt; b.key.1) || (decide (a.key.1 == b.key.1) &amp;&amp; decide (a.key.2 &lt; b.key.2))</span>
+<span id="L280"><a href="#L280"> 280</a> </span>
+<span id="L281"><a href="#L281"> 281</a> /-- The lexicographic order on the contents of the four neighbours. -/</span>
+<span id="L282"><a href="#L282"> 282</a> def nbLt (a b : Dir → Cell) : Bool :=</span>
+<span id="L283"><a href="#L283"> 283</a>   if a 0 != b 0 then cellLt (a 0) (b 0)</span>
+<span id="L284"><a href="#L284"> 284</a>   else if a 1 != b 1 then cellLt (a 1) (b 1)</span>
+<span id="L285"><a href="#L285"> 285</a>   else if a 2 != b 2 then cellLt (a 2) (b 2)</span>
+<span id="L286"><a href="#L286"> 286</a>   else cellLt (a 3) (b 3)</span>
+<span id="L287"><a href="#L287"> 287</a> </span>
+<span id="L288"><a href="#L288"> 288</a> /-- Pointwise equality of two neighbourhoods. -/</span>
+<span id="L289"><a href="#L289"> 289</a> def nbEq (a b : Dir → Cell) : Bool :=</span>
+<span id="L290"><a href="#L290"> 290</a>   a 0 == b 0 &amp;&amp; a 1 == b 1 &amp;&amp; a 2 == b 2 &amp;&amp; a 3 == b 3</span>
+<span id="L291"><a href="#L291"> 291</a> </span>
+<span id="L292"><a href="#L292"> 292</a> /-- The permuted neighbourhood: `perm σ nb` puts the content of the world direction `σ i` at</span>
+<span id="L293"><a href="#L293"> 293</a> the canonical place `i`. -/</span>
+<span id="L294"><a href="#L294"> 294</a> def perm (σ : Dir → Dir) (nb : Dir → Cell) : Dir → Cell := fun i =&gt; nb (σ i)</span>
+<span id="L295"><a href="#L295"> 295</a> </span>
+<span id="L296"><a href="#L296"> 296</a> /-- One step of the fold that computes the least permuted copy: the copy and the symmetry</span>
+<span id="L297"><a href="#L297"> 297</a> that gives it. -/</span>
+<span id="L298"><a href="#L298"> 298</a> def better (nb : Dir → Cell) (best : Dir → Cell) (sb : Dir → Dir) (σ : Dir → Dir) :</span>
+<span id="L299"><a href="#L299"> 299</a>     (Dir → Cell) × (Dir → Dir) :=</span>
+<span id="L300"><a href="#L300"> 300</a>   if nbLt (perm σ nb) best then (perm σ nb, σ) else (best, sb)</span>
+<span id="L301"><a href="#L301"> 301</a> </span>
+<span id="L302"><a href="#L302"> 302</a> /-- The same, as a function of the accumulator of the fold. -/</span>
+<span id="L303"><a href="#L303"> 303</a> def better&#x27; (nb : Dir → Cell) (p : (Dir → Cell) × (Dir → Dir)) (σ : Dir → Dir) :</span>
+<span id="L304"><a href="#L304"> 304</a>     (Dir → Cell) × (Dir → Dir) := better nb p.1 p.2 σ</span>
+<span id="L305"><a href="#L305"> 305</a> </span>
+<span id="L306"><a href="#L306"> 306</a> /-- The least of the permuted copies of the neighbourhood, together with the symmetry that</span>
+<span id="L307"><a href="#L307"> 307</a> gives it. -/</span>
+<span id="L308"><a href="#L308"> 308</a> def leastOf (nb : Dir → Cell) : List (Dir → Dir) → (Dir → Cell) × (Dir → Dir)</span>
+<span id="L309"><a href="#L309"> 309</a>   | [] =&gt; (nb, fun i =&gt; i)</span>
+<span id="L310"><a href="#L310"> 310</a>   | s :: rest =&gt; rest.foldl (better&#x27; nb) (perm s nb, s)</span>
+<span id="L311"><a href="#L311"> 311</a> </span>
+<span id="L312"><a href="#L312"> 312</a> /-- The **canonical view** of a neighbourhood: the least of its eight permuted copies.  The</span>
+<span id="L313"><a href="#L313"> 313</a> robot cannot tell which of the eight symmetries of the square is the true one, so the rule</span>
+<span id="L314"><a href="#L314"> 314</a> table is written on canonical views; this is the `best` of `search/grid2/model.py`. -/</span>
+<span id="L315"><a href="#L315"> 315</a> def canon (nb : Dir → Cell) : Dir → Cell := (leastOf nb syms).1</span>
+<span id="L316"><a href="#L316"> 316</a> </span>
+<span id="L317"><a href="#L317"> 317</a> /-- The frame that realises the canonical view: the symmetry that gives the least copy. -/</span>
+<span id="L318"><a href="#L318"> 318</a> def canonFrame (nb : Dir → Cell) : Dir → Dir := (leastOf nb syms).2</span>
+<span id="L319"><a href="#L319"> 319</a> </span>
+<span id="L320"><a href="#L320"> 320</a> /-- The fold keeps the symmetry that gives the copy it keeps. -/</span>
+<span id="L321"><a href="#L321"> 321</a> lemma better_frame (nb : Dir → Cell) (best : Dir → Cell) (sb : Dir → Dir) (σ : Dir → Dir)</span>
+<span id="L322"><a href="#L322"> 322</a>     (h2 : nbEq (perm sb nb) best) :</span>
+<span id="L323"><a href="#L323"> 323</a>     nbEq (perm (better nb best sb σ).2 nb) (better nb best sb σ).1 := by</span>
+<span id="L324"><a href="#L324"> 324</a>   unfold better</span>
+<span id="L325"><a href="#L325"> 325</a>   split</span>
+<span id="L326"><a href="#L326"> 326</a>   · simp [nbEq]</span>
+<span id="L327"><a href="#L327"> 327</a>   · exact h2</span>
+<span id="L328"><a href="#L328"> 328</a> </span>
+<span id="L329"><a href="#L329"> 329</a> /-- The fold keeps the frame of the least copy. -/</span>
+<span id="L330"><a href="#L330"> 330</a> lemma foldl_frame (nb : Dir → Cell) :</span>
+<span id="L331"><a href="#L331"> 331</a>     ∀ (l : List (Dir → Dir)) (best : Dir → Cell) (sb : Dir → Dir),</span>
+<span id="L332"><a href="#L332"> 332</a>       nbEq (perm sb nb) best →</span>
+<span id="L333"><a href="#L333"> 333</a>       nbEq (perm (l.foldl (better&#x27; nb) (best, sb)).2 nb) (l.foldl (better&#x27; nb) (best, sb)).1 := by</span>
+<span id="L334"><a href="#L334"> 334</a>   intro l</span>
+<span id="L335"><a href="#L335"> 335</a>   induction l with</span>
+<span id="L336"><a href="#L336"> 336</a>   | nil =&gt; intro best sb h; exact h</span>
+<span id="L337"><a href="#L337"> 337</a>   | cons σ rest ih =&gt;</span>
+<span id="L338"><a href="#L338"> 338</a>     intro best sb h</span>
+<span id="L339"><a href="#L339"> 339</a>     exact ih _ _ (better_frame nb best sb σ h)</span>
+<span id="L340"><a href="#L340"> 340</a> </span>
+<span id="L341"><a href="#L341"> 341</a> /-- The fold keeps, among the symmetries, one that gives the copy it keeps. -/</span>
+<span id="L342"><a href="#L342"> 342</a> lemma foldl_frame_mem (nb : Dir → Cell) :</span>
+<span id="L343"><a href="#L343"> 343</a>     ∀ (l : List (Dir → Dir)), (∀ σ ∈ l, σ ∈ syms) →</span>
+<span id="L344"><a href="#L344"> 344</a>       ∀ (p : (Dir → Cell) × (Dir → Dir)), p.2 ∈ syms →</span>
+<span id="L345"><a href="#L345"> 345</a>       ((l.foldl (better&#x27; nb) p).2 ∈ syms) := by</span>
+<span id="L346"><a href="#L346"> 346</a>   intro l</span>
+<span id="L347"><a href="#L347"> 347</a>   induction l with</span>
+<span id="L348"><a href="#L348"> 348</a>   | nil =&gt; intro _ p hp; exact hp</span>
+<span id="L349"><a href="#L349"> 349</a>   | cons σ rest ih =&gt;</span>
+<span id="L350"><a href="#L350"> 350</a>     intro hs p hp</span>
+<span id="L351"><a href="#L351"> 351</a>     have hp&#x27; : (better&#x27; nb p σ).2 ∈ syms := by</span>
+<span id="L352"><a href="#L352"> 352</a>       unfold better&#x27; better</span>
+<span id="L353"><a href="#L353"> 353</a>       split</span>
+<span id="L354"><a href="#L354"> 354</a>       · exact hs σ (by simp)</span>
+<span id="L355"><a href="#L355"> 355</a>       · exact hp</span>
+<span id="L356"><a href="#L356"> 356</a>     exact ih (fun τ hτ =&gt; hs τ (by simp [hτ])) (better&#x27; nb p σ) hp&#x27;</span>
+<span id="L357"><a href="#L357"> 357</a> </span>
+<span id="L358"><a href="#L358"> 358</a> /-- The least copy comes with a symmetry of the list that gives it. -/</span>
+<span id="L359"><a href="#L359"> 359</a> lemma leastOf_spec (nb : Dir → Cell) (s : Dir → Dir) (rest : List (Dir → Dir))</span>
+<span id="L360"><a href="#L360"> 360</a>     (hs : s ∈ syms) (hrest : ∀ σ ∈ rest, σ ∈ syms) :</span>
+<span id="L361"><a href="#L361"> 361</a>     (leastOf nb (s :: rest)).2 ∈ syms ∧</span>
+<span id="L362"><a href="#L362"> 362</a>       nbEq (perm (leastOf nb (s :: rest)).2 nb) (leastOf nb (s :: rest)).1 := by</span>
+<span id="L363"><a href="#L363"> 363</a>   have hmem : (rest.foldl (better&#x27; nb) (perm s nb, s)).2 ∈ syms :=</span>
+<span id="L364"><a href="#L364"> 364</a>     foldl_frame_mem nb rest hrest (perm s nb, s) (by exact hs)</span>
+<span id="L365"><a href="#L365"> 365</a>   have hframe : nbEq (perm (rest.foldl (better&#x27; nb) (perm s nb, s)).2 nb)</span>
+<span id="L366"><a href="#L366"> 366</a>       (rest.foldl (better&#x27; nb) (perm s nb, s)).1 :=</span>
+<span id="L367"><a href="#L367"> 367</a>     foldl_frame nb rest (perm s nb) s (by simp [nbEq])</span>
+<span id="L368"><a href="#L368"> 368</a>   simpa [leastOf] using And.intro hmem hframe</span>
+<span id="L369"><a href="#L369"> 369</a> </span>
+<span id="L370"><a href="#L370"> 370</a> /-- The frame that realises the canonical view is one of the eight symmetries, and it gives</span>
+<span id="L371"><a href="#L371"> 371</a> the canonical view. -/</span>
+<span id="L372"><a href="#L372"> 372</a> lemma canonFrame_spec (nb : Dir → Cell) :</span>
+<span id="L373"><a href="#L373"> 373</a>     canonFrame nb ∈ syms ∧ nbEq (perm (canonFrame nb) nb) (canon nb) := by</span>
+<span id="L374"><a href="#L374"> 374</a>   have h := leastOf_spec nb (syms.headD (fun i =&gt; i)) syms.tail (by simp [syms]) (by simp [syms])</span>
+<span id="L375"><a href="#L375"> 375</a>   simpa [canon, canonFrame, leastOf, syms] using h</span>
+<span id="L376"><a href="#L376"> 376</a> </span>
+<span id="L377"><a href="#L377"> 377</a> /-! ### The rule table -/</span>
+<span id="L378"><a href="#L378"> 378</a> </span>
+<span id="L379"><a href="#L379"> 379</a> /-- A move: stay put, or step in one of the four directions. -/</span>
+<span id="L380"><a href="#L380"> 380</a> inductive Move where</span>
+<span id="L381"><a href="#L381"> 381</a>   | stay</span>
+<span id="L382"><a href="#L382"> 382</a>   | step (d : Dir)</span>
+<span id="L383"><a href="#L383"> 383</a>   deriving DecidableEq, Repr</span>
+<span id="L384"><a href="#L384"> 384</a> </span>
+<span id="L385"><a href="#L385"> 385</a> /-- The directions whose neighbour holds the content `c`. -/</span>
+<span id="L386"><a href="#L386"> 386</a> def View.withContent (v : View) (c : Cell) : Finset Dir :=</span>
+<span id="L387"><a href="#L387"> 387</a>   (Finset.univ : Finset (Fin 4)).filter fun i =&gt; v.nb i = c</span>
+<span id="L388"><a href="#L388"> 388</a> </span>
+<span id="L389"><a href="#L389"> 389</a> /-- The number of neighbours holding exactly the content `c`. -/</span>
+<span id="L390"><a href="#L390"> 390</a> def View.cnt (v : View) (c : Cell) : Nat := (v.withContent c).card</span>
+<span id="L391"><a href="#L391"> 391</a> </span>
+<span id="L392"><a href="#L392"> 392</a> /-- Is the neighbour in the direction `i` occupied, that is, does it hold a robot? -/</span>
+<span id="L393"><a href="#L393"> 393</a> def View.occ (v : View) (i : Dir) : Prop := 0 &lt; (v.nb i).count</span>
+<span id="L394"><a href="#L394"> 394</a> </span>
+<span id="L395"><a href="#L395"> 395</a> /-- The occupancy of a neighbour is decidable. -/</span>
+<span id="L396"><a href="#L396"> 396</a> instance View.decidableOcc (v : View) (i : Dir) : Decidable (v.occ i) := by</span>
+<span id="L397"><a href="#L397"> 397</a>   unfold View.occ</span>
+<span id="L398"><a href="#L398"> 398</a>   cases h : v.nb i &lt;;&gt; simp only [Cell.count] &lt;;&gt; exact inferInstance</span>
+<span id="L399"><a href="#L399"> 399</a> </span>
+<span id="L400"><a href="#L400"> 400</a> /-- The number of occupied neighbours. -/</span>
+<span id="L401"><a href="#L401"> 401</a> def View.occCount (v : View) : Nat :=</span>
+<span id="L402"><a href="#L402"> 402</a>   (if v.occ 0 then 1 else 0) + (if v.occ 1 then 1 else 0) +</span>
+<span id="L403"><a href="#L403"> 403</a>     (if v.occ 2 then 1 else 0) + (if v.occ 3 then 1 else 0)</span>
+<span id="L404"><a href="#L404"> 404</a> </span>
+<span id="L405"><a href="#L405"> 405</a> /-- The directions whose neighbour is a wall whose opposite neighbour is an empty node. -/</span>
+<span id="L406"><a href="#L406"> 406</a> def View.splitDirs (v : View) : Finset Dir :=</span>
+<span id="L407"><a href="#L407"> 407</a>   (Finset.univ : Finset (Fin 4)).filter fun i =&gt; v.nb i = .wall ∧ v.nb (opp i) = .empty</span>
+<span id="L408"><a href="#L408"> 408</a> </span>
+<span id="L409"><a href="#L409"> 409</a> /-- The number of walls whose opposite neighbour is an empty node. -/</span>
+<span id="L410"><a href="#L410"> 410</a> def View.splitCount (v : View) : Nat := (v.splitDirs).card</span>
+<span id="L411"><a href="#L411"> 411</a> </span>
+<span id="L412"><a href="#L412"> 412</a> /-- Is the neighbour in the direction `i` a wall? -/</span>
+<span id="L413"><a href="#L413"> 413</a> def View.isWall (v : View) (i : Dir) : Prop := v.nb i = .wall</span>
+<span id="L414"><a href="#L414"> 414</a> </span>
+<span id="L415"><a href="#L415"> 415</a> /-- Does the robot see a wall? -/</span>
+<span id="L416"><a href="#L416"> 416</a> def View.hasWall (v : View) : Prop :=</span>
+<span id="L417"><a href="#L417"> 417</a>   v.nb 0 = .wall ∨ v.nb 1 = .wall ∨ v.nb 2 = .wall ∨ v.nb 3 = .wall</span>
+<span id="L418"><a href="#L418"> 418</a> </span>
+<span id="L419"><a href="#L419"> 419</a> /-- The presence of a wall is decidable. -/</span>
+<span id="L420"><a href="#L420"> 420</a> instance View.decidableHasWall (v : View) : Decidable (v.hasWall) := by</span>
+<span id="L421"><a href="#L421"> 421</a>   unfold View.hasWall; infer_instance</span>
+<span id="L422"><a href="#L422"> 422</a> </span>
+<span id="L423"><a href="#L423"> 423</a> /-- If the content `c` occurs once in the view, it occurs at the index `j` only. -/</span>
+<span id="L424"><a href="#L424"> 424</a> lemma cnt_eq_one_iff (v : View) (c : Cell) (h : v.cnt c = 1) :</span>
+<span id="L425"><a href="#L425"> 425</a>     ∀ i j, v.nb i = c → v.nb j = c → i = j := by</span>
+<span id="L426"><a href="#L426"> 426</a>   intro i j hi hj</span>
+<span id="L427"><a href="#L427"> 427</a>   have hi&#x27; : i ∈ v.withContent c := by simp [View.withContent, hi]</span>
+<span id="L428"><a href="#L428"> 428</a>   have hj&#x27; : j ∈ v.withContent c := by simp [View.withContent, hj]</span>
+<span id="L429"><a href="#L429"> 429</a>   by_contra hne</span>
+<span id="L430"><a href="#L430"> 430</a>   have hsub : ({i, j} : Finset Dir) ⊆ v.withContent c := by</span>
+<span id="L431"><a href="#L431"> 431</a>     intro x hx</span>
+<span id="L432"><a href="#L432"> 432</a>     simp only [Finset.mem_insert, Finset.mem_singleton] at hx</span>
+<span id="L433"><a href="#L433"> 433</a>     rcases hx with rfl | rfl</span>
+<span id="L434"><a href="#L434"> 434</a>     · exact hi&#x27;</span>
+<span id="L435"><a href="#L435"> 435</a>     · exact hj&#x27;</span>
+<span id="L436"><a href="#L436"> 436</a>   have hh : (v.withContent c).card = 1 := by rw [View.cnt] at h; exact h</span>
+<span id="L437"><a href="#L437"> 437</a>   have hle : ({i, j} : Finset Dir).card ≤ (v.withContent c).card := Finset.card_le_card hsub</span>
+<span id="L438"><a href="#L438"> 438</a>   have h2 : (2 : ℕ) ≤ ({i, j} : Finset Dir).card := by</span>
+<span id="L439"><a href="#L439"> 439</a>     have := Finset.card_pair_eq_two_iff.mpr hne</span>
+<span id="L440"><a href="#L440"> 440</a>     omega</span>
+<span id="L441"><a href="#L441"> 441</a>   omega</span>
+<span id="L442"><a href="#L442"> 442</a> </span>
+<span id="L443"><a href="#L443"> 443</a> /-- The unique neighbour holding the content `c`, if there is exactly one. -/</span>
+<span id="L444"><a href="#L444"> 444</a> def View.uniq (v : View) (c : Cell) : Option Dir := by</span>
+<span id="L445"><a href="#L445"> 445</a>   by_cases h : v.cnt c = 1</span>
+<span id="L446"><a href="#L446"> 446</a>   · have hne : (v.withContent c).Nonempty := by</span>
+<span id="L447"><a href="#L447"> 447</a>       obtain ⟨a, ha⟩ := (Finset.card_eq_one (s := v.withContent c)).mp (by rw [View.cnt] at h; exact h)</span>
+<span id="L448"><a href="#L448"> 448</a>       exact ⟨a, by rw [ha]; simp⟩</span>
+<span id="L449"><a href="#L449"> 449</a>     exact some ((v.withContent c).min&#x27; hne)</span>
+<span id="L450"><a href="#L450"> 450</a>   · exact none</span>
+<span id="L451"><a href="#L451"> 451</a> </span>
+<span id="L452"><a href="#L452"> 452</a> /-- The neighbour holding the content `c` when there is exactly one. -/</span>
+<span id="L453"><a href="#L453"> 453</a> lemma uniq_spec (v : View) (c : Cell) (h : v.cnt c = 1) : v.nb ((v.uniq c).getD 0) = c := by</span>
+<span id="L454"><a href="#L454"> 454</a>   have hm : ((v.uniq c).getD 0) ∈ v.withContent c := by</span>
+<span id="L455"><a href="#L455"> 455</a>     simp only [View.uniq, dite_eq_left h]</span>
+<span id="L456"><a href="#L456"> 456</a>     exact Finset.min&#x27;_mem _ _</span>
+<span id="L457"><a href="#L457"> 457</a>   exact (Finset.mem_filter.mp hm).2</span>
+<span id="L458"><a href="#L458"> 458</a> </span>
+<span id="L459"><a href="#L459"> 459</a> /-- The unique wall whose opposite neighbour is an empty node, if there is one. -/</span>
+<span id="L460"><a href="#L460"> 460</a> def View.splitWall (v : View) : Option Dir := by</span>
+<span id="L461"><a href="#L461"> 461</a>   by_cases h : v.splitCount = 1</span>
+<span id="L462"><a href="#L462"> 462</a>   · have hne : (v.splitDirs).Nonempty := by</span>
+<span id="L463"><a href="#L463"> 463</a>       obtain ⟨a, ha⟩ := (Finset.card_eq_one (s := v.splitDirs)).mp (by rw [View.splitCount] at h; exact h)</span>
+<span id="L464"><a href="#L464"> 464</a>       exact ⟨a, by rw [ha]; simp⟩</span>
+<span id="L465"><a href="#L465"> 465</a>     exact some ((v.splitDirs).min&#x27; hne)</span>
+<span id="L466"><a href="#L466"> 466</a>   · exact none</span>
+<span id="L467"><a href="#L467"> 467</a> </span>
+<span id="L468"><a href="#L468"> 468</a> /-- The wall found by `splitWall` is a wall whose opposite neighbour is an empty node. -/</span>
+<span id="L469"><a href="#L469"> 469</a> lemma splitWall_spec (v : View) (h : v.splitCount = 1) :</span>
+<span id="L470"><a href="#L470"> 470</a>     v.nb ((v.splitWall).getD 0) = .wall ∧ v.nb (opp ((v.splitWall).getD 0)) = .empty := by</span>
+<span id="L471"><a href="#L471"> 471</a>   have hm : ((v.splitWall).getD 0) ∈ v.splitDirs := by</span>
+<span id="L472"><a href="#L472"> 472</a>     simp only [View.splitWall, dite_eq_left h]</span>
+<span id="L473"><a href="#L473"> 473</a>     exact Finset.min&#x27;_mem _ _</span>
+<span id="L474"><a href="#L474"> 474</a>   exact (Finset.mem_filter.mp hm).2</span>
+<span id="L475"><a href="#L475"> 475</a> </span>
+<span id="L476"><a href="#L476"> 476</a> /-- **A direction choice**, described in terms of the view: the direction the rule chooses</span>
+<span id="L477"><a href="#L477"> 477</a> in the canonical frame, with the reason why it is determined by the view. -/</span>
+<span id="L478"><a href="#L478"> 478</a> inductive DirChoice where</span>
+<span id="L479"><a href="#L479"> 479</a>   /-- Stay put. -/</span>
+<span id="L480"><a href="#L480"> 480</a>   | stay</span>
+<span id="L481"><a href="#L481"> 481</a>   /-- The unique neighbour holding the content `c`. -/</span>
+<span id="L482"><a href="#L482"> 482</a>   | towards (c : Cell)</span>
+<span id="L483"><a href="#L483"> 483</a>   /-- The direction opposite to the unique neighbour holding the content `c`. -/</span>
+<span id="L484"><a href="#L484"> 484</a>   | oppAt (c : Cell)</span>
+<span id="L485"><a href="#L485"> 485</a>   /-- The direction opposite to the unique wall whose opposite neighbour is an empty node. -/</span>
+<span id="L486"><a href="#L486"> 486</a>   | oppWall</span>
+<span id="L487"><a href="#L487"> 487</a>   deriving DecidableEq, Repr</span>
+<span id="L488"><a href="#L488"> 488</a> </span>
+<span id="L489"><a href="#L489"> 489</a> /-- The direction of the choice in the canonical frame, if the robot moves. -/</span>
+<span id="L490"><a href="#L490"> 490</a> def DirChoice.dirIn (v : View) : DirChoice → Option Dir</span>
+<span id="L491"><a href="#L491"> 491</a>   | .stay =&gt; none</span>
+<span id="L492"><a href="#L492"> 492</a>   | .towards c =&gt; v.uniq c</span>
+<span id="L493"><a href="#L493"> 493</a>   | .oppAt c =&gt; (v.uniq c).map opp</span>
+<span id="L494"><a href="#L494"> 494</a>   | .oppWall =&gt; (v.splitWall).map opp</span>
+<span id="L495"><a href="#L495"> 495</a> </span>
+<span id="L496"><a href="#L496"> 496</a> /-- The choice is **determined by the view**: the content `c` occurs at exactly one neighbour,</span>
+<span id="L497"><a href="#L497"> 497</a> or there is exactly one wall whose opposite neighbour is an empty node.  This is the reason</span>
+<span id="L498"><a href="#L498"> 498</a> why the move of the robot does not depend on the frame. -/</span>
+<span id="L499"><a href="#L499"> 499</a> def DirChoice.Valid (v : View) : DirChoice → Prop</span>
+<span id="L500"><a href="#L500"> 500</a>   | .stay =&gt; True</span>
+<span id="L501"><a href="#L501"> 501</a>   | .towards c =&gt; v.cnt c = 1</span>
+<span id="L502"><a href="#L502"> 502</a>   | .oppAt c =&gt; v.cnt c = 1</span>
+<span id="L503"><a href="#L503"> 503</a>   | .oppWall =&gt; v.splitCount = 1</span>
+<span id="L504"><a href="#L504"> 504</a> </span>
+<span id="L505"><a href="#L505"> 505</a> /-- The validity of a choice is decidable. -/</span>
+<span id="L506"><a href="#L506"> 506</a> instance DirChoice.decidableValid (v : View) (ch : DirChoice) :</span>
+<span id="L507"><a href="#L507"> 507</a>     Decidable (DirChoice.Valid v ch) := by</span>
+<span id="L508"><a href="#L508"> 508</a>   cases ch &lt;;&gt; simp only [DirChoice.Valid] &lt;;&gt; infer_instance</span>
+<span id="L509"><a href="#L509"> 509</a> </span>
+<span id="L510"><a href="#L510"> 510</a> /-- A choice of the rule table, with the certificate that it is determined by the view. -/</span>
+<span id="L511"><a href="#L511"> 511</a> structure Choice (v : View) where</span>
+<span id="L512"><a href="#L512"> 512</a>   /-- The new colour of the robot. -/</span>
+<span id="L513"><a href="#L513"> 513</a>   col : Colour</span>
+<span id="L514"><a href="#L514"> 514</a>   /-- The direction it moves in. -/</span>
+<span id="L515"><a href="#L515"> 515</a>   ch : DirChoice</span>
+<span id="L516"><a href="#L516"> 516</a>   /-- The certificate that the direction is determined by the view. -/</span>
+<span id="L517"><a href="#L517"> 517</a>   valid : DirChoice.Valid v ch</span>
+<span id="L518"><a href="#L518"> 518</a> </span>
+<span id="L519"><a href="#L519"> 519</a> /-- The rules of the main phase, transcribed from `search/grid2/main2.py` (lines 16-62). -/</span>
+<span id="L520"><a href="#L520"> 520</a> def mainChoice (v : View) : Option (Choice v) :=</span>
+<span id="L521"><a href="#L521"> 521</a>   if h : v.self = .wk then</span>
+<span id="L522"><a href="#L522"> 522</a>     -- the tower {W, K}</span>
+<span id="L523"><a href="#L523"> 523</a>     if h2 : v.occCount = 1 ∧ v.cnt .k1 = 1 then</span>
+<span id="L524"><a href="#L524"> 524</a>       -- the arrival tower, next to the marker K: shift away from it</span>
+<span id="L525"><a href="#L525"> 525</a>       if h3 : v.nb (opp ((v.uniq .k1).getD 0)) = .wall then</span>
+<span id="L526"><a href="#L526"> 526</a>         some ⟨v.own, .stay, trivial⟩      -- the north-east corner: the tower is done</span>
+<span id="L527"><a href="#L527"> 527</a>       else</span>
+<span id="L528"><a href="#L528"> 528</a>         some ⟨v.own, .oppAt .k1, h2.2⟩</span>
+<span id="L529"><a href="#L529"> 529</a>     else if h3 : v.occCount = 1 ∧ v.cnt .w1 = 1 then</span>
+<span id="L530"><a href="#L530"> 530</a>       -- the tower after the shift, next to the marker W: split</span>
+<span id="L531"><a href="#L531"> 531</a>       if h4 : v.own = .W then some ⟨.W, .stay, trivial⟩</span>
+<span id="L532"><a href="#L532"> 532</a>       else if h5 : v.splitCount = 1 then</span>
+<span id="L533"><a href="#L533"> 533</a>         some ⟨.K, .oppWall, h5⟩</span>
+<span id="L534"><a href="#L534"> 534</a>       else none</span>
+<span id="L535"><a href="#L535"> 535</a>     else none</span>
+<span id="L536"><a href="#L536"> 536</a>   else if h6 : v.self.count = 3 then</span>
+<span id="L537"><a href="#L537"> 537</a>     some ⟨v.own, .stay, trivial⟩                      -- the final 3-tower</span>
+<span id="L538"><a href="#L538"> 538</a>   else if h7 : v.self.count ≠ 1 then</span>
+<span id="L539"><a href="#L539"> 539</a>     none                                             -- not alone on the node</span>
+<span id="L540"><a href="#L540"> 540</a>   else if h8 : v.own = .W then</span>
+<span id="L541"><a href="#L541"> 541</a>     if h9 : v.occCount = 1 ∧ v.cnt .k1 = 1 then</span>
+<span id="L542"><a href="#L542"> 542</a>       some ⟨.W, .towards .k1, h9.2⟩                       -- follow the leader</span>
+<span id="L543"><a href="#L543"> 543</a>     else if h10 : v.occCount = 2 ∧ v.cnt .k1 = 1 ∧ v.cnt .w1 = 1 ∧ v.hasWall then</span>
+<span id="L544"><a href="#L544"> 544</a>       some ⟨.W, .towards .k1, h10.2.1⟩                    -- descent start</span>
+<span id="L545"><a href="#L545"> 545</a>     else if h11 : v.occCount = 1 ∧ v.cnt .wk = 1 ∧ v.hasWall then</span>
+<span id="L546"><a href="#L546"> 546</a>       some ⟨.W, .stay, trivial⟩                      -- the marker W beside the tower</span>
+<span id="L547"><a href="#L547"> 547</a>     else if h12 : v.occCount = 1 ∧ v.cnt .w1 = 1 ∧ v.hasWall then</span>
+<span id="L548"><a href="#L548"> 548</a>       some ⟨.K, .stay, trivial⟩                      -- the marker turns K</span>
+<span id="L549"><a href="#L549"> 549</a>     else if h13 : v.occCount = 0 then</span>
+<span id="L550"><a href="#L550"> 550</a>       some ⟨.W, .stay, trivial⟩</span>
+<span id="L551"><a href="#L551"> 551</a>     else none</span>
+<span id="L552"><a href="#L552"> 552</a>   else</span>
+<span id="L553"><a href="#L553"> 553</a>     if h14 : v.occCount = 1 ∧ v.cnt .w1 = 1 then</span>
+<span id="L554"><a href="#L554"> 554</a>       -- the leader, with the follower behind it</span>
+<span id="L555"><a href="#L555"> 555</a>       if h15 : v.nb (opp ((v.uniq .w1).getD 0)) = .wall then</span>
+<span id="L556"><a href="#L556"> 556</a>         some ⟨.K, .towards .w1, h14.2⟩                    -- the pair swaps at the far wall</span>
+<span id="L557"><a href="#L557"> 557</a>       else</span>
+<span id="L558"><a href="#L558"> 558</a>         some ⟨.K, .oppAt .w1, h14.2⟩                 -- the leader travels</span>
+<span id="L559"><a href="#L559"> 559</a>     else if h16 : v.occCount = 2 ∧ v.cnt .w1 = 1 ∧ v.cnt .k1 = 1 ∧ v.hasWall then</span>
+<span id="L560"><a href="#L560"> 560</a>       -- the arrival at the north wall, beside the marker K</span>
+<span id="L561"><a href="#L561"> 561</a>       if h17 : v.nb (opp ((v.uniq .w1).getD 0)) = .wall then some ⟨.K, .stay, trivial⟩ else none</span>
+<span id="L562"><a href="#L562"> 562</a>     else if h18 : v.occCount = 1 ∧ v.cnt .wk = 1 ∧ v.hasWall then</span>
+<span id="L563"><a href="#L563"> 563</a>       some ⟨.W, .towards .wk, h18.2.1⟩                    -- the marker steps onto the tower</span>
+<span id="L564"><a href="#L564"> 564</a>     else if h19 : v.occCount = 1 ∧ v.cnt .k1 = 1 ∧ v.hasWall then</span>
+<span id="L565"><a href="#L565"> 565</a>       some ⟨.K, .stay, trivial⟩                      -- the marker beside the arriving leader</span>
+<span id="L566"><a href="#L566"> 566</a>     else if h20 : v.occCount = 0 then</span>
+<span id="L567"><a href="#L567"> 567</a>       some ⟨.K, .stay, trivial⟩</span>
+<span id="L568"><a href="#L568"> 568</a>     else none</span>
+<span id="L569"><a href="#L569"> 569</a> </span>
+<span id="L570"><a href="#L570"> 570</a> /-- The seven extra views of the column-0 hand-over, transcribed from</span>
+<span id="L571"><a href="#L571"> 571</a> `search/grid2/alg32.py` (lines 13-21).  A view is written</span>
+<span id="L572"><a href="#L572"> 572</a> `(own colour, content of the own node, north, east, south, west)` in the canonical frame. -/</span>
+<span id="L573"><a href="#L573"> 573</a> def extraTable : List (View × (Colour × DirChoice)) :=</span>
+<span id="L574"><a href="#L574"> 574</a>   [((⟨.K, .k1, nb4 .empty .k1 .wall .w1⟩ : View), (.W, .towards .empty)),</span>
+<span id="L575"><a href="#L575"> 575</a>    ((⟨.W, .w1, nb4 .empty .w1 .k1 .wall⟩ : View), (.K, .towards .k1)),</span>
+<span id="L576"><a href="#L576"> 576</a>    ((⟨.W, .w1, nb4 .empty .empty .empty .w1⟩ : View), (.K, .stay)),</span>
+<span id="L577"><a href="#L577"> 577</a>    ((⟨.K, .k1, nb4 .empty .k1 .k1 .wall⟩ : View), (.W, .towards .empty)),</span>
+<span id="L578"><a href="#L578"> 578</a>    ((⟨.K, .k1, nb4 .empty .empty .empty .k1⟩ : View), (.W, .stay)),</span>
+<span id="L579"><a href="#L579"> 579</a>    ((⟨.W, .w1, nb4 .empty .empty .empty .empty⟩ : View), (.W, .stay)),</span>
+<span id="L580"><a href="#L580"> 580</a>    ((⟨.W, .w1, nb4 .empty .empty .empty .wall⟩ : View), (.K, .oppWall))]</span>
+<span id="L581"><a href="#L581"> 581</a> </span>
+<span id="L582"><a href="#L582"> 582</a> /-- The rule table of the algorithm: the extra views of `alg32.py` first, then the rules of</span>
+<span id="L583"><a href="#L583"> 583</a> the main phase (`search/grid2/alg32.py`, lines 22-26). -/</span>
+<span id="L584"><a href="#L584"> 584</a> def choice (v : View) : Option (Colour × DirChoice) :=</span>
+<span id="L585"><a href="#L585"> 585</a>   match extraTable.find? fun e =&gt; e.1 == v with</span>
+<span id="L586"><a href="#L586"> 586</a>   | some e =&gt; some (e.2.1, e.2.2)</span>
+<span id="L587"><a href="#L587"> 587</a>   | none =&gt; match mainChoice v with</span>
+<span id="L588"><a href="#L588"> 588</a>     | some c =&gt; some (c.col, c.ch)</span>
+<span id="L589"><a href="#L589"> 589</a>     | none =&gt; none</span>
+<span id="L590"><a href="#L590"> 590</a> </span>
+<span id="L591"><a href="#L591"> 591</a> /-- The action of the algorithm on the view `v`: the new colour and the move.  A view with</span>
+<span id="L592"><a href="#L592"> 592</a> no rule is a no-op: the robot keeps its colour and stays (`search/grid2/alg32.py`, line 26). -/</span>
+<span id="L593"><a href="#L593"> 593</a> def action (v : View) : Colour × Move :=</span>
+<span id="L594"><a href="#L594"> 594</a>   match choice v with</span>
+<span id="L595"><a href="#L595"> 595</a>   | some (col, ch) =&gt; (col, match ch.dirIn v with | none =&gt; .stay | some d =&gt; .step d)</span>
+<span id="L596"><a href="#L596"> 596</a>   | none =&gt; (v.own, .stay)</span>
+<span id="L597"><a href="#L597"> 597</a> </span>
+<span id="L598"><a href="#L598"> 598</a> /-- The element found by `List.find?` is in the list and satisfies the predicate. -/</span>
+<span id="L599"><a href="#L599"> 599</a> lemma find?_spec&#x27; {α : Type} (p : α → Bool) (l : List α) {a : α} (h : l.find? p = some a) :</span>
+<span id="L600"><a href="#L600"> 600</a>     a ∈ l ∧ p a = true := by</span>
+<span id="L601"><a href="#L601"> 601</a>   induction l with</span>
+<span id="L602"><a href="#L602"> 602</a>   | nil =&gt; simp at h</span>
+<span id="L603"><a href="#L603"> 603</a>   | cons b l ih =&gt;</span>
+<span id="L604"><a href="#L604"> 604</a>     rw [List.find?_cons] at h</span>
+<span id="L605"><a href="#L605"> 605</a>     split at h</span>
+<span id="L606"><a href="#L606"> 606</a>     · rename_i hb</span>
+<span id="L607"><a href="#L607"> 607</a>       have hba : b = a := Option.some.inj h</span>
+<span id="L608"><a href="#L608"> 608</a>       subst hba</span>
+<span id="L609"><a href="#L609"> 609</a>       exact ⟨List.Mem.head _, hb⟩</span>
+<span id="L610"><a href="#L610"> 610</a>     · obtain ⟨hm, hp⟩ := ih h</span>
+<span id="L611"><a href="#L611"> 611</a>       exact ⟨List.mem_cons_of_mem _ hm, hp⟩</span>
+<span id="L612"><a href="#L612"> 612</a> </span>
+<span id="L613"><a href="#L613"> 613</a> /-- The element found by `List.find?` is in the list. -/</span>
+<span id="L614"><a href="#L614"> 614</a> lemma mem_of_find?_eq_some {α : Type} (p : α → Bool) (l : List α) {a : α}</span>
+<span id="L615"><a href="#L615"> 615</a>     (h : l.find? p = some a) : a ∈ l := (find?_spec&#x27; p l h).1</span>
+<span id="L616"><a href="#L616"> 616</a> </span>
+<span id="L617"><a href="#L617"> 617</a> /-- Every extra view of the table is a valid choice: the direction is determined by the view. -/</span>
+<span id="L618"><a href="#L618"> 618</a> theorem extraTable_valid : (extraTable.all fun e =&gt; decide (DirChoice.Valid e.1 e.2.2)) = true := by</span>
+<span id="L619"><a href="#L619"> 619</a>   decide</span>
+<span id="L620"><a href="#L620"> 620</a> </span>
+<span id="L621"><a href="#L621"> 621</a> /-- The choice of the algorithm is determined by the view. -/</span>
+<span id="L622"><a href="#L622"> 622</a> theorem choice_valid (v : View) (col : Colour) (ch : DirChoice)</span>
+<span id="L623"><a href="#L623"> 623</a>     (h : choice v = some (col, ch)) : DirChoice.Valid v ch := by</span>
+<span id="L624"><a href="#L624"> 624</a>   unfold choice at h</span>
+<span id="L625"><a href="#L625"> 625</a>   split at h</span>
+<span id="L626"><a href="#L626"> 626</a>   · -- one of the seven extra views</span>
+<span id="L627"><a href="#L627"> 627</a>     rename_i e he</span>
+<span id="L628"><a href="#L628"> 628</a>     have hev : e.1 = v := of_decide_eq_true (find?_spec&#x27; _ _ he).2</span>
+<span id="L629"><a href="#L629"> 629</a>     have hh : (e.2.1, e.2.2) = (col, ch) := Option.some.inj h</span>
+<span id="L630"><a href="#L630"> 630</a>     have hch : e.2.2 = ch := congrArg Prod.snd hh</span>
+<span id="L631"><a href="#L631"> 631</a>     have hmem : e ∈ extraTable := mem_of_find?_eq_some _ _ he</span>
+<span id="L632"><a href="#L632"> 632</a>     have hall := List.all_eq_true.mp extraTable_valid</span>
+<span id="L633"><a href="#L633"> 633</a>     rw [← hev, ← hch]</span>
+<span id="L634"><a href="#L634"> 634</a>     exact of_decide_eq_true (hall e hmem)</span>
+<span id="L635"><a href="#L635"> 635</a>   · -- the main phase</span>
+<span id="L636"><a href="#L636"> 636</a>     rename_i hmain</span>
+<span id="L637"><a href="#L637"> 637</a>     cases hm : mainChoice v with</span>
+<span id="L638"><a href="#L638"> 638</a>     | none =&gt; simp [hm] at h</span>
+<span id="L639"><a href="#L639"> 639</a>     | some c =&gt;</span>
+<span id="L640"><a href="#L640"> 640</a>       have hh : some (c.col, c.ch) = some (col, ch) := by simpa [hm] using h</span>
+<span id="L641"><a href="#L641"> 641</a>       have hh2 : (c.col, c.ch) = (col, ch) := Option.some.inj hh</span>
+<span id="L642"><a href="#L642"> 642</a>       have hch : c.ch = ch := congrArg Prod.snd hh2</span>
+<span id="L643"><a href="#L643"> 643</a>       exact hch ▸ c.valid</span>
+<span id="L644"><a href="#L644"> 644</a> </span>
+<span id="L645"><a href="#L645"> 645</a> </span>
+<span id="L646"><a href="#L646"> 646</a> /-- The table of the 37 canonical views that occur in the executions of</span>
+<span id="L647"><a href="#L647"> 647</a> `search/grid2/alg32.py` (all grids with `4 ≤ m ≤ 30` and `3 ≤ n ≤ 30`), with the action the</span>
+<span id="L648"><a href="#L648"> 648</a> algorithm takes on each; 23 of them are *enabled* (the robot moves or changes colour) and</span>
+<span id="L649"><a href="#L649"> 649</a> 14 are no-ops.  This is the transcription of the rule table that `viewTable_correct` checks. -/</span>
+<span id="L650"><a href="#L650"> 650</a> def viewTable : List (View × (Colour × Move)) :=</span>
+<span id="L651"><a href="#L651"> 651</a>   [((⟨.W, .w1, nb4 .empty .empty .empty .empty⟩ : View), (.W, .stay)),</span>
+<span id="L652"><a href="#L652"> 652</a>   ((⟨.W, .w1, nb4 .empty .empty .empty .k1⟩ : View), (.W, .step 3)),</span>
+<span id="L653"><a href="#L653"> 653</a>   ((⟨.W, .w1, nb4 .empty .empty .empty .w1⟩ : View), (.K, .stay)),</span>
+<span id="L654"><a href="#L654"> 654</a>   ((⟨.W, .w1, nb4 .empty .empty .empty .wall⟩ : View), (.K, .step 1)),</span>
+<span id="L655"><a href="#L655"> 655</a>   ((⟨.W, .w1, nb4 .empty .empty .k1 .wall⟩ : View), (.W, .step 2)),</span>
+<span id="L656"><a href="#L656"> 656</a>   ((⟨.W, .w1, nb4 .empty .empty .w1 .wall⟩ : View), (.K, .stay)),</span>
+<span id="L657"><a href="#L657"> 657</a>   ((⟨.W, .w1, nb4 .empty .empty .wk .wall⟩ : View), (.W, .stay)),</span>
+<span id="L658"><a href="#L658"> 658</a>   ((⟨.W, .w1, nb4 .empty .k1 .empty .wall⟩ : View), (.W, .step 1)),</span>
+<span id="L659"><a href="#L659"> 659</a>   ((⟨.W, .w1, nb4 .empty .k1 .w1 .wall⟩ : View), (.W, .step 1)),</span>
+<span id="L660"><a href="#L660"> 660</a>   ((⟨.W, .w1, nb4 .empty .k1 .wall .wall⟩ : View), (.W, .step 1)),</span>
+<span id="L661"><a href="#L661"> 661</a>   ((⟨.W, .w1, nb4 .empty .w1 .k1 .wall⟩ : View), (.K, .step 2)),</span>
+<span id="L662"><a href="#L662"> 662</a>   ((⟨.W, .w1, nb4 .k1 .w1 .wall .wall⟩ : View), (.W, .step 0)),</span>
+<span id="L663"><a href="#L663"> 663</a>   ((⟨.W, .wk, nb4 .empty .empty .k1 .wall⟩ : View), (.W, .step 0)),</span>
+<span id="L664"><a href="#L664"> 664</a>   ((⟨.W, .wk, nb4 .empty .empty .w1 .wall⟩ : View), (.W, .stay)),</span>
+<span id="L665"><a href="#L665"> 665</a>   ((⟨.W, .wk, nb4 .empty .k1 .wall .wall⟩ : View), (.W, .stay)),</span>
+<span id="L666"><a href="#L666"> 666</a>   ((⟨.W, .wk, nb4 .empty .w1 .wall .wall⟩ : View), (.W, .stay)),</span>
+<span id="L667"><a href="#L667"> 667</a>   ((⟨.W, .w2k, nb4 .empty .empty .wall .wall⟩ : View), (.W, .stay)),</span>
+<span id="L668"><a href="#L668"> 668</a>   ((⟨.K, .k1, nb4 .empty .empty .empty .k1⟩ : View), (.W, .stay)),</span>
+<span id="L669"><a href="#L669"> 669</a>   ((⟨.K, .k1, nb4 .empty .empty .empty .w1⟩ : View), (.K, .step 1)),</span>
+<span id="L670"><a href="#L670"> 670</a>   ((⟨.K, .k1, nb4 .empty .empty .empty .wall⟩ : View), (.K, .stay)),</span>
+<span id="L671"><a href="#L671"> 671</a>   ((⟨.K, .k1, nb4 .empty .empty .k1 .wall⟩ : View), (.K, .stay)),</span>
+<span id="L672"><a href="#L672"> 672</a>   ((⟨.K, .k1, nb4 .empty .empty .w1 .wall⟩ : View), (.K, .step 0)),</span>
+<span id="L673"><a href="#L673"> 673</a>   ((⟨.K, .k1, nb4 .empty .empty .wk .wall⟩ : View), (.W, .step 2)),</span>
+<span id="L674"><a href="#L674"> 674</a>   ((⟨.K, .k1, nb4 .empty .empty .wall .wall⟩ : View), (.K, .stay)),</span>
+<span id="L675"><a href="#L675"> 675</a>   ((⟨.K, .k1, nb4 .empty .k1 .k1 .wall⟩ : View), (.W, .step 0)),</span>
+<span id="L676"><a href="#L676"> 676</a>   ((⟨.K, .k1, nb4 .empty .k1 .wall .w1⟩ : View), (.W, .step 0)),</span>
+<span id="L677"><a href="#L677"> 677</a>   ((⟨.K, .k1, nb4 .empty .k1 .wall .wall⟩ : View), (.K, .stay)),</span>
+<span id="L678"><a href="#L678"> 678</a>   ((⟨.K, .k1, nb4 .empty .w1 .empty .wall⟩ : View), (.K, .step 1)),</span>
+<span id="L679"><a href="#L679"> 679</a>   ((⟨.K, .k1, nb4 .empty .w1 .k1 .wall⟩ : View), (.K, .stay)),</span>
+<span id="L680"><a href="#L680"> 680</a>   ((⟨.K, .k1, nb4 .empty .w1 .wall .wall⟩ : View), (.K, .step 1)),</span>
+<span id="L681"><a href="#L681"> 681</a>   ((⟨.K, .k1, nb4 .empty .wk .wall .wall⟩ : View), (.W, .step 1)),</span>
+<span id="L682"><a href="#L682"> 682</a>   ((⟨.K, .k1, nb4 .k1 .w1 .wall .wall⟩ : View), (.K, .stay)),</span>
+<span id="L683"><a href="#L683"> 683</a>   ((⟨.K, .wk, nb4 .empty .empty .k1 .wall⟩ : View), (.K, .step 0)),</span>
+<span id="L684"><a href="#L684"> 684</a>   ((⟨.K, .wk, nb4 .empty .empty .w1 .wall⟩ : View), (.K, .step 1)),</span>
+<span id="L685"><a href="#L685"> 685</a>   ((⟨.K, .wk, nb4 .empty .k1 .wall .wall⟩ : View), (.K, .stay)),</span>
+<span id="L686"><a href="#L686"> 686</a>   ((⟨.K, .wk, nb4 .empty .w1 .wall .wall⟩ : View), (.K, .step 0)),</span>
+<span id="L687"><a href="#L687"> 687</a>   ((⟨.K, .w2k, nb4 .empty .empty .wall .wall⟩ : View), (.K, .stay))]</span>
+<span id="L688"><a href="#L688"> 688</a> </span>
+<span id="L689"><a href="#L689"> 689</a> /-- **The transcription of the rule table is correct.**  On each of the 37 views that occur in</span>
+<span id="L690"><a href="#L690"> 690</a> the executions, the algorithm takes the action of the table of `search/grid2/alg32.py`. -/</span>
+<span id="L691"><a href="#L691"> 691</a> theorem viewTable_correct :</span>
+<span id="L692"><a href="#L692"> 692</a>     (viewTable.all fun e =&gt; decide (action e.1 = (e.2.1, e.2.2))) = true := by</span>
+<span id="L693"><a href="#L693"> 693</a>   decide +kernel</span>
+<span id="L694"><a href="#L694"> 694</a> </span>
+<span id="L695"><a href="#L695"> 695</a> /-- The table has the 37 views of the report; 23 of them are *enabled* (the robot moves</span>
+<span id="L696"><a href="#L696"> 696</a> or changes colour) and 14 are no-ops, as the report says. -/</span>
+<span id="L697"><a href="#L697"> 697</a> theorem viewTable_length : viewTable.length = 37 := by decide +kernel</span>
+<span id="L698"><a href="#L698"> 698</a> </span>
+<span id="L699"><a href="#L699"> 699</a> /-- The number of enabled views of the table. -/</span>
+<span id="L700"><a href="#L700"> 700</a> theorem viewTable_enabled :</span>
+<span id="L701"><a href="#L701"> 701</a>     (viewTable.filter fun e =&gt; decide ((e.2.1, e.2.2) ≠ (e.1.own, Move.stay))).length = 23 := by</span>
+<span id="L702"><a href="#L702"> 702</a>   decide +kernel</span>
+<span id="L703"><a href="#L703"> 703</a> </span>
+<span id="L704"><a href="#L704"> 704</a> /-! ## The configuration -/</span>
+<span id="L705"><a href="#L705"> 705</a> </span>
+<span id="L706"><a href="#L706"> 706</a> /-- A robot: the node it is on and the colour of its light. -/</span>
+<span id="L707"><a href="#L707"> 707</a> structure Bot where</span>
+<span id="L708"><a href="#L708"> 708</a>   /-- The node of the robot, as a pair (row, column). -/</span>
+<span id="L709"><a href="#L709"> 709</a>   pos : Nat × Nat</span>
+<span id="L710"><a href="#L710"> 710</a>   /-- The colour of the light of the robot. -/</span>
+<span id="L711"><a href="#L711"> 711</a>   col : Colour</span>
+<span id="L712"><a href="#L712"> 712</a>   deriving DecidableEq</span>
+<span id="L713"><a href="#L713"> 713</a> </span>
+<span id="L714"><a href="#L714"> 714</a> /-- A configuration of the three robots on the grid. -/</span>
+<span id="L715"><a href="#L715"> 715</a> abbrev Config (m n : ℕ) := Fin 3 → Bot</span>
+<span id="L716"><a href="#L716"> 716</a> </span>
+<span id="L717"><a href="#L717"> 717</a> /-- The white robots on the node `p`. -/</span>
+<span id="L718"><a href="#L718"> 718</a> def whites (c : Config m n) (p : Nat × Nat) : Finset (Fin 3) :=</span>
+<span id="L719"><a href="#L719"> 719</a>   (Finset.univ : Finset (Fin 3)).filter fun i =&gt; (c i).pos = p ∧ (c i).col = .W</span>
+<span id="L720"><a href="#L720"> 720</a> </span>
+<span id="L721"><a href="#L721"> 721</a> /-- The black robots on the node `p`. -/</span>
+<span id="L722"><a href="#L722"> 722</a> def blacks (c : Config m n) (p : Nat × Nat) : Finset (Fin 3) :=</span>
+<span id="L723"><a href="#L723"> 723</a>   (Finset.univ : Finset (Fin 3)).filter fun i =&gt; (c i).pos = p ∧ (c i).col = .K</span>
+<span id="L724"><a href="#L724"> 724</a> </span>
+<span id="L725"><a href="#L725"> 725</a> /-- There are only three robots, so a node holds at most three of them. -/</span>
+<span id="L726"><a href="#L726"> 726</a> lemma whites_blacks_le (c : Config m n) (p : Nat × Nat) :</span>
+<span id="L727"><a href="#L727"> 727</a>     (whites c p).card + (blacks c p).card ≤ 3 := by</span>
+<span id="L728"><a href="#L728"> 728</a>   have hdisj : Disjoint (whites c p) (blacks c p) := by</span>
+<span id="L729"><a href="#L729"> 729</a>     rw [Finset.disjoint_left]</span>
+<span id="L730"><a href="#L730"> 730</a>     intro i hi1 hi2</span>
+<span id="L731"><a href="#L731"> 731</a>     have hk : (c i).col = .K := (Finset.mem_filter.mp hi2).2.2</span>
+<span id="L732"><a href="#L732"> 732</a>     have hw : (c i).col = .W := (Finset.mem_filter.mp hi1).2.2</span>
+<span id="L733"><a href="#L733"> 733</a>     rw [hk] at hw</span>
+<span id="L734"><a href="#L734"> 734</a>     exact absurd hw (by simp)</span>
+<span id="L735"><a href="#L735"> 735</a>   have hcard : (whites c p ∪ blacks c p).card = (whites c p).card + (blacks c p).card :=</span>
+<span id="L736"><a href="#L736"> 736</a>     Finset.card_union_of_disjoint hdisj</span>
+<span id="L737"><a href="#L737"> 737</a>   have hle : (whites c p ∪ blacks c p).card ≤ 3 := by</span>
+<span id="L738"><a href="#L738"> 738</a>     have hsub : whites c p ∪ blacks c p ⊆ (Finset.univ : Finset (Fin 3)) := Finset.subset_univ _</span>
+<span id="L739"><a href="#L739"> 739</a>     simpa using Finset.card_le_card hsub</span>
+<span id="L740"><a href="#L740"> 740</a>   omega</span>
+<span id="L741"><a href="#L741"> 741</a> </span>
+<span id="L742"><a href="#L742"> 742</a> /-- The content of the node `p`: the colours of the robots on it. -/</span>
+<span id="L743"><a href="#L743"> 743</a> def contentAt (c : Config m n) (p : Nat × Nat) : Cell :=</span>
+<span id="L744"><a href="#L744"> 744</a>   Cell.ofCounts (whites c p).card (blacks c p).card (whites_blacks_le c p)</span>
+<span id="L745"><a href="#L745"> 745</a> </span>
+<span id="L746"><a href="#L746"> 746</a> /-- The neighbour of the node `p` in the world direction `d`, if it is on the grid. -/</span>
+<span id="L747"><a href="#L747"> 747</a> def nbrPos (m n : ℕ) (p : Nat × Nat) (d : Dir) : Option (Nat × Nat) :=</span>
+<span id="L748"><a href="#L748"> 748</a>   let q := if d.val == 0 then (if p.1 == 0 then none else some (p.1 - 1, p.2))</span>
+<span id="L749"><a href="#L749"> 749</a>     else if d.val == 1 then some (p.1, p.2 + 1)</span>
+<span id="L750"><a href="#L750"> 750</a>     else if d.val == 2 then some (p.1 + 1, p.2)</span>
+<span id="L751"><a href="#L751"> 751</a>     else (if p.2 == 0 then none else some (p.1, p.2 - 1))</span>
+<span id="L752"><a href="#L752"> 752</a>   match q with</span>
+<span id="L753"><a href="#L753"> 753</a>   | some (r, c) =&gt; if r &lt; m &amp;&amp; c &lt; n then some (r, c) else none</span>
+<span id="L754"><a href="#L754"> 754</a>   | none =&gt; none</span>
+<span id="L755"><a href="#L755"> 755</a> </span>
+<span id="L756"><a href="#L756"> 756</a> /-- The four neighbours of the node `p`, as seen from `p`: north, east, south, west.  A</span>
+<span id="L757"><a href="#L757"> 757</a> neighbour that is not on the grid is a wall. -/</span>
+<span id="L758"><a href="#L758"> 758</a> def neighbourhood (c : Config m n) (p : Nat × Nat) : Dir → Cell :=</span>
+<span id="L759"><a href="#L759"> 759</a>   fun d =&gt; match nbrPos m n p d with</span>
+<span id="L760"><a href="#L760"> 760</a>     | none =&gt; .wall</span>
+<span id="L761"><a href="#L761"> 761</a>     | some q =&gt; contentAt c q</span>
+<span id="L762"><a href="#L762"> 762</a> </span>
+<span id="L763"><a href="#L763"> 763</a> /-- The view of the robot `i`: its own colour, the content of its node, and the canonical</span>
+<span id="L764"><a href="#L764"> 764</a> view of its neighbourhood. -/</span>
+<span id="L765"><a href="#L765"> 765</a> def viewOf (c : Config m n) (i : Fin 3) : View :=</span>
+<span id="L766"><a href="#L766"> 766</a>   let p := (c i).pos</span>
+<span id="L767"><a href="#L767"> 767</a>   { own := (c i).col, self := contentAt c p, nb := canon (neighbourhood c p) }</span>
+<span id="L768"><a href="#L768"> 768</a> </span>
+<span id="L769"><a href="#L769"> 769</a> /-- The direction of a move, if the robot moves. -/</span>
+<span id="L770"><a href="#L770"> 770</a> def Move.dir : Move → Option Dir</span>
+<span id="L771"><a href="#L771"> 771</a>   | .stay =&gt; none</span>
+<span id="L772"><a href="#L772"> 772</a>   | .step d =&gt; some d</span>
+<span id="L773"><a href="#L773"> 773</a> </span>
+<span id="L774"><a href="#L774"> 774</a> /-- The new robot: it moves in the world direction `d` (if any) and takes the colour `col`. -/</span>
+<span id="L775"><a href="#L775"> 775</a> def moveBot (m n : ℕ) (b : Bot) (col : Colour) (d : Option Dir) : Bot :=</span>
+<span id="L776"><a href="#L776"> 776</a>   match d with</span>
+<span id="L777"><a href="#L777"> 777</a>   | none =&gt; { pos := b.pos, col := col }</span>
+<span id="L778"><a href="#L778"> 778</a>   | some w =&gt;</span>
+<span id="L779"><a href="#L779"> 779</a>     match nbrPos m n b.pos w with</span>
+<span id="L780"><a href="#L780"> 780</a>     | some q =&gt; { pos := q, col := col }</span>
+<span id="L781"><a href="#L781"> 781</a>     | none =&gt; { pos := b.pos, col := col }</span>
+<span id="L782"><a href="#L782"> 782</a> </span>
+<span id="L783"><a href="#L783"> 783</a> /-- The new robot of robot `i` in one round, the direction of the canonical frame being</span>
+<span id="L784"><a href="#L784"> 784</a> read by `dirf`. -/</span>
+<span id="L785"><a href="#L785"> 785</a> def newBot (m n : ℕ) (c : Config m n) (i : Fin 3) (dirf : Option Dir → Option Dir) : Bot :=</span>
+<span id="L786"><a href="#L786"> 786</a>   let a := action (viewOf c i)</span>
+<span id="L787"><a href="#L787"> 787</a>   match a.2 with</span>
+<span id="L788"><a href="#L788"> 788</a>   | .stay =&gt; moveBot m n (c i) a.1 none</span>
+<span id="L789"><a href="#L789"> 789</a>   | .step d =&gt; moveBot m n (c i) a.1 (dirf (some d))</span>
+<span id="L790"><a href="#L790"> 790</a> </span>
+<span id="L791"><a href="#L791"> 791</a> /-- One FSYNC round: every robot looks, computes and moves.  The direction of the canonical</span>
+<span id="L792"><a href="#L792"> 792</a> frame is read in the canonical frame of the neighbourhood, which is the frame the simulation</span>
+<span id="L793"><a href="#L793"> 793</a> uses (the first symmetry realising the canonical view). -/</span>
+<span id="L794"><a href="#L794"> 794</a> def step (m n : ℕ) (c : Config m n) : Config m n := fun i =&gt;</span>
+<span id="L795"><a href="#L795"> 795</a>   newBot m n c i fun d =&gt; d.map (canonFrame (neighbourhood c (c i).pos))</span>
+<span id="L796"><a href="#L796"> 796</a> </span>
+<span id="L797"><a href="#L797"> 797</a> /-- One FSYNC round in which the scheduler chooses, for every robot, the **frame** it uses:</span>
+<span id="L798"><a href="#L798"> 798</a> the frame tells which world direction each place of the canonical view stands for.  The</span>
+<span id="L799"><a href="#L799"> 799</a> scheduler may only choose a frame that realises the canonical view of the robot. -/</span>
+<span id="L800"><a href="#L800"> 800</a> def stepAdv (m n : ℕ) (σ : Fin 3 → (Dir → Dir)) (c : Config m n) : Config m n := fun i =&gt;</span>
+<span id="L801"><a href="#L801"> 801</a>   newBot m n c i fun d =&gt; d.map (σ i)</span>
+<span id="L802"><a href="#L802"> 802</a> </span>
+<span id="L803"><a href="#L803"> 803</a> /-! ## The scheduler -/</span>
+<span id="L804"><a href="#L804"> 804</a> </span>
+<span id="L805"><a href="#L805"> 805</a> /-- The canonical frame is a bijection of the four directions. -/</span>
+<span id="L806"><a href="#L806"> 806</a> lemma canonFrame_bij (nb : Dir → Cell) : Function.Injective (canonFrame nb) ∧</span>
+<span id="L807"><a href="#L807"> 807</a>     Function.Surjective (canonFrame nb) :=</span>
+<span id="L808"><a href="#L808"> 808</a>   syms_bijective (canonFrame nb) (canonFrame_spec nb).1</span>
+<span id="L809"><a href="#L809"> 809</a> </span>
+<span id="L810"><a href="#L810"> 810</a> /-- The canonical frame gives the canonical view. -/</span>
+<span id="L811"><a href="#L811"> 811</a> lemma canonFrame_frame (nb : Dir → Cell) : ∀ i, (perm (canonFrame nb) nb) i = (canon nb) i := by</span>
+<span id="L812"><a href="#L812"> 812</a>   intro i</span>
+<span id="L813"><a href="#L813"> 813</a>   have h := (canonFrame_spec nb).2</span>
+<span id="L814"><a href="#L814"> 814</a>   simp only [nbEq, Bool.and_eq_true] at h</span>
+<span id="L815"><a href="#L815"> 815</a>   have h&#x27; : (perm (canonFrame nb) nb) i = (canon nb) i := by</span>
+<span id="L816"><a href="#L816"> 816</a>     fin_cases i &lt;;&gt; simp_all [perm]</span>
+<span id="L817"><a href="#L817"> 817</a>   exact h&#x27;</span>
+<span id="L818"><a href="#L818"> 818</a> </span>
+<span id="L819"><a href="#L819"> 819</a> /-- If the content `c` occurs at exactly one index of the canonical view, it occurs at</span>
+<span id="L820"><a href="#L820"> 820</a> exactly one index of the neighbourhood, at the index `canonFrame nb j`. -/</span>
+<span id="L821"><a href="#L821"> 821</a> lemma content_unique_raw (nb : Dir → Cell) (cv : View) (hcv : cv.nb = canon nb) (c : Cell)</span>
+<span id="L822"><a href="#L822"> 822</a>     (j : Dir) (h1 : cv.nb j = c) (h2 : cv.cnt c = 1) :</span>
+<span id="L823"><a href="#L823"> 823</a>     ∀ w, nb w = c → w = canonFrame nb j := by</span>
+<span id="L824"><a href="#L824"> 824</a>   intro w hw</span>
+<span id="L825"><a href="#L825"> 825</a>   obtain ⟨i, hi⟩ := (canonFrame_bij nb).2 w</span>
+<span id="L826"><a href="#L826"> 826</a>   have hfr : nb (canonFrame nb i) = cv.nb i := by</span>
+<span id="L827"><a href="#L827"> 827</a>     have h := canonFrame_frame nb i</span>
+<span id="L828"><a href="#L828"> 828</a>     simp only [perm] at h</span>
+<span id="L829"><a href="#L829"> 829</a>     rw [← hcv] at h</span>
+<span id="L830"><a href="#L830"> 830</a>     exact h</span>
+<span id="L831"><a href="#L831"> 831</a>   have hci : cv.nb i = c := by</span>
+<span id="L832"><a href="#L832"> 832</a>     rw [← hfr, hi]</span>
+<span id="L833"><a href="#L833"> 833</a>     exact hw</span>
+<span id="L834"><a href="#L834"> 834</a>   have huj : i = j := cnt_eq_one_iff cv c h2 i j hci h1</span>
+<span id="L835"><a href="#L835"> 835</a>   rw [← hi]; exact huj ▸ rfl</span>
+<span id="L836"><a href="#L836"> 836</a> </span>
+<span id="L837"><a href="#L837"> 837</a> /-- If there is exactly one wall of the canonical view whose opposite neighbour is an empty</span>
+<span id="L838"><a href="#L838"> 838</a> node, there is exactly one such wall of the neighbourhood, at the index `canonFrame nb w`. -/</span>
+<span id="L839"><a href="#L839"> 839</a> lemma wall_unique_raw (nb : Dir → Cell) (cv : View) (hcv : cv.nb = canon nb) (w : Dir)</span>
+<span id="L840"><a href="#L840"> 840</a>     (h1 : cv.nb w = .wall) (h2 : cv.nb (opp w) = .empty)</span>
+<span id="L841"><a href="#L841"> 841</a>     (h3 : ∀ w&#x27;, cv.nb w&#x27; = .wall → cv.nb (opp w&#x27;) = .empty → w&#x27; = w) :</span>
+<span id="L842"><a href="#L842"> 842</a>     ∀ w&#x27;&#x27;, nb w&#x27;&#x27; = .wall → nb (opp w&#x27;&#x27;) = .empty → w&#x27;&#x27; = canonFrame nb w := by</span>
+<span id="L843"><a href="#L843"> 843</a>   intro w&#x27;&#x27; hw1 hw2</span>
+<span id="L844"><a href="#L844"> 844</a>   obtain ⟨i, hi⟩ := (canonFrame_bij nb).2 w&#x27;&#x27;</span>
+<span id="L845"><a href="#L845"> 845</a>   have hfr : ∀ j, nb (canonFrame nb j) = cv.nb j := by</span>
+<span id="L846"><a href="#L846"> 846</a>     intro j</span>
+<span id="L847"><a href="#L847"> 847</a>     have h := canonFrame_frame nb j</span>
+<span id="L848"><a href="#L848"> 848</a>     simp only [perm] at h</span>
+<span id="L849"><a href="#L849"> 849</a>     rw [← hcv] at h</span>
+<span id="L850"><a href="#L850"> 850</a>     exact h</span>
+<span id="L851"><a href="#L851"> 851</a>   have hwi : cv.nb i = .wall := by</span>
+<span id="L852"><a href="#L852"> 852</a>     rw [← hfr, hi]</span>
+<span id="L853"><a href="#L853"> 853</a>     exact hw1</span>
+<span id="L854"><a href="#L854"> 854</a>   have hwo : cv.nb (opp i) = .empty := by</span>
+<span id="L855"><a href="#L855"> 855</a>     have hopp : canonFrame nb (opp i) = opp (canonFrame nb i) :=</span>
+<span id="L856"><a href="#L856"> 856</a>       syms_opp (canonFrame nb) (canonFrame_spec nb).1 i</span>
+<span id="L857"><a href="#L857"> 857</a>     rw [← hfr, hopp, hi]</span>
+<span id="L858"><a href="#L858"> 858</a>     exact hw2</span>
+<span id="L859"><a href="#L859"> 859</a>   have hui : i = w := h3 i hwi hwo</span>
+<span id="L860"><a href="#L860"> 860</a>   rw [← hi]; exact hui ▸ rfl</span>
+<span id="L861"><a href="#L861"> 861</a> </span>
+<span id="L862"><a href="#L862"> 862</a> /-- **No move is ever decided by the scheduler.**  Let `nb` be the neighbourhood of a robot</span>
+<span id="L863"><a href="#L863"> 863</a> and `v` its canonical view; suppose the rule chooses the direction `d` of the canonical frame</span>
+<span id="L864"><a href="#L864"> 864</a> (with the reason why it is determined by the view).  Then every frame that realises the</span>
+<span id="L865"><a href="#L865"> 865</a> canonical view gives the same world direction, namely the one of the canonical frame. -/</span>
+<span id="L866"><a href="#L866"> 866</a> theorem frames_agree (nb : Dir → Cell) (v : View) (hvb : v.nb = canon nb) (col : Colour)</span>
+<span id="L867"><a href="#L867"> 867</a>     (ch : DirChoice) (hv : DirChoice.Valid v ch) :</span>
+<span id="L868"><a href="#L868"> 868</a>     ∀ σ, σ ∈ syms → (∀ i, (perm σ nb) i = (canon nb) i) →</span>
+<span id="L869"><a href="#L869"> 869</a>       ∀ d, ch.dirIn v = some d → σ d = canonFrame nb d := by</span>
+<span id="L870"><a href="#L870"> 870</a>   intro σ hσ hframe d hd</span>
+<span id="L871"><a href="#L871"> 871</a>   have hσopp : ∀ i, σ (opp i) = opp (σ i) := fun i =&gt; syms_opp σ hσ i</span>
+<span id="L872"><a href="#L872"> 872</a>   have h0opp : ∀ i, canonFrame nb (opp i) = opp (canonFrame nb i) :=</span>
+<span id="L873"><a href="#L873"> 873</a>     fun i =&gt; syms_opp (canonFrame nb) (canonFrame_spec nb).1 i</span>
+<span id="L874"><a href="#L874"> 874</a>   cases ch with</span>
+<span id="L875"><a href="#L875"> 875</a>   | stay =&gt; simp [DirChoice.dirIn] at hd</span>
+<span id="L876"><a href="#L876"> 876</a>   | towards c =&gt;</span>
+<span id="L877"><a href="#L877"> 877</a>     have hd&#x27; : d = (v.uniq c).getD 0 := by</span>
+<span id="L878"><a href="#L878"> 878</a>       simp only [DirChoice.dirIn] at hd</span>
+<span id="L879"><a href="#L879"> 879</a>       cases hu : v.uniq c with</span>
+<span id="L880"><a href="#L880"> 880</a>       | none =&gt; simp [hu] at hd</span>
+<span id="L881"><a href="#L881"> 881</a>       | some x =&gt;</span>
+<span id="L882"><a href="#L882"> 882</a>         rw [hu] at hd</span>
+<span id="L883"><a href="#L883"> 883</a>         simp only [Option.some.injEq] at hd</span>
+<span id="L884"><a href="#L884"> 884</a>         exact hd.symm</span>
+<span id="L885"><a href="#L885"> 885</a>     have hj : v.nb ((v.uniq c).getD 0) = c := uniq_spec v c hv</span>
+<span id="L886"><a href="#L886"> 886</a>     have hcj : (canon nb) ((v.uniq c).getD 0) = c := by rw [← hvb]; exact hj</span>
+<span id="L887"><a href="#L887"> 887</a>     have hraw : ∀ w, nb w = c → w = canonFrame nb ((v.uniq c).getD 0) := by</span>
+<span id="L888"><a href="#L888"> 888</a>       intro w hw</span>
+<span id="L889"><a href="#L889"> 889</a>       exact content_unique_raw nb v hvb c ((v.uniq c).getD 0) hj hv w hw</span>
+<span id="L890"><a href="#L890"> 890</a>     have hσj : σ ((v.uniq c).getD 0) = canonFrame nb ((v.uniq c).getD 0) := by</span>
+<span id="L891"><a href="#L891"> 891</a>       have h1 : nb (σ ((v.uniq c).getD 0)) = c := by</span>
+<span id="L892"><a href="#L892"> 892</a>         have := hframe ((v.uniq c).getD 0)</span>
+<span id="L893"><a href="#L893"> 893</a>         simp only [perm] at this</span>
+<span id="L894"><a href="#L894"> 894</a>         rw [hcj] at this</span>
+<span id="L895"><a href="#L895"> 895</a>         exact this</span>
+<span id="L896"><a href="#L896"> 896</a>       have h2 : nb (canonFrame nb ((v.uniq c).getD 0)) = c := by</span>
+<span id="L897"><a href="#L897"> 897</a>         have := canonFrame_frame nb ((v.uniq c).getD 0)</span>
+<span id="L898"><a href="#L898"> 898</a>         simp only [perm] at this</span>
+<span id="L899"><a href="#L899"> 899</a>         rw [hcj] at this</span>
+<span id="L900"><a href="#L900"> 900</a>         exact this</span>
+<span id="L901"><a href="#L901"> 901</a>       exact (hraw _ h1).trans (hraw _ h2).symm</span>
+<span id="L902"><a href="#L902"> 902</a>     rw [hd&#x27;]</span>
+<span id="L903"><a href="#L903"> 903</a>     exact hσj</span>
+<span id="L904"><a href="#L904"> 904</a>   | oppAt c =&gt;</span>
+<span id="L905"><a href="#L905"> 905</a>     have hd&#x27; : d = opp ((v.uniq c).getD 0) := by</span>
+<span id="L906"><a href="#L906"> 906</a>       simp only [DirChoice.dirIn] at hd</span>
+<span id="L907"><a href="#L907"> 907</a>       cases hu : v.uniq c with</span>
+<span id="L908"><a href="#L908"> 908</a>       | none =&gt; simp [hu] at hd</span>
+<span id="L909"><a href="#L909"> 909</a>       | some x =&gt;</span>
+<span id="L910"><a href="#L910"> 910</a>         rw [hu] at hd</span>
+<span id="L911"><a href="#L911"> 911</a>         simp at hd</span>
+<span id="L912"><a href="#L912"> 912</a>         exact hd.symm</span>
+<span id="L913"><a href="#L913"> 913</a>     have hj : v.nb ((v.uniq c).getD 0) = c := uniq_spec v c hv</span>
+<span id="L914"><a href="#L914"> 914</a>     have hcj : (canon nb) ((v.uniq c).getD 0) = c := by rw [← hvb]; exact hj</span>
+<span id="L915"><a href="#L915"> 915</a>     have hraw : ∀ w, nb w = c → w = canonFrame nb ((v.uniq c).getD 0) := by</span>
+<span id="L916"><a href="#L916"> 916</a>       intro w hw</span>
+<span id="L917"><a href="#L917"> 917</a>       exact content_unique_raw nb v hvb c ((v.uniq c).getD 0) hj hv w hw</span>
+<span id="L918"><a href="#L918"> 918</a>     have hσj : σ ((v.uniq c).getD 0) = canonFrame nb ((v.uniq c).getD 0) := by</span>
+<span id="L919"><a href="#L919"> 919</a>       have h1 : nb (σ ((v.uniq c).getD 0)) = c := by</span>
+<span id="L920"><a href="#L920"> 920</a>         have := hframe ((v.uniq c).getD 0)</span>
+<span id="L921"><a href="#L921"> 921</a>         simp only [perm] at this</span>
+<span id="L922"><a href="#L922"> 922</a>         rw [hcj] at this</span>
+<span id="L923"><a href="#L923"> 923</a>         exact this</span>
+<span id="L924"><a href="#L924"> 924</a>       have h2 : nb (canonFrame nb ((v.uniq c).getD 0)) = c := by</span>
+<span id="L925"><a href="#L925"> 925</a>         have := canonFrame_frame nb ((v.uniq c).getD 0)</span>
+<span id="L926"><a href="#L926"> 926</a>         simp only [perm] at this</span>
+<span id="L927"><a href="#L927"> 927</a>         rw [hcj] at this</span>
+<span id="L928"><a href="#L928"> 928</a>         exact this</span>
+<span id="L929"><a href="#L929"> 929</a>       exact (hraw _ h1).trans (hraw _ h2).symm</span>
+<span id="L930"><a href="#L930"> 930</a>     rw [hd&#x27;]</span>
+<span id="L931"><a href="#L931"> 931</a>     rw [hσopp, hσj, h0opp]</span>
+<span id="L932"><a href="#L932"> 932</a>   | oppWall =&gt;</span>
+<span id="L933"><a href="#L933"> 933</a>     have hd&#x27; : d = opp ((v.splitWall).getD 0) := by</span>
+<span id="L934"><a href="#L934"> 934</a>       simp only [DirChoice.dirIn] at hd</span>
+<span id="L935"><a href="#L935"> 935</a>       cases hu : v.splitWall with</span>
+<span id="L936"><a href="#L936"> 936</a>       | none =&gt; simp [hu] at hd</span>
+<span id="L937"><a href="#L937"> 937</a>       | some x =&gt;</span>
+<span id="L938"><a href="#L938"> 938</a>         rw [hu] at hd</span>
+<span id="L939"><a href="#L939"> 939</a>         simp at hd</span>
+<span id="L940"><a href="#L940"> 940</a>         exact hd.symm</span>
+<span id="L941"><a href="#L941"> 941</a>     have hv&#x27; : v.splitCount = 1 := hv</span>
+<span id="L942"><a href="#L942"> 942</a>     have hw := splitWall_spec v hv&#x27;</span>
+<span id="L943"><a href="#L943"> 943</a>     have hsplit : (v.splitDirs).card = 1 := by</span>
+<span id="L944"><a href="#L944"> 944</a>       rw [← View.splitCount]; exact hv&#x27;</span>
+<span id="L945"><a href="#L945"> 945</a>     have hcard : ∃ a, v.splitDirs = {a} := Finset.card_eq_one.mp hsplit</span>
+<span id="L946"><a href="#L946"> 946</a>     obtain ⟨a, ha⟩ := hcard</span>
+<span id="L947"><a href="#L947"> 947</a>     have hwmem : ((v.splitWall).getD 0) ∈ v.splitDirs := by</span>
+<span id="L948"><a href="#L948"> 948</a>       simp only [View.splitWall, dite_eq_left hv&#x27;]</span>
+<span id="L949"><a href="#L949"> 949</a>       exact Finset.min&#x27;_mem (v.splitDirs) _</span>
+<span id="L950"><a href="#L950"> 950</a>     have hwmem&#x27; : ((v.splitWall).getD 0) = a := by</span>
+<span id="L951"><a href="#L951"> 951</a>       rw [ha] at hwmem</span>
+<span id="L952"><a href="#L952"> 952</a>       simpa only [Finset.mem_singleton] using hwmem</span>
+<span id="L953"><a href="#L953"> 953</a>     have hw&#x27; : v.splitDirs = {((v.splitWall).getD 0)} := by</span>
+<span id="L954"><a href="#L954"> 954</a>       rw [ha, hwmem&#x27;]</span>
+<span id="L955"><a href="#L955"> 955</a>     have huniq : ∀ w&#x27;, v.nb w&#x27; = .wall → v.nb (opp w&#x27;) = .empty →</span>
+<span id="L956"><a href="#L956"> 956</a>         w&#x27; = (v.splitWall).getD 0 := by</span>
+<span id="L957"><a href="#L957"> 957</a>       intro w&#x27; hw1 hw2</span>
+<span id="L958"><a href="#L958"> 958</a>       have hwmem&#x27; : w&#x27; ∈ v.splitDirs := by</span>
+<span id="L959"><a href="#L959"> 959</a>         simp only [View.splitDirs, Finset.mem_filter, Finset.mem_univ, true_and]</span>
+<span id="L960"><a href="#L960"> 960</a>         exact ⟨hw1, hw2⟩</span>
+<span id="L961"><a href="#L961"> 961</a>       rw [hw&#x27;] at hwmem&#x27;</span>
+<span id="L962"><a href="#L962"> 962</a>       simp only [Finset.mem_singleton] at hwmem&#x27;</span>
+<span id="L963"><a href="#L963"> 963</a>       exact hwmem&#x27;</span>
+<span id="L964"><a href="#L964"> 964</a>     have hcw : (canon nb) ((v.splitWall).getD 0) = .wall := by rw [← hvb]; exact hw.1</span>
+<span id="L965"><a href="#L965"> 965</a>     have hraw : ∀ w&#x27;&#x27;, nb w&#x27;&#x27; = .wall → nb (opp w&#x27;&#x27;) = .empty →</span>
+<span id="L966"><a href="#L966"> 966</a>         w&#x27;&#x27; = canonFrame nb ((v.splitWall).getD 0) := by</span>
+<span id="L967"><a href="#L967"> 967</a>       intro w&#x27;&#x27; hw1 hw2</span>
+<span id="L968"><a href="#L968"> 968</a>       exact wall_unique_raw nb v hvb ((v.splitWall).getD 0) hw.1 hw.2 huniq w&#x27;&#x27; hw1 hw2</span>
+<span id="L969"><a href="#L969"> 969</a>     have hσw : σ ((v.splitWall).getD 0) = canonFrame nb ((v.splitWall).getD 0) := by</span>
+<span id="L970"><a href="#L970"> 970</a>       have h1 : nb (σ ((v.splitWall).getD 0)) = .wall := by</span>
+<span id="L971"><a href="#L971"> 971</a>         have := hframe ((v.splitWall).getD 0)</span>
+<span id="L972"><a href="#L972"> 972</a>         simp only [perm] at this</span>
+<span id="L973"><a href="#L973"> 973</a>         rw [hcw] at this</span>
+<span id="L974"><a href="#L974"> 974</a>         exact this</span>
+<span id="L975"><a href="#L975"> 975</a>       have h2 : nb (canonFrame nb ((v.splitWall).getD 0)) = .wall := by</span>
+<span id="L976"><a href="#L976"> 976</a>         have := canonFrame_frame nb ((v.splitWall).getD 0)</span>
+<span id="L977"><a href="#L977"> 977</a>         simp only [perm] at this</span>
+<span id="L978"><a href="#L978"> 978</a>         rw [hcw] at this</span>
+<span id="L979"><a href="#L979"> 979</a>         exact this</span>
+<span id="L980"><a href="#L980"> 980</a>       have h1&#x27; : nb (opp (σ ((v.splitWall).getD 0))) = .empty := by</span>
+<span id="L981"><a href="#L981"> 981</a>         rw [← hσopp ((v.splitWall).getD 0)]</span>
+<span id="L982"><a href="#L982"> 982</a>         have := hframe (opp ((v.splitWall).getD 0))</span>
+<span id="L983"><a href="#L983"> 983</a>         simp only [perm] at this</span>
+<span id="L984"><a href="#L984"> 984</a>         have hcwo : (canon nb) (opp ((v.splitWall).getD 0)) = .empty := by</span>
+<span id="L985"><a href="#L985"> 985</a>           rw [← hvb]; exact hw.2</span>
+<span id="L986"><a href="#L986"> 986</a>         rw [hcwo] at this</span>
+<span id="L987"><a href="#L987"> 987</a>         exact this</span>
+<span id="L988"><a href="#L988"> 988</a>       have h2&#x27; : nb (opp (canonFrame nb ((v.splitWall).getD 0))) = .empty := by</span>
+<span id="L989"><a href="#L989"> 989</a>         rw [← h0opp ((v.splitWall).getD 0)]</span>
+<span id="L990"><a href="#L990"> 990</a>         have := canonFrame_frame nb (opp ((v.splitWall).getD 0))</span>
+<span id="L991"><a href="#L991"> 991</a>         simp only [perm] at this</span>
+<span id="L992"><a href="#L992"> 992</a>         have hcwo : (canon nb) (opp ((v.splitWall).getD 0)) = .empty := by</span>
+<span id="L993"><a href="#L993"> 993</a>           rw [← hvb]; exact hw.2</span>
+<span id="L994"><a href="#L994"> 994</a>         rw [hcwo] at this</span>
+<span id="L995"><a href="#L995"> 995</a>         exact this</span>
+<span id="L996"><a href="#L996"> 996</a>       exact (hraw _ h1 h1&#x27;).trans (hraw _ h2 h2&#x27;).symm</span>
+<span id="L997"><a href="#L997"> 997</a>     rw [hd&#x27;]</span>
+<span id="L998"><a href="#L998"> 998</a>     rw [hσopp, hσw, h0opp]</span>
+<span id="L999"><a href="#L999"> 999</a> </span>
+<span id="L1000"><a href="#L1000">1000</a> /-! ## The scheduler does not matter -/</span>
+<span id="L1001"><a href="#L1001">1001</a> </span>
+<span id="L1002"><a href="#L1002">1002</a> /-- **No move is ever decided by the scheduler.**  The round of the game does not depend on</span>
+<span id="L1003"><a href="#L1003">1003</a> the frames the scheduler picks: the frames that realise the canonical view of a robot all</span>
+<span id="L1004"><a href="#L1004">1004</a> give the same world direction (`frames_agree`). -/</span>
+<span id="L1005"><a href="#L1005">1005</a> theorem stepAdv_eq_step {m n : ℕ} (c : Config m n) (σ : Fin 3 → (Dir → Dir))</span>
+<span id="L1006"><a href="#L1006">1006</a>     (hσ : ∀ i, σ i ∈ syms)</span>
+<span id="L1007"><a href="#L1007">1007</a>     (hσ&#x27; : ∀ i j, (perm (σ i) (neighbourhood c (c i).pos)) j</span>
+<span id="L1008"><a href="#L1008">1008</a>       = (canon (neighbourhood c (c i).pos)) j) :</span>
+<span id="L1009"><a href="#L1009">1009</a>     stepAdv m n σ c = step m n c := by</span>
+<span id="L1010"><a href="#L1010">1010</a>   funext i</span>
+<span id="L1011"><a href="#L1011">1011</a>   unfold step stepAdv newBot</span>
+<span id="L1012"><a href="#L1012">1012</a>   generalize hac : action (viewOf c i) = a</span>
+<span id="L1013"><a href="#L1013">1013</a>   cases a with</span>
+<span id="L1014"><a href="#L1014">1014</a>   | mk col mv =&gt;</span>
+<span id="L1015"><a href="#L1015">1015</a>     cases mv with</span>
+<span id="L1016"><a href="#L1016">1016</a>     | stay =&gt; simp</span>
+<span id="L1017"><a href="#L1017">1017</a>     | step d =&gt;</span>
+<span id="L1018"><a href="#L1018">1018</a>       have ha : action (viewOf c i) = (col, .step d) := by rw [← hac]</span>
+<span id="L1019"><a href="#L1019">1019</a>       -- the rule table gives a choice</span>
+<span id="L1020"><a href="#L1020">1020</a>       have hex : ∃ ch, choice (viewOf c i) = some (col, ch) ∧ ch.dirIn (viewOf c i) = some d := by</span>
+<span id="L1021"><a href="#L1021">1021</a>         cases hc : choice (viewOf c i) with</span>
+<span id="L1022"><a href="#L1022">1022</a>         | none =&gt; simp [hc, action] at ha</span>
+<span id="L1023"><a href="#L1023">1023</a>         | some p =&gt;</span>
+<span id="L1024"><a href="#L1024">1024</a>           obtain ⟨col&#x27;, ch⟩ := p</span>
+<span id="L1025"><a href="#L1025">1025</a>           have h2 : action (viewOf c i) = (col&#x27;, match ch.dirIn (viewOf c i) with</span>
+<span id="L1026"><a href="#L1026">1026</a>               | none =&gt; Move.stay | some d&#x27; =&gt; Move.step d&#x27;) := by</span>
+<span id="L1027"><a href="#L1027">1027</a>             simp only [hc, action, Option.some.injEq, Option.some.inj]</span>
+<span id="L1028"><a href="#L1028">1028</a>           have h3 : (match ch.dirIn (viewOf c i) with</span>
+<span id="L1029"><a href="#L1029">1029</a>               | none =&gt; Move.stay | some d&#x27; =&gt; Move.step d&#x27;) = Move.step d := by</span>
+<span id="L1030"><a href="#L1030">1030</a>             rw [ha] at h2</span>
+<span id="L1031"><a href="#L1031">1031</a>             exact (congrArg Prod.snd h2).symm</span>
+<span id="L1032"><a href="#L1032">1032</a>           have hcol : col&#x27; = col := by</span>
+<span id="L1033"><a href="#L1033">1033</a>             rw [ha] at h2</span>
+<span id="L1034"><a href="#L1034">1034</a>             exact (congrArg Prod.fst h2).symm</span>
+<span id="L1035"><a href="#L1035">1035</a>           refine ⟨ch, ?_, ?_⟩</span>
+<span id="L1036"><a href="#L1036">1036</a>           · rw [hcol]</span>
+<span id="L1037"><a href="#L1037">1037</a>           · cases hdir : ch.dirIn (viewOf c i) with</span>
+<span id="L1038"><a href="#L1038">1038</a>             | none =&gt; simp [hdir] at h3</span>
+<span id="L1039"><a href="#L1039">1039</a>             | some d&#x27; =&gt;</span>
+<span id="L1040"><a href="#L1040">1040</a>               simp only [hdir, Move.step.injEq] at h3</span>
+<span id="L1041"><a href="#L1041">1041</a>               exact congrArg some h3</span>
+<span id="L1042"><a href="#L1042">1042</a>       obtain ⟨ch, hchoice, hdir&#x27;⟩ := hex</span>
+<span id="L1043"><a href="#L1043">1043</a>       have hvalid : DirChoice.Valid (viewOf c i) ch := choice_valid (viewOf c i) col ch hchoice</span>
+<span id="L1044"><a href="#L1044">1044</a>       have hagree : σ i d = canonFrame (neighbourhood c (c i).pos) d :=</span>
+<span id="L1045"><a href="#L1045">1045</a>         frames_agree (neighbourhood c (c i).pos) (viewOf c i) (by rfl) col ch hvalid (σ i)</span>
+<span id="L1046"><a href="#L1046">1046</a>           (hσ i) (hσ&#x27; i) d hdir&#x27;</span>
+<span id="L1047"><a href="#L1047">1047</a>       dsimp only</span>
+<span id="L1048"><a href="#L1048">1048</a>       rw [show Option.map (σ i) (some d) = some (σ i d) from rfl]</span>
+<span id="L1049"><a href="#L1049">1049</a>       rw [show Option.map (canonFrame (neighbourhood c (c i).pos)) (some d) =</span>
+<span id="L1050"><a href="#L1050">1050</a>         some (canonFrame (neighbourhood c (c i).pos) d) from rfl]</span>
+<span id="L1051"><a href="#L1051">1051</a>       rw [hagree]</span>
+<span id="L1052"><a href="#L1052">1052</a> </span>
+<span id="L1053"><a href="#L1053">1053</a> /-! ## The run and the machine check -/</span>
+<span id="L1054"><a href="#L1054">1054</a> </span>
+<span id="L1055"><a href="#L1055">1055</a> /-- The starting configuration of the algorithm: a black robot at the corner `(0,0)`, a</span>
+<span id="L1056"><a href="#L1056">1056</a> white robot at `(2,0)` and a black robot at `(3,0)`.  This is the start of</span>
+<span id="L1057"><a href="#L1057">1057</a> `search/grid2/alg32.py` (line 27); it needs `m ≥ 4`. -/</span>
+<span id="L1058"><a href="#L1058">1058</a> def start (m n : ℕ) : Config m n := fun i =&gt;</span>
+<span id="L1059"><a href="#L1059">1059</a>   match i with</span>
+<span id="L1060"><a href="#L1060">1060</a>   | 0 =&gt; ⟨(0, 0), .K⟩</span>
+<span id="L1061"><a href="#L1061">1061</a>   | 1 =&gt; ⟨(2, 0), .W⟩</span>
+<span id="L1062"><a href="#L1062">1062</a>   | 2 =&gt; ⟨(3, 0), .K⟩</span>
+<span id="L1063"><a href="#L1063">1063</a> </span>
+<span id="L1064"><a href="#L1064">1064</a> /-- The configuration of the robots after `t` rounds. -/</span>
+<span id="L1065"><a href="#L1065">1065</a> def run (m n : ℕ) (c₀ : Config m n) : ℕ → Config m n</span>
+<span id="L1066"><a href="#L1066">1066</a>   | 0 =&gt; c₀</span>
+<span id="L1067"><a href="#L1067">1067</a>   | t + 1 =&gt; step m n (run m n c₀ t)</span>
+<span id="L1068"><a href="#L1068">1068</a> </span>
+<span id="L1069"><a href="#L1069">1069</a> /-- The views of the table `viewTable`, as a list. -/</span>
+<span id="L1070"><a href="#L1070">1070</a> def viewTableViews : List View := viewTable.map Prod.fst</span>
+<span id="L1071"><a href="#L1071">1071</a> </span>
+<span id="L1072"><a href="#L1072">1072</a> /-- Equality of two views, as a Boolean test. -/</span>
+<span id="L1073"><a href="#L1073">1073</a> def View.beq (a b : View) : Bool :=</span>
+<span id="L1074"><a href="#L1074">1074</a>   (a.own == b.own) &amp;&amp; (a.self == b.self) &amp;&amp; nbEq a.nb b.nb</span>
+<span id="L1075"><a href="#L1075">1075</a> </span>
+<span id="L1076"><a href="#L1076">1076</a> /-- Is the view `v` one of the views of `viewTable`? -/</span>
+<span id="L1077"><a href="#L1077">1077</a> def memView (v : View) : List View → Bool</span>
+<span id="L1078"><a href="#L1078">1078</a>   | [] =&gt; false</span>
+<span id="L1079"><a href="#L1079">1079</a>   | w :: ws =&gt; View.beq v w || memView v ws</span>
+<span id="L1080"><a href="#L1080">1080</a> </span>
+<span id="L1081"><a href="#L1081">1081</a> /-- Do all the robots of the configuration `c` see a view of `viewTable`?  On each of these</span>
+<span id="L1082"><a href="#L1082">1082</a> views the rule table of this file takes the same action as the code `search/grid2/alg32.py`</span>
+<span id="L1083"><a href="#L1083">1083</a> (`viewTable_correct`), so a run that stays inside `viewTable` is a run of that code. -/</span>
+<span id="L1084"><a href="#L1084">1084</a> def viewsIn (c : Config m n) : Bool :=</span>
+<span id="L1085"><a href="#L1085">1085</a>   (List.finRange 3).all fun i =&gt; memView (viewOf c i) viewTableViews</span>
+<span id="L1086"><a href="#L1086">1086</a> </span>
+<span id="L1087"><a href="#L1087">1087</a> /-- The run, together with the set of the nodes visited so far and the check that every view</span>
+<span id="L1088"><a href="#L1088">1088</a> seen so far is a view of `viewTable` (so that the run is a run of the code</span>
+<span id="L1089"><a href="#L1089">1089</a> `search/grid2/alg32.py`, and not only of the rule table of this file). -/</span>
+<span id="L1090"><a href="#L1090">1090</a> def runVisited (m n : ℕ) (c₀ : Config m n) : ℕ → Config m n × Finset (Nat × Nat) × Bool</span>
+<span id="L1091"><a href="#L1091">1091</a>   | 0 =&gt; (c₀, (Finset.univ : Finset (Fin 3)).image fun i =&gt; (c₀ i).pos, viewsIn c₀)</span>
+<span id="L1092"><a href="#L1092">1092</a>   | t + 1 =&gt;</span>
+<span id="L1093"><a href="#L1093">1093</a>     let r := runVisited m n c₀ t</span>
+<span id="L1094"><a href="#L1094">1094</a>     let c := r.1</span>
+<span id="L1095"><a href="#L1095">1095</a>     let c&#x27; := step m n c</span>
+<span id="L1096"><a href="#L1096">1096</a>     (c&#x27;, r.2.1 ∪ (Finset.univ : Finset (Fin 3)).image fun i =&gt; (c&#x27; i).pos,</span>
+<span id="L1097"><a href="#L1097">1097</a>       r.2.2 &amp;&amp; viewsIn c&#x27;)</span>
+<span id="L1098"><a href="#L1098">1098</a> </span>
+<span id="L1099"><a href="#L1099">1099</a> /-- The first component of `runVisited` is the run. -/</span>
+<span id="L1100"><a href="#L1100">1100</a> lemma runVisited_run (m n : ℕ) (c₀ : Config m n) (t : ℕ) :</span>
+<span id="L1101"><a href="#L1101">1101</a>     (runVisited m n c₀ t).1 = run m n c₀ t := by</span>
+<span id="L1102"><a href="#L1102">1102</a>   induction t with</span>
+<span id="L1103"><a href="#L1103">1103</a>   | zero =&gt; rfl</span>
+<span id="L1104"><a href="#L1104">1104</a>   | succ t ih =&gt;</span>
+<span id="L1105"><a href="#L1105">1105</a>     simp only [runVisited]</span>
+<span id="L1106"><a href="#L1106">1106</a>     rw [ih]</span>
+<span id="L1107"><a href="#L1107">1107</a>     rfl</span>
+<span id="L1108"><a href="#L1108">1108</a> </span>
+<span id="L1109"><a href="#L1109">1109</a> /-- The number of rounds the machine check lets the algorithm run: the pair shuttles down and</span>
+<span id="L1110"><a href="#L1110">1110</a> up each of the `n - 1` columns that the algorithm sweeps, so the algorithm needs about</span>
+<span id="L1111"><a href="#L1111">1111</a> `2 m (n - 1)` rounds; the code `search/grid2/alg32.py` stops after exactly `2 m n - 4` rounds</span>
+<span id="L1112"><a href="#L1112">1112</a> on every grid, so `2 m n` rounds are enough. -/</span>
+<span id="L1113"><a href="#L1113">1113</a> def rounds (m n : ℕ) : ℕ := 2 * m * n</span>
+<span id="L1114"><a href="#L1114">1114</a> </span>
+<span id="L1115"><a href="#L1115">1115</a> /-- All the nodes of the grid `m x n`. -/</span>
+<span id="L1116"><a href="#L1116">1116</a> def allNodes (m n : ℕ) : Finset (Nat × Nat) := (Finset.range m).product (Finset.range n)</span>
+<span id="L1117"><a href="#L1117">1117</a> </span>
+<span id="L1118"><a href="#L1118">1118</a> /-- The final configuration of the algorithm: the three robots are in the final tower at the</span>
+<span id="L1119"><a href="#L1119">1119</a> north-east corner of the grid.  This is the end of the last phase of the report</span>
+<span id="L1120"><a href="#L1120">1120</a> (Section 4.2: &quot;the tower sees the east wall opposite the marker and stays; the marker steps</span>
+<span id="L1121"><a href="#L1121">1121</a> onto it, and the 3-tower is terminal&quot;). -/</span>
+<span id="L1122"><a href="#L1122">1122</a> def finalConfig (m n : ℕ) : Config m n := fun i =&gt;</span>
+<span id="L1123"><a href="#L1123">1123</a>   match i with</span>
+<span id="L1124"><a href="#L1124">1124</a>   | 0 =&gt; ⟨(0, n - 1), .K⟩</span>
+<span id="L1125"><a href="#L1125">1125</a>   | 1 =&gt; ⟨(0, n - 1), .W⟩</span>
+<span id="L1126"><a href="#L1126">1126</a>   | 2 =&gt; ⟨(0, n - 1), .W⟩</span>
+<span id="L1127"><a href="#L1127">1127</a> </span>
+<span id="L1128"><a href="#L1128">1128</a> /-- The machine check of one grid, as a Boolean conjunction of four facts: the algorithm visits</span>
+<span id="L1129"><a href="#L1129">1129</a> every node of the grid; the robots have stopped for ever at the end of the run; the run uses</span>
+<span id="L1130"><a href="#L1130">1130</a> only the views of `viewTable` (on which this file and the code `search/grid2/alg32.py` agree);</span>
+<span id="L1131"><a href="#L1131">1131</a> and the robots end in the final tower at the north-east corner. -/</span>
+<span id="L1132"><a href="#L1132">1132</a> def checkGrid (m n : ℕ) : Bool :=</span>
+<span id="L1133"><a href="#L1133">1133</a>   let r := runVisited m n (start m n) (rounds m n)</span>
+<span id="L1134"><a href="#L1134">1134</a>   decide (r.2.1 = allNodes m n) &amp;&amp;</span>
+<span id="L1135"><a href="#L1135">1135</a>     (decide (step m n r.1 = r.1) &amp;&amp; (r.2.2 &amp;&amp; decide (r.1 = finalConfig m n)))</span>
+<span id="L1136"><a href="#L1136">1136</a> </span>
+<span id="L1137"><a href="#L1137">1137</a> /-- What the machine check of one grid establishes. -/</span>
+<span id="L1138"><a href="#L1138">1138</a> theorem checkGrid_spec (m n : ℕ) (h : checkGrid m n = true) :</span>
+<span id="L1139"><a href="#L1139">1139</a>     ((runVisited m n (start m n) (rounds m n)).2.1 = allNodes m n) ∧</span>
+<span id="L1140"><a href="#L1140">1140</a>     (step m n (runVisited m n (start m n) (rounds m n)).1</span>
+<span id="L1141"><a href="#L1141">1141</a>       = (runVisited m n (start m n) (rounds m n)).1) ∧</span>
+<span id="L1142"><a href="#L1142">1142</a>     ((runVisited m n (start m n) (rounds m n)).2.2 = true) ∧</span>
+<span id="L1143"><a href="#L1143">1143</a>     ((runVisited m n (start m n) (rounds m n)).1 = finalConfig m n) := by</span>
+<span id="L1144"><a href="#L1144">1144</a>   have h&#x27; : (decide ((runVisited m n (start m n) (rounds m n)).2.1 = allNodes m n) = true) ∧</span>
+<span id="L1145"><a href="#L1145">1145</a>       (decide (step m n (runVisited m n (start m n) (rounds m n)).1 =</span>
+<span id="L1146"><a href="#L1146">1146</a>         (runVisited m n (start m n) (rounds m n)).1) = true) ∧</span>
+<span id="L1147"><a href="#L1147">1147</a>       ((runVisited m n (start m n) (rounds m n)).2.2 = true) ∧</span>
+<span id="L1148"><a href="#L1148">1148</a>       (decide ((runVisited m n (start m n) (rounds m n)).1 = finalConfig m n) = true) := by</span>
+<span id="L1149"><a href="#L1149">1149</a>     simp only [checkGrid, Bool.and_eq_true] at h</span>
+<span id="L1150"><a href="#L1150">1150</a>     exact h</span>
+<span id="L1151"><a href="#L1151">1151</a>   exact ⟨of_decide_eq_true h&#x27;.1, of_decide_eq_true h&#x27;.2.1, h&#x27;.2.2.1, of_decide_eq_true h&#x27;.2.2.2⟩</span>
+<span id="L1152"><a href="#L1152">1152</a> </span>
+<span id="L1153"><a href="#L1153">1153</a> /-- The machine check of all the grids with `4 ≤ m ≤ 7` and `3 ≤ n ≤ 7`. -/</span>
+<span id="L1154"><a href="#L1154">1154</a> def checkAll : Bool :=</span>
+<span id="L1155"><a href="#L1155">1155</a>   (List.range 8).all fun m =&gt; (List.range 8).all fun n =&gt;</span>
+<span id="L1156"><a href="#L1156">1156</a>     if decide (4 ≤ m &amp;&amp; m ≤ 7 &amp;&amp; 3 ≤ n &amp;&amp; n ≤ 7) then checkGrid m n else true</span>
+<span id="L1157"><a href="#L1157">1157</a> </span>
+<span id="L1158"><a href="#L1158">1158</a> /-- **The algorithm explores every grid with `4 ≤ m ≤ 7` and `3 ≤ n ≤ 7` and terminates.**</span>
+<span id="L1159"><a href="#L1159">1159</a> The kernel checks this; no move is ever decided by the scheduler, so a single execution</span>
+<span id="L1160"><a href="#L1160">1160</a> suffices (`stepAdv_eq_step`, `runAdv_eq_run`). -/</span>
+<span id="L1161"><a href="#L1161">1161</a> theorem checkAll_eq : checkAll = true := by</span>
+<span id="L1162"><a href="#L1162">1162</a>   set_option maxRecDepth 100000 in</span>
+<span id="L1163"><a href="#L1163">1163</a>   decide +kernel</span>
+<span id="L1164"><a href="#L1164">1164</a> </span>
+<span id="L1165"><a href="#L1165">1165</a> /-- On every grid with `4 ≤ m ≤ 7` and `3 ≤ n ≤ 7` the machine check succeeds. -/</span>
+<span id="L1166"><a href="#L1166">1166</a> theorem grid_ok (m n : ℕ) (hm : 4 ≤ m) (hm&#x27; : m ≤ 7) (hn : 3 ≤ n) (hn&#x27; : n ≤ 7) :</span>
+<span id="L1167"><a href="#L1167">1167</a>     checkGrid m n = true := by</span>
+<span id="L1168"><a href="#L1168">1168</a>   have h := List.all_eq_true.mp checkAll_eq</span>
+<span id="L1169"><a href="#L1169">1169</a>   have h1 := List.all_eq_true.mp (h m (List.mem_range.mpr (by omega)))</span>
+<span id="L1170"><a href="#L1170">1170</a>   have h2 := h1 n (List.mem_range.mpr (by omega))</span>
+<span id="L1171"><a href="#L1171">1171</a>   have hcond : (decide (4 ≤ m &amp;&amp; m ≤ 7 &amp;&amp; 3 ≤ n &amp;&amp; n ≤ 7)) = true := by</span>
+<span id="L1172"><a href="#L1172">1172</a>     have h : 4 ≤ m ∧ m ≤ 7 ∧ 3 ≤ n ∧ n ≤ 7 := by omega</span>
+<span id="L1173"><a href="#L1173">1173</a>     simp [h]</span>
+<span id="L1174"><a href="#L1174">1174</a>   simp only [ite_eq_left hcond] at h2</span>
+<span id="L1175"><a href="#L1175">1175</a>   exact h2</span>
+<span id="L1176"><a href="#L1176">1176</a> </span>
+<span id="L1177"><a href="#L1177">1177</a> /-- The four facts of the machine check, on a grid with `4 ≤ m ≤ 7` and `3 ≤ n ≤ 7`. -/</span>
+<span id="L1178"><a href="#L1178">1178</a> theorem grid_facts (m n : ℕ) (hm : 4 ≤ m) (hm&#x27; : m ≤ 7) (hn : 3 ≤ n) (hn&#x27; : n ≤ 7) :</span>
+<span id="L1179"><a href="#L1179">1179</a>     ((runVisited m n (start m n) (rounds m n)).2.1 = allNodes m n) ∧</span>
+<span id="L1180"><a href="#L1180">1180</a>     (step m n (runVisited m n (start m n) (rounds m n)).1</span>
+<span id="L1181"><a href="#L1181">1181</a>       = (runVisited m n (start m n) (rounds m n)).1) ∧</span>
+<span id="L1182"><a href="#L1182">1182</a>     ((runVisited m n (start m n) (rounds m n)).2.2 = true) ∧</span>
+<span id="L1183"><a href="#L1183">1183</a>     ((runVisited m n (start m n) (rounds m n)).1 = finalConfig m n) :=</span>
+<span id="L1184"><a href="#L1184">1184</a>   checkGrid_spec m n (grid_ok m n hm hm&#x27; hn hn&#x27;)</span>
+<span id="L1185"><a href="#L1185">1185</a> </span>
+<span id="L1186"><a href="#L1186">1186</a> /-- **The machine check is not vacuous.**  On the two-column grids the algorithm stops after</span>
+<span id="L1187"><a href="#L1187">1187</a> a few rounds without exploring the grid — the caveat of the report (Section 6: the grids</span>
+<span id="L1188"><a href="#L1188">1188</a> `m x 2` are not covered) — so the machine check fails there. -/</span>
+<span id="L1189"><a href="#L1189">1189</a> theorem checkGrid_two_columns_false (m : ℕ) (hm : 4 ≤ m) (hm&#x27; : m ≤ 7) :</span>
+<span id="L1190"><a href="#L1190">1190</a>     checkGrid m 2 = false := by</span>
+<span id="L1191"><a href="#L1191">1191</a>   rcases (show m = 4 ∨ m = 5 ∨ m = 6 ∨ m = 7 by omega) with rfl | rfl | rfl | rfl &lt;;&gt;</span>
+<span id="L1192"><a href="#L1192">1192</a>     decide +kernel</span>
+<span id="L1193"><a href="#L1193">1193</a> </span>
+<span id="L1194"><a href="#L1194">1194</a> /-- **Result (B), in general.**  On every grid with `m ≥ 4` rows and `n ≥ 3` columns, the</span>
+<span id="L1195"><a href="#L1195">1195</a> algorithm of `search/grid2/alg32.py` — three robots, two colours, the fixed start at the</span>
+<span id="L1196"><a href="#L1196">1196</a> corner — explores every node of the grid and the robots stop for ever.</span>
+<span id="L1197"><a href="#L1197">1197</a> </span>
+<span id="L1198"><a href="#L1198">1198</a> This is the general statement of result (B) of `proof/grid-two-robots.md` (Section 4.2).  The</span>
+<span id="L1199"><a href="#L1199">1199</a> report proves it by the **phase argument**: the marker robot stays on the north wall just</span>
+<span id="L1200"><a href="#L1200">1200</a> west of the column being swept, the pair (leader and follower) shuttles down and up that</span>
+<span id="L1201"><a href="#L1201">1201</a> column, the tower shifts east after each column, and the last column leaves the three</span>
+<span id="L1202"><a href="#L1202">1202</a> robots in the final tower at the north-east corner; the column-0 hand-over (five rounds,</span>
+<span id="L1203"><a href="#L1203">1203</a> the seven extra views of `alg32.py`) brings the pair from column 0 to column 1.  The</span>
+<span id="L1204"><a href="#L1204">1204</a> machine check `grid_ok` covers the grids with `4 ≤ m ≤ 7` and `3 ≤ n ≤ 7`; the phase</span>
+<span id="L1205"><a href="#L1205">1205</a> argument is not formalised here. -/</span>
+<span id="L1206"><a href="#L1206">1206</a> def ThreeRobotsTwoColoursExplore (m n : ℕ) : Prop :=</span>
+<span id="L1207"><a href="#L1207">1207</a>   ∃ T, (run m n (start m n) (T + 1) = run m n (start m n) T) ∧</span>
+<span id="L1208"><a href="#L1208">1208</a>     (allNodes m n ⊆ (runVisited m n (start m n) T).2.1)</span>
+<span id="L1209"><a href="#L1209">1209</a> </span>
+<span id="L1210"><a href="#L1210">1210</a> /-- **Result (B), in general, with the end of the last phase.**  As</span>
+<span id="L1211"><a href="#L1211">1211</a> `ThreeRobotsTwoColoursExplore`, and moreover the robots end in the final tower at the</span>
+<span id="L1212"><a href="#L1212">1212</a> north-east corner of the grid, which is the last step of the phase argument of the report</span>
+<span id="L1213"><a href="#L1213">1213</a> (Section 4.2). -/</span>
+<span id="L1214"><a href="#L1214">1214</a> def ThreeRobotsTwoColoursEndAtCorner (m n : ℕ) : Prop :=</span>
+<span id="L1215"><a href="#L1215">1215</a>   ∃ T, (run m n (start m n) (T + 1) = run m n (start m n) T) ∧</span>
+<span id="L1216"><a href="#L1216">1216</a>     (allNodes m n ⊆ (runVisited m n (start m n) T).2.1) ∧</span>
+<span id="L1217"><a href="#L1217">1217</a>     (run m n (start m n) T = finalConfig m n)</span>
+<span id="L1218"><a href="#L1218">1218</a> </span>
+<span id="L1219"><a href="#L1219">1219</a> /-- On every grid with `4 ≤ m ≤ 7` and `3 ≤ n ≤ 7`, the algorithm explores every node of</span>
+<span id="L1220"><a href="#L1220">1220</a> the grid and the robots stop for ever. -/</span>
+<span id="L1221"><a href="#L1221">1221</a> theorem explores_and_terminates (m n : ℕ) (hm : 4 ≤ m) (hm&#x27; : m ≤ 7) (hn : 3 ≤ n) (hn&#x27; : n ≤ 7) :</span>
+<span id="L1222"><a href="#L1222">1222</a>     ThreeRobotsTwoColoursExplore m n := by</span>
+<span id="L1223"><a href="#L1223">1223</a>   obtain ⟨hvis, hstep, _, _⟩ := grid_facts m n hm hm&#x27; hn hn&#x27;</span>
+<span id="L1224"><a href="#L1224">1224</a>   refine ⟨rounds m n, ?_, ?_⟩</span>
+<span id="L1225"><a href="#L1225">1225</a>   · -- the robots have stopped for ever</span>
+<span id="L1226"><a href="#L1226">1226</a>     have hstep&#x27; : step m n (run m n (start m n) (rounds m n)) = run m n (start m n) (rounds m n) := by</span>
+<span id="L1227"><a href="#L1227">1227</a>       rw [runVisited_run] at hstep</span>
+<span id="L1228"><a href="#L1228">1228</a>       exact hstep</span>
+<span id="L1229"><a href="#L1229">1229</a>     rw [show run m n (start m n) (rounds m n + 1) =</span>
+<span id="L1230"><a href="#L1230">1230</a>       step m n (run m n (start m n) (rounds m n)) from rfl]</span>
+<span id="L1231"><a href="#L1231">1231</a>     exact hstep&#x27;</span>
+<span id="L1232"><a href="#L1232">1232</a>   · -- every node has been visited</span>
+<span id="L1233"><a href="#L1233">1233</a>     have hvis&#x27; : (runVisited m n (start m n) (rounds m n)).2.1 = allNodes m n := hvis</span>
+<span id="L1234"><a href="#L1234">1234</a>     rw [hvis&#x27;]</span>
+<span id="L1235"><a href="#L1235">1235</a> </span>
+<span id="L1236"><a href="#L1236">1236</a> /-- On every grid with `4 ≤ m ≤ 7` and `3 ≤ n ≤ 7`, the algorithm explores every node of the</span>
+<span id="L1237"><a href="#L1237">1237</a> grid, the robots stop for ever, and they end in the final tower at the north-east corner. -/</span>
+<span id="L1238"><a href="#L1238">1238</a> theorem explores_terminates_and_ends_at_corner (m n : ℕ) (hm : 4 ≤ m) (hm&#x27; : m ≤ 7)</span>
+<span id="L1239"><a href="#L1239">1239</a>     (hn : 3 ≤ n) (hn&#x27; : n ≤ 7) : ThreeRobotsTwoColoursEndAtCorner m n := by</span>
+<span id="L1240"><a href="#L1240">1240</a>   obtain ⟨hvis, hstep, _, hfin⟩ := grid_facts m n hm hm&#x27; hn hn&#x27;</span>
+<span id="L1241"><a href="#L1241">1241</a>   refine ⟨rounds m n, ?_, ?_, ?_⟩</span>
+<span id="L1242"><a href="#L1242">1242</a>   · -- the robots have stopped for ever</span>
+<span id="L1243"><a href="#L1243">1243</a>     have hstep&#x27; : step m n (run m n (start m n) (rounds m n)) = run m n (start m n) (rounds m n) := by</span>
+<span id="L1244"><a href="#L1244">1244</a>       rw [runVisited_run] at hstep</span>
+<span id="L1245"><a href="#L1245">1245</a>       exact hstep</span>
+<span id="L1246"><a href="#L1246">1246</a>     rw [show run m n (start m n) (rounds m n + 1) =</span>
+<span id="L1247"><a href="#L1247">1247</a>       step m n (run m n (start m n) (rounds m n)) from rfl]</span>
+<span id="L1248"><a href="#L1248">1248</a>     exact hstep&#x27;</span>
+<span id="L1249"><a href="#L1249">1249</a>   · -- every node has been visited</span>
+<span id="L1250"><a href="#L1250">1250</a>     have hvis&#x27; : (runVisited m n (start m n) (rounds m n)).2.1 = allNodes m n := hvis</span>
+<span id="L1251"><a href="#L1251">1251</a>     rw [hvis&#x27;]</span>
+<span id="L1252"><a href="#L1252">1252</a>   · -- the robots are in the final tower at the north-east corner</span>
+<span id="L1253"><a href="#L1253">1253</a>     have hfin&#x27; : run m n (start m n) (rounds m n) = finalConfig m n := by</span>
+<span id="L1254"><a href="#L1254">1254</a>       rw [runVisited_run] at hfin</span>
+<span id="L1255"><a href="#L1255">1255</a>       exact hfin</span>
+<span id="L1256"><a href="#L1256">1256</a>     exact hfin&#x27;</span>
+<span id="L1257"><a href="#L1257">1257</a> </span>
+<span id="L1258"><a href="#L1258">1258</a> /-! ## The scheduler does not matter, round after round -/</span>
+<span id="L1259"><a href="#L1259">1259</a> </span>
+<span id="L1260"><a href="#L1260">1260</a> /-- An execution in which the scheduler chooses, in every round, a frame for every robot:</span>
+<span id="L1261"><a href="#L1261">1261</a> `σ t i` is the frame the scheduler gives to robot `i` in round `t`. -/</span>
+<span id="L1262"><a href="#L1262">1262</a> def runAdv (m n : ℕ) (σ : ℕ → Fin 3 → (Dir → Dir)) (c₀ : Config m n) : ℕ → Config m n</span>
+<span id="L1263"><a href="#L1263">1263</a>   | 0 =&gt; c₀</span>
+<span id="L1264"><a href="#L1264">1264</a>   | t + 1 =&gt; stepAdv m n (σ t) (runAdv m n σ c₀ t)</span>
+<span id="L1265"><a href="#L1265">1265</a> </span>
+<span id="L1266"><a href="#L1266">1266</a> /-- **For every choice of the scheduler, the execution is the same.**  The scheduler may pick,</span>
+<span id="L1267"><a href="#L1267">1267</a> in every round and for every robot, any frame that realises the canonical view of that robot;</span>
+<span id="L1268"><a href="#L1268">1268</a> the resulting execution is the execution of `run`, because no move of the algorithm is ever</span>
+<span id="L1269"><a href="#L1269">1269</a> decided by the scheduler (`frames_agree`).  This is what licenses a single machine check of</span>
+<span id="L1270"><a href="#L1270">1270</a> the algorithm: it settles the executions of *all* the schedulers at once. -/</span>
+<span id="L1271"><a href="#L1271">1271</a> theorem runAdv_eq_run (m n : ℕ) (σ : ℕ → Fin 3 → (Dir → Dir)) (c₀ : Config m n)</span>
+<span id="L1272"><a href="#L1272">1272</a>     (h : ∀ t i, σ t i ∈ syms ∧</span>
+<span id="L1273"><a href="#L1273">1273</a>       ∀ j, (perm (σ t i) (neighbourhood (run m n c₀ t) (run m n c₀ t i).pos)) j</span>
+<span id="L1274"><a href="#L1274">1274</a>         = (canon (neighbourhood (run m n c₀ t) (run m n c₀ t i).pos)) j) :</span>
+<span id="L1275"><a href="#L1275">1275</a>     ∀ t, runAdv m n σ c₀ t = run m n c₀ t := by</span>
+<span id="L1276"><a href="#L1276">1276</a>   intro t</span>
+<span id="L1277"><a href="#L1277">1277</a>   induction t with</span>
+<span id="L1278"><a href="#L1278">1278</a>   | zero =&gt; rfl</span>
+<span id="L1279"><a href="#L1279">1279</a>   | succ t ih =&gt;</span>
+<span id="L1280"><a href="#L1280">1280</a>     have h&#x27; : ∀ i, σ t i ∈ syms ∧</span>
+<span id="L1281"><a href="#L1281">1281</a>         ∀ j, (perm (σ t i) (neighbourhood (runAdv m n σ c₀ t) (runAdv m n σ c₀ t i).pos)) j</span>
+<span id="L1282"><a href="#L1282">1282</a>           = (canon (neighbourhood (runAdv m n σ c₀ t) (runAdv m n σ c₀ t i).pos)) j := by</span>
+<span id="L1283"><a href="#L1283">1283</a>       intro i</span>
+<span id="L1284"><a href="#L1284">1284</a>       rw [ih]</span>
+<span id="L1285"><a href="#L1285">1285</a>       exact h t i</span>
+<span id="L1286"><a href="#L1286">1286</a>     have hstep : stepAdv m n (σ t) (runAdv m n σ c₀ t) = step m n (runAdv m n σ c₀ t) :=</span>
+<span id="L1287"><a href="#L1287">1287</a>       stepAdv_eq_step (runAdv m n σ c₀ t) (σ t) (fun i =&gt; (h&#x27; i).1) (fun i j =&gt; (h&#x27; i).2 j)</span>
+<span id="L1288"><a href="#L1288">1288</a>     show stepAdv m n (σ t) (runAdv m n σ c₀ t) = run m n c₀ (t + 1)</span>
+<span id="L1289"><a href="#L1289">1289</a>     rw [hstep, ih]</span>
+<span id="L1290"><a href="#L1290">1290</a>     rfl</span>
+<span id="L1291"><a href="#L1291">1291</a> </span>
+<span id="L1292"><a href="#L1292">1292</a> /-- **Result (B), for every scheduler.**  On every grid with `4 ≤ m ≤ 7` and `3 ≤ n ≤ 7`,</span>
+<span id="L1293"><a href="#L1293">1293</a> the algorithm explores every node of the grid and the robots stop for ever, *whatever the</span>
+<span id="L1294"><a href="#L1294">1294</a> scheduler does*: the scheduler only chooses the frames that realise the canonical views of</span>
+<span id="L1295"><a href="#L1295">1295</a> the robots, and the execution does not depend on those choices. -/</span>
+<span id="L1296"><a href="#L1296">1296</a> theorem explores_and_terminates_for_every_scheduler (m n : ℕ) (hm : 4 ≤ m) (hm&#x27; : m ≤ 7)</span>
+<span id="L1297"><a href="#L1297">1297</a>     (hn : 3 ≤ n) (hn&#x27; : n ≤ 7) (σ : ℕ → Fin 3 → (Dir → Dir))</span>
+<span id="L1298"><a href="#L1298">1298</a>     (h : ∀ t i, σ t i ∈ syms ∧</span>
+<span id="L1299"><a href="#L1299">1299</a>       ∀ j, (perm (σ t i) (neighbourhood (run m n (start m n) t) (run m n (start m n) t i).pos)) j</span>
+<span id="L1300"><a href="#L1300">1300</a>         = (canon (neighbourhood (run m n (start m n) t) (run m n (start m n) t i).pos)) j) :</span>
+<span id="L1301"><a href="#L1301">1301</a>     ∃ T, (runAdv m n σ (start m n) (T + 1) = runAdv m n σ (start m n) T) ∧</span>
+<span id="L1302"><a href="#L1302">1302</a>       (allNodes m n ⊆ (runVisited m n (start m n) T).2.1) := by</span>
+<span id="L1303"><a href="#L1303">1303</a>   obtain ⟨T, hstop, hvis⟩ := explores_and_terminates m n hm hm&#x27; hn hn&#x27;</span>
+<span id="L1304"><a href="#L1304">1304</a>   refine ⟨T, ?_, hvis⟩</span>
+<span id="L1305"><a href="#L1305">1305</a>   rw [runAdv_eq_run m n σ (start m n) h, runAdv_eq_run m n σ (start m n) h]</span>
+<span id="L1306"><a href="#L1306">1306</a>   exact hstop</span>
+<span id="L1307"><a href="#L1307">1307</a> </span>
+<span id="L1308"><a href="#L1308">1308</a> /-- The **canonical scheduler**: in every round, every robot is given the frame that realises</span>
+<span id="L1309"><a href="#L1309">1309</a> the canonical view of its neighbourhood.  This is the choice the simulation of</span>
+<span id="L1310"><a href="#L1310">1310</a> `search/grid2/model.py` makes (the first symmetry realising the canonical view), and it shows</span>
+<span id="L1311"><a href="#L1311">1311</a> that the hypothesis of `explores_and_terminates_for_every_scheduler` is satisfiable. -/</span>
+<span id="L1312"><a href="#L1312">1312</a> def canonicalScheduler (m n : ℕ) : ℕ → Fin 3 → (Dir → Dir) :=</span>
+<span id="L1313"><a href="#L1313">1313</a>   fun t i =&gt; canonFrame (neighbourhood (run m n (start m n) t) (run m n (start m n) t i).pos)</span>
+<span id="L1314"><a href="#L1314">1314</a> </span>
+<span id="L1315"><a href="#L1315">1315</a> /-- The canonical scheduler is admissible: its frames are symmetries of the square and they</span>
+<span id="L1316"><a href="#L1316">1316</a> realise the canonical view of every robot, in every round. -/</span>
+<span id="L1317"><a href="#L1317">1317</a> theorem canonicalScheduler_admissible (m n : ℕ) :</span>
+<span id="L1318"><a href="#L1318">1318</a>     ∀ t i, canonicalScheduler m n t i ∈ syms ∧</span>
+<span id="L1319"><a href="#L1319">1319</a>       ∀ j, (perm (canonicalScheduler m n t i)</span>
+<span id="L1320"><a href="#L1320">1320</a>           (neighbourhood (run m n (start m n) t) (run m n (start m n) t i).pos)) j</span>
+<span id="L1321"><a href="#L1321">1321</a>         = (canon (neighbourhood (run m n (start m n) t) (run m n (start m n) t i).pos)) j := by</span>
+<span id="L1322"><a href="#L1322">1322</a>   intro t i</span>
+<span id="L1323"><a href="#L1323">1323</a>   refine ⟨(canonFrame_spec _).1, ?_⟩</span>
+<span id="L1324"><a href="#L1324">1324</a>   intro j</span>
+<span id="L1325"><a href="#L1325">1325</a>   exact canonFrame_frame _ j</span>
+<span id="L1326"><a href="#L1326">1326</a> </span>
+<span id="L1327"><a href="#L1327">1327</a> /-- **Result (B), for the canonical scheduler.**  On every grid with `4 ≤ m ≤ 7` and</span>
+<span id="L1328"><a href="#L1328">1328</a> `3 ≤ n ≤ 7`, the algorithm explores every node of the grid and the robots stop for ever;</span>
+<span id="L1329"><a href="#L1329">1329</a> this is the concrete scheduler of the simulation, and it is one instance of</span>
+<span id="L1330"><a href="#L1330">1330</a> `explores_and_terminates_for_every_scheduler`. -/</span>
+<span id="L1331"><a href="#L1331">1331</a> theorem explores_and_terminates_canonical_scheduler (m n : ℕ) (hm : 4 ≤ m) (hm&#x27; : m ≤ 7)</span>
+<span id="L1332"><a href="#L1332">1332</a>     (hn : 3 ≤ n) (hn&#x27; : n ≤ 7) :</span>
+<span id="L1333"><a href="#L1333">1333</a>     ∃ T, (runAdv m n (canonicalScheduler m n) (start m n) (T + 1)</span>
+<span id="L1334"><a href="#L1334">1334</a>         = runAdv m n (canonicalScheduler m n) (start m n) T) ∧</span>
+<span id="L1335"><a href="#L1335">1335</a>       (allNodes m n ⊆ (runVisited m n (start m n) T).2.1) :=</span>
+<span id="L1336"><a href="#L1336">1336</a>   explores_and_terminates_for_every_scheduler m n hm hm&#x27; hn hn&#x27; (canonicalScheduler m n)</span>
+<span id="L1337"><a href="#L1337">1337</a>     (canonicalScheduler_admissible m n)</span>
+<span id="L1338"><a href="#L1338">1338</a> </span>
+<span id="L1339"><a href="#L1339">1339</a> end MobilityMatters.Theorems.GridThreeRobotsTwoColours</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

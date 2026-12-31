@@ -1,0 +1,754 @@
+uses	precondition
+37	deterministic
+18	all agents have the same memory bound
+16	memory counts the identifier
+14	an initial configuration with co-located agents (rooted suffices)
+7	any algorithm
+6	one robot (perpetual-exploration bound that also holds for terminating exploration [Nagahama2022Grid])
+5	one edge per round
+5	worst case over inputs: a path with all $k$ agents on one endpoint
+4	Section 7: one colour does not suffice when $n$ is unknown and robots must terminate
+4	Theorem 1
+4	deterministic algorithms
+4	every point of the boundary must be visited by $f+1$ robots
+4	holds for randomized algorithms, unbounded memory and global communication
+4	stated for any deterministic algorithm, so it holds with 1-hop communication
+4	trivial: any agent must visit all $n$ nodes (stated for trees in [Bojko2022Dual])
+3	$k = n$
+3	$k$ agents on one node: a grid ball of radius $r$ holds $O(r^2)$ nodes
+3	$n$ unknown
+3	SSYNC bound (Theorem 1), hence also in ASYNC
+3	Theorem 1: search bound with $f$ crash-faulty robots, hence with Byzantine ones
+3	Theorem 5
+3	a single agent never suffices
+3	every $k$
+3	fault-free bound ($f = 0$)
+3	holds even with simultaneous start
+3	holds for randomized algorithms
+3	indulgent goal: meet at the faulty robot's position
+3	initial configuration: the $k$ robots evenly spaced
+3	proof sketch only
+2	$D=n^{o(1)}$
+2	$\Delta_0$ = Euclidean diameter of the initial configuration
+2	$\mathrm{ball}(d)$ is the number of nodes within distance $d$ of a node, exponential in $d$ when $\Delta > 2$
+2	$k = n$: every node must be reached
+2	$k \ge 5$
+2	$k$ divides $n$, $k < n$ (Lemma 2.1)
+2	$k=Dn^\gamma$ agents
+2	$n$ agents, one on every node
+2	**existential in $D$**: the hard tree has height $D=\lceil\sqrt{\log n}\rceil$, so the bound is about $\log n$ rounds; it is not shown for larger heights
+2	Lemma 4.1
+2	Theorem 10
+2	Theorem 2: on some digraphs that are not strongly connected
+2	Theorem 3.6
+2	Theorem 3: deterministic
+2	Theorem 4: deterministic, $k = n$, $D = \omega(1)$
+2	Theorem 6: deterministic
+2	Theorem 9
+2	a directed cycle
+2	a path with all $k$ agents on one endpoint
+2	a rooted start
+2	a rooted start at a node from which some node is unreachable
+2	a strongly connected digraph built from a tree, after the exploration bound of [Disser2020General]
+2	additional bits beyond the identifier
+2	also rules out perpetual exploration
+2	any communication model
+2	any deterministic algorithm
+2	any deterministic algorithm with two unit-speed robots
+2	any number of colours, SSYNC (hence ASYNC)
+2	bound for robots that know $d$ and $u$ (Theorem 2.2 of [Jawhar2026Linear])
+2	fault-free bound (no robot faulty): one colour does not suffice when $n$ is unknown and robots must terminate (Section 7 of [DiLuna2017Mutual])
+2	fault-free bound of $k$ face-to-face robots (setting with many face-to-face robots in the disk)
+2	faults at any time and place, unbounded in number
+2	grids of at least $9 \times 9$ nodes
+2	holds even with rigid moves, chirality and a common unit
+2	identifiers in $[0,L]$, unknown to the other agents
+2	local communication
+2	no communication: only alone / count-change sensing
+2	one robot, any number of colours and any finite $\varphi$ (Theorem 3.1)
+2	proved for collaborative exploration with labelled nodes and global communication, so it holds for dispersion [Augustine2018Tradeoffs] [Kshemkalyani2022GlobalJ]
+2	regular trees of degree $\Delta \ge 2$ with an adversarial port numbering, even with simultaneous start and known $d$ and $L$ (Theorem 2.2 and Corollary 2.3)
+2	stated for every finite $\varphi$ in the contributions of [Rauch2021Chirality] and in [Bramas2026AsyncGrid], but the proof of Theorem 1 of [Rauch2021Chirality] assumes $\varphi = 1$; for $\varphi \ge 2$ the proved bound is two (one robot fails for every $\varphi$ even with chirality [Bramas2023Chirality])
+2	static target
+2	the argument does not use the communication model
+2	the problem whether $G$ is a path, which a centralised algorithm decides: a lone agent that decides after $t$ rounds behaves alike at the centre of a path of $2t+3$ nodes and on a cycle, both with ports $1$ in one direction and $2$ in the other (Section 2.2)
+2	three oblivious robots, any finite $\varphi$ (Theorem 2)
+2	two robots (Theorem 1)
+2	two robots start at the centre
+2	two robots with one colour, any finite $\varphi$ (Theorem 2, applied to terminating exploration in [Nagahama2022Grid])
+2	two robots without chirality, any finite number of colours, under FSYNC (hence ASYNC)
+2	two robots, $\varphi = 1$, any number of colours, with or without chirality, under SSYNC (Theorem 1)
+2	wireless search bound; it holds face-to-face and for evacuation
+1	$(k,f) = (3,1)$
+1	$(n - k) \mid n$ with $n - k > 2$ (evenly spaced empty nodes, Lemma 5), and $k \in \{n - 4, n - 3, n - 2\}$ from specific symmetric starts (Lemmas 4, 6, 7)
+1	$1 \le k < n$, $n > 1$, deterministic, proved under SSYNC (Theorem 3.1, Corollary 3.2)
+1	$2\eta$ agents fail even with identifiers, knowledge of $n$ and $k$, and unbounded whiteboards
+1	$B$ a bond of pairwise disjoint edges (a minimal cut that is a matching)
+1	$O(1)$ tokens
+1	$Q_j$ with $j \ge 3$
+1	$T$-interval connectivity; $\delta$ = longest absence of an edge
+1	$W=\max(w(v_1,v_2),w(v_2,v_1))$, the path weight of the treasure-hunt variant
+1	$\Delta = 2$, so only the $\log L$ term remains
+1	$\Delta+1$ agents are not enough; 2 tokens never suffice
+1	$\Delta_0$ = largest initial distance between two robots
+1	$\Omega(k)$ from distance; $\Omega(\log L)$ from distinguishing identifiers by waiting
+1	$\Omega(kT)$: $T$-path connected graphs, even with full visibility and known $k$, $n$, $T$
+1	$\alpha \le 2\pi/3$; $1+\pi/3+2\sin\alpha+2\sin(\alpha/2)$ for larger $\alpha$
+1	$\gcd(n,k) > 1$: on a symmetric graph such as a ring the agents can be placed symmetrically, so that no deterministic algorithm elects a leader (Lemma 2.2, derived from earlier results on election and rendezvous)
+1	$\lceil k/n\rceil > \lceil (k-f)/n\rceil$
+1	$\nu$ = number of leaves
+1	$\rho = 2(f+1)/k$, for $k < 2(f+1)$
+1	$\sigma \ge 4$ servants, wireless
+1	$d$ = distance to the treasure
+1	$d$ = distance to the treasure, $m$ = number of edges
+1	$e(d)$: edges with an endpoint at distance below $d$
+1	$f + 1$ groups of the fault-free minimum of two
+1	$f = \lceil n/2 \rceil$ Byzantine robots, every $n \ge 2$: no deterministic algorithm solves both the fault-free and the $f$-fault problem (Theorem 2), so the resilience is at most $\lfloor (n-1)/2 \rfloor$
+1	$k = 2$, from a start at odd distance (Proposition 2.1)
+1	$k = 3$ and $n < 10$ (Theorem 1); in the 2010 report the proof is given for $n = 4, 5$, the cases $n = 7, 8$ are omitted, and $n = 3, 6, 9$ are referred to the $k \mid n$ case
+1	$k = 3$ robots, at most one faulty
+1	$k = 3$, $f = 1$
+1	$k = 4$ and even $n$, deterministic (Lemma 1)
+1	$k = 4$ robots on a ring of 7 nodes, from a symmetric start whose axis passes through a node (start (i) of their Fig. 3; Theorem 3.5)
+1	$k = n$: the grid has diameter $2\sqrt n$
+1	$k = n$: the ring has diameter $n/2$
+1	$k \ge 3$
+1	$k \ge 3$ (Theorem III.1)
+1	$k \ge 3$ robots whose occupied nodes are exactly two adjacent nodes, three consecutive nodes, or all $n$ nodes (Theorem III.2)
+1	$k \ge 3$, targets on the circle of radius $d$, $d$ known
+1	$k \le 2$, $n \ge 3$: one robot (Lemma 12) and two robots (Corollary 1) in the 2010 report
+1	$k \le 3$ and every $n > k$ (Corollary 2 of the 2009 report)
+1	$k \le 3$, every $n > k$ (Corollary 2 of the 2009 report)
+1	$k \le 3$, every $n > k$, even for probabilistic algorithms (Corollary 2 of the 2009 report)
+1	$k$ agents on one node: a grid ball of radius $r$ holds at most $2r^2+2r+1$ nodes
+1	$k$ divides $n$ and $k < n/2$, $n \ge 3$ (Lemma 1 of the survey, inspired by Lemma 2.1 of [Flocchini2013Ring])
+1	$k$ robots, face-to-face
+1	$k$ robots, wireless
+1	$n = 2$
+1	$n = 2$, oblivious
+1	$n = 2$: two oblivious robots at distinct points cannot gather in SSYNC (Theorem 3.1 of [Suzuki1999Formation]), already with rigid moves and common handedness; with two robots, multiplicity detection gives no information
+1	$n = 3$ and $K = 1$: three robots at the vertices of an equilateral triangle, each seeing one other robot (the adversary breaks the tie)
+1	$n = 3$ with one Byzantine robot
+1	$n = 3$, $f = 1$ (Theorem 4.4); proved for SSYNC, hence also for ASYNC, which is what the abstract states
+1	$n = 4$ and $K = 2$, starting at four distinct points (Theorem 2)
+1	$n > 7$, $2 \le k < 5$, deterministic (Theorem 3.2)
+1	$n \ge 2$: Prencipe proves $n \ge 3$ (Lemmas 5 and 6) and takes $n = 2$ from Suzuki and Yamashita
+1	$n$ must be known
+1	$s$ energy sources
+1	**existential in $D$**: the hard tree has depth $D=\lceil\sqrt{\log n}\rceil$ (Theorem 2.5)
+1	Corollary 1: the crash bound of Theorem 1 with $f=1$
+1	Fraigniaud and Pelc state the same for whether $G$ is a tree and whether $G$ has a given number of nodes
+1	Lemma 15
+1	Lemma 1: deterministic worst case
+1	Lemma 7 (arXiv numbering)
+1	Lemma 7: a compact start of diameter at most $2\sqrt n+2$ must become a line
+1	NP-complete even when all positions and budgets are integers (Theorem 3), by a reduction from a weighted variant of 4-partition (Theorem 2)
+1	Observation 2
+1	Proposition 1.1: one colour is an oblivious robot, which cannot meet in SSYNC already with rigid moves (Suzuki and Yamashita)
+1	Proposition 15 (arXiv version)
+1	Proposition 2: no schedule has idle time below $1/(v_1+\dots+v_k)$ on the unit circle, in either direction
+1	Proposition 3.3: deterministic, $k > 1$
+1	SSYNC (Atom) and ASYNC (Corda)
+1	Section 4 (a remark)
+1	Section 5
+1	Section 5.3: deterministic, stationary algorithms
+1	Theorem 10 of [Czyzowicz2021GroupEvacuation]
+1	Theorem 18
+1	Theorem 18: transforming a ladder into a line
+1	Theorem 18; it holds in the adversarial defected view too
+1	Theorem 19
+1	Theorem 1: $(n-1)\log(n-1)+O(n)$ moves, whatever the number of agents
+1	Theorem 1: $n-2$ co-located agents fail on $K_{n/2,n/2}$, $n > 4$
+1	Theorem 1: 2 colours are impossible
+1	Theorem 1: 2 colours are impossible for external lights, for every $n \ge 2$
+1	Theorem 1: 2 colours are impossible without restrictions on the start
+1	Theorem 1: 2 colours are impossible, for every $n \ge 2$
+1	Theorem 1: SSYNC
+1	Theorem 1: deterministic algorithms
+1	Theorem 1: no $((1+\sqrt3)/2 - \varepsilon)$-competitive algorithm, for every constant $\varepsilon > 0$
+1	Theorem 1: oblivious opaque point robots, ASYNC
+1	Theorem 1: vertex-permuted rings, so it holds in every class of dynamic graphs that contains them; when the agent moves from a node $u$ to a neighbour $v$, the next snapshot swaps $u$ and $v$, so the agent stays in the middle of the same three consecutive nodes and the treasure is elsewhere
+1	Theorem 1; the proof is omitted, and the paper says it follows the proof of Elor and Bruckstein for myopic oblivious robots
+1	Theorem 2
+1	Theorem 2 (arXiv numbering), about $3.618+0.782\,w/(w+1)$; above $1+\pi$ for large $w$
+1	Theorem 2 and Corollary 1: $m-n+1$ co-located agents fail on a wheel with $n-1$ rim nodes, where $m-n+1 = n-1$, starting at the hub
+1	Theorem 2 with the start at the centroid, at distance $\sqrt3/6$ from the midpoints of the sides
+1	Theorem 2(1)
+1	Theorem 2.1: the longest segment patrolled with idle time 1, where $v_{\max}$ is the largest speed
+1	Theorem 2.3: two stars of $n/2-1$ leaves whose centres are joined, agents at the centres, for the $\Omega(n)$ part; the two-node argument for the $\Omega(\log\lambda)$ part
+1	Theorem 2.5
+1	Theorem 2: $n = 2$ with at most one faulty robot
+1	Theorem 2: 2 colours are impossible in ASYNC
+1	Theorem 2: deterministic oblivious robots, no multiplicity detection
+1	Theorem 2: no algorithm exists when $\varphi < \lfloor n/k\rfloor$; the proof is omitted, and the paper says it follows the proof of Elor and Bruckstein for myopic oblivious robots
+1	Theorem 2: sequences that violate the paper's symmetry conditions
+1	Theorem 3 and Corollary 1
+1	Theorem 3(a)
+1	Theorem 3(b)
+1	Theorem 3.1
+1	Theorem 3.11
+1	Theorem 3.11: $f+1$ good agents cannot gather deterministically with termination in some networks
+1	Theorem 3.3
+1	Theorem 3; only an outline of the proof is given
+1	Theorem 4 and Corollary 5: for every $K$-state agent there is a planar trap of degree $\Delta$ and diameter $O(\log K/\log\Delta)$
+1	Theorem 4.1
+1	Theorem 4.1 with $\mu = 1$: three agents co-located at a safe node of $K_3$, one node of which is the black hole, fail
+1	Theorem 4.1: no algorithm runs in $O(1)$ expected rounds without strong multiplicity detection
+1	Theorem 4.4
+1	Theorem 4.4: for all $n$ and all pairs of labels, a regular graph made of two cliques of $n/2$ nodes joined by two swapped edges, ports equal at both ends of each edge
+1	Theorem 4.5: only for algorithms that use the optimal number of random bits
+1	Theorem 4.7: $f$ good agents cannot gather deterministically against $f$ strongly Byzantine agents
+1	Theorem 4.8
+1	Theorem 4.8 with equal speeds ($v = 1$)
+1	Theorem 4: deterministic, 1-hop view, no common direction and no chirality
+1	Theorem 5.3
+1	Theorem 5: exactly $p = 2$ pebbles
+1	Theorem 5: only for algorithms based on DFS traversal
+1	Theorem 6
+1	Theorem 6 (stated as $n-3$ without $c_0$)
+1	Theorem 7
+1	Theorem 7.1: from a regular $n$-gon whose local coordinate systems are rotated by $360^\circ/n$ from one robot to the next, all robots keep the same view
+1	Theorem 8
+1	Theorem 8, stated without proof in the conference version; the paper names a crossing-sequence argument
+1	Theorem 8: for colour-only (class L) algorithms, rigid SSYNC
+1	Theorems 1 and 3
+1	Yao's principle on three cycles of four nodes that look the same from the start node (Theorem 3)
+1	Yao's principle: the target lies on a ray chosen uniformly at random, at a distance $x \ge 1$ with density $\varepsilon x^{-(1+\varepsilon)}$, and $\varepsilon \to 0$
+1	[Ma2026Cyclic] show that some optimal deterministic strategy against this distribution is cyclic, so the bound holds for every randomized strategy
+1	a 1-interval connected dynamic tree with dynamic diameter $O(1)$
+1	a 3-vertex-connected graph
+1	a combination lock (Definition 1): nodes $u_0, \dots, u_{n-1}$, all of out-degree $\Delta_{out}$; each $u_i$ with $i < n-1$ has one arc to $u_{i+1}$ and its other arcs to $u_0$, and every arc of $u_{n-1}$ leads to $u_0$
+1	a complete graph with $F_{\ell+1}$ nodes and $k = F_\ell$ robots, $F_\ell$ a Fibonacci number, on distinct nodes (Theorem 16, Corollary 17)
+1	a configuration with $k$-fold rotational symmetry, $k \in \{2, 3, 6\}$: fewer than $k$ leaders cannot be elected
+1	a connected configuration with a hole in which groups of particles have identical 2-hop views
+1	a contracting strategy, which never goes beyond some distance on one side, cannot beat $1 + 1/u$ (Theorem 7)
+1	a deterministic agent with $K$ states on the infinite path
+1	a deterministic agent with a fixed number of states on the infinite path, the treasure at distance $d$ on either side
+1	a line of $n$ particles attached to the object by one particle, the object's boundary longer than $n$
+1	a line with an odd number of tiles whose centre tile is faulty ($f = 1$), and two agents on the two end tiles, placed symmetrically
+1	a linear-programming relaxation over polygon instances
+1	a memoryless automaton without pebbles cannot explore all graphs
+1	a node $u$ of degree $\Delta$: in every round at most one agent enters $u$, and every agent enters $u$ at least $\Delta$ times because its route is closed and $G$ is a tree (Theorem 3.2)
+1	a particle with no neighbour must never move
+1	a path of $n-g$ nodes attached to $K_g$ minus one edge, $g = \lfloor\sqrt m\rfloor$; the agent starts inside the $K_g$ part and is kept there for $\Omega(g^2)$ rounds (Lemma 9)
+1	a path of three nodes with the agents on its ends, started together: they act alike, so they either collide in the middle or never visit it (Section 1.2)
+1	a path with all agents on one endpoint
+1	a recursive instance of paths whose weights are announced in $[1, \vartheta]$; the adversary reveals each weight when the agent arrives (Theorem 3 for $\vartheta \le 2$; Remark 4 gives 2 for $\vartheta \ge 2$)
+1	a ring of $n \ge 5$ nodes
+1	a ring whose ports are numbered $0, 1, 0, 1, \dots$ clockwise, with the agents started together, each one more than the vision radius away from the next: in every round all agents see the same thing and none sees another, so an algorithm that stops after a fixed number of rounds leaves nodes of large enough rings unvisited (Section 4)
+1	a ring with $n \ge 5$ nodes
+1	a robot can only move to an occupied or to an empty node, all alike; moving to empty nodes eventually occupies every node (unsolvable by Theorem 1), and with a hidden tower on every occupied node the adversary's order never empties a node
+1	a robot far from the border sees nothing, and the adversary sets its local orientation so that it moves between two nodes
+1	a robot moves at most one edge per epoch
+1	a robot that never visits $\pm d$ has an unbounded ratio for small $u$
+1	a robot that waits for time $t$ and then goes distance $d'$ on one side meets a target that starts at distance $d$ on the other side with speed $u = d/(t+d')$ no earlier than time $d/u$ (Theorem 18)
+1	a single agent carrying one tile at a time
+1	a single robot always has a symmetric snapshot, so the adversary moves it back and forth between two nodes
+1	a slow robot looks crashed; robots must leave a group of three behind each apparent crash, so $f$ dispersed crashes force $f + 1$ groups of the fault-free minimum of three
+1	a slow target ($u = \varepsilon/3$) placed on the side opposite to the first of the points $\pm(d-\varepsilon)$ that the robot reaches (Theorem 14)
+1	a slow target placed at $-d$ after a robot visits $d$
+1	a solvable start with $n-1$ occupied nodes, $n \ge 6$: every node is at distance at least $\lfloor n/2 \rfloor - 1$ from some robot
+1	a star, as on trees (Theorem 3.2)
+1	a star: even with a map, $n\Delta = n(n-1)$ rounds are needed (Theorem 3.2)
+1	a start that is not evenly spread from which some robot never sees an adjacent robot, whether it moves or stays (the paper's outline)
+1	a start that is not evenly spread in which every robot takes the same snapshot, so the gaps never change or only oscillate (the paper's outline)
+1	a symmetric initial configuration
+1	a synchronous adversary
+1	a tree with two centres such that removing the edge between them leaves two subtrees that are isomorphic, occupied nodes mapped to occupied nodes (Theorem 6)
+1	a two-way infinite path made of consecutive segments, each labelled so that 3-colouring it needs time close to Linial's bound
+1	adapts Lemmas 26 and 29 of [Czyzowicz2021GroupEvacuation]; the proof is a sketch
+1	adapts the argument of Beck and Newman for linear search
+1	agents know that the graph is a ring
+1	agents that know neither $n$ nor $\mu$ and learn that an edge is missing only by failing to cross it
+1	agents that know neither $n$ nor $k$ cannot solve every solvable instance (Lemma 2.1)
+1	all $k$ agents on one node: the farthest target is $k/2$ away
+1	all agents start at one node (Theorem 2)
+1	all nodes of a complete graph look alike, so an algorithm must send moving robots to empty nodes (Corollary 3); the adversary sends them to $p$ empty nodes, $k/p$ robots on each, and every later move rebuilds such a configuration
+1	all robots start at the centre of a unit disk
+1	all speed ratios
+1	already on a static ring
+1	already on a static ring, from a start with all agents close together, as in [Shibata2018Uniform]
+1	also holds for bipartite graphs up to one colour: $n-1$ (as summarised in [Takahashi2025Recolorable])
+1	also stated for every $\varphi$ and every number of colours in [Ooshita2024Crash]
+1	also the special case $k=1$, $f=0$ of [Kupavskii2018Lower]
+1	among universal algorithms (no knowledge of the graph)
+1	an $a \times b$ grid with $a, b \ge 2$ needs $(a - 1)(b - 1) + 1$ agents; the square grid is the case $a = b = \sqrt n$
+1	an adversarial scheduler delays moves along edges
+1	an agent notices a fault only on a tile it stands on or carries
+1	an agent with $b$ bits can choose among at most $2^b$ ports
+1	an algorithm that always meets within $\frac{1}{16\kappa}\log^*\sigma_{\max}$ rounds from adjacent start nodes would give a 3-colouring algorithm for labelled paths in the LOCAL model faster than Linial's lower bound allows ($\kappa$ the constant of their colouring algorithm; Theorem 4.9); for $d > 1$, $d - 1$ nodes inserted between consecutive nodes reduce to $d = 1$ (Theorem 4.10)
+1	an execution must pass through at least $n - k + 1$ pairwise distinguishable configurations that contain a tower of fewer than $k$ robots (Corollary 1); three robots have only $\lfloor n/2 \rfloor$ such configurations (Lemma 5)
+1	an explicit family of always-connected temporal graphs
+1	an oblivious agent without the entry port needs $\deg(v)$ distinct inputs at $v$ to leave by every port (Observation 1.1)
+1	an uncoloured node cannot be told from the node two steps back, and on the way back two nodes at distance two must differ
+1	anonymous agents without a landmark and with $n$ unknown cannot explore with termination at all
+1	any $\varphi$ and any number of colours
+1	any agent, whatever its memory: on a tree every edge is traversed in both directions
+1	any algorithm, some configurations
+1	any connected graph, $k \ge 2$, $f \le k-1$
+1	any number $k \ge 2$ of unit-speed robots that communicate only when they meet
+1	any number of pebbles
+1	any number of robots and any communication model
+1	any number of robots and colours, even with common chirality (Theorem 2)
+1	any number of robots of maximum speed at most 1
+1	any oblivious agent without the entry port, even with unbounded node memory (Theorem 2.3)
+1	any randomized algorithm
+1	any randomized algorithm, against an adversary that fixes the cycle in advance (oblivious)
+1	any star, with the agents on two leaves: both see the same thing until one moves, and the adversary delays one agent's wake-up so that both reach the centre in the same round (Section 4)
+1	any strategy: the adversary takes the limit $\beta$ of the ratio of time to distance from the origin along the robot's trajectory and places the target on the side the robot is not on, just beyond what the robot can have reached (Theorem 9, with techniques of an unpublished manuscript of Killick)
+1	any two 1-Lipschitz trajectories
+1	any two 1-Lipschitz trajectories (no symmetry assumed)
+1	as reported by [Coleman2022Line] (Theorem 6) and [Jawhar2025Linear]; the book was not read
+1	as reported by [Shibata2022Almost] (Section 2 and Table 1); not read
+1	as reported by [Shibata2022Almost]; not read
+1	as reported; the book was not read
+1	asynchronous: the adversary picks the agent that moves
+1	at least one agent enters the black hole
+1	at least one epoch
+1	at least two robots must survive (fault-free bound of two robots)
+1	bound for a robot that knows $d$ (Theorem 1), which holds a fortiori here (end of Section 3)
+1	bound for a robot that knows $d$ and $u$ (Theorem 1)
+1	bound for a robot that knows $d$ and $u$ (Theorem 1), which holds a fortiori here (Remark 13)
+1	bound for a robot that knows $u$ (Remark 17 of [Coleman2022Line])
+1	bounded-degree trees built from paths
+1	budgets differ: with equal budgets a path is easy [Anaya2014Convergecast]
+1	by Theorem 10 this start is solvable only when $F_\ell$ is prime
+1	called the trivial lower bound in [Poudel2021TimeOptimal]: a robot moves at most a constant distance per cycle, inside its axis-aligned $2 \times 2$ square
+1	case analysis of all two-colour rules: each loops, stops early or lets two starts reach the same configuration
+1	centralised or distributed
+1	co-located agents, whiteboards
+1	common direction (one axis), no chirality
+1	complete graph on $2j$ nodes, every weight announced in $[1, \vartheta]$, $\vartheta \le 2$
+1	computer-assisted (SAT certificate checked with DRAT)
+1	computer-assisted: Lemmas 3.2–3.4 restrict the moves any algorithm may make, and all 57 600 remaining strategies were explored and fail
+1	computer-assisted: finitely many target positions, linear constraints for every order in which they are visited, infeasibility certified by exact rational Farkas certificates checked by an independent verifier
+1	computer-assisted: the cases left after a hand reduction are refuted by a SAT solver with a DRAT-checked certificate
+1	computing an optimal schedule for two agents
+1	configurations with a single agent; holds whatever the agents' memory
+1	connected configuration with obstacles (holes)
+1	connected monotone strategies
+1	connectivity is preserved
+1	consequence of the $k \mid n$ impossibility; deterministic; holds even under FSYNC
+1	consider the first time any robot reaches $d$ or $-d$ and put the exit at the other point
+1	counted in epochs
+1	counterexample with $k = 6$ agents
+1	deficiency $\phi > 0$
+1	deficiency $\phi$: the number of arcs to add to make the digraph Eulerian
+1	degree $\Delta \ge 3$; the traps are planar
+1	deterministic agent that sees only its own node (KT$_0$); $n$ large enough and $n \le m \le \binom n2$
+1	deterministic agent with one pebble that starts on the agent's start node
+1	deterministic agent, no knowledge of the graph
+1	deterministic agent, no upper bound on $n$, no marking of nodes
+1	deterministic agent; holds with 1-hop view and even for perpetual exploration
+1	deterministic algorithms; the adversary builds the graph as the agent explores it
+1	deterministic strategies; the argument does not apply to randomized ones
+1	deterministic, global communication
+1	deterministic, identical agents with no agreement on the direction of the line
+1	deterministic, oblivious, no agreement on coordinates, weak multiplicity detection over the robots seen
+1	due to Koutsoupias: Corollary 3 of [Deng1999Exploring] gives at least $\phi^2/4$ times the number of arcs
+1	e.g. the infinite tree with all degrees infinite
+1	each agent has $O((\log n)^{1-\varepsilon})$ bits
+1	each agent knows only what it explored itself
+1	each of the $n - k$ initially empty nodes must be entered by some robot; stated as trivial in [Lamani2010Ring]
+1	edges at the first $j$ nodes visited have weight 1, edges revealed later weight $\vartheta$ (Theorem 10); for $\vartheta > 2$ the same construction gives $3/2$ (Remark 11), and an analogous one works on $K_{j,j}$
+1	equal budgets: an edge of length $B - B_i$ is added at each agent's start node, and the agent moved to its end
+1	evacuation takes at least as long as search
+1	even $n$, $k = 4$ (Lemma 1)
+1	even $n$, for some initial configurations and patterns (Corollary 2.1)
+1	even cycles cannot be explored with stop without a way to mark a node [Fraigniaud2006Reduced]
+1	even if $\Delta$ and $n$ are known
+1	even with known $n$, $k$ and $f$
+1	even with unbounded memory and global communication
+1	every $2 \le k \le m$
+1	every $k \ge 2$ and every ring, from some start with one robot per node (Proposition 2.1)
+1	every $n$-node tree
+1	every boundary point must be visited by two robots, so some robot explores an arc of length at least $4\pi/3$
+1	every move of a robot in one subtree may be mirrored by the adversary in the other, so the robots never pick one node
+1	every point must be passed by at least $f+1$ robots within each idle window, else the adversary makes them all faulty
+1	every snapshot is a spanning tree in which only one node has degree above three; deterministic construction, polynomial in $n$
+1	every start with $k = n$, and every start in which the least prime factor $p$ of $k$ is at most $n-k$ (Theorems 1 and 10)
+1	every start with at least two occupied nodes (Theorem 2)
+1	every start with two or more occupied nodes on the $2 \times 2$ grid, which behaves as a ring of four nodes (Theorem 4)
+1	every strategy; zigzag strategies that return to the origin after each trip are no worse
+1	exact deployment without orientation, even semi-synchronous
+1	expected competitive ratio
+1	expected competitive ratio against an oblivious adversary
+1	extends to trees (Theorem 2.3)
+1	face-to-face
+1	face-to-face communication
+1	fault-free bound (no robot crashes): one colour does not suffice when $n$ is unknown and robots must terminate (Section 7 of [DiLuna2017Mutual])
+1	fault-free bound of $k$ wireless robots (setting with many wireless robots in the disk)
+1	fewer agents fail even when co-located with whiteboards and identifiers
+1	first run: $k$ robots evenly spread on a ring whose $n$ is a multiple of $k$; second run: $k'$ robots on a ring of $3k' \cdot n/k$ nodes, almost all gaps $n/k$; some adjacent robots of the second run act as in the first run and terminate $n/k$ edges apart instead of $3n/k$
+1	first shown by [Suzuki1999Formation] (Theorem 3.1), in a model with common handedness and moves that reach their computed destination, so it holds without these
+1	folklore, stated in [Czyzowicz2012Periodic] and [Gasieniec2008Periodic]
+1	for $k = 3$ from Theorem 1 of [Dobrev2020Shoreline] (shoreline search at known distance, bound 2)
+1	for $k \ge 4$ a direct argument: at any time $T < d/\cos(\pi/k)$ some open cone of angle $2\pi/k$ at the origin holds no robot, and no robot has touched the line tangent to the circle on its bisector
+1	for $k \le n\log^\kappa n$; first shown by [Dynia2007Maps] for $k<\sqrt n$
+1	for $m \ge 2n$: two copies of $K_g$ minus one edge, $g = \lfloor\sqrt{m/8}\rfloor$, joined through three nodes and one edge, with a path attached; an agent that enters a copy can be kept inside it for $\Omega(g^2)$ rounds without disconnecting any window (Lemma 9, which holds even if the agent knows the underlying graph with its ports)
+1	for $n \le m < 2n$: a ring whose two edges at one node are removed alternately, which keeps the graph $(n-3)$-interval connected
+1	for $u \ge 1$ the same bound is smallest when the robot never leaves the origin (Theorem 4)
+1	for a worst-case start, $d = D$
+1	for an algorithm that meets for every such start, as a universal algorithm must
+1	for any agent with $O((\log n)^{1-\varepsilon})$ bits
+1	for every $\Delta > 4$ and every one-state agent with at most $\lfloor\log\Delta\rfloor - 2$ colours there is a simple graph of maximum degree $\Delta$ it does not explore (Theorem 4.5)
+1	for every $n$ there is an $n$-node graph on which the algorithm uses $n$ colours; the proof forces the agent along a path of a larger graph that it cannot tell from the small one
+1	for every constant $\varepsilon > 0$
+1	for every constant $\varepsilon > 0$ (Theorem 1)
+1	for every constant $\varepsilon>0$
+1	for every even $n$ from a bivalent configuration, oblivious robots cannot gather in SSYNC, by a proof certified in Coq by Courtieu, Rieg, Tixeuil and Urbain (IPL 2015), as reported by [Bonnet2026Deterministic]
+1	for infinitely many $n$ (Theorem 4.1); consequence of the $k \mid n$ impossibility, which holds even under FSYNC
+1	for infinitely many $n$: $n = \mathrm{lcm}(1, \dots, m)$, which every $k \le m$ divides (Theorem 4.1)
+1	for oblivious agents the bound is $2.8n - O(1)$: for $n = 5k + l$ with $l < 5$ some $n$-node graph has no witness cycle shorter than $14k + 2l$ (Theorem 13 of [Czyzowicz2012Periodic])
+1	for odd $n$ the bound is 4
+1	for some initial configurations: symmetric configurations cannot be broken by oblivious deterministic robots
+1	for strategies that visit the rays in a fixed cyclic order the bound is due to Kao, Ma, Sipser and Yin (Journal of Algorithms 29, 1998; not in the bibliography, not read), as reported by [Kao1996Randomized] and [Ma2026Cyclic]
+1	from a configuration with more than one multiplicity, no wait-free deterministic algorithm gathers with weak multiplicity detection (Theorem 1)
+1	from a layered-graph-traversal lower bound
+1	from one block of adjacent robots, every rule either repeats an indistinguishable configuration or disperses the robots
+1	from shoreline search at known distance (Theorem 3 of [Dobrev2020Shoreline]): a robot touches the line tangent at the target no later than the target is seen
+1	from shoreline search at unknown distance: Theorem 2.1 of [Acharjee2019Shoreline] for $k \ge 4$, Theorem 1 of [Dobrev2020Shoreline] for $k = 3$
+1	full proof of $9d-o(d)$
+1	full-knowledge bound (Theorem 2.5 of [Jawhar2026Linear])
+1	fully-informed ratio; $87/20 = 4.35$ for the emergence-aware ratio
+1	fully-informed ratio; $\approx 3.1014$, the root in $(3, 7/2)$ of $\alpha^3-2\alpha^2+4\alpha-23=0$, for the emergence-aware ratio
+1	gathering with detection by a universal algorithm when no bound on $n$ is known
+1	generic algorithms without topological knowledge
+1	given start on the boundary, $x \le 1/2$
+1	goal position fixed in advance (oblivious adversary)
+1	graphs whose nodes may have countably infinite degree
+1	graphs with unit-length edges
+1	grids with at least 3 nodes, deterministic or probabilistic
+1	holds also for dispersed agents in oriented rings (Theorem 8)
+1	holds even for a central offline scheduler that sees all agents but not the future snapshots
+1	holds even for agents that know $n$ and $k$, agree on the clockwise direction, count the agents on their node and carry tokens
+1	holds even for bounded-degree graphs
+1	holds even for synchronous agents
+1	holds even if the agent is told $n$, if it learns only the identifiers and weights of the edges at a node and not the identifiers of the neighbours, and if the weights satisfy the triangle inequality: none of these changes the competitive ratio (Proposition 2, Corollary 5)
+1	holds even if the agent knows the tree up to its start node, so knowing $n$ does not help
+1	holds even in FSYNC with rigid moves
+1	holds even in FSYNC, hence in SSYNC and ASYNC
+1	holds even in a ring of known size
+1	holds even on unweighted graphs and with equal budgets
+1	holds even on unweighted graphs: each agent's start node gets a pendant path of length $B - B_i$, and the agent starts at its end
+1	holds even under FSYNC
+1	holds even under FSYNC, with a common sense of direction, unbounded visibility and any number of colours
+1	holds even under FSYNC, with global strong multiplicity detection and for robots with memory; deterministic
+1	holds even under FSYNC, with unbounded visibility and any number of colours
+1	holds even under FSYNC: the adversary activates all robots and sends them the same way, so every configuration is evenly spaced and none is terminal
+1	holds even under a synchronous scheduler
+1	holds even when every missing edge reappears within a bounded time
+1	holds even when every segment between two robots is visible
+1	holds even with 1-neighbourhood knowledge and unbounded memory
+1	holds even with a common compass
+1	holds even with a common sense of direction and any number of colours
+1	holds even with a fully synchronous scheduler
+1	holds even with a safe home base, whiteboards, knowledge of $n$ and implicit termination
+1	holds even with chirality
+1	holds even with common chirality
+1	holds even with common chirality and multiplicity detection (the paper's model)
+1	holds even with simultaneous start, known $d$ and a global sense of direction
+1	holds even with strong multiplicity detection and FSYNC
+1	holds even with unbounded agent memory and unbounded whiteboards
+1	holds even with unlimited memory and chirality
+1	holds even with up to $n$ pebbles when $\Delta_{out} > 2$, and with up to $n/2$ pebbles when $\Delta_{out} = 2$
+1	holds even without preserving connectivity
+1	holds for any algorithm
+1	holds for any deterministic algorithm, with a compass
+1	holds for any number of agents and any algorithm
+1	holds for any number of agents and any vision radius
+1	holds for both ratios
+1	holds for centralised, offline exploration
+1	holds for deterministic and randomized agents, even with memory, chirality, a view of the whole snapshot and knowledge of the node labels
+1	holds for every algorithm on some graphs
+1	holds for every number of good agents
+1	holds for every termination requirement
+1	holds for every window $T$ ($\infty$-interval connected)
+1	holds for every window $T$: a spanning path is present in every round ($\infty$-interval connected)
+1	holds for probabilistic algorithms too
+1	holds for the maintenance of any connected structure, whatever the algorithm
+1	holds for up to $n-3$ agents starting at one node
+1	holds from every start node; also a lower bound when only the degree of each snapshot is at most $\Delta$
+1	holds in every scheduler
+1	holds on oriented and unoriented grids: the argument does not use port labels
+1	holds on oriented grids, hence also on unoriented ones
+1	holds on subcubic planar graphs (Theorem 1)
+1	holds whenever the agents win
+1	holds with full lights of infinitely many colours, rigid moves and a common coordinate system
+1	holds with global communication and unbounded memory
+1	holds with identity coordinate systems (so also with a common compass), rigid moves and strong multiplicity detection
+1	holds without exclusiveness
+1	holds without exclusiveness for edges, but the model forbids two robots on one node
+1	identifiers in $[1,k]$ counted as memory
+1	identities and $w$ known
+1	if $n$ is unknown, or the graph is not 2-connected
+1	if $n$ is unknown: no deterministic protocol always terminates correctly
+1	if some robot is uniquely coloured
+1	if the initial distance graph is disconnected (Lemma 4.7)
+1	if two robots start at the same point
+1	ignorant agents on one side, the source agent on the other; the adversary removes every edge of $B$ with an agent at an endpoint
+1	implicit termination remains possible
+1	impossible for convergence too
+1	improves $3+\pi/4+\sqrt2$ of [Czyzowicz2014Evacuating]
+1	improves 3.93 of [Czyzowicz2021Byzantine]
+1	in every round the adversary connects the source agent's node to the rest only through a path of two empty nodes $u$, $r$ and a spanning tree of the graph without $u$ and the source agent's node, so every ignorant agent is at least three edges away
+1	in oriented trees only $\Omega(d\log L)$ is known, from [Dessmark2006Deterministic] (Section 3)
+1	informal argument before Theorem 4, not a theorem
+1	inherited from point robots (a lower bound for point robots holds for fat ones)
+1	inherited from search by two robots at known distance $d = 1$ (setting two-known): an evacuation algorithm has seen the exit before both robots reach it
+1	inherited from search with crash faults
+1	inherited from the single-agent setting: a configuration with one agent is a configuration of this setting
+1	inherited from weakly Byzantine agents (Theorem 3.11)
+1	inherited: a robot with one state is oblivious, and one colour does not suffice when $n$ is unknown and robots must terminate (Section 7)
+1	inherited: one colour is an oblivious robot
+1	initial configuration with two axes of symmetry
+1	initial configuration: four robots with two axes of symmetry
+1	instances: hollow hexagons and a spiral of long segments
+1	just before gathering, all robots are on two adjacent nodes and one of them is a tower; every robot must move to the other node (Lemma III.1), and the adversary alternates between the two nodes
+1	leader election is impossible for even $n$ (Theorem 2.2): robots placed symmetrically about a line parallel to the common axis, with mirrored local coordinate systems and partners activated together, stay symmetric (an SSYNC scheduler, so it holds in ASYNC too)
+1	line formation from an initial configuration of diameter $O(\sqrt n)$: a constant fraction of the tiles must move a distance linear in $n$
+1	linear-programming relaxation over exits at the vertices of a regular 7-gon, computer-assisted (Lemmas 4, 8)
+1	longer sequences cannot be formed with $c$ colours
+1	map construction, leader election, labelling the nodes and rendezvous are solvable on exactly the same instances (Theorem 2.1)
+1	model assumption of [Molla2019Randomness]: an agent with $b$ bits sees at most $2^b$ ports of its node, and the adversary chooses which
+1	monotone connected strategies
+1	needs edges that may stay missing indefinitely
+1	no $389/388$-approximation unless P = NP (APX-hard)
+1	no agreement on chirality: all robots get the same view, so they keep forming an equilateral triangle; if they aim at its centre, the adversary reverses their chirality
+1	no global knowledge: none of $n$, $k$, $f$ and the length of the largest label of a good agent is known (Theorem 3.1)
+1	no identifiers needed
+1	no knowledge of $n$
+1	no pebble
+1	no pebbles; deterministic
+1	no polynomial-time planner with factor $3 - \varepsilon$, for any $\varepsilon > 0$, unless P = NP (Theorem 6), by a reduction from 3SAT built on the planar construction
+1	no single rule with at most three colours explores every subcubic pseudotree (graphs with maximum degree three and at most one cycle; Theorem 13)
+1	non-obtuse triangle with sides $a \ge b \ge c$
+1	non-rigid moves, unlimited visibility, no common coordinate system
+1	not reproved for discs in [Alsaedi2022Fat]
+1	not shown for larger heights
+1	oblivious robots cannot gather under this scheduler
+1	oblivious robots without multiplicity detection cannot gather in SSYNC (one colour)
+1	on a path, $(n-1)^2$ moves are needed for a worst-case port numbering (Theorem 2.2), which the rotor-router attains
+1	on the 5-node ring with $k \ge 5$ robots: three occupied nodes with a tower next to another occupied node (Theorem III.3), or four occupied nodes (Corollary III.1)
+1	one agent cannot explore
+1	one of the two kinds of three-node paths must also be excluded (Corollary 1): the algorithm of Theorem 5 excludes three occupied nodes of a $2 \times 2$ square; a variant that is only sketched excludes three consecutive nodes of a row instead (Theorem 6)
+1	one pebble is insufficient in general, even if $n$ is known
+1	one robot
+1	one robot sees nobody, so its snapshot is symmetric and the adversary chooses its direction (any $\varphi$, any number of colours)
+1	one robot, any finite $\varphi$ (Theorem 1)
+1	one robot, any finite $\varphi$ (Theorem 1); FSYNC bound
+1	one robot, any finite $\varphi$ and colours (Theorem 1)
+1	one robot: when it sees nobody its snapshot is symmetric and the scheduler chooses the direction of each move (Section 3); any $\varphi$, any number of colours
+1	only for $\lambda$-contracting protocols
+1	only for conservative algorithms
+1	only for forward-greedy algorithms: those that cross the edge ahead whenever its weight $b$ is at most $a + d$, the cost of turning back to the unvisited end of the other boundary edge; RandHeavyTest is one (Theorem 4)
+1	only for protocols that move inside the local convex hull of the neighbourhood
+1	open with the 2-hop view of SILBOT
+1	periodic starts (Theorem 3.1)
+1	planar bound: holds for every non-planar excluded minor $H$, since planar graphs have only planar minors
+1	proved for an unlimited supply of pebbles (a bag that is never empty); the authors conclude that no number of pebbles gives fewer steps
+1	proved for perpetual exploration (Theorem 1), so it holds for exploration with stop
+1	proved under FSYNC, so it holds under SSYNC
+1	proved under SSYNC, so it holds under ASYNC; a sequential scheduler suffices except for $k = 3$, $n = 4$, settled by enumerating all protocols (Theorem 2)
+1	proved under SSYNC: robots with the same snapshot are activated together, so the four robots act as two
+1	proved with a sequential scheduler, except $k = 3$, $n = 4$ (Theorem 2)
+1	proven on rings, hence for arbitrary graphs
+1	radius $R=1$
+1	radius $R=1$; oblivious robots
+1	ratio 1 if $k \ge 2f+2$
+1	ratio up to lower-order terms
+1	ratio up to lower-order terms in $d$
+1	re-proven for global communication
+1	realised by cliques of $n-3$ nodes with two pendant leaves and a special node $s$
+1	realised on a family of nine graphs with at most five nodes, among them $C_3$, $C_4$, $C_5$ and $K_{1,3}$
+1	reduction from 3-edge-colouring of cubic graphs
+1	ring bound (Theorem 1 of [Bonnet2026Searching]): a ring is a graph, and the bound holds even with whiteboards, knowledge of $n$ and an oriented ring
+1	rings
+1	rings, for every initial distance $d$ (Theorem 3.1)
+1	robots at the same point are indistinguishable
+1	robots know neither $n$ nor $k$
+1	robots may never share a node (the model of the paper)
+1	robots start at the vertices of a regular $n$-gon and always make the same move
+1	robots that stay close cannot tell a ring of $n_1 \ge 9$ nodes from one of $4(t+1)$ nodes
+1	rooted configuration
+1	rooted configuration on an $n$-node ring, static or 1-interval connected
+1	same conditions as for time
+1	scale-invariant: also with circles of radii $1$, $2$, $8$, so it holds when $d \ge 1$ is promised
+1	self-inconsistent robots: the adversary may rotate and mirror each snapshot differently in every round
+1	self-inconsistent robots: the adversary sets each robot's local orientation in every round
+1	separates local from global communication
+1	since $f$ is unknown, a good agent may be the only one, so it must stop even if it meets no good agent; a single agent cannot visit every node of a ring of unknown size and stop (Lemma 3.1), and two good agents that each stop before visiting some node are placed in two graphs joined by an edge between those nodes, so they never meet
+1	size-optimal generic solutions
+1	some initial configurations and shapes
+1	some instances with $\gcd(n,k) > 1$ are solvable, e.g. a tree with an odd number of nodes
+1	some trees
+1	speeds $1$ and $v \ge 1$, both known
+1	star-like graphs whose central node is entered and left by ports the agent's colour functions cannot cover; applies to visiting all nodes, so to every termination requirement
+1	start at the centre
+1	starts invariant under a rotation by 90 or 180 degrees about the centre of the grid, or symmetric about an axis that passes through edges (Theorem 2); on a grid with both sides odd the centre is a node and every start is solvable (Theorem 1)
+1	starts of an even number of robots on a ring of even size that are symmetric about an axis through the middles of two edges (Theorem 3.2)
+1	starts whose occupied nodes are two adjacent nodes or all $n$ nodes (Theorem 1, for every vertex- and edge-transitive graph)
+1	starts whose occupied nodes form a path of three nodes (Corollary 1): every algorithm must reach an empty node with all robots on its neighbours (Theorem 3) and then a path of three occupied nodes, and in a hypercube all such paths look alike
+1	stated for ASYNC; the adversary's schedules are semi-synchronous, so the proof holds under SSYNC (not stated in the paper)
+1	stated in Section 3.1
+1	strictly above the wireless optimum; no explicit value
+1	strongly NP-complete (Theorem 1), by a reduction from 3-partition
+1	strongly NP-complete (Theorem 1), by a reduction from 3-partition with polynomially bounded numbers
+1	strongly NP-hard, by a reduction from planar 3SAT (Theorem 5)
+1	strongly connected digraphs, maximum out-degree $\Delta_{out}$; the agent is a deterministic finite automaton
+1	subcubic planar graphs (Theorem 1)
+1	subcubic pseudotrees, which are cacti (Theorem 13)
+1	symmetric configurations
+1	symmetric configurations (Theorem 6)
+1	symmetric start nodes at distance $d$ with a feasible delay, in a graph built from a regular tree whose ports give the agents no information (Theorem 4.1)
+1	synchronous bound (Theorem 1), which holds with implicit termination and therefore for asynchronous agents
+1	take a run with no missing edge and the last agent to stop; in a second run the adversary removes the edge in front of that agent during its last $n/2k$ rounds, in which no other agent sees it, so the others stop as before and it stops in the wrong place
+1	target at an unknown integer distance $d$ on an unknown side
+1	target at an unknown integer distance on one of $m$ rays
+1	targets on the circle of radius $d$, $d$ known
+1	targets on the three circles of radii $1/8$, $1/4$ and $1$ about the origin; holds even if the robots know these three radii
+1	teams of $(2-\varepsilon)\Delta$ agents
+1	the 4-node and 5-node rings with every node occupied (Lemmas III.2, III.3)
+1	the adversary activates all robots together, so the symmetry persists; holds even under FSYNC
+1	the adversary activates each such set simultaneously, each particle twice in a row
+1	the adversary activates symmetric robots together, so every move keeps the symmetry
+1	the adversary blocks one agent on each non-tree edge of a DFS tree
+1	the adversary chooses the cyclic order
+1	the adversary chooses the hidden towers and the order
+1	the adversary chooses where the hidden towers are and the cyclic order; on two adjacent occupied nodes every robot must move to the other node (Lemma III.1), and an order that alternates between the two nodes never empties either
+1	the adversary gives robots of the same colour local coordinate systems that mirror each other across the perpendicular bisector of the two robots, so the proof needs robots without a common compass or chirality
+1	the adversary gives robots of the same colour mirrored local coordinate systems
+1	the adversary keeps every rim edge missing until each rim node is guarded, then restores them all
+1	the adversary keeps open a spanning tree with every ignorant agent at least three edges from every source agent
+1	the adversary keeps the nodes in classes of equivalent nodes, each of Fibonacci size and holding equal towers, and the smallest class loses at most two Fibonacci indices per round
+1	the adversary moves the Byzantine robot to make the configurations seen by two correct robots equivalent, and stops correct robots early (non-rigid moves)
+1	the adversary places a source agent and an ignorant agent at distance $D$
+1	the adversary places all ignorant agents in the half of the hypercube opposite the source agent
+1	the adversary places the source agent and an ignorant agent at distance $D$
+1	the adversary prevents any group of robots from crossing a fence of width two (test of the fence)
+1	the adversary puts the source agent in the two bottom rows with too few ignorant agents, $b - 1$ ignorant agents on every other row, and opens an edge between the two parts only at an empty node (Lemmas 5.4–5.5)
+1	the adversary puts the target on the side opposite to the first point $\pm a$ that the robot occupies exactly when the target would reach it (Theorem 3, for $u < 1$)
+1	the adversary removes an edge of the shorter path between the two agents in every round
+1	the adversary removes the trap edges at every node of $V_L$ the agent visits, and, since the agent learns where a port leads only by crossing its edge, sends every unused port of a node of $V_R$ along an unused trap edge
+1	the adversary takes $\tau = 0$: the bound of the setting with the target present [BaezaYates1993Searching]
+1	the agent does not know the dynamics
+1	the agent may depend on $n$: it must explore all graphs with at most $n$ nodes
+1	the agent must stop on a safely removable tile (one whose removal keeps the structure connected) without lifting any tile
+1	the algorithm chooses the starting edge and point
+1	the argument covers algorithms whose explored segment does not grow at rate exactly $1/3$; [Bampas2019Speeds] call it partial and complete it (Corollary 3.4)
+1	the argument does not depend on the number of robots
+1	the catalogue's observation; [Kranakis2026Disk] proves no lower bound for all algorithms
+1	the claim is for an algorithm that must work for every $r > 1$ and every placement of the agents
+1	the complete bipartite graph with both sides of at least three nodes
+1	the complete graph $K_n$
+1	the core is a configuration of two points with two robots each, where all robots have the same view and activating one pair repeats it or halves its distance (Theorem 1); the reduction from distinct starts (Lemmas 1 to 4) is only sketched
+1	the first robot to reach $d/(1-u)$ finds the target on the other side
+1	the first robot to reach distance $d/(1-u)$ finds the target on the other side
+1	the fractional relaxation of the linear program for a spanning tree of minimum degree bounds the number of rounds (Theorem 3.4)
+1	the fully occupied ring with $n \ge 6$: whatever the gathering node, some robot is at distance $\lfloor n/2 \rfloor$ from it (Section V)
+1	the hard instances are trees
+1	the instance: a fault-free start with $n - f$ robots on one point and $f$ on another, from which some robot must move; the Byzantine robots wait until the correct robots meet, then rebuild that snapshot next to them
+1	the paper argues with the fully occupied ring (Section V), which can be gathered only when it starts with one robot per node
+1	the paper does not say whether moves are rigid; the proofs use only moves that reach their destination, so they hold with rigid moves
+1	the paper says uniform deployment; read here as quiescent, the weaker goal, since explicit termination is a separate impossibility (Theorem 3)
+1	the paper shows its model is minimal: relaxing the capabilities further makes gathering impossible
+1	the path $P_3$ on three nodes, every start node (Lemma 4)
+1	the path on seven nodes started at an end (Theorem 2; stated as 3 without $c_0$)
+1	the problem whether $G$ is isomorphic to a given graph: two non-isomorphic graphs with the same number of nodes and the same quotient graph (Figure 1 (c) and (d)) look the same to the agent (Theorem 4.3)
+1	the problem whether $n$ is odd: an agent without memory and with $O(1)$-bit whiteboards cannot explore every graph [Cohen2008Label], so on some graph it decides without visiting a node, and a leaf added there changes the answer (Theorem 2, Lemma 4)
+1	the problem whether every agent's input equals the number of agents: a lone agent on a ring accepts with some certificate; two such agents, placed at the roots of their truncated views joined by an edge, run as if alone, so both accept although there are two of them (Proposition 7)
+1	the robot must visit $d/(1-u)$ or $-d/(1-u)$ to catch the target, and the adversary puts the target on the other side (Theorem 1)
+1	the root in $(3,4)$ of $\alpha^3-\alpha^2+5\alpha-41=0$, proved without computer: targets emerging at time $0$ force two robots far out on opposite sides, and two targets with the same late emergence time cannot both be visited in time by the third robot
+1	the root must reach the deepest node
+1	the same argument shows that this problem cannot be verified for no-instances either
+1	the same holds on complete bipartite graphs with equal sides when both sides are occupied (Theorem 2)
+1	the same robots gather in SSYNC (Theorem 4.2), so asynchrony is the obstacle
+1	the system must stay connected
+1	the target on the last ray explored
+1	the traps are edge-coloured regular graphs of size $O(K^3)$ for a $K$-state agent (Theorem 5 of [Fraigniaud2006Reduced])
+1	the two robots at distance $d$ must meet, and each moves at most one edge per epoch (Lemma 1)
+1	the two robots at distance $d$ must meet, and each moves at most one edge per epoch (proof of Lemma 1)
+1	the two robots together need time $1+\pi$ to search the whole boundary
+1	the two-node graph, agents at both ends, simultaneous start: with fewer steps than label bits two labels produce the same move/stay sequence
+1	the underlying graph is a path $v_1, \dots, v_n$, plus $\min(m-n+1, |V_L|\,|V_R|)$ trap edges between $V_L$ (the first third of the path) and $V_R$ (its last third without $v_n$), plus edges that are never present while the agent is at one of their ends; the agent starts at $v_1$
+1	three agents
+1	three graphs, each a 4-cycle with a chord between the two start nodes and differently numbered ports, which the agents cannot tell apart at the start: with pebbles of one colour, every algorithm collides or leaves a node unvisited in one of them (Lemma 2.1 for pebbles on both start nodes or on neither, Theorem 2.1)
+1	three oblivious robots (Theorem 2)
+1	three oblivious robots, $\varphi = 2$ (Theorem 3)
+1	three oblivious robots, $\varphi = 2$, even with chirality (Theorem 3)
+1	three or four oblivious robots on rings with $n > 7$ (Theorem 3.2)
+1	three particles in a row: whatever a particle with one neighbour does, a fair asynchronous adversary makes the middle particle move back and forth forever
+1	three robots on three consecutive nodes, for every $n$ (Theorem III.2)
+1	three robots with one colour and $\varphi = 1$ also fail (Theorem 4)
+1	three robots, any number of colours, proved under SSYNC (Theorem 15)
+1	three robots, at most one Byzantine
+1	three robots, at most one crash
+1	three robots, face-to-face
+1	three robots, wireless
+1	to achieve cost $C$
+1	trees
+1	trees of maximum degree $\Delta$
+1	trees of maximum degree 3
+1	trivial: at least one colour
+1	trivial: at least one epoch
+1	two adjacent occupied nodes (Theorem 1)
+1	two agents close their distance by at most two per round
+1	two agents may be together only at the home base, or one appearance destroys both; one agent then cannot tell whether the other died at distance 1 or at distance 2 from the home base (Theorem 1)
+1	two oblivious robots with $\varphi = 2$, hence also with $\varphi = 1$ (Theorem 3.2)
+1	two paths (the line)
+1	two robots
+1	two robots at distance $D = \log n$ must meet, and each moves at most one edge per epoch (Lemma 1)
+1	two robots at distance more than $V$ under a fully synchronous scheduler see the same empty view and keep their distance
+1	two robots at odd distance activated together stay at odd distance; with more robots, the adversary lets one robot create the first tower alone, after which the snapshots are those of $k-1$ robots, and induction applies
+1	two robots of the same colour on a ring of $n \ge 2\varphi + 4$ nodes, even under FSYNC (Lemma 3): the scheduler moves both at once, so they keep the same colour and move symmetrically
+1	two robots that keep seeing each other cannot tell a ring of $n_1 \ge 2\varphi + 4$ nodes from a larger one before they stop; two robots that lose sight of each other stay in disjoint territories (Lemma 1)
+1	two robots that travel together follow an integer vector, which fails on tori whose sides are multiples of its components
+1	two robots with $\varphi = 1$ and any finite number of colours (Theorem 1), on a large enough grid
+1	two robots with one colour, any finite $\varphi$ (Theorem 2)
+1	two robots with the same colour take the same snapshot and move symmetrically
+1	two robots with two colours and $\varphi = 1$ (Theorem 3)
+1	two robots with two colours and $\varphi = 1$ cannot explore perpetually; the proof shows some node is never visited (Theorem 3, applied to terminating exploration in [Nagahama2022Grid])
+1	two robots, $n \ge 6$ (Lemma 6)
+1	two robots, any $\varphi$, even with infinitely many colours, under FSYNC (hence ASYNC) (Theorem 3)
+1	two robots, any finite colours and $\varphi$, even with chirality (Theorem 1)
+1	two robots, any number of colours (Theorem 8)
+1	two robots, any number of colours, $n \ge 6$, proved under SSYNC (Theorem 12)
+1	two robots, even with chirality (Theorem 1)
+1	two robots, face-to-face
+1	two robots, face-to-face, start at the centroid
+1	unbounded memory does not help
+1	under FSYNC, even with strong extra capabilities
+1	under round robin a robot moves at most one edge per epoch
+1	underlying graph (the union of all snapshots) of maximum degree at most $\Delta$, for $\Delta_0 \le \Delta \le n-1$ with an absolute constant $\Delta_0$
+1	underlying graph a ring
+1	uniform algorithm: it must explore all graphs, $n$ unknown (Theorem 4; stated as $n-1$ without $c_0$)
+1	uniform initial node memory, so it holds a fortiori from arbitrary colours
+1	unit equilateral triangle, given start on the boundary
+1	uses that two executions from different starts which reach the same configuration cannot both stop at their own start (Lemma 2)
+1	weak Byzantine agents
+1	weak scheduler: all particles read their neighbours' memory, then all write, and the cycle repeats
+1	when $k \le pn$ for a constant $p < 1$ (Theorem 3)
+1	when a robot steps away from the other, the adversary activates it alone; the two robots are then too far apart to see each other and stay confined to two nodes each (Lemma 4)
+1	when the shape differs from the initial configuration
+1	whenever $k$ divides $n$ (Theorem 1)
+1	while two robots stay within distance one they cannot tell a ring of $n_1$ nodes from one of $n_2 > 2(t+1)$ nodes, so they stop too early in the larger ring; once they separate, each is confined to two nodes (Lemma 4)
+1	whiteboards of $O(1)$ bits
+1	window $T \le \kappa m$ for a small enough constant $\kappa > 0$ (Theorem 3): for every $n$ large enough and every $m$ with $n \le m \le \binom n2$, some $T$-interval-connected graph with $n$ nodes and $m$ edges has a node that the agent never visits
+1	wireless bound; it holds face-to-face
+1	with 1-hop view (KT$_1$); deterministic agent
+1	with arbitrary delay $\Omega(\mathrm{ball}(d))$ holds even in oriented trees, where a root is marked and port 0 leads towards it (Proposition 3.1)
+1	with at most $n - 2$ agents (their $n - 3$ ignorant agents) two nodes stay empty, and the adversary keeps open a spanning tree in which every ignorant agent is at least three edges from every source agent (Lemma 6.1)
+1	with at most $n - 2$ agents two nodes are empty
+1	with common axes but no orientation, still unsolvable for some $n, k$ (Proposition 3.4)
+1	with equal speeds it gives the partition's $\sum_i v_i/2$; for $k$ robots the efficiency $L/\sum_i v_i$ is at most $1 - 1/\sqrt{k+1}$ (Lemma 2.2)
+1	with fewer agents at least four nodes are empty
+1	with one colour every configuration of two robots is of this kind
+1	with one colour the labels carry nothing, and no finite automaton explores all graphs [Fraigniaud2005Automaton] (Section 5 of [Cohen2008Label])
+1	with one crash fault, for any number of identifiers
+1	with one identifier (anonymous robots)
+1	with self-loops allowed the bound rises to $\Delta/2$ colours (Theorem 4.2)
+1	with up to $\mu$ missing edges per round, $2\mu+1$ co-located agents fail
+1	without additional assumptions, already in SSYNC
+1	without pebbles the path of three nodes, which is bipartite, cannot be explored (Section 1.2)
+1	without seeing the robots at its own point
+1	worst case over graphs: a node of degree $\Delta$ whose ports lead to the free nodes

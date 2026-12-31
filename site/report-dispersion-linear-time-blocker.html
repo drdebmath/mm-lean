@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O(k)-round rooted dispersion in the engine: a blocker (6 November 2026) · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-dispersion">Dispersion</a><span aria-hidden="true">›</span><span>$O(k)$-round rooted dispersion in the engine: a blocker (6 November 2026)</span></nav>
+<header class="rep-head">
+<h1>$O(k)$-round rooted dispersion in the engine: a blocker (6 November 2026)</h1>
+<div class="row">
+<span class="badge withdrawn">Superseded: the $O(k)$-round bounds are now proved in Lean</span>
+<span class="muted rep-links">survey: <a href="https://debasishpattanayak.com/mobility-matters/#/problem/dispersion">dispersion</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/dispersion-linear-time-blocker.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">7 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#1-model">1. Model</a><a href="#2-literature">2. Literature</a><a href="#3-method">3. Method</a><a href="#4-result">4. Result</a><a href="#5-computer-checks">5. Computer checks</a><a href="#6-caveats">6. Caveats</a><a href="#7-what-remains-open-and-a-plan">7. What remains open, and a plan</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Target: item 1 of <code>proof/next-targets-2026-11-06c.md</code>. The rows are: * <code>dispersion.obligation_Kshemkalyani2025Almost_rooted_2</code>; * <code>dispersion.obligation_optimal_time_rooted</code>; * <code>collaborative-exploration.obligation_Kshemkalyani2025Almost_anonymous_n_agents_1</code>; * <code>collaborative-exploration.obligation_optimal_time_anonymous_n_agents</code>.</p><p><b>Status: not proved. All four rows stay STATED ONLY.</b> No algorithm known to meet the generated statements can be written in the engine. Neither the suggested parallel-probing group DFS nor the source's algorithm works (Section 4). The only Lean output is a small lemma, <code>UniformMemoryType.uniform_bits_le_type</code>.</p><p><b>After widening (6 November 2026, later the same day).</b> The engine now gives a program an optional <b>register</b> of unbounded size (user decision; route 2 of Section 7, in a more general form). The memory type that blocked the rows is gone:</p><ul><li>a program (<code>GraphAgentProgram</code>, <code>GraphUniformProgram</code>) may set <code>usesReg := true</code>; its light then carries a register <code>reg : ℕ</code> (<code>RegType</code>, <code>Graphs/AgentsRound.lean</code> <code>AgentLight.reg</code>), which the co-located agents read like the rest of the light, and which holds any finite data -- several ports, sibling pointers, counters up to <code>k</code> -- under a coding the program chooses;</li><li>the measure counts it: <code>instanceBits</code> is the old control part (<code>⌈log₂⌉</code> of the number of (state, data, arrival port) values used) <b>plus</b> <code>registerBits</code>, the largest register an agent holds while it follows the program, in bits (<code>Nat.size</code>, the length of its binary word); the label is still read-only and not counted;</li><li>an algorithm <b>solves</b> an instance only if its register is bounded there (<code>RegBoundedOn</code>, now the second clause of <code>graphTask</code> and <code>bhTask</code>): a memory that is unbounded on one instance is not a number of bits;</li><li>the old programs are the case <code>usesReg = false</code> (the default); their measure is unchanged (<code>registerBits_of_not_usesReg</code>), and <code>uniform_bits_le_type</code> is now stated for that constant-memory subclass.</li></ul><p>So the four rows are <b>within the model's reach</b>: the source's <code>O(k)</code> algorithm, with its <code>O(log (k + Δ))</code> bits, can be written as a program with a register, and its memory is measured faithfully. What remains is the algorithm and its proof (Section 7, route 2, the porting work); the rows stay STATED ONLY until that is done. The analysis below describes the constant-memory engine and remains correct for the constant-memory subclass.</p><section id="1-model"><header><h2>1. Model</h2></header><div class="prose"><p>These are the generated statements, read exactly: * <code>rooted_2</code> is <code>ClaimT model_rooted Bound.finite Bound.finite (bigO log₂(k + D)) (bigO k)</code>; * <code>optimal_time_rooted</code> is the matching <code>ThetaBoundTimeT</code>.</p><p>The model is <code>assembleT axes_rooted familyGoal</code>, which equals <code>assembleUniform</code> because the knowledge axis is not <code>bound-n</code>. It has these features: * synchronous rounds; * <code>k ≤ n</code>; * unique labels, read by co-located agents; * local communication; * a rooted start; * no faults.</p><p>An algorithm is a <code>GraphUniformProgram</code>, and its memory is the light <code>AgentLight (Fin dataStates) (Fin D) (Option ℕ)</code>: * a fixed number of states and a fixed number of values of data, constant across all instances; * <b>one</b> port register <code>mem.entry</code>; * a read-only label.</p><p>The view's <code>entry</code> is that same register (<code>AgentsRound.lean</code>, line 406). So the arrival port is not free: an agent that must return through the port it came by has to keep that port in its only register. <code>instanceBits</code> counts states × data × register and does not count the label. Hence every program uses at most <code>⌈log₂(states · data · (D+1))⌉</code> bits (<code>uniform_bits_le_type</code>, below).</p><p>In short, an engine agent has <b>one writable port and $O(1)$ writable bits</b>, plus a free, read-only, unbounded identifier.</p></div></section><section id="2-literature"><header><h2>2. Literature</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>paper</th><th>model</th><th>result</th><th>answers our question?</th></tr></thead><tbody><tr><td>Augustine–Moses Jr. 2018</td><td>sync, rooted, local</td><td>group DFS, $O(m)$ time, $O(\log  n)$ bits</td><td>no: $\Theta(m)$ time, which is the <code>rooted_0</code> row (proved)</td></tr><tr><td>Kshemkalyani–Sharma, OPODIS'21</td><td>sync/async, local</td><td>$O(\min (m, kΔ))$, $O(\log (k+Δ))$ bits</td><td>no: not $O(k)$</td></tr><tr><td>Sudo, Shibata, Nakamura, Kim, Masuzawa, DISC'24 / Distrib. Comput. 2025 ([arXiv 2310.04376](https://arxiv.org/abs/2310.04376))</td><td>sync, rooted</td><td>$O(k \log  k)$ with $O(\log (k+Δ))$ bits; $O(k)$ with $O(Δ + \log  k)$ bits</td><td>no: the $O(k)$ version stores a Δ-bit map per settler</td></tr><tr><td>Kshemkalyani, Kumar, Molla, Sharma 2025 ([arXiv 2503.16216](https://arxiv.org/abs/2503.16216)), the row's source</td><td>sync, rooted and general</td><td>$O(k)$ with $O(\log (k+Δ))$ bits</td><td>no: it keeps ⌈k/3⌉ seekers by leaving DFS-tree nodes empty, covered by <b>oscillating settlers</b> that store their home port, up to three target ports and a <b>sibling pointer</b>, plus counters up to k. That is several ports per agent, which does not fit one register</td></tr><tr><td>ICPP'26 brief announcement ([doi 10.1145/3816782.3819188](https://doi.org/10.1145/3816782.3819188))</td><td>async</td><td>$O(k)$, $O(\log (k+Δ))$</td><td>same memory class; abstract only</td></tr><tr><td>Das, Bose, Sau ([arXiv 2008.00701](https://arxiv.org/abs/2008.00701))</td><td>randomized, anonymous</td><td>$O(\log  Δ)$ bits</td><td>no: not $O(k)$</td></tr></tbody></table></div><p><b>Verdict</b> (moderate–high confidence): no published algorithm achieves $O(k)$ rounds with one writable port register and $O(1)$ writable bits. This is close to, but not the same as, the survey's open question <code>open_rooted_dispersion_0</code> ("$O(k)$ time with $O(\log  k)$ bits?"). Our class has log Δ writable bits and a free identifier.</p><p>What I could not access: the full text of the ICPP'26 announcement.</p></div></section><section id="3-method"><header><h2>3. Method</h2></header><div class="prose"><p>I analysed the cost of candidate programs against adaptive port labellings. The adversary simulates the deterministic program and assigns ports as it goes. I then checked the source algorithm's memory against the engine's type.</p></div></section><section id="4-result"><header><h2>4. Result</h2></header><div class="prose"><h3>4.1 The parallel-probing group DFS is $\Theta(k \log  k)$, not $O(k)$</h3><p>The candidate program works as follows: * The g unsettled agents at the DFS head v probe g distinct ports in one 2-round batch. The agent of rank i (by label) probes the i-th unscanned port. * The batch's return ports stay in the registers, so the scan position can be recovered on return. * The group moves to the first empty neighbour found, or backtracks.</p><p>This fits the memory type. Its time is not $O(k)$: * Take the complete graph <span class="fm"><var>K</var><sub><var>n</var></sub></span> with n ≥ k. * From a rooted start the DFS is a path <span class="fm"><var>v</var><sub>0</sub></span>, <span class="fm"><var>v</var><sub>1</sub></span>, …: every node has an empty neighbour until k nodes are settled. * The adversary numbers the ports of <span class="fm"><var>v</var><sub><var>d</var></sub></span> so that ports 0..d−1 lead to <span class="fm"><var>v</var><sub>0</sub></span>..v_{d−1}. Port numbers are independent per node, so this labelling exists. * At <span class="fm"><var>v</var><sub><var>d</var></sub></span> there are d settled nodes and g = k − d probers. The first ⌊d/g⌋ batches each meet only settled nodes. * So the time is at least 2·<span class="fm"><var>Σ</var><sub><var>d</var>&lt;k</sub></span> ⌊d/(k−d)⌋, which is $\Theta(k \log  k)$.</p><p>This is the $\Theta(k \log  k)$ of Sudo et al.'s first algorithm. It is a lower bound for this program, not for the problem.</p><h3>4.2 Why the known repairs do not fit one register</h3><ul><li><b>Recruiting settled neighbours as extra probers (doubling, Sudo et al.).</b> A recruit must remember its way home (one port). A prober must hold its return port during a probe, also one port, because the view's <code>entry</code> is the register. So a recruit cannot probe without losing its way home. Recruiting a settler that is on the DFS stack also needs its parent port kept somewhere. Even with unlimited memory the doubling costs $\Theta(1 + \log (1 + x/g))$ per visit. A backtracking chain with g = 1 already makes that $\Theta(k \log  k)$:<ul><li>a path <span class="fm"><var>v</var><sub>1</sub></span>..v_L whose every node is adjacent to a finished block B, with |B| = L = k/3;</li><li>the ports to B come after the path edge.</li></ul></li><li><b>Keeping ⌈k/3⌉ seekers (Kshemkalyani et al. 2025).</b> This needs empty DFS-tree nodes that oscillating settlers cover. An oscillator covering two siblings through their parent already needs two ports: the other sibling's port and its own way back. The re-traversal phase needs sibling pointers in addition to parent pointers. A plain bouncer on one tree edge does fit: its register alternates between the two endpoints' ports. But it costs one agent per stack node, because each stack node's parent port must be stored by a dedicated agent. A maximum matching of the finished forest can be tiny (stars), so bouncers alone do not free $\Theta(k)$ agents.</li></ul><h3>4.3 What is proved (Lean)</h3><p><code>MobilityMatters/Survey/Dispersion/UniformMemoryType.lean</code>:</p><p><code>uniform_bits_le_type</code>: for every axes with knowledge ≠ <code>bound-n</code>, every goal, every uniform program u and every instance w, <code>(assembleUniform axes goal).bits u w ≤ ⌈log₂(u.states · u.dataStates · (w.D + 1))⌉</code>.</p><p>This is the formal form of "one port register plus constant data". It is a statement about the model, not a row result, and it books nothing.</p></div></section><section id="5-computer-checks"><header><h2>5. Computer checks</h2></header><div class="prose"><p>None (no experiments). <code>lake env lean</code> on the new file passes. The full build is recorded in the lane's final report.</p></div></section><section id="6-caveats"><header><h2>6. Caveats</h2></header><div class="prose"><ul><li>4.1 covers one natural program, not every program. Whether some $O(k)$ program fits one port register is open (Section 7).</li><li>A missing algorithm is not a refutation. The rows stay STATED ONLY, not refuted.</li></ul></div></section><section id="7-what-remains-open-and-a-plan"><header><h2>7. What remains open, and a plan</h2></header><div class="prose"><p>There are two routes.</p><ol><li><b>Algorithmic (research).</b> Find an $O(k)$-round rooted dispersion with one port register and $O(1)$ bits, using co-located agents and their labels as shared storage. The key sub-problem is to keep $\Theta(k)$ probers while every visited node stays recognisable and every stack node keeps its parent port. That rules out static markers on every node; Section 4.1 shows such a scheme is at least $\Theta(k \log  k)$ on <span class="fm"><var>K</var><sub><var>n</var></sub></span> for the natural program. A positive answer would be new: no paper is known to do it. The same algorithm with k = n gives the two collaborative-exploration rows through <code>GroupDFSTransfer.explores_within</code>.</li><li><b>Engine (assembler decision; not this lane's to make).</b> Give uniform programs a constant number of port registers and an ℕ-valued register whose bits are counted by the values used. Then port the source algorithm. It has these parts:<ul><li>empty-node selection;</li><li>oscillation with period ≤ 6;</li><li>probing with ⌈k/3⌉ seekers in ≤ 3 batches;</li><li>re-traversal with sibling pointers. A Lean proof in the style of <code>GroupDFSRun.lean</code> (1129 lines for the far simpler group DFS) would plausibly run to several thousand lines.</li></ul></li></ol><p>A cheaper intermediate row, <code>Sudo2024NearLinear_rooted_1</code> ($O(k \log  \min (k,Δ))$ time), is not reached by the program of 4.1 either: the backtracking chain of 4.2 costs it $\Theta(k²)$ on <span class="fm"><var>K</var><sub><var>n</var></sub></span>-like blocks. It needs the doubling recruitment, which runs into the same register problem.</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/dispersion-linear-time-blocker.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploration rows 1, 50, 51 (perpetual, general graphs): design and progress · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-working-notes">Working notes</a><span aria-hidden="true">›</span><span>Exploration rows 1, 50, 51 (perpetual, general graphs): design and progress</span></nav>
+<header class="rep-head">
+<h1>Exploration rows 1, 50, 51 (perpetual, general graphs): design and progress</h1>
+<div class="row">
+<span class="badge ">Working note</span>
+<span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/exploration-dfs-progress.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">4 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#0-the-generated-statements-claims-lean-namespace-exploration-section-perpetual">0. The generated statements (Claims.lean, namespace <code>exploration</code>, section <code>perpetual</code>)</a><a href="#1-upper-bound-increasing-dfs-row-1">1. Upper bound: increasing DFS (row 1)</a><a href="#2-lower-bound-row-50-cube-connected-cycles">2. Lower bound (row 50): cube-connected cycles</a><a href="#3-status-log">3. Status log</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Started 11 Nov 2026.  Lane: <code>MobilityMatters/Survey/Exploration/IncDFS/</code>.</p><section id="0-the-generated-statements-claims-lean-namespace-exploration-section-perpetual"><header><h2>0. The generated statements (Claims.lean, namespace <code>exploration</code>, section <code>perpetual</code>)</h2></header><div class="prose"><p>Model <code>model_perpetual</code> (<code>axes_perpetual</code>: undirected, static, <code>termination = perpetual</code>, <code>topology = arbitrary</code> (connected instances), asynchronous, one agent, <code>crashes = 0</code>), goal <code>familyGoal</code>; since c2296a7 the memory of a perpetual variant is measured <b>until first coverage</b> (<code>memoryHorizon</code>, <code>coverageMemory</code>).  <code>M.diameter w = graphDiameter w.H = w.H.diam</code>, <code>M.degree w = w.D</code> (the port bound of the instance, <code>≥</code> every degree), <code>M.size w = w.n</code>.</p><ul><li><b>Row 1</b> <code>obligation_Fraigniaud2005Automaton_perpetual_0</code>: <code>Claim M .finite .finite (.bigO (fun w =&gt; M.diameter w * Nat.log2 (M.degree w))) .finite</code> — one algorithm, <code>bits ≤ C · (D · log₂ Δ) + C</code> on <b>every</b> instance (admitted or not), solving every admitted instance.</li><li><b>Row 50</b> <code>obligation_lb_Fraigniaud2005Automaton_perpetual_0</code>: <code>NeedsOmega M bits (fun w =&gt; M.diameter w * Nat.log2 (M.degree w))</code> — for every algorithm that solves all admitted instances there is <code>c &gt; 0</code> and, for every <code>N</code>, an admitted <code>w</code> with <code>n ≥ N</code> and <code>D · log₂ Δ ≤ c · bits + c</code>.</li><li><b>Row 51</b> <code>obligation_optimal_memory_perpetual</code>: <code>ThetaBound</code> = ⟨row 1, row 50⟩.</li></ul></div></section><section id="1-upper-bound-increasing-dfs-row-1"><header><h2>1. Upper bound: increasing DFS (row 1)</h2></header><div class="prose"><p>The agent's state: <code>lim</code> (the depth bound of the phase), <code>cur</code> (the next port to try at the current node), <code>stk</code> (the ports leading back, one per level).  One activation at a node of degree <code>deg</code> with arrival map <code>rv</code>:</p><ul><li>if <code>|stk| &lt; lim</code> and <code>cur &lt; deg</code>: leave by <code>cur</code>, push <code>rv cur</code>, <code>cur := 0</code>;</li><li>else if <code>stk = r :: rest</code>: leave by <code>r</code> (back to the parent), <code>cur := rv r + 1</code> (<code>rv r</code> is the port the agent had taken at the parent), pop;</li><li>else (<code>stk = []</code>, at the start): <code>lim := lim + 1</code>, <code>cur := 0</code> (next phase).</li></ul><p>(This is Fraigniaud et al.'s Increasing-DFS, Fig. 2, with the arrival map of the view in place of <code>coming_from</code>.)</p><p><b>DFS lemma</b> (any port graph, by induction on the remaining depth <code>k</code>): from <code>(x, ⟨lim, 0, P⟩)</code> with <code>|P| + k = lim</code> the run reaches <code>(x, ⟨lim, c*, P⟩)</code> (exhausted: <code>c* = deg x</code> if <code>k &gt; 0</code>, else <code>0</code>) after visiting every node at <code>H</code>-distance <code>≤ k</code> from <code>x</code>. Inner induction over the ports <code>c = 0 … deg x</code>: go down by <code>c</code>, the sub-DFS, come back by <code>rev x c</code> (<code>rev_spec</code>), <code>cur := rev (nbr x c) (rev x c) + 1 = c + 1</code> (<code>rev_rev</code>).</p><p><b>Phases</b>: from <code>(s, ⟨d, 0, []⟩)</code> the run reaches <code>(s, ⟨d + 1, 0, []⟩)</code>, visiting the ball of radius <code>d</code>.  On a connected instance, phase <code>diam</code> covers; so the first coverage happens before <code>lim</code> exceeds <code>diam</code>, and every state measured (until coverage) has <code>lim ≤ diam</code>, <code>|stk| ≤ lim</code>, entries <code>&lt; Δ ≤ D</code>, <code>cur ≤ Δ</code>.</p><p><b>Register</b>: <code>regD D S = pair (pair lim cur) (pair |stk| (digits of stk in base D + 1))</code>, injective on the states whose entries are <code>≤ D</code> (the decoding is the inverse on those; every run keeps them).  Size <code>O(size lim + size cur + |stk| · size (D + 1)) = O(diam · log₂ D + 1)</code> when <code>D ≥ 2</code>; when <code>D ≤ 1</code> a connected instance has at most two nodes and all is constant. <b>Non-admitted instances</b>: if coverage never occurs (disconnected <code>H</code>), every phase still ends, so <code>lim</code> is unbounded in the measured prefix and <code>registerBits = 0</code>.</p><p><b>Horizon</b>: a register measured at round <code>t</code> (no coverage before <code>t</code>) is the abstract state of index <code>j ≤ J_cov</code> (every abstract index <code>&lt; j</code> occurs at a round <code>&lt; t</code>).</p></div></section><section id="2-lower-bound-row-50-cube-connected-cycles"><header><h2>2. Lower bound (row 50): cube-connected cycles</h2></header><div class="prose"><p>Instances <code>CCC(d)</code>, <code>d ≥ 4</code> even: nodes <code>(x, i)</code>, <code>x</code> a <code>d</code>-bit word, <code>i &lt; d</code>; port 0 joins <code>i ↔ i xor 1</code>, port 1 joins <code>2j + 1 ↔ 2j + 2 (mod d)</code>, port 2 joins <code>x ↔ x xor 2^i</code>.  Cubic, simple, <code>rev v p = p</code> (an edge colouring), <code>n = d · 2^d</code>, <code>D = 3</code> (<code>log₂ 3 = 1</code>), diameter <code>≤ 3d</code> (go round the cycle fixing bits, then to the target position).</p><p><b>Constant view.</b>  On an edge-coloured cubic instance the view of the lone agent (degree 3, arrival map the identity, its own memory, nobody else, no board) depends on its memory only. So the synchronous run of <b>any</b> program has a sequence of (state, light) that does not depend on the instance, and the agent's walk is a fixed word over {0, 1, 2, stay}.</p><p><b>No repetition before coverage.</b>  If two rounds <code>a &lt; a + L</code> before coverage on <code>CCC(d)</code> have the same (state, light), the sequence is periodic from <code>a</code>; then on <code>CCC(d')</code> the position after <code>a + kL</code> is <code>Φ^k(pos_a)</code> with <code>Φ(x, i) = (x xor F(i), π(i))</code> (the maps of the three ports have this form and the form is closed under composition), <code>π^p(i) = i</code> for some <code>p ≤ d'</code>, so <code>Φ^{2p}(pos_a) = pos_a</code>: the run visits at most <code>a + 2 d' L</code> nodes, fewer than <code>d' 2^{d'}</code> for large <code>d'</code> — the solver fails on <code>CCC(d')</code>, a contradiction.  Hence the <code>n ≥ d 2^d</code> rounds up to coverage carry pairwise distinct (state, data, entry, register), and <code>2^{bits} ≥ |usedMemory| · 2^{registerBits} ≥ n</code>: <code>bits ≥ d ≥ diam / 3 = (diam · log₂ 3) / 3</code>. So <code>c = 3</code> works for every <code>N</code> (take <code>d</code> even with <code>d 2^d ≥ N</code>).</p></div></section><section id="3-status-log"><header><h2>3. Status log</h2></header><div class="prose"><ul><li>11 Nov 2026: design written.</li><li>11 Nov 2026: <b>row 1 PROVED</b> — <code>IncDFS.obligation_Fraigniaud2005Automaton_perpetual_0_generated</code> (<code>IncDFS/Machine.lean</code>: <code>dstep</code>, <code>dfs</code>, <code>phase</code>, <code>run_phase</code>, <code>cover</code>, <code>lim_mono</code>, <code>good_iter</code>, <code>reach_iter</code>; <code>IncDFS/Encode.lean</code>: <code>regD</code>, <code>decD_regD</code>, <code>size_regD_le</code>; <code>IncDFS/Engine.lean</code>: <code>dfsProgram</code> and the activation plumbing; <code>IncDFS/Upper.lean</code>: <code>confD_index</code>, <code>usedRegD</code>, <code>unboundedD</code>, <code>regs_connected</code>, <code>regBitsD_le</code>, <code>dfs_solves</code>).  Constant <code>C = 100</code>: <code>bits ≤ 100 · (diam · log₂ D) + 100</code> on every instance.  <code>R := max_v dist(s, v) ≤ diam</code>; a connected instance with <code>D ≤ 1</code> has <code>R ≤ 1</code> (<code>dist_le_one</code>).  Axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>.  Next: row 50 (CCC lower bound).</li><li>11 Nov 2026 (lane 2): all six IncDFS modules build (Machine, Encode, Engine, Upper, CCC, Lower; exit 0).  <b>Gap found in the Lower design</b>: <code>model_perpetual</code> has <code>team := .any</code>, so an algorithm may have <code>k &gt; 1</code> agents and <code>NeedsOmega</code> asks for admitted instances of team <code>k</code>. Fix: on <code>CCC(2m)</code> put all <code>k</code> agents at node 0; the program is <code>Silent</code> (communication none, <code>Algo</code> carries <code>Admissible</code>), so co-located clones see <code>forgetOthers</code> views equal to <code>snapC</code> (extra <code>= k</code>) and stay clones (<code>round_const</code>).  Lower.lean is being rewritten from <code>hk1 : p.agents = 1</code> to <code>hsil : p.Silent</code>.</li><li>11 Nov 2026 (lane 2): <b>rows 50 and 51 PROVED.</b>  <code>IncDFS/Lower.lean</code> now works for a team of any size (<code>hsil : p.Silent</code> instead of <code>p.agents = 1</code>): <code>computeFixed_forget</code>, <code>forget_look</code>, <code>round_const</code>, <code>round_clones</code>, <code>run_const</code>, <code>run_U</code>, <code>run_pos</code>; then <code>execC</code>, <code>ccc_explores</code>, <code>ccc_usedMemory_ge</code> (<code>n ≤ |usedMemory| · 2^{registerBits}</code>, counting the rounds <code>0..T</code> with <code>T</code> the first covering round), <code>ccc_bits_ge</code> (<code>2m ≤ bits</code>), <code>log2_three</code>, <code>obligation_lb_Fraigniaud2005Automaton_perpetual_0_generated</code> (<code>c = 4</code>, instance <code>CCC(2(N+2))</code>), <code>obligation_optimal_memory_perpetual_generated</code> (= ⟨row 1, row 50⟩). <code>#print axioms</code>: propext, Classical.choice, Quot.sound for all three rows.  Tracker rows 1, 50, 51 updated to PROVED — 11 Nov 2026.  Imports for <code>MobilityMatters.lean</code>: the six IncDFS modules (<code>Lower</code> imports the rest).</li></ul></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/exploration-dfs-progress.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

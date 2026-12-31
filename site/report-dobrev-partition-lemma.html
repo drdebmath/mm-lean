@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dobrev et al., Lemma 5.2: the connected partition of the unexplored nodes · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-black-hole-search">Black hole search</a><span aria-hidden="true">›</span><span>Dobrev et al., Lemma 5.2: the connected partition of the unexplored nodes</span></nav>
+<header class="rep-head">
+<h1>Dobrev et al., Lemma 5.2: the connected partition of the unexplored nodes</h1>
+<div class="row">
+<span class="badge proved">Proved, in Lean</span>
+<span class="muted rep-links">survey: <a href="https://debasishpattanayak.com/mobility-matters/#/problem/black-hole-search">black-hole-search</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/dobrev-partition-lemma.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">8 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#0-status">0. Status</a><a href="#1-the-model-and-the-statement">1. The model and the statement</a><a href="#2-literature">2. Literature</a><a href="#3-method">3. Method</a><a href="#4-the-result-and-its-proof">4. The result and its proof</a><a href="#5-computer-checks">5. Computer checks</a><a href="#6-caveats">6. Caveats</a><a href="#7-what-remains-for-w5">7. What remains for W5</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<section id="0-status"><header><h2>0. Status</h2></header><div class="prose"><p><b>Proved, and formalised</b> in <code>MobilityMatters/Papers/ConnectedPartition.lean</code> (theorem <code>dobrev_lemma_5_2</code>; <code>#print axioms</code>: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; no <code>sorry</code>, no <code>native_decide</code>). The lemma is true as stated in the paper. The proof needs less than the paper assumes: the connectivity of <code>G[V_ex]</code> is not used, and <code>s = |V_uex|</code> is also allowed. This clears the first prerequisite of W5 (<code>proof/black-hole-map-log-moves.md</code>); the protocol itself, its invariant and its cost bound are not addressed here.</p></div></section><section id="1-the-model-and-the-statement"><header><h2>1. The model and the statement</h2></header><div class="prose"><p>Source: Dobrev, Flocchini, Prencipe, Santoro, <i>Searching for a black hole in arbitrary networks: optimal mobile agents protocols</i>, Distributed Computing 19 (2006), §5 (local copy <code>Dobrev2006Searching.pdf</code>, p. 22–24).</p><blockquote><p><b>Lemma 5.2.</b> Let <code>G = (V, E)</code> be a 2-connected graph and <code>{V_ex, V_uex}</code> a partition of <code>V</code> such that <code>G_ex</code> (the graph induced by <code>V_ex</code>) is connected. Let <code>(u, v) ∈ E</code> with <code>u ∈ V_ex</code>, <code>v ∈ V_uex</code>, and <code>1 ≤ s &lt; |V_uex|</code>. Then <code>V_uex</code> can be partitioned into <code>V₁</code> and <code>V₂</code> such that <code>|V₁| = s</code>, <code>v ∈ V₁</code>, and every connected component of <code>G_a</code> and <code>G_b</code> (the graphs induced by <code>V₁</code> and <code>V₂</code>) is directly reachable from <code>G_ex</code>.</p></blockquote><p>"Directly reachable" means: has an edge to a node of <code>V_ex</code>. In Algorithm 3 (<i>CompleteKnowledge</i>) the lemma is used with <code>s ≈ |V_uex|/2</code>, <code>u</code> the last safe node of agent <code>b</code> and <code>v</code> the node <code>b</code> has left <code>u</code> towards; the set containing <code>v</code> is then given to <code>b</code> (swap the names of <code>V₁</code> and <code>V₂</code>, i.e. apply the lemma with <code>s' = |V_uex| − s</code>).</p><p>Lean statement (Mathlib <code>SimpleGraph</code>, finite vertex type):</p><pre><code class="language-lean">theorem dobrev_lemma_5_2 [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    (hG : ∀ c : V, (G.induce ({c}ᶜ : Set V)).Preconnected)      -- no cut node
+    (S : Finset V) (_hS : (G.induce (S : Set V)).Connected)      -- not used
+    (u v : V) (hu : u ∈ S) (hv : v ∉ S) (huv : G.Adj u v)
+    (s : ℕ) (hs1 : 1 ≤ s) (hs : s &lt; Sᶜ.card) :
+    ∃ V₁ V₂ : Finset V, Disjoint V₁ V₂ ∧ V₁ ∪ V₂ = Sᶜ ∧ V₁.card = s ∧ v ∈ V₁ ∧
+      (∀ C : (G.induce (V₁ : Set V)).ConnectedComponent, ∃ x ∈ C.supp, ∃ z ∈ S, G.Adj x.1 z) ∧
+      (∀ C : (G.induce (V₂ : Set V)).ConnectedComponent, ∃ x ∈ C.supp, ∃ z ∈ S, G.Adj x.1 z)</code></pre><p>Here <code>S = V_ex</code>, <code>Sᶜ = V_uex</code>. Mathlib has no notion of vertex connectivity; "2-connected" is rendered as "deleting any one node leaves a preconnected graph", which is implied by the usual definition (connected, at least 3 nodes, no cut node). The general form <code>exists_partition</code> takes instead the only consequence used (<code>AvoidReach G S Sᶜ</code>: every <code>b ∈ V_uex \ {c}</code> has a walk to <code>S</code> avoiding <code>c</code>, for every <code>c ∈ V_uex</code>) and allows <code>1 ≤ s ≤ |V_uex|</code>.</p></div></section><section id="2-literature"><header><h2>2. Literature</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>Source</th><th>Model / result</th><th>Relation to this lemma</th></tr></thead><tbody><tr><td>Dobrev et al. 2006, Lemma 5.2 and Algorithm 4 <i>PartitionC</i></td><td>Proof via the block tree of <code>G[V_uex]</code> and Lemma 5.1</td><td>The statement proved here; the paper's proof needs a block decomposition (not in Mathlib or the repo).</td></tr><tr><td>Dobrev et al. 2006, Lemma 5.1; Győri 1976, Lovász 1977</td><td>A <code>k</code>-connected graph splits into <code>k</code> connected parts of prescribed sizes containing prescribed nodes; Lemma 5.1 is the case <code>k = 2</code></td><td>Not needed by the proof below.</td></tr><tr><td>Lempel–Even–Cederbaum st-numbering (<code>Papers/BlackHoleStNumberingExists.lean</code>)</td><td>st-numbering of a 2-connected <code>PortGraph</code></td><td>Would give the lemma per component of <code>G[V_uex]</code> after contracting <code>V_ex</code> (each such component plus the contracted node is 2-connected), but needs the contraction and a different graph type; not used.</td></tr></tbody></table></div><p>No novelty is claimed: the extension argument below is elementary, and the lemma is a special case of known results on connected partitions. No literature search beyond the source and the two classical references was made, since nothing new is claimed.</p></div></section><section id="3-method"><header><h2>3. Method</h2></header><div class="prose"><p>A direct proof by single-node extensions, then a Lean formalisation. The proof avoids blocks, contractions and st-numberings.</p></div></section><section id="4-the-result-and-its-proof"><header><h2>4. The result and its proof</h2></header><div class="prose"><p>Write <code>U = V \ S</code>. A set <code>W ⊆ U</code> is <b>good</b> if every node of <code>W</code> has a walk inside <code>W</code> to a node adjacent to <code>S</code>; equivalently, every component of <code>G[W]</code> has an edge to <code>S</code>. A good set stays good when nodes are added; and if <code>W</code> is good and <code>w</code> is adjacent to <code>S ∪ W</code>, then <code>W ∪ {w}</code> is good.</p><p><b>Claim (chain).</b> For every <code>1 ≤ k ≤ |U|</code> there is a good <code>A ⊆ U</code> with <code>|A| = k</code>, <code>v ∈ A</code> and <code>U \ A</code> good. Lemma 5.2 is the case <code>k = s</code>.</p><p><i>Base <code>k = 1</code>:</i> <code>A = {v}</code> is good since <code>v</code> is adjacent to <code>u ∈ S</code>. <code>U \ {v}</code> is good: a node <code>y ∈ U \ {v}</code> has a walk to <code>S</code> in <code>G − v</code>; its part before the first node of <code>S</code> lies in <code>U \ {v}</code> and ends next to <code>S</code>.</p><p><i>Step.</i> Let <code>A</code> be as claimed with <code>|A| = k &lt; |U|</code>, and <code>Y = U \ A ≠ ∅</code> (good). It suffices to find <code>w ∈ Y</code> adjacent to <code>S ∪ A</code> with <code>Y \ {w}</code> good; then <code>A ∪ {w}</code> works.</p><p>For <code>c ∈ Y</code> let <code>Bad(c)</code> be the set of nodes of <code>Y \ {c}</code> with no walk inside <code>Y \ {c}</code> to a neighbour of <code>S</code>. Then <code>Y \ {c}</code> is good iff <code>Bad(c) = ∅</code>. Two facts about walks:</p><ul><li>(avoid) if <code>x</code> reaches <code>S</code> inside <code>W</code> and <code>w</code> does not, then <code>x</code> reaches <code>S</code> inside <code>W \ {w}</code> (no node of a walk from <code>x</code> to <code>S</code> is <code>w</code>, since every such node reaches <code>S</code>);</li><li>(loop-free) if <code>x</code> reaches <code>S</code> inside <code>W</code> then it does so inside <code>W \ {x}</code>.</li></ul><p><i>Case 1: <code>Bad(c) = ∅</code> for every <code>c ∈ Y</code>.</i> Any node of <code>Y</code> reaches <code>S</code> inside <code>Y</code>, so some <code>w ∈ Y</code> is adjacent to <code>S</code>; take it.</p><p><i>Case 2.</i> Take <code>c ∈ Y</code> with <code>Bad(c) ≠ ∅</code> and <code>|Bad(c)|</code> least.</p><p>(a) <i>Every <code>w ∈ Bad(c)</code> has <code>Bad(w) = ∅</code>.</i> We show <code>Bad(w) ⊆ Bad(c) \ {w}</code>; minimality then forces <code>Bad(w) = ∅</code>. Let <code>y ∈ Bad(w)</code>. If <code>y = c</code>: <code>c</code> reaches <code>S</code> inside <code>Y \ {c}</code> (loop-free), <code>w</code> does not, so <code>c</code> reaches <code>S</code> inside <code>Y \ {c, w}</code> (avoid), contradicting <code>c ∈ Bad(w)</code>. If <code>y ≠ c</code> and <code>y</code> reached <code>S</code> inside <code>Y \ {c}</code>, then by (avoid) also inside <code>Y \ {w}</code>, a contradiction; so <code>y ∈ Bad(c)</code>.</p><p>(b) <i>Some <code>w ∈ Bad(c)</code> is adjacent to <code>A</code>.</i> Take <code>b ∈ Bad(c)</code> and a walk from <code>b</code> to <code>S</code> in <code>G − c</code> (2-connectivity). It starts in <code>Bad(c)</code> and ends outside it, so it has an edge <code>qq'</code> with <code>q ∈ Bad(c)</code>, <code>q' ∉ Bad(c)</code>, <code>q' ≠ c</code>. If <code>q' ∈ S</code>, then <code>q</code> reaches <code>S</code> trivially; if <code>q' ∈ Y \ {c}</code> then <code>q'</code> reaches <code>S</code> inside <code>Y \ {c}</code> and so does <code>q</code>; both contradict <code>q ∈ Bad(c)</code>. Hence <code>q' ∈ A</code>, and <code>w = q</code> is adjacent to <code>A</code> with <code>Y \ {w}</code> good by (a). ∎</p><p>The connectivity of <code>G[S]</code> is never used, and the 2-connectivity is used only as <code>AvoidReach</code>. The partition is constructive (a greedy order <code>v = w₁, w₂, …, w_|U|</code> with every prefix and every suffix good), so the sets for different <code>s</code> are nested.</p></div></section><section id="5-computer-checks"><header><h2>5. Computer checks</h2></header><div class="prose"><p>Lean, <code>MobilityMatters/Papers/ConnectedPartition.lean</code> (≈ 300 lines), namespace <code>MobilityMatters.Papers.ConnectedPartition</code>:</p><div class="table-wrap"><table><thead><tr><th>Lean name</th><th>content</th></tr></thead><tbody><tr><td><code>ReachS</code>, <code>Good</code>, <code>AvoidReach</code></td><td>definitions of §4</td></tr><tr><td><code>ReachS.avoid</code>, <code>ReachS.erase_self</code></td><td>(avoid), (loop-free)</td></tr><tr><td><code>exists_extension</code></td><td>the step: Cases 1 and 2</td></tr><tr><td><code>good_erase</code></td><td>the base: <code>Sᶜ \ {v}</code> is good</td></tr><tr><td><code>exists_partition</code></td><td>the chain, <code>1 ≤ k ≤ |Sᶜ|</code>, from <code>AvoidReach</code></td></tr><tr><td><code>components_of_good</code></td><td>good ⇒ every <code>ConnectedComponent</code> of <code>G.induce A</code> has an edge to <code>S</code></td></tr><tr><td><code>avoidReach_of_twoConnected</code></td><td>no cut node ⇒ <code>AvoidReach</code></td></tr><tr><td><code>dobrev_lemma_5_2</code></td><td>the paper's statement</td></tr></tbody></table></div><p><code>lake build MobilityMatters.Papers.ConnectedPartition</code>: exit 0 (only the repository-wide "module system" import warnings). <code>#print axioms dobrev_lemma_5_2</code> and <code>exists_partition</code>: <code>[propext, Classical.choice, Quot.sound]</code>.</p></div></section><section id="6-caveats"><header><h2>6. Caveats</h2></header><div class="prose"><ul><li>The hypothesis <code>hG</code> ("no single node disconnects <code>G</code>") is the Mathlib rendering of 2-connectivity; it is weaker than the usual definition, so the theorem is at least as strong as the paper's. Bridging to the repository's <code>PortGraph</code>/<code>TwoConnected</code> model (<code>Adj G</code>) is not done here: the W5 protocol will need a short lemma turning <code>TwoConnected G</code> into <code>AvoidReach</code> for the underlying adjacency, or the Lean statement re-run on <code>SimpleGraph.fromRel (Adj G)</code>.</li><li>The lemma is existential; the protocol's agents compute the partition locally, so a computable version (decidable <code>ReachS</code>) may be needed if the algorithm is to be a Lean function. The proof is constructive in shape (greedy extensions), but the Lean proof uses classical choice.</li></ul></div></section><section id="7-what-remains-for-w5"><header><h2>7. What remains for W5</h2></header><div class="prose"><p>The partition lemma is no longer a blocker. Still open, as listed in <code>proof/black-hole-map-log-moves.md</code>: the reviewed balanced-phase invariant of Algorithm 3 (asynchronous reassignment, notes, the trace of the other agent, safe routes avoiding the other working set), the $O(n)$ cost per halving phase, the port of the algorithm to the <code>GraphInst</code>/<code>model_async_map</code> model, and the lower bound for the <code>optimal_time</code> row.</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/dobrev-partition-lemma.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

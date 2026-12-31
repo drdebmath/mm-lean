@@ -1,0 +1,234 @@
+{
+ "hash": "8b6fdffa778783a6e575646eee82bcf96747c6ed4776b05a3a5c1309bbbc1bf7",
+ "messages": [
+  {
+   "caption": "",
+   "data": "Assemble.Matter.Randomness.rule : Assemble.Matter.Randomness → Type → Type → Type",
+   "endPos": {
+    "column": 6,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 16
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Assemble.Matter.Randomness.rule : Assemble.Matter.Randomness → Type → Type → Type :=\nfun r I O =>\n  match r with\n  | Assemble.Matter.Randomness.deterministic => Matter.DeterministicRule I O\n  | Assemble.Matter.Randomness.randomized => Matter.RandomizedRule I O",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.DistributesEnergy : {ι : Type u_1} → [Fintype ι] → Set ι → ℕ → (ℕ → ι → ℕ) → (ℕ → ι → ℕ) → (ℕ → ι → Prop) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.DistributesEnergy.{u_1} : {ι : Type u_1} →\n  [Fintype ι] → Set ι → ℕ → (ℕ → ι → ℕ) → (ℕ → ι → ℕ) → (ℕ → ι → Prop) → Prop :=\nfun {ι} [Fintype ι] sources cost energy harvest acts =>\n  (∀ (t : ℕ) (p : ι), acts t p → cost ≤ energy t p) ∧\n    (∀ (t : ℕ), ∀ p ∉ sources, harvest t p = 0) ∧\n      (∀ (t : ℕ),\n          ∑ p, energy (t + 1) p + cost * (Finset.filter (acts t) Finset.univ).card ≤\n            ∑ p, energy t p + ∑ p, harvest t p) ∧\n        ∀ (p : ι) (t : ℕ), ∃ t' ≥ t, acts t' p",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"programmable-matter/algorithm/deterministic\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"energy-distribution-amoebots\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"unfair\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "seconds": 0.7,
+ "exit": 0,
+ "wrong_messages": [
+  {
+   "caption": "",
+   "data": "Unknown constant `MobilityMatters.Assemble.Matter.Randomness.ruleX`",
+   "endPos": {
+    "column": 40,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "lean.unknownIdentifier._namedError",
+   "pos": {
+    "column": 8,
+    "line": 16
+   },
+   "severity": "error"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Assemble.Matter.Randomness.rule : Assemble.Matter.Randomness → Type → Type → Type :=\nfun r I O =>\n  match r with\n  | Assemble.Matter.Randomness.deterministic => Matter.DeterministicRule I O\n  | Assemble.Matter.Randomness.randomized => Matter.RandomizedRule I O",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.DistributesEnergy : {ι : Type u_1} → [Fintype ι] → Set ι → ℕ → (ℕ → ι → ℕ) → (ℕ → ι → ℕ) → (ℕ → ι → Prop) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.DistributesEnergy.{u_1} : {ι : Type u_1} →\n  [Fintype ι] → Set ι → ℕ → (ℕ → ι → ℕ) → (ℕ → ι → ℕ) → (ℕ → ι → Prop) → Prop :=\nfun {ι} [Fintype ι] sources cost energy harvest acts =>\n  (∀ (t : ℕ) (p : ι), acts t p → cost ≤ energy t p) ∧\n    (∀ (t : ℕ), ∀ p ∉ sources, harvest t p = 0) ∧\n      (∀ (t : ℕ),\n          ∑ p, energy (t + 1) p + cost * (Finset.filter (acts t) Finset.univ).card ≤\n            ∑ p, energy t p + ∑ p, harvest t p) ∧\n        ∀ (p : ι) (t : ℕ), ∃ t' ≥ t, acts t' p",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"programmable-matter/algorithm/deterministic\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"energy-distribution-amoebots\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"unfair\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "wrong_exit": 1
+}

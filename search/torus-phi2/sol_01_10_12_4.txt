@@ -1,0 +1,23 @@
+# NR=4 chiral=0 swap_ok=0 cap=30000 reps=45 force0=0 tori: 9x9 10x10 11x13
+SOL
+RULE 0 [ ] -> Idle
+RULE 1 [ (1,0) ] -> E
+RULE 3 [ (1,0) (0,1) ] -> Idle
+RULE 5 [ (1,0) (-1,0) ] -> N
+RULE 16 [ (2,0) ] -> Idle
+RULE 18 [ (0,1) (2,0) ] -> E
+RULE 20 [ (-1,0) (2,0) ] -> E
+RULE 256 [ (1,1) ] -> Idle
+RULE 257 [ (1,0) (1,1) ] -> W
+RULE 260 [ (-1,0) (1,1) ] -> Idle
+RULE 272 [ (2,0) (1,1) ] -> S
+RULE 274 [ (0,1) (2,0) (1,1) ] -> Idle
+RULE 320 [ (-2,0) (1,1) ] -> Idle
+RULE 336 [ (2,0) (-2,0) (1,1) ] -> Idle
+RULE 768 [ (1,1) (-1,1) ] -> N
+RULE 769 [ (1,0) (1,1) (-1,1) ] -> N
+RULE 1281 [ (1,0) (1,1) (-1,-1) ] -> N
+RULE 1296 [ (2,0) (1,1) (-1,-1) ] -> W
+ENDSOL
+INIT 0 1 1 0 1 2 -4 4 | nodes 1105 sols 1 caphits 0 0.01s
+# done inits=1 with_solution=1 total_nodes=1105

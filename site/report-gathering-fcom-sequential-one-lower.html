@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N3: one colour does not gather under a sequential scheduler (design) · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-gathering">Gathering</a><span aria-hidden="true">›</span><span>N3: one colour does not gather under a sequential scheduler (design)</span></nav>
+<header class="rep-head">
+<h1>N3: one colour does not gather under a sequential scheduler (design)</h1>
+<div class="row">
+<span class="badge proved">Proved in Lean: one colour does not suffice</span>
+<span class="muted rep-links">survey: <a href="https://debasishpattanayak.com/mobility-matters/#/problem/gathering">gathering</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/gathering-fcom-sequential-one-lower.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">3 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#adversary">Adversary</a><a href="#points-to-check-against-the-model">Points to check against the model</a><a href="#port-10-november-2026">Port (10 November 2026)</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Coordinator's design, 10 November 2026, for rows 70–71 of <code>gathering</code> (<code>obligation_lb_Terai2023Gathering_fcom_sequential_0</code>, <code>obligation_optimal_colours_fcom_sequential</code>) in <code>model_fcom_sequential</code> (no agreement on frames, no multiplicity detection, non-rigid movement with minimum 1, fair sequential scheduler, teams of at least three, arbitrary start). Paper proof, not machine-checked. The source is the remark of [Terai2023Gathering] that oblivious robots cannot gather under this scheduler.</p><section id="adversary"><header><h2>Adversary</h2></header><div class="prose"><p>Fix an algorithm with one colour and a team of <code>k ≥ 3</code> robots. With one colour and no multiplicity detection, the view of an activated robot is the set of occupied positions other than its own, in its frame. The adversary always lets a robot reach its computed destination.</p><ul><li><b>A1 (when an activation gathers).</b> From a configuration that is not gathered, the activation of robot <code>x</code> yields a gathered configuration only if <code>x</code> is alone at its position <code>p</code>, the other <code>k − 1</code> robots are at one position <code>q ≠ p</code>, and <code>x</code>'s destination is <code>q</code>. Call this a <i>dangerous</i> pair <code>(configuration, x)</code>.</li><li><b>A2 (same view from the other side).</b> In a configuration with exactly two occupied positions <code>p</code>, <code>q</code>, a robot at <code>p</code> and a robot at <code>q</code> each see exactly one position, at distance <code>|pq|</code>. The adversary gives the robot at <code>q</code> the frame obtained from the frame of the robot at <code>p</code> by the half-turn about the midpoint (a direct isometry, so chirality is kept). The two views are then equal, so the two robots compute destinations that are images of each other under the half-turn: if the robot at <code>p</code> would go to <code>q</code>, the robot at <code>q</code> goes to <code>p</code>.</li><li><b>A3 (pre-emption).</b> Let <code>(c, x)</code> be dangerous. Activate a robot <code>y</code> at <code>q</code> with the frame of A2: it moves to <code>p</code>. Now <code>p</code> holds <code>x</code> and <code>y</code>, and <code>q</code> holds <code>k − 2 ≥ 1</code> robots: not gathered. Then activate <code>x</code> with the frame it had: it sees the single position <code>q</code> at the same displacement as before and moves to <code>q</code>. Now <code>p</code> holds <code>y</code> alone and <code>q</code> holds <code>k − 1</code> robots: not gathered, and <code>x</code> has been activated.</li><li><b>A4 (fair schedule).</b> Start from any configuration with two occupied positions, each with at least one robot (admitted: arbitrary starts). Serve the robots in round-robin order. When the robot <code>x</code> due next is not dangerous, activate it (not gathered afterwards, by A1). When it is dangerous, apply A3: one extra activation, then <code>x</code>. Every robot is activated infinitely often, each round activates one robot, and no configuration of the run is gathered.</li></ul><p>Hence no one-colour algorithm solves every admitted instance of a team <code>k ≥ 3</code>. Row 70 follows with the non-vacuity witness that the model requires (the two-colour solver of row 69, <code>FcomSequentialTwo</code>); row 71 is row 69 together with row 70.</p></div></section><section id="points-to-check-against-the-model"><header><h2>Points to check against the model</h2></header><div class="prose"><ul><li>How frames are chosen: per activation by the adversary (A2 applies directly) or fixed per robot. If fixed per robot, A2 needs the frame of <code>y</code> to be the half-turn image of the frame of <code>x</code> at the moment of pre-emption; report the exact definition if this cannot be arranged.</li><li>Units of length: if the adversary also chooses the unit, keep it equal for <code>x</code> and <code>y</code>.</li><li>Non-rigid movement: the adversary must be allowed to let a robot reach its destination.</li><li>The exact shape of <code>QuestionOnT</code> and <code>ColourComplexityIsT</code> (which instance class, which non-vacuity witness).</li><li>The existing SSYNC adversary <code>OneColourAdversary.lean</code> / <code>OneColourLower.lean</code> for the proof pattern; it activates several robots at once and does not apply as it stands.</li></ul></div></section><section id="port-10-november-2026"><header><h2>Port (10 November 2026)</h2></header><div class="prose"><p>Lean file: <code>MobilityMatters/Survey/Gathering/FcomSequentialOneLower.lean</code> (new; no other file edited). <b>Both row terms are proved</b>, with no <code>sorry</code>, <code>admit</code>, <code>native_decide</code> or new axiom. The design had to be changed at step A2, because the generated view is local-aware (details below).</p><h3>The statements, unfolded</h3><p><code>model_fcom_sequential = PlaneArbitraryLights.assembleT axes_fcom_sequential goal_fcom_sequential</code>. An algorithm is a <b>uniform program</b> <code>u : PlaneUniformProgram axes_fcom_sequential</code>: one <code>compute</code> for every team, reading the instance's pattern and a team-free view, and returning a state, a colour and a destination. A world is <code>⟨⟨k, ⟨start, pattern⟩⟩, initial⟩</code> with <code>k ≥ 3</code>, any start (towers allowed), any pattern and any initial colour codes. Every world is admitted. <code>coloursAt u w = u.c</code>. <code>Solves u w</code> holds when every admitted run gathers for ever. An admitted run starts at the instance's configuration, has a sequential schedule (<code>IsSequential</code>: one robot per round, every robot activated infinitely often), uses any frames, and has no faults.</p><ul><li><b>Row 70</b> is <code>QuestionOnT M (fun _ =&gt; True) .finite (atMost 1) .finite .finite</code>, that is, <code>¬ ∃ u C, MeetsOn M (Covers M .finite C u · ∧ True) (atMost 1) .finite .finite u</code>. With the class <code>.finite</code>, every world is covered. So the row says that no uniform program with at most one colour solves every admitted instance. The statement needs only <b>one failing instance per program</b>; it does not ask for a failure at every team. Our failing instance has a team of 3 or 4, depending on the program (see below). The shape carries no witness. The generator's comment asks for two, and both are proved:<ul><li><code>row70_met</code>: <code>QuestionOnT.Met</code>, from Algorithm 7 of row 69 on <code>FcomSequentialTwo.w₀</code>;</li><li><code>row70_small</code>: a one-colour program (<code>idleU</code>) covers an instance.</li></ul></li><li><b>Row 71</b> is <code>ColourComplexityIsT M 2 .finite</code>. It has two parts:<ul><li>row 69, <code>ClaimT M .finite (atMost 2) .finite .finite</code>;</li><li>every program that covers some world and solves every covered world has <code>2 ≤ coloursAt</code> on some covered world.</li></ul></li></ul><h3>The points to check</h3><ul><li><b>Frames.</b> <code>PlaneAdv.frames : Fin k → Frame</code> is chosen by the adversary in every round, for every robot (self-inconsistent). The axis <code>frames := .none</code> allows every similarity, including reflections and any unit (<code>frames_ok</code>). A2 needs no frame to stay fixed per robot.</li><li><b>Units.</b> The adversary chooses the scale per frame. The only frame relation used is the half-turn (<code>halfTurn</code>), which keeps the scale.</li><li><b>Non-rigid moves.</b> <code>PlaneAdv.travel</code> is the adversary's choice. With travel <code>1</code> the robot reaches its destination (<code>stopPoint_one</code>, <code>step_active_reach</code>).</li><li><b>The view with one colour and <code>multiplicity := .none</code>.</b> The FCOM view <code>LightView</code> contains:<ul><li><code>own</code>: the robot's own local position;</li><li><code>seen</code>: the set of local positions, including its own;</li><li><code>ownLight = none</code>;</li><li><code>othersLights</code>: the set of local <code>(position, colour)</code> pairs of the <i>other</i> robots (<code>visibleColoredRobots</code>), <b>including the robots at its own position</b>. So even with one colour, a robot sees whether another robot shares its point. The view is <b>local-aware</b> in the sense of [Terai2023Gathering] §2. The robot's state (<code>ℕ → Bool</code>) is written but never read by <code>compute</code>, so the robots are oblivious apart from the light.</li></ul></li><li><b>Consequence for the design.</b> Step A2 fails as stated. In the dangerous configuration (<code>x</code> alone at <code>p</code>, the others at <code>q</code>), <code>x</code> sees <code>othersLights = {(u, c)}</code>, but a robot <code>y</code> of the tower at <code>q</code> also sees <code>(own, c)</code>. Their views are not equal under any frames, so the design cannot conclude that "<code>y</code> goes to <code>p</code>". The paper's remark (its Theorem 3(2), citing Défago et al. and Flocchini–Prencipe–Santoro) is about local-unaware robots, for which the design is correct. In this model the lower bound is still <b>true</b>, but it needs a different adversary.</li></ul><h3>The adversary used, and the Lean names</h3><p>The adversary relies on one observation. Gathering in one activation needs <b>two</b> occupied points, with the activated robot alone at one of them and every other robot at the other. So an activation is unsafe only in that situation.</p><ul><li><b>A1</b> (<code>safe_of_two</code>, <code>others_eq_of_not_safe</code>). If two robots other than <code>r</code> are at different points, every activation of <code>r</code> leaves the configuration ungathered.</li><li><b>A2, local-aware form</b> (<code>towerView</code>, <code>actualView_tower</code>, <code>towerView_halfTurn</code>, <code>frozen_swap</code>).<ul><li>The engine's view of a robot that shares its point <code>q</code>, when <code>p</code> is the only other occupied point, is <code>towerView G p q</code>, for every team.</li><li>With the half-turn frame, robots at <code>p</code> and at <code>q</code> have equal views <b>when both points hold at least two robots</b>. So if the tower robots are frozen at <code>(p, q)</code>, they are also frozen at <code>(q, p)</code>.</li></ul></li><li><b>Case split</b> (<code>FrozenAt u F p q</code>: in every frame, a tower robot at <code>q</code> facing <code>p</code> computes <code>q</code>).<ul><li><b>Case A</b> (some <code>(p, q)</code> is frozen). The instance has four robots, two at <code>q</code> and two at <code>p</code>. With round-robin activation (<code>actA</code>, <code>confA</code>), nobody ever moves (<code>frozen_step</code>, <code>confA_pos</code>). So the run is never gathered (<code>not_solves_A</code>).</li><li><b>Case B</b> (no <code>(p, q)</code> is frozen). The instance has three robots: one at <code>p</code>, two at <code>q</code>.<ul><li><b>A3</b> (<code>pre_of_not_safe</code>). If activating <code>r</code> is unsafe, the two other robots are at one point <code>q</code>, with <code>r</code> at <code>p ≠ q</code>. One of them sees <code>towerView G p q</code>, and in some frame it leaves <code>q</code>. After that the other two robots are at different points, so activating <code>r</code> is safe.</li><li><b>A4</b> (<code>choice</code>, <code>due3</code>, <code>confB</code>, <code>confB_not_gathered</code>, <code>confB_fair</code>, <code>not_solves_B</code>). In rounds <code>2m</code> and <code>2m + 1</code> the due robot is <code>m mod 3</code>. If activating it is safe, it is activated (with a frame and travel that keep the configuration ungathered). Otherwise the adversary pre-empts first. So robot <code>i</code> is activated in round <code>2m</code> or <code>2m + 1</code>, where <code>m = 3T + i</code>. Exactly one robot is activated per round, and no configuration of the run is gathered.</li></ul></li></ul></li><li><code>exists_not_solves</code>. If <code>u.c ≤ 1</code> (so <code>u.c = 1</code>), some admitted world is not solved.</li><li><b>Rows:</b><ul><li><code>obligation_lb_Terai2023Gathering_fcom_sequential_0_discharged</code> (row 70): <b>PROVED</b>, non-vacuous by <code>row70_met</code> and <code>row70_small</code>.</li><li><code>obligation_optimal_colours_fcom_sequential_discharged</code> (row 71): <b>PROVED</b>, from row 69 (<code>FcomSequentialTwo.obligation_Terai2023Gathering_fcom_sequential_0_discharged</code>) and <code>exists_not_solves</code>.</li></ul></li></ul><h3>Deviations from the design, and remarks</h3><ul><li>A2 and A3 are replaced by the case split above, because the view is local-aware. The design's lone-robot analysis (A1 as "the destination of <code>x</code> is <code>q</code>") is not needed: the adversary never reasons about the lone robot, only about whether an activation is safe.</li><li><b>Teams.</b> The rows need one failing instance per program, and that is what is proved: a team of 3 in case B, of 4 in case A. On paper the same adversary works for every team <code>k ≥ 4</code> (case A: at least two robots on each point; case B: start with one robot at <code>p</code> and <code>k − 1</code> at <code>q</code>). This is not formalised. For <code>k = 3</code> exactly, a program in case A is <b>not</b> refuted by this adversary (its tower robots never move, and the lone robot of a configuration of type (1, 2) must eventually gather). Whether one colour can gather exactly three local-aware robots under a sequential scheduler is not settled here.</li></ul><h3>Build and audit</h3><ul><li><code>LEAN_NUM_THREADS=2 lake build MobilityMatters.Survey.Gathering.FcomSequentialOneLower</code>: <code>Build completed successfully</code>, exit status 0. The new file produces no warnings; the warnings printed during the build come from dependencies that were rebuilt.</li><li><code>#print axioms</code>, run from a scratch file, on both row terms, <code>row70_met</code>, <code>row70_small</code> and <code>exists_not_solves</code>: <code>[propext, Classical.choice, Quot.sound]</code> only.</li></ul></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/gathering-fcom-sequential-one-lower.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

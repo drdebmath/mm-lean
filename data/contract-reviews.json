@@ -1,0 +1,1717 @@
+{
+  "schema": "source-contract-reviews-v1",
+  "certification": "These reviews record source/model correspondence and gaps. They do not create proof certification from labels.",
+  "reviews": [
+    {
+      "source_id": "gathering/crash/result/Agmon2006Fault",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "docs/plane-fault-claim-audit-2026-10-25.md": "4ea51b7258eb6efc54720bb9d62590173e4da4a4ef4519bbafe69e1956eae2ba",
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b"
+      },
+      "generated_declarations": [
+        "Claims.gathering.obligation_Agmon2006Fault_crash_0"
+      ],
+      "required_repairs": [
+        "Separate one-crash model/contract",
+        "Source chirality and multiset capability",
+        "Legal initial class",
+        "Native source algorithm and progress proof"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "upper_bound",
+      "scope_note": "Source comparison is documented; current generated proposition is not automatically certified.",
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "gathering/crash/result/Bouzid2013Crash",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "docs/plane-fault-claim-audit-2026-10-25.md": "4ea51b7258eb6efc54720bb9d62590173e4da4a4ef4519bbafe69e1956eae2ba",
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b"
+      },
+      "generated_declarations": [
+        "Claims.gathering.obligation_Bouzid2013Crash_crash_1"
+      ],
+      "required_repairs": [
+        "Source chirality and strong multiplicity",
+        "Non-bivalent initial class",
+        "Native wait-free algorithm proof"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "upper_bound",
+      "scope_note": "Source comparison is documented; current generated proposition is not automatically certified.",
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "gathering/crash/result/Bramas2015WaitFree",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "docs/plane-fault-claim-audit-2026-10-25.md": "4ea51b7258eb6efc54720bb9d62590173e4da4a4ef4519bbafe69e1956eae2ba",
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b"
+      },
+      "generated_declarations": [
+        "Claims.gathering.obligation_Bramas2015WaitFree_crash_2"
+      ],
+      "required_repairs": [
+        "Strong multiplicity capability",
+        "Non-bivalent initial class",
+        "Native wait-free algorithm proof"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "upper_bound",
+      "scope_note": "Source comparison is documented; current generated proposition is not automatically certified.",
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "gathering/crash/result/Pattanayak2019Crash",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "docs/plane-fault-claim-audit-2026-10-25.md": "4ea51b7258eb6efc54720bb9d62590173e4da4a4ef4519bbafe69e1956eae2ba",
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b"
+      },
+      "generated_declarations": [
+        "Claims.gathering.obligation_Pattanayak2019Crash_crash_3"
+      ],
+      "required_repairs": [
+        "Legal start class (at most one multiplicity site)",
+        "Behavior 1/non-rigid movement bridge",
+        "Native Algorithm 3 correctness",
+        "Uniform program and parameter-knowledge policy"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "upper_bound",
+      "scope_note": "Source comparison is documented; current generated proposition is not automatically certified.",
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "gathering/crash/lower_bound/Pattanayak2019Crash",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "docs/plane-fault-claim-audit-2026-10-25.md": "4ea51b7258eb6efc54720bb9d62590173e4da4a4ef4519bbafe69e1956eae2ba",
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b"
+      },
+      "generated_declarations": [
+        "Claims.gathering.obligation_lb_Pattanayak2019Crash_crash_0"
+      ],
+      "required_repairs": [
+        "Recover exact capability relaxation from source",
+        "Replace unrestricted Question by faithful model/class",
+        "Native negative bridge and nonvacuity"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "lower_bound",
+      "scope_note": "Source comparison is documented; current generated proposition is not automatically certified.",
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "gathering/crash/optimality/colours",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "docs/plane-fault-claim-audit-2026-10-25.md": "4ea51b7258eb6efc54720bb9d62590173e4da4a4ef4519bbafe69e1956eae2ba",
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b"
+      },
+      "generated_declarations": [
+        "Claims.gathering.obligation_optimal_colours_crash"
+      ],
+      "required_repairs": [
+        "Matching legal-start zero-colour upper bound"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "optimality",
+      "scope_note": "Source comparison is documented; current generated proposition is not automatically certified.",
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "gathering/byzantine-ssync/lower_bound/Agmon2006Fault",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "docs/plane-fault-claim-audit-2026-10-25.md": "4ea51b7258eb6efc54720bb9d62590173e4da4a4ef4519bbafe69e1956eae2ba",
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b"
+      },
+      "generated_declarations": [
+        "Claims.gathering.obligation_lb_Agmon2006Fault_byzantine_ssync_0"
+      ],
+      "required_repairs": [],
+      "proof_status": "PREVIOUS_NATIVE_PROOF_CHECKED",
+      "result_kind": "uniform_impossibility",
+      "scope_note": "Existing native proof and paired nonvacuity are checked; scoped API migration is a compatibility alias, not a new mathematical result.",
+      "independent_result_id": "Agmon2006Fault/Theorem4.4",
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "gathering/byzantine-ssync/optimality/colours",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "docs/plane-fault-claim-audit-2026-10-25.md": "4ea51b7258eb6efc54720bb9d62590173e4da4a4ef4519bbafe69e1956eae2ba",
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b"
+      },
+      "generated_declarations": [
+        "Claims.gathering.obligation_optimal_colours_byzantine_ssync"
+      ],
+      "required_repairs": [],
+      "proof_status": "PREVIOUS_NATIVE_PROOF_CHECKED",
+      "result_kind": "uniform_impossibility",
+      "scope_note": "Existing native proof and paired nonvacuity are checked; scoped API migration is a compatibility alias, not a new mathematical result.",
+      "independent_result_id": "Agmon2006Fault/Theorem4.4",
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "gathering/byzantine-ssync/optimality/time",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "docs/plane-fault-claim-audit-2026-10-25.md": "4ea51b7258eb6efc54720bb9d62590173e4da4a4ef4519bbafe69e1956eae2ba",
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b"
+      },
+      "generated_declarations": [
+        "Claims.gathering.obligation_optimal_time_byzantine_ssync"
+      ],
+      "required_repairs": [],
+      "proof_status": "PREVIOUS_NATIVE_PROOF_CHECKED",
+      "result_kind": "uniform_impossibility",
+      "scope_note": "Existing native proof and paired nonvacuity are checked; scoped API migration is a compatibility alias, not a new mathematical result.",
+      "independent_result_id": "Agmon2006Fault/Theorem4.4",
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "gathering/byzantine-fsync/result/Agmon2006Fault",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "docs/plane-fault-claim-audit-2026-10-25.md": "4ea51b7258eb6efc54720bb9d62590173e4da4a4ef4519bbafe69e1956eae2ba",
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b"
+      },
+      "generated_declarations": [
+        "Claims.gathering.obligation_Agmon2006Fault_byzantine_fsync_0"
+      ],
+      "required_repairs": [
+        "Chirality and multiset observations",
+        "Explicit fault parameter and n >= 3f+1",
+        "Uniform program and parameter-knowledge policy",
+        "Fault-tolerant hull construction and native progress proof"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "upper_bound",
+      "scope_note": "Source comparison is documented; current generated proposition is not automatically certified.",
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "gathering/byzantine-fsync/optimality/colours",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "docs/plane-fault-claim-audit-2026-10-25.md": "4ea51b7258eb6efc54720bb9d62590173e4da4a4ef4519bbafe69e1956eae2ba",
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b"
+      },
+      "generated_declarations": [
+        "Claims.gathering.obligation_optimal_colours_byzantine_fsync"
+      ],
+      "required_repairs": [
+        "Matching native FSYNC zero-colour upper bound"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "optimality",
+      "scope_note": "Source comparison is documented; current generated proposition is not automatically certified.",
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "gathering/two-lights-crash/lower_bound/Bramas2023Indulgent",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "docs/plane-fault-claim-audit-2026-10-25.md": "4ea51b7258eb6efc54720bb9d62590173e4da4a4ef4519bbafe69e1956eae2ba",
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b"
+      },
+      "generated_declarations": [
+        "Claims.gathering.obligation_lb_Bramas2023Indulgent_two_lights_crash_0"
+      ],
+      "required_repairs": [],
+      "proof_status": "PREVIOUS_NATIVE_PROOF_CHECKED",
+      "result_kind": "uniform_impossibility",
+      "scope_note": "Existing native proof and paired nonvacuity are checked; scoped API migration is a compatibility alias, not a new mathematical result.",
+      "independent_result_id": "Bramas2023Indulgent/Theorem1",
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "gathering/two-lights-crash/optimality/colours",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "docs/plane-fault-claim-audit-2026-10-25.md": "4ea51b7258eb6efc54720bb9d62590173e4da4a4ef4519bbafe69e1956eae2ba",
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b"
+      },
+      "generated_declarations": [
+        "Claims.gathering.obligation_optimal_colours_two_lights_crash"
+      ],
+      "required_repairs": [],
+      "proof_status": "PREVIOUS_NATIVE_PROOF_CHECKED",
+      "result_kind": "uniform_impossibility",
+      "scope_note": "Existing native proof and paired nonvacuity are checked; scoped API migration is a compatibility alias, not a new mathematical result.",
+      "independent_result_id": "Bramas2023Indulgent/Theorem1",
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "gathering/two-lights-crash/optimality/time",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "docs/plane-fault-claim-audit-2026-10-25.md": "4ea51b7258eb6efc54720bb9d62590173e4da4a4ef4519bbafe69e1956eae2ba",
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b"
+      },
+      "generated_declarations": [
+        "Claims.gathering.obligation_optimal_time_two_lights_crash"
+      ],
+      "required_repairs": [],
+      "proof_status": "PREVIOUS_NATIVE_PROOF_CHECKED",
+      "result_kind": "uniform_impossibility",
+      "scope_note": "Existing native proof and paired nonvacuity are checked; scoped API migration is a compatibility alias, not a new mathematical result.",
+      "independent_result_id": "Bramas2023Indulgent/Theorem1",
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "gathering/lights-ssync/result/Terai2023Gathering",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Terai2023Gathering.pdf": "6a6ca12215f989072820928700bd3f28f18745e84acefcfc3d25eb0240043d75",
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b",
+        "docs/two-colour-gathering-contract-2026-10-26.md": "25f9592b08d70b88655b35d3d258d5b5d747d12bfe3a0fac252d7a0dfe413e49",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.gathering.obligation_Terai2023Gathering_lights_ssync_0"
+      ],
+      "required_repairs": [
+        "Encode the complete reduction-plus-two-colour program with uniform A initialization",
+        "Prove Lemma 8 reduction and Algorithm 1 phase invariants/progress under native non-rigid fair SSYNC",
+        "Prove eventual gathering and permanence from every admitted start",
+        "Keep liveness separate from a uniform numerical deadline; document delta=1 model specialization versus the general source"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "upper_bound",
+      "scope_note": "Source conditions and native definitions reviewed; this does not certify all model semantics or add a survey proof.",
+      "reviewed_scope": [
+        "base variant team>=3",
+        "all initial point configurations",
+        "all lights initialized to A by the program",
+        "two full-light colours",
+        "set of colours per point",
+        "SSYNC",
+        "non-rigid with unknown positive delta",
+        "common chirality"
+      ],
+      "source_pinpoints": [
+        "Section 4, PDF p.13",
+        "Lemma 8, PDF p.14",
+        "Algorithm 1, PDF p.15",
+        "Theorem 5, PDF p.20"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "gathering/lights-ssync/lower_bound/Prencipe2007Impossibility",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Prencipe2007Impossibility.pdf": "0ce093c37649925175264c487baa1c5afd5a4838000a44bfc7e26b11e2940f09",
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b",
+        "MobilityMatters/Survey/Gathering/OneColourLower.lean": "3211b057951a76b4c14dd2c8c8e87fee9579066bf038122a6938575a681dff85",
+        "data/survey-bridges-2026-10-24.json": "8b5bf2773d622069b176f9dabcc39c8452db842662f6319a29bed6a355e1d5d5",
+        "docs/two-colour-gathering-contract-2026-10-26.md": "25f9592b08d70b88655b35d3d258d5b5d747d12bfe3a0fac252d7a0dfe413e49",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.gathering.obligation_lb_Prencipe2007Impossibility_lights_ssync_0"
+      ],
+      "required_repairs": [],
+      "proof_status": "PREVIOUS_NATIVE_PROOF_CHECKED",
+      "result_kind": "resource_lower_bound",
+      "scope_note": "Source conditions and native definitions reviewed; this does not certify all model semantics or add a survey proof.",
+      "reviewed_scope": [
+        "one-colour oblivious robots",
+        "no multiplicity detection",
+        "uniform all-start gathering",
+        "matching chirality/non-rigid fair SSYNC model"
+      ],
+      "source_pinpoints": [
+        "Prencipe Lemmas 5-6 and Theorem 2"
+      ],
+      "independent_result_id": "Prencipe2007Impossibility/Theorem2/one-colour-SSYNC",
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "gathering/lights-ssync/optimality/colours",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b",
+        "docs/two-colour-gathering-contract-2026-10-26.md": "25f9592b08d70b88655b35d3d258d5b5d747d12bfe3a0fac252d7a0dfe413e49",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.gathering.obligation_optimal_colours_lights_ssync"
+      ],
+      "required_repairs": [
+        "Prove the matching native two-colour solver before using the existing one-colour lower bound for exactness"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "exact_colour_complexity",
+      "scope_note": "Source conditions and native definitions reviewed; this does not certify all model semantics or add a survey proof.",
+      "reviewed_scope": [
+        "same full-light set-view chirality/non-rigid SSYNC contract as the two-colour upper bound"
+      ],
+      "source_pinpoints": [],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "gathering/lights-ssync/optimality/time",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b",
+        "docs/two-colour-gathering-contract-2026-10-26.md": "25f9592b08d70b88655b35d3d258d5b5d747d12bfe3a0fac252d7a0dfe413e49",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [],
+      "required_repairs": [
+        "Retain as unknown/unsupported; eventual completion does not imply a uniform worst-case deadline"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "uncatalogued_cost",
+      "scope_note": "Source conditions and native definitions reviewed; this does not certify all model semantics or add a survey proof.",
+      "reviewed_scope": [
+        "source supplies solvability only; time not analysed"
+      ],
+      "source_pinpoints": [],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "gathering/lights-ssync/open/content-d9c7209cf0fe53b1465254745d859a7c80a26a151f439fa45d2665bb187f41a0",
+      "source_sha256": "ae53a820c8b4bd4a0dc614361bef3d0a5602c13362b1de9ce3c8321df6303b1e",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "MobilityMatters/Assemble/Plane.lean": "e4fc379064cf1dc47f9ae608325b08dc5d423624cec706294e48f5ff1cfba6b6",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "MobilityMatters/Survey/Gathering/Models.lean": "e11c132896827a73ec9e011f7605bf053ca74d34124d2a61a145668c3906215b",
+        "docs/two-colour-gathering-contract-2026-10-26.md": "25f9592b08d70b88655b35d3d258d5b5d747d12bfe3a0fac252d7a0dfe413e49",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.gathering.open_lights_ssync_gathering_0"
+      ],
+      "required_repairs": [
+        "Replace generated True by an explicit gatherability question",
+        "Use a result-specific no-chirality model/contract rather than inherited chirality assumptions"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "feasibility_question",
+      "scope_note": "Source conditions and native definitions reviewed; this does not certify all model semantics or add a survey proof.",
+      "reviewed_scope": [
+        "remove common chirality",
+        "keep the intended full-light gathering capabilities explicit"
+      ],
+      "source_pinpoints": [],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "oblivious-exploration/ring-exclusive-perpetual/result/Blin2010Exclusive",
+      "source_sha256": "ba217af00da4184866a9938fbc5cb590082b02dd58a3270d0f4835d6d9fead1b",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Blin2010Exclusive.report.pdf": "a769f8ff18b8c2d9b068abf817c305dfb901580d7909bfde3b4d3b8ac4807024",
+        "MobilityMatters/Assemble/GraphRobots.lean": "34de855a81e88d36858ea8392b273e0dbe7e2d1324b6d36aa90cbaeccdb4992c",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "MobilityMatters/Survey/ObliviousExploration/Goal.lean": "d7e57b227eae415a7ad5f522d65f71901e705ff2f45a7584d5c52f04e1dadbdf",
+        "MobilityMatters/Survey/ObliviousExploration/Models.lean": "13eca60ce2185ea7530e377e88045a6417f26ca296f89eda8b3a69dba3757006",
+        "MobilityMatters/Theorems/RingExclusiveLowerBounds.lean": "2cac60f301ab63b4d5b9582645978abbe7eb0a6ac4d80ded14202116bded7efe",
+        "docs/ring-exclusive-contract-2026-10-26.md": "ad735a7011b14f14d569978655ece0eac01bce4bd9f53bc6ef4940be7f134101",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.oblivious_exploration.obligation_Blin2010Exclusive_ring_exclusive_perpetual_0"
+      ],
+      "required_repairs": [
+        "Distinguish the incorrect published protocol from the existential three-robot feasibility proposition",
+        "Restrict positive claim to the recorded size/divisibility class",
+        "Represent both node collision and opposite-edge crossing as safety postconditions",
+        "Prove correctness over the source ASYNC behavior, or supply the required execution bridge",
+        "Implement the source protocol and prove progress/exclusivity in the matching contract"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "upper_bound",
+      "scope_note": "Source conditions and native definitions reviewed; this does not certify all model semantics or add a survey proof.",
+      "reviewed_scope": [
+        "k=3",
+        "n>=10",
+        "3 does not divide n",
+        "every tower-free start"
+      ],
+      "source_pinpoints": [
+        "Blin report protocol, PDF pp. 8-13; later algorithm-specific counterexample"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "oblivious-exploration/ring-exclusive-perpetual/result/Berard2016Formal",
+      "source_sha256": "ba217af00da4184866a9938fbc5cb590082b02dd58a3270d0f4835d6d9fead1b",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Berard2016Formal.pdf": "dcdb113599252cbeac9fdcb01b5c635a82df0dffde802cad95384d5e780d70f8",
+        "MobilityMatters/Assemble/GraphRobots.lean": "34de855a81e88d36858ea8392b273e0dbe7e2d1324b6d36aa90cbaeccdb4992c",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "MobilityMatters/Survey/ObliviousExploration/Goal.lean": "d7e57b227eae415a7ad5f522d65f71901e705ff2f45a7584d5c52f04e1dadbdf",
+        "MobilityMatters/Survey/ObliviousExploration/Models.lean": "13eca60ce2185ea7530e377e88045a6417f26ca296f89eda8b3a69dba3757006",
+        "MobilityMatters/Theorems/RingExclusiveLowerBounds.lean": "2cac60f301ab63b4d5b9582645978abbe7eb0a6ac4d80ded14202116bded7efe",
+        "docs/ring-exclusive-contract-2026-10-26.md": "ad735a7011b14f14d569978655ece0eac01bce4bd9f53bc6ef4940be7f134101",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.oblivious_exploration.obligation_Berard2016Formal_ring_exclusive_perpetual_1"
+      ],
+      "required_repairs": [
+        "Restrict positive claim to the recorded size/divisibility class",
+        "Represent both node collision and opposite-edge crossing as safety postconditions",
+        "Prove correctness over the source ASYNC behavior, or supply the required execution bridge",
+        "Implement the source protocol and prove progress/exclusivity in the matching contract"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "upper_bound",
+      "scope_note": "Source conditions and native definitions reviewed; this does not certify all model semantics or add a survey proof.",
+      "reviewed_scope": [
+        "k=3",
+        "n>=10",
+        "3 does not divide n",
+        "every tower-free start"
+      ],
+      "source_pinpoints": [
+        "Theorem 2, PDF p.24",
+        "Theorem 3, PDF p.26"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "oblivious-exploration/ring-exclusive-perpetual/result/DAngelo2015Unified",
+      "source_sha256": "ba217af00da4184866a9938fbc5cb590082b02dd58a3270d0f4835d6d9fead1b",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/DAngelo2015Unified.pdf": "c02f842c10c0c548bac0bb6b9a0aa6bb36ffb03fed952837d36a9d29653a27bb",
+        "MobilityMatters/Assemble/GraphRobots.lean": "34de855a81e88d36858ea8392b273e0dbe7e2d1324b6d36aa90cbaeccdb4992c",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "MobilityMatters/Survey/ObliviousExploration/Goal.lean": "d7e57b227eae415a7ad5f522d65f71901e705ff2f45a7584d5c52f04e1dadbdf",
+        "MobilityMatters/Survey/ObliviousExploration/Models.lean": "13eca60ce2185ea7530e377e88045a6417f26ca296f89eda8b3a69dba3757006",
+        "MobilityMatters/Theorems/RingExclusiveLowerBounds.lean": "2cac60f301ab63b4d5b9582645978abbe7eb0a6ac4d80ded14202116bded7efe",
+        "docs/ring-exclusive-contract-2026-10-26.md": "ad735a7011b14f14d569978655ece0eac01bce4bd9f53bc6ef4940be7f134101",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.oblivious_exploration.obligation_DAngelo2015Unified_ring_exclusive_perpetual_2"
+      ],
+      "required_repairs": [
+        "Retain team interval and rigid-start class in the generated proposition",
+        "Separate Ring Clear from the n-3-robot endpoint algorithm",
+        "Prove source ASYNC safety and per-robot recurrence with source-to-native correspondence"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "upper_bound",
+      "scope_note": "Source conditions and native definitions reviewed; this does not certify all model semantics or add a survey proof.",
+      "reviewed_scope": [
+        "5<=k<=n-3",
+        "n>=10",
+        "(n,k)!=(10,5)",
+        "exclusive rigid starts only"
+      ],
+      "source_pinpoints": [
+        "Theorem 6, PDF p.30 (4<k<n-3)",
+        "Theorem 7, PDF p.33 (k=n-3)"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "oblivious-exploration/ring-exclusive-perpetual/lower_bound/Blin2010Exclusive#94735c85ca8d1141b7f6ebb9d510f649deab51a7e3a2ec08cedb16cba8aeb42e",
+      "source_sha256": "ba217af00da4184866a9938fbc5cb590082b02dd58a3270d0f4835d6d9fead1b",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Blin2010Exclusive.report.pdf": "a769f8ff18b8c2d9b068abf817c305dfb901580d7909bfde3b4d3b8ac4807024",
+        "MobilityMatters/Assemble/GraphRobots.lean": "34de855a81e88d36858ea8392b273e0dbe7e2d1324b6d36aa90cbaeccdb4992c",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "MobilityMatters/Survey/ObliviousExploration/Goal.lean": "d7e57b227eae415a7ad5f522d65f71901e705ff2f45a7584d5c52f04e1dadbdf",
+        "MobilityMatters/Survey/ObliviousExploration/Models.lean": "13eca60ce2185ea7530e377e88045a6417f26ca296f89eda8b3a69dba3757006",
+        "MobilityMatters/Theorems/RingExclusiveLowerBounds.lean": "2cac60f301ab63b4d5b9582645978abbe7eb0a6ac4d80ded14202116bded7efe",
+        "docs/ring-exclusive-contract-2026-10-26.md": "ad735a7011b14f14d569978655ece0eac01bce4bd9f53bc6ef4940be7f134101",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.oblivious_exploration.obligation_lb_Blin2010Exclusive_ring_exclusive_perpetual_0"
+      ],
+      "required_repairs": [
+        "Split the one-robot and two-robot adversary bridges",
+        "Retain admitted hard starts and exact small-team scope",
+        "Supply the lower-resource and solvability evidence required for a resource lower bound",
+        "Preserve the parameter-indexed source impossibility, not merely one hard size defeating a family"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "resource_lower_bound",
+      "scope_note": "Source conditions and native definitions reviewed; this does not certify all model semantics or add a survey proof.",
+      "reviewed_scope": [
+        "1<=k<=2",
+        "n>=3",
+        "some tower-free hard start defeats a uniform all-start solver"
+      ],
+      "source_pinpoints": [
+        "Lemma 12, PDF p.16",
+        "Corollary 1 (source spelling Corolary), PDF p.17"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "oblivious-exploration/ring-exclusive-perpetual/lower_bound/Blin2010Exclusive#342f7c896165ba7b59b494964e506d2d305c36841385f8cb57ae6f5bbaebce4e",
+      "source_sha256": "ba217af00da4184866a9938fbc5cb590082b02dd58a3270d0f4835d6d9fead1b",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Blin2010Exclusive.report.pdf": "a769f8ff18b8c2d9b068abf817c305dfb901580d7909bfde3b4d3b8ac4807024",
+        "MobilityMatters/Assemble/GraphRobots.lean": "34de855a81e88d36858ea8392b273e0dbe7e2d1324b6d36aa90cbaeccdb4992c",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "MobilityMatters/Survey/ObliviousExploration/Goal.lean": "d7e57b227eae415a7ad5f522d65f71901e705ff2f45a7584d5c52f04e1dadbdf",
+        "MobilityMatters/Survey/ObliviousExploration/Models.lean": "13eca60ce2185ea7530e377e88045a6417f26ca296f89eda8b3a69dba3757006",
+        "MobilityMatters/Theorems/RingExclusiveLowerBounds.lean": "2cac60f301ab63b4d5b9582645978abbe7eb0a6ac4d80ded14202116bded7efe",
+        "docs/ring-exclusive-contract-2026-10-26.md": "ad735a7011b14f14d569978655ece0eac01bce4bd9f53bc6ef4940be7f134101",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.oblivious_exploration.obligation_lb_Blin2010Exclusive_ring_exclusive_perpetual_1"
+      ],
+      "required_repairs": [
+        "Split heterogeneous subcases rather than encoding only the three-robot small-ring clause",
+        "Retain omitted n=7,8 proof cases as unresolved",
+        "Construct each admitted symmetric start and its direction-correct fair native witness",
+        "Preserve the parameter-indexed source impossibility, not merely one hard size defeating a family"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "uniform_impossibility",
+      "scope_note": "Source conditions and native definitions reviewed; this does not certify all model semantics or add a survey proof.",
+      "reviewed_scope": [
+        "k=3 and n<10 subcase",
+        "separate periodic-empty-node and near-full-team subcases",
+        "specific symmetric hard starts"
+      ],
+      "source_pinpoints": [
+        "Theorem 1 and Lemmas 4-7, research report"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "oblivious-exploration/ring-exclusive-perpetual/lower_bound/Ilcinkas2019Exploration",
+      "source_sha256": "ba217af00da4184866a9938fbc5cb590082b02dd58a3270d0f4835d6d9fead1b",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Ilcinkas2019Exploration.pdf": "cd1d879ccb4ece107e267e7c35e031a6294020ba3c6d461817e212e850c528bb",
+        "MobilityMatters/Assemble/GraphRobots.lean": "34de855a81e88d36858ea8392b273e0dbe7e2d1324b6d36aa90cbaeccdb4992c",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "MobilityMatters/Survey/ObliviousExploration/Goal.lean": "d7e57b227eae415a7ad5f522d65f71901e705ff2f45a7584d5c52f04e1dadbdf",
+        "MobilityMatters/Survey/ObliviousExploration/Models.lean": "13eca60ce2185ea7530e377e88045a6417f26ca296f89eda8b3a69dba3757006",
+        "MobilityMatters/Theorems/RingExclusiveLowerBounds.lean": "2cac60f301ab63b4d5b9582645978abbe7eb0a6ac4d80ded14202116bded7efe",
+        "docs/ring-exclusive-contract-2026-10-26.md": "ad735a7011b14f14d569978655ece0eac01bce4bd9f53bc6ef4940be7f134101",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47",
+        "scratch/lane-ring-native-gap/review.txt": "668fe76fde5bc6bccc33201f928e3c763674bf7c4734515494c797f3ef3d68f7",
+        "MobilityMatters/Survey/ObliviousExploration/PeriodicBridge.lean": "84931cee2d8024400830ecc026394b22c4fbd6e67ee97475e7d01bad03520022",
+        "MobilityMatters/Formalization/SourceScopes.lean": "8e9daa69241c8286d05db17499340dd2c3d813aa00a810485877e95395610402"
+      },
+      "generated_declarations": [
+        "Claims.oblivious_exploration.obligation_lb_Ilcinkas2019Exploration_ring_exclusive_perpetual_2"
+      ],
+      "required_repairs": [],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "uniform_impossibility",
+      "scope_note": "Source conditions and native definitions reviewed; this does not certify all model semantics or add a survey proof.",
+      "reviewed_scope": [
+        "k>0",
+        "n>=3",
+        "k divides n",
+        "k<n/2",
+        "evenly spaced start",
+        "source theorem also allows memory",
+        "FSYNC suffices for the counterexecution"
+      ],
+      "source_pinpoints": [
+        "Lemma 1, PDF p.6"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "discharged_repairs": [
+        "Migrate the exact source-scoped proposition into the generated-claim track and update the exact-ID inventory; the independently certified source/native bridge is already checked"
+      ],
+      "migration_note": "Exact generated-ID inventory migration is discharged by PeriodicRingQuestion and PeriodicBridge.obligation_periodic_exclusive. This is the same periodic source result, not an additional theorem. Separate current source-result-validation evidence remains the certification gate.",
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "oblivious-exploration/ring-exclusive-perpetual/optimality/agents",
+      "source_sha256": "ba217af00da4184866a9938fbc5cb590082b02dd58a3270d0f4835d6d9fead1b",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "MobilityMatters/Assemble/GraphRobots.lean": "34de855a81e88d36858ea8392b273e0dbe7e2d1324b6d36aa90cbaeccdb4992c",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "MobilityMatters/Survey/ObliviousExploration/Goal.lean": "d7e57b227eae415a7ad5f522d65f71901e705ff2f45a7584d5c52f04e1dadbdf",
+        "MobilityMatters/Survey/ObliviousExploration/Models.lean": "13eca60ce2185ea7530e377e88045a6417f26ca296f89eda8b3a69dba3757006",
+        "MobilityMatters/Theorems/RingExclusiveLowerBounds.lean": "2cac60f301ab63b4d5b9582645978abbe7eb0a6ac4d80ded14202116bded7efe",
+        "docs/ring-exclusive-contract-2026-10-26.md": "ad735a7011b14f14d569978655ece0eac01bce4bd9f53bc6ef4940be7f134101",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [],
+      "required_repairs": [
+        "State size-dependent characterization instead of one unrestricted complexity number",
+        "Match upper and lower contracts and preserve the small-ring proof limitations"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "conditional_optimality",
+      "scope_note": "Source conditions and native definitions reviewed; this does not certify all model semantics or add a survey proof.",
+      "reviewed_scope": [
+        "three robots for n>=10 and 3 does not divide n",
+        "other size/divisibility cases require separate conclusions"
+      ],
+      "source_pinpoints": [],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "oblivious-exploration/ring-exclusive-perpetual/optimality/time",
+      "source_sha256": "ba217af00da4184866a9938fbc5cb590082b02dd58a3270d0f4835d6d9fead1b",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "MobilityMatters/Assemble/GraphRobots.lean": "34de855a81e88d36858ea8392b273e0dbe7e2d1324b6d36aa90cbaeccdb4992c",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "MobilityMatters/Survey/ObliviousExploration/Goal.lean": "d7e57b227eae415a7ad5f522d65f71901e705ff2f45a7584d5c52f04e1dadbdf",
+        "MobilityMatters/Survey/ObliviousExploration/Models.lean": "13eca60ce2185ea7530e377e88045a6417f26ca296f89eda8b3a69dba3757006",
+        "MobilityMatters/Theorems/RingExclusiveLowerBounds.lean": "2cac60f301ab63b4d5b9582645978abbe7eb0a6ac4d80ded14202116bded7efe",
+        "docs/ring-exclusive-contract-2026-10-26.md": "ad735a7011b14f14d569978655ece0eac01bce4bd9f53bc6ef4940be7f134101",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [],
+      "required_repairs": [
+        "Retain as unknown/unsupported; do not manufacture zero-time optimality"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "uncatalogued_cost",
+      "scope_note": "Source conditions and native definitions reviewed; this does not certify all model semantics or add a survey proof.",
+      "reviewed_scope": [
+        "No time-between-visits complexity is catalogued"
+      ],
+      "source_pinpoints": [],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "oblivious-exploration/ring-exclusive-perpetual/open/content-71e872287b9f1b63cfcc14f53a5a33f1927b33a416b95960f7a31de6f997d3fd",
+      "source_sha256": "ba217af00da4184866a9938fbc5cb590082b02dd58a3270d0f4835d6d9fead1b",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "MobilityMatters/Assemble/GraphRobots.lean": "34de855a81e88d36858ea8392b273e0dbe7e2d1324b6d36aa90cbaeccdb4992c",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "MobilityMatters/Survey/ObliviousExploration/Goal.lean": "d7e57b227eae415a7ad5f522d65f71901e705ff2f45a7584d5c52f04e1dadbdf",
+        "MobilityMatters/Survey/ObliviousExploration/Models.lean": "13eca60ce2185ea7530e377e88045a6417f26ca296f89eda8b3a69dba3757006",
+        "MobilityMatters/Theorems/RingExclusiveLowerBounds.lean": "2cac60f301ab63b4d5b9582645978abbe7eb0a6ac4d80ded14202116bded7efe",
+        "docs/ring-exclusive-contract-2026-10-26.md": "ad735a7011b14f14d569978655ece0eac01bce4bd9f53bc6ef4940be7f134101",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.oblivious_exploration.open_ring_exclusive_perpetual_oblivious_exploration_0"
+      ],
+      "required_repairs": [
+        "Replace unscoped existence of a minimum by the actual size-dependent question",
+        "Audit the report extension and its still-open multiple/small-size cases separately"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "characterization_question",
+      "scope_note": "Source conditions and native definitions reviewed; this does not certify all model semantics or add a survey proof.",
+      "reviewed_scope": [
+        "3 divides n",
+        "every tower-free start",
+        "minimum team may depend on n"
+      ],
+      "source_pinpoints": [],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "oblivious-exploration/ring-exclusive-perpetual/open/content-4a1a2fb1ba7a2c9eee8cb40232210b99486f44a346112410cd17c671f15d8fa3",
+      "source_sha256": "ba217af00da4184866a9938fbc5cb590082b02dd58a3270d0f4835d6d9fead1b",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "MobilityMatters/Assemble/GraphRobots.lean": "34de855a81e88d36858ea8392b273e0dbe7e2d1324b6d36aa90cbaeccdb4992c",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "MobilityMatters/Survey/ObliviousExploration/Goal.lean": "d7e57b227eae415a7ad5f522d65f71901e705ff2f45a7584d5c52f04e1dadbdf",
+        "MobilityMatters/Survey/ObliviousExploration/Models.lean": "13eca60ce2185ea7530e377e88045a6417f26ca296f89eda8b3a69dba3757006",
+        "MobilityMatters/Theorems/RingExclusiveLowerBounds.lean": "2cac60f301ab63b4d5b9582645978abbe7eb0a6ac4d80ded14202116bded7efe",
+        "docs/ring-exclusive-contract-2026-10-26.md": "ad735a7011b14f14d569978655ece0eac01bce4bd9f53bc6ef4940be7f134101",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.oblivious_exploration.open_ring_exclusive_perpetual_oblivious_exploration_1"
+      ],
+      "required_repairs": [
+        "Replace generated True by a faithful randomized feasibility statement",
+        "Specify coin/adversary/probability and source case restrictions"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "randomized_feasibility_question",
+      "scope_note": "Source conditions and native definitions reviewed; this does not certify all model semantics or add a survey proof.",
+      "reviewed_scope": [
+        "randomized robots compared to deterministic impossible cases"
+      ],
+      "source_pinpoints": [],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "oblivious-exploration/ring-exclusive-perpetual/open/content-120205dd62f4044a69c3335a25f3098de2fcb443b5b6c3734f82e55f38d84fb2",
+      "source_sha256": "ba217af00da4184866a9938fbc5cb590082b02dd58a3270d0f4835d6d9fead1b",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "MobilityMatters/Assemble/GraphRobots.lean": "34de855a81e88d36858ea8392b273e0dbe7e2d1324b6d36aa90cbaeccdb4992c",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "MobilityMatters/Survey/ObliviousExploration/Goal.lean": "d7e57b227eae415a7ad5f522d65f71901e705ff2f45a7584d5c52f04e1dadbdf",
+        "MobilityMatters/Survey/ObliviousExploration/Models.lean": "13eca60ce2185ea7530e377e88045a6417f26ca296f89eda8b3a69dba3757006",
+        "MobilityMatters/Theorems/RingExclusiveLowerBounds.lean": "2cac60f301ab63b4d5b9582645978abbe7eb0a6ac4d80ded14202116bded7efe",
+        "docs/ring-exclusive-contract-2026-10-26.md": "ad735a7011b14f14d569978655ece0eac01bce4bd9f53bc6ef4940be7f134101",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.oblivious_exploration.open_ring_exclusive_perpetual_oblivious_exploration_2"
+      ],
+      "required_repairs": [
+        "Replace generated True by a genuine maximum/characterization question",
+        "Separate named-algorithm collision reports from existential impossibility"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "maximum_team_question",
+      "scope_note": "Source conditions and native definitions reviewed; this does not certify all model semantics or add a survey proof.",
+      "reviewed_scope": [
+        "every tower-free start",
+        "largest feasible team as a function of n"
+      ],
+      "source_pinpoints": [],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "alignment-amoebots/stochastic/result/Kedia2022Alignment",
+      "source_sha256": "c3c8a042ec782d23719ec324a0e4eefb048e204aaa5a944a815ba40f97cceec8",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Kedia2022Alignment.pdf": "7d13db39859cba55e7f4b529e0fc18f1e9e86c948556f35ea07646c89e89143c",
+        "docs/alignment-source-contract-2026-10-26.md": "51375c812df55e3c699021bf236138fa543146eefe83911e4289b1eac8162855",
+        "MobilityMatters/Assemble/Matter.lean": "017a5809fa3ee1ad7e1e5f80ae2c0ca95a37393b3d53c9a9d30d2aad3aa01205",
+        "MobilityMatters/Survey/AlignmentAmoebots/Models.lean": "9e70553c9435f641a957eda8dac6d9bafe16efac72ea5a956fedbd2ea6ed8206",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.alignment_amoebots.obligation_Kedia2022Alignment_stochastic_0"
+      ],
+      "required_repairs": [
+        "Encode the paper’s Poisson-clock single-particle update kernel, local spin view, move/reorientation choice, Metropolis–Hastings acceptance, and parameter hypotheses",
+        "Represent the source configuration class and distinguish connected fixed-particle-count results from unconstrained density results",
+        "Connect the exact stationary distribution and its quantified concentration theorem to the native execution semantics; do not substitute eventual permanent alignment",
+        "Keep moves and mixing-time optimality unknown; stationary concentration supplies neither a mixing-time bound nor a trajectory hitting/termination guarantee"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "stationary_distribution_claim",
+      "scope_note": "Source/model contract audit only; this record does not certify generated theorem semantics or a proof.",
+      "reviewed_scope": [
+        "triangular lattice with periodic boundary conditions",
+        "anonymous particles with q≥2 spins and local neighborhood visibility",
+        "connected result: fixed n distinct sites, sufficiently large lattice (N≥(n+1)² for compression theorem), simply connected hole-free shape, asynchronous single-particle Poisson-clock updates",
+        "stationary distribution conditioned on boundary P; aligned probability theorem only under its stated α,γ,η,q hypotheses",
+        "unconstrained result is a separate density ρ<1/3 regime with its own stationary aggregate-region conclusion"
+      ],
+      "source_pinpoints": [
+        "§2.1, PDF p.4",
+        "§3, PDF pp.7–10, Theorem 3",
+        "Definition 10 and Theorem 11, PDF pp.16–17",
+        "Theorem 20, PDF pp.21–22",
+        "§4, Theorem 24, PDF pp.26–27"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "alignment-amoebots/stochastic/optimality/moves",
+      "source_sha256": "c3c8a042ec782d23719ec324a0e4eefb048e204aaa5a944a815ba40f97cceec8",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Kedia2022Alignment.pdf": "7d13db39859cba55e7f4b529e0fc18f1e9e86c948556f35ea07646c89e89143c",
+        "docs/alignment-source-contract-2026-10-26.md": "51375c812df55e3c699021bf236138fa543146eefe83911e4289b1eac8162855",
+        "MobilityMatters/Assemble/Matter.lean": "017a5809fa3ee1ad7e1e5f80ae2c0ca95a37393b3d53c9a9d30d2aad3aa01205",
+        "MobilityMatters/Survey/AlignmentAmoebots/Models.lean": "9e70553c9435f641a957eda8dac6d9bafe16efac72ea5a956fedbd2ea6ed8206",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [],
+      "required_repairs": [
+        "Retain as unknown metadata; the cited upper theorem does not establish this optimality question"
+      ],
+      "proof_status": "UNKNOWN_METADATA",
+      "result_kind": "unknown_optimality",
+      "scope_note": "Source/model contract audit only; this record does not certify generated theorem semantics or a proof.",
+      "reviewed_scope": [
+        "triangular lattice with periodic boundary conditions",
+        "anonymous particles with q≥2 spins and local neighborhood visibility",
+        "connected result: fixed n distinct sites, sufficiently large lattice (N≥(n+1)² for compression theorem), simply connected hole-free shape, asynchronous single-particle Poisson-clock updates",
+        "stationary distribution conditioned on boundary P; aligned probability theorem only under its stated α,γ,η,q hypotheses",
+        "unconstrained result is a separate density ρ<1/3 regime with its own stationary aggregate-region conclusion"
+      ],
+      "source_pinpoints": [
+        "§2.1, PDF p.4",
+        "§3, PDF pp.7–10, Theorem 3",
+        "Definition 10 and Theorem 11, PDF pp.16–17",
+        "Theorem 20, PDF pp.21–22",
+        "§4, Theorem 24, PDF pp.26–27"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "alignment-amoebots/stochastic/optimality/time",
+      "source_sha256": "c3c8a042ec782d23719ec324a0e4eefb048e204aaa5a944a815ba40f97cceec8",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Kedia2022Alignment.pdf": "7d13db39859cba55e7f4b529e0fc18f1e9e86c948556f35ea07646c89e89143c",
+        "docs/alignment-source-contract-2026-10-26.md": "51375c812df55e3c699021bf236138fa543146eefe83911e4289b1eac8162855",
+        "MobilityMatters/Assemble/Matter.lean": "017a5809fa3ee1ad7e1e5f80ae2c0ca95a37393b3d53c9a9d30d2aad3aa01205",
+        "MobilityMatters/Survey/AlignmentAmoebots/Models.lean": "9e70553c9435f641a957eda8dac6d9bafe16efac72ea5a956fedbd2ea6ed8206",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [],
+      "required_repairs": [
+        "Retain as unknown metadata; the cited upper theorem does not establish this optimality question"
+      ],
+      "proof_status": "UNKNOWN_METADATA",
+      "result_kind": "unknown_optimality",
+      "scope_note": "Source/model contract audit only; this record does not certify generated theorem semantics or a proof.",
+      "reviewed_scope": [
+        "triangular lattice with periodic boundary conditions",
+        "anonymous particles with q≥2 spins and local neighborhood visibility",
+        "connected result: fixed n distinct sites, sufficiently large lattice (N≥(n+1)² for compression theorem), simply connected hole-free shape, asynchronous single-particle Poisson-clock updates",
+        "stationary distribution conditioned on boundary P; aligned probability theorem only under its stated α,γ,η,q hypotheses",
+        "unconstrained result is a separate density ρ<1/3 regime with its own stationary aggregate-region conclusion"
+      ],
+      "source_pinpoints": [
+        "§2.1, PDF p.4",
+        "§3, PDF pp.7–10, Theorem 3",
+        "Definition 10 and Theorem 11, PDF pp.16–17",
+        "Theorem 20, PDF pp.21–22",
+        "§4, Theorem 24, PDF pp.26–27"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "bfs-agents/dispersed/result/Chand2025Trees",
+      "source_sha256": "868edd3d69e5c88988fe421650a1c1b553cc5939fd733a0f5153e06e7a02fdc1",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Chand2025Trees.pdf": "e073725f3f4ca875b777573672f85ee71c65395b71fb6c8087aec33df28b98a9",
+        "docs/bfs-source-contract-2026-10-26.md": "034175ef7d14f49a59cc253d0ad350486f0c7726be83ad01fb64b7ba605a7330",
+        "MobilityMatters/Assemble/GraphAgents.lean": "08e27acf2b0c771f8e44370e8f1f9a001fe5b7bd4af75cee98cdd69acac0abdd",
+        "MobilityMatters/Survey/BfsAgents/Models.lean": "854e1ef889d3e040f25b52b64ad98ecc89ff6da47386819d10b24c354ec60d39",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.bfs_agents.obligation_Chand2025Trees_dispersed_0"
+      ],
+      "required_repairs": [
+        "Represent the paper’s shared knowledge of maximum identifier λ while retaining unknown root, n, m, and Δ; current no-knowledge variant is stronger than the source",
+        "Preserve exact dispersed equality, polynomially bounded unique identifiers, connected anonymous port-labelled undirected graph, synchronous CCM, and per-agent O(log n) memory",
+        "Encode the source BFS output contract and its combined time expression O(min(DΔ,m log n)+n log n+Δ log²n); current generated time obligation is only finiteness",
+        "Keep memory and time optimality unknown; the source theorem supplies upper bounds only",
+        "Connect the extended-time API to assembled instanceTime so absence of a finite uniform deadline is not represented as zero"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "upper_bound",
+      "scope_note": "Source/model contract audit only; this record does not certify generated theorem semantics or a proof.",
+      "reviewed_scope": [
+        "connected undirected unweighted anonymous graph with local endpoint port labels",
+        "n agents dispersed one per each of n nodes; distinct IDs polynomially bounded in n and every agent knows λ=max ID",
+        "deterministic synchronous CCM mobile agents with local co-location communication, no node memory or whiteboards",
+        "BFS root selected by algorithm; every BFS-tree edge known to at least one endpoint agent",
+        "Theorem 5.4 time O(min(DΔ,m log n)+n log n+Δ log²n), O(log n) memory per agent; no prior root,n,m,Δ knowledge, but λ is known"
+      ],
+      "source_pinpoints": [
+        "§2, PDF pp.3–4",
+        "§2.1 and §5, Theorem 5.4, printed/PDF p.13"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "bfs-agents/dispersed/optimality/memory",
+      "source_sha256": "868edd3d69e5c88988fe421650a1c1b553cc5939fd733a0f5153e06e7a02fdc1",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Chand2025Trees.pdf": "e073725f3f4ca875b777573672f85ee71c65395b71fb6c8087aec33df28b98a9",
+        "docs/bfs-source-contract-2026-10-26.md": "034175ef7d14f49a59cc253d0ad350486f0c7726be83ad01fb64b7ba605a7330",
+        "MobilityMatters/Assemble/GraphAgents.lean": "08e27acf2b0c771f8e44370e8f1f9a001fe5b7bd4af75cee98cdd69acac0abdd",
+        "MobilityMatters/Survey/BfsAgents/Models.lean": "854e1ef889d3e040f25b52b64ad98ecc89ff6da47386819d10b24c354ec60d39",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [],
+      "required_repairs": [
+        "Retain as unknown metadata; the cited upper theorem does not establish this optimality question"
+      ],
+      "proof_status": "UNKNOWN_METADATA",
+      "result_kind": "unknown_optimality",
+      "scope_note": "Source/model contract audit only; this record does not certify generated theorem semantics or a proof.",
+      "reviewed_scope": [
+        "connected undirected unweighted anonymous graph with local endpoint port labels",
+        "n agents dispersed one per each of n nodes; distinct IDs polynomially bounded in n and every agent knows λ=max ID",
+        "deterministic synchronous CCM mobile agents with local co-location communication, no node memory or whiteboards",
+        "BFS root selected by algorithm; every BFS-tree edge known to at least one endpoint agent",
+        "Theorem 5.4 time O(min(DΔ,m log n)+n log n+Δ log²n), O(log n) memory per agent; no prior root,n,m,Δ knowledge, but λ is known"
+      ],
+      "source_pinpoints": [
+        "§2, PDF pp.3–4",
+        "§2.1 and §5, Theorem 5.4, printed/PDF p.13"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "bfs-agents/dispersed/optimality/time",
+      "source_sha256": "868edd3d69e5c88988fe421650a1c1b553cc5939fd733a0f5153e06e7a02fdc1",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Chand2025Trees.pdf": "e073725f3f4ca875b777573672f85ee71c65395b71fb6c8087aec33df28b98a9",
+        "docs/bfs-source-contract-2026-10-26.md": "034175ef7d14f49a59cc253d0ad350486f0c7726be83ad01fb64b7ba605a7330",
+        "MobilityMatters/Assemble/GraphAgents.lean": "08e27acf2b0c771f8e44370e8f1f9a001fe5b7bd4af75cee98cdd69acac0abdd",
+        "MobilityMatters/Survey/BfsAgents/Models.lean": "854e1ef889d3e040f25b52b64ad98ecc89ff6da47386819d10b24c354ec60d39",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [],
+      "required_repairs": [
+        "Retain as unknown metadata; the cited upper theorem does not establish this optimality question"
+      ],
+      "proof_status": "UNKNOWN_METADATA",
+      "result_kind": "unknown_optimality",
+      "scope_note": "Source/model contract audit only; this record does not certify generated theorem semantics or a proof.",
+      "reviewed_scope": [
+        "connected undirected unweighted anonymous graph with local endpoint port labels",
+        "n agents dispersed one per each of n nodes; distinct IDs polynomially bounded in n and every agent knows λ=max ID",
+        "deterministic synchronous CCM mobile agents with local co-location communication, no node memory or whiteboards",
+        "BFS root selected by algorithm; every BFS-tree edge known to at least one endpoint agent",
+        "Theorem 5.4 time O(min(DΔ,m log n)+n log n+Δ log²n), O(log n) memory per agent; no prior root,n,m,Δ knowledge, but λ is known"
+      ],
+      "source_pinpoints": [
+        "§2, PDF pp.3–4",
+        "§2.1 and §5, Theorem 5.4, printed/PDF p.13"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "convex-hull-amoebots/basic/result/Daymude2020Hull",
+      "source_sha256": "c7a9c980f705309c9ddfcb1874e9cf58753409670e644f9159c484c7182d4dcb",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Daymude2020Hull.pdf": "7ed73bf924a617fed68f587760400ebf4192acbed9cda1b605048d00497984b7",
+        "docs/convex-hull-source-contract-2026-10-26.md": "96c110ae63079f6e7aabf2abfced9d2af4d2243fb330f9392aae19a6cfd205dc",
+        "MobilityMatters/Assemble/Matter.lean": "017a5809fa3ee1ad7e1e5f80ae2c0ca95a37393b3d53c9a9d30d2aad3aa01205",
+        "MobilityMatters/Survey/ConvexHullAmoebots/Models.lean": "17ef2b67095863f8a331cdd81e67018ca5709502cf504aaf209a51f6eafff00e",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.convex_hull_amoebots.obligation_Daymude2020Hull_basic_0"
+      ],
+      "required_repairs": [
+        "Encode finite connected initially contracted particles, a unique leader initially adjacent to the object, |P| > log₂ H, and an object with no width-1 tunnels",
+        "Represent the paper’s local distinction between object nodes and particle nodes, plus its fair isolated asynchronous activation semantics",
+        "State the strong OΔ-hull goal and distinguish full formation requiring |P| ≥ H from maximal partial hull formation",
+        "Encode the O(B) formation bound separately from Corollary 34’s O(|P|) all-particle termination bound; keep moves and time lower bounds unknown"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "upper_bound",
+      "scope_note": "Source/model contract audit only; this record does not certify generated theorem semantics or a proof.",
+      "reviewed_scope": [
+        "finite connected initially contracted particle system and finite object",
+        "unique leader initially adjacent to object; |P|>log₂|H(O)|; object has no width-1 tunnels",
+        "source local object-node/particle-node distinction and fair isolated asynchronous activations",
+        "strong OΔ-hull formation in O(B) rounds; full formation if |P|≥H, otherwise maximal partial hull",
+        "all-particle termination is the separate O(|P|) Corollary 34 bound"
+      ],
+      "source_pinpoints": [
+        "§1.2, PDF p.4",
+        "§3 and Appendix A.1–A.2, PDF pp.8–16,34–35",
+        "Theorem 33 and Corollary 34, printed p.29"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "convex-hull-amoebots/basic/optimality/moves",
+      "source_sha256": "c7a9c980f705309c9ddfcb1874e9cf58753409670e644f9159c484c7182d4dcb",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Daymude2020Hull.pdf": "7ed73bf924a617fed68f587760400ebf4192acbed9cda1b605048d00497984b7",
+        "docs/convex-hull-source-contract-2026-10-26.md": "96c110ae63079f6e7aabf2abfced9d2af4d2243fb330f9392aae19a6cfd205dc",
+        "MobilityMatters/Assemble/Matter.lean": "017a5809fa3ee1ad7e1e5f80ae2c0ca95a37393b3d53c9a9d30d2aad3aa01205",
+        "MobilityMatters/Survey/ConvexHullAmoebots/Models.lean": "17ef2b67095863f8a331cdd81e67018ca5709502cf504aaf209a51f6eafff00e",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [],
+      "required_repairs": [
+        "Retain as unknown metadata; the cited upper theorem does not establish this optimality question"
+      ],
+      "proof_status": "UNKNOWN_METADATA",
+      "result_kind": "unknown_optimality",
+      "scope_note": "Source/model contract audit only; this record does not certify generated theorem semantics or a proof.",
+      "reviewed_scope": [
+        "finite connected initially contracted particle system and finite object",
+        "unique leader initially adjacent to object; |P|>log₂|H(O)|; object has no width-1 tunnels",
+        "source local object-node/particle-node distinction and fair isolated asynchronous activations",
+        "strong OΔ-hull formation in O(B) rounds; full formation if |P|≥H, otherwise maximal partial hull",
+        "all-particle termination is the separate O(|P|) Corollary 34 bound"
+      ],
+      "source_pinpoints": [
+        "§1.2, PDF p.4",
+        "§3 and Appendix A.1–A.2, PDF pp.8–16,34–35",
+        "Theorem 33 and Corollary 34, printed p.29"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "convex-hull-amoebots/basic/optimality/time",
+      "source_sha256": "c7a9c980f705309c9ddfcb1874e9cf58753409670e644f9159c484c7182d4dcb",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Daymude2020Hull.pdf": "7ed73bf924a617fed68f587760400ebf4192acbed9cda1b605048d00497984b7",
+        "docs/convex-hull-source-contract-2026-10-26.md": "96c110ae63079f6e7aabf2abfced9d2af4d2243fb330f9392aae19a6cfd205dc",
+        "MobilityMatters/Assemble/Matter.lean": "017a5809fa3ee1ad7e1e5f80ae2c0ca95a37393b3d53c9a9d30d2aad3aa01205",
+        "MobilityMatters/Survey/ConvexHullAmoebots/Models.lean": "17ef2b67095863f8a331cdd81e67018ca5709502cf504aaf209a51f6eafff00e",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [],
+      "required_repairs": [
+        "Retain as unknown metadata; the cited upper theorem does not establish this optimality question"
+      ],
+      "proof_status": "UNKNOWN_METADATA",
+      "result_kind": "unknown_optimality",
+      "scope_note": "Source/model contract audit only; this record does not certify generated theorem semantics or a proof.",
+      "reviewed_scope": [
+        "finite connected initially contracted particle system and finite object",
+        "unique leader initially adjacent to object; |P|>log₂|H(O)|; object has no width-1 tunnels",
+        "source local object-node/particle-node distinction and fair isolated asynchronous activations",
+        "strong OΔ-hull formation in O(B) rounds; full formation if |P|≥H, otherwise maximal partial hull",
+        "all-particle termination is the separate O(|P|) Corollary 34 bound"
+      ],
+      "source_pinpoints": [
+        "§1.2, PDF p.4",
+        "§3 and Appendix A.1–A.2, PDF pp.8–16,34–35",
+        "Theorem 33 and Corollary 34, printed p.29"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "ring-deployment/oriented/result/Flocchini2008Deployment",
+      "source_sha256": "542ab75e16bbbe29daf129158e35ad7c026300338021cd70ca9b6cbd5c1289ba",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Flocchini2008Deployment.pdf": "2582e6fe1bd27a306ec08585d30adbbeb062ef996824581ac2a25dac80bd8fed",
+        "docs/ring-deployment-source-contract-2026-10-26.md": "174c8ec9acbf2006a9497985d37d3712998b16397bfffa811a1dc4d753643af0",
+        "MobilityMatters/Assemble/GraphRobots.lean": "34de855a81e88d36858ea8392b273e0dbe7e2d1324b6d36aa90cbaeccdb4992c",
+        "MobilityMatters/Survey/RingDeployment/Models.lean": "691e54e40d616c3fc26d9fc9a7bd268e57317248728db9bb6af74cf90048b6eb",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.ring_deployment.obligation_Flocchini2008Deployment_oriented_0"
+      ],
+      "required_repairs": [
+        "Separate exact known-d deployment (Theorems 2–3, visibility at least 2d) from ε-approximate unknown-d deployment (Theorem 4, visibility greater than 2d)",
+        "Scope source records to pairwise-distinct starts and n≥2 where relevant; do not treat the n=1 case as an impossibility",
+        "Keep Theorem 1’s unoriented impossibility scoped outside the oriented variant; it does not establish a lower bound within oriented exact deployment",
+        "Treat zero colours as the source protocol resource use, not a substantive optimality theorem, and keep time optimality unknown",
+        "Formalize anonymous relative views, ASYNC phases with A1/A2, and source movement constraints; do not treat the current global-position/unit-adversary proxy as the source execution"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "upper_bound",
+      "scope_note": "Source/model contract audit only; this record does not certify generated theorem semantics or a proof.",
+      "reviewed_scope": [
+        "anonymous point sensors on circle of circumference L, pairwise-distinct arbitrary initial positions, n≥2",
+        "common clockwise orientation for oriented results",
+        "exact deployment: all consecutive gaps equal d=L/n; ε-deployment is a separate approximate goal",
+        "ASYNC with A1/A2; limited visibility bounds are theorem-specific",
+        "exact result requires known/computable d and visibility ≥2d; approximate result permits unknown d with visibility >2d",
+        "Theorem 1 unoriented impossibility is external to oriented variant and excludes trivial n=1 interpretation"
+      ],
+      "source_pinpoints": [
+        "§2, printed pp.69–70",
+        "§3, printed p.71",
+        "Theorems 1–4, printed pp.72–75"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "ring-deployment/oriented/lower_bound/Flocchini2008Deployment",
+      "source_sha256": "542ab75e16bbbe29daf129158e35ad7c026300338021cd70ca9b6cbd5c1289ba",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Flocchini2008Deployment.pdf": "2582e6fe1bd27a306ec08585d30adbbeb062ef996824581ac2a25dac80bd8fed",
+        "docs/ring-deployment-source-contract-2026-10-26.md": "174c8ec9acbf2006a9497985d37d3712998b16397bfffa811a1dc4d753643af0",
+        "MobilityMatters/Assemble/GraphRobots.lean": "34de855a81e88d36858ea8392b273e0dbe7e2d1324b6d36aa90cbaeccdb4992c",
+        "MobilityMatters/Survey/RingDeployment/Models.lean": "691e54e40d616c3fc26d9fc9a7bd268e57317248728db9bb6af74cf90048b6eb",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.ring_deployment.obligation_lb_Flocchini2008Deployment_oriented_0"
+      ],
+      "required_repairs": [
+        "Separate exact known-d deployment (Theorems 2–3, visibility at least 2d) from ε-approximate unknown-d deployment (Theorem 4, visibility greater than 2d)",
+        "Scope source records to pairwise-distinct starts and n≥2 where relevant; do not treat the n=1 case as an impossibility",
+        "Keep Theorem 1’s unoriented impossibility scoped outside the oriented variant; it does not establish a lower bound within oriented exact deployment",
+        "Treat zero colours as the source protocol resource use, not a substantive optimality theorem, and keep time optimality unknown",
+        "Formalize anonymous relative views, ASYNC phases with A1/A2, and source movement constraints; do not treat the current global-position/unit-adversary proxy as the source execution"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "external_lower_bound",
+      "scope_note": "Source/model contract audit only; this record does not certify generated theorem semantics or a proof.",
+      "reviewed_scope": [
+        "anonymous point sensors on circle of circumference L, pairwise-distinct arbitrary initial positions, n≥2",
+        "common clockwise orientation for oriented results",
+        "exact deployment: all consecutive gaps equal d=L/n; ε-deployment is a separate approximate goal",
+        "ASYNC with A1/A2; limited visibility bounds are theorem-specific",
+        "exact result requires known/computable d and visibility ≥2d; approximate result permits unknown d with visibility >2d",
+        "Theorem 1 unoriented impossibility is external to oriented variant and excludes trivial n=1 interpretation"
+      ],
+      "source_pinpoints": [
+        "§2, printed pp.69–70",
+        "§3, printed p.71",
+        "Theorems 1–4, printed pp.72–75"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "ring-deployment/oriented/optimality/colours",
+      "source_sha256": "542ab75e16bbbe29daf129158e35ad7c026300338021cd70ca9b6cbd5c1289ba",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Flocchini2008Deployment.pdf": "2582e6fe1bd27a306ec08585d30adbbeb062ef996824581ac2a25dac80bd8fed",
+        "docs/ring-deployment-source-contract-2026-10-26.md": "174c8ec9acbf2006a9497985d37d3712998b16397bfffa811a1dc4d753643af0",
+        "MobilityMatters/Assemble/GraphRobots.lean": "34de855a81e88d36858ea8392b273e0dbe7e2d1324b6d36aa90cbaeccdb4992c",
+        "MobilityMatters/Survey/RingDeployment/Models.lean": "691e54e40d616c3fc26d9fc9a7bd268e57317248728db9bb6af74cf90048b6eb",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.ring_deployment.obligation_optimal_colours_oriented"
+      ],
+      "required_repairs": [
+        "Separate exact known-d deployment (Theorems 2–3, visibility at least 2d) from ε-approximate unknown-d deployment (Theorem 4, visibility greater than 2d)",
+        "Scope source records to pairwise-distinct starts and n≥2 where relevant; do not treat the n=1 case as an impossibility",
+        "Keep Theorem 1’s unoriented impossibility scoped outside the oriented variant; it does not establish a lower bound within oriented exact deployment",
+        "Treat zero colours as the source protocol resource use, not a substantive optimality theorem, and keep time optimality unknown",
+        "Formalize anonymous relative views, ASYNC phases with A1/A2, and source movement constraints; do not treat the current global-position/unit-adversary proxy as the source execution"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "resource_use",
+      "scope_note": "Source/model contract audit only; this record does not certify generated theorem semantics or a proof.",
+      "reviewed_scope": [
+        "anonymous point sensors on circle of circumference L, pairwise-distinct arbitrary initial positions, n≥2",
+        "common clockwise orientation for oriented results",
+        "exact deployment: all consecutive gaps equal d=L/n; ε-deployment is a separate approximate goal",
+        "ASYNC with A1/A2; limited visibility bounds are theorem-specific",
+        "exact result requires known/computable d and visibility ≥2d; approximate result permits unknown d with visibility >2d",
+        "Theorem 1 unoriented impossibility is external to oriented variant and excludes trivial n=1 interpretation"
+      ],
+      "source_pinpoints": [
+        "§2, printed pp.69–70",
+        "§3, printed p.71",
+        "Theorems 1–4, printed pp.72–75"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "ring-deployment/oriented/optimality/time",
+      "source_sha256": "542ab75e16bbbe29daf129158e35ad7c026300338021cd70ca9b6cbd5c1289ba",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Flocchini2008Deployment.pdf": "2582e6fe1bd27a306ec08585d30adbbeb062ef996824581ac2a25dac80bd8fed",
+        "docs/ring-deployment-source-contract-2026-10-26.md": "174c8ec9acbf2006a9497985d37d3712998b16397bfffa811a1dc4d753643af0",
+        "MobilityMatters/Assemble/GraphRobots.lean": "34de855a81e88d36858ea8392b273e0dbe7e2d1324b6d36aa90cbaeccdb4992c",
+        "MobilityMatters/Survey/RingDeployment/Models.lean": "691e54e40d616c3fc26d9fc9a7bd268e57317248728db9bb6af74cf90048b6eb",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [],
+      "required_repairs": [
+        "Retain as unknown metadata; the cited upper theorem does not establish this optimality question"
+      ],
+      "proof_status": "UNKNOWN_METADATA",
+      "result_kind": "unknown_optimality",
+      "scope_note": "Source/model contract audit only; this record does not certify generated theorem semantics or a proof.",
+      "reviewed_scope": [
+        "anonymous point sensors on circle of circumference L, pairwise-distinct arbitrary initial positions, n≥2",
+        "common clockwise orientation for oriented results",
+        "exact deployment: all consecutive gaps equal d=L/n; ε-deployment is a separate approximate goal",
+        "ASYNC with A1/A2; limited visibility bounds are theorem-specific",
+        "exact result requires known/computable d and visibility ≥2d; approximate result permits unknown d with visibility >2d",
+        "Theorem 1 unoriented impossibility is external to oriented variant and excludes trivial n=1 interpretation"
+      ],
+      "source_pinpoints": [
+        "§2, printed pp.69–70",
+        "§3, printed p.71",
+        "Theorems 1–4, printed pp.72–75"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "ring-deployment/oriented/open/content-2644d65e37107a9594305990c26eaf5731b85354d9e535c7365913020d457514",
+      "source_sha256": "542ab75e16bbbe29daf129158e35ad7c026300338021cd70ca9b6cbd5c1289ba",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "evidence_files": {
+        "../MobilityMatters/papers/Flocchini2008Deployment.pdf": "2582e6fe1bd27a306ec08585d30adbbeb062ef996824581ac2a25dac80bd8fed",
+        "docs/ring-deployment-source-contract-2026-10-26.md": "174c8ec9acbf2006a9497985d37d3712998b16397bfffa811a1dc4d753643af0",
+        "MobilityMatters/Assemble/GraphRobots.lean": "34de855a81e88d36858ea8392b273e0dbe7e2d1324b6d36aa90cbaeccdb4992c",
+        "MobilityMatters/Survey/RingDeployment/Models.lean": "691e54e40d616c3fc26d9fc9a7bd268e57317248728db9bb6af74cf90048b6eb",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "generated_declarations": [
+        "Claims.ring_deployment.open_oriented_ring_deployment_0"
+      ],
+      "required_repairs": [
+        "Separate exact known-d deployment (Theorems 2–3, visibility at least 2d) from ε-approximate unknown-d deployment (Theorem 4, visibility greater than 2d)",
+        "Scope source records to pairwise-distinct starts and n≥2 where relevant; do not treat the n=1 case as an impossibility",
+        "Keep Theorem 1’s unoriented impossibility scoped outside the oriented variant; it does not establish a lower bound within oriented exact deployment",
+        "Treat zero colours as the source protocol resource use, not a substantive optimality theorem, and keep time optimality unknown",
+        "Formalize anonymous relative views, ASYNC phases with A1/A2, and source movement constraints; do not treat the current global-position/unit-adversary proxy as the source execution"
+      ],
+      "proof_status": "STATED_ONLY",
+      "result_kind": "capability_question",
+      "scope_note": "Source/model contract audit only; this record does not certify generated theorem semantics or a proof.",
+      "reviewed_scope": [
+        "Question A: for every n≥2, does some deterministic anonymous oriented ASYNC algorithm achieve exact deployment from every injective initial placement without knowing d?",
+        "Question B: characterize capabilities sufficient for deterministic anonymous exact ASYNC deployment on unoriented rings, with explicit team size, identifiers, visibility, memory, start class, movement assumptions, and universal scheduler/start quantifiers",
+        "Do not treat the paper’s SSYNC unoriented impossibility as resolving capability extensions not covered by its model"
+      ],
+      "source_pinpoints": [
+        "§2, printed pp.69–70",
+        "§3, printed p.71",
+        "Theorems 1–4, printed pp.72–75"
+      ],
+      "evidence_conservation": {
+        "record": "scratch/lane-ring-domain/conservative-review-refresh.json",
+        "scope": "All preexisting qualified generated def declarations and bodies are byte-identical; no status inference."
+      },
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "oblivious-exploration/ring/lower_bound/Flocchini2013Ring#6405ea086b5dc009bee13c2c0a61db585f000fa0f99c56cc0e50d3937b5ec5c4",
+      "result_kind": "uniform_impossibility",
+      "required_repairs": [],
+      "proof_status": "STATED_ONLY",
+      "evidence_files": {
+        "../MobilityMatters/papers/Flocchini2013Ring.pdf": "19c699111984c5d75e3ab44c8a4a93976ba7daece7cf86d332dcf4f2f4c8e854",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "MobilityMatters/Formalization/RingScopes.lean": "0ccbdb49fbd2617748bbefa1fb8e3abd5342ecda567f52d427ce30b31a87c5f2",
+        "MobilityMatters/Survey/ObliviousExploration/DivisibilityExport.lean": "78f31d095d4f4a079ef3cf9df88f44f4d82e8dc98fcd06c063472048462f0b5c",
+        "MobilityMatters/Survey/ObliviousExploration/PeriodicObliviousTermination.lean": "d3cbbf65763b5ea32a702fe6867595235714165e8f04ee8210f15440b2ca35ba",
+        "MobilityMatters/Survey/ObliviousExploration/PeriodicGeometry.lean": "91abcd7358d9f19155ee68008d3c3016a8560fa6b1a63cfc5e99d4878588a124",
+        "MobilityMatters/Survey/ObliviousExploration/MultiplicityBridge.lean": "f7dfe9799f2ca39c0798f880fc5672b4eae79cd0be67dee61651e0a2dab051a7",
+        "MobilityMatters/Survey/ObliviousExploration/RingSourceResults.lean": "b659374cfa1472228ddbfbc30d7a9f3ccc25ed74ed7aa4cb1bb2767ed2355622",
+        "scratch/lane-ring-native-gap/review.txt": "668fe76fde5bc6bccc33201f928e3c763674bf7c4734515494c797f3ef3d68f7",
+        "scratch/lane-ring-domain/core-axiom-audit.json": "f942b466c6b5380ce0700d1a54a7f44454e0870b6b9e7d2ff70c322b29860725",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "source_pinpoints": [
+        "Section 2.1, printed pp.5-6 / PDF pp.6-7: tower-free starts, full weak views, instantaneous ASYNC moves and adversarial symmetric-edge direction",
+        "Exploration definition and Lemma 2.1 with full proof, printed p.7 / PDF p.8"
+      ],
+      "generated_declarations": [
+        "Claims.oblivious_exploration.obligation_lb_Flocchini2013Ring_ring_2"
+      ],
+      "independent_result_group": "oblivious-exploration/Flocchini2013Ring/Lemma2.1-divisibility",
+      "certification_note": "Source/model correspondence independently reviewed and existing core audit inspected. This metadata does not certify current integrated exports; source-result-validation is managed separately by the coordinator.",
+      "source_sha256": "ba217af00da4184866a9938fbc5cb590082b02dd58a3270d0f4835d6d9fead1b",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "reviewed_scope": [
+        "n>=3",
+        "0<k<n",
+        "k divides n",
+        "fixed n and k before quantifying over all candidate shared programs",
+        "every tower-free start required by solver; evenly spaced start is the hard witness",
+        "deterministic identical oblivious robots, Unit state/light",
+        "anonymous unoriented ring with full weak multiplicity views",
+        "FSYNC fair counterexecution is permitted by the ASYNC and SSYNC source schedulers",
+        "spacing two included through stopping failure; no private-memory strengthening at spacing two"
+      ],
+      "scope_note": "The exact unconditional fixed-parameter impossibility is represented by DivisibilityRingQuestion and DivisibilityExport. This row and its other scheduler row are one mathematical source theorem; logarithmic resource lower bounds are separate.",
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    },
+    {
+      "source_id": "oblivious-exploration/ring-ssync/lower_bound/Flocchini2013Ring#12572f8fac1627f05eece2b07c1a16ecde60fefa7a63f8da39ee10fa13b4bc0c",
+      "result_kind": "uniform_impossibility",
+      "required_repairs": [],
+      "proof_status": "STATED_ONLY",
+      "evidence_files": {
+        "../MobilityMatters/papers/Flocchini2013Ring.pdf": "19c699111984c5d75e3ab44c8a4a93976ba7daece7cf86d332dcf4f2f4c8e854",
+        "MobilityMatters/Formalization/Claims.lean": "67c4fead9b3735f58938c02a49d0ed742aa910d3a96bb1f8bd41ed7400eca65d",
+        "MobilityMatters/Formalization/RingScopes.lean": "0ccbdb49fbd2617748bbefa1fb8e3abd5342ecda567f52d427ce30b31a87c5f2",
+        "MobilityMatters/Survey/ObliviousExploration/DivisibilityExport.lean": "78f31d095d4f4a079ef3cf9df88f44f4d82e8dc98fcd06c063472048462f0b5c",
+        "MobilityMatters/Survey/ObliviousExploration/PeriodicObliviousTermination.lean": "d3cbbf65763b5ea32a702fe6867595235714165e8f04ee8210f15440b2ca35ba",
+        "MobilityMatters/Survey/ObliviousExploration/PeriodicGeometry.lean": "91abcd7358d9f19155ee68008d3c3016a8560fa6b1a63cfc5e99d4878588a124",
+        "MobilityMatters/Survey/ObliviousExploration/MultiplicityBridge.lean": "f7dfe9799f2ca39c0798f880fc5672b4eae79cd0be67dee61651e0a2dab051a7",
+        "MobilityMatters/Survey/ObliviousExploration/RingSourceResults.lean": "b659374cfa1472228ddbfbc30d7a9f3ccc25ed74ed7aa4cb1bb2767ed2355622",
+        "scratch/lane-ring-native-gap/review.txt": "668fe76fde5bc6bccc33201f928e3c763674bf7c4734515494c797f3ef3d68f7",
+        "scratch/lane-ring-domain/core-axiom-audit.json": "f942b466c6b5380ce0700d1a54a7f44454e0870b6b9e7d2ff70c322b29860725",
+        "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+      },
+      "source_pinpoints": [
+        "Section 2.1, printed pp.5-6 / PDF pp.6-7: tower-free starts, full weak views, instantaneous ASYNC moves and adversarial symmetric-edge direction",
+        "Exploration definition and Lemma 2.1 with full proof, printed p.7 / PDF p.8"
+      ],
+      "generated_declarations": [
+        "Claims.oblivious_exploration.obligation_lb_Flocchini2013Ring_ring_ssync_2"
+      ],
+      "independent_result_group": "oblivious-exploration/Flocchini2013Ring/Lemma2.1-divisibility",
+      "certification_note": "Source/model correspondence independently reviewed and existing core audit inspected. This metadata does not certify current integrated exports; source-result-validation is managed separately by the coordinator.",
+      "source_sha256": "ba217af00da4184866a9938fbc5cb590082b02dd58a3270d0f4835d6d9fead1b",
+      "source_review_status": "SOURCE_REVIEWED",
+      "review_date": "2026-10-26",
+      "reviewed_scope": [
+        "n>=3",
+        "0<k<n",
+        "k divides n",
+        "fixed n and k before quantifying over all candidate shared programs",
+        "every tower-free start required by solver; evenly spaced start is the hard witness",
+        "deterministic identical oblivious robots, Unit state/light",
+        "anonymous unoriented ring with full weak multiplicity views",
+        "FSYNC fair counterexecution is permitted by the ASYNC and SSYNC source schedulers",
+        "spacing two included through stopping failure; no private-memory strengthening at spacing two"
+      ],
+      "scope_note": "The exact unconditional fixed-parameter impossibility is represented by DivisibilityRingQuestion and DivisibilityExport. This row and its other scheduler row are one mathematical source theorem; logarithmic resource lower bounds are separate.",
+      "retired": {
+        "date": "2026-11-18",
+        "reason": "evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines"
+      }
+    }
+  ]
+}

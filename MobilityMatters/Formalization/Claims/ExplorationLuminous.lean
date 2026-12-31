@@ -1,0 +1,51 @@
+module
+
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.RingFsyncPerpetual
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.RingFsyncStop
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.RingAsyncPerpetual
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.RingAsyncStop
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.RingAsyncPerpetualPhi2
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.RingAsyncStopPhi2
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.RingFsyncPerpetualCrash
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.RingAsyncPerpetualCrash
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.RingAsyncPerpetualCrashPhi2
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.RingObliviousFsyncStop
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.RingObliviousAsyncStop
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.GridFsyncPerpetualChirality
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.GridFsyncPerpetualChiralityPhi2
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.GridFsyncPerpetual
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.GridAsyncPerpetualChirality
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.GridAsyncPerpetualChiralityPhi2
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.GridAsyncPerpetualPhi2
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.GridAsyncPerpetualPhi3
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.GridFsyncStopChirality
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.GridFsyncStop
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.GridFsyncStopChiralityPhi2
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.GridFsyncStopPhi2
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.GridAsyncStopChirality
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.GridAsyncStop
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.GridAsyncStopChiralityPhi2
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.GridAsyncStopPhi2
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.TorusFsyncPerpetualChirality
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.TorusFsyncPerpetual
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.TorusFsyncPerpetualChiralityPhi2
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.TorusFsyncPerpetualPhi2
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.TriangularFsyncPerpetual
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.TriangularFsyncPerpetualChiralityPhi2
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.InftriFsyncVisit
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.InftriFsyncVisitPhi2
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.InftriObliviousFsyncVisitPhi2
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.InfhexFsyncVisit
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.InfhexFsyncVisitPhi2
+public import MobilityMatters.Formalization.Claims.ExplorationLuminous.InfhexObliviousFsyncVisitPhi3
+
+@[expose] public section
+
+/-!
+# The obligations of the survey's claims: the family `exploration-luminous`
+
+GENERATED FILE, by `scripts/formalize.py`.  Since 12 Nov 2026 the claims of the
+family are one file per variant, `Formalization/Claims/ExplorationLuminous/<Variant>.lean`; this
+file imports them all.  The umbrella `MobilityMatters/Formalization/Claims.lean`
+imports the files of all the families.
+-/

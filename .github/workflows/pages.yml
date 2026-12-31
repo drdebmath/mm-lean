@@ -1,0 +1,40 @@
+# Publish the website to GitHub Pages: https://debasishpattanayak.com/mm-lean/ (custom domain of drdebmath.github.io)
+# The pages in site/ are built locally (site/build_all.py needs Lean and the survey data) and
+# committed; this workflow only makes the public copy (site/publish.py) and deploys it.
+# One-time setup: Settings → Pages → Source: "GitHub Actions".
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Make the public copy (fails on a broken link or a local path)
+        run: python3 site/publish.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4

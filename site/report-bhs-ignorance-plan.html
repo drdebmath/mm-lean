@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ignorance: implementation status and plan · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-working-notes">Working notes</a><span aria-hidden="true">›</span><span>Ignorance: implementation status and plan</span></nav>
+<header class="rep-head">
+<h1>Ignorance: implementation status and plan</h1>
+<div class="row">
+<span class="badge ">Working note</span>
+<span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/bhs-ignorance-plan.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">6 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#status">Status</a><a href="#model-and-source">Model and source</a><a href="#proved-lean-lemmas">Proved Lean lemmas</a><a href="#protocol-and-proof-still-required">Protocol and proof still required</a><a href="#time-lower-bound-and-optimality">Time lower bound and optimality</a><a href="#verification-and-caveats">Verification and caveats</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<section id="status"><header><h2>Status</h2></header><div class="prose"><p>The requested upper bound has <b>not</b> been proved. There is no Ignorance <code>Protocol</code>, no invariant for its executions, and no verified quadratic constant. The paper's asymptotic analysis is not itself a Lean certificate. The only new Lean results are the conditional bridge and counting lemma listed below. No survey row has been changed.</p></div></section><section id="model-and-source"><header><h2>Model and source</h2></header><div class="prose"><p>The engine (<code>Papers/BlackHoleModel.lean</code>) uses atomic read/write/action at a node, separate delayed arrival, and schedules fair for each agent. Each agent starts at the home base, knows its identifier and receives only local degree, whiteboard and entry port. The generated whiteboard algorithm family is indexed by <code>n</code> and a <i>port type bound</i> <code>D</code> (<code>KnownAlgo.P n D</code>); the team is fixed per algorithm. The graph instance is simple and 2-connected, and the home is safe. The paper assumes <code>n</code> known, and topological ignorance means no graph map, not ignorance of <code>n</code>. The engine asks that at least one agent survive and <b>all</b> survivors eventually stop with an actual valid port path to the black hole; the paper requires all survivors to know which edges lead to it. This needs an explicit dissemination and output argument.</p><p>Source: Dobrev et al., <i>Searching for a Black Hole in Arbitrary Networks</i> (2006), §§2.1–2.2 and 3.2, Algorithm 1 and Theorem 3.7, local <code>Dobrev2006Searching.pdf</code>. Theorem 3.7 claims <code>Δ + 1</code> agents and <code>O(n²)</code> moves; its proof counts edge explorations, tree traversals for discovered nodes, and at most two assignments per non-home node. Its theorem is not formalised by the new lemmas below. Algorithm 1 prints <code>Δ ≤ n - 4</code> although Theorem 3.7 is stated without that restriction; a formal proof for all degree classes must justify its behaviour when this fails, and handle the home node's initially <code>deg(h)</code> requests separately. The paper's Theorem 3.6 is for size-optimal <code>Δ + 1</code> agents in the specified degree class and does not give a lower bound for arbitrary team sizes.</p></div></section><section id="proved-lean-lemmas"><header><h2>Proved Lean lemmas</h2></header><div class="prose"><ul><li><code>Papers.BlackHoleIgnoranceSafety.survivor_of_injective_dead_charge</code>: for a configuration of <code>k</code> agents and <code>d &lt; k</code>, if destroyed agents inject into <code>Fin d</code>, some agent is alive. The protocol-specific charge, including its injectivity, is <b>not</b> established.</li><li><code>Survey.BlackHoleSearch.GeneratedIgnorance.solves_of_cost</code>: a positive team and <code>CostBound</code> imply the model's <code>Solves</code> on the instance.</li><li><code>Survey.BlackHoleSearch.GeneratedIgnorance.result_of_degree_class_cost</code>: if one constant <code>C</code> and, for every <code>d</code>, a <code>KnownAlgo</code> with <code>k = d + 1</code> satisfy the engine cost bound <code>C * n² + C</code> for all graphs of degree at most <code>d</code>, the exact generated upper-bound obligation follows. This is a conditional reduction, <b>not</b> an implementation or an upper-bound proof.</li><li><code>Survey.BlackHoleSearch.GeneratedIgnorance.degree_class_claim_does_not_supply_global_solver</code>: even assuming the upper-bound obligation, every fixed-team model algorithm fails somewhere. This reuses <code>GeneratedShape.no_solver_async_whiteboards</code>.</li><li><code>Survey.BlackHoleSearch.GeneratedIgnorance.optimal_iff_upper_shape</code>: the generated optimality proposition is equivalent to the upper-bound obligation, because its lower half is vacuous. This is a shape diagnostic, not a proof of either the upper bound or a substantive optimality result.</li></ul></div></section><section id="protocol-and-proof-still-required"><header><h2>Protocol and proof still required</h2></header><div class="prose"><ol><li>Define typed agent and per-node whiteboard records and their encodings into <code>ℕ</code>. A record needs visited/parent/tree-child links, local per-port states, assignment counters, and an unambiguous identifier for each explored node; the home board also needs counters, termination information and a way for every survivor to obtain an output path. Give explicit atomic transitions for waiting, searching, expansion, cautious out/return, registration trips, and final notification. The protocol family may depend on <code>n</code>, <code>D</code>, and <code>d</code>, but not on the graph, home, black-hole location, or schedule.</li><li>Prove local consistency under interleavings: a node is first marked visited exactly once, parent links form a growing rooted spanning tree, and every claim of a port is atomic. Nodes reached simultaneously are serialized by the whiteboard operation, but the proof must still prevent duplicate parents and account for both agents' return phases. Explain the counter adjustments when an expansion is completed while another agent is assigned to it; the paper's pseudocode is too terse to serve as an executable specification.</li><li>Prove that a black-hole arrival is permanently charged to its incident edge and different dead agents have different such edges. Apply the survivor lemma with <code>d = degree(b)</code> and <code>degree(b) ≤ d_class</code>. For safe nodes, prove every outstanding cautious walk eventually returns under fairness.</li><li>Establish the paper's relation between home requests, searching agents, registration trips and outstanding local requests, with exact treatment of in-flight changes and cancelled requests. Prove searches terminate even while the finite tree grows, and that fairness eventually expands every reachable safe node. Use 2-connectivity of the graph with the black hole removed.</li><li>Show <code>ce = n - 1</code> implies that the remaining unvisited node is the black hole, construct a valid output path, and ensure each living agent learns the result and stops. A solitary survivor cannot wait on a destroyed agent.</li><li>Prove an explicit cost using the engine's <code>movesBefore</code>: count at most one discovery per safe node, bounded assignments (including the home exception), and bounded port probes. Bound every tree search and registration trip by a concrete multiple of <code>n</code>, and sum with the number of edges <code>≤ n(n-1)/2</code>. Account for all moves made until <b>all</b> survivors stop. Derive a single numerical <code>C</code> independent of <code>d</code>, including cases <code>d &gt; n</code> with extra idle agents. Invoke <code>result_of_degree_class_cost</code> and audit the axioms.</li></ol></div></section><section id="time-lower-bound-and-optimality"><header><h2>Time lower bound and optimality</h2></header><div class="prose"><p><code>GeneratedShape.no_solver_async_whiteboards</code> already proves that no single fixed-team algorithm solves <b>every</b> admitted graph of arbitrary degree. Thus the current <code>NeedsOmegaTime</code> lower-bound row and the lower half of the current optimality row remain vacuous even if the per-degree-class upper bound is proved: the upper bound supplies a different algorithm for each degree class. The existing <code>GeneratedShape.lb_async_whiteboards_time_vacuous</code> cannot be booked as a substantive lower bound under the project rules. Moreover, <code>Papers/Dobrev2006Searching.lean</code> explicitly records Theorem 3.6 as unformalised. A substantive repair requires a degree-class statement including the paper's size-optimal team restriction and an engine-level formalisation of that lower bound (and a class solver for non-vacuity), in the generator/assembler files outside this task's permitted edit scope.</p></div></section><section id="verification-and-caveats"><header><h2>Verification and caveats</h2></header><div class="prose"><p>The two new modules include <code>#print axioms</code> for every theorem. The targeted module build succeeded; a separate namespace audit found zero nonstandard axioms among eight helper theorems. <code>lake --log-level=error build MobilityMatters</code> exited 0, and <code>lake env lean scripts/audit_axioms.lean</code> exited 0 after checking 36,521 theorems, with zero nonstandard axioms. These modules are not imported by <code>MobilityMatters.lean</code>, so the root audit does not include them; the coordinator must add the requested import to include them. No novelty is claimed: this is a formalisation plan for the cited result, not an independent literature survey.</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/bhs-ignorance-plan.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

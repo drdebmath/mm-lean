@@ -1,0 +1,41 @@
+module
+
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineOneAwaySpeed
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineOneAwayFull
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineOneTowardFull
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineOneTowardSpeed
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineOneAwayDistance
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineOneTowardDistance
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineOneAwayNone
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineOneTowardNone
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineTwoF2fAwayFull
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineTwoF2fTowardFull
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineTwoF2fAwaySpeed
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineTwoF2fTowardSpeed
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineTwoF2fAwayDistance
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineTwoF2fTowardDistance
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineTwoF2fAwayNone
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineTwoF2fTowardNone
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineTwoSrAwaySpeed
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineTwoSrTowardSpeed
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineTwoSrAwayDistance
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineTwoSrTowardDistance
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineTwoSrAwayNone
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.LineTwoSrTowardNone
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.RaysTwoF2fAwaySpeed
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.RaysTwoF2fAwayDistance
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.RaysTwoF2fAwayNone
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.RaysTwoSrAwaySpeed
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.RaysTwoSrAwayDistance
+public import MobilityMatters.Formalization.Claims.MovingTargetSearch.RaysTwoSrAwayNone
+
+@[expose] public section
+
+/-!
+# The obligations of the survey's claims: the family `moving-target-search`
+
+GENERATED FILE, by `scripts/formalize.py`.  Since 12 Nov 2026 the claims of the
+family are one file per variant, `Formalization/Claims/MovingTargetSearch/<Variant>.lean`; this
+file imports them all.  The umbrella `MobilityMatters/Formalization/Claims.lean`
+imports the files of all the families.
+-/

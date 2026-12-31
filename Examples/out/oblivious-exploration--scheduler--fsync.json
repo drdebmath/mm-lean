@@ -1,0 +1,234 @@
+{
+ "hash": "547e6c9f5b4e7f9d0e62e6f951640115a47d28700d1bd47c307142659d540e3a",
+ "messages": [
+  {
+   "caption": "",
+   "data": "@Theorems.RingExclusiveLowerBounds.Execution : {n k : ℕ} →\n  0 < k → Theorems.RingExclusiveLowerBounds.Algo k → Theorems.RingExclusiveLowerBounds.Config n k → Type",
+   "endPos": {
+    "column": 6,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 16
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "structure MobilityMatters.Theorems.RingExclusiveLowerBounds.Execution {n k : ℕ} (hk : 0 < k)\n  (A : Theorems.RingExclusiveLowerBounds.Algo k) (c₀ : Theorems.RingExclusiveLowerBounds.Config n k) : Type\nnumber of parameters: 5\nfields:\n  MobilityMatters.Theorems.RingExclusiveLowerBounds.Execution.conf : ℕ → Theorems.RingExclusiveLowerBounds.Config n k\n  MobilityMatters.Theorems.RingExclusiveLowerBounds.Execution.sched : ℕ →\n      Theorems.RingExclusiveLowerBounds.Config n k → Fin k → Bool\n  MobilityMatters.Theorems.RingExclusiveLowerBounds.Execution.start : self.conf 0 = c₀\n  MobilityMatters.Theorems.RingExclusiveLowerBounds.Execution.step : ∀ (t : ℕ),\n      self.conf (t + 1) = Theorems.RingExclusiveLowerBounds.step hk A (self.conf t) (self.sched t (self.conf t))\nconstructor:\n  MobilityMatters.Theorems.RingExclusiveLowerBounds.Execution.mk {n k : ℕ} {hk : 0 < k}\n    {A : Theorems.RingExclusiveLowerBounds.Algo k} {c₀ : Theorems.RingExclusiveLowerBounds.Config n k}\n    (conf : ℕ → Theorems.RingExclusiveLowerBounds.Config n k)\n    (sched : ℕ → Theorems.RingExclusiveLowerBounds.Config n k → Fin k → Bool) (start : conf 0 = c₀)\n    (step : ∀ (t : ℕ), conf (t + 1) = Theorems.RingExclusiveLowerBounds.step hk A (conf t) (sched t (conf t))) :\n    Theorems.RingExclusiveLowerBounds.Execution hk A c₀",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Problems.ExplorePerpetual : {V : Type u_1} → (ℕ → V) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.ExplorePerpetual.{u_1} : {V : Type u_1} → (ℕ → V) → Prop :=\nfun {V} w => ∀ (v : V), ∃ t, w t = v",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"oblivious-exploration/scheduler/fsync\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"oblivious-exploration\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "seconds": 0.7,
+ "exit": 0,
+ "wrong_messages": [
+  {
+   "caption": "",
+   "data": "Unknown identifier `Theorems.RingExclusiveLowerBounds.ExecutionX`",
+   "endPos": {
+    "column": 52,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "lean.unknownIdentifier._namedError",
+   "pos": {
+    "column": 8,
+    "line": 16
+   },
+   "severity": "error"
+  },
+  {
+   "caption": "",
+   "data": "structure MobilityMatters.Theorems.RingExclusiveLowerBounds.Execution {n k : ℕ} (hk : 0 < k)\n  (A : Theorems.RingExclusiveLowerBounds.Algo k) (c₀ : Theorems.RingExclusiveLowerBounds.Config n k) : Type\nnumber of parameters: 5\nfields:\n  MobilityMatters.Theorems.RingExclusiveLowerBounds.Execution.conf : ℕ → Theorems.RingExclusiveLowerBounds.Config n k\n  MobilityMatters.Theorems.RingExclusiveLowerBounds.Execution.sched : ℕ →\n      Theorems.RingExclusiveLowerBounds.Config n k → Fin k → Bool\n  MobilityMatters.Theorems.RingExclusiveLowerBounds.Execution.start : self.conf 0 = c₀\n  MobilityMatters.Theorems.RingExclusiveLowerBounds.Execution.step : ∀ (t : ℕ),\n      self.conf (t + 1) = Theorems.RingExclusiveLowerBounds.step hk A (self.conf t) (self.sched t (self.conf t))\nconstructor:\n  MobilityMatters.Theorems.RingExclusiveLowerBounds.Execution.mk {n k : ℕ} {hk : 0 < k}\n    {A : Theorems.RingExclusiveLowerBounds.Algo k} {c₀ : Theorems.RingExclusiveLowerBounds.Config n k}\n    (conf : ℕ → Theorems.RingExclusiveLowerBounds.Config n k)\n    (sched : ℕ → Theorems.RingExclusiveLowerBounds.Config n k → Fin k → Bool) (start : conf 0 = c₀)\n    (step : ∀ (t : ℕ), conf (t + 1) = Theorems.RingExclusiveLowerBounds.step hk A (conf t) (sched t (conf t))) :\n    Theorems.RingExclusiveLowerBounds.Execution hk A c₀",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Problems.ExplorePerpetual : {V : Type u_1} → (ℕ → V) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.ExplorePerpetual.{u_1} : {V : Type u_1} → (ℕ → V) → Prop :=\nfun {V} w => ∀ (v : V), ∃ t, w t = v",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"oblivious-exploration/scheduler/fsync\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"oblivious-exploration\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "wrong_exit": 1
+}

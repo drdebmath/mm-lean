@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referee review of proof/grid-three-robots.md (3 robots, 3 colours, terminating grid exploration) · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="report-grid-three-robots.html">Terminating grid exploration: three robots suffice</a><span aria-hidden="true">›</span><span>Referee report</span></nav>
+<header class="rep-head">
+<h1>Referee review of <code>proof/grid-three-robots.md</code> (3 robots, 3 colours, terminating grid exploration)</h1>
+<p class="ref-callout"><span class="ref-k">Referee report on</span><a href="report-grid-three-robots.html">Terminating grid exploration: three robots suffice</a><span class="badge withdrawn">Superseded by the follow-up</span></p>
+<div class="row"><span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/grid-three-robots-review.md">source</a></span></div>
+<details class="contents" open><summary>Contents <span class="n">5 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#1-the-model-checked-against-the-source">1. The model, checked against the source</a><a href="#2-independent-simulator">2. Independent simulator</a><a href="#3-the-proof-by-induction-section-4-2-checked-by-hand">3. The proof by induction (Section 4.2), checked by hand</a><a href="#4-literature-check-is-3-robots-without-chirality-already-known">4. Literature check (is 3 robots without chirality already known?)</a><a href="#5-what-remains">5. What remains</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p><b>Verdict: VERIFIED.</b> The algorithm in <code>search/grid/alg3c.py</code> (rules 1-8 of Section 4.1) is correct in the model of Nagahama, Ooshita and Inoue (IJNC 12(1):73-102, 2022): FSYNC, phi = 1, no common chirality, towers allowed, designated corner start. It solves terminating exploration on every m x n grid with m &gt;= 3 and n &gt;= 2, and on 2 x n grids with n &gt;= 3 when the start formation is laid along the long side. The proof by induction on columns has no real gaps; I found only minor wording issues (listed in Section 3). An independent simulator that explores every adversary choice confirms the result on 1,532 grids. The literature claims hold up: I found no published 3-robot terminating algorithm for this model.</p><p>The note's own caveats remain: - the lower bound of exactly 3 robots (that two robots cannot do it) is not proved; - the 2 x 2 grid is not covered by <code>alg3c</code>.</p><section id="1-the-model-checked-against-the-source"><header><h2>1. The model, checked against the source</h2></header><div class="prose"><p>Source: the local PDF the paper <em>Nagahama2022Grid</em> (PDF not distributed), Sections 2.1-2.4 and Algorithm 4.</p><div class="table-wrap"><table><thead><tr><th>Point</th><th>Paper</th><th>Note's model / <code>alg3c</code></th><th>OK?</th></tr></thead><tbody><tr><td>What a robot sees</td><td>V = (<span class="fm"><var>c</var><sub><var>r</var></sub></span>, M north, M west, M own node, M east, M south). M is the <b>multiset</b> of colours on the node; it is the empty set for an empty node and ⊥ for a node that does not exist (a wall).</td><td>Same: own colour, own-node multiset, 4 neighbour multisets, walls as None.</td><td>yes</td></tr><tr><td>No chirality</td><td>The robot "obtains eight views" (4 rotations and their mirror images) and cannot tell which is the true one.</td><td>All 8 symmetries of the square (D4).</td><td>yes</td></tr><tr><td>Rules and the adversary</td><td>A rule is a guard and an action. "If several views of r match some guard or some view of r matches several guards, one combination of a view and a rule is selected by the scheduler." The action is executed in the frame of the matched view.</td><td>The rule is a function of the class of views under the 8 symmetries. Every frame that realises the representative view is a legal scheduler choice, independently for each robot and each round.</td><td>yes</td></tr><tr><td>Towers</td><td>Allowed. The paper's Algorithm 4 (4 robots, 3 colours) itself uses the towers {W,B} and {W,W,B}, and its terminal configuration contains a 3-robot tower.</td><td>Uses {A,B}, {B,M} and the final {A,B,M}.</td><td>yes</td></tr><tr><td>Robots on the same node</td><td>Each robot sees its own colour <span class="fm"><var>c</var><sub><var>r</var></sub></span>, so robots in a tower can act differently according to their colours.</td><td>Rules 4, 6 and 7 depend on own colour.</td><td>yes</td></tr><tr><td>Enabled, terminal, termination</td><td>A robot is enabled if one of its views matches a guard. Terminating exploration requires (1) every node is visited and (2) there is a suffix in which no robot is enabled.</td><td>"Stay, keep colour" entries are just absent rules. The final {A,B,M} tower matches no rule.</td><td>yes</td></tr><tr><td>Initial configuration</td><td>"A solves P if there exists an initial configuration C0" from which every execution solves P. All of the paper's algorithms start in a fixed formation at a corner, for m x n grids with m &gt;= 2 and n &gt;= 3.</td><td>M(0,0), A(1,0), B(2,0), or the same formation along the long side for 2 x n.</td><td>yes (the orientation convention is the same as the paper's)</td></tr><tr><td>FSYNC</td><td>All robots are activated every round.</td><td>Same.</td><td>yes</td></tr></tbody></table></div><p>Two remarks on fidelity: - <b>Rule tables as functions of view classes.</b> A rule table written as a function of view classes is equivalent to the paper's guard/action rule sets. Take the guard to be the class representative. The views of the robot that match it are exactly those from frames f with <span class="fm"><var>v</var><sub><var>f</var></sub></span> = representative. The scheduler picks one of these frames. - <b>Null actions.</b> Entries described in the note as "stay" (for example "arrival", "done") must be read as <i>no rule</i>, not as a rule with a null action. Under the paper's definition a matching null-action rule would keep the robot "enabled" and break condition 2. Both the code and the note treat them as no rule.</p></div></section><section id="2-independent-simulator"><header><h2>2. Independent simulator</h2></header><div class="prose"><p>Files (new, mine): <code>search/grid/review/indep_sim.py</code>, <code>run_review.py</code>, <code>trace.py</code>. They do not import <code>core.py</code> or <code>sim.py</code>.</p><ul><li><b>Views and representatives.</b> For each robot in each round, the simulator computes its view in all 8 frames. It picks a class representative with its <i>own</i> canonical form (the lexicographic maximum of the repr string; <code>core.py</code> uses a minimum key).</li><li><b>Adversary choices.</b> The table is looked up on the representative. For <b>every</b> frame whose view equals the representative, the simulator applies the action in that frame and collects the <i>set</i> of physical outcomes.</li><li><b>Search over executions.</b> It branches over the product of all robots' outcome sets, i.e. all adversary choices. It does a DFS on (configuration, visited set) and reports:<ul><li>a cycle on the DFS path (an infinite execution);</li><li>a move into a wall;</li><li>a terminal configuration with unvisited nodes;</li><li>executions longer than 40mn + 200 rounds.</li></ul></li><li><b>Sanity tests.</b><ul><li>A lone robot with a "move N" rule is detected as branching, and as moving into a wall.</li><li>Removing the far-wall swap is detected as <code>TERMINATED-UNEXPLORED</code>.</li><li>The 2 x 2 grid is detected as <code>TERMINATED-UNEXPLORED</code>, as expected, since it is not claimed.</li></ul></li><li><b>Two rule tables were run.</b><ol><li><b><code>text_rule</code>:</b> rules 1-8 re-implemented from the <i>prose</i> of Section 4.1 of the note, without looking at the code's logic. Where the prose says "the wall whose opposite is not X", the implementation returns an error marker if the candidate is not unique; this never happened.</li><li><b><code>alg3c.rule</code>:</b> called through an adapter.</li></ol></li><li><b>Results.</b><ul><li>All m x n grids with 3 &lt;= m &lt;= 40 and 2 &lt;= n &lt;= 40, plus all 2 x n grids with 3 &lt;= n &lt;= 40: 1,520 grids.</li><li>Also 3x80, 80x3, 2x80, 80x2, 2x3, 2x4, 3x2, 60x60, 45x71, 71x45, 100x5 and 5x100.</li><li>Both tables: <b>0 failures and 0 branching states.</b> So every execution is unique, visits all nodes and ends in a terminal configuration.</li><li>There are 37 distinct view classes, the same number <code>sim.py</code> reports, obtained with a different canonicalisation. The two tables agree on all 37.</li><li><b>Equivariance.</b> On every reached view v and every g in D4, rule(g·v) = g·rule(v) for both tables. So the rule is a well-defined function of the view class, independent of the canonical form.</li><li><b>Symmetric views.</b> Exactly 4 reached views with a move have a non-trivial stabiliser (of order 2). These are B or A on the pair's line, with the wall or nothing across. In each, the move lies on the mirror axis, so it is unambiguous in Rauch et al.'s sense.</li><li><b>Round counts.</b> The terminal round is 2mn - 4 (e.g. 3x3: 14; 40x40: 3196), consistent with "about 2mn + $O(n)$".</li></ul></li><li><b>Compute:</b> about 3 CPU-minutes.</li></ul></div></section><section id="3-the-proof-by-induction-section-4-2-checked-by-hand"><header><h2>3. The proof by induction (Section 4.2), checked by hand</h2></header><div class="prose"><p>Invariant: <span class="fm"><var>D</var><sub><var>x</var></sub></span> = {M(0,x-1), A(0,x), B(1,x)}.</p><ul><li><b>Descent.</b><ul><li>B at (1,x) has neighbours (0,x) = A, (1,x-1), (2,x) and (1,x+1), and the last three are empty. M is diagonal to B, so B sees only A and travels by rule 2. A sees M and B, exactly one {B}, and follows by rule 1.</li><li>The pair keeps the form "A behind B" along the column. Neither robot is ever adjacent to M again until the arrival.</li><li>At row m-1, B sees the wall opposite A and steps onto A's node while A steps onto B's node, which is the swap. An east wall (x = n-1) does not interfere, because rule 2 only tests the node opposite A.</li></ul></li><li><b>Ascent.</b><ul><li>B reaches (0,x), sees the north wall opposite A, M on one side and A below, and stays (rule 3, second case). A joins it.</li><li><b>m = 3.</b> The swap at row 2 puts B at (1,x) and A at (2,x); then B moves to (0,x). Checked by trace.</li></ul></li><li><b>Shift.</b><ul><li>The tower {A,B} sees only {M} and moves to the node opposite M; M follows (rule 5).</li><li>The new tower {B,M} sees only M. The B robot moves away from the north wall; the east wall, if present (x+1 = n-1), is excluded because its opposite is M. The M robot recolours to A.</li><li>M now sees {B,M}, not {A,B}, so it stays. The result is <span class="fm"><var>D</var><sub><var>x</var>+1</sub></span>.</li></ul></li><li><b>Final corner</b> (x = n-1).<ul><li>The tower {A,B} sees the wall opposite M, so rule 4 does not fire. M joins (rule 5), giving {A,B,M} at (0,n-1).</li><li>No rule has own multiset {A,B,M}, so the configuration is terminal.</li><li>All columns 0..n-1 have been swept top to bottom.</li><li><b>n = 2.</b> <span class="fm"><var>D</var><sub>1</sub></span> is the last column. Checked.</li></ul></li><li><b>First column.</b><ul><li>The initial configuration is <span class="fm"><var>D</var><sub>0</sub></span> = M(0,0), A(1,0), B(2,0). M is at distance 2 from B, so the descent proceeds as above.</li><li>On the way up, B at (1,0) sees M ahead and A behind and climbs onto M (rule 3, first case).</li><li>Then rule 7 applies to the tower {B,M}. The two walls are N and W; the candidate directions are S and E. S is excluded because A is there, so the B robot goes E and becomes A.</li><li>Rule 8 applies to A at (1,0). Its only wall is W, since m &gt;= 3. It goes E and becomes B. Rule 1 does not fire, because the tower is {B,M}, not {B}.</li><li>This gives <span class="fm"><var>D</var><sub>1</sub></span>.</li><li><b>m = 3.</b> The initial swap puts B at (1,0) at once. Checked.</li></ul></li><li><b>Walls.</b> Every "away from the wall" choice in rules 6, 7 and 8 has exactly one candidate in every reached view, confirmed by the error marker never firing.</li><li><b>2 x n.</b> A 2 x n grid is the image of an n x 2 grid under a reflection of the plane. Robots without chirality cannot detect reflections, so the execution is isomorphic. I also simulated it directly.</li></ul><p>Minor wording issues, none affecting correctness: 1. "M sees A only in the first round, and then stays." In fact M also sees B when B arrives at (0,x), then the {A,B} tower. Neither matches an M rule except rule 5 at the intended moment. 2. Section 1: the "stay" items should be stated as "no rule" (see Section 1 above). 3. Section 4.3 says "is the transpose of an n x 2 grid". More precisely, the initial formation is chosen along a side of length &gt;= 3. This is the same convention Nagahama et al. use for their m &gt;= 2, n &gt;= 3 algorithms.</p></div></section><section id="4-literature-check-is-3-robots-without-chirality-already-known"><header><h2>4. Literature check (is 3 robots without chirality already known?)</h2></header><div class="prose"><ul><li><b>Nagahama et al. 2022</b> (local PDF), Table 1, row FSYNC / phi = 1 / no chirality:<ul><li>with 3 colours: lower bound 2, upper bound 4;</li><li>with 2 colours: lower bound 3, upper bound 5.</li><li>Their conclusion leaves the gaps open.</li><li>Their Theorem 1 (2 robots impossible) is for SSYNC/ASYNC only. Its Case 2 activates a single robot, so it does not transfer to FSYNC.</li></ul></li><li><b>Rauch, Bramas, Devismes, Lafourcade, Lamani, NETYS 2021</b> (author PDF from perso.limos.fr, read in full via pdftotext). The model is exclusive, FSYNC, self-inconsistent, with ambiguous rules allowed and <b>perpetual</b> exploration.<ul><li>Theorem 1: 2 robots cannot do perpetual exploration with phi = 1. Lemmas 1-7 show that robots far from walls move only in straight lines, and that a turn is adversarial.</li><li>Vone33 (3 robots, 3 colours, colours L, F, X) is perpetual. It has no termination mechanism, and the paper does not discuss terminating exploration. Its conclusion lists only colour optimality and the torus as open.</li><li>So it does not answer the terminating question. The note correctly credits it as the source of the landmark-and-pair idea.</li></ul></li><li><b>Bramas-Lafourcade-Devismes, TCS 2023</b> (local), Darwich et al. 2023 (torus), "77 Shades of Grey" (2026) and Optimal Asynchronous Perpetual Grid Exploration (2026) (local PDFs, related work grepped): none gives a terminating 3-robot algorithm on a finite grid without chirality at phi = 1.</li><li><b>Web searches</b> (extended, October 2026) found no later result.</li><li>I agree with the note's verdict that the 3-robot algorithm appears new, with roughly the confidence it states (about 85%). The residual risk is Japanese domestic reports; the IEICE 2026 D-1-04 abstract is for phi = 2 and was not accessible.</li></ul></div></section><section id="5-what-remains"><header><h2>5. What remains</h2></header><div class="prose"><ul><li><b>Lower bound.</b> Whether 2 robots can do terminating exploration in this model (FSYNC, phi = 1, no chirality, towers) is unproved.<ul><li>Rauch et al.'s argument is for perpetual exploration, with exclusivity.</li><li>With towers there are new views. For example, a 2-robot tower sees no neighbour, so its view is fully symmetric and every move from it is adversarial. This probably helps the impossibility argument, but it has not been written down.</li><li>The survey answer should therefore read: "3 robots and 3 colours suffice; whether 2 suffice is open for terminating exploration (expected not)".</li></ul></li><li><b>2 colours.</b> Whether 3 robots can manage with 2 colours is open. The published lower bound for 2 colours is 3 robots, so a 3-robot, 2-colour algorithm would be optimal.</li><li><b>The 2 x 2 grid</b> is not covered by <code>alg3c</code>. The note says the 8-colour <code>alg3</code> covers it; I did not check that.</li></ul></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="report-grid-three-robots.html">← the report</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/grid-three-robots-review.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

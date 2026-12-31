@@ -1,0 +1,3377 @@
+{
+ "Claims.black_hole_search.obligation_optimal_agents_async_map": {
+  "family": "black-hole-search",
+  "variant": "async-map",
+  "measure": "agents",
+  "survey": "Two agents.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.black_hole_search.obligation_optimal_agents_async_map"
+ },
+ "Claims.black_hole_search.obligation_optimal_agents_async_ring": {
+  "family": "black-hole-search",
+  "variant": "async-ring",
+  "measure": "agents",
+  "survey": "Two.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.black_hole_search.obligation_optimal_agents_async_ring"
+ },
+ "Claims.black_hole_search.obligation_optimal_agents_async_sod": {
+  "family": "black-hole-search",
+  "variant": "async-sod",
+  "measure": "agents",
+  "survey": "Two agents.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.black_hole_search.obligation_optimal_agents_async_sod"
+ },
+ "Claims.black_hole_search.obligation_optimal_agents_async_whiteboards": {
+  "family": "black-hole-search",
+  "variant": "async-whiteboards",
+  "measure": "agents",
+  "survey": "$\\Delta+1$.",
+  "stated": "Claims.black_hole_search.obligation_optimal_agents_async_whiteboards",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.black_hole_search.obligation_optimal_agents_dynamic_ring": {
+  "family": "black-hole-search",
+  "variant": "dynamic-ring",
+  "measure": "agents",
+  "survey": "Three.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.black_hole_search.obligation_optimal_agents_dynamic_ring"
+ },
+ "Claims.black_hole_search.obligation_optimal_agents_dynamic_whiteboards": {
+  "family": "black-hole-search",
+  "variant": "dynamic-whiteboards",
+  "measure": "agents",
+  "survey": "Between 4 and 6 agents when at most one edge is missing per round; with up to $\\mu$ missing edges, between $2\\mu+2$ and $6\\mu$, the upper bound in exponential time.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.black_hole_search.obligation_optimal_agents_emerging_ring_sync": {
+  "family": "black-hole-search",
+  "variant": "emerging-ring-sync",
+  "measure": "agents",
+  "survey": "Exactly 3.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.black_hole_search.obligation_optimal_agents_emerging_ring_sync"
+ },
+ "Claims.black_hole_search.obligation_optimal_agents_emerging_sync": {
+  "family": "black-hole-search",
+  "variant": "emerging-sync",
+  "measure": "agents",
+  "survey": "3 or 4.",
+  "stated": "Claims.black_hole_search.obligation_optimal_agents_emerging_sync",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.black_hole_search.obligation_optimal_agents_sync_map": {
+  "family": "black-hole-search",
+  "variant": "sync-map",
+  "measure": "agents",
+  "survey": "Two agents.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.black_hole_search.obligation_optimal_agents_sync_map"
+ },
+ "Claims.black_hole_search.obligation_optimal_agents_tokens": {
+  "family": "black-hole-search",
+  "variant": "tokens",
+  "measure": "agents",
+  "survey": "$\\Delta+2$ with $O(1)$ tokens.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.black_hole_search.obligation_optimal_agents_tokens_map": {
+  "family": "black-hole-search",
+  "variant": "tokens-map",
+  "measure": "agents",
+  "survey": "Two agents.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.black_hole_search.obligation_optimal_agents_tokens_map"
+ },
+ "Claims.black_hole_search.obligation_optimal_time_async_map": {
+  "family": "black-hole-search",
+  "variant": "async-map",
+  "measure": "time",
+  "survey": "$\\Theta(n\\log n)$.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "OPTIMALITY_THETA_FROM_SOURCE",
+  "stated": "Claims.black_hole_search.obligation_optimal_time_async_map"
+ },
+ "Claims.black_hole_search.obligation_optimal_time_async_ring": {
+  "family": "black-hole-search",
+  "variant": "async-ring",
+  "measure": "time",
+  "survey": "$\\Theta(n\\log n)$ moves; the constants differ by a factor of two.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Dobrev2007Ring_async_ring_1",
+  "stated": "Claims.black_hole_search.obligation_optimal_time_async_ring"
+ },
+ "Claims.black_hole_search.obligation_optimal_time_async_sod": {
+  "family": "black-hole-search",
+  "variant": "async-sod",
+  "measure": "time",
+  "survey": "$\\Theta(n^2)$.",
+  "halves": "upper",
+  "why": "the survey records no lower bound on the measure `time` that the model can state",
+  "stated": "Claims.black_hole_search.obligation_optimal_time_async_sod_upper",
+  "missing": "lower"
+ },
+ "Claims.black_hole_search.obligation_optimal_time_async_whiteboards": {
+  "family": "black-hole-search",
+  "variant": "async-whiteboards",
+  "measure": "time",
+  "survey": "$\\Theta(n^2)$ moves.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Dobrev2006Searching_async_whiteboards_1",
+  "stated": "Claims.black_hole_search.obligation_optimal_time_async_whiteboards"
+ },
+ "Claims.black_hole_search.obligation_optimal_time_dynamic_ring": {
+  "family": "black-hole-search",
+  "variant": "dynamic-ring",
+  "measure": "time",
+  "survey": "$\\Theta(n^{1.5})$.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_DiLuna2025DynamicBHS_dynamic_ring_1",
+  "stated": "Claims.black_hole_search.obligation_optimal_time_dynamic_ring"
+ },
+ "Claims.black_hole_search.obligation_optimal_time_tokens_map": {
+  "family": "black-hole-search",
+  "variant": "tokens-map",
+  "measure": "time",
+  "survey": "Same as with whiteboards.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "OPTIMALITY_THETA_FROM_SOURCE",
+  "stated": "Claims.black_hole_search.obligation_optimal_time_tokens_map"
+ },
+ "Claims.black_hole_search_amoebots.obligation_optimal_colours_proximity": {
+  "family": "black-hole-search-amoebots",
+  "variant": "proximity",
+  "measure": "colours",
+  "survey": "Two, with three particles: three particles with one colour fail (Corollary 2). More particles with one colour are not treated.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.black_hole_search_amoebots.obligation_optimal_particles_proximity": {
+  "family": "black-hole-search-amoebots",
+  "variant": "proximity",
+  "measure": "particles",
+  "survey": "Three, with two colours: two particles with two colours fail (Corollary 2). Two particles with more colours are not treated.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.black_hole_search_amoebots.obligation_optimal_time_proximity": {
+  "family": "black-hole-search-amoebots",
+  "variant": "proximity",
+  "measure": "time",
+  "survey": "$\\Theta(N)$: at most $18N$ rounds, and every node must be visited.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.broadcast_agents.obligation_optimal_agents_dynamic": {
+  "family": "broadcast-agents",
+  "variant": "dynamic",
+  "measure": "agents",
+  "survey": "$n - 1$ in the worst case over graphs with $n$ nodes; for a given graph the least number lies between 2 and $n - 1$ and no characterisation is known.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.broadcast_agents.obligation_optimal_agents_dynamic_bipartite": {
+  "family": "broadcast-agents",
+  "variant": "dynamic-bipartite",
+  "measure": "agents",
+  "survey": "Exactly $n - 3$ in the worst case (complete bipartite graphs).",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.broadcast_agents.obligation_optimal_agents_dynamic_complete": {
+  "family": "broadcast-agents",
+  "variant": "dynamic-complete",
+  "measure": "agents",
+  "survey": "Exactly $n - 1$.",
+  "stated": "Claims.broadcast_agents.obligation_optimal_agents_dynamic_complete",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.broadcast_agents.obligation_optimal_agents_dynamic_grid": {
+  "family": "broadcast-agents",
+  "variant": "dynamic-grid",
+  "measure": "agents",
+  "survey": "$\\Theta(n)$ both; the difference is $2\\sqrt n - 5$ agents on the square grid, and one agent on a $2 \\times b$ grid.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.broadcast_agents.obligation_optimal_agents_dynamic_hypercube": {
+  "family": "broadcast-agents",
+  "variant": "dynamic-hypercube",
+  "measure": "agents",
+  "survey": "$\\Theta(n)$ both, but the exact number is open for $j \\ge 4$: between $n/2$ and $n - 3$.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.broadcast_agents.obligation_optimal_agents_dynamic_ring": {
+  "family": "broadcast-agents",
+  "variant": "dynamic-ring",
+  "measure": "agents",
+  "survey": "Exactly 3 for $n \\ge 5$.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.broadcast_agents.obligation_optimal_agents_dynamic_ring"
+ },
+ "Claims.broadcast_agents.obligation_optimal_agents_static": {
+  "family": "broadcast-agents",
+  "variant": "static",
+  "measure": "agents",
+  "survey": "Two agents, the least possible.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.broadcast_agents.obligation_optimal_agents_static"
+ },
+ "Claims.broadcast_agents.obligation_optimal_time_static": {
+  "family": "broadcast-agents",
+  "variant": "static",
+  "measure": "time",
+  "survey": "$\\Theta(D)$ rounds.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Moses2026Broadcasting_static_0",
+  "stated": "Claims.broadcast_agents.obligation_optimal_time_static"
+ },
+ "Claims.centralised_transformations.obligation_optimal_moves_sliding": {
+  "family": "centralised-transformations",
+  "variant": "sliding",
+  "measure": "moves",
+  "survey": "$\\Theta(n^2)$ moves.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `moves`",
+  "lower_row": "obligation_lb_Michail2019Transformation_sliding_0",
+  "stated": "Claims.centralised_transformations.obligation_optimal_moves_sliding"
+ },
+ "Claims.centralised_transformations.obligation_optimal_time_sliding": {
+  "family": "centralised-transformations",
+  "variant": "sliding",
+  "measure": "time",
+  "survey": "$\\Theta(n)$ parallel time.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Michail2019Transformation_sliding_1",
+  "stated": "Claims.centralised_transformations.obligation_optimal_time_sliding"
+ },
+ "Claims.circle_formation.obligation_optimal_colours_basic": {
+  "family": "circle-formation",
+  "variant": "basic",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.circle_formation.obligation_optimal_colours_basic"
+ },
+ "Claims.circle_formation.obligation_optimal_colours_ssync": {
+  "family": "circle-formation",
+  "variant": "ssync",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.circle_formation.obligation_optimal_colours_ssync"
+ },
+ "Claims.coating_amoebots.obligation_optimal_moves_universal": {
+  "family": "coating-amoebots",
+  "variant": "universal",
+  "measure": "moves",
+  "survey": "$\\Theta(n^2)$ moves.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.coating_amoebots.obligation_optimal_time_silbot": {
+  "family": "coating-amoebots",
+  "variant": "silbot",
+  "measure": "time",
+  "survey": "$\\Theta(n^2)$ rounds; the lower bound is argued informally.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.coating_amoebots.obligation_optimal_time_universal": {
+  "family": "coating-amoebots",
+  "variant": "universal",
+  "measure": "time",
+  "survey": "$\\Theta(n)$ rounds.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.collaborative_exploration.obligation_optimal_memory_anonymous_small_team": {
+  "family": "collaborative-exploration",
+  "variant": "anonymous-small-team",
+  "measure": "memory",
+  "survey": "$\\Theta(\\log\\log n)$ agents with $O(1)$ bits.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.collaborative_exploration.obligation_optimal_time_anonymous_n_agents": {
+  "family": "collaborative-exploration",
+  "variant": "anonymous-n-agents",
+  "measure": "time",
+  "survey": "$\\Theta(n)$ in the worst case over graphs.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Kshemkalyani2019Efficient_anonymous_n_agents_0",
+  "stated": "Claims.collaborative_exploration.obligation_optimal_time_anonymous_n_agents"
+ },
+ "Claims.collaborative_exploration.obligation_optimal_time_large_global": {
+  "family": "collaborative-exploration",
+  "variant": "large-global",
+  "measure": "time",
+  "survey": "$\\Theta(D)$; the constants differ.",
+  "stated": "Claims.collaborative_exploration.obligation_optimal_time_large_global",
+  "halves": "lower",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.collaborative_exploration.obligation_optimal_time_large_local": {
+  "family": "collaborative-exploration",
+  "variant": "large-local",
+  "measure": "time",
+  "survey": "$\\Theta(D)$; the constants differ.",
+  "stated": "Claims.collaborative_exploration.obligation_optimal_time_large_local",
+  "halves": "lower",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.collaborative_exploration.obligation_optimal_time_tree_async_global": {
+  "family": "collaborative-exploration",
+  "variant": "tree-async-global",
+  "measure": "time",
+  "survey": "Regret $O(\\log^2 k)$ matches $\\Omega(\\log^2 k)$; both bounds are from preprints.",
+  "stated": "Claims.collaborative_exploration.obligation_optimal_time_tree_async_global",
+  "halves": "both",
+  "why": "both halves stated: `MoveOverhead` (upper) and `MoveRegretLower` (lower, [Cosson2025] Thm 3.2)",
+  "reviewed": true
+ },
+ "Claims.collaborative_exploration.obligation_optimal_time_tree_silent": {
+  "family": "collaborative-exploration",
+  "variant": "tree-silent",
+  "measure": "time",
+  "survey": "Tight: a single depth-first search is $O(k)$-competitive, and without communication no algorithm is better by more than a constant [Fraigniaud2006Collective].",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Fraigniaud2006Collective_tree_silent_0",
+  "stated": "Claims.collaborative_exploration.obligation_optimal_time_tree_silent"
+ },
+ "Claims.collision_free_exploration.obligation_optimal_colours_labelled": {
+  "family": "collision-free-exploration",
+  "variant": "labelled",
+  "measure": "colours",
+  "survey": "No pebbles.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.collision_free_exploration.obligation_optimal_colours_labelled"
+ },
+ "Claims.collision_free_exploration.obligation_optimal_colours_labelled_trees": {
+  "family": "collision-free-exploration",
+  "variant": "labelled-trees",
+  "measure": "colours",
+  "survey": "No pebbles.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.collision_free_exploration.obligation_optimal_colours_labelled_trees"
+ },
+ "Claims.collision_free_exploration.obligation_optimal_colours_map_graphs": {
+  "family": "collision-free-exploration",
+  "variant": "map-graphs",
+  "measure": "colours",
+  "survey": "No pebbles.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.collision_free_exploration.obligation_optimal_colours_map_graphs"
+ },
+ "Claims.collision_free_exploration.obligation_optimal_colours_map_trees": {
+  "family": "collision-free-exploration",
+  "variant": "map-trees",
+  "measure": "colours",
+  "survey": "No pebbles.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.collision_free_exploration.obligation_optimal_colours_map_trees"
+ },
+ "Claims.collision_free_exploration.obligation_optimal_colours_two_radius_2": {
+  "family": "collision-free-exploration",
+  "variant": "two-radius-2",
+  "measure": "colours",
+  "survey": "No pebbles.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.collision_free_exploration.obligation_optimal_colours_two_radius_2"
+ },
+ "Claims.collision_free_exploration.obligation_optimal_time_labelled_trees": {
+  "family": "collision-free-exploration",
+  "variant": "labelled-trees",
+  "measure": "time",
+  "survey": "$\\Theta(n^2)$ in the worst case over trees with $n$ nodes.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Czyzowicz2017Collisionfree_labelled_trees_0",
+  "stated": "Claims.collision_free_exploration.obligation_optimal_time_labelled_trees"
+ },
+ "Claims.collision_free_exploration.obligation_optimal_time_map_graphs": {
+  "family": "collision-free-exploration",
+  "variant": "map-graphs",
+  "measure": "time",
+  "survey": "$\\Theta(n\\Delta^*)$ for every graph.",
+  "stated": "Claims.collision_free_exploration.obligation_optimal_time_map_graphs",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.collision_free_exploration.obligation_optimal_time_map_trees": {
+  "family": "collision-free-exploration",
+  "variant": "map-trees",
+  "measure": "time",
+  "survey": "Exactly $n\\Delta$ rounds.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Czyzowicz2017Collisionfree_map_trees_0",
+  "stated": "Claims.collision_free_exploration.obligation_optimal_time_map_trees"
+ },
+ "Claims.consensus_amoebots.obligation_optimal_colours_binary": {
+  "family": "consensus-amoebots",
+  "variant": "binary",
+  "measure": "colours",
+  "survey": "Exactly four (Claim 8, argued informally; Theorem 10).",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.consensus_amoebots.obligation_optimal_time_binary": {
+  "family": "consensus-amoebots",
+  "variant": "binary",
+  "measure": "time",
+  "survey": "$\\Theta(n)$ epochs.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_DiLuna2026Consensus_binary_1",
+  "stated": "Claims.consensus_amoebots.obligation_optimal_time_binary"
+ },
+ "Claims.consensus_amoebots.obligation_optimal_time_circuits": {
+  "family": "consensus-amoebots",
+  "variant": "circuits",
+  "measure": "time",
+  "survey": "$O(1)$ rounds.",
+  "halves": "upper",
+  "why": "the survey records no lower bound on the measure `time` that the model can state",
+  "stated": "Claims.consensus_amoebots.obligation_optimal_time_circuits_upper",
+  "missing": "lower"
+ },
+ "Claims.convergence.obligation_optimal_colours_async": {
+  "family": "convergence",
+  "variant": "async",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.convergence.obligation_optimal_colours_async"
+ },
+ "Claims.convergence.obligation_optimal_colours_limited_async": {
+  "family": "convergence",
+  "variant": "limited-async",
+  "measure": "colours",
+  "survey": "No colours.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.convergence.obligation_optimal_colours_limited_ssync": {
+  "family": "convergence",
+  "variant": "limited-ssync",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.convergence.obligation_optimal_colours_limited_ssync"
+ },
+ "Claims.deciding_agents.obligation_optimal_memory_single_whiteboards": {
+  "family": "deciding-agents",
+  "variant": "single-whiteboards",
+  "measure": "memory",
+  "survey": "One bit suffices and zero bits do not.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.decontamination.obligation_optimal_agents_hypercube": {
+  "family": "decontamination",
+  "variant": "hypercube",
+  "measure": "agents",
+  "survey": "$\\Theta(n/\\sqrt{\\log n})$.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.decontamination.obligation_optimal_agents_trees": {
+  "family": "decontamination",
+  "variant": "trees",
+  "measure": "agents",
+  "survey": "Optimal team size.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.decontamination.obligation_optimal_agents_unknown_monotone": {
+  "family": "decontamination",
+  "variant": "unknown-monotone",
+  "measure": "agents",
+  "survey": "Competitive ratio $\\Theta(n/\\log n)$.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.dispersion.obligation_optimal_memory_anonymous_randomized": {
+  "family": "dispersion",
+  "variant": "anonymous-randomized",
+  "measure": "memory",
+  "survey": "$\\Theta(\\log\\Delta)$ for rooted configurations.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.dispersion.obligation_optimal_memory_byzantine_ring": {
+  "family": "dispersion",
+  "variant": "byzantine-ring",
+  "measure": "memory",
+  "survey": "$\\Theta(\\log n)$.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.dispersion.obligation_optimal_memory_crash_grid_oriented": {
+  "family": "dispersion",
+  "variant": "crash-grid-oriented",
+  "measure": "memory",
+  "survey": "$O(\\log n)$ versus $\\Omega(\\log k)$: $\\Theta(\\log n)$ when $k = n^{\\Omega(1)}$.",
+  "halves": "both",
+  "why": "source upper and corresponding lower bounds (task 354)",
+  "lower_row": "Claims.dispersion.obligation_lb_Kshemkalyani2020Grids_crash_grid_oriented_1",
+  "stated": "Claims.dispersion.obligation_optimal_memory_crash_grid_oriented"
+ },
+ "Claims.dispersion.obligation_optimal_memory_dynamic_global": {
+  "family": "dispersion",
+  "variant": "dynamic-global",
+  "measure": "memory",
+  "survey": "$\\Theta(\\log k)$.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `memory`",
+  "lower_row": "obligation_lb_Kshemkalyani2020Dynamic_dynamic_global_1",
+  "stated": "Claims.dispersion.obligation_optimal_memory_dynamic_global"
+ },
+ "Claims.dispersion.obligation_optimal_memory_dynamic_ring": {
+  "family": "dispersion",
+  "variant": "dynamic-ring",
+  "measure": "memory",
+  "survey": "Memoryless apart from identifiers.",
+  "halves": "upper",
+  "why": "the survey records no lower bound on the measure `memory` that the model can state",
+  "stated": "Claims.dispersion.obligation_optimal_memory_dynamic_ring_upper",
+  "missing": "lower"
+ },
+ "Claims.dispersion.obligation_optimal_memory_grid": {
+  "family": "dispersion",
+  "variant": "grid",
+  "measure": "memory",
+  "survey": "$\\Theta(\\log k)$ with [Kshemkalyani2020Grids]; $O(\\log n)$ bits with [Banerjee2024UnorientedGrids].",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.dispersion.obligation_optimal_memory_grid_oriented": {
+  "family": "dispersion",
+  "variant": "grid-oriented",
+  "measure": "memory",
+  "survey": "$\\Theta(\\log k)$ [Kumar2026Grid].",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.dispersion.obligation_optimal_memory_ring": {
+  "family": "dispersion",
+  "variant": "ring",
+  "measure": "memory",
+  "survey": "$O(\\log k)$ versus $\\Omega(\\log k)$.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `memory`",
+  "lower_row": "obligation_lb_Augustine2018Tradeoffs_ring_1",
+  "stated": "Claims.dispersion.obligation_optimal_memory_ring"
+ },
+ "Claims.dispersion.obligation_optimal_memory_silent": {
+  "family": "dispersion",
+  "variant": "silent",
+  "measure": "memory",
+  "survey": "$\\Theta(\\log L + \\log\\Delta)$ additional bits.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.dispersion.obligation_optimal_memory_silent_ring": {
+  "family": "dispersion",
+  "variant": "silent-ring",
+  "measure": "memory",
+  "survey": "$\\Theta(\\log L)$.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.dispersion.obligation_optimal_memory_tree_rooted": {
+  "family": "dispersion",
+  "variant": "tree-rooted",
+  "measure": "memory",
+  "survey": "$\\Theta(\\log n)$ for $k = n$.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `memory`",
+  "lower_row": "obligation_lb_Augustine2018Tradeoffs_tree_rooted_1",
+  "stated": "Claims.dispersion.obligation_optimal_memory_tree_rooted"
+ },
+ "Claims.dispersion.obligation_optimal_time_async": {
+  "family": "dispersion",
+  "variant": "async",
+  "measure": "time",
+  "survey": "$O(k)$ epochs versus $\\Omega(k)$.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Kshemkalyani2019Efficient_async_0",
+  "stated": "Claims.dispersion.obligation_optimal_time_async"
+ },
+ "Claims.dispersion.obligation_optimal_time_base": {
+  "family": "dispersion",
+  "variant": "base",
+  "measure": "time",
+  "survey": "$O(k)$ matches $\\Omega(k)$ as of 2025; the question raised in 2019–2021 of whether $\\Omega(\\min(m,k\\Delta))$ could be a lower bound is settled in the negative.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Kshemkalyani2019Efficient_base_0",
+  "stated": "Claims.dispersion.obligation_optimal_time_base"
+ },
+ "Claims.dispersion.obligation_optimal_time_byzantine_grid": {
+  "family": "dispersion",
+  "variant": "byzantine-grid",
+  "measure": "time",
+  "survey": "$\\Theta(\\sqrt n)$.",
+  "halves": "both",
+  "why": "source upper and corresponding lower bounds (task 354)",
+  "lower_row": "Claims.dispersion.obligation_lb_Kshemkalyani2020Grids_byzantine_grid_0",
+  "stated": "Claims.dispersion.obligation_optimal_time_byzantine_grid"
+ },
+ "Claims.dispersion.obligation_optimal_time_byzantine_ring": {
+  "family": "dispersion",
+  "variant": "byzantine-ring",
+  "measure": "time",
+  "survey": "$\\Theta(n)$ under the four assumptions; $O(n^2)$ without them.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.dispersion.obligation_optimal_time_dynamic_global": {
+  "family": "dispersion",
+  "variant": "dynamic-global",
+  "measure": "time",
+  "survey": "$\\Theta(k)$; $\\Theta(kT)$ in the $T$-path connected model.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Kshemkalyani2020Dynamic_dynamic_global_0",
+  "stated": "Claims.dispersion.obligation_optimal_time_dynamic_global"
+ },
+ "Claims.dispersion.obligation_optimal_time_dynamic_ring": {
+  "family": "dispersion",
+  "variant": "dynamic-ring",
+  "measure": "time",
+  "survey": "$O(n)$ versus $\\Omega(n)$ with full visibility and chirality.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Mondal2025DkDDynamicRing_dynamic_ring_0",
+  "stated": "Claims.dispersion.obligation_optimal_time_dynamic_ring"
+ },
+ "Claims.dispersion.obligation_optimal_time_global": {
+  "family": "dispersion",
+  "variant": "global",
+  "measure": "time",
+  "survey": "Inherited $O(k)$ versus $\\Omega(k)$.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Kshemkalyani2022GlobalJ_global_0",
+  "stated": "Claims.dispersion.obligation_optimal_time_global"
+ },
+ "Claims.dispersion.obligation_optimal_time_grid_oriented": {
+  "family": "dispersion",
+  "variant": "grid-oriented",
+  "measure": "time",
+  "survey": "$\\Theta(\\sqrt k)$ for every $k \\le n$ [Kumar2026Grid] (proofs not independently checked, see notes). On unoriented grids a gap remains.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.dispersion.obligation_optimal_time_ring": {
+  "family": "dispersion",
+  "variant": "ring",
+  "measure": "time",
+  "survey": "$O(k)$ versus $\\Omega(k)$.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Kshemkalyani2019Efficient_ring_0",
+  "stated": "Claims.dispersion.obligation_optimal_time_ring"
+ },
+ "Claims.dispersion.obligation_optimal_time_rooted": {
+  "family": "dispersion",
+  "variant": "rooted",
+  "measure": "time",
+  "survey": "$O(k)$ versus $\\Omega(k)$.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Kshemkalyani2019Efficient_rooted_0",
+  "stated": "Claims.dispersion.obligation_optimal_time_rooted"
+ },
+ "Claims.dispersion.obligation_optimal_time_silent_ring": {
+  "family": "dispersion",
+  "variant": "silent-ring",
+  "measure": "time",
+  "survey": "$\\Theta(k + \\log L)$.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.dynamic_exploration.obligation_optimal_agents_ring": {
+  "family": "dynamic-exploration",
+  "variant": "ring",
+  "measure": "agents",
+  "survey": "Two (with a bound on $n$).",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.dynamic_exploration.obligation_optimal_agents_ring"
+ },
+ "Claims.dynamic_exploration.obligation_optimal_agents_temporal": {
+  "family": "dynamic-exploration",
+  "variant": "temporal",
+  "measure": "agents",
+  "survey": "$2\\eta+1$.",
+  "stated": "Claims.dynamic_exploration.obligation_optimal_agents_temporal",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.energy_delivery.obligation_optimal_budget_general": {
+  "family": "energy-delivery",
+  "variant": "general",
+  "measure": "budget",
+  "survey": "Factor 3 against $3-\\varepsilon$ (unless P = NP).",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.energy_delivery.obligation_optimal_budget_path_uniform": {
+  "family": "energy-delivery",
+  "variant": "path-uniform",
+  "measure": "budget",
+  "survey": "The planner is exact (factor 1).",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.energy_delivery.obligation_optimal_time_path_uniform": {
+  "family": "energy-delivery",
+  "variant": "path-uniform",
+  "measure": "time",
+  "survey": "Linear in the number of agents.",
+  "halves": "upper",
+  "why": "the survey records no lower bound on the measure `time` that the model can state",
+  "stated": "Claims.energy_delivery.obligation_optimal_time_path_uniform_upper",
+  "missing": "lower"
+ },
+ "Claims.evacuation.obligation_optimal_time_disk_search_byzantine": {
+  "family": "evacuation",
+  "variant": "disk-search-byzantine",
+  "measure": "time",
+  "survey": "Exact for one Byzantine robot.",
+  "stated": "Claims.evacuation.obligation_optimal_time_disk_search_byzantine",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.evacuation.obligation_optimal_time_disk_search_crash": {
+  "family": "evacuation",
+  "variant": "disk-search-crash",
+  "measure": "time",
+  "survey": "Exact.",
+  "stated": "Claims.evacuation.obligation_optimal_time_disk_search_crash",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.evacuation.obligation_optimal_time_disk_two_wireless": {
+  "family": "evacuation",
+  "variant": "disk-two-wireless",
+  "measure": "time",
+  "survey": "$\\approx 4.826$, exact.",
+  "halves": "both",
+  "why": "result and lower bound on the real measure",
+  "lower_row": "obligation_lb_Czyzowicz2014Evacuating_disk_two_wireless_0",
+  "stated": "Claims.evacuation.obligation_optimal_time_disk_two_wireless"
+ },
+ "Claims.evacuation.obligation_optimal_time_line_f2f": {
+  "family": "evacuation",
+  "variant": "line-f2f",
+  "measure": "time",
+  "survey": "Exactly 9.",
+  "halves": "both",
+  "why": "result and lower bound on the real measure",
+  "lower_row": "obligation_lb_Bampas2019Speeds_line_f2f_0",
+  "stated": "Claims.evacuation.obligation_optimal_time_line_f2f"
+ },
+ "Claims.evacuation.obligation_optimal_time_line_sr": {
+  "family": "evacuation",
+  "variant": "line-sr",
+  "measure": "time",
+  "survey": "Exactly $3+2\\sqrt2$.",
+  "halves": "both",
+  "why": "result and lower bound on the real measure",
+  "lower_row": "obligation_lb_Czyzowicz2021GroupEvacuation_line_sr_0",
+  "stated": "Claims.evacuation.obligation_optimal_time_line_sr"
+ },
+ "Claims.evacuation.obligation_optimal_time_line_two_speeds_f2f": {
+  "family": "evacuation",
+  "variant": "line-two-speeds-f2f",
+  "measure": "time",
+  "survey": "Exact for every $v$.",
+  "stated": "Claims.evacuation.obligation_optimal_time_line_two_speeds_f2f",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.evacuation.obligation_optimal_time_line_two_speeds_wireless": {
+  "family": "evacuation",
+  "variant": "line-two-speeds-wireless",
+  "measure": "time",
+  "survey": "Exact for every $v$.",
+  "stated": "Claims.evacuation.obligation_optimal_time_line_two_speeds_wireless",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.evacuation.obligation_optimal_time_line_weighted_wireless": {
+  "family": "evacuation",
+  "variant": "line-weighted-wireless",
+  "measure": "time",
+  "survey": "Exact for every $w \\ge 1$.",
+  "stated": "Claims.evacuation.obligation_optimal_time_line_weighted_wireless",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.evacuation.obligation_optimal_time_line_wireless": {
+  "family": "evacuation",
+  "variant": "line-wireless",
+  "measure": "time",
+  "survey": "Exactly 3.",
+  "halves": "both",
+  "why": "result and lower bound on the real measure",
+  "lower_row": "obligation_lb_Czyzowicz2021GroupEvacuation_line_wireless_0",
+  "stated": "Claims.evacuation.obligation_optimal_time_line_wireless"
+ },
+ "Claims.evacuation.obligation_optimal_time_rays_junction": {
+  "family": "evacuation",
+  "variant": "rays-junction",
+  "measure": "time",
+  "survey": "Exactly 3.",
+  "stated": "Claims.evacuation.obligation_optimal_time_rays_junction",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.evacuation.obligation_optimal_time_square_boundary_two_wireless": {
+  "family": "evacuation",
+  "variant": "square-boundary-two-wireless",
+  "measure": "time",
+  "survey": "Exact for every start.",
+  "stated": "Claims.evacuation.obligation_optimal_time_square_boundary_two_wireless",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.evacuation.obligation_optimal_time_triangle_boundary_many_wireless": {
+  "family": "evacuation",
+  "variant": "triangle-boundary-many-wireless",
+  "measure": "time",
+  "survey": "Exact for every $k \\ge 2$.",
+  "stated": "Claims.evacuation.obligation_optimal_time_triangle_boundary_many_wireless",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.evacuation.obligation_optimal_time_triangle_centroid_two_wireless": {
+  "family": "evacuation",
+  "variant": "triangle-centroid-two-wireless",
+  "measure": "time",
+  "survey": "Exact.",
+  "halves": "both",
+  "why": "result and lower bound on the real measure",
+  "lower_row": "obligation_lb_Czyzowicz2015Wireless_triangle_centroid_two_wireless_0",
+  "stated": "Claims.evacuation.obligation_optimal_time_triangle_centroid_two_wireless"
+ },
+ "Claims.evacuation.obligation_optimal_time_triangle_many_wireless": {
+  "family": "evacuation",
+  "variant": "triangle-many-wireless",
+  "measure": "time",
+  "survey": "Exact for $k \\ge 8$; for $3 \\le k \\le 7$ the optimum is not proved.",
+  "stated": "Claims.evacuation.obligation_optimal_time_triangle_many_wireless",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.evacuation.obligation_optimal_time_triangle_two_wireless": {
+  "family": "evacuation",
+  "variant": "triangle-two-wireless",
+  "measure": "time",
+  "survey": "When the algorithm chooses the start.",
+  "stated": "Claims.evacuation.obligation_optimal_time_triangle_two_wireless",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.evacuation.obligation_optimal_time_two_exits_f2f": {
+  "family": "evacuation",
+  "variant": "two-exits-f2f",
+  "measure": "time",
+  "survey": "Optimal: $(1+\\pi/2)R$.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration.obligation_optimal_memory_designer_labels": {
+  "family": "exploration",
+  "variant": "designer-labels",
+  "measure": "memory",
+  "survey": "Constant memory.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration.obligation_optimal_memory_designer_ports": {
+  "family": "exploration",
+  "variant": "designer-ports",
+  "measure": "memory",
+  "survey": "Constant memory.",
+  "halves": "upper",
+  "why": "the survey records no lower bound on the measure `memory` that the model can state",
+  "stated": "Claims.exploration.obligation_optimal_memory_designer_ports_upper",
+  "missing": "lower"
+ },
+ "Claims.exploration.obligation_optimal_memory_memoryless_pebbles": {
+  "family": "exploration",
+  "variant": "memoryless-pebbles",
+  "measure": "memory",
+  "survey": "Two pebbles are necessary and sufficient.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration.obligation_optimal_memory_pebbles": {
+  "family": "exploration",
+  "variant": "pebbles",
+  "measure": "memory",
+  "survey": "$\\Theta(\\log\\log n)$ pebbles with $O(1)$ bits.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration.obligation_optimal_memory_perpetual": {
+  "family": "exploration",
+  "variant": "perpetual",
+  "measure": "memory",
+  "survey": "$\\Theta(D\\log\\Delta)$ bits in the worst case over graphs of diameter $D$ and degree $\\Delta$.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `memory`",
+  "lower_row": "obligation_lb_Fraigniaud2005Automaton_perpetual_0",
+  "stated": "Claims.exploration.obligation_optimal_memory_perpetual"
+ },
+ "Claims.exploration.obligation_optimal_memory_trees_perpetual": {
+  "family": "exploration",
+  "variant": "trees-perpetual",
+  "measure": "memory",
+  "survey": "$\\Theta(\\log\\Delta)$ bits.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `memory`",
+  "lower_row": "obligation_lb_Diks2004Tree_trees_perpetual_0",
+  "stated": "Claims.exploration.obligation_optimal_memory_trees_perpetual"
+ },
+ "Claims.exploration.obligation_optimal_memory_trees_return": {
+  "family": "exploration",
+  "variant": "trees-return",
+  "measure": "memory",
+  "survey": "$\\Theta(\\log n)$ bits.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `memory`",
+  "lower_row": "obligation_lb_Diks2004Tree_trees_return_0",
+  "stated": "Claims.exploration.obligation_optimal_memory_trees_return"
+ },
+ "Claims.exploration.obligation_optimal_time_designer_ports": {
+  "family": "exploration",
+  "variant": "designer-ports",
+  "measure": "time",
+  "survey": "$\\Theta(n)$; the constant is open: $2n-2$ versus $3.5n-2$ (constant memory), $2.8n - O(1)$ versus $4n-2$ (oblivious).",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Czyzowicz2012Periodic_designer_ports_0",
+  "stated": "Claims.exploration.obligation_optimal_time_designer_ports"
+ },
+ "Claims.exploration.obligation_optimal_time_dynamic_ring": {
+  "family": "exploration",
+  "variant": "dynamic-ring",
+  "measure": "time",
+  "survey": "Matching up to $\\pm\\Theta(\\delta)$.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration.obligation_optimal_time_temporal_offline": {
+  "family": "exploration",
+  "variant": "temporal-offline",
+  "measure": "time",
+  "survey": "$\\Theta(n^2)$ in the worst case. When every snapshot has maximum degree at most $\\Delta$ the bounds are $\\Omega(\\Delta n(1+\\log(n/\\Delta)))$ [Carnevale2026Hiding] and $O(\\Delta n\\log^3(1+n/\\Delta))$ [Meintrup2026Nearly], a gap of a factor $O(\\log^2(1+n/\\Delta))$; both are preprints.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_grid_async_perpetual_chirality_phi2": {
+  "family": "exploration-luminous",
+  "variant": "grid-async-perpetual-chirality-phi2",
+  "measure": "agents",
+  "survey": "Constant on both sides, so tight up to a constant: two against three: no impossibility for two luminous robots under ASYNC with chirality and $\\varphi = 2$ was found (two robots with two colours work under FSYNC [Bramas2023Chirality]). The exact number is open.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_grid_async_perpetual_phi2": {
+  "family": "exploration-luminous",
+  "variant": "grid-async-perpetual-phi2",
+  "measure": "agents",
+  "survey": "Three, if the two-robot impossibility holds for $\\varphi \\ge 2$ as [Rauch2021Chirality] and [Bramas2026AsyncGrid] state; the published proof covers $\\varphi = 1$, so the proved range is two to three.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_grid_async_perpetual_phi3": {
+  "family": "exploration-luminous",
+  "variant": "grid-async-perpetual-phi3",
+  "measure": "agents",
+  "survey": "Three, if the two-robot impossibility holds for $\\varphi \\ge 2$ as [Rauch2021Chirality] and [Bramas2026AsyncGrid] state; the published proof covers $\\varphi = 1$, so the proved range is two to three.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_grid_async_stop": {
+  "family": "exploration-luminous",
+  "variant": "grid-async-stop",
+  "measure": "agents",
+  "survey": "Constant on both sides, so tight up to a constant: three against six. The exact number is open.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_grid_async_stop_chirality": {
+  "family": "exploration-luminous",
+  "variant": "grid-async-stop-chirality",
+  "measure": "agents",
+  "survey": "Three.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_grid_async_stop_chirality"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_grid_async_stop_chirality_phi2": {
+  "family": "exploration-luminous",
+  "variant": "grid-async-stop-chirality-phi2",
+  "measure": "agents",
+  "survey": "Two.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_grid_async_stop_chirality_phi2"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_grid_async_stop_phi2": {
+  "family": "exploration-luminous",
+  "variant": "grid-async-stop-phi2",
+  "measure": "agents",
+  "survey": "Constant on both sides, so tight up to a constant: two against three. The exact number is open.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_grid_fsync_perpetual": {
+  "family": "exploration-luminous",
+  "variant": "grid-fsync-perpetual",
+  "measure": "agents",
+  "survey": "Three.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_grid_fsync_perpetual"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_grid_fsync_perpetual_chirality": {
+  "family": "exploration-luminous",
+  "variant": "grid-fsync-perpetual-chirality",
+  "measure": "agents",
+  "survey": "Two.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_grid_fsync_perpetual_chirality"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_grid_fsync_perpetual_chirality_phi2": {
+  "family": "exploration-luminous",
+  "variant": "grid-fsync-perpetual-chirality-phi2",
+  "measure": "agents",
+  "survey": "Two.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_grid_fsync_perpetual_chirality_phi2"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_grid_fsync_stop": {
+  "family": "exploration-luminous",
+  "variant": "grid-fsync-stop",
+  "measure": "agents",
+  "survey": "Constant on both sides, so tight up to a constant: two against four; the two-robot impossibility of [Rauch2021Chirality] is proved for perpetual exploration (Theorem 1). The exact number is open.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_grid_fsync_stop_chirality": {
+  "family": "exploration-luminous",
+  "variant": "grid-fsync-stop-chirality",
+  "measure": "agents",
+  "survey": "Two.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_grid_fsync_stop_chirality"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_grid_fsync_stop_chirality_phi2": {
+  "family": "exploration-luminous",
+  "variant": "grid-fsync-stop-chirality-phi2",
+  "measure": "agents",
+  "survey": "Two.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_grid_fsync_stop_chirality_phi2"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_grid_fsync_stop_phi2": {
+  "family": "exploration-luminous",
+  "variant": "grid-fsync-stop-phi2",
+  "measure": "agents",
+  "survey": "Constant on both sides, so tight up to a constant: two against three. The exact number is open.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_infhex_fsync_visit": {
+  "family": "exploration-luminous",
+  "variant": "infhex-fsync-visit",
+  "measure": "agents",
+  "survey": "Between five and twelve robots.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_infhex_fsync_visit_phi2": {
+  "family": "exploration-luminous",
+  "variant": "infhex-fsync-visit-phi2",
+  "measure": "agents",
+  "survey": "Five robots.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_infhex_fsync_visit_phi2"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_infhex_oblivious_fsync_visit_phi3": {
+  "family": "exploration-luminous",
+  "variant": "infhex-oblivious-fsync-visit-phi3",
+  "measure": "agents",
+  "survey": "Between five and nine robots.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_inftri_fsync_visit": {
+  "family": "exploration-luminous",
+  "variant": "inftri-fsync-visit",
+  "measure": "agents",
+  "survey": "Five robots.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_inftri_fsync_visit"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_inftri_fsync_visit_phi2": {
+  "family": "exploration-luminous",
+  "variant": "inftri-fsync-visit-phi2",
+  "measure": "agents",
+  "survey": "Five robots.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_inftri_fsync_visit_phi2"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_inftri_oblivious_fsync_visit_phi2": {
+  "family": "exploration-luminous",
+  "variant": "inftri-oblivious-fsync-visit-phi2",
+  "measure": "agents",
+  "survey": "Between five and eight robots.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_ring_async_perpetual": {
+  "family": "exploration-luminous",
+  "variant": "ring-async-perpetual",
+  "measure": "agents",
+  "survey": "Three.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_ring_async_perpetual"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_ring_async_perpetual_crash": {
+  "family": "exploration-luminous",
+  "variant": "ring-async-perpetual-crash",
+  "measure": "agents",
+  "survey": "$3f + 3$.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_ring_async_perpetual_crash_phi2": {
+  "family": "exploration-luminous",
+  "variant": "ring-async-perpetual-crash-phi2",
+  "measure": "agents",
+  "survey": "$2f + 2$.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_ring_async_perpetual_phi2": {
+  "family": "exploration-luminous",
+  "variant": "ring-async-perpetual-phi2",
+  "measure": "agents",
+  "survey": "Two.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_ring_async_perpetual_phi2"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_ring_async_stop": {
+  "family": "exploration-luminous",
+  "variant": "ring-async-stop",
+  "measure": "agents",
+  "survey": "Four.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_ring_async_stop"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_ring_async_stop_phi2": {
+  "family": "exploration-luminous",
+  "variant": "ring-async-stop-phi2",
+  "measure": "agents",
+  "survey": "Three.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_ring_async_stop_phi2"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_ring_fsync_perpetual": {
+  "family": "exploration-luminous",
+  "variant": "ring-fsync-perpetual",
+  "measure": "agents",
+  "survey": "Two.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_ring_fsync_perpetual"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_ring_fsync_perpetual_crash": {
+  "family": "exploration-luminous",
+  "variant": "ring-fsync-perpetual-crash",
+  "measure": "agents",
+  "survey": "$f + 2$.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_ring_fsync_stop": {
+  "family": "exploration-luminous",
+  "variant": "ring-fsync-stop",
+  "measure": "agents",
+  "survey": "Three.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_ring_fsync_stop"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_ring_oblivious_fsync_stop": {
+  "family": "exploration-luminous",
+  "variant": "ring-oblivious-fsync-stop",
+  "measure": "agents",
+  "survey": "Five.",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_ring_oblivious_fsync_stop",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_torus_fsync_perpetual": {
+  "family": "exploration-luminous",
+  "variant": "torus-fsync-perpetual",
+  "measure": "agents",
+  "survey": "Three.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_torus_fsync_perpetual"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_torus_fsync_perpetual_chirality": {
+  "family": "exploration-luminous",
+  "variant": "torus-fsync-perpetual-chirality",
+  "measure": "agents",
+  "survey": "Three.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_torus_fsync_perpetual_chirality"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_torus_fsync_perpetual_chirality_phi2": {
+  "family": "exploration-luminous",
+  "variant": "torus-fsync-perpetual-chirality-phi2",
+  "measure": "agents",
+  "survey": "Three.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_torus_fsync_perpetual_chirality_phi2"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_torus_fsync_perpetual_phi2": {
+  "family": "exploration-luminous",
+  "variant": "torus-fsync-perpetual-phi2",
+  "measure": "agents",
+  "survey": "Three.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_torus_fsync_perpetual_phi2"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_triangular_fsync_perpetual": {
+  "family": "exploration-luminous",
+  "variant": "triangular-fsync-perpetual",
+  "measure": "agents",
+  "survey": "Two.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_triangular_fsync_perpetual"
+ },
+ "Claims.exploration_luminous.obligation_optimal_agents_triangular_fsync_perpetual_chirality_phi2": {
+  "family": "exploration-luminous",
+  "variant": "triangular-fsync-perpetual-chirality-phi2",
+  "measure": "agents",
+  "survey": "Two.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_agents_triangular_fsync_perpetual_chirality_phi2"
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_grid_async_perpetual_chirality_phi2": {
+  "family": "exploration-luminous",
+  "variant": "grid-async-perpetual-chirality-phi2",
+  "measure": "colours",
+  "survey": "Two for three robots; one for four.",
+  "stated": "Claims.exploration_luminous.obligation_optimal_colours_grid_async_perpetual_chirality_phi2",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_grid_async_perpetual_phi2": {
+  "family": "exploration-luminous",
+  "variant": "grid-async-perpetual-phi2",
+  "measure": "colours",
+  "survey": "Two, for three robots.",
+  "stated": "Claims.exploration_luminous.obligation_optimal_colours_grid_async_perpetual_phi2",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_grid_async_perpetual_phi3": {
+  "family": "exploration-luminous",
+  "variant": "grid-async-perpetual-phi3",
+  "measure": "colours",
+  "survey": "No light needed.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_colours_grid_async_perpetual_phi3"
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_grid_async_stop_chirality_phi2": {
+  "family": "exploration-luminous",
+  "variant": "grid-async-stop-chirality-phi2",
+  "measure": "colours",
+  "survey": "Constant on both sides, so tight up to a constant: two against three, for two robots. The exact number is open.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_grid_fsync_perpetual_chirality": {
+  "family": "exploration-luminous",
+  "variant": "grid-fsync-perpetual-chirality",
+  "measure": "colours",
+  "survey": "Three, for two robots.",
+  "stated": "Claims.exploration_luminous.obligation_optimal_colours_grid_fsync_perpetual_chirality",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_grid_fsync_perpetual_chirality_phi2": {
+  "family": "exploration-luminous",
+  "variant": "grid-fsync-perpetual-chirality-phi2",
+  "measure": "colours",
+  "survey": "Two for two robots; one for three.",
+  "stated": "Claims.exploration_luminous.obligation_optimal_colours_grid_fsync_perpetual_chirality_phi2",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_grid_fsync_stop_chirality": {
+  "family": "exploration-luminous",
+  "variant": "grid-fsync-stop-chirality",
+  "measure": "colours",
+  "survey": "Three for two robots.",
+  "stated": "Claims.exploration_luminous.obligation_optimal_colours_grid_fsync_stop_chirality",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_grid_fsync_stop_chirality_phi2": {
+  "family": "exploration-luminous",
+  "variant": "grid-fsync-stop-chirality-phi2",
+  "measure": "colours",
+  "survey": "Two for two robots.",
+  "stated": "Claims.exploration_luminous.obligation_optimal_colours_grid_fsync_stop_chirality_phi2",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_infhex_oblivious_fsync_visit_phi3": {
+  "family": "exploration-luminous",
+  "variant": "infhex-oblivious-fsync-visit-phi3",
+  "measure": "colours",
+  "survey": "One colour.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_colours_infhex_oblivious_fsync_visit_phi3"
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_inftri_oblivious_fsync_visit_phi2": {
+  "family": "exploration-luminous",
+  "variant": "inftri-oblivious-fsync-visit-phi2",
+  "measure": "colours",
+  "survey": "One colour.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_colours_inftri_oblivious_fsync_visit_phi2"
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_ring_async_perpetual_phi2": {
+  "family": "exploration-luminous",
+  "variant": "ring-async-perpetual-phi2",
+  "measure": "colours",
+  "survey": "Two, for two robots on rings of $n \\ge 2\\varphi + 4$ nodes.",
+  "stated": "Claims.exploration_luminous.obligation_optimal_colours_ring_async_perpetual_phi2",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_ring_async_stop": {
+  "family": "exploration-luminous",
+  "variant": "ring-async-stop",
+  "measure": "colours",
+  "survey": "Two: oblivious robots cannot explore at all under SSYNC or ASYNC with $\\varphi = 1$ [Datta2013Local].",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_colours_ring_async_stop"
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_ring_fsync_perpetual": {
+  "family": "exploration-luminous",
+  "variant": "ring-fsync-perpetual",
+  "measure": "colours",
+  "survey": "Two, for two robots. With one colour, three robots suffice (the case $f = 0$ of the one-colour algorithm of [Ooshita2025Colors]).",
+  "stated": "Claims.exploration_luminous.obligation_optimal_colours_ring_fsync_perpetual",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_ring_fsync_stop": {
+  "family": "exploration-luminous",
+  "variant": "ring-fsync-stop",
+  "measure": "colours",
+  "survey": "Two, for three robots: oblivious robots need five [Datta2013Local].",
+  "stated": "Claims.exploration_luminous.obligation_optimal_colours_ring_fsync_stop",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_ring_oblivious_fsync_stop": {
+  "family": "exploration-luminous",
+  "variant": "ring-oblivious-fsync-stop",
+  "measure": "colours",
+  "survey": "No light.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_luminous.obligation_optimal_colours_ring_oblivious_fsync_stop"
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_torus_fsync_perpetual": {
+  "family": "exploration-luminous",
+  "variant": "torus-fsync-perpetual",
+  "measure": "colours",
+  "survey": "Constant on both sides, so tight up to a constant: two against three. The exact number is open.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_torus_fsync_perpetual_chirality": {
+  "family": "exploration-luminous",
+  "variant": "torus-fsync-perpetual-chirality",
+  "measure": "colours",
+  "survey": "Two.",
+  "stated": "Claims.exploration_luminous.obligation_optimal_colours_torus_fsync_perpetual_chirality",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_torus_fsync_perpetual_chirality_phi2": {
+  "family": "exploration-luminous",
+  "variant": "torus-fsync-perpetual-chirality-phi2",
+  "measure": "colours",
+  "survey": "Two for three robots; one for four.",
+  "stated": "Claims.exploration_luminous.obligation_optimal_colours_torus_fsync_perpetual_chirality_phi2",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_torus_fsync_perpetual_phi2": {
+  "family": "exploration-luminous",
+  "variant": "torus-fsync-perpetual-phi2",
+  "measure": "colours",
+  "survey": "Constant on both sides, so tight up to a constant: two against three, for three robots. The exact number is open.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_luminous.obligation_optimal_colours_triangular_fsync_perpetual": {
+  "family": "exploration-luminous",
+  "variant": "triangular-fsync-perpetual",
+  "measure": "colours",
+  "survey": "Between two and three; the one-colour impossibility is a sketch for self-inconsistent robots, while the algorithm assumes robots that keep their chirality.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_recolourable.obligation_optimal_colours_label_guided": {
+  "family": "exploration-recolourable",
+  "variant": "label-guided",
+  "measure": "colours",
+  "survey": "Constant: 2 versus 3; whether two colours suffice for arbitrary graphs is open [Cohen2008Label].",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_colours_label_guided",
+  "halves": "upper",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.exploration_recolourable.obligation_optimal_colours_once": {
+  "family": "exploration-recolourable",
+  "variant": "once",
+  "measure": "colours",
+  "survey": "Exactly $n$ (counting $c_0$).",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_colours_once",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.exploration_recolourable.obligation_optimal_colours_once_known_n": {
+  "family": "exploration-recolourable",
+  "variant": "once-known-n",
+  "measure": "colours",
+  "survey": "$n-2$ versus $n-1$: an additive gap of one colour.",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_colours_once_known_n",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.exploration_recolourable.obligation_optimal_colours_once_trees": {
+  "family": "exploration-recolourable",
+  "variant": "once-trees",
+  "measure": "colours",
+  "survey": "Exactly 4 (counting $c_0$).",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_colours_once_trees"
+ },
+ "Claims.exploration_recolourable.obligation_optimal_colours_recolourable": {
+  "family": "exploration-recolourable",
+  "variant": "recolourable",
+  "measure": "colours",
+  "survey": "Constant: between 4 and 6 colours (counting $c_0$); the exact value is open.",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_colours_recolourable",
+  "halves": "upper",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.exploration_recolourable.obligation_optimal_colours_recolourable_cactus": {
+  "family": "exploration-recolourable",
+  "variant": "recolourable-cactus",
+  "measure": "colours",
+  "survey": "Exactly 4 (counting $c_0$); the lower bound is computer-assisted.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_colours_recolourable_cactus"
+ },
+ "Claims.exploration_recolourable.obligation_optimal_colours_recolourable_trees": {
+  "family": "exploration-recolourable",
+  "variant": "recolourable-trees",
+  "measure": "colours",
+  "survey": "Exactly 3 (counting $c_0$).",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_colours_recolourable_trees"
+ },
+ "Claims.exploration_recolourable.obligation_optimal_colours_rotor_router": {
+  "family": "exploration-recolourable",
+  "variant": "rotor-router",
+  "measure": "colours",
+  "survey": "$\\deg(v)$ colours per node, the minimum.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_recolourable.obligation_optimal_memory_label_guided": {
+  "family": "exploration-recolourable",
+  "variant": "label-guided",
+  "measure": "memory",
+  "survey": "Constant.",
+  "halves": "upper",
+  "why": "the survey records no lower bound on the measure `memory` that the model can state",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_memory_label_guided",
+  "missing": "lower",
+  "exempt": "reserved family (CODEX.md §2): name kept, file unchanged"
+ },
+ "Claims.exploration_recolourable.obligation_optimal_memory_label_guided_oblivious": {
+  "family": "exploration-recolourable",
+  "variant": "label-guided-oblivious",
+  "measure": "memory",
+  "survey": "Zero bits.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.exploration_recolourable.obligation_optimal_memory_once": {
+  "family": "exploration-recolourable",
+  "variant": "once",
+  "measure": "memory",
+  "survey": "Zero bits.",
+  "halves": "both",
+  "why": "the upper bound on `memory` is 0, so the lower half (at least 0) holds for every algorithm",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_memory_once"
+ },
+ "Claims.exploration_recolourable.obligation_optimal_memory_once_known_n": {
+  "family": "exploration-recolourable",
+  "variant": "once-known-n",
+  "measure": "memory",
+  "survey": "Zero bits.",
+  "halves": "both",
+  "why": "the upper bound on `memory` is 0, so the lower half (at least 0) holds for every algorithm",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_memory_once_known_n"
+ },
+ "Claims.exploration_recolourable.obligation_optimal_memory_once_trees": {
+  "family": "exploration-recolourable",
+  "variant": "once-trees",
+  "measure": "memory",
+  "survey": "Zero bits.",
+  "halves": "both",
+  "why": "the upper bound on `memory` is 0, so the lower half (at least 0) holds for every algorithm",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_memory_once_trees"
+ },
+ "Claims.exploration_recolourable.obligation_optimal_memory_recolourable": {
+  "family": "exploration-recolourable",
+  "variant": "recolourable",
+  "measure": "memory",
+  "survey": "Zero bits: the agent is oblivious.",
+  "halves": "both",
+  "why": "the upper bound on `memory` is 0, so the lower half (at least 0) holds for every algorithm",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_memory_recolourable"
+ },
+ "Claims.exploration_recolourable.obligation_optimal_memory_recolourable_cactus": {
+  "family": "exploration-recolourable",
+  "variant": "recolourable-cactus",
+  "measure": "memory",
+  "survey": "Zero bits.",
+  "halves": "both",
+  "why": "the upper bound on `memory` is 0, so the lower half (at least 0) holds for every algorithm",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_memory_recolourable_cactus"
+ },
+ "Claims.exploration_recolourable.obligation_optimal_memory_recolourable_trees": {
+  "family": "exploration-recolourable",
+  "variant": "recolourable-trees",
+  "measure": "memory",
+  "survey": "Zero bits.",
+  "halves": "both",
+  "why": "the upper bound on `memory` is 0, so the lower half (at least 0) holds for every algorithm",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_memory_recolourable_trees"
+ },
+ "Claims.exploration_recolourable.obligation_optimal_memory_rotor_router": {
+  "family": "exploration-recolourable",
+  "variant": "rotor-router",
+  "measure": "memory",
+  "survey": "Zero bits.",
+  "halves": "both",
+  "why": "the upper bound on `memory` is 0, so the lower half (at least 0) holds for every algorithm",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_memory_rotor_router"
+ },
+ "Claims.exploration_recolourable.obligation_optimal_memory_rotor_router_designer": {
+  "family": "exploration-recolourable",
+  "variant": "rotor-router-designer",
+  "measure": "memory",
+  "survey": "Zero bits.",
+  "halves": "both",
+  "why": "the upper bound on `memory` is 0, so the lower half (at least 0) holds for every algorithm",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_memory_rotor_router_designer"
+ },
+ "Claims.exploration_recolourable.obligation_optimal_time_recolourable_cactus": {
+  "family": "exploration-recolourable",
+  "variant": "recolourable-cactus",
+  "measure": "time",
+  "survey": "$\\Theta(n)$.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Bojko2022Dual_recolourable_cactus_1",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_time_recolourable_cactus"
+ },
+ "Claims.exploration_recolourable.obligation_optimal_time_recolourable_trees": {
+  "family": "exploration-recolourable",
+  "variant": "recolourable-trees",
+  "measure": "time",
+  "survey": "$\\Theta(n)$.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Bojko2022Dual_recolourable_trees_1",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_time_recolourable_trees"
+ },
+ "Claims.exploration_recolourable.obligation_optimal_time_rotor_router": {
+  "family": "exploration-recolourable",
+  "variant": "rotor-router",
+  "measure": "time",
+  "survey": "Worst case over $n$-node graphs: $O(mD) = O(n^3)$ against $\\Omega(n^3)$. For a given graph the rotor-router may be slower than a cleverer rule.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Menc2017Rotor_rotor_router_1",
+  "stated": "Claims.exploration_recolourable.obligation_optimal_time_rotor_router"
+ },
+ "Claims.flocking.obligation_optimal_colours_basic": {
+  "family": "flocking",
+  "variant": "basic",
+  "measure": "colours",
+  "survey": "No colours.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.gathering.obligation_optimal_colours_async_weak": {
+  "family": "gathering",
+  "variant": "async-weak",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_async_weak"
+ },
+ "Claims.gathering.obligation_optimal_colours_byzantine_fsync": {
+  "family": "gathering",
+  "variant": "byzantine-fsync",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_byzantine_fsync"
+ },
+ "Claims.gathering.obligation_optimal_colours_byzantine_round_robin": {
+  "family": "gathering",
+  "variant": "byzantine-round-robin",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_byzantine_round_robin"
+ },
+ "Claims.gathering.obligation_optimal_colours_crash": {
+  "family": "gathering",
+  "variant": "crash",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_crash"
+ },
+ "Claims.gathering.obligation_optimal_colours_crash_async_restricted": {
+  "family": "gathering",
+  "variant": "crash-async-restricted",
+  "measure": "colours",
+  "survey": "No colours.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.gathering.obligation_optimal_colours_crash_one_axis_opaque": {
+  "family": "gathering",
+  "variant": "crash-one-axis-opaque",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_crash_one_axis_opaque"
+ },
+ "Claims.gathering.obligation_optimal_colours_defected_adversarial_one_axis": {
+  "family": "gathering",
+  "variant": "defected-adversarial-one-axis",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_defected_adversarial_one_axis"
+ },
+ "Claims.gathering.obligation_optimal_colours_defected_distance_fsync": {
+  "family": "gathering",
+  "variant": "defected-distance-fsync",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_defected_distance_fsync"
+ },
+ "Claims.gathering.obligation_optimal_colours_defected_fsync": {
+  "family": "gathering",
+  "variant": "defected-fsync",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_defected_fsync"
+ },
+ "Claims.gathering.obligation_optimal_colours_defected_fsync_non_rigid": {
+  "family": "gathering",
+  "variant": "defected-fsync-non-rigid",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_defected_fsync_non_rigid"
+ },
+ "Claims.gathering.obligation_optimal_colours_fat": {
+  "family": "gathering",
+  "variant": "fat",
+  "measure": "colours",
+  "survey": "No colours.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.gathering.obligation_optimal_colours_fat_few": {
+  "family": "gathering",
+  "variant": "fat-few",
+  "measure": "colours",
+  "survey": "No colours.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.gathering.obligation_optimal_colours_fat_transparent": {
+  "family": "gathering",
+  "variant": "fat-transparent",
+  "measure": "colours",
+  "survey": "No colours.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.gathering.obligation_optimal_colours_fcom_sequential": {
+  "family": "gathering",
+  "variant": "fcom-sequential",
+  "measure": "colours",
+  "survey": "Exactly 2 colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_fcom_sequential"
+ },
+ "Claims.gathering.obligation_optimal_colours_fcom_ssync": {
+  "family": "gathering",
+  "variant": "fcom-ssync",
+  "measure": "colours",
+  "survey": "Exactly 3 colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_fcom_ssync"
+ },
+ "Claims.gathering.obligation_optimal_colours_fsync": {
+  "family": "gathering",
+  "variant": "fsync",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_fsync"
+ },
+ "Claims.gathering.obligation_optimal_colours_homonymous": {
+  "family": "gathering",
+  "variant": "homonymous",
+  "measure": "colours",
+  "survey": "No colours.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.gathering.obligation_optimal_colours_lights_async": {
+  "family": "gathering",
+  "variant": "lights-async",
+  "measure": "colours",
+  "survey": "$\\Theta(1)$; the exact number is 2 or 3.",
+  "stated": "Claims.gathering.obligation_optimal_colours_lights_async",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.gathering.obligation_optimal_colours_lights_mobility_opaque": {
+  "family": "gathering",
+  "variant": "lights-mobility-opaque",
+  "measure": "colours",
+  "survey": "$\\Theta(1)$: between 3 and 7 colours.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.gathering.obligation_optimal_colours_lights_ssync": {
+  "family": "gathering",
+  "variant": "lights-ssync",
+  "measure": "colours",
+  "survey": "Exactly 2 colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_lights_ssync"
+ },
+ "Claims.gathering.obligation_optimal_colours_lights_ssync_selfstab": {
+  "family": "gathering",
+  "variant": "lights-ssync-selfstab",
+  "measure": "colours",
+  "survey": "Exactly 2 colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_lights_ssync_selfstab"
+ },
+ "Claims.gathering.obligation_optimal_colours_limited_compass": {
+  "family": "gathering",
+  "variant": "limited-compass",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_limited_compass"
+ },
+ "Claims.gathering.obligation_optimal_colours_limited_compass_rigid": {
+  "family": "gathering",
+  "variant": "limited-compass-rigid",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_limited_compass_rigid"
+ },
+ "Claims.gathering.obligation_optimal_colours_limited_fsync": {
+  "family": "gathering",
+  "variant": "limited-fsync",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_limited_fsync"
+ },
+ "Claims.gathering.obligation_optimal_colours_limited_one_axis": {
+  "family": "gathering",
+  "variant": "limited-one-axis",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_limited_one_axis"
+ },
+ "Claims.gathering.obligation_optimal_colours_two_fcom": {
+  "family": "gathering",
+  "variant": "two-fcom",
+  "measure": "colours",
+  "survey": "3 colours when $\\delta$ is known.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_two_fcom"
+ },
+ "Claims.gathering.obligation_optimal_colours_two_fcom_rigid": {
+  "family": "gathering",
+  "variant": "two-fcom-rigid",
+  "measure": "colours",
+  "survey": "$\\Theta(1)$ colours; the exact number is between 3 and 6.",
+  "stated": "Claims.gathering.obligation_optimal_colours_two_fcom_rigid",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.gathering.obligation_optimal_colours_two_fcom_ssync": {
+  "family": "gathering",
+  "variant": "two-fcom-ssync",
+  "measure": "colours",
+  "survey": "Exactly 3 colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_two_fcom_ssync"
+ },
+ "Claims.gathering.obligation_optimal_colours_two_fsta": {
+  "family": "gathering",
+  "variant": "two-fsta",
+  "measure": "colours",
+  "survey": "Exactly 3 colours when $\\delta$ is known.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_two_fsta"
+ },
+ "Claims.gathering.obligation_optimal_colours_two_fsta_rigid": {
+  "family": "gathering",
+  "variant": "two-fsta-rigid",
+  "measure": "colours",
+  "survey": "Exactly 3 colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_two_fsta_rigid"
+ },
+ "Claims.gathering.obligation_optimal_colours_two_lights": {
+  "family": "gathering",
+  "variant": "two-lights",
+  "measure": "colours",
+  "survey": "Exactly 2 colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_two_lights"
+ },
+ "Claims.gathering.obligation_optimal_colours_two_lights_mobility": {
+  "family": "gathering",
+  "variant": "two-lights-mobility",
+  "measure": "colours",
+  "survey": "Exactly 3 colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gathering.obligation_optimal_colours_two_lights_mobility"
+ },
+ "Claims.gathering.obligation_optimal_time_defected_distance_fsync": {
+  "family": "gathering",
+  "variant": "defected-distance-fsync",
+  "measure": "time",
+  "survey": "At most four rounds for $n = 4$, $K = 2$ (Theorem 17) and three for $n \\ge 5$, $K = n-2$ (the algorithm for the adversarial view); impossible for $n = 3$, $K = 1$ (Theorem 18) [Kim2023Gathering]. Smaller $K$ is open.",
+  "halves": "upper",
+  "why": "the survey records no lower bound on the measure `time` that the model can state",
+  "stated": "Claims.gathering.obligation_optimal_time_defected_distance_fsync_upper",
+  "missing": "lower"
+ },
+ "Claims.gathering.obligation_optimal_time_defected_fsync": {
+  "family": "gathering",
+  "variant": "defected-fsync",
+  "measure": "time",
+  "survey": "At most three rounds for $n \\ge 5$ and $K = n-2$ [Kim2023Gathering]. For $n = 4$, $K = 2$ the adversarial view of this setting is open: the four-robot algorithm of [Shukla2026Gathering] (a preprint) relies on an adversary that must show $K$ distinct occupied points, whereas here it chooses $K$ robots and may show two robots on one point while hiding a third point; for $n = 3$, $K = 1$ gathering is impossible already in the distance-based view ([Kim2023Gathering], Theorem 18). Smaller $K$ is open.",
+  "halves": "upper",
+  "why": "the survey records no lower bound on the measure `time` that the model can state",
+  "stated": "Claims.gathering.obligation_optimal_time_defected_fsync_upper",
+  "missing": "lower"
+ },
+ "Claims.gathering.obligation_optimal_time_limited_compass_rigid": {
+  "family": "gathering",
+  "variant": "limited-compass-rigid",
+  "measure": "time",
+  "survey": "$\\Theta(\\Delta_0)$ epochs.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.gathering.obligation_optimal_time_limited_fsync": {
+  "family": "gathering",
+  "variant": "limited-fsync",
+  "measure": "time",
+  "survey": "Tight within the class of local convex-hull protocols; for arbitrary protocols only the trivial bound is known.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.gathering_graphs.obligation_optimal_team_byzantine": {
+  "family": "gathering-graphs",
+  "variant": "byzantine",
+  "measure": "team",
+  "survey": "$f+1$ / $f+2$.",
+  "stated": "Claims.gathering_graphs.obligation_optimal_team_byzantine",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.gathering_graphs.obligation_optimal_team_weak_byzantine": {
+  "family": "gathering-graphs",
+  "variant": "weak-byzantine",
+  "measure": "team",
+  "survey": "$f+2$ for unknown $n$; $1$ for known $n$; both with $f$ known. With nothing known, no team gathers [Hirose2025SelfStabilizing].",
+  "stated": "Claims.gathering_graphs.obligation_optimal_team_weak_byzantine",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.gathering_oblivious_graphs.obligation_optimal_time_hypercube_rr": {
+  "family": "gathering-oblivious-graphs",
+  "variant": "hypercube-rr",
+  "measure": "time",
+  "survey": "$\\Theta(\\log n)$ epochs.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Cicerone2025Gathering_hypercube_rr_1",
+  "stated": "Claims.gathering_oblivious_graphs.obligation_optimal_time_hypercube_rr"
+ },
+ "Claims.gathering_oblivious_graphs.obligation_optimal_time_infinite_grid_rr": {
+  "family": "gathering-oblivious-graphs",
+  "variant": "infinite-grid-rr",
+  "measure": "time",
+  "survey": "$\\Theta(d)$ epochs.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Cicerone2025Gathering_infinite_grid_rr_1",
+  "stated": "Claims.gathering_oblivious_graphs.obligation_optimal_time_infinite_grid_rr"
+ },
+ "Claims.gathering_oblivious_graphs.obligation_optimal_time_ring_rr": {
+  "family": "gathering-oblivious-graphs",
+  "variant": "ring-rr",
+  "measure": "time",
+  "survey": "$n-3$ epochs against about $n/2$.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Navarra2025Oblivious_ring_rr_1",
+  "stated": "Claims.gathering_oblivious_graphs.obligation_optimal_time_ring_rr"
+ },
+ "Claims.gathering_oblivious_graphs.obligation_optimal_time_ring_rr_distinct": {
+  "family": "gathering-oblivious-graphs",
+  "variant": "ring-rr-distinct",
+  "measure": "time",
+  "survey": "$n-3$ epochs against $\\lfloor n/2 \\rfloor$.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Navarra2025Oblivious_ring_rr_distinct_1",
+  "stated": "Claims.gathering_oblivious_graphs.obligation_optimal_time_ring_rr_distinct"
+ },
+ "Claims.gray_hole_exploration.obligation_optimal_agents_graph_black_hole": {
+  "family": "gray-hole-exploration",
+  "variant": "graph-black-hole",
+  "measure": "agents",
+  "survey": "$\\Delta+1$ against $\\Delta+2$: one agent apart; the upper bound is only sketched.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.gray_hole_exploration.obligation_optimal_agents_graph_home": {
+  "family": "gray-hole-exploration",
+  "variant": "graph-home",
+  "measure": "agents",
+  "survey": "$\\Theta(\\Delta)$: $2\\Delta-1$ against $3\\Delta+3$, a factor $3/2$ in the leading term.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.gray_hole_exploration.obligation_optimal_agents_ring_byzantine_f2f": {
+  "family": "gray-hole-exploration",
+  "variant": "ring-byzantine-f2f",
+  "measure": "agents",
+  "survey": "$\\Theta(f)$: $2f+3$ against $3f+3$, a factor $3/2$ in the leading term; tight for $f = 0$ (three agents), for $f = 1$ when $n \\in \\{4,5\\}$, and for $n = 3$ ($2f+2$, Proposition 2) (preprint).",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.gray_hole_exploration.obligation_optimal_agents_ring_byzantine_f2f_unknown": {
+  "family": "gray-hole-exploration",
+  "variant": "ring-byzantine-f2f-unknown",
+  "measure": "agents",
+  "survey": "$\\Theta(f)$: $\\max\\{5, 3f+4\\}$ against $5f+5$, a factor $5/3$ in the leading term; tight for $f = 0$ (five agents) (preprint).",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.gray_hole_exploration.obligation_optimal_agents_ring_byzantine_whiteboards": {
+  "family": "gray-hole-exploration",
+  "variant": "ring-byzantine-whiteboards",
+  "measure": "agents",
+  "survey": "$2f+3$ for $n \\ge 4$; $2f+2$ for $n = 3$ (Proposition 1) (preprint).",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.gray_hole_exploration.obligation_optimal_agents_ring_byzantine_whiteboards_unknown": {
+  "family": "gray-hole-exploration",
+  "variant": "ring-byzantine-whiteboards-unknown",
+  "measure": "agents",
+  "survey": "$3f+4$ against $3f+5$: one agent apart (preprint).",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.gray_hole_exploration.obligation_optimal_agents_ring_f2f": {
+  "family": "gray-hole-exploration",
+  "variant": "ring-f2f",
+  "measure": "agents",
+  "survey": "Three agents for $n \\ge 4$ (the upper bound is a preprint); two agents for $n = 3$ (Proposition 2 of [Bhattacharya2026GrayHole] with $f = 0$).",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.gray_hole_exploration.obligation_optimal_agents_ring_f2f_unknown": {
+  "family": "gray-hole-exploration",
+  "variant": "ring-f2f-unknown",
+  "measure": "agents",
+  "survey": "Five agents (preprint).",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gray_hole_exploration.obligation_optimal_agents_ring_f2f_unknown"
+ },
+ "Claims.gray_hole_exploration.obligation_optimal_agents_ring_pebbles": {
+  "family": "gray-hole-exploration",
+  "variant": "ring-pebbles",
+  "measure": "agents",
+  "survey": "Three agents.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gray_hole_exploration.obligation_optimal_agents_ring_pebbles"
+ },
+ "Claims.gray_hole_exploration.obligation_optimal_agents_ring_pebbles_scattered": {
+  "family": "gray-hole-exploration",
+  "variant": "ring-pebbles-scattered",
+  "measure": "agents",
+  "survey": "Four agents.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gray_hole_exploration.obligation_optimal_agents_ring_pebbles_scattered"
+ },
+ "Claims.gray_hole_exploration.obligation_optimal_agents_ring_whiteboards": {
+  "family": "gray-hole-exploration",
+  "variant": "ring-whiteboards",
+  "measure": "agents",
+  "survey": "Three agents.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gray_hole_exploration.obligation_optimal_agents_ring_whiteboards"
+ },
+ "Claims.gray_hole_exploration.obligation_optimal_agents_ring_whiteboards_scattered": {
+  "family": "gray-hole-exploration",
+  "variant": "ring-whiteboards-scattered",
+  "measure": "agents",
+  "survey": "Three agents, as for co-located agents.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gray_hole_exploration.obligation_optimal_agents_ring_whiteboards_scattered"
+ },
+ "Claims.gray_hole_exploration.obligation_optimal_agents_ring_whiteboards_unknown": {
+  "family": "gray-hole-exploration",
+  "variant": "ring-whiteboards-unknown",
+  "measure": "agents",
+  "survey": "Four or five agents (preprint).",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.gray_hole_exploration.obligation_optimal_agents_tree_any": {
+  "family": "gray-hole-exploration",
+  "variant": "tree-any",
+  "measure": "agents",
+  "survey": "Four agents.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gray_hole_exploration.obligation_optimal_agents_tree_any"
+ },
+ "Claims.gray_hole_exploration.obligation_optimal_agents_tree_home": {
+  "family": "gray-hole-exploration",
+  "variant": "tree-home",
+  "measure": "agents",
+  "survey": "Six agents.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.gray_hole_exploration.obligation_optimal_agents_tree_home"
+ },
+ "Claims.hybrid_shape_formation.obligation_optimal_time_planar": {
+  "family": "hybrid-shape-formation",
+  "variant": "planar",
+  "measure": "time",
+  "survey": "$\\Theta(n^2)$ for the line and $\\Theta(nD)$ for the block in the worst case; the lower bounds are sketched.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.k_grouping.obligation_optimal_colours_equal_groups": {
+  "family": "k-grouping",
+  "variant": "equal-groups",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.k_grouping.obligation_optimal_colours_equal_groups"
+ },
+ "Claims.k_grouping.obligation_optimal_colours_no_compass": {
+  "family": "k-grouping",
+  "variant": "no-compass",
+  "measure": "colours",
+  "survey": "No colours.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.k_grouping.obligation_optimal_colours_randomized_ssync": {
+  "family": "k-grouping",
+  "variant": "randomized-ssync",
+  "measure": "colours",
+  "survey": "No colours.",
+  "stated": "Claims.k_grouping.obligation_optimal_colours_randomized_ssync",
+  "halves": "upper",
+  "missing": "lower",
+  "why": "upper half on the coin runs (`CoinRuns.SolvesASc`, a coin program has 0 colours); the lower half is vacuous at 0 colours (hub task 392)",
+  "reviewed": true
+ },
+ "Claims.leader_election_amoebots.obligation_optimal_moves_asynchronous": {
+  "family": "leader-election-amoebots",
+  "variant": "asynchronous",
+  "measure": "moves",
+  "survey": "No moves.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.leader_election_amoebots.obligation_optimal_moves_chirality_no_holes": {
+  "family": "leader-election-amoebots",
+  "variant": "chirality-no-holes",
+  "measure": "moves",
+  "survey": "No moves.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.leader_election_amoebots.obligation_optimal_moves_circuits": {
+  "family": "leader-election-amoebots",
+  "variant": "circuits",
+  "measure": "moves",
+  "survey": "No moves.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.leader_election_amoebots.obligation_optimal_moves_randomized_stationary": {
+  "family": "leader-election-amoebots",
+  "variant": "randomized-stationary",
+  "measure": "moves",
+  "survey": "No moves.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.leader_election_amoebots.obligation_optimal_moves_self_stabilising": {
+  "family": "leader-election-amoebots",
+  "variant": "self-stabilising",
+  "measure": "moves",
+  "survey": "No moves.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.leader_election_amoebots.obligation_optimal_moves_sequential_stationary": {
+  "family": "leader-election-amoebots",
+  "variant": "sequential-stationary",
+  "measure": "moves",
+  "survey": "No moves.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.leader_election_amoebots.obligation_optimal_moves_stationary_chirality": {
+  "family": "leader-election-amoebots",
+  "variant": "stationary-chirality",
+  "measure": "moves",
+  "survey": "No moves.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.leader_election_amoebots.obligation_optimal_moves_stationary_direction": {
+  "family": "leader-election-amoebots",
+  "variant": "stationary-direction",
+  "measure": "moves",
+  "survey": "No moves.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.leader_election_plane.obligation_optimal_colours_disoriented": {
+  "family": "leader-election-plane",
+  "variant": "disoriented",
+  "measure": "colours",
+  "survey": "No colours.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.leader_election_plane.obligation_optimal_colours_fat_transparent": {
+  "family": "leader-election-plane",
+  "variant": "fat-transparent",
+  "measure": "colours",
+  "survey": "No colours.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.linear_search.obligation_optimal_time_line": {
+  "family": "linear-search",
+  "variant": "line",
+  "measure": "time",
+  "survey": "Exactly 9.",
+  "halves": "both",
+  "why": "result and lower bound on the real measure",
+  "lower_row": "obligation_lb_BaezaYates1993Searching_line_0",
+  "stated": "Claims.linear_search.obligation_optimal_time_line"
+ },
+ "Claims.linear_search.obligation_optimal_time_line_crash": {
+  "family": "linear-search",
+  "variant": "line-crash",
+  "measure": "time",
+  "survey": "Matching bounds.",
+  "stated": "Claims.linear_search.obligation_optimal_time_line_crash",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.linear_search.obligation_optimal_time_line_emerging": {
+  "family": "linear-search",
+  "variant": "line-emerging",
+  "measure": "time",
+  "survey": "Exactly 9 under both ratios, as when the target is present.",
+  "halves": "both",
+  "why": "result and lower bound on the real measure",
+  "lower_row": "obligation_lb_Georgiou2026Emerging_line_emerging_0",
+  "stated": "Claims.linear_search.obligation_optimal_time_line_emerging"
+ },
+ "Claims.linear_search.obligation_optimal_time_line_randomized": {
+  "family": "linear-search",
+  "variant": "line-randomized",
+  "measure": "time",
+  "survey": "Optimal among randomized algorithms.",
+  "halves": "both",
+  "why": "result and lower bound on the real measure",
+  "lower_row": "obligation_lb_Kao1996Randomized_line_randomized_0",
+  "stated": "Claims.linear_search.obligation_optimal_time_line_randomized"
+ },
+ "Claims.linear_search.obligation_optimal_time_rays": {
+  "family": "linear-search",
+  "variant": "rays",
+  "measure": "time",
+  "survey": "Exact.",
+  "stated": "Claims.linear_search.obligation_optimal_time_rays",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.linear_search.obligation_optimal_time_rays_randomized": {
+  "family": "linear-search",
+  "variant": "rays-randomized",
+  "measure": "time",
+  "survey": "Exact, if the bound of Kao, Ma, Sipser and Yin for cyclic strategies (not read) is accepted; the step from cyclic to all strategies is in a preprint [Ma2026Cyclic].",
+  "stated": "Claims.linear_search.obligation_optimal_time_rays_randomized",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.linear_search.obligation_optimal_time_two_speeds": {
+  "family": "linear-search",
+  "variant": "two-speeds",
+  "measure": "time",
+  "survey": "Optimal (face-to-face); the wireless case is optimal within the stated speed range.",
+  "stated": "Claims.linear_search.obligation_optimal_time_two_speeds",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.moving_target_search.obligation_optimal_time_line_one_away_full": {
+  "family": "moving-target-search",
+  "variant": "line-one-away-full",
+  "measure": "time",
+  "survey": "Exactly $(3-u)/(1-u)$; 3 for a static target.",
+  "stated": "Claims.moving_target_search.obligation_optimal_time_line_one_away_full",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.moving_target_search.obligation_optimal_time_line_one_away_speed": {
+  "family": "moving-target-search",
+  "variant": "line-one-away-speed",
+  "measure": "time",
+  "survey": "As reported; the book of Alpern and Gal was not read.",
+  "stated": "Claims.moving_target_search.obligation_optimal_time_line_one_away_speed",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.moving_target_search.obligation_optimal_time_line_one_toward_distance": {
+  "family": "moving-target-search",
+  "variant": "line-one-toward-distance",
+  "measure": "time",
+  "survey": "Exactly 3.",
+  "halves": "both",
+  "why": "result and lower bound on the real measure",
+  "lower_row": "obligation_lb_Coleman2022Line_line_one_toward_distance_0",
+  "stated": "Claims.moving_target_search.obligation_optimal_time_line_one_toward_distance"
+ },
+ "Claims.moving_target_search.obligation_optimal_time_line_one_toward_full": {
+  "family": "moving-target-search",
+  "variant": "line-one-toward-full",
+  "measure": "time",
+  "survey": "Exact for every $u$.",
+  "stated": "Claims.moving_target_search.obligation_optimal_time_line_one_toward_full",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.moving_target_search.obligation_optimal_time_line_one_toward_none": {
+  "family": "moving-target-search",
+  "variant": "line-one-toward-none",
+  "measure": "time",
+  "survey": "Exact; it grows without bound as $u \\to 0$.",
+  "stated": "Claims.moving_target_search.obligation_optimal_time_line_one_toward_none",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.moving_target_search.obligation_optimal_time_line_one_toward_speed": {
+  "family": "moving-target-search",
+  "variant": "line-one-toward-speed",
+  "measure": "time",
+  "survey": "Exact for every $u$.",
+  "stated": "Claims.moving_target_search.obligation_optimal_time_line_one_toward_speed",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.moving_target_search.obligation_optimal_time_line_two_f2f_away_full": {
+  "family": "moving-target-search",
+  "variant": "line-two-f2f-away-full",
+  "measure": "time",
+  "survey": "Exact.",
+  "stated": "Claims.moving_target_search.obligation_optimal_time_line_two_f2f_away_full",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.moving_target_search.obligation_optimal_time_line_two_f2f_toward_distance": {
+  "family": "moving-target-search",
+  "variant": "line-two-f2f-toward-distance",
+  "measure": "time",
+  "survey": "Exactly 3.",
+  "halves": "both",
+  "why": "result and lower bound on the real measure",
+  "lower_row": "obligation_lb_Jawhar2026Linear_line_two_f2f_toward_distance_0",
+  "stated": "Claims.moving_target_search.obligation_optimal_time_line_two_f2f_toward_distance"
+ },
+ "Claims.moving_target_search.obligation_optimal_time_line_two_f2f_toward_full": {
+  "family": "moving-target-search",
+  "variant": "line-two-f2f-toward-full",
+  "measure": "time",
+  "survey": "Exact.",
+  "stated": "Claims.moving_target_search.obligation_optimal_time_line_two_f2f_toward_full",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.moving_target_search.obligation_optimal_time_line_two_f2f_toward_none": {
+  "family": "moving-target-search",
+  "variant": "line-two-f2f-toward-none",
+  "measure": "time",
+  "survey": "Exact; unbounded as $u \\to 0$.",
+  "stated": "Claims.moving_target_search.obligation_optimal_time_line_two_f2f_toward_none",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.moving_target_search.obligation_optimal_time_line_two_sr_toward_distance": {
+  "family": "moving-target-search",
+  "variant": "line-two-sr-toward-distance",
+  "measure": "time",
+  "survey": "Exactly 3.",
+  "halves": "both",
+  "why": "result and lower bound on the real measure",
+  "lower_row": "obligation_lb_Jawhar2025Linear_line_two_sr_toward_distance_0",
+  "stated": "Claims.moving_target_search.obligation_optimal_time_line_two_sr_toward_distance"
+ },
+ "Claims.moving_target_search.obligation_optimal_time_line_two_sr_toward_none": {
+  "family": "moving-target-search",
+  "variant": "line-two-sr-toward-none",
+  "measure": "time",
+  "survey": "Exact.",
+  "stated": "Claims.moving_target_search.obligation_optimal_time_line_two_sr_toward_none",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.mutual_visibility.obligation_optimal_colours_crash": {
+  "family": "mutual-visibility",
+  "variant": "crash",
+  "measure": "colours",
+  "survey": "$\\Theta(1)$.",
+  "stated": "Claims.mutual_visibility.obligation_optimal_colours_crash",
+  "halves": "upper",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.mutual_visibility.obligation_optimal_colours_crash_one_axis": {
+  "family": "mutual-visibility",
+  "variant": "crash-one-axis",
+  "measure": "colours",
+  "survey": "2 or 3 colours.",
+  "stated": "Claims.mutual_visibility.obligation_optimal_colours_crash_one_axis",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.mutual_visibility.obligation_optimal_colours_crash_ssync": {
+  "family": "mutual-visibility",
+  "variant": "crash-ssync",
+  "measure": "colours",
+  "survey": "$\\Theta(1)$: between 2 and 12 colours.",
+  "stated": "Claims.mutual_visibility.obligation_optimal_colours_crash_ssync",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.mutual_visibility.obligation_optimal_colours_fat": {
+  "family": "mutual-visibility",
+  "variant": "fat",
+  "measure": "colours",
+  "survey": "$\\Theta(1)$.",
+  "stated": "Claims.mutual_visibility.obligation_optimal_colours_fat",
+  "halves": "upper",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.mutual_visibility.obligation_optimal_colours_fat_fsync": {
+  "family": "mutual-visibility",
+  "variant": "fat-fsync",
+  "measure": "colours",
+  "survey": "Exactly 2 colours.",
+  "halves": "upper",
+  "why": "the one-colour lower bound is inherited from point robots ([Alsaedi2022Fat] pp. 3, 16) and not reproved for discs; the point-robot argument ([DiLuna2017Mutual] Section 7, p. 55) needs irrevocable termination, which the goal `GoalFat` (sight once) does not have; restated after engine tasks #718 and #1405",
+  "lower_row": "obligation_lb_Alsaedi2022Fat_fat_fsync_0",
+  "stated": "Claims.mutual_visibility.obligation_optimal_colours_fat_fsync_upper",
+  "missing": "lower"
+ },
+ "Claims.mutual_visibility.obligation_optimal_colours_fsta_ssync": {
+  "family": "mutual-visibility",
+  "variant": "fsta-ssync",
+  "measure": "colours",
+  "survey": "Exactly 2 states.",
+  "halves": "upper",
+  "why": "the one-state lower bound ([DiLuna2017Mutual] Section 7, p. 55, for oblivious robots) needs irrevocable termination, and the round model reads weak termination (`StoppedFrom`), under which [DiLuna2017Mutual] fn. 1, p. 55, calls the question open (hub task 291 C2, finding PE-weak-termination); restated after engine task #1405",
+  "lower_row": "obligation_lb_DiLuna2017Mutual_fsta_ssync_0",
+  "stated": "Claims.mutual_visibility.obligation_optimal_colours_fsta_ssync_upper",
+  "missing": "lower"
+ },
+ "Claims.mutual_visibility.obligation_optimal_colours_lights": {
+  "family": "mutual-visibility",
+  "variant": "lights",
+  "measure": "colours",
+  "survey": "Exactly 2 colours.",
+  "halves": "upper",
+  "why": "the one-colour lower bound ([DiLuna2017Mutual] Section 7, p. 55; [Sharma2015Optimal] Theorem 1, p. 197) needs irrevocable termination, and the round model reads weak termination (`StoppedFrom`), under which [DiLuna2017Mutual] fn. 1, p. 55, calls the question open (hub task 292 row 4, finding PE-weak-termination); restated after engine task #1405",
+  "lower_row": "obligation_lb_DiLuna2017Mutual_lights_0",
+  "stated": "Claims.mutual_visibility.obligation_optimal_colours_lights_upper",
+  "missing": "lower"
+ },
+ "Claims.mutual_visibility.obligation_optimal_colours_lights_async_one_axis": {
+  "family": "mutual-visibility",
+  "variant": "lights-async-one-axis",
+  "measure": "colours",
+  "survey": "Exactly 2 colours [Sharma2015Optimal].",
+  "halves": "upper",
+  "why": "the one-colour lower bound ([DiLuna2017Mutual] Section 7, p. 55; [Sharma2015Optimal] Theorem 1, p. 197) needs irrevocable termination, and the goal reads weak termination (`StoppedFrom`), under which [DiLuna2017Mutual] fn. 1, p. 55, calls the question open (hub task 292 row 10, finding PE-weak-termination); restated after engine task #1405",
+  "lower_row": "obligation_lb_DiLuna2017Mutual_lights_async_one_axis_0",
+  "stated": "Claims.mutual_visibility.obligation_optimal_colours_lights_async_one_axis_upper",
+  "missing": "lower"
+ },
+ "Claims.mutual_visibility.obligation_optimal_colours_lights_async_time": {
+  "family": "mutual-visibility",
+  "variant": "lights-async-time",
+  "measure": "colours",
+  "survey": "$\\Theta(1)$; exactly 2 colours for finite time [Sharma2015Optimal], 47 for $O(1)$ epochs.",
+  "halves": "upper",
+  "why": "the one-colour lower bound ([Sharma2015Optimal] Theorem 1, p. 2; [DiLuna2017Mutual] Section 7, p. 55) needs irrevocable termination, and the model reads weak termination (`StoppedFrom`), under which [DiLuna2017Mutual] fn. 1, p. 55, calls the question open (hub task 293 F1, finding PE-weak-termination); restated after engine task #1405",
+  "stated": "Claims.mutual_visibility.obligation_optimal_colours_lights_async_time_upper",
+  "missing": "lower"
+ },
+ "Claims.mutual_visibility.obligation_optimal_colours_lights_fsync_chirality": {
+  "family": "mutual-visibility",
+  "variant": "lights-fsync-chirality",
+  "measure": "colours",
+  "survey": "$\\Theta(1)$.",
+  "stated": "Claims.mutual_visibility.obligation_optimal_colours_lights_fsync_chirality",
+  "halves": "upper",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.mutual_visibility.obligation_optimal_colours_lights_ssync_nonrigid": {
+  "family": "mutual-visibility",
+  "variant": "lights-ssync-nonrigid",
+  "measure": "colours",
+  "survey": "Exactly 2 colours [Sharma2015Optimal].",
+  "halves": "upper",
+  "why": "the one-colour lower bound ([DiLuna2017Mutual] Section 7, p. 55; [Sharma2015Optimal] Theorem 1, p. 197) needs irrevocable termination, and the round model reads weak termination (`StoppedFrom`), under which [DiLuna2017Mutual] fn. 1, p. 55, calls the question open (hub task 294 C-a, finding PE-weak-termination); restated after engine task #1405",
+  "lower_row": "obligation_lb_DiLuna2017Mutual_lights_ssync_nonrigid_0",
+  "stated": "Claims.mutual_visibility.obligation_optimal_colours_lights_ssync_nonrigid_upper",
+  "missing": "lower"
+ },
+ "Claims.mutual_visibility.obligation_optimal_colours_mobility_async": {
+  "family": "mutual-visibility",
+  "variant": "mobility-async",
+  "measure": "colours",
+  "survey": "$\\Theta(1)$: between 2 and 35 colours.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.mutual_visibility.obligation_optimal_time_lights": {
+  "family": "mutual-visibility",
+  "variant": "lights",
+  "measure": "time",
+  "survey": "$O(1)$ rounds with 12 colours [Sharma2016Complete].",
+  "halves": "upper",
+  "why": "the survey records no lower bound on the measure `time` that the model can state",
+  "stated": "Claims.mutual_visibility.obligation_optimal_time_lights_upper",
+  "missing": "lower"
+ },
+ "Claims.mutual_visibility.obligation_optimal_time_lights_async_time": {
+  "family": "mutual-visibility",
+  "variant": "lights-async-time",
+  "measure": "time",
+  "survey": "$\\Theta(1)$ epochs.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Sharma2021Constant_lights_async_time_1",
+  "stated": "Claims.mutual_visibility.obligation_optimal_time_lights_async_time"
+ },
+ "Claims.near_gathering.obligation_optimal_colours_async_one_axis": {
+  "family": "near-gathering",
+  "variant": "async-one-axis",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.near_gathering.obligation_optimal_colours_async_one_axis"
+ },
+ "Claims.near_gathering.obligation_optimal_colours_ssync_disoriented": {
+  "family": "near-gathering",
+  "variant": "ssync-disoriented",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.near_gathering.obligation_optimal_colours_ssync_disoriented"
+ },
+ "Claims.near_gathering.obligation_optimal_time_ssync_disoriented": {
+  "family": "near-gathering",
+  "variant": "ssync-disoriented",
+  "measure": "time",
+  "survey": "Within contracting protocols.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.oblivious_exploration.obligation_optimal_agents_grid": {
+  "family": "oblivious-exploration",
+  "variant": "grid",
+  "measure": "agents",
+  "survey": "Three.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.oblivious_exploration.obligation_optimal_agents_grid"
+ },
+ "Claims.oblivious_exploration.obligation_optimal_agents_ring": {
+  "family": "oblivious-exploration",
+  "variant": "ring",
+  "measure": "agents",
+  "survey": "Tight only in the worst case over $n$: $\\Theta(\\log n)$ [Flocchini2013Ring]. For a given $n$: exactly 5 when $n$ is even and not a multiple of 5; 4 or 5 when $n$ is odd and not a multiple of 5 (gap of one robot); for multiples of 5 (five robots impossible) the best algorithm uses the least $k \\ge 17$ co-prime with $n$, against at least 4 robots (at least 6 when $10 \\mid n$).",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.oblivious_exploration.obligation_optimal_agents_ring_exclusive_perpetual": {
+  "family": "oblivious-exploration",
+  "variant": "ring-exclusive-perpetual",
+  "measure": "agents",
+  "survey": "Three, for $n \\ge 10$ with $3 \\nmid n$ (two robots never suffice). Three robots are impossible for $n < 10$ (claimed; proofs for $n = 7, 8$ omitted in the report read) and for $3 \\mid n$ when $n > 6$ (Lemma 1 of [Ilcinkas2019Exploration]).",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.oblivious_exploration.obligation_optimal_agents_ring_randomized_ssync": {
+  "family": "oblivious-exploration",
+  "variant": "ring-randomized-ssync",
+  "measure": "agents",
+  "survey": "Four, for every $n > 4$ ([Devismes2013Probabilistic] for $n > 8$, [Devismes2010Small] for $4 < n \\le 8$).",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.oblivious_exploration.obligation_optimal_agents_ring_randomized_ssync"
+ },
+ "Claims.oblivious_exploration.obligation_optimal_agents_ring_ssync": {
+  "family": "oblivious-exploration",
+  "variant": "ring-ssync",
+  "measure": "agents",
+  "survey": "Worst case over $n$: $\\Theta(\\log n)$, as in the ASYNC setting. For a given $n$: exactly four for odd $n > 7$; exactly five for even $n$ not a multiple of 5 (the ASYNC algorithm of [Lamani2010Ring]); for $10 \\mid n$ at least six, against the least $k \\ge 17$ co-prime with $n$ [Flocchini2013Ring].",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.oblivious_exploration.obligation_optimal_time_ring": {
+  "family": "oblivious-exploration",
+  "variant": "ring",
+  "measure": "time",
+  "survey": "$\\Theta(n)$ moves with five robots; moves of the $k \\ge 17$ algorithm are not analysed.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.online_exploration.obligation_optimal_time_cycles": {
+  "family": "online-exploration",
+  "variant": "cycles",
+  "measure": "time",
+  "survey": "Exactly $(1+\\sqrt3)/2$ for deterministic algorithms.",
+  "halves": "both",
+  "why": "result and lower bound on the real measure",
+  "lower_row": "obligation_lb_Miyazaki2009Restricted_cycles_0",
+  "stated": "Claims.online_exploration.obligation_optimal_time_cycles"
+ },
+ "Claims.online_exploration.obligation_optimal_time_cycles_randomized": {
+  "family": "online-exploration",
+  "variant": "cycles-randomized",
+  "measure": "time",
+  "survey": "Constants: between $1.1155$ and $1.3144$ (between $1.2071$ and $1.3144$ for forward-greedy algorithms).",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.online_exploration.obligation_optimal_time_estimates_complete": {
+  "family": "online-exploration",
+  "variant": "estimates-complete",
+  "measure": "time",
+  "survey": "Exactly $\\tfrac{1+\\vartheta}{2}$ for $\\vartheta < 2$.",
+  "stated": "Claims.online_exploration.obligation_optimal_time_estimates_complete",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.online_exploration.obligation_optimal_time_general": {
+  "family": "online-exploration",
+  "variant": "general",
+  "measure": "time",
+  "survey": "Both constant: at least 4 [Baligacs2026Lower] against $O(1)$ [Baligacs2026Constant], both preprints. With the smallest parameters it allows, the proof of [Baligacs2026Constant] gives at most $72\\,576$ (our arithmetic). The peer-reviewed bounds are $10/3$ [Birx2021Improved] against $O(\\log n)$ [Baligacs2026Exploration]. The exact constant is open.",
+  "halves": "upper",
+  "why": "the lower bound `obligation_lb_Baligacs2026Lower_general_0` on the measure is withdrawn by review",
+  "lower_row": "obligation_lb_Baligacs2026Lower_general_0",
+  "stated": "Claims.online_exploration.obligation_optimal_time_general_upper",
+  "missing": "lower"
+ },
+ "Claims.online_exploration.obligation_optimal_time_minor_free": {
+  "family": "online-exploration",
+  "variant": "minor-free",
+  "measure": "time",
+  "survey": "Both constant: at least 4 for every non-planar $H$, at most a constant that depends on $H$.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.online_exploration.obligation_optimal_time_planar": {
+  "family": "online-exploration",
+  "variant": "planar",
+  "measure": "time",
+  "survey": "Constants: between 4 and 16.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.partitioning_plane.obligation_optimal_colours_k_epf": {
+  "family": "partitioning-plane",
+  "variant": "k-epf",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.partitioning_plane.obligation_optimal_colours_k_epf"
+ },
+ "Claims.patrolling.obligation_optimal_time_graph_faulty": {
+  "family": "patrolling",
+  "variant": "graph-faulty",
+  "measure": "time",
+  "survey": "Exact on Eulerian graphs; within a factor $\\mathrm{CPT}(G)/|E| \\le 2$ in general.",
+  "stated": "Claims.patrolling.obligation_optimal_time_graph_faulty",
+  "halves": "both",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.patrolling.obligation_optimal_time_segment": {
+  "family": "patrolling",
+  "variant": "segment",
+  "measure": "time",
+  "survey": "The largest ratio between optimal schedules and partition tends to 2 and is never reached [Haeupler2019Optimal].",
+  "stated": "Claims.patrolling.obligation_optimal_time_segment",
+  "halves": "lower",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.pattern_formation.obligation_optimal_colours_async_disoriented": {
+  "family": "pattern-formation",
+  "variant": "async-disoriented",
+  "measure": "colours",
+  "survey": "Oblivious robots: no colours.",
+  "stated": "Claims.pattern_formation.obligation_optimal_colours_async_disoriented",
+  "halves": "upper",
+  "missing": "lower",
+  "why": "upper half on the source class (`ClaimTOn IsLeaderConfig`, at most 0 colours); the lower half is vacuous at 0 colours (hub task 305)",
+  "reviewed": true
+ },
+ "Claims.pattern_formation.obligation_optimal_colours_chirality": {
+  "family": "pattern-formation",
+  "variant": "chirality",
+  "measure": "colours",
+  "survey": "No colours.",
+  "stated": "Claims.pattern_formation.obligation_optimal_colours_chirality",
+  "halves": "upper",
+  "missing": "lower",
+  "why": "upper half on the source class (`ClaimTOn ChiralityFormable`, at most 0 colours); the lower half is vacuous at 0 colours (hub task 305)",
+  "reviewed": true
+ },
+ "Claims.pattern_formation.obligation_optimal_colours_compass": {
+  "family": "pattern-formation",
+  "variant": "compass",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.pattern_formation.obligation_optimal_colours_compass"
+ },
+ "Claims.pattern_formation.obligation_optimal_colours_limited": {
+  "family": "pattern-formation",
+  "variant": "limited",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.pattern_formation.obligation_optimal_colours_limited"
+ },
+ "Claims.pattern_formation.obligation_optimal_colours_one_axis": {
+  "family": "pattern-formation",
+  "variant": "one-axis",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.pattern_formation.obligation_optimal_colours_one_axis"
+ },
+ "Claims.pattern_formation.obligation_optimal_colours_randomized": {
+  "family": "pattern-formation",
+  "variant": "randomized",
+  "measure": "colours",
+  "survey": "No colours.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.pattern_formation.obligation_optimal_colours_randomized_chirality": {
+  "family": "pattern-formation",
+  "variant": "randomized-chirality",
+  "measure": "colours",
+  "survey": "No colours.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.pattern_sequences.obligation_optimal_colours_ssync_chirality": {
+  "family": "pattern-sequences",
+  "variant": "ssync-chirality",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.pattern_sequences.obligation_optimal_colours_ssync_chirality"
+ },
+ "Claims.rendezvous.obligation_optimal_memory_anonymous": {
+  "family": "rendezvous",
+  "variant": "anonymous",
+  "measure": "memory",
+  "survey": "$\\Theta(\\log n)$ bits.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `memory`",
+  "lower_row": "obligation_lb_Czyzowicz2012Forget_anonymous_0",
+  "stated": "Claims.rendezvous.obligation_optimal_memory_anonymous"
+ },
+ "Claims.rendezvous.obligation_optimal_memory_anonymous_trees_simultaneous": {
+  "family": "rendezvous",
+  "variant": "anonymous-trees-simultaneous",
+  "measure": "memory",
+  "survey": "Matching bounds.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.rendezvous.obligation_optimal_time_labelled_rings_simultaneous": {
+  "family": "rendezvous",
+  "variant": "labelled-rings-simultaneous",
+  "measure": "time",
+  "survey": "$\\Theta(d\\log \\lambda)$.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Dessmark2006Deterministic_labelled_rings_simultaneous_0",
+  "stated": "Claims.rendezvous.obligation_optimal_time_labelled_rings_simultaneous"
+ },
+ "Claims.rendezvous.obligation_optimal_time_labelled_trees": {
+  "family": "rendezvous",
+  "variant": "labelled-trees",
+  "measure": "time",
+  "survey": "$\\Theta(n+\\log \\lambda)$.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Dessmark2006Deterministic_labelled_trees_0",
+  "stated": "Claims.rendezvous.obligation_optimal_time_labelled_trees"
+ },
+ "Claims.rendezvous.obligation_optimal_time_node_labels_paths": {
+  "family": "rendezvous",
+  "variant": "node-labels-paths",
+  "measure": "time",
+  "survey": "$\\Theta(d\\log^*\\sigma_{\\max})$ in the worst case: the lower bound uses paths whose node labels all have the same $\\log^*$, so there $\\sigma_{\\min}$ and $\\sigma_{\\max}$ give the same bound.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.ring_deployment.obligation_optimal_colours_oriented": {
+  "family": "ring-deployment",
+  "variant": "oriented",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.ring_deployment.obligation_optimal_colours_oriented"
+ },
+ "Claims.scattering.obligation_optimal_colours_async_rigid_blind": {
+  "family": "scattering",
+  "variant": "async-rigid-blind",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.scattering.obligation_optimal_colours_async_rigid_blind"
+ },
+ "Claims.scattering.obligation_optimal_colours_async_weak": {
+  "family": "scattering",
+  "variant": "async-weak",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.scattering.obligation_optimal_colours_async_weak"
+ },
+ "Claims.scattering.obligation_optimal_colours_limited": {
+  "family": "scattering",
+  "variant": "limited",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.scattering.obligation_optimal_colours_limited"
+ },
+ "Claims.scattering.obligation_optimal_colours_ssync_randomized": {
+  "family": "scattering",
+  "variant": "ssync-randomized",
+  "measure": "colours",
+  "survey": "No colours.",
+  "stated": "Claims.scattering.obligation_optimal_colours_ssync_randomized",
+  "halves": "upper",
+  "missing": "lower",
+  "why": "upper half on the coin runs (`CoinRuns.SolvesAS`, a coin program has 0 colours); the lower half is vacuous at 0 colours (hub task 392)",
+  "reviewed": true
+ },
+ "Claims.scattering.obligation_optimal_colours_weak_multiplicity": {
+  "family": "scattering",
+  "variant": "weak-multiplicity",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.scattering.obligation_optimal_colours_weak_multiplicity"
+ },
+ "Claims.scattering.obligation_optimal_time_limited": {
+  "family": "scattering",
+  "variant": "limited",
+  "measure": "time",
+  "survey": "Optimal within conservative algorithms.",
+  "halves": "lower",
+  "why": "the survey records no value for the measure `time` in the result the tightness is about that the model can state",
+  "lower_row": "obligation_lb_Izumi2018Connectivity_limited_0",
+  "stated": "Claims.scattering.obligation_optimal_time_limited_lower",
+  "missing": "upper"
+ },
+ "Claims.scattering.obligation_optimal_time_ssync_randomized": {
+  "family": "scattering",
+  "variant": "ssync-randomized",
+  "measure": "time",
+  "survey": "$O(1)$ expected rounds.",
+  "halves": "upper",
+  "why": "the survey records no lower bound on the measure `time` that the model can state",
+  "stated": "Claims.scattering.obligation_optimal_time_ssync_randomized_upper",
+  "missing": "lower"
+ },
+ "Claims.scattering.obligation_optimal_time_weak_multiplicity": {
+  "family": "scattering",
+  "variant": "weak-multiplicity",
+  "measure": "time",
+  "survey": "$\\Theta(\\log\\log n)$ among bit-optimal algorithms; in general only \"not $O(1)$\" is known.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Bramas2017RandomBit_weak_multiplicity_1",
+  "stated": "Claims.scattering.obligation_optimal_time_weak_multiplicity"
+ },
+ "Claims.separation.obligation_optimal_colours_async": {
+  "family": "separation",
+  "variant": "async",
+  "measure": "colours",
+  "survey": "The colours are given, not chosen.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.separation.obligation_optimal_colours_v_opaque": {
+  "family": "separation",
+  "variant": "opaque",
+  "measure": "colours",
+  "survey": "—",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.shape_formation_amoebots.obligation_optimal_moves_deterministic": {
+  "family": "shape-formation-amoebots",
+  "variant": "deterministic",
+  "measure": "moves",
+  "survey": "$\\Theta(n^2)$ moves.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.shape_formation_amoebots.obligation_optimal_moves_silbot_line": {
+  "family": "shape-formation-amoebots",
+  "variant": "silbot-line",
+  "measure": "moves",
+  "survey": "$\\Theta(n^2)$ moves.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.shape_formation_amoebots.obligation_optimal_time_universal": {
+  "family": "shape-formation-amoebots",
+  "variant": "universal",
+  "measure": "time",
+  "survey": "$\\Theta(\\sqrt n)$.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.symmetric_rendezvous_search.obligation_optimal_time_line_oblivious": {
+  "family": "symmetric-rendezvous-search",
+  "variant": "line-oblivious",
+  "measure": "time",
+  "survey": "$\\Theta(L^2)$; the constant is known exactly only for $L = 2$.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.treasure_hunt.obligation_optimal_memory_infinite_degrees": {
+  "family": "treasure-hunt",
+  "variant": "infinite-degrees",
+  "measure": "memory",
+  "survey": "No help is used.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.treasure_hunt.obligation_optimal_memory_labelled": {
+  "family": "treasure-hunt",
+  "variant": "labelled",
+  "measure": "memory",
+  "survey": "No help is used.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.treasure_hunt.obligation_optimal_time_advice": {
+  "family": "treasure-hunt",
+  "variant": "advice",
+  "measure": "time",
+  "survey": "Cost $C$ is the measure to minimise.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.treasure_hunt.obligation_optimal_time_infinite_degrees": {
+  "family": "treasure-hunt",
+  "variant": "infinite-degrees",
+  "measure": "time",
+  "survey": "Optimal order of magnitude among universal algorithms.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.treasure_hunt.obligation_optimal_time_line_pebbles": {
+  "family": "treasure-hunt",
+  "variant": "line-pebbles",
+  "measure": "time",
+  "survey": "$\\Theta(d\\log d)$ steps when $O(\\log\\log d)$ pebbles are available; the lower bound is stated for an unlimited supply of pebbles, and its proof is omitted in the conference version [Dobrev2026Pebbles].",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.uniform_circle_formation.obligation_optimal_colours_async": {
+  "family": "uniform-circle-formation",
+  "variant": "async",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.uniform_circle_formation.obligation_optimal_colours_async"
+ },
+ "Claims.uniform_circle_formation.obligation_optimal_colours_fat_async_limited": {
+  "family": "uniform-circle-formation",
+  "variant": "fat-async-limited",
+  "measure": "colours",
+  "survey": "No colours.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.uniform_circle_formation.obligation_optimal_colours_fat_ssync": {
+  "family": "uniform-circle-formation",
+  "variant": "fat-ssync",
+  "measure": "colours",
+  "survey": "No colours.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.uniform_circle_formation.obligation_optimal_colours_opaque_lights": {
+  "family": "uniform-circle-formation",
+  "variant": "opaque-lights",
+  "measure": "colours",
+  "survey": "$\\Theta(1)$ colours; the exact minimum is open.",
+  "stated": "Claims.uniform_circle_formation.obligation_optimal_colours_opaque_lights",
+  "halves": "upper",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.uniform_circle_formation.obligation_optimal_colours_opaque_lights_fsync": {
+  "family": "uniform-circle-formation",
+  "variant": "opaque-lights-fsync",
+  "measure": "colours",
+  "survey": "$\\Theta(1)$.",
+  "stated": "Claims.uniform_circle_formation.obligation_optimal_colours_opaque_lights_fsync",
+  "halves": "upper",
+  "why": "reviewed emitter (name kept)",
+  "reviewed": true
+ },
+ "Claims.uniform_circle_formation.obligation_optimal_colours_ssync": {
+  "family": "uniform-circle-formation",
+  "variant": "ssync",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.uniform_circle_formation.obligation_optimal_colours_ssync"
+ },
+ "Claims.uniform_circle_formation.obligation_optimal_time_opaque_lights": {
+  "family": "uniform-circle-formation",
+  "variant": "opaque-lights",
+  "measure": "time",
+  "survey": "$\\Theta(1)$ epochs.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Feletti2024Optimal_opaque_lights_0",
+  "stated": "Claims.uniform_circle_formation.obligation_optimal_time_opaque_lights"
+ },
+ "Claims.uniform_circle_formation.obligation_optimal_time_opaque_lights_fsync": {
+  "family": "uniform-circle-formation",
+  "variant": "opaque-lights-fsync",
+  "measure": "time",
+  "survey": "Constant.",
+  "stated": "Claims.uniform_circle_formation.obligation_optimal_time_opaque_lights_fsync",
+  "halves": "both",
+  "why": "both halves stated: the `ClaimT` (upper) and at least one epoch for every solver (lower)",
+  "reviewed": true
+ },
+ "Claims.uniform_deployment_graphs.obligation_optimal_moves_dynamic_ring_almost": {
+  "family": "uniform-deployment-graphs",
+  "variant": "dynamic-ring-almost",
+  "measure": "moves",
+  "survey": "$\\Theta(kn)$ moves when $n$ is known and $k \\le pn$.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `moves`",
+  "lower_row": "obligation_lb_Shibata2022Almost_dynamic_ring_almost_0",
+  "stated": "Claims.uniform_deployment_graphs.obligation_optimal_moves_dynamic_ring_almost"
+ },
+ "Claims.uniform_deployment_graphs.obligation_optimal_moves_static_ring": {
+  "family": "uniform-deployment-graphs",
+  "variant": "static-ring",
+  "measure": "moves",
+  "survey": "$\\Theta(kn)$, as reported.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `moves`",
+  "lower_row": "obligation_lb_Shibata2018Uniform_static_ring_0",
+  "stated": "Claims.uniform_deployment_graphs.obligation_optimal_moves_static_ring"
+ },
+ "Claims.uniform_deployment_graphs.obligation_optimal_time_static_ring": {
+  "family": "uniform-deployment-graphs",
+  "variant": "static-ring",
+  "measure": "time",
+  "survey": "$\\Theta(n)$, as reported.",
+  "halves": "both",
+  "why": "result and lower bound on the measure `time`",
+  "lower_row": "obligation_lb_Shibata2018Uniform_static_ring_1",
+  "stated": "Claims.uniform_deployment_graphs.obligation_optimal_time_static_ring"
+ },
+ "Claims.uniform_deployment_myopic.obligation_optimal_visibility_ssync_quiescent": {
+  "family": "uniform-deployment-myopic",
+  "variant": "ssync-quiescent",
+  "measure": "visibility",
+  "survey": "$\\varphi = \\lfloor n/k\\rfloor$ is necessary (Theorem 2, even under FSYNC) and sufficient (Theorem 4); the paper calls the algorithm visibility-optimal.",
+  "stated": null,
+  "halves": "none",
+  "why": "no proposition (the record's text above the comment says why)"
+ },
+ "Claims.universal_pattern_formation.obligation_optimal_colours_sequential": {
+  "family": "universal-pattern-formation",
+  "variant": "sequential",
+  "measure": "colours",
+  "survey": "No colours.",
+  "halves": "both",
+  "why": "the complexity is the shape of both halves",
+  "stated": "Claims.universal_pattern_formation.obligation_optimal_colours_sequential"
+ }
+}

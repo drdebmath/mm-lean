@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W2 design: coverage by the decision time, for every schedule and every arbitration · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-working-notes">Working notes</a><span aria-hidden="true">›</span><span>W2 design: coverage by the decision time, for every schedule and every arbitration</span></nav>
+<header class="rep-head">
+<h1>W2 design: coverage by the decision time, for every schedule and every arbitration</h1>
+<div class="row">
+<span class="badge ">Working note</span>
+<span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/dynamic-ring-coverage-design.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">5 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#1-setting-and-notation">1. Setting and notation</a><a href="#2-three-counting-lemmas-no-engine">2. Three counting lemmas (no engine)</a><a href="#3-the-four-cases">3. The four cases</a><a href="#4-assembly">4. Assembly</a><a href="#5-points-to-check-while-porting">5. Points to check while porting</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Coordinator's design, 10 November 2026. This is a paper proof of <code>Assemble.DynamicRing.KnownNDecisionCoverage</code> for <code>knownNAlgorithm</code>, organised as lemmas to port. It is not machine-checked. The finite checks of 6 November (<code>scratch/dynamic-w2/*.py</code>, rings 3–6, slack 0–2) found no violation of the statement.</p><section id="1-setting-and-notation"><header><h2>1. Setting and notation</h2></header><div class="prose"><p>Ring of <code>R = w.n + 3</code> nodes, bound <code>N = R + slack ≥ R</code>. Two agents <code>a</code>, <code>b</code>. <code>T1 = 2N − 4</code>, <code>T2 = 3N − 6</code>. In each round at most one edge is missing. Engine facts used (all are in <code>DynamicRing.lean</code> or already proved in the W2 files):</p><ul><li>E1. An agent whose request is granted moves in the same round if its edge is present; otherwise it stays, holds the port, and has <code>lastBlocked</code>.</li><li>E2. A request for a port is refused only if another agent at the same node holds that port or wins the arbitration for it. Agents at different nodes, or asking for different physical ports, are both granted.</li><li>E3. Phases <code>bounce</code> and <code>forward</code> are absorbing; an <code>init</code> agent asks for its own port 0.</li><li>E4. Two agents asking for two <b>distinct</b> edges in one round: at least one moves (<code>snapshot_one_of_two_edges</code>).</li><li>E5. An agent that did not move in a round in which it was at a node holds its port in the next configuration, unless its request was refused.</li></ul><p>"Physical direction" is the reference direction: <code>+</code> is <code>p ↦ p + 1</code>. <code>m_a(t)</code>, <code>m_b(t)</code> are the numbers of moves made up to configuration <code>t</code>.</p><p><b>Face-to-face.</b> The two agents are at the two ends of one edge and each asks for that edge. This is the only situation, with agents at distinct nodes moving in opposite physical directions, in which a single missing edge stops both. If the edge is present both cross it in the same round (a swap): the sum of moves increases by 2.</p></div></section><section id="2-three-counting-lemmas-no-engine"><header><h2>2. Three counting lemmas (no engine)</h2></header><div class="prose"><p>Let <code>a</code> start at <code>0</code> and <code>b</code> at <code>d</code>, <code>0 ≤ d ≤ R − 1</code>.</p><ul><li><b>G1 (same direction).</b> Both move in direction <code>+</code>. The ring is covered as soon as <code>m_a ≥ R − 1</code>, or <code>m_b ≥ R − 1</code>, or (<code>m_a ≥ d − 1</code> and <code>m_b ≥ R − d − 1</code>). If moreover <code>a</code> has never stood on <code>b</code>'s node and conversely (<code>m_a ≤ d − 1 + m_b</code>, <code>m_b ≤ R − d − 1 + m_a</code>) and <code>m_a + m_b ≥ 2R − 4</code>, the ring is covered. (If not covered, either <code>m_a ≤ d − 2</code> and <code>m_b ≤ R − 2</code>, sum <code>≤ R + d − 4</code>, or <code>m_b ≤ R − d − 2</code> and <code>m_a ≤ R − 2</code>, sum <code>≤ 2R − d − 4</code>; both are <code>&lt; 2R − 4</code> for <code>1 ≤ d ≤ R − 1</code>.) Largely in Lean already: <code>distinct_long_forward_arcs_cover</code>, <code>coverage_of_separated_forward_progress</code>.</li><li><b>G2 (towards each other).</b> <code>a</code> moves <code>+</code>, <code>b</code> moves <code>−</code>. The nodes strictly between (<code>1 … d − 1</code>) are covered iff <code>m_a + m_b ≥ d − 1</code>. The ring is covered iff that holds and (<code>d = R − 1</code>, or <code>m_a + m_b ≥ R + d − 1</code>, or <code>m_a ≥ R − 1</code>, or <code>m_b ≥ R − 1</code>). The agents are face-to-face exactly when <code>m_a + m_b = d − 1</code> (first approach, needs <code>d ≥ 1</code>) or <code>m_a + m_b = R + d − 1</code> (already covered). In Lean: <code>opposing_arc_covers</code>, <code>coverage_of_opposing_progress</code> cover part of this.</li><li><b>G3 (apart).</b> <code>a</code> at <code>y</code> moves <code>−</code>, <code>b</code> at <code>y</code> or <code>y + 1</code> moves <code>+</code>, and the nodes already visited are an arc <code>[y − e, y]</code> (or <code>[y − e, y + 1]</code>) with <code>e ≥ 0</code>. After <code>m'_a</code>, <code>m'_b</code> further moves the ring is covered if <code>m'_b + max(m'_a − e, 0) ≥ R − 1 − e</code> (minus one more when <code>b</code> starts at <code>y + 1</code>). In particular it is covered if <code>m'_a + m'_b ≥ R − 1</code>. Face-to-face on the far side occurs only when the ring is covered.</li></ul></div></section><section id="3-the-four-cases"><header><h2>3. The four cases</h2></header><div class="prose"><p>Orientation is "same" if <code>w.reversed 0 = w.reversed 1</code>, "opposite" otherwise. By the symmetry of the statement in the reference direction one may assume <code>a</code>'s port 0 is <code>+</code>.</p><h3>Case A: co-located, opposite — DONE</h3><h3>Case B: separated, opposite orientations</h3><p>No phase change occurs before <code>T1</code>: the agents ask for different physical ports when at one node, so no refusal; the catch test <code>ownPort = none ∧ onPort0 &gt; 0</code> needs the other agent on the observer's own port 0, impossible with opposite orientations; the caught test <code>ownPort = some false ∧ atNode &gt; 0</code> needs the other agent in the node without a port while the observer is blocked on its port, and an agent can enter the observer's node only across the observer's edge (then the observer was not blocked and has left) or from the other side (then it moves in the observer's direction: same orientation). <b>Lemma B0</b>: both agents are <code>init</code> at every <code>t ≤ T1</code>. (Existing: <code>knownN_step_init_no_event</code>, <code>knownN_separated_observation</code>.)</p><p>Let <code>S(t) = m_a(t) + m_b(t)</code>. If <code>b</code> is "behind" <code>a</code> (they move apart), G3 applies with <code>e = 0</code>-type counting and no stall: use the orientation in which they approach, i.e. choose <code>d</code> as the distance from <code>a</code> to <code>b</code> in <code>a</code>'s direction; then G2 applies.</p><ul><li><b>B1.</b> In every round <code>t &lt; T1</code> that is not face-to-face, <code>S</code> increases by at least 1 (E4).</li><li><b>B2.</b> Face-to-face rounds form one interval <code>[t0, t1)</code> with <code>S = d − 1</code> throughout; the round <code>t1</code>, if the interval ends, is a swap and adds 2.</li><li><b>B3 (stall ends before <code>T1</code>, or never starts).</b> After the swap there is no stall until the ring is covered. An agent's blocked streak can reach <code>N − 1</code> only if the other agent moved in each of those rounds, which gives <code>N − 1 ≥ R − 1</code> moves of one agent in one direction: covered. So no uncovered bounce at <code>T1</code>, both continue in their direction (<code>init</code> → <code>forward</code>), and <code>S(T2) ≥ (d − 1) + 2 + (T2 − t1 − 1) ≥ N + d − 1 ≥ R + d − 1</code> using <code>t1 ≤ T1 − 1</code>. With no stall at all, <code>S(T2) ≥ T2</code>, and <code>T2 ≥ R + d − 1</code> unless the ring is tiny; treat <code>d = R − 1</code> by G2's first alternative and check <code>R = 3</code> separately.</li><li><b>B4 (stall holds at <code>T1</code>).</b> Let <code>s = T1 − t0</code>. If <code>s ≤ N − 2</code> then <code>t0 ≥ N − 2</code>, and by B1 <code>d − 1 = S(t0) ≥ t0 ≥ N − 2</code>, so <code>d = R − 1</code> and the ring is covered at <code>t0</code> by G2. If <code>s ≥ N − 1</code>, both agents have a blocked streak <code>≥ N − 1</code> and are <code>init</code> at <code>T1</code>, so both bounce in round <code>T1</code> (rule: <code>elapsed ≥ 2N − 4 ∧ blocked ≥ N − 1</code>), and by E1 each may move in that same round. They now move apart from adjacent nodes having covered the arc between their starts: G3 with total need <code>R − 2</code> moves, one per round at least (E4), and <code>T2 − T1 = N − 2 ≥ R − 2</code>.</li></ul><h3>Case C: co-located, same orientation</h3><p>Round 0: both ask for the same physical port; exactly one, <code>w</code>, is granted (<code>two_contenders_one_winner</code>), the other, <code>ℓ</code>, has <code>lastFailed</code> and bounces in round 1. <code>w</code> either moved (stays <code>init</code>) or is blocked on the port and in round 1 sees <code>atNode &gt; 0</code> with <code>ownPort = some false</code>, so becomes <code>forward</code>. In both sub-cases, from round 1 on <code>w</code> asks for <code>+</code> and <code>ℓ</code> for <code>−</code> until a phase change of <code>w</code>; <code>ℓ</code> is <code>bounce</code> forever. G3 with <code>e = 0</code> (or <code>b</code> at <code>y + 1</code> if <code>w</code> moved in round 0): covered once <code>m'_w + m'_ℓ ≥ R − 1</code>, with one move per round at least. So the ring is covered by round <code>R ≤ T2</code>. The only possible later change is <code>w</code> (still <code>init</code>) bouncing at <code>T1</code> after a blocked streak <code>≥ N − 1</code>; during that streak <code>ℓ</code> moved <code>N − 1 ≥ R − 1</code> times: covered. A catch of <code>w</code> by <code>ℓ</code> or conversely needs them at one node again, i.e. after they met on the far side: covered. Check <code>R = 3</code>, <code>N = 3</code> (<code>T1 = 2</code>, <code>T2 = 3</code>) by hand or by <code>decide</code>.</p><h3>Case D: separated, same orientation</h3><p>Before any phase change both ask for distinct edges in direction <code>+</code>: one move per round at least (<code>separated_same_direction_one_moves</code>).</p><ul><li><b>D1 (no agent stands on the other's node before <code>T1</code>).</b> Then <code>S(T1) ≥ 2N − 4 ≥ 2R − 4</code> and G1 gives coverage by <code>T1</code>. In Lean under explicit hypotheses: <code>knownN_separated_same_init_coverage</code>; what is missing is the discharge of the hypotheses "both <code>init</code>" and "separated" from "no catch", by the first-time argument below.</li><li><b>D2 (catch at <code>tc &lt; T1</code>).</b> Let <code>tc</code> be the first configuration in which the agents share a node; say <code>a</code> arrived at <code>b</code>'s node <code>y</code>. Then <code>b</code> did not move in round <code>tc − 1</code> and holds its port (E5; at <code>tc − 1 = 0</code> it asked and was granted, uncontested). <code>a</code> has no port. In round <code>tc</code>: <code>a</code> sees <code>ownPort = none ∧ onPort0 &gt; 0</code> and bounces; <code>b</code> sees <code>ownPort = some false ∧ atNode &gt; 0</code> and becomes <code>forward</code>, <b>unless</b> <code>tc ≥ T1</code>, excluded here, so the <code>T1</code> clause does not fire first. From round <code>tc</code> on <code>a</code> asks for <code>−</code> and <code>b</code> for <code>+</code>, forever. The visited set contains the arc from <code>a</code>'s start to <code>y</code>, of length <code>e = m_a(tc)</code>. G3: covered once <code>m'_b + max(m'_a − e, 0) ≥ R − 1 − e</code>, and <code>m'_a + m'_b ≥ T2 − tc ≥ N − 1 ≥ R − 1</code>, so <code>m'_b + (m'_a − e) ≥ R − 1 − e</code>.</li><li><b>D3 (first shared node at <code>tc = T1</code> or later).</b> By D1's counting applied up to <code>T1</code> (no shared node before <code>T1</code>), the ring is covered by <code>T1</code>.</li></ul></div></section><section id="4-assembly"><header><h2>4. Assembly</h2></header><div class="prose"><p><code>KnownNDecisionCoverage</code> follows by cases on orientation and on <code>start 0 = start 1</code>, after reducing to <code>a</code>'s port 0 = <code>+</code> (reflection of the ring commutes with <code>run</code>; if that symmetry lemma is expensive, prove both reference directions through one statement parameterised by the direction, as <code>DynamicRingTailProgress</code> already does with physical displacement).</p></div></section><section id="5-points-to-check-while-porting"><header><h2>5. Points to check while porting</h2></header><div class="prose"><ul><li>The exact round in which a phase change takes effect: the rule reads the configuration at round <code>t</code> and the new request is made in round <code>t</code> itself (E1). Counts above use this.</li><li>Tiny rings: <code>R = 3</code>, where <code>T2 = 3</code> when <code>N = 3</code>. If a general inequality fails there, close the finitely many cases separately; do not change the statement.</li><li>If any step is false in the engine, the finite simulators in <code>scratch/dynamic-w2/</code> should show a concrete execution; record it and stop that case.</li></ul></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/dynamic-ring-coverage-design.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

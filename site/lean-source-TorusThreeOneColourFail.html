@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: TorusThreeOneColourFail.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-TorusThreeOneColourFail.html">Formalization</a> · <code>MobilityMatters/Theorems/TorusThreeOneColourFail.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Theorems.TorusTwoRobotsFail</span>
+<span id="L4"><a href="#L4">   4</a> </span>
+<span id="L5"><a href="#L5">   5</a> @[expose] public section</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> set_option linter.unusedSimpArgs false</span>
+<span id="L8"><a href="#L8">   8</a> set_option linter.unusedVariables false</span>
+<span id="L9"><a href="#L9">   9</a> set_option linter.unusedSectionVars false</span>
+<span id="L10"><a href="#L10">  10</a> </span>
+<span id="L11"><a href="#L11">  11</a> /-!</span>
+<span id="L12"><a href="#L12">  12</a> # Three one-colour robots cannot explore a torus perpetually (`φ = 2`, FSYNC, chirality)</span>
+<span id="L13"><a href="#L13">  13</a> </span>
+<span id="L14"><a href="#L14">  14</a> **Linkage to the survey (artifact audit, hub task 331).**  Class: a supporting file of row proofs.</span>
+<span id="L15"><a href="#L15">  15</a> `three_one_colour_fail` is used by `Survey/ExplorationLuminous/GeneratedTorusOneColour.lean` for</span>
+<span id="L16"><a href="#L16">  16</a> `obligation_lb_Darwich2023Torus_torus_fsync_perpetual_chirality_phi2_1` and</span>
+<span id="L17"><a href="#L17">  17</a> `obligation_optimal_colours_torus_fsync_perpetual_chirality_phi2`, and, carried to `φ = 1` by</span>
+<span id="L18"><a href="#L18">  18</a> `TorusPhi1Reduction`, by `GeneratedTorusPhi1.lean` for the colour lower bounds</span>
+<span id="L19"><a href="#L19">  19</a> `obligation_lb_Darwich2023Torus_torus_fsync_perpetual_1`, `_chirality_1`.  Reachable (root import).</span>
+<span id="L20"><a href="#L20">  20</a> </span>
+<span id="L21"><a href="#L21">  21</a> [Darwich2023Torus], Theorem 2, in the torus model of `Assemble/LuminousTorus.lean` with the four</span>
+<span id="L22"><a href="#L22">  22</a> rotations as frames: **no algorithm of three robots with one colour explores every admitted torus</span>
+<span id="L23"><a href="#L23">  23</a> perpetually** (`three_one_colour_fail`): it fails on the `N × N` torus, `N = 2 · 1089³ + 1`</span>
+<span id="L24"><a href="#L24">  24</a> (`bigN`), whatever its rule and its designated start.</span>
+<span id="L25"><a href="#L25">  25</a> </span>
+<span id="L26"><a href="#L26">  26</a> **The adversary** (`strat`) gives the canonical frame to a robot that sees another robot; a robot</span>
+<span id="L27"><a href="#L27">  27</a> that sees nobody (`Iso`) has the empty view, which every rotation realises, and the adversary</span>
+<span id="L28"><a href="#L28">  28</a> turns its move into a step to the east in the even rounds and to the west in the odd rounds</span>
+<span id="L29"><a href="#L29">  29</a> (`isoMove`), so it never leaves two adjacent nodes.  The adversary commutes with translations</span>
+<span id="L30"><a href="#L30">  30</a> (`strat_tr`) and depends on the round only through its parity (`strat_par`).</span>
+<span id="L31"><a href="#L31">  31</a> </span>
+<span id="L32"><a href="#L32">  32</a> Three cases, at the first round at which one applies:</span>
+<span id="L33"><a href="#L33">  33</a> </span>
+<span id="L34"><a href="#L34">  34</a> * **every robot sees nobody** (`AllIso`): with one colour the three views are equal, so the robots</span>
+<span id="L35"><a href="#L35">  35</a>   make the same step and the configuration translates (`step_allIso`, `phaseI`); the steps</span>
+<span id="L36"><a href="#L36">  36</a>   alternate east and west, so every robot stays on two nodes;</span>
+<span id="L37"><a href="#L37">  37</a> * **a good pair** (`Good`): two robots see each other and the third is at Manhattan distance more</span>
+<span id="L38"><a href="#L38">  38</a>   than six from both.  The two robots have the same view and canonical frames that differ by the</span>
+<span id="L39"><a href="#L39">  39</a>   half-turn (`pair_check`, by `decide` on the twelve offsets), so they make opposite steps: their</span>
+<span id="L40"><a href="#L40">  40</a>   midpoint is fixed (`stepII`).  The third robot oscillates.  Either the pair stays in sight for</span>
+<span id="L41"><a href="#L41">  41</a>   ever, and the robots stay within distance four of their nodes, or the pair separates and then</span>
+<span id="L42"><a href="#L42">  42</a>   every robot sees nobody (`phaseII`);</span>
+<span id="L43"><a href="#L43">  43</a> * **otherwise the configuration is tight** (`tight_of`: the robots are within distance sixteen of</span>
+<span id="L44"><a href="#L44">  44</a>   each other).  If it stays tight for ever, the relative state and the parity of the round take</span>
+<span id="L45"><a href="#L45">  45</a>   at most `2 · 1089²` values, the run is periodic up to a translation, and fewer than `N²` nodes</span>
+<span id="L46"><a href="#L46">  46</a>   are visited after the first period (`tight_fail`).</span>
+<span id="L47"><a href="#L47">  47</a> </span>
+<span id="L48"><a href="#L48">  48</a> In the first two cases the robots visit at most `3 · 81` nodes from some round on</span>
+<span id="L49"><a href="#L49">  49</a> (`bounded_fail`).</span>
+<span id="L50"><a href="#L50">  50</a> -/</span>
+<span id="L51"><a href="#L51">  51</a> </span>
+<span id="L52"><a href="#L52">  52</a> namespace MobilityMatters.Theorems.TorusThreeOneColourFail</span>
+<span id="L53"><a href="#L53">  53</a> </span>
+<span id="L54"><a href="#L54">  54</a> open MobilityMatters.Assemble.LuminousTorus MobilityMatters.Theorems.TorusTwoRobotsFail</span>
+<span id="L55"><a href="#L55">  55</a> </span>
+<span id="L56"><a href="#L56">  56</a> /-! ## Translations of configurations -/</span>
+<span id="L57"><a href="#L57">  57</a> </span>
+<span id="L58"><a href="#L58">  58</a> section translate</span>
+<span id="L59"><a href="#L59">  59</a> </span>
+<span id="L60"><a href="#L60">  60</a> variable {N k r : ℕ}</span>
+<span id="L61"><a href="#L61">  61</a> </span>
+<span id="L62"><a href="#L62">  62</a> /-- The configuration `c` translated by `v`. -/</span>
+<span id="L63"><a href="#L63">  63</a> def tr (c : TConfig N N k r) (v : Pos N N) : TConfig N N k r :=</span>
+<span id="L64"><a href="#L64">  64</a>   fun i =&gt; ⟨(c i).pos + v, (c i).col⟩</span>
+<span id="L65"><a href="#L65">  65</a> </span>
+<span id="L66"><a href="#L66">  66</a> @[simp] lemma tr_pos (c : TConfig N N k r) (v : Pos N N) (i : Fin r) :</span>
+<span id="L67"><a href="#L67">  67</a>     (tr c v i).pos = (c i).pos + v := rfl</span>
+<span id="L68"><a href="#L68">  68</a> </span>
+<span id="L69"><a href="#L69">  69</a> @[simp] lemma tr_col (c : TConfig N N k r) (v : Pos N N) (i : Fin r) :</span>
+<span id="L70"><a href="#L70">  70</a>     (tr c v i).col = (c i).col := rfl</span>
+<span id="L71"><a href="#L71">  71</a> </span>
+<span id="L72"><a href="#L72">  72</a> lemma tr_tr (c : TConfig N N k r) (v w : Pos N N) : tr (tr c v) w = tr c (v + w) := by</span>
+<span id="L73"><a href="#L73">  73</a>   funext i; simp only [tr, add_assoc]</span>
+<span id="L74"><a href="#L74">  74</a> </span>
+<span id="L75"><a href="#L75">  75</a> lemma tr_zero (c : TConfig N N k r) : tr c 0 = c := by</span>
+<span id="L76"><a href="#L76">  76</a>   funext i; simp only [tr, add_zero]</span>
+<span id="L77"><a href="#L77">  77</a> </span>
+<span id="L78"><a href="#L78">  78</a> lemma countT_tr (c : TConfig N N k r) (v q : Pos N N) (j : Fin k) :</span>
+<span id="L79"><a href="#L79">  79</a>     countT (tr c v) (q + v) j = countT c q j := by</span>
+<span id="L80"><a href="#L80">  80</a>   unfold countT; simp only [tr_pos, tr_col, add_left_inj]</span>
+<span id="L81"><a href="#L81">  81</a> </span>
+<span id="L82"><a href="#L82">  82</a> lemma contentT_tr (c : TConfig N N k r) (v q : Pos N N) :</span>
+<span id="L83"><a href="#L83">  83</a>     contentT (tr c v) (q + v) = contentT c q := by</span>
+<span id="L84"><a href="#L84">  84</a>   unfold contentT; congr 1; funext j; exact countT_tr c v q j</span>
+<span id="L85"><a href="#L85">  85</a> </span>
+<span id="L86"><a href="#L86">  86</a> lemma occT_tr (c : TConfig N N k r) (v q : Pos N N) : occT (tr c v) (q + v) ↔ occT c q := by</span>
+<span id="L87"><a href="#L87">  87</a>   unfold occT; simp only [tr_pos, add_left_inj]</span>
+<span id="L88"><a href="#L88">  88</a> </span>
+<span id="L89"><a href="#L89">  89</a> lemma shift_add (p v : Pos N N) (o : ℤ × ℤ) : shift (p + v) o = shift p o + v := by</span>
+<span id="L90"><a href="#L90">  90</a>   rw [shift_eq, shift_eq]; abel</span>
+<span id="L91"><a href="#L91">  91</a> </span>
+<span id="L92"><a href="#L92">  92</a> lemma wcell_tr (c : TConfig N N k r) (v p : Pos N N) :</span>
+<span id="L93"><a href="#L93">  93</a>     wcell (tr c v) (p + v) = wcell c p := by</span>
+<span id="L94"><a href="#L94">  94</a>   funext o</span>
+<span id="L95"><a href="#L95">  95</a>   unfold wcell</span>
+<span id="L96"><a href="#L96">  96</a>   rw [shift_add, shift_add]</span>
+<span id="L97"><a href="#L97">  97</a>   simp only [occT_tr, contentT_tr]</span>
+<span id="L98"><a href="#L98">  98</a> </span>
+<span id="L99"><a href="#L99">  99</a> lemma viewT_tr (F : List (Fin 8)) (c : TConfig N N k r) (v : Pos N N) (i : Fin r) :</span>
+<span id="L100"><a href="#L100"> 100</a>     viewT F (tr c v) i = viewT F c i := by</span>
+<span id="L101"><a href="#L101"> 101</a>   unfold viewT</span>
+<span id="L102"><a href="#L102"> 102</a>   rw [tr_pos, tr_col, contentT_tr, wcell_tr]</span>
+<span id="L103"><a href="#L103"> 103</a> </span>
+<span id="L104"><a href="#L104"> 104</a> lemma stepT_tr (F : List (Fin 8)) (alg : TorusAlgo) (σ : Fin alg.robots → Fin 8)</span>
+<span id="L105"><a href="#L105"> 105</a>     (c : TConfig N N alg.colours alg.robots) (v : Pos N N) :</span>
+<span id="L106"><a href="#L106"> 106</a>     stepT F alg σ (tr c v) = tr (stepT F alg σ c) v := by</span>
+<span id="L107"><a href="#L107"> 107</a>   funext i</span>
+<span id="L108"><a href="#L108"> 108</a>   show (⟨shift (tr c v i).pos (act (σ i) (alg.rule (viewT F (tr c v) i)).2.vec),</span>
+<span id="L109"><a href="#L109"> 109</a>       (alg.rule (viewT F (tr c v) i)).1⟩ : TBot N N alg.colours) =</span>
+<span id="L110"><a href="#L110"> 110</a>     ⟨shift (c i).pos (act (σ i) (alg.rule (viewT F c i)).2.vec) + v, (alg.rule (viewT F c i)).1⟩</span>
+<span id="L111"><a href="#L111"> 111</a>   rw [viewT_tr, tr_pos, shift_add]</span>
+<span id="L112"><a href="#L112"> 112</a> </span>
+<span id="L113"><a href="#L113"> 113</a> /-- Robot `i` **sees nobody**: no other robot within Manhattan distance two (nor on its node). -/</span>
+<span id="L114"><a href="#L114"> 114</a> def Iso (c : TConfig N N k r) (i : Fin r) : Prop :=</span>
+<span id="L115"><a href="#L115"> 115</a>   ∀ j, j ≠ i → ∀ u : ℤ × ℤ, Ball u → (c j).pos ≠ (c i).pos + proj N u</span>
+<span id="L116"><a href="#L116"> 116</a> </span>
+<span id="L117"><a href="#L117"> 117</a> /-- Every robot sees nobody. -/</span>
+<span id="L118"><a href="#L118"> 118</a> def AllIso (c : TConfig N N k r) : Prop := ∀ i, Iso c i</span>
+<span id="L119"><a href="#L119"> 119</a> </span>
+<span id="L120"><a href="#L120"> 120</a> lemma iso_tr (c : TConfig N N k r) (v : Pos N N) (i : Fin r) : Iso (tr c v) i ↔ Iso c i := by</span>
+<span id="L121"><a href="#L121"> 121</a>   have e : ∀ j u, ((c j).pos + v = (c i).pos + v + proj N u) ↔</span>
+<span id="L122"><a href="#L122"> 122</a>       ((c j).pos = (c i).pos + proj N u) := by</span>
+<span id="L123"><a href="#L123"> 123</a>     intro j u; rw [add_right_comm, add_left_inj]</span>
+<span id="L124"><a href="#L124"> 124</a>   unfold Iso; simp only [tr_pos, ne_eq, e]</span>
+<span id="L125"><a href="#L125"> 125</a> </span>
+<span id="L126"><a href="#L126"> 126</a> lemma allIso_tr (c : TConfig N N k r) (v : Pos N N) : AllIso (tr c v) ↔ AllIso c := by</span>
+<span id="L127"><a href="#L127"> 127</a>   unfold AllIso; simp only [iso_tr]</span>
+<span id="L128"><a href="#L128"> 128</a> </span>
+<span id="L129"><a href="#L129"> 129</a> /-- **A robot that sees nobody sees an empty neighbourhood.** -/</span>
+<span id="L130"><a href="#L130"> 130</a> lemma wcell_isoT (hN : 9 ≤ N) (c : TConfig N N k r) (i : Fin r) (h : Iso c i) (g : Fin 8)</span>
+<span id="L131"><a href="#L131"> 131</a>     (j : Fin 12) : wcell c (c i).pos (act g (slot j)) = emptyCell k := by</span>
+<span id="L132"><a href="#L132"> 132</a>   obtain ⟨-, hb, hne, hfar⟩ := act_slot_facts g j</span>
+<span id="L133"><a href="#L133"> 133</a>   have hnot : ∀ u, Ball u → u ≠ (0, 0) → ∀ m, (c m).pos ≠ (c i).pos + proj N u := by</span>
+<span id="L134"><a href="#L134"> 134</a>     intro u hu hu0 m</span>
+<span id="L135"><a href="#L135"> 135</a>     by_cases hm : m = i</span>
+<span id="L136"><a href="#L136"> 136</a>     · subst hm; exact self_ne hN _ u hu hu0</span>
+<span id="L137"><a href="#L137"> 137</a>     · exact h m hm u hu</span>
+<span id="L138"><a href="#L138"> 138</a>   unfold wcell</span>
+<span id="L139"><a href="#L139"> 139</a>   rw [if_neg]</span>
+<span id="L140"><a href="#L140"> 140</a>   · unfold contentT emptyCell</span>
+<span id="L141"><a href="#L141"> 141</a>     congr 2</span>
+<span id="L142"><a href="#L142"> 142</a>     funext q</span>
+<span id="L143"><a href="#L143"> 143</a>     unfold countT</span>
+<span id="L144"><a href="#L144"> 144</a>     rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]</span>
+<span id="L145"><a href="#L145"> 145</a>     rintro m - ⟨hm, -⟩</span>
+<span id="L146"><a href="#L146"> 146</a>     rw [shift_eq] at hm</span>
+<span id="L147"><a href="#L147"> 147</a>     exact hnot _ hb hne m hm</span>
+<span id="L148"><a href="#L148"> 148</a>   · rintro ⟨hf, m, hm⟩</span>
+<span id="L149"><a href="#L149"> 149</a>     obtain ⟨hb&#x27;, hne&#x27;, -⟩ := hfar hf</span>
+<span id="L150"><a href="#L150"> 150</a>     rw [shift_eq] at hm</span>
+<span id="L151"><a href="#L151"> 151</a>     exact hnot _ hb&#x27; hne&#x27; m hm</span>
+<span id="L152"><a href="#L152"> 152</a> </span>
+<span id="L153"><a href="#L153"> 153</a> end translate</span>
+<span id="L154"><a href="#L154"> 154</a> </span>
+<span id="L155"><a href="#L155"> 155</a> /-! ## One colour: the view of a robot that sees nobody -/</span>
+<span id="L156"><a href="#L156"> 156</a> </span>
+<span id="L157"><a href="#L157"> 157</a> section onecolour</span>
+<span id="L158"><a href="#L158"> 158</a> </span>
+<span id="L159"><a href="#L159"> 159</a> variable {N r : ℕ}</span>
+<span id="L160"><a href="#L160"> 160</a> </span>
+<span id="L161"><a href="#L161"> 161</a> lemma contentT_self_iso (c : TConfig N N 1 r) (i : Fin r) (h : Iso c i) :</span>
+<span id="L162"><a href="#L162"> 162</a>     contentT c (c i).pos = List.ofFn (fun _ : Fin 1 =&gt; 1) := by</span>
+<span id="L163"><a href="#L163"> 163</a>   unfold contentT</span>
+<span id="L164"><a href="#L164"> 164</a>   congr 1</span>
+<span id="L165"><a href="#L165"> 165</a>   funext j</span>
+<span id="L166"><a href="#L166"> 166</a>   unfold countT</span>
+<span id="L167"><a href="#L167"> 167</a>   rw [Finset.card_eq_one]</span>
+<span id="L168"><a href="#L168"> 168</a>   refine ⟨i, ?_⟩</span>
+<span id="L169"><a href="#L169"> 169</a>   ext m</span>
+<span id="L170"><a href="#L170"> 170</a>   simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]</span>
+<span id="L171"><a href="#L171"> 171</a>   constructor</span>
+<span id="L172"><a href="#L172"> 172</a>   · rintro ⟨hm, -⟩</span>
+<span id="L173"><a href="#L173"> 173</a>     by_contra hmi</span>
+<span id="L174"><a href="#L174"> 174</a>     exact h m hmi (0, 0) (by decide) (by rw [hm]; simp [proj])</span>
+<span id="L175"><a href="#L175"> 175</a>   · rintro rfl; exact ⟨rfl, Subsingleton.elim _ _⟩</span>
+<span id="L176"><a href="#L176"> 176</a> </span>
+<span id="L177"><a href="#L177"> 177</a> /-- The view of a robot that sees nobody (one colour). -/</span>
+<span id="L178"><a href="#L178"> 178</a> def isoView : TView 1 :=</span>
+<span id="L179"><a href="#L179"> 179</a>   ⟨0, List.ofFn (fun _ : Fin 1 =&gt; 1), canonF rotFrames (fun _ =&gt; emptyCell 1)⟩</span>
+<span id="L180"><a href="#L180"> 180</a> </span>
+<span id="L181"><a href="#L181"> 181</a> lemma viewT_iso (hN : 9 ≤ N) (c : TConfig N N 1 r) (i : Fin r) (h : Iso c i) :</span>
+<span id="L182"><a href="#L182"> 182</a>     viewT rotFrames c i = isoView := by</span>
+<span id="L183"><a href="#L183"> 183</a>   unfold viewT isoView</span>
+<span id="L184"><a href="#L184"> 184</a>   rw [contentT_self_iso c i h,</span>
+<span id="L185"><a href="#L185"> 185</a>     canonF_congr rotFrames (N2 := fun _ =&gt; emptyCell 1) (fun g j =&gt; wcell_isoT hN c i h g j)]</span>
+<span id="L186"><a href="#L186"> 186</a>   simp only [TView.mk.injEq, and_true]</span>
+<span id="L187"><a href="#L187"> 187</a>   exact Subsingleton.elim _ _</span>
+<span id="L188"><a href="#L188"> 188</a> </span>
+<span id="L189"><a href="#L189"> 189</a> end onecolour</span>
+<span id="L190"><a href="#L190"> 190</a> </span>
+<span id="L191"><a href="#L191"> 191</a> </span>
+<span id="L192"><a href="#L192"> 192</a> /-! ## The adversary -/</span>
+<span id="L193"><a href="#L193"> 193</a> </span>
+<span id="L194"><a href="#L194"> 194</a> /-- The algorithm of three one-colour robots with the rule `rule` and the start `start`. -/</span>
+<span id="L195"><a href="#L195"> 195</a> def alg3 (rule : TView 1 → Fin 1 × TMove) (start : ∀ C R : ℕ, TConfig C R 1 3) : TorusAlgo :=</span>
+<span id="L196"><a href="#L196"> 196</a>   ⟨3, 1, by norm_num, by norm_num, rule, start⟩</span>
+<span id="L197"><a href="#L197"> 197</a> </span>
+<span id="L198"><a href="#L198"> 198</a> section adversary</span>
+<span id="L199"><a href="#L199"> 199</a> </span>
+<span id="L200"><a href="#L200"> 200</a> variable {N : ℕ} (rule : TView 1 → Fin 1 × TMove) (start : ∀ C R : ℕ, TConfig C R 1 3)</span>
+<span id="L201"><a href="#L201"> 201</a> </span>
+<span id="L202"><a href="#L202"> 202</a> open Classical in</span>
+<span id="L203"><a href="#L203"> 203</a> /-- **The adversary**: the canonical frame for a robot that sees another robot; for a robot</span>
+<span id="L204"><a href="#L204"> 204</a> that sees nobody, the frame that turns its move into a step to the east in the even rounds and</span>
+<span id="L205"><a href="#L205"> 205</a> to the west in the odd rounds. -/</span>
+<span id="L206"><a href="#L206"> 206</a> noncomputable def strat (t : ℕ) (c : TConfig N N 1 3) : Fin 3 → Fin 8 := fun i =&gt;</span>
+<span id="L207"><a href="#L207"> 207</a>   if Iso c i then isoFrame (rule (viewT rotFrames c i)).2 (decide (t % 2 = 0))</span>
+<span id="L208"><a href="#L208"> 208</a>   else canonFrame rotFrames (wcell c (c i).pos)</span>
+<span id="L209"><a href="#L209"> 209</a> </span>
+<span id="L210"><a href="#L210"> 210</a> lemma strat_tr (t : ℕ) (c : TConfig N N 1 3) (v : Pos N N) :</span>
+<span id="L211"><a href="#L211"> 211</a>     strat rule t (tr c v) = strat rule t c := by</span>
+<span id="L212"><a href="#L212"> 212</a>   funext i</span>
+<span id="L213"><a href="#L213"> 213</a>   unfold strat</span>
+<span id="L214"><a href="#L214"> 214</a>   simp only [viewT_tr, tr_pos, wcell_tr]</span>
+<span id="L215"><a href="#L215"> 215</a>   have e := iso_tr c v i</span>
+<span id="L216"><a href="#L216"> 216</a>   by_cases h : Iso c i</span>
+<span id="L217"><a href="#L217"> 217</a>   · rw [if_pos (e.2 h), if_pos h]</span>
+<span id="L218"><a href="#L218"> 218</a>   · rw [if_neg (mt e.1 h), if_neg h]</span>
+<span id="L219"><a href="#L219"> 219</a> </span>
+<span id="L220"><a href="#L220"> 220</a> lemma stepT_tr3 (σ : Fin 3 → Fin 8) (c : TConfig N N 1 3) (v : Pos N N) :</span>
+<span id="L221"><a href="#L221"> 221</a>     stepT rotFrames (alg3 rule start) σ (tr (k := 1) (r := 3) c v) =</span>
+<span id="L222"><a href="#L222"> 222</a>       tr (k := 1) (r := 3) (stepT rotFrames (alg3 rule start) σ c) v :=</span>
+<span id="L223"><a href="#L223"> 223</a>   stepT_tr rotFrames (alg3 rule start) σ c v</span>
+<span id="L224"><a href="#L224"> 224</a> </span>
+<span id="L225"><a href="#L225"> 225</a> lemma strat_par {t t&#x27; : ℕ} (h : t % 2 = t&#x27; % 2) (c : TConfig N N 1 3) :</span>
+<span id="L226"><a href="#L226"> 226</a>     strat rule t c = strat rule t&#x27; c := by</span>
+<span id="L227"><a href="#L227"> 227</a>   funext i; unfold strat; simp only [h]</span>
+<span id="L228"><a href="#L228"> 228</a> </span>
+<span id="L229"><a href="#L229"> 229</a> lemma strat_adm (hN : 9 ≤ N) (t : ℕ) (c : TConfig N N 1 3) (i : Fin 3) :</span>
+<span id="L230"><a href="#L230"> 230</a>     strat rule t c i ∈ rotFrames ∧</span>
+<span id="L231"><a href="#L231"> 231</a>       viewIn (strat rule t c i) (wcell c (c i).pos) = canonF rotFrames (wcell c (c i).pos) := by</span>
+<span id="L232"><a href="#L232"> 232</a>   unfold strat</span>
+<span id="L233"><a href="#L233"> 233</a>   split_ifs with h</span>
+<span id="L234"><a href="#L234"> 234</a>   · exact ⟨isoFrame_rot _ _, viewIn_const rotFrames (by decide) (wcell_isoT hN c i h) _⟩</span>
+<span id="L235"><a href="#L235"> 235</a>   · exact canonFrame_spec rotFrames (by decide) _</span>
+<span id="L236"><a href="#L236"> 236</a> </span>
+<span id="L237"><a href="#L237"> 237</a> /-- The run under the adversary. -/</span>
+<span id="L238"><a href="#L238"> 238</a> noncomputable def srun (N : ℕ) : ℕ → TConfig N N 1 3</span>
+<span id="L239"><a href="#L239"> 239</a>   | 0 =&gt; start N N</span>
+<span id="L240"><a href="#L240"> 240</a>   | t + 1 =&gt; stepT rotFrames (alg3 rule start) (strat rule t (srun N t)) (srun N t)</span>
+<span id="L241"><a href="#L241"> 241</a> </span>
+<span id="L242"><a href="#L242"> 242</a> lemma srun_succ (N t : ℕ) : srun rule start N (t + 1) =</span>
+<span id="L243"><a href="#L243"> 243</a>     stepT rotFrames (alg3 rule start) (strat rule t (srun rule start N t))</span>
+<span id="L244"><a href="#L244"> 244</a>       (srun rule start N t) := rfl</span>
+<span id="L245"><a href="#L245"> 245</a> </span>
+<span id="L246"><a href="#L246"> 246</a> /-- The scheduler of the adversary. -/</span>
+<span id="L247"><a href="#L247"> 247</a> noncomputable def sched (N : ℕ) : ℕ → Fin 3 → Fin 8 :=</span>
+<span id="L248"><a href="#L248"> 248</a>   fun t =&gt; strat rule t (srun rule start N t)</span>
+<span id="L249"><a href="#L249"> 249</a> </span>
+<span id="L250"><a href="#L250"> 250</a> lemma runT_sched (N : ℕ) :</span>
+<span id="L251"><a href="#L251"> 251</a>     ∀ t, runT rotFrames (alg3 rule start) N N (sched rule start N) t = srun rule start N t := by</span>
+<span id="L252"><a href="#L252"> 252</a>   intro t</span>
+<span id="L253"><a href="#L253"> 253</a>   induction t with</span>
+<span id="L254"><a href="#L254"> 254</a>   | zero =&gt; rfl</span>
+<span id="L255"><a href="#L255"> 255</a>   | succ t ih =&gt;</span>
+<span id="L256"><a href="#L256"> 256</a>     show stepT rotFrames (alg3 rule start) (sched rule start N t)</span>
+<span id="L257"><a href="#L257"> 257</a>       (runT rotFrames (alg3 rule start) N N (sched rule start N) t) = _</span>
+<span id="L258"><a href="#L258"> 258</a>     rw [ih]; rfl</span>
+<span id="L259"><a href="#L259"> 259</a> </span>
+<span id="L260"><a href="#L260"> 260</a> lemma sched_adm (hN : 9 ≤ N) :</span>
+<span id="L261"><a href="#L261"> 261</a>     AdmissibleT rotFrames (alg3 rule start) N N (sched rule start N) := by</span>
+<span id="L262"><a href="#L262"> 262</a>   intro t i</span>
+<span id="L263"><a href="#L263"> 263</a>   rw [runT_sched]</span>
+<span id="L264"><a href="#L264"> 264</a>   exact strat_adm rule hN t _ i</span>
+<span id="L265"><a href="#L265"> 265</a> </span>
+<span id="L266"><a href="#L266"> 266</a> /-! ### The move of a robot that sees nobody -/</span>
+<span id="L267"><a href="#L267"> 267</a> </span>
+<span id="L268"><a href="#L268"> 268</a> /-- The step of a robot that sees nobody in round `t`. -/</span>
+<span id="L269"><a href="#L269"> 269</a> def isoMove (t : ℕ) : ℤ × ℤ :=</span>
+<span id="L270"><a href="#L270"> 270</a>   act (isoFrame (rule isoView).2 (decide (t % 2 = 0))) (rule isoView).2.vec</span>
+<span id="L271"><a href="#L271"> 271</a> </span>
+<span id="L272"><a href="#L272"> 272</a> lemma isoFrame_cancel (m : TMove) (b : Bool) :</span>
+<span id="L273"><a href="#L273"> 273</a>     act (isoFrame m b) m.vec + act (isoFrame m (!b)) m.vec = 0 := by</span>
+<span id="L274"><a href="#L274"> 274</a>   cases m with</span>
+<span id="L275"><a href="#L275"> 275</a>   | stay =&gt; revert b; decide</span>
+<span id="L276"><a href="#L276"> 276</a>   | step d =&gt; revert d b; decide</span>
+<span id="L277"><a href="#L277"> 277</a> </span>
+<span id="L278"><a href="#L278"> 278</a> lemma isoMove_par {t t&#x27; : ℕ} (h : t % 2 = t&#x27; % 2) : isoMove rule t = isoMove rule t&#x27; := by</span>
+<span id="L279"><a href="#L279"> 279</a>   unfold isoMove; rw [h]</span>
+<span id="L280"><a href="#L280"> 280</a> </span>
+<span id="L281"><a href="#L281"> 281</a> lemma isoMove_cancel (t : ℕ) : isoMove rule t + isoMove rule (t + 1) = 0 := by</span>
+<span id="L282"><a href="#L282"> 282</a>   have e : decide ((t + 1) % 2 = 0) = !decide (t % 2 = 0) := by</span>
+<span id="L283"><a href="#L283"> 283</a>     rcases Nat.mod_two_eq_zero_or_one t with h | h</span>
+<span id="L284"><a href="#L284"> 284</a>     · have h&#x27; : (t + 1) % 2 = 1 := by omega</span>
+<span id="L285"><a href="#L285"> 285</a>       simp [h, h&#x27;]</span>
+<span id="L286"><a href="#L286"> 286</a>     · have h&#x27; : (t + 1) % 2 = 0 := by omega</span>
+<span id="L287"><a href="#L287"> 287</a>       simp [h, h&#x27;]</span>
+<span id="L288"><a href="#L288"> 288</a>   unfold isoMove; rw [e]; exact isoFrame_cancel _ _</span>
+<span id="L289"><a href="#L289"> 289</a> </span>
+<span id="L290"><a href="#L290"> 290</a> lemma isoMove_small (t : ℕ) :</span>
+<span id="L291"><a href="#L291"> 291</a>     (isoMove rule t).2 = 0 ∧ -1 ≤ (isoMove rule t).1 ∧ (isoMove rule t).1 ≤ 1 := by</span>
+<span id="L292"><a href="#L292"> 292</a>   unfold isoMove</span>
+<span id="L293"><a href="#L293"> 293</a>   rcases isoFrame_move (rule isoView).2 (decide (t % 2 = 0)) with h | h &lt;;&gt; rw [h]</span>
+<span id="L294"><a href="#L294"> 294</a>   · simp</span>
+<span id="L295"><a href="#L295"> 295</a>   · split_ifs &lt;;&gt; simp</span>
+<span id="L296"><a href="#L296"> 296</a> </span>
+<span id="L297"><a href="#L297"> 297</a> /-- The displacement of a robot that sees nobody, `n` rounds after round `t0`. -/</span>
+<span id="L298"><a href="#L298"> 298</a> def W (t0 n : ℕ) : ℤ × ℤ := if n % 2 = 0 then (0, 0) else isoMove rule t0</span>
+<span id="L299"><a href="#L299"> 299</a> </span>
+<span id="L300"><a href="#L300"> 300</a> lemma W_zero (t0 : ℕ) : W rule t0 0 = (0, 0) := by simp [W]</span>
+<span id="L301"><a href="#L301"> 301</a> </span>
+<span id="L302"><a href="#L302"> 302</a> lemma W_succ (t0 n : ℕ) : W rule t0 (n + 1) = W rule t0 n + isoMove rule (t0 + n) := by</span>
+<span id="L303"><a href="#L303"> 303</a>   unfold W</span>
+<span id="L304"><a href="#L304"> 304</a>   rcases Nat.mod_two_eq_zero_or_one n with h | h</span>
+<span id="L305"><a href="#L305"> 305</a>   · have h&#x27; : (n + 1) % 2 = 1 := by omega</span>
+<span id="L306"><a href="#L306"> 306</a>     rw [if_neg (by omega), if_pos h, isoMove_par rule (show t0 % 2 = (t0 + n) % 2 by omega)]</span>
+<span id="L307"><a href="#L307"> 307</a>     simp</span>
+<span id="L308"><a href="#L308"> 308</a>   · have h&#x27; : (n + 1) % 2 = 0 := by omega</span>
+<span id="L309"><a href="#L309"> 309</a>     rw [if_pos h&#x27;, if_neg (by omega),</span>
+<span id="L310"><a href="#L310"> 310</a>       isoMove_par rule (show (t0 + n) % 2 = (t0 + 1) % 2 by omega), isoMove_cancel]</span>
+<span id="L311"><a href="#L311"> 311</a>     rfl</span>
+<span id="L312"><a href="#L312"> 312</a> </span>
+<span id="L313"><a href="#L313"> 313</a> lemma W_small (t0 n : ℕ) :</span>
+<span id="L314"><a href="#L314"> 314</a>     (W rule t0 n).2 = 0 ∧ -1 ≤ (W rule t0 n).1 ∧ (W rule t0 n).1 ≤ 1 := by</span>
+<span id="L315"><a href="#L315"> 315</a>   unfold W</span>
+<span id="L316"><a href="#L316"> 316</a>   split_ifs</span>
+<span id="L317"><a href="#L317"> 317</a>   · simp</span>
+<span id="L318"><a href="#L318"> 318</a>   · exact isoMove_small rule t0</span>
+<span id="L319"><a href="#L319"> 319</a> </span>
+<span id="L320"><a href="#L320"> 320</a> /-! ### Every robot sees nobody: the robots translate together -/</span>
+<span id="L321"><a href="#L321"> 321</a> </span>
+<span id="L322"><a href="#L322"> 322</a> lemma step_allIso (hN : 9 ≤ N) (t : ℕ) (c : TConfig N N 1 3) (h : AllIso c) :</span>
+<span id="L323"><a href="#L323"> 323</a>     stepT rotFrames (alg3 rule start) (strat rule t c) c = tr c (proj N (isoMove rule t)) := by</span>
+<span id="L324"><a href="#L324"> 324</a>   funext i</span>
+<span id="L325"><a href="#L325"> 325</a>   have hv := viewT_iso hN c i (h i)</span>
+<span id="L326"><a href="#L326"> 326</a>   have hs : strat rule t c i = isoFrame (rule isoView).2 (decide (t % 2 = 0)) := by</span>
+<span id="L327"><a href="#L327"> 327</a>     unfold strat; rw [if_pos (h i), hv]</span>
+<span id="L328"><a href="#L328"> 328</a>   show (⟨shift (c i).pos (act (strat rule t c i) (rule (viewT rotFrames c i)).2.vec),</span>
+<span id="L329"><a href="#L329"> 329</a>       (rule (viewT rotFrames c i)).1⟩ : TBot N N 1) = ⟨(c i).pos + proj N (isoMove rule t), (c i).col⟩</span>
+<span id="L330"><a href="#L330"> 330</a>   rw [hs, hv, shift_eq]</span>
+<span id="L331"><a href="#L331"> 331</a>   simp only [TBot.mk.injEq]</span>
+<span id="L332"><a href="#L332"> 332</a>   exact ⟨rfl, Subsingleton.elim _ _⟩</span>
+<span id="L333"><a href="#L333"> 333</a> </span>
+<span id="L334"><a href="#L334"> 334</a> lemma phaseI (hN : 9 ≤ N) (T : ℕ) (h : AllIso (srun rule start N T)) :</span>
+<span id="L335"><a href="#L335"> 335</a>     ∀ n, srun rule start N (T + n) = tr (srun rule start N T) (proj N (W rule T n)) := by</span>
+<span id="L336"><a href="#L336"> 336</a>   intro n</span>
+<span id="L337"><a href="#L337"> 337</a>   induction n with</span>
+<span id="L338"><a href="#L338"> 338</a>   | zero =&gt; rw [W_zero, show ((0, 0) : ℤ × ℤ) = 0 from rfl, proj_zero, tr_zero]; rfl</span>
+<span id="L339"><a href="#L339"> 339</a>   | succ n ih =&gt;</span>
+<span id="L340"><a href="#L340"> 340</a>     rw [← add_assoc, srun_succ, ih, strat_tr]</span>
+<span id="L341"><a href="#L341"> 341</a>     refine (stepT_tr3 rule start _ _ _).trans ?_</span>
+<span id="L342"><a href="#L342"> 342</a>     rw [step_allIso rule start hN _ _ h, tr_tr, W_succ, proj_add,</span>
+<span id="L343"><a href="#L343"> 343</a>       add_comm (proj N (isoMove rule (T + n)))]</span>
+<span id="L344"><a href="#L344"> 344</a> </span>
+<span id="L345"><a href="#L345"> 345</a> end adversary</span>
+<span id="L346"><a href="#L346"> 346</a> </span>
+<span id="L347"><a href="#L347"> 347</a> /-! ## A run that stays in a bounded region fails -/</span>
+<span id="L348"><a href="#L348"> 348</a> </span>
+<span id="L349"><a href="#L349"> 349</a> /-- The box of radius four. -/</span>
+<span id="L350"><a href="#L350"> 350</a> def box4 : Finset (ℤ × ℤ) := Finset.Icc (-4) 4 ×ˢ Finset.Icc (-4) 4</span>
+<span id="L351"><a href="#L351"> 351</a> </span>
+<span id="L352"><a href="#L352"> 352</a> lemma box4_card : box4.card = 81 := by rfl</span>
+<span id="L353"><a href="#L353"> 353</a> </span>
+<span id="L354"><a href="#L354"> 354</a> lemma mem_box4 {x : ℤ × ℤ} (h : Sm 4 x) : x ∈ box4 := by</span>
+<span id="L355"><a href="#L355"> 355</a>   simp only [box4, Finset.mem_product, Finset.mem_Icc]; simp only [Sm] at h; omega</span>
+<span id="L356"><a href="#L356"> 356</a> </span>
+<span id="L357"><a href="#L357"> 357</a> /-- **A run whose robots stay, from round `T` on, within distance four of the nodes of round `T`</span>
+<span id="L358"><a href="#L358"> 358</a> does not explore** a torus with more than `243` nodes. -/</span>
+<span id="L359"><a href="#L359"> 359</a> lemma bounded_fail {N : ℕ} (hN : 16 ≤ N) (run : ℕ → TConfig N N 1 3)</span>
+<span id="L360"><a href="#L360"> 360</a>     (hexp : ∀ v : Pos N N, ∀ T, ∃ t, T ≤ t ∧ ∃ i, (run t i).pos = v) (T : ℕ)</span>
+<span id="L361"><a href="#L361"> 361</a>     (hb : ∀ n m, ∃ m&#x27; z, Sm 4 z ∧ (run (T + n) m).pos = (run T m&#x27;).pos + proj N z) : False := by</span>
+<span id="L362"><a href="#L362"> 362</a>   have : NeZero N := ⟨by omega⟩</span>
+<span id="L363"><a href="#L363"> 363</a>   let S : Finset (Pos N N) := ((Finset.univ : Finset (Fin 3)) ×ˢ box4).image</span>
+<span id="L364"><a href="#L364"> 364</a>     (fun p =&gt; (run T p.1).pos + proj N p.2)</span>
+<span id="L365"><a href="#L365"> 365</a>   have hS : S.card &lt; N * N := by</span>
+<span id="L366"><a href="#L366"> 366</a>     have h1 : S.card ≤ 3 * 81 := by</span>
+<span id="L367"><a href="#L367"> 367</a>       refine le_trans Finset.card_image_le ?_</span>
+<span id="L368"><a href="#L368"> 368</a>       simp [Finset.card_product, box4_card]</span>
+<span id="L369"><a href="#L369"> 369</a>     have h2 : 16 * 16 ≤ N * N := Nat.mul_le_mul hN hN</span>
+<span id="L370"><a href="#L370"> 370</a>     omega</span>
+<span id="L371"><a href="#L371"> 371</a>   obtain ⟨v, hv⟩ : ∃ v, v ∉ S := by</span>
+<span id="L372"><a href="#L372"> 372</a>     by_contra h</span>
+<span id="L373"><a href="#L373"> 373</a>     push Not at h</span>
+<span id="L374"><a href="#L374"> 374</a>     have h1 := Finset.card_le_card (fun v _ =&gt; h v : (Finset.univ : Finset (Pos N N)) ⊆ S)</span>
+<span id="L375"><a href="#L375"> 375</a>     rw [Finset.card_univ, Fintype.card_prod, ZMod.card] at h1</span>
+<span id="L376"><a href="#L376"> 376</a>     omega</span>
+<span id="L377"><a href="#L377"> 377</a>   obtain ⟨t, ht, m, hm⟩ := hexp v T</span>
+<span id="L378"><a href="#L378"> 378</a>   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le ht</span>
+<span id="L379"><a href="#L379"> 379</a>   obtain ⟨m&#x27;, z, hz, hpos⟩ := hb n m</span>
+<span id="L380"><a href="#L380"> 380</a>   apply hv</span>
+<span id="L381"><a href="#L381"> 381</a>   rw [← hm, hpos, Finset.mem_image]</span>
+<span id="L382"><a href="#L382"> 382</a>   exact ⟨(m&#x27;, z), by simp [mem_box4 hz], rfl⟩</span>
+<span id="L383"><a href="#L383"> 383</a> </span>
+<span id="L384"><a href="#L384"> 384</a> </span>
+<span id="L385"><a href="#L385"> 385</a> /-! ## Two robots that see each other, the third one far -/</span>
+<span id="L386"><a href="#L386"> 386</a> </span>
+<span id="L387"><a href="#L387"> 387</a> /-- The neighbourhood of a robot at the origin that sees one other robot, at the offset `d`</span>
+<span id="L388"><a href="#L388"> 388</a> (one colour). -/</span>
+<span id="L389"><a href="#L389"> 389</a> def pairNb (d : ℤ × ℤ) : ℤ × ℤ → TCell := fun o =&gt;</span>
+<span id="L390"><a href="#L390"> 390</a>   if isFar o = true ∧ (half o = (0, 0) ∨ half o = d) then .hidden</span>
+<span id="L391"><a href="#L391"> 391</a>   else .node (List.ofFn fun _ : Fin 1 =&gt; (if o = (0, 0) then 1 else 0) + (if o = d then 1 else 0))</span>
+<span id="L392"><a href="#L392"> 392</a> </span>
+<span id="L393"><a href="#L393"> 393</a> /-- The nonzero offsets of the Manhattan ball of radius two. -/</span>
+<span id="L394"><a href="#L394"> 394</a> def ballList : List (ℤ × ℤ) :=</span>
+<span id="L395"><a href="#L395"> 395</a>   [(1, 0), (0, 1), (-1, 0), (0, -1), (2, 0), (0, 2), (-2, 0), (0, -2), (1, 1), (-1, 1), (-1, -1),</span>
+<span id="L396"><a href="#L396"> 396</a>     (1, -1)]</span>
+<span id="L397"><a href="#L397"> 397</a> </span>
+<span id="L398"><a href="#L398"> 398</a> /-- **The two robots of a pair have the same canonical view, and their canonical frames differ by</span>
+<span id="L399"><a href="#L399"> 399</a> the half-turn** (checked by `decide` on the twelve offsets). -/</span>
+<span id="L400"><a href="#L400"> 400</a> theorem pair_check : ∀ d ∈ ballList,</span>
+<span id="L401"><a href="#L401"> 401</a>     canonF rotFrames (pairNb d) = canonF rotFrames (pairNb (-d)) ∧</span>
+<span id="L402"><a href="#L402"> 402</a>     ∀ e : Fin 4, act (canonFrame rotFrames (pairNb (-d))) (slot ⟨e.val, by omega⟩) =</span>
+<span id="L403"><a href="#L403"> 403</a>       -act (canonFrame rotFrames (pairNb d)) (slot ⟨e.val, by omega⟩) := by</span>
+<span id="L404"><a href="#L404"> 404</a>   decide</span>
+<span id="L405"><a href="#L405"> 405</a> </span>
+<span id="L406"><a href="#L406"> 406</a> lemma mem_ballList {d : ℤ × ℤ} (hd : Ball d) (hd0 : d ≠ (0, 0)) : d ∈ ballList := by</span>
+<span id="L407"><a href="#L407"> 407</a>   obtain ⟨x, y⟩ := d</span>
+<span id="L408"><a href="#L408"> 408</a>   simp only [Ball] at hd</span>
+<span id="L409"><a href="#L409"> 409</a>   have hx1 : -2 ≤ x := by omega</span>
+<span id="L410"><a href="#L410"> 410</a>   have hx2 : x ≤ 2 := by omega</span>
+<span id="L411"><a href="#L411"> 411</a>   have hy1 : -2 ≤ y := by omega</span>
+<span id="L412"><a href="#L412"> 412</a>   have hy2 : y ≤ 2 := by omega</span>
+<span id="L413"><a href="#L413"> 413</a>   interval_cases x &lt;;&gt; interval_cases y &lt;;&gt; simp_all [ballList]</span>
+<span id="L414"><a href="#L414"> 414</a> </span>
+<span id="L415"><a href="#L415"> 415</a> lemma act_zero : ∀ g : Fin 8, act g (0, 0) = (0, 0) := by decide</span>
+<span id="L416"><a href="#L416"> 416</a> </span>
+<span id="L417"><a href="#L417"> 417</a> /-- The view of a robot of a pair at the offset `d`. -/</span>
+<span id="L418"><a href="#L418"> 418</a> def pview (d : ℤ × ℤ) : TView 1 :=</span>
+<span id="L419"><a href="#L419"> 419</a>   ⟨0, List.ofFn (fun _ : Fin 1 =&gt; 1), canonF rotFrames (pairNb d)⟩</span>
+<span id="L420"><a href="#L420"> 420</a> </span>
+<span id="L421"><a href="#L421"> 421</a> lemma pview_neg {d : ℤ × ℤ} (hd : Ball d) (hd0 : d ≠ (0, 0)) : pview (-d) = pview d := by</span>
+<span id="L422"><a href="#L422"> 422</a>   unfold pview; rw [(pair_check d (mem_ballList hd hd0)).1]</span>
+<span id="L423"><a href="#L423"> 423</a> </span>
+<span id="L424"><a href="#L424"> 424</a> lemma move_neg {d : ℤ × ℤ} (hd : Ball d) (hd0 : d ≠ (0, 0)) (m : TMove) :</span>
+<span id="L425"><a href="#L425"> 425</a>     act (canonFrame rotFrames (pairNb (-d))) m.vec = -act (canonFrame rotFrames (pairNb d)) m.vec := by</span>
+<span id="L426"><a href="#L426"> 426</a>   cases m with</span>
+<span id="L427"><a href="#L427"> 427</a>   | stay =&gt; simp only [TMove.vec, act_zero]; rfl</span>
+<span id="L428"><a href="#L428"> 428</a>   | step e =&gt; exact (pair_check d (mem_ballList hd hd0)).2 e</span>
+<span id="L429"><a href="#L429"> 429</a> </span>
+<span id="L430"><a href="#L430"> 430</a> /-- The third robot. -/</span>
+<span id="L431"><a href="#L431"> 431</a> def third (a b : Fin 3) : Fin 3 := ⟨(3 - a.val - b.val) % 3, Nat.mod_lt _ (by norm_num)⟩</span>
+<span id="L432"><a href="#L432"> 432</a> </span>
+<span id="L433"><a href="#L433"> 433</a> lemma third_spec : ∀ a b : Fin 3, a ≠ b → third a b ≠ a ∧ third a b ≠ b ∧ third b a = third a b ∧</span>
+<span id="L434"><a href="#L434"> 434</a>     ∀ m, m = a ∨ m = b ∨ m = third a b := by decide</span>
+<span id="L435"><a href="#L435"> 435</a> </span>
+<span id="L436"><a href="#L436"> 436</a> section pair</span>
+<span id="L437"><a href="#L437"> 437</a> </span>
+<span id="L438"><a href="#L438"> 438</a> variable {N k : ℕ}</span>
+<span id="L439"><a href="#L439"> 439</a> </span>
+<span id="L440"><a href="#L440"> 440</a> lemma ball_neg {u : ℤ × ℤ} (h : Ball u) : Ball (-u) := by</span>
+<span id="L441"><a href="#L441"> 441</a>   simp only [Ball, Prod.fst_neg, Prod.snd_neg] at *; omega</span>
+<span id="L442"><a href="#L442"> 442</a> </span>
+<span id="L443"><a href="#L443"> 443</a> /-- **Which robot is at a node near robot `a`**, when robot `b` is at the offset `d` and the third</span>
+<span id="L444"><a href="#L444"> 444</a> robot is far. -/</span>
+<span id="L445"><a href="#L445"> 445</a> lemma pair_at (hN : 9 ≤ N) (c : TConfig N N k 3) (a b : Fin 3) (hab : a ≠ b) (d : ℤ × ℤ)</span>
+<span id="L446"><a href="#L446"> 446</a>     (hd : Ball d) (hB : (c b).pos = (c a).pos + proj N d)</span>
+<span id="L447"><a href="#L447"> 447</a>     (hL : ∀ u, Ball u → (c (third a b)).pos ≠ (c a).pos + proj N u)</span>
+<span id="L448"><a href="#L448"> 448</a>     (x : ℤ × ℤ) (hx : Ball x) (m : Fin 3) :</span>
+<span id="L449"><a href="#L449"> 449</a>     (c m).pos = (c a).pos + proj N x ↔ (m = a ∧ x = (0, 0)) ∨ (m = b ∧ x = d) := by</span>
+<span id="L450"><a href="#L450"> 450</a>   obtain ⟨hla, hlb, -, hcases⟩ := third_spec a b hab</span>
+<span id="L451"><a href="#L451"> 451</a>   have inj : ∀ y z : ℤ × ℤ, Ball y → Ball z →</span>
+<span id="L452"><a href="#L452"> 452</a>       ((c a).pos + proj N y = (c a).pos + proj N z ↔ y = z) := by</span>
+<span id="L453"><a href="#L453"> 453</a>     intro y z hy hz</span>
+<span id="L454"><a href="#L454"> 454</a>     constructor</span>
+<span id="L455"><a href="#L455"> 455</a>     · intro h; exact proj_inj hN (add_left_cancel h) (by simp [Sm, Ball] at *; omega)</span>
+<span id="L456"><a href="#L456"> 456</a>     · rintro rfl; rfl</span>
+<span id="L457"><a href="#L457"> 457</a>   rcases hcases m with rfl | rfl | rfl</span>
+<span id="L458"><a href="#L458"> 458</a>   · have e : (c m).pos = (c m).pos + proj N x ↔ x = (0, 0) := by</span>
+<span id="L459"><a href="#L459"> 459</a>       have := inj (0, 0) x (by decide) hx</span>
+<span id="L460"><a href="#L460"> 460</a>       rw [show proj N ((0, 0) : ℤ × ℤ) = 0 from proj_zero, add_zero] at this</span>
+<span id="L461"><a href="#L461"> 461</a>       rw [this, eq_comm]</span>
+<span id="L462"><a href="#L462"> 462</a>     rw [e]; simp [hab]</span>
+<span id="L463"><a href="#L463"> 463</a>   · rw [hB, inj d x hd hx, eq_comm]; simp [Ne.symm hab]</span>
+<span id="L464"><a href="#L464"> 464</a>   · constructor</span>
+<span id="L465"><a href="#L465"> 465</a>     · intro h; exact absurd h (hL x hx)</span>
+<span id="L466"><a href="#L466"> 466</a>     · rintro (⟨h, -⟩ | ⟨h, -⟩)</span>
+<span id="L467"><a href="#L467"> 467</a>       · exact absurd h hla</span>
+<span id="L468"><a href="#L468"> 468</a>       · exact absurd h hlb</span>
+<span id="L469"><a href="#L469"> 469</a> </span>
+<span id="L470"><a href="#L470"> 470</a> /-- **The neighbourhood of a robot of a pair**, the third robot far. -/</span>
+<span id="L471"><a href="#L471"> 471</a> lemma wcell_pair (hN : 9 ≤ N) (c : TConfig N N 1 3) (a b : Fin 3) (hab : a ≠ b) (d : ℤ × ℤ)</span>
+<span id="L472"><a href="#L472"> 472</a>     (hd : Ball d) (hB : (c b).pos = (c a).pos + proj N d)</span>
+<span id="L473"><a href="#L473"> 473</a>     (hL : ∀ u, Ball u → (c (third a b)).pos ≠ (c a).pos + proj N u)</span>
+<span id="L474"><a href="#L474"> 474</a>     (o : ℤ × ℤ) (ho : Ball o) (hfar : isFar o = true → Ball (half o)) :</span>
+<span id="L475"><a href="#L475"> 475</a>     wcell c (c a).pos o = pairNb d o := by</span>
+<span id="L476"><a href="#L476"> 476</a>   have hat := pair_at hN c a b hab d hd hB hL</span>
+<span id="L477"><a href="#L477"> 477</a>   have hcond : (isFar o = true ∧ occT c (shift (c a).pos (half o))) ↔</span>
+<span id="L478"><a href="#L478"> 478</a>       (isFar o = true ∧ (half o = (0, 0) ∨ half o = d)) := by</span>
+<span id="L479"><a href="#L479"> 479</a>     constructor</span>
+<span id="L480"><a href="#L480"> 480</a>     · rintro ⟨hf, m, hm⟩</span>
+<span id="L481"><a href="#L481"> 481</a>       rw [shift_eq, hat _ (hfar hf)] at hm</span>
+<span id="L482"><a href="#L482"> 482</a>       rcases hm with ⟨-, h⟩ | ⟨-, h⟩</span>
+<span id="L483"><a href="#L483"> 483</a>       · exact ⟨hf, Or.inl h⟩</span>
+<span id="L484"><a href="#L484"> 484</a>       · exact ⟨hf, Or.inr h⟩</span>
+<span id="L485"><a href="#L485"> 485</a>     · rintro ⟨hf, h⟩</span>
+<span id="L486"><a href="#L486"> 486</a>       refine ⟨hf, ?_⟩</span>
+<span id="L487"><a href="#L487"> 487</a>       rcases h with h | h</span>
+<span id="L488"><a href="#L488"> 488</a>       · exact ⟨a, by rw [shift_eq, hat _ (hfar hf)]; exact Or.inl ⟨rfl, h⟩⟩</span>
+<span id="L489"><a href="#L489"> 489</a>       · exact ⟨b, by rw [shift_eq, hat _ (hfar hf)]; exact Or.inr ⟨rfl, h⟩⟩</span>
+<span id="L490"><a href="#L490"> 490</a>   unfold wcell pairNb</span>
+<span id="L491"><a href="#L491"> 491</a>   by_cases hc : isFar o = true ∧ (half o = (0, 0) ∨ half o = d)</span>
+<span id="L492"><a href="#L492"> 492</a>   · rw [if_pos (hcond.2 hc), if_pos hc]</span>
+<span id="L493"><a href="#L493"> 493</a>   · rw [if_neg (mt hcond.1 hc), if_neg hc]</span>
+<span id="L494"><a href="#L494"> 494</a>     unfold contentT</span>
+<span id="L495"><a href="#L495"> 495</a>     congr 2</span>
+<span id="L496"><a href="#L496"> 496</a>     funext q</span>
+<span id="L497"><a href="#L497"> 497</a>     unfold countT</span>
+<span id="L498"><a href="#L498"> 498</a>     rw [shift_eq]</span>
+<span id="L499"><a href="#L499"> 499</a>     have e : (Finset.univ.filter fun m =&gt; (c m).pos = (c a).pos + proj N o ∧ (c m).col = q) =</span>
+<span id="L500"><a href="#L500"> 500</a>         (Finset.univ.filter fun m =&gt; m = a ∧ o = (0, 0)) ∪</span>
+<span id="L501"><a href="#L501"> 501</a>           (Finset.univ.filter fun m =&gt; m = b ∧ o = d) := by</span>
+<span id="L502"><a href="#L502"> 502</a>       ext m</span>
+<span id="L503"><a href="#L503"> 503</a>       simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union, hat o ho,</span>
+<span id="L504"><a href="#L504"> 504</a>         Subsingleton.elim (c m).col q, and_true]</span>
+<span id="L505"><a href="#L505"> 505</a>     have cnt : ∀ (x : Fin 3) (P : Prop) [Decidable P],</span>
+<span id="L506"><a href="#L506"> 506</a>         (Finset.univ.filter fun m =&gt; m = x ∧ P).card = if P then 1 else 0 := by</span>
+<span id="L507"><a href="#L507"> 507</a>       intro x P _</span>
+<span id="L508"><a href="#L508"> 508</a>       by_cases hP : P</span>
+<span id="L509"><a href="#L509"> 509</a>       · simp only [hP, and_true, if_true]</span>
+<span id="L510"><a href="#L510"> 510</a>         rw [Finset.filter_eq&#x27; Finset.univ x]; simp</span>
+<span id="L511"><a href="#L511"> 511</a>       · simp [hP]</span>
+<span id="L512"><a href="#L512"> 512</a>     rw [e, Finset.card_union_of_disjoint, cnt, cnt]</span>
+<span id="L513"><a href="#L513"> 513</a>     · rw [Finset.disjoint_filter]</span>
+<span id="L514"><a href="#L514"> 514</a>       rintro m - ⟨h1, -⟩ ⟨h2, -⟩</span>
+<span id="L515"><a href="#L515"> 515</a>       exact hab (h1.symm.trans h2)</span>
+<span id="L516"><a href="#L516"> 516</a> </span>
+<span id="L517"><a href="#L517"> 517</a> /-- **The view and the canonical frame of a robot of a pair.** -/</span>
+<span id="L518"><a href="#L518"> 518</a> lemma view_pair (hN : 9 ≤ N) (c : TConfig N N 1 3) (a b : Fin 3) (hab : a ≠ b) (d : ℤ × ℤ)</span>
+<span id="L519"><a href="#L519"> 519</a>     (hd : Ball d) (hd0 : d ≠ (0, 0)) (hB : (c b).pos = (c a).pos + proj N d)</span>
+<span id="L520"><a href="#L520"> 520</a>     (hL : ∀ u, Ball u → (c (third a b)).pos ≠ (c a).pos + proj N u) :</span>
+<span id="L521"><a href="#L521"> 521</a>     viewT rotFrames c a = pview d ∧</span>
+<span id="L522"><a href="#L522"> 522</a>       canonFrame rotFrames (wcell c (c a).pos) = canonFrame rotFrames (pairNb d) := by</span>
+<span id="L523"><a href="#L523"> 523</a>   have hs : ∀ g j, wcell c (c a).pos (act g (slot j)) = pairNb d (act g (slot j)) := by</span>
+<span id="L524"><a href="#L524"> 524</a>     intro g j</span>
+<span id="L525"><a href="#L525"> 525</a>     obtain ⟨-, hb, -, hfar⟩ := act_slot_facts g j</span>
+<span id="L526"><a href="#L526"> 526</a>     exact wcell_pair hN c a b hab d hd hB hL _ hb (fun hf =&gt; (hfar hf).1)</span>
+<span id="L527"><a href="#L527"> 527</a>   refine ⟨?_, canonFrame_congr rotFrames hs⟩</span>
+<span id="L528"><a href="#L528"> 528</a>   have h0 := wcell_pair hN c a b hab d hd hB hL (0, 0) (by decide) (by decide)</span>
+<span id="L529"><a href="#L529"> 529</a>   rw [wcell_zero] at h0</span>
+<span id="L530"><a href="#L530"> 530</a>   have hp : pairNb d (0, 0) = .node (List.ofFn fun _ : Fin 1 =&gt; 1) := by</span>
+<span id="L531"><a href="#L531"> 531</a>     unfold pairNb</span>
+<span id="L532"><a href="#L532"> 532</a>     have hf : isFar (0, 0) = false := by decide</span>
+<span id="L533"><a href="#L533"> 533</a>     rw [if_neg (by rw [hf]; simp)]</span>
+<span id="L534"><a href="#L534"> 534</a>     simp [Ne.symm hd0]</span>
+<span id="L535"><a href="#L535"> 535</a>   rw [hp] at h0</span>
+<span id="L536"><a href="#L536"> 536</a>   injection h0 with h0</span>
+<span id="L537"><a href="#L537"> 537</a>   unfold viewT pview</span>
+<span id="L538"><a href="#L538"> 538</a>   rw [h0, canonF_congr rotFrames hs]</span>
+<span id="L539"><a href="#L539"> 539</a>   simp only [TView.mk.injEq, and_true]</span>
+<span id="L540"><a href="#L540"> 540</a>   exact Subsingleton.elim _ _</span>
+<span id="L541"><a href="#L541"> 541</a> </span>
+<span id="L542"><a href="#L542"> 542</a> end pair</span>
+<span id="L543"><a href="#L543"> 543</a> </span>
+<span id="L544"><a href="#L544"> 544</a> </span>
+<span id="L545"><a href="#L545"> 545</a> /-! ## The pair phase -/</span>
+<span id="L546"><a href="#L546"> 546</a> </span>
+<span id="L547"><a href="#L547"> 547</a> /-- The Manhattan ball of radius `r` (linear constraints, for `omega`). -/</span>
+<span id="L548"><a href="#L548"> 548</a> def BallN (r : ℤ) (o : ℤ × ℤ) : Prop :=</span>
+<span id="L549"><a href="#L549"> 549</a>   o.1 + o.2 ≤ r ∧ o.1 - o.2 ≤ r ∧ -o.1 + o.2 ≤ r ∧ -o.1 - o.2 ≤ r</span>
+<span id="L550"><a href="#L550"> 550</a> </span>
+<span id="L551"><a href="#L551"> 551</a> instance (r : ℤ) (o : ℤ × ℤ) : Decidable (BallN r o) := by unfold BallN; infer_instance</span>
+<span id="L552"><a href="#L552"> 552</a> </span>
+<span id="L553"><a href="#L553"> 553</a> /-- A move, in any frame, is a step of Manhattan length at most one. -/</span>
+<span id="L554"><a href="#L554"> 554</a> lemma act_move_ball (g : Fin 8) (m : TMove) : BallN 1 (act g m.vec) := by</span>
+<span id="L555"><a href="#L555"> 555</a>   cases m with</span>
+<span id="L556"><a href="#L556"> 556</a>   | stay =&gt; revert g; decide</span>
+<span id="L557"><a href="#L557"> 557</a>   | step d =&gt; revert g d; decide</span>
+<span id="L558"><a href="#L558"> 558</a> </span>
+<span id="L559"><a href="#L559"> 559</a> section phase2</span>
+<span id="L560"><a href="#L560"> 560</a> </span>
+<span id="L561"><a href="#L561"> 561</a> variable {N : ℕ}</span>
+<span id="L562"><a href="#L562"> 562</a> </span>
+<span id="L563"><a href="#L563"> 563</a> /-- The node `L` is at Manhattan distance more than six from the nodes `A` and `B`. -/</span>
+<span id="L564"><a href="#L564"> 564</a> def Far (A B L : Pos N N) : Prop := ∀ u, BallN 6 u → L ≠ A + proj N u ∧ L ≠ B + proj N u</span>
+<span id="L565"><a href="#L565"> 565</a> </span>
+<span id="L566"><a href="#L566"> 566</a> /-- **A good pair**: robots `a` and `b` see each other, the third robot is far from both. -/</span>
+<span id="L567"><a href="#L567"> 567</a> def Good (c : TConfig N N 1 3) (a b : Fin 3) : Prop :=</span>
+<span id="L568"><a href="#L568"> 568</a>   ∃ d, Ball d ∧ (c b).pos = (c a).pos + proj N d ∧ Far (c a).pos (c b).pos (c (third a b)).pos</span>
+<span id="L569"><a href="#L569"> 569</a> </span>
+<span id="L570"><a href="#L570"> 570</a> lemma neg_ne_zero&#x27; {d : ℤ × ℤ} (h : d ≠ (0, 0)) : -d ≠ (0, 0) := by</span>
+<span id="L571"><a href="#L571"> 571</a>   intro h&#x27;</span>
+<span id="L572"><a href="#L572"> 572</a>   apply h</span>
+<span id="L573"><a href="#L573"> 573</a>   simp only [Prod.ext_iff, Prod.fst_neg, Prod.snd_neg] at h&#x27; ⊢</span>
+<span id="L574"><a href="#L574"> 574</a>   omega</span>
+<span id="L575"><a href="#L575"> 575</a> </span>
+<span id="L576"><a href="#L576"> 576</a> lemma sep_symm {p q : Pos N N} (h : ∀ u, Ball u → q ≠ p + proj N u) :</span>
+<span id="L577"><a href="#L577"> 577</a>     ∀ u, Ball u → p ≠ q + proj N u := by</span>
+<span id="L578"><a href="#L578"> 578</a>   intro u hu e</span>
+<span id="L579"><a href="#L579"> 579</a>   apply h (-u) (ball_neg hu)</span>
+<span id="L580"><a href="#L580"> 580</a>   rw [e, proj_neg]; abel</span>
+<span id="L581"><a href="#L581"> 581</a> </span>
+<span id="L582"><a href="#L582"> 582</a> /-- **The third robot stays far**: the pair drifts by `α` (half the change of its offset), the</span>
+<span id="L583"><a href="#L583"> 583</a> third robot by `w`. -/</span>
+<span id="L584"><a href="#L584"> 584</a> lemma far_sep {A0 L0 A B L : Pos N N} {d0 α d w : ℤ × ℤ} (hd0 : Ball d0)</span>
+<span id="L585"><a href="#L585"> 585</a>     (hfar : Far A0 (A0 + proj N d0) L0) (hd : BallN 4 d) (hα1 : α.1 * 2 = d0.1 - d.1)</span>
+<span id="L586"><a href="#L586"> 586</a>     (hα2 : α.2 * 2 = d0.2 - d.2) (hw : w.2 = 0 ∧ -1 ≤ w.1 ∧ w.1 ≤ 1)</span>
+<span id="L587"><a href="#L587"> 587</a>     (hA : A = A0 + proj N α) (hB : B = A0 + proj N (α + d)) (hL : L = L0 + proj N w) :</span>
+<span id="L588"><a href="#L588"> 588</a>     ∀ u, Ball u → L ≠ A + proj N u ∧ L ≠ B + proj N u := by</span>
+<span id="L589"><a href="#L589"> 589</a>   intro u hu</span>
+<span id="L590"><a href="#L590"> 590</a>   constructor</span>
+<span id="L591"><a href="#L591"> 591</a>   · intro h</span>
+<span id="L592"><a href="#L592"> 592</a>     refine (hfar (α + u - w) ?_).1 ?_</span>
+<span id="L593"><a href="#L593"> 593</a>     · simp only [BallN, Ball, Prod.fst_add, Prod.snd_add, Prod.fst_sub, Prod.snd_sub] at *</span>
+<span id="L594"><a href="#L594"> 594</a>       omega</span>
+<span id="L595"><a href="#L595"> 595</a>     · rw [hL, hA] at h</span>
+<span id="L596"><a href="#L596"> 596</a>       rw [eq_sub_of_add_eq h]; simp only [proj_add, proj_sub, proj_neg]; abel</span>
+<span id="L597"><a href="#L597"> 597</a>   · intro h</span>
+<span id="L598"><a href="#L598"> 598</a>     refine (hfar (-α + u - w) ?_).2 ?_</span>
+<span id="L599"><a href="#L599"> 599</a>     · simp only [BallN, Ball, Prod.fst_add, Prod.snd_add, Prod.fst_sub, Prod.snd_sub,</span>
+<span id="L600"><a href="#L600"> 600</a>         Prod.fst_neg, Prod.snd_neg] at *</span>
+<span id="L601"><a href="#L601"> 601</a>       omega</span>
+<span id="L602"><a href="#L602"> 602</a>     · have hv : α + d = d0 + -α := by</span>
+<span id="L603"><a href="#L603"> 603</a>         ext &lt;;&gt; simp only [Prod.fst_add, Prod.snd_add, Prod.fst_neg, Prod.snd_neg] &lt;;&gt; omega</span>
+<span id="L604"><a href="#L604"> 604</a>       rw [hL, hB, hv] at h</span>
+<span id="L605"><a href="#L605"> 605</a>       rw [eq_sub_of_add_eq h]; simp only [proj_add, proj_sub, proj_neg]; abel</span>
+<span id="L606"><a href="#L606"> 606</a> </span>
+<span id="L607"><a href="#L607"> 607</a> lemma allIso_of_sep {k : ℕ} (c : TConfig N N k 3) (a b : Fin 3) (hab : a ≠ b)</span>
+<span id="L608"><a href="#L608"> 608</a>     (h1 : ∀ u, Ball u → (c b).pos ≠ (c a).pos + proj N u)</span>
+<span id="L609"><a href="#L609"> 609</a>     (h2 : ∀ u, Ball u → (c (third a b)).pos ≠ (c a).pos + proj N u)</span>
+<span id="L610"><a href="#L610"> 610</a>     (h3 : ∀ u, Ball u → (c (third a b)).pos ≠ (c b).pos + proj N u) : AllIso c := by</span>
+<span id="L611"><a href="#L611"> 611</a>   obtain ⟨-, -, -, hcases⟩ := third_spec a b hab</span>
+<span id="L612"><a href="#L612"> 612</a>   intro i j hji u hu</span>
+<span id="L613"><a href="#L613"> 613</a>   rcases hcases i with hi | hi | hi &lt;;&gt; rcases hcases j with hj | hj | hj &lt;;&gt;</span>
+<span id="L614"><a href="#L614"> 614</a>     rw [hi, hj] at hji ⊢ &lt;;&gt;</span>
+<span id="L615"><a href="#L615"> 615</a>     first</span>
+<span id="L616"><a href="#L616"> 616</a>     | exact absurd rfl hji</span>
+<span id="L617"><a href="#L617"> 617</a>     | exact h1 u hu</span>
+<span id="L618"><a href="#L618"> 618</a>     | exact sep_symm h1 u hu</span>
+<span id="L619"><a href="#L619"> 619</a>     | exact h2 u hu</span>
+<span id="L620"><a href="#L620"> 620</a>     | exact sep_symm h2 u hu</span>
+<span id="L621"><a href="#L621"> 621</a>     | exact h3 u hu</span>
+<span id="L622"><a href="#L622"> 622</a>     | exact sep_symm h3 u hu</span>
+<span id="L623"><a href="#L623"> 623</a> </span>
+<span id="L624"><a href="#L624"> 624</a> variable (rule : TView 1 → Fin 1 × TMove) (start : ∀ C R : ℕ, TConfig C R 1 3)</span>
+<span id="L625"><a href="#L625"> 625</a> </span>
+<span id="L626"><a href="#L626"> 626</a> /-- **One round of a good pair**: the two robots step by `μ` and `-μ`, the third robot by the</span>
+<span id="L627"><a href="#L627"> 627</a> step of a robot that sees nobody. -/</span>
+<span id="L628"><a href="#L628"> 628</a> lemma stepII (hN : 9 ≤ N) (t : ℕ) (c : TConfig N N 1 3)</span>
+<span id="L629"><a href="#L629"> 629</a>     (hcolc : ∀ i j, (c i).pos = (c j).pos → i = j)</span>
+<span id="L630"><a href="#L630"> 630</a>     (a b : Fin 3) (hab : a ≠ b) (A0 L0 : Pos N N) (d0 : ℤ × ℤ) (hd0 : Ball d0)</span>
+<span id="L631"><a href="#L631"> 631</a>     (hfar : Far A0 (A0 + proj N d0) L0) (α d w : ℤ × ℤ) (hd : Ball d)</span>
+<span id="L632"><a href="#L632"> 632</a>     (hα1 : α.1 * 2 = d0.1 - d.1) (hα2 : α.2 * 2 = d0.2 - d.2)</span>
+<span id="L633"><a href="#L633"> 633</a>     (hw : w.2 = 0 ∧ -1 ≤ w.1 ∧ w.1 ≤ 1)</span>
+<span id="L634"><a href="#L634"> 634</a>     (ha : (c a).pos = A0 + proj N α) (hb : (c b).pos = A0 + proj N (α + d))</span>
+<span id="L635"><a href="#L635"> 635</a>     (hl : (c (third a b)).pos = L0 + proj N w) :</span>
+<span id="L636"><a href="#L636"> 636</a>     ∃ μ : ℤ × ℤ, BallN 1 μ ∧</span>
+<span id="L637"><a href="#L637"> 637</a>       (stepT rotFrames (alg3 rule start) (strat rule t c) c a).pos = A0 + proj N (α + μ) ∧</span>
+<span id="L638"><a href="#L638"> 638</a>       (stepT rotFrames (alg3 rule start) (strat rule t c) c b).pos =</span>
+<span id="L639"><a href="#L639"> 639</a>         A0 + proj N (α + μ + (d - μ - μ)) ∧</span>
+<span id="L640"><a href="#L640"> 640</a>       (stepT rotFrames (alg3 rule start) (strat rule t c) c (third a b)).pos =</span>
+<span id="L641"><a href="#L641"> 641</a>         L0 + proj N (w + isoMove rule t) := by</span>
+<span id="L642"><a href="#L642"> 642</a>   obtain ⟨hla, hlb, hba, hcases⟩ := third_spec a b hab</span>
+<span id="L643"><a href="#L643"> 643</a>   have hBd : (c b).pos = (c a).pos + proj N d := by rw [hb, ha, proj_add, add_assoc]</span>
+<span id="L644"><a href="#L644"> 644</a>   have hd0&#x27; : d ≠ (0, 0) := by</span>
+<span id="L645"><a href="#L645"> 645</a>     rintro rfl</span>
+<span id="L646"><a href="#L646"> 646</a>     apply hab</span>
+<span id="L647"><a href="#L647"> 647</a>     apply hcolc</span>
+<span id="L648"><a href="#L648"> 648</a>     rw [hBd]; simp [proj]</span>
+<span id="L649"><a href="#L649"> 649</a>   have hsep := far_sep hd0 hfar (show BallN 4 d by simp only [BallN, Ball] at *; omega)</span>
+<span id="L650"><a href="#L650"> 650</a>     hα1 hα2 hw ha hb hl</span>
+<span id="L651"><a href="#L651"> 651</a>   have hLa : ∀ u, Ball u → (c (third a b)).pos ≠ (c a).pos + proj N u :=</span>
+<span id="L652"><a href="#L652"> 652</a>     fun u hu =&gt; (hsep u hu).1</span>
+<span id="L653"><a href="#L653"> 653</a>   have hLb : ∀ u, Ball u → (c (third a b)).pos ≠ (c b).pos + proj N u :=</span>
+<span id="L654"><a href="#L654"> 654</a>     fun u hu =&gt; (hsep u hu).2</span>
+<span id="L655"><a href="#L655"> 655</a>   have hAB&#x27; : (c a).pos = (c b).pos + proj N (-d) := by rw [hBd, proj_neg]; abel</span>
+<span id="L656"><a href="#L656"> 656</a>   have hLb&#x27; : ∀ u, Ball u → (c (third b a)).pos ≠ (c b).pos + proj N u := by rw [hba]; exact hLb</span>
+<span id="L657"><a href="#L657"> 657</a>   obtain ⟨va, fa⟩ := view_pair hN c a b hab d hd hd0&#x27; hBd hLa</span>
+<span id="L658"><a href="#L658"> 658</a>   obtain ⟨vb, fb⟩ := view_pair hN c b a (Ne.symm hab) (-d) (ball_neg hd) (neg_ne_zero&#x27; hd0&#x27;)</span>
+<span id="L659"><a href="#L659"> 659</a>     hAB&#x27; hLb&#x27;</span>
+<span id="L660"><a href="#L660"> 660</a>   have nIa : ¬ Iso c a := fun h =&gt; h b (Ne.symm hab) d hd hBd</span>
+<span id="L661"><a href="#L661"> 661</a>   have nIb : ¬ Iso c b := fun h =&gt; h a hab (-d) (ball_neg hd) hAB&#x27;</span>
+<span id="L662"><a href="#L662"> 662</a>   have Il : Iso c (third a b) := by</span>
+<span id="L663"><a href="#L663"> 663</a>     intro j hj u hu</span>
+<span id="L664"><a href="#L664"> 664</a>     rcases hcases j with h | h | h &lt;;&gt; rw [h] at hj ⊢</span>
+<span id="L665"><a href="#L665"> 665</a>     · exact sep_symm hLa u hu</span>
+<span id="L666"><a href="#L666"> 666</a>     · exact sep_symm hLb u hu</span>
+<span id="L667"><a href="#L667"> 667</a>     · exact absurd rfl hj</span>
+<span id="L668"><a href="#L668"> 668</a>   obtain ⟨μ, hμ⟩ : ∃ μ, μ = act (canonFrame rotFrames (pairNb d)) (rule (pview d)).2.vec :=</span>
+<span id="L669"><a href="#L669"> 669</a>     ⟨_, rfl⟩</span>
+<span id="L670"><a href="#L670"> 670</a>   refine ⟨μ, hμ ▸ act_move_ball _ _, ?_, ?_, ?_⟩</span>
+<span id="L671"><a href="#L671"> 671</a>   · show shift (c a).pos (act (strat rule t c a) (rule (viewT rotFrames c a)).2.vec) = _</span>
+<span id="L672"><a href="#L672"> 672</a>     have hs : strat rule t c a = canonFrame rotFrames (pairNb d) := by</span>
+<span id="L673"><a href="#L673"> 673</a>       unfold strat; rw [if_neg nIa, fa]</span>
+<span id="L674"><a href="#L674"> 674</a>     rw [hs, va, ← hμ, shift_eq, ha, proj_add, add_assoc]</span>
+<span id="L675"><a href="#L675"> 675</a>   · show shift (c b).pos (act (strat rule t c b) (rule (viewT rotFrames c b)).2.vec) = _</span>
+<span id="L676"><a href="#L676"> 676</a>     have hs : strat rule t c b = canonFrame rotFrames (pairNb (-d)) := by</span>
+<span id="L677"><a href="#L677"> 677</a>       unfold strat; rw [if_neg nIb, fb]</span>
+<span id="L678"><a href="#L678"> 678</a>     rw [hs, vb, pview_neg hd hd0&#x27;, move_neg hd hd0&#x27;, ← hμ, shift_eq, hb, add_assoc, ← proj_add]</span>
+<span id="L679"><a href="#L679"> 679</a>     congr 2; abel</span>
+<span id="L680"><a href="#L680"> 680</a>   · show shift (c (third a b)).pos (act (strat rule t c (third a b))</span>
+<span id="L681"><a href="#L681"> 681</a>       (rule (viewT rotFrames c (third a b))).2.vec) = _</span>
+<span id="L682"><a href="#L682"> 682</a>     have hv := viewT_iso hN c (third a b) Il</span>
+<span id="L683"><a href="#L683"> 683</a>     have hs : strat rule t c (third a b) = isoFrame (rule isoView).2 (decide (t % 2 = 0)) := by</span>
+<span id="L684"><a href="#L684"> 684</a>       unfold strat; rw [if_pos Il, hv]</span>
+<span id="L685"><a href="#L685"> 685</a>     rw [hs, hv, shift_eq, hl, add_assoc, ← proj_add]; rfl</span>
+<span id="L686"><a href="#L686"> 686</a> </span>
+<span id="L687"><a href="#L687"> 687</a> /-- **The pair phase**: from a good pair, either every robot sees nobody at some round, or the</span>
+<span id="L688"><a href="#L688"> 688</a> robots stay for ever within distance four of their nodes of the first round. -/</span>
+<span id="L689"><a href="#L689"> 689</a> theorem phaseII (hN : 9 ≤ N)</span>
+<span id="L690"><a href="#L690"> 690</a>     (hcol : ∀ t i j, (srun rule start N t i).pos = (srun rule start N t j).pos → i = j)</span>
+<span id="L691"><a href="#L691"> 691</a>     (t0 : ℕ) (a b : Fin 3) (hab : a ≠ b) (hg : Good (srun rule start N t0) a b) :</span>
+<span id="L692"><a href="#L692"> 692</a>     (∃ T, AllIso (srun rule start N T)) ∨</span>
+<span id="L693"><a href="#L693"> 693</a>       ∀ n m, ∃ m&#x27; z, Sm 4 z ∧</span>
+<span id="L694"><a href="#L694"> 694</a>         (srun rule start N (t0 + n) m).pos = (srun rule start N t0 m&#x27;).pos + proj N z := by</span>
+<span id="L695"><a href="#L695"> 695</a>   obtain ⟨d0, hd0, hB0, hfar⟩ := hg</span>
+<span id="L696"><a href="#L696"> 696</a>   obtain ⟨hla, hlb, -, hcases⟩ := third_spec a b hab</span>
+<span id="L697"><a href="#L697"> 697</a>   rw [hB0] at hfar</span>
+<span id="L698"><a href="#L698"> 698</a>   have key : ∀ n, (∃ α d : ℤ × ℤ, Ball d ∧ α.1 * 2 = d0.1 - d.1 ∧ α.2 * 2 = d0.2 - d.2 ∧</span>
+<span id="L699"><a href="#L699"> 699</a>       (srun rule start N (t0 + n) a).pos = (srun rule start N t0 a).pos + proj N α ∧</span>
+<span id="L700"><a href="#L700"> 700</a>       (srun rule start N (t0 + n) b).pos = (srun rule start N t0 a).pos + proj N (α + d) ∧</span>
+<span id="L701"><a href="#L701"> 701</a>       (srun rule start N (t0 + n) (third a b)).pos =</span>
+<span id="L702"><a href="#L702"> 702</a>         (srun rule start N t0 (third a b)).pos + proj N (W rule t0 n)) ∨</span>
+<span id="L703"><a href="#L703"> 703</a>       ∃ T, AllIso (srun rule start N T) := by</span>
+<span id="L704"><a href="#L704"> 704</a>     intro n</span>
+<span id="L705"><a href="#L705"> 705</a>     induction n with</span>
+<span id="L706"><a href="#L706"> 706</a>     | zero =&gt;</span>
+<span id="L707"><a href="#L707"> 707</a>       left</span>
+<span id="L708"><a href="#L708"> 708</a>       refine ⟨(0, 0), d0, hd0, by simp, by simp, ?_, ?_, ?_⟩</span>
+<span id="L709"><a href="#L709"> 709</a>       · simp [proj]</span>
+<span id="L710"><a href="#L710"> 710</a>       · rw [Nat.add_zero, hB0]; simp [proj]</span>
+<span id="L711"><a href="#L711"> 711</a>       · rw [W_zero]; simp [proj]</span>
+<span id="L712"><a href="#L712"> 712</a>     | succ n ih =&gt;</span>
+<span id="L713"><a href="#L713"> 713</a>       rcases ih with ⟨α, d, hd, h1, h2, ha, hb, hl⟩ | h</span>
+<span id="L714"><a href="#L714"> 714</a>       · obtain ⟨μ, hμ, ha&#x27;, hb&#x27;, hl&#x27;⟩ := stepII rule start hN (t0 + n) (srun rule start N (t0 + n))</span>
+<span id="L715"><a href="#L715"> 715</a>           (hcol _) a b hab _ _ d0 hd0 hfar α d (W rule t0 n) hd h1 h2 (W_small rule t0 n) ha hb hl</span>
+<span id="L716"><a href="#L716"> 716</a>         have ha2 : (srun rule start N (t0 + (n + 1)) a).pos = _ := ha&#x27;</span>
+<span id="L717"><a href="#L717"> 717</a>         have hb2 : (srun rule start N (t0 + (n + 1)) b).pos = _ := hb&#x27;</span>
+<span id="L718"><a href="#L718"> 718</a>         have hl2 : (srun rule start N (t0 + (n + 1)) (third a b)).pos =</span>
+<span id="L719"><a href="#L719"> 719</a>             (srun rule start N t0 (third a b)).pos + proj N (W rule t0 (n + 1)) := by</span>
+<span id="L720"><a href="#L720"> 720</a>           rw [W_succ]; exact hl&#x27;</span>
+<span id="L721"><a href="#L721"> 721</a>         by_cases hd&#x27; : Ball (d - μ - μ)</span>
+<span id="L722"><a href="#L722"> 722</a>         · left</span>
+<span id="L723"><a href="#L723"> 723</a>           refine ⟨α + μ, d - μ - μ, hd&#x27;, ?_, ?_, ha2, hb2, hl2⟩</span>
+<span id="L724"><a href="#L724"> 724</a>           · simp only [Prod.fst_add, Prod.fst_sub]; omega</span>
+<span id="L725"><a href="#L725"> 725</a>           · simp only [Prod.snd_add, Prod.snd_sub]; omega</span>
+<span id="L726"><a href="#L726"> 726</a>         · right</span>
+<span id="L727"><a href="#L727"> 727</a>           refine ⟨t0 + (n + 1), ?_⟩</span>
+<span id="L728"><a href="#L728"> 728</a>           have hd4 : BallN 4 (d - μ - μ) := by</span>
+<span id="L729"><a href="#L729"> 729</a>             simp only [BallN, Ball, Sm, Prod.fst_sub, Prod.snd_sub] at *; omega</span>
+<span id="L730"><a href="#L730"> 730</a>           have hsep := far_sep hd0 hfar hd4</span>
+<span id="L731"><a href="#L731"> 731</a>             (show (α + μ).1 * 2 = d0.1 - (d - μ - μ).1 by</span>
+<span id="L732"><a href="#L732"> 732</a>               simp only [Prod.fst_add, Prod.fst_sub]; omega)</span>
+<span id="L733"><a href="#L733"> 733</a>             (show (α + μ).2 * 2 = d0.2 - (d - μ - μ).2 by</span>
+<span id="L734"><a href="#L734"> 734</a>               simp only [Prod.snd_add, Prod.snd_sub]; omega)</span>
+<span id="L735"><a href="#L735"> 735</a>             (W_small rule t0 (n + 1)) ha2 hb2 hl2</span>
+<span id="L736"><a href="#L736"> 736</a>           refine allIso_of_sep _ a b hab ?_ (fun u hu =&gt; (hsep u hu).1) (fun u hu =&gt; (hsep u hu).2)</span>
+<span id="L737"><a href="#L737"> 737</a>           intro u hu he</span>
+<span id="L738"><a href="#L738"> 738</a>           apply hd&#x27;</span>
+<span id="L739"><a href="#L739"> 739</a>           rw [hb2, ha2, proj_add, add_assoc] at he</span>
+<span id="L740"><a href="#L740"> 740</a>           have := proj_inj (x := d - μ - μ) (y := u) (by omega)</span>
+<span id="L741"><a href="#L741"> 741</a>             (add_left_cancel (add_left_cancel he))</span>
+<span id="L742"><a href="#L742"> 742</a>             (by simp only [BallN, Ball, Sm, Prod.fst_sub, Prod.snd_sub] at *; omega)</span>
+<span id="L743"><a href="#L743"> 743</a>           rw [this]; exact hu</span>
+<span id="L744"><a href="#L744"> 744</a>       · right; exact h</span>
+<span id="L745"><a href="#L745"> 745</a>   by_cases hT : ∃ T, AllIso (srun rule start N T)</span>
+<span id="L746"><a href="#L746"> 746</a>   · left; exact hT</span>
+<span id="L747"><a href="#L747"> 747</a>   · right</span>
+<span id="L748"><a href="#L748"> 748</a>     intro n m</span>
+<span id="L749"><a href="#L749"> 749</a>     rcases key n with ⟨α, d, hd, h1, h2, ha, hb, hl⟩ | h</span>
+<span id="L750"><a href="#L750"> 750</a>     · rcases hcases m with h | h | h &lt;;&gt; rw [h]</span>
+<span id="L751"><a href="#L751"> 751</a>       · exact ⟨a, α, by simp only [Sm, Ball] at *; omega, ha⟩</span>
+<span id="L752"><a href="#L752"> 752</a>       · exact ⟨a, α + d, by</span>
+<span id="L753"><a href="#L753"> 753</a>           simp only [Sm, Ball, Prod.fst_add, Prod.snd_add] at *; omega, hb⟩</span>
+<span id="L754"><a href="#L754"> 754</a>       · obtain ⟨w1, w2, w3⟩ := W_small rule t0 n</span>
+<span id="L755"><a href="#L755"> 755</a>         exact ⟨third a b, W rule t0 n, by simp only [Sm]; omega, hl⟩</span>
+<span id="L756"><a href="#L756"> 756</a>     · exact absurd h hT</span>
+<span id="L757"><a href="#L757"> 757</a> </span>
+<span id="L758"><a href="#L758"> 758</a> end phase2</span>
+<span id="L759"><a href="#L759"> 759</a> </span>
+<span id="L760"><a href="#L760"> 760</a> </span>
+<span id="L761"><a href="#L761"> 761</a> /-! ## The robots stay together: the run is periodic up to a translation -/</span>
+<span id="L762"><a href="#L762"> 762</a> </span>
+<span id="L763"><a href="#L763"> 763</a> section tight</span>
+<span id="L764"><a href="#L764"> 764</a> </span>
+<span id="L765"><a href="#L765"> 765</a> variable {N : ℕ}</span>
+<span id="L766"><a href="#L766"> 766</a> </span>
+<span id="L767"><a href="#L767"> 767</a> /-- **Tight**: robots 1 and 2 are within distance sixteen (sup norm) of robot 0. -/</span>
+<span id="L768"><a href="#L768"> 768</a> def Tight (c : TConfig N N 1 3) : Prop :=</span>
+<span id="L769"><a href="#L769"> 769</a>   ∃ x y : ℤ × ℤ, Sm 16 x ∧ Sm 16 y ∧ (c 1).pos = (c 0).pos + proj N x ∧</span>
+<span id="L770"><a href="#L770"> 770</a>     (c 2).pos = (c 0).pos + proj N y</span>
+<span id="L771"><a href="#L771"> 771</a> </span>
+<span id="L772"><a href="#L772"> 772</a> /-- **A configuration with a robot that sees another robot, and no good pair, is tight.** -/</span>
+<span id="L773"><a href="#L773"> 773</a> lemma tight_of (c : TConfig N N 1 3) (h1 : ¬ AllIso c) (h2 : ∀ a b, a ≠ b → ¬ Good c a b) :</span>
+<span id="L774"><a href="#L774"> 774</a>     Tight c := by</span>
+<span id="L775"><a href="#L775"> 775</a>   unfold AllIso Iso at h1</span>
+<span id="L776"><a href="#L776"> 776</a>   push Not at h1</span>
+<span id="L777"><a href="#L777"> 777</a>   obtain ⟨i, j, hji, u, hu, hju⟩ := h1</span>
+<span id="L778"><a href="#L778"> 778</a>   have hg := h2 i j (Ne.symm hji)</span>
+<span id="L779"><a href="#L779"> 779</a>   unfold Good Far at hg</span>
+<span id="L780"><a href="#L780"> 780</a>   push Not at hg</span>
+<span id="L781"><a href="#L781"> 781</a>   obtain ⟨u&#x27;, hu&#x27;, hl⟩ := hg u hu hju</span>
+<span id="L782"><a href="#L782"> 782</a>   obtain ⟨-, -, -, hcases⟩ := third_spec i j (Ne.symm hji)</span>
+<span id="L783"><a href="#L783"> 783</a>   have hz : ∀ m, ∃ z, Sm 8 z ∧ (c m).pos = (c i).pos + proj N z := by</span>
+<span id="L784"><a href="#L784"> 784</a>     intro m</span>
+<span id="L785"><a href="#L785"> 785</a>     rcases hcases m with h | h | h &lt;;&gt; rw [h]</span>
+<span id="L786"><a href="#L786"> 786</a>     · exact ⟨(0, 0), by decide, by simp [proj]⟩</span>
+<span id="L787"><a href="#L787"> 787</a>     · exact ⟨u, by simp only [Sm, Ball] at *; omega, hju⟩</span>
+<span id="L788"><a href="#L788"> 788</a>     · by_cases hli : (c (third i j)).pos = (c i).pos + proj N u&#x27;</span>
+<span id="L789"><a href="#L789"> 789</a>       · exact ⟨u&#x27;, by simp only [Sm, BallN] at *; omega, hli⟩</span>
+<span id="L790"><a href="#L790"> 790</a>       · refine ⟨u + u&#x27;, by simp only [Sm, Ball, BallN, Prod.fst_add, Prod.snd_add] at *; omega, ?_⟩</span>
+<span id="L791"><a href="#L791"> 791</a>         rw [hl hli, hju, proj_add, add_assoc]</span>
+<span id="L792"><a href="#L792"> 792</a>   obtain ⟨z0, hz0, e0⟩ := hz 0</span>
+<span id="L793"><a href="#L793"> 793</a>   obtain ⟨z1, hz1, e1⟩ := hz 1</span>
+<span id="L794"><a href="#L794"> 794</a>   obtain ⟨z2, hz2, e2⟩ := hz 2</span>
+<span id="L795"><a href="#L795"> 795</a>   refine ⟨z1 - z0, z2 - z0, by simp only [Sm, Prod.fst_sub, Prod.snd_sub] at *; omega,</span>
+<span id="L796"><a href="#L796"> 796</a>     by simp only [Sm, Prod.fst_sub, Prod.snd_sub] at *; omega, ?_, ?_⟩</span>
+<span id="L797"><a href="#L797"> 797</a>   · rw [e1, e0, proj_sub]; abel</span>
+<span id="L798"><a href="#L798"> 798</a>   · rw [e2, e0, proj_sub]; abel</span>
+<span id="L799"><a href="#L799"> 799</a> </span>
+<span id="L800"><a href="#L800"> 800</a> /-- The box of radius sixteen. -/</span>
+<span id="L801"><a href="#L801"> 801</a> def box16 : Finset (ℤ × ℤ) := Finset.Icc (-16) 16 ×ˢ Finset.Icc (-16) 16</span>
+<span id="L802"><a href="#L802"> 802</a> </span>
+<span id="L803"><a href="#L803"> 803</a> lemma box16_card : box16.card = 1089 := by</span>
+<span id="L804"><a href="#L804"> 804</a>   simp [box16, Finset.card_product]</span>
+<span id="L805"><a href="#L805"> 805</a> </span>
+<span id="L806"><a href="#L806"> 806</a> lemma mem_box16 {x : ℤ × ℤ} (h : Sm 16 x) : x ∈ box16 := by</span>
+<span id="L807"><a href="#L807"> 807</a>   simp only [box16, Finset.mem_product, Finset.mem_Icc]; simp only [Sm] at h; omega</span>
+<span id="L808"><a href="#L808"> 808</a> </span>
+<span id="L809"><a href="#L809"> 809</a> lemma tbot_ext {x y : TBot N N 1} (h : x.pos = y.pos) : x = y := by</span>
+<span id="L810"><a href="#L810"> 810</a>   cases x; cases y</span>
+<span id="L811"><a href="#L811"> 811</a>   simp only at h</span>
+<span id="L812"><a href="#L812"> 812</a>   subst h</span>
+<span id="L813"><a href="#L813"> 813</a>   congr</span>
+<span id="L814"><a href="#L814"> 814</a>   exact Subsingleton.elim _ _</span>
+<span id="L815"><a href="#L815"> 815</a> </span>
+<span id="L816"><a href="#L816"> 816</a> variable (rule : TView 1 → Fin 1 × TMove) (start : ∀ C R : ℕ, TConfig C R 1 3)</span>
+<span id="L817"><a href="#L817"> 817</a> </span>
+<span id="L818"><a href="#L818"> 818</a> /-- **A run that is tight for ever does not explore** a torus of side more than `2 · 1089³`:</span>
+<span id="L819"><a href="#L819"> 819</a> the tight relative states and the parities of the rounds are at most `2 · 1089²`, so the run is</span>
+<span id="L820"><a href="#L820"> 820</a> periodic up to a translation, and it visits fewer than `N²` nodes after the first period. -/</span>
+<span id="L821"><a href="#L821"> 821</a> theorem tight_fail (hN : 2 * 1089 ^ 3 &lt; N)</span>
+<span id="L822"><a href="#L822"> 822</a>     (hexp : ∀ v : Pos N N, ∀ T, ∃ t, T ≤ t ∧ ∃ i, (srun rule start N t i).pos = v)</span>
+<span id="L823"><a href="#L823"> 823</a>     (htight : ∀ t, Tight (srun rule start N t)) : False := by</span>
+<span id="L824"><a href="#L824"> 824</a>   choose x y hx hy hx1 hy2 using htight</span>
+<span id="L825"><a href="#L825"> 825</a>   let rel : ℕ → ((ℤ × ℤ) × (ℤ × ℤ)) × ℕ := fun t =&gt; ((x t, y t), t % 2)</span>
+<span id="L826"><a href="#L826"> 826</a>   set M := 1089 * 1089 * 2 with hM</span>
+<span id="L827"><a href="#L827"> 827</a>   let T : Finset (((ℤ × ℤ) × (ℤ × ℤ)) × ℕ) := (box16 ×ˢ box16) ×ˢ Finset.range 2</span>
+<span id="L828"><a href="#L828"> 828</a>   have hT : T.card = M := by</span>
+<span id="L829"><a href="#L829"> 829</a>     simp only [T, Finset.card_product, box16_card, Finset.card_range]</span>
+<span id="L830"><a href="#L830"> 830</a>     exact hM.symm</span>
+<span id="L831"><a href="#L831"> 831</a>   obtain ⟨p, hp, q, hq, hpq, hrel⟩ := Finset.exists_ne_map_eq_of_card_lt_of_maps_to</span>
+<span id="L832"><a href="#L832"> 832</a>     (s := Finset.range (M + 1)) (t := T) (by simp [hT]) (f := rel)</span>
+<span id="L833"><a href="#L833"> 833</a>     (fun t _ =&gt; by</span>
+<span id="L834"><a href="#L834"> 834</a>       simp only [Finset.coe_product, Set.mem_prod, Finset.mem_coe, T, rel, Finset.mem_range]</span>
+<span id="L835"><a href="#L835"> 835</a>       exact ⟨⟨mem_box16 (hx t), mem_box16 (hy t)⟩, Nat.mod_lt _ (by norm_num)⟩)</span>
+<span id="L836"><a href="#L836"> 836</a>   obtain ⟨i, j, hij, hjM, hrij⟩ : ∃ i j, i &lt; j ∧ j ≤ M ∧ rel i = rel j := by</span>
+<span id="L837"><a href="#L837"> 837</a>     simp only [Finset.mem_range] at hp hq</span>
+<span id="L838"><a href="#L838"> 838</a>     rcases Nat.lt_or_gt_of_ne hpq with h | h</span>
+<span id="L839"><a href="#L839"> 839</a>     · exact ⟨p, q, h, by omega, hrel⟩</span>
+<span id="L840"><a href="#L840"> 840</a>     · exact ⟨q, p, h, by omega, hrel.symm⟩</span>
+<span id="L841"><a href="#L841"> 841</a>   simp only [rel, Prod.mk.injEq] at hrij</span>
+<span id="L842"><a href="#L842"> 842</a>   obtain ⟨⟨hxij, hyij⟩, hpar⟩ := hrij</span>
+<span id="L843"><a href="#L843"> 843</a>   set V := (srun rule start N j 0).pos - (srun rule start N i 0).pos with hV</span>
+<span id="L844"><a href="#L844"> 844</a>   have hbase : srun rule start N j = tr (srun rule start N i) V := by</span>
+<span id="L845"><a href="#L845"> 845</a>     funext m</span>
+<span id="L846"><a href="#L846"> 846</a>     apply tbot_ext</span>
+<span id="L847"><a href="#L847"> 847</a>     rw [tr_pos]</span>
+<span id="L848"><a href="#L848"> 848</a>     fin_cases m</span>
+<span id="L849"><a href="#L849"> 849</a>     · show (srun rule start N j 0).pos = (srun rule start N i 0).pos + V</span>
+<span id="L850"><a href="#L850"> 850</a>       rw [hV]; abel</span>
+<span id="L851"><a href="#L851"> 851</a>     · show (srun rule start N j 1).pos = (srun rule start N i 1).pos + V</span>
+<span id="L852"><a href="#L852"> 852</a>       rw [hx1 j, hx1 i, hxij, hV]; abel</span>
+<span id="L853"><a href="#L853"> 853</a>     · show (srun rule start N j 2).pos = (srun rule start N i 2).pos + V</span>
+<span id="L854"><a href="#L854"> 854</a>       rw [hy2 j, hy2 i, hyij, hV]; abel</span>
+<span id="L855"><a href="#L855"> 855</a>   have hper : ∀ s, srun rule start N (j + s) = tr (srun rule start N (i + s)) V := by</span>
+<span id="L856"><a href="#L856"> 856</a>     intro s</span>
+<span id="L857"><a href="#L857"> 857</a>     induction s with</span>
+<span id="L858"><a href="#L858"> 858</a>     | zero =&gt; exact hbase</span>
+<span id="L859"><a href="#L859"> 859</a>     | succ s ih =&gt;</span>
+<span id="L860"><a href="#L860"> 860</a>       rw [← add_assoc, ← add_assoc, srun_succ, srun_succ, ih, strat_tr,</span>
+<span id="L861"><a href="#L861"> 861</a>         strat_par rule (show (j + s) % 2 = (i + s) % 2 by omega)]</span>
+<span id="L862"><a href="#L862"> 862</a>       exact stepT_tr3 rule start _ _ _</span>
+<span id="L863"><a href="#L863"> 863</a>   set P := j - i with hP</span>
+<span id="L864"><a href="#L864"> 864</a>   have hmul : ∀ n s, srun rule start N (i + n * P + s) = tr (srun rule start N (i + s)) (n • V) := by</span>
+<span id="L865"><a href="#L865"> 865</a>     intro n</span>
+<span id="L866"><a href="#L866"> 866</a>     induction n with</span>
+<span id="L867"><a href="#L867"> 867</a>     | zero =&gt; intro s; simp [tr_zero]</span>
+<span id="L868"><a href="#L868"> 868</a>     | succ n ih =&gt;</span>
+<span id="L869"><a href="#L869"> 869</a>       intro s</span>
+<span id="L870"><a href="#L870"> 870</a>       have h : i + (n + 1) * P + s = j + (n * P + s) := by rw [Nat.succ_mul]; omega</span>
+<span id="L871"><a href="#L871"> 871</a>       rw [h, hper, ← add_assoc, ih, tr_tr, succ_nsmul]</span>
+<span id="L872"><a href="#L872"> 872</a>   have : NeZero N := ⟨by omega⟩</span>
+<span id="L873"><a href="#L873"> 873</a>   let Vis : Finset (Pos N N) := ((Finset.range P) ×ˢ ((Finset.range N) ×ˢ box16)).image</span>
+<span id="L874"><a href="#L874"> 874</a>     (fun z =&gt; (srun rule start N (i + z.1) 0).pos + z.2.1 • V + proj N z.2.2)</span>
+<span id="L875"><a href="#L875"> 875</a>   have hcard : Vis.card &lt; N * N := by</span>
+<span id="L876"><a href="#L876"> 876</a>     have h1 : Vis.card ≤ P * (N * 1089) := by</span>
+<span id="L877"><a href="#L877"> 877</a>       refine le_trans Finset.card_image_le ?_</span>
+<span id="L878"><a href="#L878"> 878</a>       simp [Finset.card_product, box16_card]</span>
+<span id="L879"><a href="#L879"> 879</a>     have h2 : P * (N * 1089) ≤ M * (N * 1089) := Nat.mul_le_mul_right _ (by omega)</span>
+<span id="L880"><a href="#L880"> 880</a>     have h3 : M * (N * 1089) &lt; N * N := by</span>
+<span id="L881"><a href="#L881"> 881</a>       have : M * 1089 &lt; N := by rw [hM]; norm_num at hN ⊢; omega</span>
+<span id="L882"><a href="#L882"> 882</a>       calc M * (N * 1089) = (M * 1089) * N := by ring</span>
+<span id="L883"><a href="#L883"> 883</a>         _ &lt; N * N := Nat.mul_lt_mul_of_pos_right this (by omega)</span>
+<span id="L884"><a href="#L884"> 884</a>     omega</span>
+<span id="L885"><a href="#L885"> 885</a>   obtain ⟨v, hv⟩ : ∃ v, v ∉ Vis := by</span>
+<span id="L886"><a href="#L886"> 886</a>     by_contra h</span>
+<span id="L887"><a href="#L887"> 887</a>     push Not at h</span>
+<span id="L888"><a href="#L888"> 888</a>     have h1 := Finset.card_le_card (fun v _ =&gt; h v : (Finset.univ : Finset (Pos N N)) ⊆ Vis)</span>
+<span id="L889"><a href="#L889"> 889</a>     rw [Finset.card_univ, Fintype.card_prod, ZMod.card] at h1</span>
+<span id="L890"><a href="#L890"> 890</a>     omega</span>
+<span id="L891"><a href="#L891"> 891</a>   obtain ⟨t, ht, m, hm⟩ := hexp v i</span>
+<span id="L892"><a href="#L892"> 892</a>   apply hv</span>
+<span id="L893"><a href="#L893"> 893</a>   have hP0 : 0 &lt; P := by omega</span>
+<span id="L894"><a href="#L894"> 894</a>   have ht&#x27; : t = i + (t - i) / P * P + (t - i) % P := by</span>
+<span id="L895"><a href="#L895"> 895</a>     have := Nat.div_add_mod&#x27; (t - i) P; omega</span>
+<span id="L896"><a href="#L896"> 896</a>   have hs : (t - i) % P &lt; P := Nat.mod_lt _ hP0</span>
+<span id="L897"><a href="#L897"> 897</a>   have hn : (t - i) / P % N &lt; N := Nat.mod_lt _ (by omega)</span>
+<span id="L898"><a href="#L898"> 898</a>   have hpos : ∀ m&#x27;, (srun rule start N t m&#x27;).pos =</span>
+<span id="L899"><a href="#L899"> 899</a>       (srun rule start N (i + (t - i) % P) m&#x27;).pos + ((t - i) / P % N) • V := by</span>
+<span id="L900"><a href="#L900"> 900</a>     intro m&#x27;</span>
+<span id="L901"><a href="#L901"> 901</a>     conv_lhs =&gt; rw [ht&#x27;]</span>
+<span id="L902"><a href="#L902"> 902</a>     rw [hmul, tr_pos, ← nsmul_mod]</span>
+<span id="L903"><a href="#L903"> 903</a>   rw [← hm, Finset.mem_image]</span>
+<span id="L904"><a href="#L904"> 904</a>   fin_cases m</span>
+<span id="L905"><a href="#L905"> 905</a>   · refine ⟨((t - i) % P, (t - i) / P % N, 0), ?_, ?_⟩</span>
+<span id="L906"><a href="#L906"> 906</a>     · simp only [Finset.mem_product, Finset.mem_range]</span>
+<span id="L907"><a href="#L907"> 907</a>       exact ⟨hs, hn, mem_box16 (by decide)⟩</span>
+<span id="L908"><a href="#L908"> 908</a>     · show (srun rule start N (i + (t - i) % P) 0).pos + ((t - i) / P % N) • V + proj N 0 =</span>
+<span id="L909"><a href="#L909"> 909</a>         (srun rule start N t 0).pos</span>
+<span id="L910"><a href="#L910"> 910</a>       rw [proj_zero, add_zero, hpos]</span>
+<span id="L911"><a href="#L911"> 911</a>   · refine ⟨((t - i) % P, (t - i) / P % N, x (i + (t - i) % P)), ?_, ?_⟩</span>
+<span id="L912"><a href="#L912"> 912</a>     · simp only [Finset.mem_product, Finset.mem_range]</span>
+<span id="L913"><a href="#L913"> 913</a>       exact ⟨hs, hn, mem_box16 (hx _)⟩</span>
+<span id="L914"><a href="#L914"> 914</a>     · show (srun rule start N (i + (t - i) % P) 0).pos + ((t - i) / P % N) • V +</span>
+<span id="L915"><a href="#L915"> 915</a>         proj N (x (i + (t - i) % P)) = (srun rule start N t 1).pos</span>
+<span id="L916"><a href="#L916"> 916</a>       rw [hpos, hx1]; abel</span>
+<span id="L917"><a href="#L917"> 917</a>   · refine ⟨((t - i) % P, (t - i) / P % N, y (i + (t - i) % P)), ?_, ?_⟩</span>
+<span id="L918"><a href="#L918"> 918</a>     · simp only [Finset.mem_product, Finset.mem_range]</span>
+<span id="L919"><a href="#L919"> 919</a>       exact ⟨hs, hn, mem_box16 (hy _)⟩</span>
+<span id="L920"><a href="#L920"> 920</a>     · show (srun rule start N (i + (t - i) % P) 0).pos + ((t - i) / P % N) • V +</span>
+<span id="L921"><a href="#L921"> 921</a>         proj N (y (i + (t - i) % P)) = (srun rule start N t 2).pos</span>
+<span id="L922"><a href="#L922"> 922</a>       rw [hpos, hy2]; abel</span>
+<span id="L923"><a href="#L923"> 923</a> </span>
+<span id="L924"><a href="#L924"> 924</a> end tight</span>
+<span id="L925"><a href="#L925"> 925</a> </span>
+<span id="L926"><a href="#L926"> 926</a> /-! ## Three robots with one colour fail -/</span>
+<span id="L927"><a href="#L927"> 927</a> </span>
+<span id="L928"><a href="#L928"> 928</a> /-- The side of the failing torus. -/</span>
+<span id="L929"><a href="#L929"> 929</a> def bigN : ℕ := 2 * 1089 ^ 3 + 1</span>
+<span id="L930"><a href="#L930"> 930</a> </span>
+<span id="L931"><a href="#L931"> 931</a> /-- **Three one-colour robots fail on the `bigN × bigN` torus**, with chirality, under the</span>
+<span id="L932"><a href="#L932"> 932</a> adversary `strat`. -/</span>
+<span id="L933"><a href="#L933"> 933</a> theorem three_fail (rule : TView 1 → Fin 1 × TMove) (start : ∀ C R : ℕ, TConfig C R 1 3) :</span>
+<span id="L934"><a href="#L934"> 934</a>     ¬ SolvesTorus rotFrames (alg3 rule start) bigN bigN := by</span>
+<span id="L935"><a href="#L935"> 935</a>   have hN : 2 * 1089 ^ 3 &lt; bigN := by unfold bigN; omega</span>
+<span id="L936"><a href="#L936"> 936</a>   have h9 : 9 ≤ bigN := by unfold bigN; norm_num</span>
+<span id="L937"><a href="#L937"> 937</a>   have h16 : 16 ≤ bigN := by unfold bigN; norm_num</span>
+<span id="L938"><a href="#L938"> 938</a>   rintro ⟨-, hS⟩</span>
+<span id="L939"><a href="#L939"> 939</a>   obtain ⟨hcol, -, hexp⟩ := hS _ (sched_adm rule start h9)</span>
+<span id="L940"><a href="#L940"> 940</a>   simp only [runT_sched] at hcol hexp</span>
+<span id="L941"><a href="#L941"> 941</a>   replace hcol : ∀ t (i j : Fin 3),</span>
+<span id="L942"><a href="#L942"> 942</a>       (srun rule start bigN t i).pos = (srun rule start bigN t j).pos → i = j := hcol</span>
+<span id="L943"><a href="#L943"> 943</a>   replace hexp : ∀ v : Pos bigN bigN, ∀ T, ∃ t, T ≤ t ∧ ∃ i : Fin 3,</span>
+<span id="L944"><a href="#L944"> 944</a>       (srun rule start bigN t i).pos = v := hexp</span>
+<span id="L945"><a href="#L945"> 945</a>   have hI : ∀ T, AllIso (srun rule start bigN T) → False := by</span>
+<span id="L946"><a href="#L946"> 946</a>     intro T hT</span>
+<span id="L947"><a href="#L947"> 947</a>     refine bounded_fail h16 _ hexp T (fun n m =&gt; ⟨m, W rule T n, ?_, ?_⟩)</span>
+<span id="L948"><a href="#L948"> 948</a>     · obtain ⟨w1, w2, w3⟩ := W_small rule T n</span>
+<span id="L949"><a href="#L949"> 949</a>       simp only [Sm]; omega</span>
+<span id="L950"><a href="#L950"> 950</a>     · rw [phaseI rule start h9 T hT n]; rfl</span>
+<span id="L951"><a href="#L951"> 951</a>   by_cases hA : ∃ t0, AllIso (srun rule start bigN t0) ∨</span>
+<span id="L952"><a href="#L952"> 952</a>       ∃ a b, a ≠ b ∧ Good (srun rule start bigN t0) a b</span>
+<span id="L953"><a href="#L953"> 953</a>   · obtain ⟨t0, h | ⟨a, b, hab, hg⟩⟩ := hA</span>
+<span id="L954"><a href="#L954"> 954</a>     · exact hI t0 h</span>
+<span id="L955"><a href="#L955"> 955</a>     · rcases phaseII rule start h9 hcol t0 a b hab hg with ⟨T, hT⟩ | hb</span>
+<span id="L956"><a href="#L956"> 956</a>       · exact hI T hT</span>
+<span id="L957"><a href="#L957"> 957</a>       · exact bounded_fail h16 _ hexp t0 hb</span>
+<span id="L958"><a href="#L958"> 958</a>   · push Not at hA</span>
+<span id="L959"><a href="#L959"> 959</a>     exact tight_fail rule start hN hexp (fun t =&gt; tight_of _ (hA t).1 (hA t).2)</span>
+<span id="L960"><a href="#L960"> 960</a> </span>
+<span id="L961"><a href="#L961"> 961</a> /-- **[Darwich2023Torus], Theorem 2, in the torus model with `φ = 2` and chirality: three</span>
+<span id="L962"><a href="#L962"> 962</a> oblivious robots (one colour) do not explore every torus perpetually** -- the algorithm fails on</span>
+<span id="L963"><a href="#L963"> 963</a> the `bigN × bigN` torus, whatever its rule and its designated start. -/</span>
+<span id="L964"><a href="#L964"> 964</a> theorem three_one_colour_fail (alg : TorusAlgo) (hr : alg.robots = 3) (hc : alg.colours ≤ 1) :</span>
+<span id="L965"><a href="#L965"> 965</a>     ¬ SolvesTorus rotFrames alg bigN bigN := by</span>
+<span id="L966"><a href="#L966"> 966</a>   rcases alg with ⟨r, k, hr0, hk, rule, start⟩</span>
+<span id="L967"><a href="#L967"> 967</a>   simp only at hr hc</span>
+<span id="L968"><a href="#L968"> 968</a>   subst hr</span>
+<span id="L969"><a href="#L969"> 969</a>   obtain rfl : k = 1 := by omega</span>
+<span id="L970"><a href="#L970"> 970</a>   exact three_fail rule start</span>
+<span id="L971"><a href="#L971"> 971</a> </span>
+<span id="L972"><a href="#L972"> 972</a> end MobilityMatters.Theorems.TorusThreeOneColourFail</span>
+<span id="L973"><a href="#L973"> 973</a> </span>
+<span id="L974"><a href="#L974"> 974</a> #print axioms MobilityMatters.Theorems.TorusThreeOneColourFail.three_one_colour_fail</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

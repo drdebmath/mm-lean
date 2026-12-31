@@ -1,0 +1,387 @@
+{
+ "note": "The split of the plane engine by assumption (13 Nov 2026, ownscratch/assumption-split-plane/inventory.md). For each axis value: the slot of `Compose.Parts`, the survey id, the Lean value of the axes record, the module of its meaning, the meaning, and the survey's assumption page.  The goal of each family.  Stage C (13 Nov 2026): the generator reads this table (`PLANE_SPLIT_FAMILIES`, `plane_leaf`); every variant's model is `composeT axes_<v> goal_<v> parts_<v> rfl`, its model file imports the core, `Compose`, the value files of its axes and its family's goal. Legacy engine retired 17 Nov 2026 (hub task 139): the old engine and its check files are in archive/legacy-engines-2026-11-17/; the keys `split_check`/`split_check_variants` that named them were removed, and `old` records the retired builders' names only.",
+ "core": "MobilityMatters.Assemble.Plane.Core",
+ "assembler": {
+  "module": "MobilityMatters.Assemble.Plane.Compose",
+  "compose": "Assemble.Plane.Compose.compose",
+  "parts": "Assemble.Plane.Compose.Parts",
+  "old": {
+   "assemble": "assemble",
+   "assembleT": "assembleT"
+  },
+  "composeT": "Assemble.Plane.Compose.composeT"
+ },
+ "parents": {
+  "body": "MobilityMatters.Assemble.Plane.Assumptions.Model.Body",
+  "scheduler": "MobilityMatters.Assemble.Plane.Assumptions.Model.Scheduler",
+  "memory": "MobilityMatters.Assemble.Plane.Assumptions.Model.Memory",
+  "frames": "MobilityMatters.Assemble.Plane.Assumptions.Model.Frames",
+  "movement": "MobilityMatters.Assemble.Plane.Assumptions.Model.Movement",
+  "multiplicity": "MobilityMatters.Assemble.Plane.Assumptions.Model.Multiplicity",
+  "visibility": "MobilityMatters.Assemble.Plane.Assumptions.Model.Visibility",
+  "opacity": "MobilityMatters.Assemble.Plane.Assumptions.Model.Opacity",
+  "faults": "MobilityMatters.Assemble.Plane.Assumptions.Model.Faults",
+  "algorithm": "MobilityMatters.Assemble.Plane.Assumptions.Model.Algorithm",
+  "ids": "MobilityMatters.Assemble.Plane.Assumptions.Model.Ids"
+ },
+ "values": [
+  {
+   "axis": "body",
+   "slot": "body",
+   "value": "point",
+   "lean": ".point",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Body.Point",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Body.Point.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--body--point.html"
+  },
+  {
+   "axis": "body",
+   "slot": "body",
+   "value": "fat",
+   "lean": ".fat",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Body.Fat",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Body.Fat.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--body--fat.html"
+  },
+  {
+   "axis": "scheduler",
+   "slot": "scheduler",
+   "value": "fsync",
+   "lean": ".fsync",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Scheduler.Fsync",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Scheduler.Fsync.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--scheduler--fsync.html"
+  },
+  {
+   "axis": "scheduler",
+   "slot": "scheduler",
+   "value": "ssync",
+   "lean": ".ssync",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Scheduler.Ssync",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Scheduler.Ssync.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--scheduler--ssync.html"
+  },
+  {
+   "axis": "scheduler",
+   "slot": "scheduler",
+   "value": "sequential",
+   "lean": ".sequential",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Scheduler.Sequential",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Scheduler.Sequential.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--scheduler--sequential.html"
+  },
+  {
+   "axis": "scheduler",
+   "slot": "scheduler",
+   "value": "async",
+   "lean": ".async",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Scheduler.Async",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Scheduler.Async.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--scheduler--async.html"
+  },
+  {
+   "axis": "memory",
+   "slot": "memory",
+   "value": "oblivious",
+   "lean": ".oblivious",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Memory.Oblivious",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Memory.Oblivious.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--memory--oblivious.html"
+  },
+  {
+   "axis": "memory",
+   "slot": "memory",
+   "value": "fsta",
+   "lean": ".fsta",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Memory.Fsta",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Memory.Fsta.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--memory--fsta.html"
+  },
+  {
+   "axis": "memory",
+   "slot": "memory",
+   "value": "fcom",
+   "lean": ".fcom",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Memory.Fcom",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Memory.Fcom.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--memory--fcom.html"
+  },
+  {
+   "axis": "memory",
+   "slot": "memory",
+   "value": "lights",
+   "lean": ".lights",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Memory.Lights",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Memory.Lights.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--memory--lights.html"
+  },
+  {
+   "axis": "frames",
+   "slot": "frames",
+   "value": "none",
+   "lean": ".none",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Frames.None",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Frames.None.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--frames--none.html"
+  },
+  {
+   "axis": "frames",
+   "slot": "frames",
+   "value": "chirality",
+   "lean": ".chirality",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Frames.Chirality",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Frames.Chirality.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--frames--chirality.html"
+  },
+  {
+   "axis": "frames",
+   "slot": "frames",
+   "value": "one-axis",
+   "lean": ".oneAxis",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Frames.OneAxis",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Frames.OneAxis.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--frames--one-axis.html"
+  },
+  {
+   "axis": "frames",
+   "slot": "frames",
+   "value": "compass",
+   "lean": ".compass",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Frames.Compass",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Frames.Compass.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--frames--compass.html"
+  },
+  {
+   "axis": "movement",
+   "slot": "movement",
+   "value": "rigid",
+   "lean": ".rigid",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Movement.Rigid",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Movement.Rigid.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--movement--rigid.html"
+  },
+  {
+   "axis": "movement",
+   "slot": "movement",
+   "value": "non-rigid",
+   "lean": ".nonRigid δ",
+   "params": "(δ : ℝ)",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Movement.NonRigid",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Movement.NonRigid.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--movement--non-rigid.html"
+  },
+  {
+   "axis": "multiplicity",
+   "slot": "multiplicity",
+   "value": "none",
+   "lean": ".none",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Multiplicity.None",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Multiplicity.None.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--multiplicity--none.html"
+  },
+  {
+   "axis": "multiplicity",
+   "slot": "multiplicity",
+   "value": "weak",
+   "lean": ".weak",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Multiplicity.Weak",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Multiplicity.Weak.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--multiplicity--weak.html"
+  },
+  {
+   "axis": "multiplicity",
+   "slot": "multiplicity",
+   "value": "strong",
+   "lean": ".strong",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Multiplicity.Strong",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Multiplicity.Strong.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--multiplicity--strong.html"
+  },
+  {
+   "axis": "visibility",
+   "slot": "visibility",
+   "value": "unlimited",
+   "lean": ".unlimited",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Visibility.Unlimited",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Visibility.Unlimited.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--visibility--unlimited.html"
+  },
+  {
+   "axis": "visibility",
+   "slot": "visibility",
+   "value": "limited",
+   "lean": ".limited V",
+   "params": "(V : ℝ)",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Visibility.Limited",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Visibility.Limited.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--visibility--limited.html"
+  },
+  {
+   "axis": "opacity",
+   "slot": "opacity",
+   "value": "transparent",
+   "lean": ".transparent",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Opacity.Transparent",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Opacity.Transparent.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--opacity--transparent.html"
+  },
+  {
+   "axis": "opacity",
+   "slot": "opacity",
+   "value": "opaque",
+   "lean": ".opaque",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Opacity.Opaque",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Opacity.Opaque.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--opacity--opaque.html"
+  },
+  {
+   "axis": "faults",
+   "slot": "faults",
+   "value": "none",
+   "lean": ".none",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Faults.None",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Faults.None.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--faults--none.html"
+  },
+  {
+   "axis": "faults",
+   "slot": "faults",
+   "value": "crash",
+   "lean": ".crash",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Faults.Crash",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Faults.Crash.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--faults--crash.html"
+  },
+  {
+   "axis": "faults",
+   "slot": "faults",
+   "value": "byzantine",
+   "lean": ".byzantine",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Faults.Byzantine",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Faults.Byzantine.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--faults--byzantine.html"
+  },
+  {
+   "axis": "faults",
+   "slot": "faults",
+   "value": "mobility",
+   "lean": ".mobility",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Faults.Mobility",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Faults.Mobility.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--faults--mobility.html"
+  },
+  {
+   "axis": "algorithm",
+   "slot": "algorithm",
+   "value": "deterministic",
+   "lean": ".deterministic",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Algorithm.Deterministic",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Algorithm.Deterministic.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--algorithm--deterministic.html"
+  },
+  {
+   "axis": "algorithm",
+   "slot": "algorithm",
+   "value": "randomized",
+   "lean": ".randomized",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Algorithm.Randomized",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Algorithm.Randomized.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--algorithm--randomized.html"
+  },
+  {
+   "axis": "ids",
+   "slot": "ids",
+   "value": "anonymous",
+   "lean": ".anonymous",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Ids.Anonymous",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Ids.Anonymous.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--ids--anonymous.html"
+  },
+  {
+   "axis": "ids",
+   "slot": "ids",
+   "value": "homonymous",
+   "lean": ".homonymous ℓ",
+   "params": "(ℓ : ℕ)",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Ids.Homonymous",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Ids.Homonymous.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--ids--homonymous.html"
+  },
+  {
+   "axis": "ids",
+   "slot": "ids",
+   "value": "unique",
+   "lean": ".unique",
+   "params": "",
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Model.Ids.Unique",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Model.Ids.Unique.meaning",
+   "page": "site/assumptions/a/mobile-robots-in-the-plane--ids--unique.html"
+  }
+ ],
+ "goals": {
+  "gathering": {
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Family.Gathering.Goal",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Family.Gathering.Goal.meaning"
+  },
+  "pattern-formation": {
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Family.PatternFormation.Goal",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Family.PatternFormation.Goal.meaning"
+  },
+  "mutual-visibility": {
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Family.MutualVisibility.Goal",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Family.MutualVisibility.Goal.meaning"
+  },
+  "uniform-circle-formation": {
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Family.UniformCircleFormation.Goal",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Family.UniformCircleFormation.Goal.meaning"
+  },
+  "scattering": {
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Family.Scattering.Goal",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Family.Scattering.Goal.meaning"
+  },
+  "k-grouping": {
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Family.KGrouping.Goal",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Family.KGrouping.Goal.meaning"
+  },
+  "convergence": {
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Family.Convergence.Goal",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Family.Convergence.Goal.meaning"
+  },
+  "universal-pattern-formation": {
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Family.UniversalPatternFormation.Goal",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Family.UniversalPatternFormation.Goal.meaning"
+  },
+  "partitioning-plane": {
+   "module": "MobilityMatters.Assemble.Plane.Assumptions.Family.Partitioning.Goal",
+   "meaning": "MobilityMatters.Assemble.Plane.Assumptions.Family.Partitioning.Goal.meaning"
+  }
+ }
+}

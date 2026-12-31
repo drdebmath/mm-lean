@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: RingDeploymentOdd.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-RingDeploymentOdd.html">Formalization</a> · <code>MobilityMatters/Theorems/RingDeploymentOdd.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import Mathlib.Algebra.CharP.Defs</span>
+<span id="L4"><a href="#L4">   4</a> public import Mathlib.Algebra.Order.Archimedean.Real.Basic</span>
+<span id="L5"><a href="#L5">   5</a> public import Mathlib.Algebra.Order.Ring.Star</span>
+<span id="L6"><a href="#L6">   6</a> public import Mathlib.Algebra.Order.Star.Int</span>
+<span id="L7"><a href="#L7">   7</a> public import Mathlib.Data.List.GetD</span>
+<span id="L8"><a href="#L8">   8</a> public import Mathlib.Data.Multiset.Sort</span>
+<span id="L9"><a href="#L9">   9</a> public import Mathlib.Order.Lattice.Nat</span>
+<span id="L10"><a href="#L10">  10</a> public import Mathlib.Order.SuccPred.Nat</span>
+<span id="L11"><a href="#L11">  11</a> </span>
+<span id="L12"><a href="#L12">  12</a> @[expose] public section</span>
+<span id="L13"><a href="#L13">  13</a> </span>
+<span id="L14"><a href="#L14">  14</a> /-!</span>
+<span id="L15"><a href="#L15">  15</a> # Exact deployment on an unoriented ring: the median algorithm works when `n` is odd</span>
+<span id="L16"><a href="#L16">  16</a> </span>
+<span id="L17"><a href="#L17">  17</a> **Linkage to the survey (artifact audit, hub task 330).**  Class: a result in its own model,</span>
+<span id="L18"><a href="#L18">  18</a> with no bridge to a generated model.  Record: the open question</span>
+<span id="L19"><a href="#L19">  19</a> `ring-deployment/oriented/open/content-2644d65e37107a9594305990c26eaf5731b85354d9e535c7365913020d457514` (&quot;which capabilities allow asynchronous exact</span>
+<span id="L20"><a href="#L20">  20</a> deployment on unoriented rings?&quot;); the generated variant is the oriented ring with chirality, while</span>
+<span id="L21"><a href="#L21">  21</a> this file&#x27;s model is the unoriented ring with semi-synchronous steps.  User:</span>
+<span id="L22"><a href="#L22">  22</a> `Survey/RingDeployment/Proofs.lean` reads `median_algorithm_deploys` as library content, &quot;not in</span>
+<span id="L23"><a href="#L23">  23</a> the model of the variant&quot;.  Missing for a bridge: the ASYNC staleness, the frame independence and a</span>
+<span id="L24"><a href="#L24">  24</a> generated model of the unoriented ring.  Reachable (root import).</span>
+<span id="L25"><a href="#L25">  25</a> </span>
+<span id="L26"><a href="#L26">  26</a> **Report.** `proof/ring-deployment-unknown-d.md` (&quot;Uniform deployment on a ring: is knowing</span>
+<span id="L27"><a href="#L27">  27</a> `d` necessary, and what replaces orientation?&quot;), Section 4.3.</span>
+<span id="L28"><a href="#L28">  28</a> </span>
+<span id="L29"><a href="#L29">  29</a> **Theorem 5 of the report** (quoted):</span>
+<span id="L30"><a href="#L30">  30</a> </span>
+<span id="L31"><a href="#L31">  31</a> &gt; **Theorem 5.** For odd `n ≥ 3`, MED solves exact deployment on an unoriented ring with</span>
+<span id="L32"><a href="#L32">  32</a> &gt; unlimited visibility, by oblivious robots under ASYNC with non-rigid moves, from every</span>
+<span id="L33"><a href="#L33">  33</a> &gt; initial configuration of distinct points. This holds even if each robot&#x27;s chirality and</span>
+<span id="L34"><a href="#L34">  34</a> &gt; unit of length may change from cycle to cycle (variable frames). No collision occurs, the</span>
+<span id="L35"><a href="#L35">  35</a> &gt; cyclic order of the robots never changes, and the final configuration is uniform and</span>
+<span id="L36"><a href="#L36">  36</a> &gt; quiescent.</span>
+<span id="L37"><a href="#L37">  37</a> </span>
+<span id="L38"><a href="#L38">  38</a> **Corollary 6 of the report** (quoted):</span>
+<span id="L39"><a href="#L39">  39</a> </span>
+<span id="L40"><a href="#L40">  40</a> &gt; **Corollary 6 (parity characterisation).** On an unoriented ring with unlimited</span>
+<span id="L41"><a href="#L41">  41</a> &gt; visibility, oblivious robots, and either SSYNC or ASYNC (rigid or non-rigid moves):</span>
+<span id="L42"><a href="#L42">  42</a> &gt; exact deployment of `n` robots is solvable from every initial configuration **if `n` is</span>
+<span id="L43"><a href="#L43">  43</a> &gt; odd** (Theorem 5); it is not solvable from every initial configuration **if `n` is even**</span>
+<span id="L44"><a href="#L44">  44</a> &gt; (the paper&#x27;s Theorem 1).</span>
+<span id="L45"><a href="#L45">  45</a> </span>
+<span id="L46"><a href="#L46">  46</a> This file formalises the **&quot;if&quot; half** of Corollary 6: the *median algorithm* `MED` of the</span>
+<span id="L47"><a href="#L47">  47</a> report, transcribed into Lean, and the proof of Theorem 5 **in the model of this file**:</span>
+<span id="L48"><a href="#L48">  48</a> the invariants (I1)-(I3), the attainment of the median, the progress lemma and the</span>
+<span id="L49"><a href="#L49">  49</a> termination step are all proved, and the main theorem `median_algorithm_deploys` has no</span>
+<span id="L50"><a href="#L50">  50</a> hypothesis beyond the model (odd `n ≥ 3`, `L &gt; 0`, `δ₀ &gt; 0`, an initial configuration of</span>
+<span id="L51"><a href="#L51">  51</a> distinct points written in cyclic order).  What the model of this file does **not**</span>
+<span id="L52"><a href="#L52">  52</a> capture, and so what of Theorem 5 is still not formalised, is listed under *Not</span>
+<span id="L53"><a href="#L53">  53</a> formalised* below: the ASYNC staleness (the model&#x27;s steps are semi-synchronous: every</span>
+<span id="L54"><a href="#L54">  54</a> active robot looks at the current configuration) and the frame-independence lemma (the</span>
+<span id="L55"><a href="#L55">  55</a> rule is written in the global frame).  The &quot;only if&quot; half (Flocchini, Prencipe and</span>
+<span id="L56"><a href="#L56">  56</a> Santoro, Theorem 1) is **not** formalised here.</span>
+<span id="L57"><a href="#L57">  57</a> </span>
+<span id="L58"><a href="#L58">  58</a> ## The model</span>
+<span id="L59"><a href="#L59">  59</a> </span>
+<span id="L60"><a href="#L60">  60</a> * The **ring** is the circle of circumference `L` (the ring of `MobilityMatters.Plane`:</span>
+<span id="L61"><a href="#L61">  61</a>   `AddCircle L`).  It carries `n` robots, which are points; they move along the ring.</span>
+<span id="L62"><a href="#L62">  62</a> * A configuration is written as a **lift to the line**: `x i` is the position of the robot</span>
+<span id="L63"><a href="#L63">  63</a>   with lift index `i : ℤ`.  The robot with index `i + n` is the robot with index `i`, `n`</span>
+<span id="L64"><a href="#L64">  64</a>   steps around the ring, and stands `L` further along the line.  The robots are therefore</span>
+<span id="L65"><a href="#L65">  65</a>   indexed by `ℤ` and the physical robot is the index modulo `n`.</span>
+<span id="L66"><a href="#L66">  66</a> * The robots are **oblivious** (no memory between cycles) and **anonymous**: the algorithm</span>
+<span id="L67"><a href="#L67">  67</a>   is the same for all of them.  They see the **whole ring** (unlimited visibility), so each</span>
+<span id="L68"><a href="#L68">  68</a>   robot knows the `n` gaps and the number of robots.</span>
+<span id="L69"><a href="#L69">  69</a> * **No common chirality.**  Each robot has its own orientation of the ring, and the</span>
+<span id="L70"><a href="#L70">  70</a>   adversary may change it (and the robot&#x27;s unit of length) from cycle to cycle.  In the</span>
+<span id="L71"><a href="#L71">  71</a>   report the algorithm `MED` is computed in the robot&#x27;s *own* frame, and the</span>
+<span id="L72"><a href="#L72">  72</a>   frame-independence lemma shows that every robot computes the same *physical* target.</span>
+<span id="L73"><a href="#L73">  73</a>   **In this file** the rule `Rule` is written directly in the global frame (the lift), so</span>
+<span id="L74"><a href="#L74">  74</a>   it *assumes* that lemma; the lemma itself is not formalised.</span>
+<span id="L75"><a href="#L75">  75</a> * The **scheduler** is the adversary&#x27;s: at each step it chooses which robots perform a</span>
+<span id="L76"><a href="#L76">  76</a>   cycle, and how far each of them travels (the move is **non-rigid**: it may stop short of</span>
+<span id="L77"><a href="#L77">  77</a>   the target, but it covers at least `δ &gt; 0` unless it reaches the target).  **In this</span>
+<span id="L78"><a href="#L78">  78</a>   file** every robot that performs a cycle in the step `t` looks at the configuration at</span>
+<span id="L79"><a href="#L79">  79</a>   the beginning of the step and all of them move during the step: the scheduler is</span>
+<span id="L80"><a href="#L80">  80</a>   **semi-synchronous** (SSYNC) with non-rigid moves.  The ASYNC staleness of the report</span>
+<span id="L81"><a href="#L81">  81</a>   (a robot acting on a snapshot taken before other robots moved) is **not** modelled.</span>
+<span id="L82"><a href="#L82">  82</a> * **Exact deployment** means that the `n` robots stand at the points `m + i·d`, where</span>
+<span id="L83"><a href="#L83">  83</a>   `d = L/n` is the distance between two neighbours: the gaps are all equal.  The</span>
+<span id="L84"><a href="#L84">  84</a>   configuration is then *quiescent*: no robot wants to move any more.</span>
+<span id="L85"><a href="#L85">  85</a> </span>
+<span id="L86"><a href="#L86">  86</a> ## The algorithm</span>
+<span id="L87"><a href="#L87">  87</a> </span>
+<span id="L88"><a href="#L88">  88</a> The report re-parametrises a configuration by its **residues** `ρ_i = x_i - i·d`.  The</span>
+<span id="L89"><a href="#L89">  89</a> configuration is uniform exactly when all the residues are equal.  For an **odd** `n` the</span>
+<span id="L90"><a href="#L90">  90</a> **median** `m` of the residues is a single value, and it is the only choice that commutes</span>
+<span id="L91"><a href="#L91">  91</a> with the two operations the adversary may perform on the coordinates: translation (change</span>
+<span id="L92"><a href="#L92">  92</a> of the reference robot) and reflection (change of the chirality).  Hence every robot</span>
+<span id="L93"><a href="#L93">  93</a> computes the same target `τ_i = m + i·d`, and:</span>
+<span id="L94"><a href="#L94">  94</a> </span>
+<span id="L95"><a href="#L95">  95</a> * if `δ_i = m - ρ_i` is zero, the robot stays where it is;</span>
+<span id="L96"><a href="#L96">  96</a> * otherwise the robot looks at the arc of length `|δ_i|` it has to travel, from itself</span>
+<span id="L97"><a href="#L97">  97</a>   towards `τ_i`, *including* `τ_i` and *excluding* the robot itself.  If that arc is free</span>
+<span id="L98"><a href="#L98">  98</a>   of robots the robot moves to `τ_i` (a non-rigid move may stop short); otherwise it</span>
+<span id="L99"><a href="#L99">  99</a>   stays.</span>
+<span id="L100"><a href="#L100"> 100</a> </span>
+<span id="L101"><a href="#L101"> 101</a> ## The proof, in outline</span>
+<span id="L102"><a href="#L102"> 102</a> </span>
+<span id="L103"><a href="#L103"> 103</a> 1. **The median.**  For a multiset of reals with an odd number of elements the median is</span>
+<span id="L104"><a href="#L104"> 104</a>    the unique value with at least half of the elements below it and at least half above</span>
+<span id="L105"><a href="#L105"> 105</a>    it (`IsMedian`); it is unique (`isMedian_unique`) and the median of a multiset of</span>
+<span id="L106"><a href="#L106"> 106</a>    odd cardinality is one (`isMedian_medianOf`).</span>
+<span id="L107"><a href="#L107"> 107</a> 2. **The algorithm.**  `Rule` is the rule of the report, read on the configuration the</span>
+<span id="L108"><a href="#L108"> 108</a>    robot looked at: the robot moves towards its target `τ_i = m + i·d`, by at most the</span>
+<span id="L109"><a href="#L109"> 109</a>    distance to the target, and only if the arc it has to travel is free of robots; a</span>
+<span id="L110"><a href="#L110"> 110</a>    non-null move either reaches the target or covers at least `δ₀` (the non-rigidity</span>
+<span id="L111"><a href="#L111"> 111</a>    assumption A2 of [Flocchini2008Deployment]).  `rule_sign` and `rule_sign_at` are its</span>
+<span id="L112"><a href="#L112"> 112</a>    immediate consequences (a robot that moves moves *towards* its target, and only when</span>
+<span id="L113"><a href="#L113"> 113</a>    the arc is free), and `rule_moves`, `rule_moves_bwd` say that such a robot really</span>
+<span id="L114"><a href="#L114"> 114</a>    moves.</span>
+<span id="L115"><a href="#L115"> 115</a> 3. **The invariants.**  `Inv1` is (I1): every robot moves monotonically towards its</span>
+<span id="L116"><a href="#L116"> 116</a>    target and never passes it.  `Inv2` is (I2): the cyclic order of the robots never</span>
+<span id="L117"><a href="#L117"> 117</a>    changes, so no two robots ever meet.  `invariants` proves (I1), (I2) and (I3) (the</span>
+<span id="L118"><a href="#L118"> 118</a>    median of the residues, and hence the target of every robot, is the same at every</span>
+<span id="L119"><a href="#L119"> 119</a>    time) by induction on the steps.</span>
+<span id="L120"><a href="#L120"> 120</a> 4. **Progress.**  `progress_free_path`: if some robot is not at its target, then some</span>
+<span id="L121"><a href="#L121"> 121</a>    robot has a free path towards its target -- the chain of blocked robots of the report</span>
+<span id="L122"><a href="#L122"> 122</a>    cannot run into the robot that is at its target.</span>
+<span id="L123"><a href="#L123"> 123</a> 5. **Attainment of the median.**  The median of the residues is one of the residues</span>
+<span id="L124"><a href="#L124"> 124</a>    (`medianOf_mem`), so some robot stands on its target at time `0`</span>
+<span id="L125"><a href="#L125"> 125</a>    (`median_attained`), and by (I1) it stays there (`placed_stays`).</span>
+<span id="L126"><a href="#L126"> 126</a> 6. **Termination.**  A move never increases the distance of a robot to its target, and a</span>
+<span id="L127"><a href="#L127"> 127</a>    non-null move either ends on the target or decreases that distance by at least `δ₀`</span>
+<span id="L128"><a href="#L128"> 128</a>    (`rule_progress`, `exec_progress`); a robot on its target does not move</span>
+<span id="L129"><a href="#L129"> 129</a>    (`rule_at_target`, `exec_at_target`).  Hence every robot moves only finitely often</span>
+<span id="L130"><a href="#L130"> 130</a>    (`robot_stops`), and since the robot with lift index `i` is the robot `i mod n`, from</span>
+<span id="L131"><a href="#L131"> 131</a>    some time on no robot moves (`all_stop`).</span>
+<span id="L132"><a href="#L132"> 132</a> 7. **The theorem.**  `median_algorithm_deploys`: for every odd `n ≥ 3`, every fair</span>
+<span id="L133"><a href="#L133"> 133</a>    execution of `MED` from a configuration of distinct points ends in the uniform</span>
+<span id="L134"><a href="#L134"> 134</a>    configuration and stays there.  The static configuration reached by `all_stop` is</span>
+<span id="L135"><a href="#L135"> 135</a>    uniform, since otherwise `progress_free_path` (fed by the placed robot) gives a robot</span>
+<span id="L136"><a href="#L136"> 136</a>    with a free path, which by fairness performs a cycle and moves (`rule_moves`,</span>
+<span id="L137"><a href="#L137"> 137</a>    `rule_moves_bwd`).</span>
+<span id="L138"><a href="#L138"> 138</a> 8. **Not formalised:** the ASYNC staleness (the model is SSYNC with non-rigid moves, see</span>
+<span id="L139"><a href="#L139"> 139</a>    *The model*); the algorithm read on the robot&#x27;s **own view**, that is the</span>
+<span id="L140"><a href="#L140"> 140</a>    frame-independence lemma (whatever the chirality and the unit of the robot, it</span>
+<span id="L141"><a href="#L141"> 141</a>    computes the same physical target); and the &quot;only if&quot; half of Corollary 6</span>
+<span id="L142"><a href="#L142"> 142</a>    (Flocchini--Prencipe--Santoro, Theorem 1).</span>
+<span id="L143"><a href="#L143"> 143</a> </span>
+<span id="L144"><a href="#L144"> 144</a> ## Correspondence table</span>
+<span id="L145"><a href="#L145"> 145</a> </span>
+<span id="L146"><a href="#L146"> 146</a> | human proof (report `proof/ring-deployment-unknown-d.md`) | Lean declaration | status |</span>
+<span id="L147"><a href="#L147"> 147</a> |---|---|---|</span>
+<span id="L148"><a href="#L148"> 148</a> | §4.3 &quot;The median algorithm MED&quot; (the rule of the robot) | `Rule`, `rule_sign`, `rule_sign_at`, `rule_moves`, `rule_moves_bwd` | proved |</span>
+<span id="L149"><a href="#L149"> 149</a> | §4.3 &quot;Residues&quot; (`ρ_i = x_i - i·d`; uniform ⟺ all residues equal) | `residue`, `residues`, `target`, `tgtOf` | proved |</span>
+<span id="L150"><a href="#L150"> 150</a> | §4.3 &quot;the median is the unique residue value ...&quot; | `IsMedian`, `isMedian_unique`, `isMedian_medianOf` | proved |</span>
+<span id="L151"><a href="#L151"> 151</a> | §4.3 &quot;(I1) each `x_i(t)` lies between `x_i(0)` and `τ_i`, and moves monotonically&quot; | `Inv1`, `invariants` | proved |</span>
+<span id="L152"><a href="#L152"> 152</a> | §4.3 &quot;(I2) `x_i(t) &lt; x_{i+1}(t)`: the cyclic order never changes&quot; | `Inv2`, `invariants` | proved |</span>
+<span id="L153"><a href="#L153"> 153</a> | §4.3 &quot;(I3) every Look computes the same targets `τ_i`&quot; | `invariants` | proved |</span>
+<span id="L154"><a href="#L154"> 154</a> | §4.3 &quot;the residues equal to `m` stay at `m`&quot;, &quot;`m` is attained&quot;, &quot;a placed robot exists, the one with residue `m`&quot; | `medianOf_mem`, `median_attained`, `placed_stays` | proved |</span>
+<span id="L155"><a href="#L155"> 155</a> | §4.3 &quot;Progress: some robot that is not placed has a free path&quot; | `progress_free_path` | proved |</span>
+<span id="L156"><a href="#L156"> 156</a> | §4.3 &quot;Termination&quot;: &quot;every non-null move either covers at least `δ` or ends on the target&quot; | `rule_progress`, `rule_at_target`, `exec_progress`, `exec_at_target`, `distTo_anti` | proved |</span>
+<span id="L157"><a href="#L157"> 157</a> | §4.3 &quot;Termination&quot;: &quot;each robot makes finitely many non-null moves&quot; | `robot_stops` | proved |</span>
+<span id="L158"><a href="#L158"> 158</a> | §4.3 &quot;Termination&quot;: &quot;there is a time after which every robot is static&quot; | `periodic_mul`, `all_stop` | proved |</span>
+<span id="L159"><a href="#L159"> 159</a> | §4.3 &quot;Termination&quot;: &quot;suppose `C* ≠ T(C(0))` ... contradiction&quot; | `median_algorithm_deploys` (`hstatic`) | proved |</span>
+<span id="L160"><a href="#L160"> 160</a> | §4.3 &quot;Theorem 5&quot; | `median_algorithm_deploys` | proved in the model of this file (SSYNC, non-rigid moves, global frame); no extra hypothesis |</span>
+<span id="L161"><a href="#L161"> 161</a> | §4.3 ASYNC (moves decided on stale snapshots) | — | not formalised (the model is SSYNC) |</span>
+<span id="L162"><a href="#L162"> 162</a> | §4.3 the algorithm read on the robot&#x27;s **own view** (the frame-independence lemma) | — | not formalised (the rule is written in the global frame) |</span>
+<span id="L163"><a href="#L163"> 163</a> | §4.3 &quot;Corollary 6&quot;, the &quot;only if&quot; half (Flocchini–Prencipe–Santoro, Thm 1) | — | not formalised |</span>
+<span id="L164"><a href="#L164"> 164</a> -/</span>
+<span id="L165"><a href="#L165"> 165</a> </span>
+<span id="L166"><a href="#L166"> 166</a> namespace MobilityMatters.Theorems.RingDeploymentOdd</span>
+<span id="L167"><a href="#L167"> 167</a> </span>
+<span id="L168"><a href="#L168"> 168</a> /-! ## The model -/</span>
+<span id="L169"><a href="#L169"> 169</a> </span>
+<span id="L170"><a href="#L170"> 170</a> variable {n : ℕ}</span>
+<span id="L171"><a href="#L171"> 171</a> </span>
+<span id="L172"><a href="#L172"> 172</a> /-- The **distance between two neighbours** of a uniform deployment of `n` robots on the</span>
+<span id="L173"><a href="#L173"> 173</a> ring of circumference `L`: `d = L/n`. -/</span>
+<span id="L174"><a href="#L174"> 174</a> noncomputable def gap (L : ℝ) (n : ℕ) : ℝ := L / (n : ℝ)</span>
+<span id="L175"><a href="#L175"> 175</a> </span>
+<span id="L176"><a href="#L176"> 176</a> /-- The **residue** of the robot with lift index `i`: `x i - i·d`.  The configuration is</span>
+<span id="L177"><a href="#L177"> 177</a> uniform (all the gaps equal `d`) exactly when all the residues are equal. -/</span>
+<span id="L178"><a href="#L178"> 178</a> noncomputable def residue (L : ℝ) (n : ℕ) (x : ℤ → ℝ) (i : ℤ) : ℝ :=</span>
+<span id="L179"><a href="#L179"> 179</a>   x i - (i : ℝ) * gap L n</span>
+<span id="L180"><a href="#L180"> 180</a> </span>
+<span id="L181"><a href="#L181"> 181</a> /-- The **multiset of the residues** of the `n` robots of a configuration: the robot with</span>
+<span id="L182"><a href="#L182"> 182</a> lift index `i`, for `0 ≤ i &lt; n`. -/</span>
+<span id="L183"><a href="#L183"> 183</a> noncomputable def residues (L : ℝ) (n : ℕ) (x : ℤ → ℝ) : Multiset ℝ :=</span>
+<span id="L184"><a href="#L184"> 184</a>   (Multiset.range n).map fun i : ℕ =&gt; residue L n x (i : ℤ)</span>
+<span id="L185"><a href="#L185"> 185</a> </span>
+<span id="L186"><a href="#L186"> 186</a> /-- The **target** of the robot with lift index `i` when the median of the residues is</span>
+<span id="L187"><a href="#L187"> 187</a> `m`: the point `m + i·d` of the line.  The targets are the uniform configuration whose</span>
+<span id="L188"><a href="#L188"> 188</a> median residue is `m`. -/</span>
+<span id="L189"><a href="#L189"> 189</a> noncomputable def target (L : ℝ) (n : ℕ) (m : ℝ) (i : ℤ) : ℝ := m + (i : ℝ) * gap L n</span>
+<span id="L190"><a href="#L190"> 190</a> </span>
+<span id="L191"><a href="#L191"> 191</a> /-- The **signed displacement** of the robot with lift index `i` towards its target:</span>
+<span id="L192"><a href="#L192"> 192</a> `m - ρ_i`.  It is positive when the robot has to move forwards (in the direction of</span>
+<span id="L193"><a href="#L193"> 193</a> increasing indices) and negative when it has to move backwards. -/</span>
+<span id="L194"><a href="#L194"> 194</a> noncomputable def displacement (L : ℝ) (n : ℕ) (m : ℝ) (x : ℤ → ℝ) (i : ℤ) : ℝ :=</span>
+<span id="L195"><a href="#L195"> 195</a>   target L n m i - x i</span>
+<span id="L196"><a href="#L196"> 196</a> </span>
+<span id="L197"><a href="#L197"> 197</a> /-! ## The median of a multiset of reals -/</span>
+<span id="L198"><a href="#L198"> 198</a> </span>
+<span id="L199"><a href="#L199"> 199</a> /-- `m` is the **median** of the multiset `s` of reals when `s` has an odd number of</span>
+<span id="L200"><a href="#L200"> 200</a> elements, at least half of them (rounded up) are `≤ m` and at least half are `≥ m`.  For</span>
+<span id="L201"><a href="#L201"> 201</a> an odd number of elements this singles out exactly one value: the middle one.</span>
+<span id="L202"><a href="#L202"> 202</a> </span>
+<span id="L203"><a href="#L203"> 203</a> The second count is written `¬ x &lt; m` (that is `m ≤ x`) so that it is the complement of</span>
+<span id="L204"><a href="#L204"> 204</a> the count of the elements `&lt; m`; the two are then related by the cardinality of `s`. -/</span>
+<span id="L205"><a href="#L205"> 205</a> def IsMedian (s : Multiset ℝ) (m : ℝ) : Prop :=</span>
+<span id="L206"><a href="#L206"> 206</a>   Odd s.card ∧</span>
+<span id="L207"><a href="#L207"> 207</a>     s.countP (fun x =&gt; x ≤ m) ≥ s.card / 2 + 1 ∧</span>
+<span id="L208"><a href="#L208"> 208</a>     s.countP (fun x =&gt; ¬ x &lt; m) ≥ s.card / 2 + 1</span>
+<span id="L209"><a href="#L209"> 209</a> </span>
+<span id="L210"><a href="#L210"> 210</a> /-- The **median** of a multiset of reals: the element at rank `card / 2` in increasing</span>
+<span id="L211"><a href="#L211"> 211</a> order (the middle one when the cardinality is odd). -/</span>
+<span id="L212"><a href="#L212"> 212</a> noncomputable def medianOf (s : Multiset ℝ) : ℝ := (s.sort).getD (s.card / 2) 0</span>
+<span id="L213"><a href="#L213"> 213</a> </span>
+<span id="L214"><a href="#L214"> 214</a> /-- Counting the elements of a multiset that satisfy a predicate is monotone in the</span>
+<span id="L215"><a href="#L215"> 215</a> predicate. -/</span>
+<span id="L216"><a href="#L216"> 216</a> theorem countP_mono {α : Type*} {s : Multiset α} {p q : α → Prop} [DecidablePred p]</span>
+<span id="L217"><a href="#L217"> 217</a>     [DecidablePred q] (h : ∀ a, p a → q a) : s.countP p ≤ s.countP q := by</span>
+<span id="L218"><a href="#L218"> 218</a>   induction s using Multiset.induction_on with</span>
+<span id="L219"><a href="#L219"> 219</a>   | empty =&gt; simp</span>
+<span id="L220"><a href="#L220"> 220</a>   | cons a s ih =&gt;</span>
+<span id="L221"><a href="#L221"> 221</a>     by_cases ha : p a</span>
+<span id="L222"><a href="#L222"> 222</a>     · have h1 : Multiset.countP p (a ::ₘ s) = Multiset.countP p s + 1 :=</span>
+<span id="L223"><a href="#L223"> 223</a>         Multiset.countP_cons_of_pos s ha</span>
+<span id="L224"><a href="#L224"> 224</a>       have h2 : Multiset.countP q (a ::ₘ s) = Multiset.countP q s + 1 :=</span>
+<span id="L225"><a href="#L225"> 225</a>         Multiset.countP_cons_of_pos s (h a ha)</span>
+<span id="L226"><a href="#L226"> 226</a>       rw [h1, h2]</span>
+<span id="L227"><a href="#L227"> 227</a>       omega</span>
+<span id="L228"><a href="#L228"> 228</a>     · by_cases hqa : q a</span>
+<span id="L229"><a href="#L229"> 229</a>       · have h1 : Multiset.countP p (a ::ₘ s) = Multiset.countP p s :=</span>
+<span id="L230"><a href="#L230"> 230</a>           Multiset.countP_cons_of_neg s ha</span>
+<span id="L231"><a href="#L231"> 231</a>         have h2 : Multiset.countP q (a ::ₘ s) = Multiset.countP q s + 1 :=</span>
+<span id="L232"><a href="#L232"> 232</a>           Multiset.countP_cons_of_pos s hqa</span>
+<span id="L233"><a href="#L233"> 233</a>         rw [h1, h2]</span>
+<span id="L234"><a href="#L234"> 234</a>         omega</span>
+<span id="L235"><a href="#L235"> 235</a>       · have h1 : Multiset.countP p (a ::ₘ s) = Multiset.countP p s :=</span>
+<span id="L236"><a href="#L236"> 236</a>           Multiset.countP_cons_of_neg s ha</span>
+<span id="L237"><a href="#L237"> 237</a>         have h2 : Multiset.countP q (a ::ₘ s) = Multiset.countP q s :=</span>
+<span id="L238"><a href="#L238"> 238</a>           Multiset.countP_cons_of_neg s hqa</span>
+<span id="L239"><a href="#L239"> 239</a>         rw [h1, h2]</span>
+<span id="L240"><a href="#L240"> 240</a>         omega</span>
+<span id="L241"><a href="#L241"> 241</a> </span>
+<span id="L242"><a href="#L242"> 242</a> /-- The count of a predicate over a multiset is the count over its sorted list. -/</span>
+<span id="L243"><a href="#L243"> 243</a> theorem countP_sort {s : Multiset ℝ} (p : ℝ → Prop) [DecidablePred p] :</span>
+<span id="L244"><a href="#L244"> 244</a>     s.countP p = (s.sort).countP (fun b =&gt; decide (p b)) := by</span>
+<span id="L245"><a href="#L245"> 245</a>   have h1 : (↑(s.sort) : Multiset ℝ).countP p = List.countP (fun b =&gt; decide (p b)) (s.sort) :=</span>
+<span id="L246"><a href="#L246"> 246</a>     Multiset.coe_countP p (s.sort)</span>
+<span id="L247"><a href="#L247"> 247</a>   rw [Multiset.sort_eq] at h1</span>
+<span id="L248"><a href="#L248"> 248</a>   exact h1</span>
+<span id="L249"><a href="#L249"> 249</a> </span>
+<span id="L250"><a href="#L250"> 250</a> /-- In a sorted list, the number of elements that are `≤ l[k]` is at least `k+1`, and the</span>
+<span id="L251"><a href="#L251"> 251</a> number of elements that are `&lt; l[k]` is at most `k`. -/</span>
+<span id="L252"><a href="#L252"> 252</a> theorem countP_sorted {l : List ℝ} (hp : l.Pairwise (· ≤ ·)) {k : ℕ} (hk : k &lt; l.length) :</span>
+<span id="L253"><a href="#L253"> 253</a>     l.countP (fun b =&gt; decide (b ≤ l[k])) ≥ k + 1 ∧</span>
+<span id="L254"><a href="#L254"> 254</a>       l.countP (fun b =&gt; decide (b &lt; l[k])) ≤ k := by</span>
+<span id="L255"><a href="#L255"> 255</a>   induction l generalizing k with</span>
+<span id="L256"><a href="#L256"> 256</a>   | nil =&gt; simp at hk</span>
+<span id="L257"><a href="#L257"> 257</a>   | cons a t ih =&gt;</span>
+<span id="L258"><a href="#L258"> 258</a>     have hpt : t.Pairwise (· ≤ ·) := (List.pairwise_cons.mp hp).2</span>
+<span id="L259"><a href="#L259"> 259</a>     have hat : ∀ b ∈ t, a ≤ b := (List.pairwise_cons.mp hp).1</span>
+<span id="L260"><a href="#L260"> 260</a>     cases k with</span>
+<span id="L261"><a href="#L261"> 261</a>     | zero =&gt;</span>
+<span id="L262"><a href="#L262"> 262</a>       have hnot : ∀ b ∈ t, ¬ (decide (b &lt; a) = true) := by</span>
+<span id="L263"><a href="#L263"> 263</a>         intro b hb</span>
+<span id="L264"><a href="#L264"> 264</a>         simpa only [decide_eq_true_eq] using not_lt_of_ge (hat b hb)</span>
+<span id="L265"><a href="#L265"> 265</a>       simp only [List.getElem_cons_zero]</span>
+<span id="L266"><a href="#L266"> 266</a>       rw [List.countP_cons, List.countP_cons]</span>
+<span id="L267"><a href="#L267"> 267</a>       constructor</span>
+<span id="L268"><a href="#L268"> 268</a>       · simp</span>
+<span id="L269"><a href="#L269"> 269</a>       · rw [List.countP_eq_zero.2 hnot]</span>
+<span id="L270"><a href="#L270"> 270</a>         simp</span>
+<span id="L271"><a href="#L271"> 271</a>     | succ k =&gt;</span>
+<span id="L272"><a href="#L272"> 272</a>       have hk&#x27; : k &lt; t.length := by simpa using hk</span>
+<span id="L273"><a href="#L273"> 273</a>       have hmem : t[k] ∈ t := List.getElem_mem hk&#x27;</span>
+<span id="L274"><a href="#L274"> 274</a>       have hat&#x27; : a ≤ t[k] := hat t[k] hmem</span>
+<span id="L275"><a href="#L275"> 275</a>       have hdec : decide (a ≤ t[k]) = true := by simp [hat&#x27;]</span>
+<span id="L276"><a href="#L276"> 276</a>       simp only [List.getElem_cons_succ, List.countP_cons, hdec, if_true]</span>
+<span id="L277"><a href="#L277"> 277</a>       obtain ⟨h1, h2⟩ := ih hpt hk&#x27;</span>
+<span id="L278"><a href="#L278"> 278</a>       constructor</span>
+<span id="L279"><a href="#L279"> 279</a>       · omega</span>
+<span id="L280"><a href="#L280"> 280</a>       · by_cases hlt : decide (a &lt; t[k]) = true</span>
+<span id="L281"><a href="#L281"> 281</a>         · rw [if_pos hlt]</span>
+<span id="L282"><a href="#L282"> 282</a>           omega</span>
+<span id="L283"><a href="#L283"> 283</a>         · rw [if_neg hlt]</span>
+<span id="L284"><a href="#L284"> 284</a>           omega</span>
+<span id="L285"><a href="#L285"> 285</a> </span>
+<span id="L286"><a href="#L286"> 286</a> /-- The median of a multiset of reals with an odd number of elements is a median. -/</span>
+<span id="L287"><a href="#L287"> 287</a> theorem isMedian_medianOf {s : Multiset ℝ} (hodd : Odd s.card) (hne : 0 &lt; s.card) :</span>
+<span id="L288"><a href="#L288"> 288</a>     IsMedian s (medianOf s) := by</span>
+<span id="L289"><a href="#L289"> 289</a>   obtain ⟨k, hk⟩ := hodd</span>
+<span id="L290"><a href="#L290"> 290</a>   have hodd&#x27; : Odd s.card := ⟨k, hk⟩</span>
+<span id="L291"><a href="#L291"> 291</a>   have hcard : s.card = 2 * k + 1 := by omega</span>
+<span id="L292"><a href="#L292"> 292</a>   have hsort : (s.sort).Pairwise (· ≤ ·) := Multiset.pairwise_sort s (r := (· ≤ ·))</span>
+<span id="L293"><a href="#L293"> 293</a>   have hlen : (s.sort).length = s.card := by</span>
+<span id="L294"><a href="#L294"> 294</a>     simpa using (Multiset.length_sort s (r := (· ≤ ·)))</span>
+<span id="L295"><a href="#L295"> 295</a>   have hklt : k &lt; (s.sort).length := by omega</span>
+<span id="L296"><a href="#L296"> 296</a>   have hget : medianOf s = (s.sort)[k] := by</span>
+<span id="L297"><a href="#L297"> 297</a>     have h1 : s.card / 2 = k := by omega</span>
+<span id="L298"><a href="#L298"> 298</a>     unfold medianOf</span>
+<span id="L299"><a href="#L299"> 299</a>     rw [h1]</span>
+<span id="L300"><a href="#L300"> 300</a>     exact List.getD_eq_getElem (s.sort) 0 hklt</span>
+<span id="L301"><a href="#L301"> 301</a>   have hmain := countP_sorted hsort hklt</span>
+<span id="L302"><a href="#L302"> 302</a>   have hle : s.countP (fun x =&gt; x ≤ medianOf s) ≥ k + 1 := by</span>
+<span id="L303"><a href="#L303"> 303</a>     rw [countP_sort]</span>
+<span id="L304"><a href="#L304"> 304</a>     simpa only [hget] using hmain.1</span>
+<span id="L305"><a href="#L305"> 305</a>   have hlt : s.countP (fun x =&gt; x &lt; medianOf s) ≤ k := by</span>
+<span id="L306"><a href="#L306"> 306</a>     rw [countP_sort]</span>
+<span id="L307"><a href="#L307"> 307</a>     simpa only [hget] using hmain.2</span>
+<span id="L308"><a href="#L308"> 308</a>   have hge : s.countP (fun x =&gt; ¬ x &lt; medianOf s)</span>
+<span id="L309"><a href="#L309"> 309</a>       = s.card - s.countP (fun x =&gt; x &lt; medianOf s) := by</span>
+<span id="L310"><a href="#L310"> 310</a>     have h := Multiset.card_eq_countP_add_countP (s := s) (p := fun x =&gt; x &lt; medianOf s)</span>
+<span id="L311"><a href="#L311"> 311</a>     omega</span>
+<span id="L312"><a href="#L312"> 312</a>   refine ⟨hodd&#x27;, ?_, ?_⟩</span>
+<span id="L313"><a href="#L313"> 313</a>   · have h1 : s.card / 2 = k := by omega</span>
+<span id="L314"><a href="#L314"> 314</a>     omega</span>
+<span id="L315"><a href="#L315"> 315</a>   · have h1 : s.card / 2 = k := by omega</span>
+<span id="L316"><a href="#L316"> 316</a>     omega</span>
+<span id="L317"><a href="#L317"> 317</a> </span>
+<span id="L318"><a href="#L318"> 318</a> /-- The median of a multiset of reals with an odd number of elements is unique. -/</span>
+<span id="L319"><a href="#L319"> 319</a> theorem isMedian_unique {s : Multiset ℝ} {m m&#x27; : ℝ} (hm : IsMedian s m) (hm&#x27; : IsMedian s m&#x27;) :</span>
+<span id="L320"><a href="#L320"> 320</a>     m = m&#x27; := by</span>
+<span id="L321"><a href="#L321"> 321</a>   have key : ∀ a b : ℝ, a &lt; b → IsMedian s a → IsMedian s b → False := by</span>
+<span id="L322"><a href="#L322"> 322</a>     intro a b hab ⟨hodd, hle, hge⟩ ⟨_hodd&#x27;, hle&#x27;, hge&#x27;⟩</span>
+<span id="L323"><a href="#L323"> 323</a>     have hcard : s.card = 2 * (s.card / 2) + 1 := by</span>
+<span id="L324"><a href="#L324"> 324</a>       obtain ⟨k, hk⟩ := hodd</span>
+<span id="L325"><a href="#L325"> 325</a>       omega</span>
+<span id="L326"><a href="#L326"> 326</a>     have h1 : s.countP (fun x =&gt; ¬ x &lt; b) ≤ s.countP (fun x =&gt; ¬ x ≤ a) :=</span>
+<span id="L327"><a href="#L327"> 327</a>       countP_mono (fun x hx =&gt; by</span>
+<span id="L328"><a href="#L328"> 328</a>         have h1 : b ≤ x := le_of_not_gt hx</span>
+<span id="L329"><a href="#L329"> 329</a>         have h2 : a &lt; x := lt_of_lt_of_le hab h1</span>
+<span id="L330"><a href="#L330"> 330</a>         intro hc</span>
+<span id="L331"><a href="#L331"> 331</a>         exact (lt_irrefl x) (lt_of_le_of_lt hc h2))</span>
+<span id="L332"><a href="#L332"> 332</a>     have h2 : s.countP (fun x =&gt; ¬ x ≤ a) + s.countP (fun x =&gt; x ≤ a) = s.card := by</span>
+<span id="L333"><a href="#L333"> 333</a>       have h := Multiset.card_eq_countP_add_countP (s := s) (p := fun x =&gt; x ≤ a)</span>
+<span id="L334"><a href="#L334"> 334</a>       omega</span>
+<span id="L335"><a href="#L335"> 335</a>     have h3 : s.countP (fun x =&gt; x ≤ a) ≥ s.card / 2 + 1 := hle</span>
+<span id="L336"><a href="#L336"> 336</a>     have h4 : s.countP (fun x =&gt; ¬ x &lt; b) ≥ s.card / 2 + 1 := hge&#x27;</span>
+<span id="L337"><a href="#L337"> 337</a>     omega</span>
+<span id="L338"><a href="#L338"> 338</a>   rcases lt_trichotomy m m&#x27; with hlt | heq | hgt</span>
+<span id="L339"><a href="#L339"> 339</a>   · exact absurd hlt.ne (fun _ =&gt; key m m&#x27; hlt hm hm&#x27;)</span>
+<span id="L340"><a href="#L340"> 340</a>   · exact heq</span>
+<span id="L341"><a href="#L341"> 341</a>   · exact absurd hgt.ne (fun _ =&gt; key m&#x27; m hgt hm&#x27; hm)</span>
+<span id="L342"><a href="#L342"> 342</a> </span>
+<span id="L343"><a href="#L343"> 343</a> /-! ## The configuration, the rule and the execution -/</span>
+<span id="L344"><a href="#L344"> 344</a> </span>
+<span id="L345"><a href="#L345"> 345</a> /-- A **configuration** of the `n` robots on the ring of circumference `L`, written as a</span>
+<span id="L346"><a href="#L346"> 346</a> lift to the line: `x i` is the position of the robot with lift index `i`.  The robot</span>
+<span id="L347"><a href="#L347"> 347</a> with index `i + n` is the robot with index `i`, `n` steps around the ring, and stands `L`</span>
+<span id="L348"><a href="#L348"> 348</a> further along the line. -/</span>
+<span id="L349"><a href="#L349"> 349</a> structure Conf (n : ℕ) (L : ℝ) where</span>
+<span id="L350"><a href="#L350"> 350</a>   /-- the lifted position of the robot with lift index `i` -/</span>
+<span id="L351"><a href="#L351"> 351</a>   x : ℤ → ℝ</span>
+<span id="L352"><a href="#L352"> 352</a>   /-- the lift is periodic: `n` steps around the ring add one circumference -/</span>
+<span id="L353"><a href="#L353"> 353</a>   per : ∀ i, x (i + n) = x i + L</span>
+<span id="L354"><a href="#L354"> 354</a> </span>
+<span id="L355"><a href="#L355"> 355</a> /-- The **median of the residues** of a configuration: the point the robots are heading</span>
+<span id="L356"><a href="#L356"> 356</a> for. -/</span>
+<span id="L357"><a href="#L357"> 357</a> noncomputable def medOf (n : ℕ) (L : ℝ) (c : Conf n L) : ℝ := medianOf (residues L n c.x)</span>
+<span id="L358"><a href="#L358"> 358</a> </span>
+<span id="L359"><a href="#L359"> 359</a> /-- The **target** of the robot with lift index `i` in the configuration `c`: the point</span>
+<span id="L360"><a href="#L360"> 360</a> `m + i·d`, where `m` is the median of the residues of `c` and `d = L/n`. -/</span>
+<span id="L361"><a href="#L361"> 361</a> noncomputable def tgtOf (n : ℕ) (L : ℝ) (c : Conf n L) (i : ℤ) : ℝ :=</span>
+<span id="L362"><a href="#L362"> 362</a>   target L n (medOf n L c) i</span>
+<span id="L363"><a href="#L363"> 363</a> </span>
+<span id="L364"><a href="#L364"> 364</a> /-- The **rule** of the median algorithm, for the robot with lift index `i` in the</span>
+<span id="L365"><a href="#L365"> 365</a> configuration `c`, which moves by the signed amount `u`.</span>
+<span id="L366"><a href="#L366"> 366</a> </span>
+<span id="L367"><a href="#L367"> 367</a> * If the robot already stands at its target, it stays (`u = 0`).</span>
+<span id="L368"><a href="#L368"> 368</a> * If its target is ahead of it (the displacement `τ - x i` is positive), it may move</span>
+<span id="L369"><a href="#L369"> 369</a>   forwards, but only by at most the distance to the target, and only if the arc it has</span>
+<span id="L370"><a href="#L370"> 370</a>   to travel is free of robots: the arc of length `|δ|` from the robot towards its</span>
+<span id="L371"><a href="#L371"> 371</a>   target, *including* the target and *excluding* the robot itself.  A non-null move</span>
+<span id="L372"><a href="#L372"> 372</a>   either reaches the target or covers at least `δ₀` (the non-rigidity assumption A2 of</span>
+<span id="L373"><a href="#L373"> 373</a>   [Flocchini2008Deployment]).</span>
+<span id="L374"><a href="#L374"> 374</a> * If its target is behind it, symmetrically. -/</span>
+<span id="L375"><a href="#L375"> 375</a> noncomputable def Rule (n : ℕ) (L : ℝ) (δ₀ : ℝ) (c : Conf n L) (i : ℤ) (u : ℝ) : Prop :=</span>
+<span id="L376"><a href="#L376"> 376</a>   (tgtOf n L c i = c.x i ∧ u = 0) ∨</span>
+<span id="L377"><a href="#L377"> 377</a>   (0 &lt; tgtOf n L c i - c.x i ∧</span>
+<span id="L378"><a href="#L378"> 378</a>     ((c.x (i + 1) &gt; tgtOf n L c i ∧ 0 &lt; u ∧ u ≤ tgtOf n L c i - c.x i ∧</span>
+<span id="L379"><a href="#L379"> 379</a>         (u = tgtOf n L c i - c.x i ∨ δ₀ ≤ u)) ∨</span>
+<span id="L380"><a href="#L380"> 380</a>      (c.x (i + 1) ≤ tgtOf n L c i ∧ u = 0))) ∨</span>
+<span id="L381"><a href="#L381"> 381</a>   (tgtOf n L c i - c.x i &lt; 0 ∧</span>
+<span id="L382"><a href="#L382"> 382</a>     ((c.x (i - 1) &lt; tgtOf n L c i ∧ tgtOf n L c i - c.x i ≤ u ∧ u &lt; 0 ∧</span>
+<span id="L383"><a href="#L383"> 383</a>         (u = tgtOf n L c i - c.x i ∨ δ₀ ≤ -u)) ∨</span>
+<span id="L384"><a href="#L384"> 384</a>      (c.x (i - 1) ≥ tgtOf n L c i ∧ u = 0)))</span>
+<span id="L385"><a href="#L385"> 385</a> </span>
+<span id="L386"><a href="#L386"> 386</a> /-- An **execution** of the median algorithm on the ring of circumference `L` with `n`</span>
+<span id="L387"><a href="#L387"> 387</a> robots.</span>
+<span id="L388"><a href="#L388"> 388</a> </span>
+<span id="L389"><a href="#L389"> 389</a> * `conf t` is the configuration at the beginning of the step `t`;</span>
+<span id="L390"><a href="#L390"> 390</a> * the adversary chooses the robots that perform a cycle (`act`);</span>
+<span id="L391"><a href="#L391"> 391</a> * a robot that performs a cycle looks at the configuration `conf t` at the beginning of</span>
+<span id="L392"><a href="#L392"> 392</a>   the step and moves during the step (the steps are semi-synchronous; the ASYNC</span>
+<span id="L393"><a href="#L393"> 393</a>   staleness of the report is not modelled);</span>
+<span id="L394"><a href="#L394"> 394</a> * the move is `step t i`: the signed distance the robot travels.  It is `0` when the</span>
+<span id="L395"><a href="#L395"> 395</a>   robot does not move;</span>
+<span id="L396"><a href="#L396"> 396</a> * `fair` says every robot performs a cycle infinitely often. -/</span>
+<span id="L397"><a href="#L397"> 397</a> structure Execution (n : ℕ) (L : ℝ) (δ₀ : ℝ) where</span>
+<span id="L398"><a href="#L398"> 398</a>   /-- the configuration at each step -/</span>
+<span id="L399"><a href="#L399"> 399</a>   conf : ℕ → Conf n L</span>
+<span id="L400"><a href="#L400"> 400</a>   /-- the robots that perform a cycle in the step `t` -/</span>
+<span id="L401"><a href="#L401"> 401</a>   act : ℕ → ℤ → Prop</span>
+<span id="L402"><a href="#L402"> 402</a>   /-- the robot with index `i+n` is the robot with index `i` -/</span>
+<span id="L403"><a href="#L403"> 403</a>   act_per : ∀ t i, act t (i + n) ↔ act t i</span>
+<span id="L404"><a href="#L404"> 404</a>   /-- the signed distance the robot with lift index `i` travels in the step `t` -/</span>
+<span id="L405"><a href="#L405"> 405</a>   step : ℕ → ℤ → ℝ</span>
+<span id="L406"><a href="#L406"> 406</a>   /-- the periodicity of the displacement -/</span>
+<span id="L407"><a href="#L407"> 407</a>   step_per : ∀ t i, step t (i + n) = step t i</span>
+<span id="L408"><a href="#L408"> 408</a>   /-- a robot that does not perform a cycle does not move -/</span>
+<span id="L409"><a href="#L409"> 409</a>   inact : ∀ t i, ¬ act t i → step t i = 0</span>
+<span id="L410"><a href="#L410"> 410</a>   /-- the configurations evolve by the displacements -/</span>
+<span id="L411"><a href="#L411"> 411</a>   evolve : ∀ t i, (conf (t + 1)).x i = (conf t).x i + step t i</span>
+<span id="L412"><a href="#L412"> 412</a>   /-- the rule of the algorithm, on the configuration the robot looked at -/</span>
+<span id="L413"><a href="#L413"> 413</a>   rule : ∀ t i, act t i → Rule n L δ₀ (conf t) i (step t i)</span>
+<span id="L414"><a href="#L414"> 414</a>   /-- every robot performs a cycle infinitely often -/</span>
+<span id="L415"><a href="#L415"> 415</a>   fair : ∀ i t, ∃ t&#x27; ≥ t, act t&#x27; i</span>
+<span id="L416"><a href="#L416"> 416</a>   /-- the minimum distance a non-rigid move covers -/</span>
+<span id="L417"><a href="#L417"> 417</a>   hδ : 0 &lt; δ₀</span>
+<span id="L418"><a href="#L418"> 418</a> </span>
+<span id="L419"><a href="#L419"> 419</a> /-! ## Small facts about the multiset of residues -/</span>
+<span id="L420"><a href="#L420"> 420</a> </span>
+<span id="L421"><a href="#L421"> 421</a> /-- The multiset of the residues has as many elements as there are robots. -/</span>
+<span id="L422"><a href="#L422"> 422</a> theorem residues_card (L : ℝ) (n : ℕ) (x : ℤ → ℝ) : (residues L n x).card = n := by</span>
+<span id="L423"><a href="#L423"> 423</a>   simp [residues]</span>
+<span id="L424"><a href="#L424"> 424</a> </span>
+<span id="L425"><a href="#L425"> 425</a> /-- The count of a predicate over the image of a multiset is the count over the</span>
+<span id="L426"><a href="#L426"> 426</a> multiset. -/</span>
+<span id="L427"><a href="#L427"> 427</a> theorem countP_map {α β : Type*} {s : Multiset α} {p : β → Prop} [DecidablePred p]</span>
+<span id="L428"><a href="#L428"> 428</a>     (f : α → β) : (s.map f).countP p = s.countP (fun a =&gt; p (f a)) := by</span>
+<span id="L429"><a href="#L429"> 429</a>   induction s using Multiset.induction_on with</span>
+<span id="L430"><a href="#L430"> 430</a>   | empty =&gt; simp</span>
+<span id="L431"><a href="#L431"> 431</a>   | cons a s ih =&gt;</span>
+<span id="L432"><a href="#L432"> 432</a>     rw [Multiset.map_cons]</span>
+<span id="L433"><a href="#L433"> 433</a>     by_cases h : p (f a)</span>
+<span id="L434"><a href="#L434"> 434</a>     · have h1 : Multiset.countP p (f a ::ₘ s.map f) = Multiset.countP p (s.map f) + 1 :=</span>
+<span id="L435"><a href="#L435"> 435</a>         Multiset.countP_cons_of_pos (s.map f) h</span>
+<span id="L436"><a href="#L436"> 436</a>       have h2 : Multiset.countP (fun a =&gt; p (f a)) (a ::ₘ s)</span>
+<span id="L437"><a href="#L437"> 437</a>           = Multiset.countP (fun a =&gt; p (f a)) s + 1 :=</span>
+<span id="L438"><a href="#L438"> 438</a>         Multiset.countP_cons_of_pos s h</span>
+<span id="L439"><a href="#L439"> 439</a>       rw [h1, h2, ih]</span>
+<span id="L440"><a href="#L440"> 440</a>     · have h1 : Multiset.countP p (f a ::ₘ s.map f) = Multiset.countP p (s.map f) :=</span>
+<span id="L441"><a href="#L441"> 441</a>         Multiset.countP_cons_of_neg (s.map f) h</span>
+<span id="L442"><a href="#L442"> 442</a>       have h2 : Multiset.countP (fun a =&gt; p (f a)) (a ::ₘ s)</span>
+<span id="L443"><a href="#L443"> 443</a>           = Multiset.countP (fun a =&gt; p (f a)) s :=</span>
+<span id="L444"><a href="#L444"> 444</a>         Multiset.countP_cons_of_neg s h</span>
+<span id="L445"><a href="#L445"> 445</a>       rw [h1, h2, ih]</span>
+<span id="L446"><a href="#L446"> 446</a> </span>
+<span id="L447"><a href="#L447"> 447</a> /-! ## The invariants of the execution -/</span>
+<span id="L448"><a href="#L448"> 448</a> </span>
+<span id="L449"><a href="#L449"> 449</a> /-- The point `x` is **between** the points `a` and `b`. -/</span>
+<span id="L450"><a href="#L450"> 450</a> def Between (a b x : ℝ) : Prop := min a b ≤ x ∧ x ≤ max a b</span>
+<span id="L451"><a href="#L451"> 451</a> </span>
+<span id="L452"><a href="#L452"> 452</a> /-- Being between is transitive along the segment: if `x` is between `a` and `b`, and `y`</span>
+<span id="L453"><a href="#L453"> 453</a> is between `x` and `b`, then `y` is between `a` and `b`. -/</span>
+<span id="L454"><a href="#L454"> 454</a> theorem between_trans {a b x y : ℝ} (h1 : Between a b x) (h2 : Between x b y) :</span>
+<span id="L455"><a href="#L455"> 455</a>     Between a b y := by</span>
+<span id="L456"><a href="#L456"> 456</a>   rcases h1 with ⟨h1l, h1u⟩</span>
+<span id="L457"><a href="#L457"> 457</a>   rcases h2 with ⟨h2l, h2u⟩</span>
+<span id="L458"><a href="#L458"> 458</a>   unfold Between</span>
+<span id="L459"><a href="#L459"> 459</a>   by_cases hab : a ≤ b</span>
+<span id="L460"><a href="#L460"> 460</a>   · have hxb : x ≤ b := by rw [max_eq_right hab] at h1u; exact h1u</span>
+<span id="L461"><a href="#L461"> 461</a>     have hmin : min x b = x := min_eq_left hxb</span>
+<span id="L462"><a href="#L462"> 462</a>     have hmax : max x b = b := max_eq_right hxb</span>
+<span id="L463"><a href="#L463"> 463</a>     have hax : a ≤ x := by rw [min_eq_left hab] at h1l; exact h1l</span>
+<span id="L464"><a href="#L464"> 464</a>     have hxy : x ≤ y := by rw [hmin] at h2l; exact h2l</span>
+<span id="L465"><a href="#L465"> 465</a>     have hyb : y ≤ b := by rw [hmax] at h2u; exact h2u</span>
+<span id="L466"><a href="#L466"> 466</a>     rw [min_eq_left hab, max_eq_right hab]</span>
+<span id="L467"><a href="#L467"> 467</a>     exact ⟨le_trans hax hxy, hyb⟩</span>
+<span id="L468"><a href="#L468"> 468</a>   · have hba : b ≤ a := le_of_not_ge hab</span>
+<span id="L469"><a href="#L469"> 469</a>     have hbx : b ≤ x := by rw [min_eq_right hba] at h1l; exact h1l</span>
+<span id="L470"><a href="#L470"> 470</a>     have hxa : x ≤ a := by rw [max_eq_left hba] at h1u; exact h1u</span>
+<span id="L471"><a href="#L471"> 471</a>     have hmin : min x b = b := min_eq_right hbx</span>
+<span id="L472"><a href="#L472"> 472</a>     have hmax : max x b = x := max_eq_left hbx</span>
+<span id="L473"><a href="#L473"> 473</a>     have hby : b ≤ y := by rw [hmin] at h2l; exact h2l</span>
+<span id="L474"><a href="#L474"> 474</a>     have hyx : y ≤ x := by rw [hmax] at h2u; exact h2u</span>
+<span id="L475"><a href="#L475"> 475</a>     rw [min_eq_right hba, max_eq_left hba]</span>
+<span id="L476"><a href="#L476"> 476</a>     exact ⟨hby, le_trans hyx hxa⟩</span>
+<span id="L477"><a href="#L477"> 477</a> </span>
+<span id="L478"><a href="#L478"> 478</a> /-- **(I1)** At every time the robot `i` stands between the point where it started and</span>
+<span id="L479"><a href="#L479"> 479</a> its target, it moves monotonically towards that target, and it stands between the</span>
+<span id="L480"><a href="#L480"> 480</a> target and where it was at any earlier time. -/</span>
+<span id="L481"><a href="#L481"> 481</a> def Inv1 (e : Execution n L δ₀) (m : ℝ) (t : ℕ) : Prop :=</span>
+<span id="L482"><a href="#L482"> 482</a>   (∀ i, Between ((e.conf 0).x i) (target L n m i) ((e.conf t).x i)) ∧</span>
+<span id="L483"><a href="#L483"> 483</a>   (∀ s ≤ t, ∀ i, Between ((e.conf s).x i) (target L n m i) ((e.conf t).x i)) ∧</span>
+<span id="L484"><a href="#L484"> 484</a>   (∀ i, ((e.conf t).x i ≤ target L n m i → (e.conf (t + 1)).x i ≥ (e.conf t).x i) ∧</span>
+<span id="L485"><a href="#L485"> 485</a>     ((e.conf t).x i ≥ target L n m i → (e.conf (t + 1)).x i ≤ (e.conf t).x i))</span>
+<span id="L486"><a href="#L486"> 486</a> </span>
+<span id="L487"><a href="#L487"> 487</a> /-- **(I2)** The cyclic order of the robots never changes: no two robots ever meet. -/</span>
+<span id="L488"><a href="#L488"> 488</a> def Inv2 (e : Execution n L δ₀) (t : ℕ) : Prop :=</span>
+<span id="L489"><a href="#L489"> 489</a>   ∀ i, (e.conf t).x i &lt; (e.conf t).x (i + 1)</span>
+<span id="L490"><a href="#L490"> 490</a> </span>
+<span id="L491"><a href="#L491"> 491</a> /-! ## The consequences of the rule -/</span>
+<span id="L492"><a href="#L492"> 492</a> </span>
+<span id="L493"><a href="#L493"> 493</a> /-- **The sign of the displacement.**  A robot that performs a cycle moves towards its</span>
+<span id="L494"><a href="#L494"> 494</a> target and never past it, and it only moves when the arc it has to travel is free of</span>
+<span id="L495"><a href="#L495"> 495</a> robots: if it moves forwards the target is ahead of it and the successor is beyond the</span>
+<span id="L496"><a href="#L496"> 496</a> target; if it moves backwards the target is behind it and the predecessor is beyond the</span>
+<span id="L497"><a href="#L497"> 497</a> target. -/</span>
+<span id="L498"><a href="#L498"> 498</a> theorem rule_sign {n : ℕ} {L : ℝ} {δ₀ : ℝ} {c : Conf n L} {i : ℤ} {u : ℝ} {m : ℝ}</span>
+<span id="L499"><a href="#L499"> 499</a>     (hr : Rule n L δ₀ c i u) (hm : medOf n L c = m) :</span>
+<span id="L500"><a href="#L500"> 500</a>     (u = 0) ∨</span>
+<span id="L501"><a href="#L501"> 501</a>     (0 &lt; target L n m i - c.x i ∧ 0 &lt; u ∧ u ≤ target L n m i - c.x i ∧</span>
+<span id="L502"><a href="#L502"> 502</a>       c.x (i + 1) &gt; target L n m i) ∨</span>
+<span id="L503"><a href="#L503"> 503</a>     (target L n m i - c.x i &lt; 0 ∧ target L n m i - c.x i ≤ u ∧ u &lt; 0 ∧</span>
+<span id="L504"><a href="#L504"> 504</a>       c.x (i - 1) &lt; target L n m i) := by</span>
+<span id="L505"><a href="#L505"> 505</a>   simp only [Rule, tgtOf] at hr</span>
+<span id="L506"><a href="#L506"> 506</a>   rw [hm] at hr</span>
+<span id="L507"><a href="#L507"> 507</a>   rcases hr with h | h | h</span>
+<span id="L508"><a href="#L508"> 508</a>   · exact Or.inl h.2</span>
+<span id="L509"><a href="#L509"> 509</a>   · rcases h.2 with hfree | hblock</span>
+<span id="L510"><a href="#L510"> 510</a>     · exact Or.inr (Or.inl ⟨h.1, hfree.2.1, hfree.2.2.1, hfree.1⟩)</span>
+<span id="L511"><a href="#L511"> 511</a>     · exact Or.inl hblock.2</span>
+<span id="L512"><a href="#L512"> 512</a>   · rcases h.2 with hfree | hblock</span>
+<span id="L513"><a href="#L513"> 513</a>     · exact Or.inr (Or.inr ⟨h.1, hfree.2.1, hfree.2.2.1, hfree.1⟩)</span>
+<span id="L514"><a href="#L514"> 514</a>     · exact Or.inl hblock.2</span>
+<span id="L515"><a href="#L515"> 515</a> </span>
+<span id="L516"><a href="#L516"> 516</a> /-- **The sign of the displacement, in an execution.**  When the median of the residues</span>
+<span id="L517"><a href="#L517"> 517</a> is the same at the snapshot and now -- which is the invariant (I3) -- a robot that</span>
+<span id="L518"><a href="#L518"> 518</a> performs a cycle moves towards its target and never past it, and it only moves when the</span>
+<span id="L519"><a href="#L519"> 519</a> arc is free. -/</span>
+<span id="L520"><a href="#L520"> 520</a> theorem rule_sign_at {n : ℕ} {L : ℝ} {δ₀ : ℝ} (e : Execution n L δ₀) {m : ℝ}</span>
+<span id="L521"><a href="#L521"> 521</a>     (t : ℕ) (i : ℤ) (hm : ∀ s ≤ t, medOf n L (e.conf s) = m) (ha : e.act t i) :</span>
+<span id="L522"><a href="#L522"> 522</a>     (e.step t i = 0) ∨</span>
+<span id="L523"><a href="#L523"> 523</a>     (0 &lt; target L n m i - (e.conf t).x i ∧ 0 &lt; e.step t i ∧</span>
+<span id="L524"><a href="#L524"> 524</a>         e.step t i ≤ target L n m i - (e.conf t).x i ∧</span>
+<span id="L525"><a href="#L525"> 525</a>         (e.conf t).x (i + 1) &gt; target L n m i) ∨</span>
+<span id="L526"><a href="#L526"> 526</a>     (target L n m i - (e.conf t).x i &lt; 0 ∧</span>
+<span id="L527"><a href="#L527"> 527</a>         target L n m i - (e.conf t).x i ≤ e.step t i ∧ e.step t i &lt; 0 ∧</span>
+<span id="L528"><a href="#L528"> 528</a>         (e.conf t).x (i - 1) &lt; target L n m i) := by</span>
+<span id="L529"><a href="#L529"> 529</a>   have hmed_s : medOf n L (e.conf t) = m := hm t le_rfl</span>
+<span id="L530"><a href="#L530"> 530</a>   obtain h := rule_sign (e.rule t i ha) hmed_s</span>
+<span id="L531"><a href="#L531"> 531</a>   rcases h with h | h | h</span>
+<span id="L532"><a href="#L532"> 532</a>   · exact Or.inl h</span>
+<span id="L533"><a href="#L533"> 533</a>   · exact Or.inr (Or.inl ⟨h.1, h.2.1, h.2.2.1, h.2.2.2⟩)</span>
+<span id="L534"><a href="#L534"> 534</a>   · exact Or.inr (Or.inr ⟨h.1, h.2.1, h.2.2.1, h.2.2.2⟩)</span>
+<span id="L535"><a href="#L535"> 535</a> </span>
+<span id="L536"><a href="#L536"> 536</a> /-! ## The invariants of the execution -/</span>
+<span id="L537"><a href="#L537"> 537</a> </span>
+<span id="L538"><a href="#L538"> 538</a> /-- The target of the successor of the robot `i` is one gap further along. -/</span>
+<span id="L539"><a href="#L539"> 539</a> lemma target_succ (L : ℝ) (n : ℕ) (m : ℝ) (i : ℤ) :</span>
+<span id="L540"><a href="#L540"> 540</a>     target L n m (i + 1) = target L n m i + gap L n := by</span>
+<span id="L541"><a href="#L541"> 541</a>   simp only [target, gap]</span>
+<span id="L542"><a href="#L542"> 542</a>   push_cast</span>
+<span id="L543"><a href="#L543"> 543</a>   ring</span>
+<span id="L544"><a href="#L544"> 544</a> </span>
+<span id="L545"><a href="#L545"> 545</a> /-- The residue of the robot `i` is at most `m` exactly when the robot stands at or</span>
+<span id="L546"><a href="#L546"> 546</a> before its target. -/</span>
+<span id="L547"><a href="#L547"> 547</a> lemma residue_le_iff {L : ℝ} {n : ℕ} (x : ℤ → ℝ) (m : ℝ) (i : ℤ) :</span>
+<span id="L548"><a href="#L548"> 548</a>     residue L n x i ≤ m ↔ x i ≤ target L n m i := by</span>
+<span id="L549"><a href="#L549"> 549</a>   simp only [residue, target]</span>
+<span id="L550"><a href="#L550"> 550</a>   generalize hc : (i : ℝ) = c</span>
+<span id="L551"><a href="#L551"> 551</a>   constructor &lt;;&gt; intro h &lt;;&gt; linarith</span>
+<span id="L552"><a href="#L552"> 552</a> </span>
+<span id="L553"><a href="#L553"> 553</a> /-- The count of the residues that satisfy a predicate, read over the robots. -/</span>
+<span id="L554"><a href="#L554"> 554</a> theorem countRes_map {L : ℝ} {n : ℕ} (x : ℤ → ℝ) (p : ℝ → Prop) [DecidablePred p] :</span>
+<span id="L555"><a href="#L555"> 555</a>     (residues L n x).countP p</span>
+<span id="L556"><a href="#L556"> 556</a>       = (Multiset.range n).countP (fun v : ℕ =&gt; p (residue L n x (v : ℤ))) := by</span>
+<span id="L557"><a href="#L557"> 557</a>   unfold residues</span>
+<span id="L558"><a href="#L558"> 558</a>   rw [countP_map]</span>
+<span id="L559"><a href="#L559"> 559</a> </span>
+<span id="L560"><a href="#L560"> 560</a> /-- A number strictly below both `a` and `b` is strictly below their minimum. -/</span>
+<span id="L561"><a href="#L561"> 561</a> lemma lt_min&#x27; {a b c : ℝ} (h1 : c &lt; a) (h2 : c &lt; b) : c &lt; min a b := by</span>
+<span id="L562"><a href="#L562"> 562</a>   by_cases h : a ≤ b</span>
+<span id="L563"><a href="#L563"> 563</a>   · rw [min_eq_left h]; exact h1</span>
+<span id="L564"><a href="#L564"> 564</a>   · rw [min_eq_right (le_of_not_ge h)]; exact h2</span>
+<span id="L565"><a href="#L565"> 565</a> </span>
+<span id="L566"><a href="#L566"> 566</a> /-- The maximum of two numbers both below `c` is below `c`. -/</span>
+<span id="L567"><a href="#L567"> 567</a> lemma max_lt&#x27; {a b c : ℝ} (h1 : a &lt; c) (h2 : b &lt; c) : max a b &lt; c := by</span>
+<span id="L568"><a href="#L568"> 568</a>   by_cases h : a ≤ b</span>
+<span id="L569"><a href="#L569"> 569</a>   · rw [max_eq_right h]; exact h2</span>
+<span id="L570"><a href="#L570"> 570</a>   · rw [max_eq_left (le_of_not_ge h)]; exact h1</span>
+<span id="L571"><a href="#L571"> 571</a> </span>
+<span id="L572"><a href="#L572"> 572</a> /-- The residue of the robot `i` is below `m` exactly when the robot stands before</span>
+<span id="L573"><a href="#L573"> 573</a> its target. -/</span>
+<span id="L574"><a href="#L574"> 574</a> lemma residue_lt_iff {L : ℝ} {n : ℕ} (x : ℤ → ℝ) (m : ℝ) (i : ℤ) :</span>
+<span id="L575"><a href="#L575"> 575</a>     residue L n x i &lt; m ↔ x i &lt; target L n m i := by</span>
+<span id="L576"><a href="#L576"> 576</a>   simp only [residue, target]</span>
+<span id="L577"><a href="#L577"> 577</a>   generalize hc : (i : ℝ) = c</span>
+<span id="L578"><a href="#L578"> 578</a>   constructor &lt;;&gt; intro h &lt;;&gt; linarith</span>
+<span id="L579"><a href="#L579"> 579</a> </span>
+<span id="L580"><a href="#L580"> 580</a> /-- The residue of the robot `i` is above `m` exactly when the robot stands after its</span>
+<span id="L581"><a href="#L581"> 581</a> target. -/</span>
+<span id="L582"><a href="#L582"> 582</a> lemma residue_gt_iff {L : ℝ} {n : ℕ} (x : ℤ → ℝ) (m : ℝ) (i : ℤ) :</span>
+<span id="L583"><a href="#L583"> 583</a>     m &lt; residue L n x i ↔ target L n m i &lt; x i := by</span>
+<span id="L584"><a href="#L584"> 584</a>   simp only [residue, target]</span>
+<span id="L585"><a href="#L585"> 585</a>   generalize hc : (i : ℝ) = c</span>
+<span id="L586"><a href="#L586"> 586</a>   constructor &lt;;&gt; intro h &lt;;&gt; linarith</span>
+<span id="L587"><a href="#L587"> 587</a> </span>
+<span id="L588"><a href="#L588"> 588</a> /-- The residue of the robot `i` is at least `m` exactly when the robot stands at or</span>
+<span id="L589"><a href="#L589"> 589</a> after its target. -/</span>
+<span id="L590"><a href="#L590"> 590</a> lemma residue_not_lt_iff {L : ℝ} {n : ℕ} (x : ℤ → ℝ) (m : ℝ) (i : ℤ) :</span>
+<span id="L591"><a href="#L591"> 591</a>     ¬ residue L n x i &lt; m ↔ target L n m i ≤ x i := by</span>
+<span id="L592"><a href="#L592"> 592</a>   simp only [residue, target]</span>
+<span id="L593"><a href="#L593"> 593</a>   generalize hc : (i : ℝ) = c</span>
+<span id="L594"><a href="#L594"> 594</a>   constructor &lt;;&gt; intro h &lt;;&gt; linarith</span>
+<span id="L595"><a href="#L595"> 595</a> </span>
+<span id="L596"><a href="#L596"> 596</a> /-- **The invariants (I1), (I2) and (I3).**  In every execution of the median algorithm</span>
+<span id="L597"><a href="#L597"> 597</a> the robots keep their cyclic order, every robot moves monotonically towards its target</span>
+<span id="L598"><a href="#L598"> 598</a> without passing it, and the median of the residues -- hence the target of every robot --</span>
+<span id="L599"><a href="#L599"> 599</a> is the same at every time. -/</span>
+<span id="L600"><a href="#L600"> 600</a> theorem invariants {n : ℕ} (hn : Odd n) {L : ℝ} (hL : 0 &lt; L) {δ₀ : ℝ} (hδ : 0 &lt; δ₀)</span>
+<span id="L601"><a href="#L601"> 601</a>     (e : Execution n L δ₀) (m : ℝ)</span>
+<span id="L602"><a href="#L602"> 602</a>     (hm : IsMedian (residues L n (e.conf 0).x) m)</span>
+<span id="L603"><a href="#L603"> 603</a>     (horder : ∀ i, (e.conf 0).x i &lt; (e.conf 0).x (i + 1)) :</span>
+<span id="L604"><a href="#L604"> 604</a>     ∀ t, Inv1 e m t ∧ Inv2 e t ∧ (∀ s ≤ t, medOf n L (e.conf s) = m) := by</span>
+<span id="L605"><a href="#L605"> 605</a>   have hn0 : 0 &lt; n := by obtain ⟨k, hk⟩ := hn; omega</span>
+<span id="L606"><a href="#L606"> 606</a>   have hd : 0 &lt; gap L n := div_pos hL (by exact_mod_cast hn0)</span>
+<span id="L607"><a href="#L607"> 607</a>   have hmed0 : medOf n L (e.conf 0) = m := by</span>
+<span id="L608"><a href="#L608"> 608</a>     have h1 : IsMedian (residues L n (e.conf 0).x) (medOf n L (e.conf 0)) := by</span>
+<span id="L609"><a href="#L609"> 609</a>       refine isMedian_medianOf ?_ ?_</span>
+<span id="L610"><a href="#L610"> 610</a>       · rw [residues_card]; exact hn</span>
+<span id="L611"><a href="#L611"> 611</a>       · rw [residues_card]; exact hn0</span>
+<span id="L612"><a href="#L612"> 612</a>     exact isMedian_unique h1 hm</span>
+<span id="L613"><a href="#L613"> 613</a>   intro t</span>
+<span id="L614"><a href="#L614"> 614</a>   induction t using Nat.rec with</span>
+<span id="L615"><a href="#L615"> 615</a>   | zero =&gt;</span>
+<span id="L616"><a href="#L616"> 616</a>     have hm0 : ∀ s ≤ 0, medOf n L (e.conf s) = m := by</span>
+<span id="L617"><a href="#L617"> 617</a>       intro s hs</span>
+<span id="L618"><a href="#L618"> 618</a>       have : s = 0 := Nat.eq_zero_of_le_zero hs</span>
+<span id="L619"><a href="#L619"> 619</a>       subst this</span>
+<span id="L620"><a href="#L620"> 620</a>       exact hmed0</span>
+<span id="L621"><a href="#L621"> 621</a>     have hsg : ∀ i, e.step 0 i = 0 ∨</span>
+<span id="L622"><a href="#L622"> 622</a>         (0 &lt; target L n m i - (e.conf 0).x i ∧ 0 &lt; e.step 0 i ∧</span>
+<span id="L623"><a href="#L623"> 623</a>           e.step 0 i ≤ target L n m i - (e.conf 0).x i ∧</span>
+<span id="L624"><a href="#L624"> 624</a>           (e.conf 0).x (i + 1) &gt; target L n m i) ∨</span>
+<span id="L625"><a href="#L625"> 625</a>         (target L n m i - (e.conf 0).x i &lt; 0 ∧</span>
+<span id="L626"><a href="#L626"> 626</a>           target L n m i - (e.conf 0).x i ≤ e.step 0 i ∧ e.step 0 i &lt; 0 ∧</span>
+<span id="L627"><a href="#L627"> 627</a>           (e.conf 0).x (i - 1) &lt; target L n m i) := by</span>
+<span id="L628"><a href="#L628"> 628</a>       intro i</span>
+<span id="L629"><a href="#L629"> 629</a>       by_cases ha : e.act 0 i</span>
+<span id="L630"><a href="#L630"> 630</a>       · exact rule_sign_at e 0 i hm0 ha</span>
+<span id="L631"><a href="#L631"> 631</a>       · exact Or.inl (e.inact 0 i ha)</span>
+<span id="L632"><a href="#L632"> 632</a>     refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_⟩</span>
+<span id="L633"><a href="#L633"> 633</a>     · intro i</span>
+<span id="L634"><a href="#L634"> 634</a>       exact ⟨min_le_left _ _, le_max_left _ _⟩</span>
+<span id="L635"><a href="#L635"> 635</a>     · intro s hs i</span>
+<span id="L636"><a href="#L636"> 636</a>       have : s = 0 := Nat.eq_zero_of_le_zero hs</span>
+<span id="L637"><a href="#L637"> 637</a>       subst this</span>
+<span id="L638"><a href="#L638"> 638</a>       exact ⟨min_le_left _ _, le_max_left _ _⟩</span>
+<span id="L639"><a href="#L639"> 639</a>     · intro i</span>
+<span id="L640"><a href="#L640"> 640</a>       constructor</span>
+<span id="L641"><a href="#L641"> 641</a>       · intro h</span>
+<span id="L642"><a href="#L642"> 642</a>         rcases hsg i with hs | hs | hs</span>
+<span id="L643"><a href="#L643"> 643</a>         · rw [e.evolve 0 i, hs]; simp</span>
+<span id="L644"><a href="#L644"> 644</a>         · rw [e.evolve 0 i]; linarith</span>
+<span id="L645"><a href="#L645"> 645</a>         · exfalso; linarith [hs.1, h]</span>
+<span id="L646"><a href="#L646"> 646</a>       · intro h</span>
+<span id="L647"><a href="#L647"> 647</a>         rcases hsg i with hs | hs | hs</span>
+<span id="L648"><a href="#L648"> 648</a>         · rw [e.evolve 0 i, hs]; simp</span>
+<span id="L649"><a href="#L649"> 649</a>         · exfalso; linarith [hs.1, h]</span>
+<span id="L650"><a href="#L650"> 650</a>         · rw [e.evolve 0 i]; linarith</span>
+<span id="L651"><a href="#L651"> 651</a>     · exact horder</span>
+<span id="L652"><a href="#L652"> 652</a>     · exact hm0</span>
+<span id="L653"><a href="#L653"> 653</a>   | succ t ih =&gt;</span>
+<span id="L654"><a href="#L654"> 654</a>     obtain ⟨⟨h1a, h1c, h1b⟩, h2t, h3⟩ := ih</span>
+<span id="L655"><a href="#L655"> 655</a>     have hstep : ∀ i, e.step t i = 0 ∨</span>
+<span id="L656"><a href="#L656"> 656</a>         (0 &lt; target L n m i - (e.conf t).x i ∧ 0 &lt; e.step t i ∧</span>
+<span id="L657"><a href="#L657"> 657</a>           e.step t i ≤ target L n m i - (e.conf t).x i ∧</span>
+<span id="L658"><a href="#L658"> 658</a>           (e.conf t).x (i + 1) &gt; target L n m i) ∨</span>
+<span id="L659"><a href="#L659"> 659</a>         (target L n m i - (e.conf t).x i &lt; 0 ∧</span>
+<span id="L660"><a href="#L660"> 660</a>           target L n m i - (e.conf t).x i ≤ e.step t i ∧ e.step t i &lt; 0 ∧</span>
+<span id="L661"><a href="#L661"> 661</a>           (e.conf t).x (i - 1) &lt; target L n m i) := by</span>
+<span id="L662"><a href="#L662"> 662</a>       intro i</span>
+<span id="L663"><a href="#L663"> 663</a>       by_cases ha : e.act t i</span>
+<span id="L664"><a href="#L664"> 664</a>       · exact rule_sign_at e t i h3 ha</span>
+<span id="L665"><a href="#L665"> 665</a>       · exact Or.inl (e.inact t i ha)</span>
+<span id="L666"><a href="#L666"> 666</a>     have hsign : ∀ i, e.step t i = 0 ∨</span>
+<span id="L667"><a href="#L667"> 667</a>         (0 &lt; e.step t i ∧ 0 &lt; target L n m i - (e.conf t).x i) ∨</span>
+<span id="L668"><a href="#L668"> 668</a>         (e.step t i &lt; 0 ∧ target L n m i - (e.conf t).x i &lt; 0) := by</span>
+<span id="L669"><a href="#L669"> 669</a>       intro i</span>
+<span id="L670"><a href="#L670"> 670</a>       rcases hstep i with hs | hs | hs</span>
+<span id="L671"><a href="#L671"> 671</a>       · exact Or.inl hs</span>
+<span id="L672"><a href="#L672"> 672</a>       · exact Or.inr (Or.inl ⟨hs.2.1, hs.1⟩)</span>
+<span id="L673"><a href="#L673"> 673</a>       · exact Or.inr (Or.inr ⟨hs.2.2.1, hs.1⟩)</span>
+<span id="L674"><a href="#L674"> 674</a>     -- (I1) at time t+1: the robots stand between their starting point and their target</span>
+<span id="L675"><a href="#L675"> 675</a>     have h1a&#x27; : ∀ i, Between ((e.conf 0).x i) (target L n m i) ((e.conf (t + 1)).x i) := by</span>
+<span id="L676"><a href="#L676"> 676</a>       intro i</span>
+<span id="L677"><a href="#L677"> 677</a>       rcases hstep i with hs | hs | hs</span>
+<span id="L678"><a href="#L678"> 678</a>       · rw [e.evolve t i, hs]; simpa using h1a i</span>
+<span id="L679"><a href="#L679"> 679</a>       · refine ⟨?_, ?_⟩</span>
+<span id="L680"><a href="#L680"> 680</a>         · have h1 := h1a i</span>
+<span id="L681"><a href="#L681"> 681</a>           rw [e.evolve t i]</span>
+<span id="L682"><a href="#L682"> 682</a>           exact le_trans h1.1 (by linarith [hs.2.1])</span>
+<span id="L683"><a href="#L683"> 683</a>         · have hle : (e.conf t).x i + e.step t i ≤ target L n m i := by linarith [hs.1, hs.2.2.1]</span>
+<span id="L684"><a href="#L684"> 684</a>           rw [e.evolve t i]</span>
+<span id="L685"><a href="#L685"> 685</a>           exact le_trans hle (le_max_right _ _)</span>
+<span id="L686"><a href="#L686"> 686</a>       · refine ⟨?_, ?_⟩</span>
+<span id="L687"><a href="#L687"> 687</a>         · have hle : target L n m i ≤ (e.conf t).x i + e.step t i := by linarith [hs.1, hs.2.1]</span>
+<span id="L688"><a href="#L688"> 688</a>           rw [e.evolve t i]</span>
+<span id="L689"><a href="#L689"> 689</a>           exact le_trans (min_le_right _ _) hle</span>
+<span id="L690"><a href="#L690"> 690</a>         · have h1 := h1a i</span>
+<span id="L691"><a href="#L691"> 691</a>           rw [e.evolve t i]</span>
+<span id="L692"><a href="#L692"> 692</a>           exact le_trans (by linarith [hs.2.2.1]) h1.2</span>
+<span id="L693"><a href="#L693"> 693</a>     -- the robot stands between its position at time t and its target</span>
+<span id="L694"><a href="#L694"> 694</a>     have hmid : ∀ i, Between ((e.conf t).x i) (target L n m i) ((e.conf (t + 1)).x i) := by</span>
+<span id="L695"><a href="#L695"> 695</a>       intro i</span>
+<span id="L696"><a href="#L696"> 696</a>       rcases hstep i with hs | hs | hs</span>
+<span id="L697"><a href="#L697"> 697</a>       · rw [e.evolve t i, hs]</span>
+<span id="L698"><a href="#L698"> 698</a>         simp only [add_zero]</span>
+<span id="L699"><a href="#L699"> 699</a>         exact ⟨min_le_left _ _, le_max_left _ _⟩</span>
+<span id="L700"><a href="#L700"> 700</a>       · refine ⟨?_, ?_⟩</span>
+<span id="L701"><a href="#L701"> 701</a>         · rw [e.evolve t i]</span>
+<span id="L702"><a href="#L702"> 702</a>           exact le_trans (min_le_left _ _) (by linarith [hs.2.1])</span>
+<span id="L703"><a href="#L703"> 703</a>         · have hle : (e.conf t).x i + e.step t i ≤ target L n m i := by linarith [hs.1, hs.2.2.1]</span>
+<span id="L704"><a href="#L704"> 704</a>           rw [e.evolve t i]</span>
+<span id="L705"><a href="#L705"> 705</a>           exact le_trans hle (le_max_right _ _)</span>
+<span id="L706"><a href="#L706"> 706</a>       · refine ⟨?_, ?_⟩</span>
+<span id="L707"><a href="#L707"> 707</a>         · have hle : target L n m i ≤ (e.conf t).x i + e.step t i := by linarith [hs.1, hs.2.1]</span>
+<span id="L708"><a href="#L708"> 708</a>           rw [e.evolve t i]</span>
+<span id="L709"><a href="#L709"> 709</a>           exact le_trans (min_le_right _ _) hle</span>
+<span id="L710"><a href="#L710"> 710</a>         · rw [e.evolve t i]</span>
+<span id="L711"><a href="#L711"> 711</a>           exact le_trans (by linarith [hs.2.2.1]) (le_max_left _ _)</span>
+<span id="L712"><a href="#L712"> 712</a>     -- (I3) at time t+1: the median does not change</span>
+<span id="L713"><a href="#L713"> 713</a>     have hmed : medOf n L (e.conf (t + 1)) = m := by</span>
+<span id="L714"><a href="#L714"> 714</a>       have hism : IsMedian (residues L n (e.conf (t + 1)).x) m := by</span>
+<span id="L715"><a href="#L715"> 715</a>         refine ⟨by rw [residues_card]; exact hn, ?_, ?_⟩</span>
+<span id="L716"><a href="#L716"> 716</a>         · rw [countRes_map, residues_card]</span>
+<span id="L717"><a href="#L717"> 717</a>           have hmono : (Multiset.range n).countP</span>
+<span id="L718"><a href="#L718"> 718</a>                   (fun v : ℕ =&gt; (fun r =&gt; r ≤ m) (residue L n (e.conf 0).x (v : ℤ)))</span>
+<span id="L719"><a href="#L719"> 719</a>                 ≤ (Multiset.range n).countP</span>
+<span id="L720"><a href="#L720"> 720</a>                   (fun v : ℕ =&gt; (fun r =&gt; r ≤ m) (residue L n (e.conf (t + 1)).x (v : ℤ))) := by</span>
+<span id="L721"><a href="#L721"> 721</a>             refine countP_mono ?_</span>
+<span id="L722"><a href="#L722"> 722</a>             intro v hv</span>
+<span id="L723"><a href="#L723"> 723</a>             have hx0 : (e.conf 0).x (v : ℤ) ≤ target L n m (v : ℤ) := by</span>
+<span id="L724"><a href="#L724"> 724</a>               have := (residue_le_iff (e.conf 0).x m (v : ℤ)).mp hv</span>
+<span id="L725"><a href="#L725"> 725</a>               exact this</span>
+<span id="L726"><a href="#L726"> 726</a>             have h1 := h1a&#x27; v</span>
+<span id="L727"><a href="#L727"> 727</a>             have hmax : (e.conf (t + 1)).x (v : ℤ)</span>
+<span id="L728"><a href="#L728"> 728</a>                 ≤ max ((e.conf 0).x (v : ℤ)) (target L n m (v : ℤ)) := h1.2</span>
+<span id="L729"><a href="#L729"> 729</a>             have hle : (e.conf (t + 1)).x (v : ℤ) ≤ target L n m (v : ℤ) := by</span>
+<span id="L730"><a href="#L730"> 730</a>               rw [max_eq_right hx0] at hmax</span>
+<span id="L731"><a href="#L731"> 731</a>               exact hmax</span>
+<span id="L732"><a href="#L732"> 732</a>             exact (residue_le_iff (e.conf (t + 1)).x m (v : ℤ)).mpr hle</span>
+<span id="L733"><a href="#L733"> 733</a>           have h0 : (Multiset.range n).countP</span>
+<span id="L734"><a href="#L734"> 734</a>                   (fun v : ℕ =&gt; (fun r =&gt; r ≤ m) (residue L n (e.conf 0).x (v : ℤ))) ≥ n / 2 + 1 := by</span>
+<span id="L735"><a href="#L735"> 735</a>             have hm2 := hm.2.1</span>
+<span id="L736"><a href="#L736"> 736</a>             rw [residues_card] at hm2</span>
+<span id="L737"><a href="#L737"> 737</a>             rw [countRes_map] at hm2</span>
+<span id="L738"><a href="#L738"> 738</a>             exact hm2</span>
+<span id="L739"><a href="#L739"> 739</a>           calc (Multiset.range n).countP</span>
+<span id="L740"><a href="#L740"> 740</a>                   (fun v : ℕ =&gt; (fun r =&gt; r ≤ m) (residue L n (e.conf (t + 1)).x (v : ℤ)))</span>
+<span id="L741"><a href="#L741"> 741</a>               ≥ (Multiset.range n).countP</span>
+<span id="L742"><a href="#L742"> 742</a>                   (fun v : ℕ =&gt; (fun r =&gt; r ≤ m) (residue L n (e.conf 0).x (v : ℤ))) := hmono</span>
+<span id="L743"><a href="#L743"> 743</a>             _ ≥ n / 2 + 1 := h0</span>
+<span id="L744"><a href="#L744"> 744</a>         · rw [countRes_map, residues_card]</span>
+<span id="L745"><a href="#L745"> 745</a>           have hmono : (Multiset.range n).countP</span>
+<span id="L746"><a href="#L746"> 746</a>                   (fun v : ℕ =&gt; (fun r =&gt; ¬ r &lt; m) (residue L n (e.conf 0).x (v : ℤ)))</span>
+<span id="L747"><a href="#L747"> 747</a>                 ≤ (Multiset.range n).countP</span>
+<span id="L748"><a href="#L748"> 748</a>                   (fun v : ℕ =&gt; (fun r =&gt; ¬ r &lt; m) (residue L n (e.conf (t + 1)).x (v : ℤ))) := by</span>
+<span id="L749"><a href="#L749"> 749</a>             refine countP_mono ?_</span>
+<span id="L750"><a href="#L750"> 750</a>             intro v hv</span>
+<span id="L751"><a href="#L751"> 751</a>             have hx0 : target L n m (v : ℤ) ≤ (e.conf 0).x (v : ℤ) := by</span>
+<span id="L752"><a href="#L752"> 752</a>               have h1 := (residue_not_lt_iff (e.conf 0).x m (v : ℤ)).mp hv</span>
+<span id="L753"><a href="#L753"> 753</a>               exact h1</span>
+<span id="L754"><a href="#L754"> 754</a>             have h1 := h1a&#x27; v</span>
+<span id="L755"><a href="#L755"> 755</a>             have hmin : min ((e.conf 0).x (v : ℤ)) (target L n m (v : ℤ))</span>
+<span id="L756"><a href="#L756"> 756</a>                 ≤ (e.conf (t + 1)).x (v : ℤ) := h1.1</span>
+<span id="L757"><a href="#L757"> 757</a>             have hle : target L n m (v : ℤ) ≤ (e.conf (t + 1)).x (v : ℤ) := by</span>
+<span id="L758"><a href="#L758"> 758</a>               rw [min_eq_right hx0] at hmin</span>
+<span id="L759"><a href="#L759"> 759</a>               exact hmin</span>
+<span id="L760"><a href="#L760"> 760</a>             have h1&#x27; : ¬ residue L n (e.conf (t + 1)).x (v : ℤ) &lt; m := by</span>
+<span id="L761"><a href="#L761"> 761</a>               intro h2</span>
+<span id="L762"><a href="#L762"> 762</a>               have hx : (e.conf (t + 1)).x (v : ℤ) &lt; target L n m (v : ℤ) :=</span>
+<span id="L763"><a href="#L763"> 763</a>                 (residue_lt_iff (e.conf (t + 1)).x m (v : ℤ)).mp h2</span>
+<span id="L764"><a href="#L764"> 764</a>               linarith</span>
+<span id="L765"><a href="#L765"> 765</a>             exact h1&#x27;</span>
+<span id="L766"><a href="#L766"> 766</a>           have h0 : (Multiset.range n).countP</span>
+<span id="L767"><a href="#L767"> 767</a>                   (fun v : ℕ =&gt; (fun r =&gt; ¬ r &lt; m) (residue L n (e.conf 0).x (v : ℤ))) ≥ n / 2 + 1 := by</span>
+<span id="L768"><a href="#L768"> 768</a>             have hm2 := hm.2.2</span>
+<span id="L769"><a href="#L769"> 769</a>             rw [residues_card] at hm2</span>
+<span id="L770"><a href="#L770"> 770</a>             rw [countRes_map] at hm2</span>
+<span id="L771"><a href="#L771"> 771</a>             exact hm2</span>
+<span id="L772"><a href="#L772"> 772</a>           calc (Multiset.range n).countP</span>
+<span id="L773"><a href="#L773"> 773</a>                   (fun v : ℕ =&gt; (fun r =&gt; ¬ r &lt; m) (residue L n (e.conf (t + 1)).x (v : ℤ)))</span>
+<span id="L774"><a href="#L774"> 774</a>               ≥ (Multiset.range n).countP</span>
+<span id="L775"><a href="#L775"> 775</a>                   (fun v : ℕ =&gt; (fun r =&gt; ¬ r &lt; m) (residue L n (e.conf 0).x (v : ℤ))) := hmono</span>
+<span id="L776"><a href="#L776"> 776</a>             _ ≥ n / 2 + 1 := h0</span>
+<span id="L777"><a href="#L777"> 777</a>       have h1 : IsMedian (residues L n (e.conf (t + 1)).x) (medOf n L (e.conf (t + 1))) := by</span>
+<span id="L778"><a href="#L778"> 778</a>         refine isMedian_medianOf ?_ ?_</span>
+<span id="L779"><a href="#L779"> 779</a>         · rw [residues_card]; exact hn</span>
+<span id="L780"><a href="#L780"> 780</a>         · rw [residues_card]; exact hn0</span>
+<span id="L781"><a href="#L781"> 781</a>       exact isMedian_unique h1 hism</span>
+<span id="L782"><a href="#L782"> 782</a>     -- (I1) at time t+1: the robot stands between any earlier position and its target</span>
+<span id="L783"><a href="#L783"> 783</a>     have h1c&#x27; : ∀ s ≤ t + 1, ∀ i, Between ((e.conf s).x i) (target L n m i) ((e.conf (t + 1)).x i) :=</span>
+<span id="L784"><a href="#L784"> 784</a>       by</span>
+<span id="L785"><a href="#L785"> 785</a>         intro s hs i</span>
+<span id="L786"><a href="#L786"> 786</a>         by_cases hst : s = t + 1</span>
+<span id="L787"><a href="#L787"> 787</a>         · subst hst</span>
+<span id="L788"><a href="#L788"> 788</a>           exact ⟨min_le_left _ _, le_max_left _ _⟩</span>
+<span id="L789"><a href="#L789"> 789</a>         · have hle : s ≤ t := by omega</span>
+<span id="L790"><a href="#L790"> 790</a>           exact between_trans (h1c s hle i) (hmid i)</span>
+<span id="L791"><a href="#L791"> 791</a>     -- (I2) at time t+1: the cyclic order is preserved</span>
+<span id="L792"><a href="#L792"> 792</a>     have h2&#x27; : ∀ i, (e.conf (t + 1)).x i &lt; (e.conf (t + 1)).x (i + 1) := by</span>
+<span id="L793"><a href="#L793"> 793</a>       intro i</span>
+<span id="L794"><a href="#L794"> 794</a>       by_cases hf : 0 &lt; e.step t i</span>
+<span id="L795"><a href="#L795"> 795</a>       · -- the robot i moves forwards: it does not pass its target, and the robot i+1</span>
+<span id="L796"><a href="#L796"> 796</a>         -- is beyond that target</span>
+<span id="L797"><a href="#L797"> 797</a>         rcases hstep i with hs | hs | hs</span>
+<span id="L798"><a href="#L798"> 798</a>         · exact absurd hf (by linarith [hs])</span>
+<span id="L799"><a href="#L799"> 799</a>         · have hgt : (e.conf t).x (i + 1) &gt; target L n m i := hs.2.2.2</span>
+<span id="L800"><a href="#L800"> 800</a>           have hmid&#x27; := hmid (i + 1)</span>
+<span id="L801"><a href="#L801"> 801</a>           have hlow : min ((e.conf t).x (i + 1)) (target L n m (i + 1))</span>
+<span id="L802"><a href="#L802"> 802</a>               ≤ (e.conf (t + 1)).x (i + 1) := hmid&#x27;.1</span>
+<span id="L803"><a href="#L803"> 803</a>           have hgt2 : (e.conf (t + 1)).x (i + 1) &gt; target L n m i := by</span>
+<span id="L804"><a href="#L804"> 804</a>             have h2 := target_succ L n m i</span>
+<span id="L805"><a href="#L805"> 805</a>             have h3 : target L n m i &lt; target L n m (i + 1) := by rw [h2]; linarith</span>
+<span id="L806"><a href="#L806"> 806</a>             have h4 : target L n m i</span>
+<span id="L807"><a href="#L807"> 807</a>                 &lt; min ((e.conf t).x (i + 1)) (target L n m (i + 1)) := lt_min&#x27; hgt h3</span>
+<span id="L808"><a href="#L808"> 808</a>             linarith</span>
+<span id="L809"><a href="#L809"> 809</a>           have hle : (e.conf (t + 1)).x i ≤ target L n m i := by</span>
+<span id="L810"><a href="#L810"> 810</a>             have h2 := hs.2.2.1</span>
+<span id="L811"><a href="#L811"> 811</a>             rw [e.evolve t i]</span>
+<span id="L812"><a href="#L812"> 812</a>             linarith</span>
+<span id="L813"><a href="#L813"> 813</a>           linarith</span>
+<span id="L814"><a href="#L814"> 814</a>         · exact absurd hf (by linarith [hs.2.2.1])</span>
+<span id="L815"><a href="#L815"> 815</a>       · by_cases hb : e.step t (i + 1) &lt; 0</span>
+<span id="L816"><a href="#L816"> 816</a>         · -- the robot i+1 moves backwards: it does not pass its target, and the robot i</span>
+<span id="L817"><a href="#L817"> 817</a>           -- is before that target</span>
+<span id="L818"><a href="#L818"> 818</a>           rcases hstep (i + 1) with hs | hs | hs</span>
+<span id="L819"><a href="#L819"> 819</a>           · exact absurd hb (by linarith [hs])</span>
+<span id="L820"><a href="#L820"> 820</a>           · exact absurd hb (by linarith [hs.2.1])</span>
+<span id="L821"><a href="#L821"> 821</a>           · have hlt : (e.conf t).x i &lt; target L n m (i + 1) := by</span>
+<span id="L822"><a href="#L822"> 822</a>               simpa using hs.2.2.2</span>
+<span id="L823"><a href="#L823"> 823</a>             have hmid&#x27; := hmid i</span>
+<span id="L824"><a href="#L824"> 824</a>             have hupp : (e.conf (t + 1)).x i ≤ max ((e.conf t).x i) (target L n m i) := hmid&#x27;.2</span>
+<span id="L825"><a href="#L825"> 825</a>             have hlt2 : (e.conf (t + 1)).x i &lt; target L n m (i + 1) := by</span>
+<span id="L826"><a href="#L826"> 826</a>               have h2 := target_succ L n m i</span>
+<span id="L827"><a href="#L827"> 827</a>               have h3 : target L n m i &lt; target L n m (i + 1) := by rw [h2]; linarith</span>
+<span id="L828"><a href="#L828"> 828</a>               have h4 : max ((e.conf t).x i) (target L n m i) &lt; target L n m (i + 1) :=</span>
+<span id="L829"><a href="#L829"> 829</a>                 max_lt&#x27; hlt h3</span>
+<span id="L830"><a href="#L830"> 830</a>               linarith</span>
+<span id="L831"><a href="#L831"> 831</a>             have hge : target L n m (i + 1) ≤ (e.conf (t + 1)).x (i + 1) := by</span>
+<span id="L832"><a href="#L832"> 832</a>               have h2 := hs.2.1</span>
+<span id="L833"><a href="#L833"> 833</a>               rw [e.evolve t (i + 1)]</span>
+<span id="L834"><a href="#L834"> 834</a>               linarith</span>
+<span id="L835"><a href="#L835"> 835</a>             linarith</span>
+<span id="L836"><a href="#L836"> 836</a>         · -- neither moves towards the other: the gap does not shrink</span>
+<span id="L837"><a href="#L837"> 837</a>           have hui : e.step t i ≤ 0 := by</span>
+<span id="L838"><a href="#L838"> 838</a>             rcases hsign i with hs | hs | hs</span>
+<span id="L839"><a href="#L839"> 839</a>             · simp [hs]</span>
+<span id="L840"><a href="#L840"> 840</a>             · exact absurd hf (by simp [hs.1])</span>
+<span id="L841"><a href="#L841"> 841</a>             · exact le_of_lt hs.1</span>
+<span id="L842"><a href="#L842"> 842</a>           have hvi : 0 ≤ e.step t (i + 1) := by</span>
+<span id="L843"><a href="#L843"> 843</a>             rcases hsign (i + 1) with hs | hs | hs</span>
+<span id="L844"><a href="#L844"> 844</a>             · simp [hs]</span>
+<span id="L845"><a href="#L845"> 845</a>             · exact le_of_lt hs.1</span>
+<span id="L846"><a href="#L846"> 846</a>             · exact absurd hs.1 hb</span>
+<span id="L847"><a href="#L847"> 847</a>           rw [e.evolve t i, e.evolve t (i + 1)]</span>
+<span id="L848"><a href="#L848"> 848</a>           linarith [h2t i]</span>
+<span id="L849"><a href="#L849"> 849</a>     -- (I1) at time t+1: the robots move monotonically towards their target</span>
+<span id="L850"><a href="#L850"> 850</a>     have h1b&#x27; : ∀ i, ((e.conf (t + 1)).x i ≤ target L n m i → (e.conf (t + 2)).x i ≥ (e.conf (t + 1)).x i) ∧</span>
+<span id="L851"><a href="#L851"> 851</a>         ((e.conf (t + 1)).x i ≥ target L n m i → (e.conf (t + 1)).x i ≥ (e.conf (t + 2)).x i) := by</span>
+<span id="L852"><a href="#L852"> 852</a>       intro i</span>
+<span id="L853"><a href="#L853"> 853</a>       have hsg : e.step (t + 1) i = 0 ∨</span>
+<span id="L854"><a href="#L854"> 854</a>           (0 &lt; target L n m i - (e.conf (t + 1)).x i ∧ 0 &lt; e.step (t + 1) i ∧</span>
+<span id="L855"><a href="#L855"> 855</a>             e.step (t + 1) i ≤ target L n m i - (e.conf (t + 1)).x i ∧</span>
+<span id="L856"><a href="#L856"> 856</a>             (e.conf (t + 1)).x (i + 1) &gt; target L n m i) ∨</span>
+<span id="L857"><a href="#L857"> 857</a>           (target L n m i - (e.conf (t + 1)).x i &lt; 0 ∧</span>
+<span id="L858"><a href="#L858"> 858</a>             target L n m i - (e.conf (t + 1)).x i ≤ e.step (t + 1) i ∧ e.step (t + 1) i &lt; 0 ∧</span>
+<span id="L859"><a href="#L859"> 859</a>             (e.conf (t + 1)).x (i - 1) &lt; target L n m i) := by</span>
+<span id="L860"><a href="#L860"> 860</a>         by_cases ha : e.act (t + 1) i</span>
+<span id="L861"><a href="#L861"> 861</a>         · exact rule_sign_at e (t + 1) i (fun s hs =&gt; by</span>
+<span id="L862"><a href="#L862"> 862</a>             by_cases hst : s = t + 1</span>
+<span id="L863"><a href="#L863"> 863</a>             · subst hst; exact hmed</span>
+<span id="L864"><a href="#L864"> 864</a>             · exact h3 s (by omega)) ha</span>
+<span id="L865"><a href="#L865"> 865</a>         · exact Or.inl (e.inact (t + 1) i ha)</span>
+<span id="L866"><a href="#L866"> 866</a>       constructor</span>
+<span id="L867"><a href="#L867"> 867</a>       · intro h</span>
+<span id="L868"><a href="#L868"> 868</a>         rcases hsg with hs | hs | hs</span>
+<span id="L869"><a href="#L869"> 869</a>         · rw [e.evolve (t + 1) i, hs]; simp</span>
+<span id="L870"><a href="#L870"> 870</a>         · rw [e.evolve (t + 1) i]; linarith</span>
+<span id="L871"><a href="#L871"> 871</a>         · exfalso; linarith [hs.1, h]</span>
+<span id="L872"><a href="#L872"> 872</a>       · intro h</span>
+<span id="L873"><a href="#L873"> 873</a>         rcases hsg with hs | hs | hs</span>
+<span id="L874"><a href="#L874"> 874</a>         · rw [e.evolve (t + 1) i, hs]; simp</span>
+<span id="L875"><a href="#L875"> 875</a>         · exfalso; linarith [hs.1, h]</span>
+<span id="L876"><a href="#L876"> 876</a>         · rw [e.evolve (t + 1) i]; linarith</span>
+<span id="L877"><a href="#L877"> 877</a>     refine ⟨⟨h1a&#x27;, h1c&#x27;, h1b&#x27;⟩, h2&#x27;, ?_⟩</span>
+<span id="L878"><a href="#L878"> 878</a>     intro s hs</span>
+<span id="L879"><a href="#L879"> 879</a>     by_cases hst : s = t + 1</span>
+<span id="L880"><a href="#L880"> 880</a>     · subst hst; exact hmed</span>
+<span id="L881"><a href="#L881"> 881</a>     · exact h3 s (by omega)</span>
+<span id="L882"><a href="#L882"> 882</a> </span>
+<span id="L883"><a href="#L883"> 883</a> /-- A robot that performs a cycle, whose target is ahead of it and whose arc to the</span>
+<span id="L884"><a href="#L884"> 884</a> target is free, moves: the rule of the median algorithm does not let it stay. -/</span>
+<span id="L885"><a href="#L885"> 885</a> theorem rule_moves {n : ℕ} {L : ℝ} {δ₀ : ℝ} {c : Conf n L} {i : ℤ} {u : ℝ} {m : ℝ}</span>
+<span id="L886"><a href="#L886"> 886</a>     (hr : Rule n L δ₀ c i u) (hm : medOf n L c = m)</span>
+<span id="L887"><a href="#L887"> 887</a>     (hf : 0 &lt; target L n m i - c.x i) (hfree : target L n m i &lt; c.x (i + 1)) : u ≠ 0 := by</span>
+<span id="L888"><a href="#L888"> 888</a>   rcases hr with h | h | h</span>
+<span id="L889"><a href="#L889"> 889</a>   · exfalso</span>
+<span id="L890"><a href="#L890"> 890</a>     have h1 := h.1</span>
+<span id="L891"><a href="#L891"> 891</a>     simp only [tgtOf, hm] at h1</span>
+<span id="L892"><a href="#L892"> 892</a>     linarith</span>
+<span id="L893"><a href="#L893"> 893</a>   · rcases h.2 with hfree&#x27; | hblock</span>
+<span id="L894"><a href="#L894"> 894</a>     · exact ne_of_gt hfree&#x27;.2.1</span>
+<span id="L895"><a href="#L895"> 895</a>     · exfalso</span>
+<span id="L896"><a href="#L896"> 896</a>       have h1 := hblock.1</span>
+<span id="L897"><a href="#L897"> 897</a>       simp only [tgtOf, hm] at h1</span>
+<span id="L898"><a href="#L898"> 898</a>       linarith</span>
+<span id="L899"><a href="#L899"> 899</a>   · exfalso</span>
+<span id="L900"><a href="#L900"> 900</a>     have h1 := h.1</span>
+<span id="L901"><a href="#L901"> 901</a>     simp only [tgtOf, hm] at h1</span>
+<span id="L902"><a href="#L902"> 902</a>     linarith</span>
+<span id="L903"><a href="#L903"> 903</a> </span>
+<span id="L904"><a href="#L904"> 904</a> /-- A robot that performs a cycle, whose target is behind it and whose arc to the</span>
+<span id="L905"><a href="#L905"> 905</a> target is free, moves: the rule of the median algorithm does not let it stay. -/</span>
+<span id="L906"><a href="#L906"> 906</a> theorem rule_moves_bwd {n : ℕ} {L : ℝ} {δ₀ : ℝ} {c : Conf n L} {i : ℤ} {u : ℝ} {m : ℝ}</span>
+<span id="L907"><a href="#L907"> 907</a>     (hr : Rule n L δ₀ c i u) (hm : medOf n L c = m)</span>
+<span id="L908"><a href="#L908"> 908</a>     (hf : target L n m i - c.x i &lt; 0) (hfree : c.x (i - 1) &lt; target L n m i) : u ≠ 0 := by</span>
+<span id="L909"><a href="#L909"> 909</a>   rcases hr with h | h | h</span>
+<span id="L910"><a href="#L910"> 910</a>   · exfalso</span>
+<span id="L911"><a href="#L911"> 911</a>     have h1 := h.1</span>
+<span id="L912"><a href="#L912"> 912</a>     simp only [tgtOf, hm] at h1</span>
+<span id="L913"><a href="#L913"> 913</a>     linarith</span>
+<span id="L914"><a href="#L914"> 914</a>   · exfalso</span>
+<span id="L915"><a href="#L915"> 915</a>     have h1 := h.1</span>
+<span id="L916"><a href="#L916"> 916</a>     simp only [tgtOf, hm] at h1</span>
+<span id="L917"><a href="#L917"> 917</a>     linarith</span>
+<span id="L918"><a href="#L918"> 918</a>   · rcases h.2 with hfree&#x27; | hblock</span>
+<span id="L919"><a href="#L919"> 919</a>     · exact ne_of_lt hfree&#x27;.2.2.1</span>
+<span id="L920"><a href="#L920"> 920</a>     · exfalso</span>
+<span id="L921"><a href="#L921"> 921</a>       have h1 := hblock.1</span>
+<span id="L922"><a href="#L922"> 922</a>       simp only [tgtOf, hm] at h1</span>
+<span id="L923"><a href="#L923"> 923</a>       linarith</span>
+<span id="L924"><a href="#L924"> 924</a> </span>
+<span id="L925"><a href="#L925"> 925</a> /-! ## Progress -/</span>
+<span id="L926"><a href="#L926"> 926</a> </span>
+<span id="L927"><a href="#L927"> 927</a> /-- The robot `i` is **forward**: its target is ahead of it. -/</span>
+<span id="L928"><a href="#L928"> 928</a> def forward (L : ℝ) (n : ℕ) (m : ℝ) (x : ℤ → ℝ) (i : ℤ) : Prop := 0 &lt; target L n m i - x i</span>
+<span id="L929"><a href="#L929"> 929</a> </span>
+<span id="L930"><a href="#L930"> 930</a> /-- The robot `i` is **backward**: its target is behind it. -/</span>
+<span id="L931"><a href="#L931"> 931</a> def backward (L : ℝ) (n : ℕ) (m : ℝ) (x : ℤ → ℝ) (i : ℤ) : Prop := target L n m i &lt; x i</span>
+<span id="L932"><a href="#L932"> 932</a> </span>
+<span id="L933"><a href="#L933"> 933</a> /-- The arc the robot `i` has to travel forwards is free of robots: the next robot is</span>
+<span id="L934"><a href="#L934"> 934</a> beyond the target. -/</span>
+<span id="L935"><a href="#L935"> 935</a> def freeFwd (L : ℝ) (n : ℕ) (m : ℝ) (x : ℤ → ℝ) (i : ℤ) : Prop := target L n m i &lt; x (i + 1)</span>
+<span id="L936"><a href="#L936"> 936</a> </span>
+<span id="L937"><a href="#L937"> 937</a> /-- The arc the robot `i` has to travel backwards is free of robots: the previous robot</span>
+<span id="L938"><a href="#L938"> 938</a> is beyond the target. -/</span>
+<span id="L939"><a href="#L939"> 939</a> def freeBwd (L : ℝ) (n : ℕ) (m : ℝ) (x : ℤ → ℝ) (i : ℤ) : Prop := x (i - 1) &lt; target L n m i</span>
+<span id="L940"><a href="#L940"> 940</a> </span>
+<span id="L941"><a href="#L941"> 941</a> /-- **The propagation.**  A blocked forward robot is followed by a forward robot which is</span>
+<span id="L942"><a href="#L942"> 942</a> not at its target: the chain of the report. -/</span>
+<span id="L943"><a href="#L943"> 943</a> lemma forward_blocked {n : ℕ} {L : ℝ} (hd : 0 &lt; gap L n) {m : ℝ} {x : ℤ → ℝ} {i : ℤ}</span>
+<span id="L944"><a href="#L944"> 944</a>     (hb : ¬ freeFwd L n m x i) :</span>
+<span id="L945"><a href="#L945"> 945</a>     forward L n m x (i + 1) ∧ x (i + 1) ≠ target L n m (i + 1) := by</span>
+<span id="L946"><a href="#L946"> 946</a>   have h1 : x (i + 1) ≤ target L n m i := by</span>
+<span id="L947"><a href="#L947"> 947</a>     have h := hb</span>
+<span id="L948"><a href="#L948"> 948</a>     simp only [freeFwd, not_lt] at h</span>
+<span id="L949"><a href="#L949"> 949</a>     linarith</span>
+<span id="L950"><a href="#L950"> 950</a>   have h2 : target L n m i &lt; target L n m (i + 1) := by</span>
+<span id="L951"><a href="#L951"> 951</a>     rw [target_succ L n m i]; linarith</span>
+<span id="L952"><a href="#L952"> 952</a>   refine ⟨?_, ?_⟩</span>
+<span id="L953"><a href="#L953"> 953</a>   · rw [forward]; linarith</span>
+<span id="L954"><a href="#L954"> 954</a>   · linarith</span>
+<span id="L955"><a href="#L955"> 955</a> </span>
+<span id="L956"><a href="#L956"> 956</a> /-- **The propagation, backwards.** -/</span>
+<span id="L957"><a href="#L957"> 957</a> lemma backward_blocked {n : ℕ} {L : ℝ} (hd : 0 &lt; gap L n) {m : ℝ} {x : ℤ → ℝ} {i : ℤ}</span>
+<span id="L958"><a href="#L958"> 958</a>     (hb : ¬ freeBwd L n m x i) :</span>
+<span id="L959"><a href="#L959"> 959</a>     backward L n m x (i - 1) ∧ x (i - 1) ≠ target L n m (i - 1) := by</span>
+<span id="L960"><a href="#L960"> 960</a>   have h1 : target L n m i ≤ x (i - 1) := by</span>
+<span id="L961"><a href="#L961"> 961</a>     have h := hb</span>
+<span id="L962"><a href="#L962"> 962</a>     simp only [freeBwd, not_lt] at h</span>
+<span id="L963"><a href="#L963"> 963</a>     linarith</span>
+<span id="L964"><a href="#L964"> 964</a>   have h2 : target L n m (i - 1) &lt; target L n m i := by</span>
+<span id="L965"><a href="#L965"> 965</a>     have h := target_succ L n m (i - 1)</span>
+<span id="L966"><a href="#L966"> 966</a>     rw [show (i - 1 + 1 : ℤ) = i by omega] at h</span>
+<span id="L967"><a href="#L967"> 967</a>     linarith</span>
+<span id="L968"><a href="#L968"> 968</a>   refine ⟨?_, ?_⟩</span>
+<span id="L969"><a href="#L969"> 969</a>   · rw [backward]; linarith</span>
+<span id="L970"><a href="#L970"> 970</a>   · linarith</span>
+<span id="L971"><a href="#L971"> 971</a> </span>
+<span id="L972"><a href="#L972"> 972</a> /-- The lifted positions repeat every `n` steps, with a shift of one circumference. -/</span>
+<span id="L973"><a href="#L973"> 973</a> lemma x_add_n {n : ℕ} {L : ℝ} {x : ℤ → ℝ} (hper : ∀ i, x (i + n) = x i + L)</span>
+<span id="L974"><a href="#L974"> 974</a>     (i : ℤ) (q : ℕ) : x (i + (q : ℤ) * n) = x i + (q : ℝ) * L := by</span>
+<span id="L975"><a href="#L975"> 975</a>   induction q with</span>
+<span id="L976"><a href="#L976"> 976</a>   | zero =&gt; simp</span>
+<span id="L977"><a href="#L977"> 977</a>   | succ q ih =&gt;</span>
+<span id="L978"><a href="#L978"> 978</a>     have h1 : i + ((q + 1 : ℕ) : ℤ) * n = (i + (q : ℤ) * n) + n := by</span>
+<span id="L979"><a href="#L979"> 979</a>       push_cast</span>
+<span id="L980"><a href="#L980"> 980</a>       ring</span>
+<span id="L981"><a href="#L981"> 981</a>     rw [h1, hper, ih]</span>
+<span id="L982"><a href="#L982"> 982</a>     push_cast</span>
+<span id="L983"><a href="#L983"> 983</a>     ring</span>
+<span id="L984"><a href="#L984"> 984</a> </span>
+<span id="L985"><a href="#L985"> 985</a> /-- The residues repeat every `n` steps. -/</span>
+<span id="L986"><a href="#L986"> 986</a> lemma residue_add_n {n : ℕ} (hn : 0 &lt; n) {L : ℝ} {x : ℤ → ℝ}</span>
+<span id="L987"><a href="#L987"> 987</a>     (hper : ∀ i, x (i + n) = x i + L)</span>
+<span id="L988"><a href="#L988"> 988</a>     (i : ℤ) (q : ℕ) : residue L n x (i + (q : ℤ) * n) = residue L n x i := by</span>
+<span id="L989"><a href="#L989"> 989</a>   have hnd : (n : ℝ) * gap L n = L := by</span>
+<span id="L990"><a href="#L990"> 990</a>     simp only [gap]</span>
+<span id="L991"><a href="#L991"> 991</a>     have hne : (n : ℝ) ≠ 0 := by</span>
+<span id="L992"><a href="#L992"> 992</a>       have h1 : (0 : ℝ) &lt; n := by exact_mod_cast (by omega : (0 : ℕ) &lt; n)</span>
+<span id="L993"><a href="#L993"> 993</a>       exact ne_of_gt h1</span>
+<span id="L994"><a href="#L994"> 994</a>     field_simp</span>
+<span id="L995"><a href="#L995"> 995</a>   rw [residue, residue, x_add_n hper i q]</span>
+<span id="L996"><a href="#L996"> 996</a>   push_cast</span>
+<span id="L997"><a href="#L997"> 997</a>   nlinarith [hnd]</span>
+<span id="L998"><a href="#L998"> 998</a> </span>
+<span id="L999"><a href="#L999"> 999</a> /-- The lifted positions repeat every `n` steps, backwards. -/</span>
+<span id="L1000"><a href="#L1000">1000</a> lemma x_sub_n {n : ℕ} {L : ℝ} {x : ℤ → ℝ} (hper : ∀ i, x (i + n) = x i + L)</span>
+<span id="L1001"><a href="#L1001">1001</a>     (i : ℤ) (q : ℕ) : x (i - (q : ℤ) * n) = x i - (q : ℝ) * L := by</span>
+<span id="L1002"><a href="#L1002">1002</a>   have hx : ∀ (j : ℤ), x (j - n) = x j - L := by</span>
+<span id="L1003"><a href="#L1003">1003</a>     intro j</span>
+<span id="L1004"><a href="#L1004">1004</a>     have h1 := hper (j - n)</span>
+<span id="L1005"><a href="#L1005">1005</a>     have h2 : (j - n) + n = j := by omega</span>
+<span id="L1006"><a href="#L1006">1006</a>     rw [h2] at h1</span>
+<span id="L1007"><a href="#L1007">1007</a>     linarith</span>
+<span id="L1008"><a href="#L1008">1008</a>   induction q with</span>
+<span id="L1009"><a href="#L1009">1009</a>   | zero =&gt; simp</span>
+<span id="L1010"><a href="#L1010">1010</a>   | succ q ih =&gt;</span>
+<span id="L1011"><a href="#L1011">1011</a>     have h1 : i - ((q + 1 : ℕ) : ℤ) * n = (i - (q : ℤ) * n) - n := by push_cast; ring</span>
+<span id="L1012"><a href="#L1012">1012</a>     rw [h1, hx, ih]</span>
+<span id="L1013"><a href="#L1013">1013</a>     push_cast</span>
+<span id="L1014"><a href="#L1014">1014</a>     ring</span>
+<span id="L1015"><a href="#L1015">1015</a> </span>
+<span id="L1016"><a href="#L1016">1016</a> /-- The residues repeat every `n` steps, backwards. -/</span>
+<span id="L1017"><a href="#L1017">1017</a> lemma residue_sub_n {n : ℕ} (hn : 0 &lt; n) {L : ℝ} {x : ℤ → ℝ}</span>
+<span id="L1018"><a href="#L1018">1018</a>     (hper : ∀ i, x (i + n) = x i + L)</span>
+<span id="L1019"><a href="#L1019">1019</a>     (i : ℤ) (q : ℕ) : residue L n x (i - (q : ℤ) * n) = residue L n x i := by</span>
+<span id="L1020"><a href="#L1020">1020</a>   have hnd : (n : ℝ) * gap L n = L := by</span>
+<span id="L1021"><a href="#L1021">1021</a>     simp only [gap]</span>
+<span id="L1022"><a href="#L1022">1022</a>     have hne : (n : ℝ) ≠ 0 := by</span>
+<span id="L1023"><a href="#L1023">1023</a>       have h1 : (0 : ℝ) &lt; n := by exact_mod_cast (by omega : (0 : ℕ) &lt; n)</span>
+<span id="L1024"><a href="#L1024">1024</a>       exact ne_of_gt h1</span>
+<span id="L1025"><a href="#L1025">1025</a>     field_simp</span>
+<span id="L1026"><a href="#L1026">1026</a>   rw [residue, residue, x_sub_n hper i q]</span>
+<span id="L1027"><a href="#L1027">1027</a>   push_cast</span>
+<span id="L1028"><a href="#L1028">1028</a>   nlinarith [hnd]</span>
+<span id="L1029"><a href="#L1029">1029</a> </span>
+<span id="L1030"><a href="#L1030">1030</a> /-- **Progress.**  If some robot is not at its target, then some robot has a free path</span>
+<span id="L1031"><a href="#L1031">1031</a> towards its target: the chain of blocked robots of the report cannot run into the robot</span>
+<span id="L1032"><a href="#L1032">1032</a> that is at its target. -/</span>
+<span id="L1033"><a href="#L1033">1033</a> theorem progress_free_path {n : ℕ} {L : ℝ} (hd : 0 &lt; gap L n) {m : ℝ} (x : ℤ → ℝ)</span>
+<span id="L1034"><a href="#L1034">1034</a>     (hper : ∀ i, x (i + n) = x i + L)</span>
+<span id="L1035"><a href="#L1035">1035</a>     (hplaced : ∃ p : ℤ, 0 ≤ p ∧ p &lt; n ∧ x p = target L n m p)</span>
+<span id="L1036"><a href="#L1036">1036</a>     (hnone : ∃ i, x i ≠ target L n m i) :</span>
+<span id="L1037"><a href="#L1037">1037</a>     ∃ i, (forward L n m x i ∧ freeFwd L n m x i) ∨</span>
+<span id="L1038"><a href="#L1038">1038</a>       (backward L n m x i ∧ freeBwd L n m x i) := by</span>
+<span id="L1039"><a href="#L1039">1039</a>   by_cases hnf : ∃ i, (forward L n m x i ∧ freeFwd L n m x i) ∨</span>
+<span id="L1040"><a href="#L1040">1040</a>       (backward L n m x i ∧ freeBwd L n m x i)</span>
+<span id="L1041"><a href="#L1041">1041</a>   · exact hnf</span>
+<span id="L1042"><a href="#L1042">1042</a>   · obtain ⟨i, hi⟩ := hnone</span>
+<span id="L1043"><a href="#L1043">1043</a>     push_neg at hnf</span>
+<span id="L1044"><a href="#L1044">1044</a>     obtain ⟨p, hp0, hp1, hpx⟩ := hplaced</span>
+<span id="L1045"><a href="#L1045">1045</a>     have hres_p : residue L n x p = m := by</span>
+<span id="L1046"><a href="#L1046">1046</a>       rw [residue]</span>
+<span id="L1047"><a href="#L1047">1047</a>       have hpx&#x27; : x p = m + (p : ℝ) * gap L n := by simpa only [target] using hpx</span>
+<span id="L1048"><a href="#L1048">1048</a>       linarith [hpx&#x27;]</span>
+<span id="L1049"><a href="#L1049">1049</a>     have hqn : ∀ q : ℕ, ((q : ℕ) : ℤ) * n ≥ (q : ℤ) := by</span>
+<span id="L1050"><a href="#L1050">1050</a>       intro q</span>
+<span id="L1051"><a href="#L1051">1051</a>       have h1 : (q : ℕ) * n ≥ q := by</span>
+<span id="L1052"><a href="#L1052">1052</a>         have := Nat.mul_le_mul_left q (by omega : (1 : ℕ) ≤ n)</span>
+<span id="L1053"><a href="#L1053">1053</a>         simpa using this</span>
+<span id="L1054"><a href="#L1054">1054</a>       exact_mod_cast h1</span>
+<span id="L1055"><a href="#L1055">1055</a>     obtain ⟨q, hq⟩ : ∃ q : ℕ, p + ((q : ℕ) : ℤ) * n &gt; i := by</span>
+<span id="L1056"><a href="#L1056">1056</a>       refine ⟨i.natAbs + 1, ?_⟩</span>
+<span id="L1057"><a href="#L1057">1057</a>       have h1 : ((i.natAbs + 1 : ℕ) : ℤ) * n ≥ ((i.natAbs + 1 : ℕ) : ℤ) := hqn _</span>
+<span id="L1058"><a href="#L1058">1058</a>       have h2 : ((i.natAbs + 1 : ℕ) : ℤ) &gt; i := by</span>
+<span id="L1059"><a href="#L1059">1059</a>         have h3 : (i : ℤ) ≤ (i.natAbs : ℤ) := Int.le_natAbs</span>
+<span id="L1060"><a href="#L1060">1060</a>         have h4 : ((i.natAbs + 1 : ℕ) : ℤ) = (i.natAbs : ℤ) + 1 := by push_cast; omega</span>
+<span id="L1061"><a href="#L1061">1061</a>         omega</span>
+<span id="L1062"><a href="#L1062">1062</a>       omega</span>
+<span id="L1063"><a href="#L1063">1063</a>     by_cases hf : forward L n m x i</span>
+<span id="L1064"><a href="#L1064">1064</a>     · -- the forward chain</span>
+<span id="L1065"><a href="#L1065">1065</a>       have hri : residue L n x i &lt; m := by</span>
+<span id="L1066"><a href="#L1066">1066</a>         rw [residue_lt_iff]</span>
+<span id="L1067"><a href="#L1067">1067</a>         have h2 := hf</span>
+<span id="L1068"><a href="#L1068">1068</a>         simp only [forward] at h2</span>
+<span id="L1069"><a href="#L1069">1069</a>         linarith</span>
+<span id="L1070"><a href="#L1070">1070</a>       have chain : ∀ k : ℕ, residue L n x (i + k) &lt; m := by</span>
+<span id="L1071"><a href="#L1071">1071</a>         intro k</span>
+<span id="L1072"><a href="#L1072">1072</a>         induction k with</span>
+<span id="L1073"><a href="#L1073">1073</a>         | zero =&gt; simpa using hri</span>
+<span id="L1074"><a href="#L1074">1074</a>         | succ k ih =&gt;</span>
+<span id="L1075"><a href="#L1075">1075</a>           have hfwd : forward L n m x (i + k) := by</span>
+<span id="L1076"><a href="#L1076">1076</a>             have h2 : x (i + k) &lt; target L n m (i + k) := (residue_lt_iff x m (i + k)).mp ih</span>
+<span id="L1077"><a href="#L1077">1077</a>             simp only [forward]</span>
+<span id="L1078"><a href="#L1078">1078</a>             linarith</span>
+<span id="L1079"><a href="#L1079">1079</a>           have h1 := hnf (i + k)</span>
+<span id="L1080"><a href="#L1080">1080</a>           have h2 : ¬ freeFwd L n m x (i + k) := h1.1 hfwd</span>
+<span id="L1081"><a href="#L1081">1081</a>           have hblk : x (i + (k + 1)) ≤ target L n m (i + k) := by</span>
+<span id="L1082"><a href="#L1082">1082</a>             have h4 : x (i + k + 1) ≤ target L n m (i + k) := by</span>
+<span id="L1083"><a href="#L1083">1083</a>               simpa only [freeFwd, not_lt] using h2</span>
+<span id="L1084"><a href="#L1084">1084</a>             have h5 : i + k + 1 = i + (k + 1) := by ring</span>
+<span id="L1085"><a href="#L1085">1085</a>             rw [h5] at h4</span>
+<span id="L1086"><a href="#L1086">1086</a>             exact h4</span>
+<span id="L1087"><a href="#L1087">1087</a>           rw [residue_lt_iff]</span>
+<span id="L1088"><a href="#L1088">1088</a>           have h3 : target L n m (i + k) &lt; target L n m (i + (k + 1)) := by</span>
+<span id="L1089"><a href="#L1089">1089</a>             have h := target_succ L n m (i + k)</span>
+<span id="L1090"><a href="#L1090">1090</a>             have h6 : (i + k) + 1 = i + (k + 1) := by ring</span>
+<span id="L1091"><a href="#L1091">1091</a>             rw [h6] at h</span>
+<span id="L1092"><a href="#L1092">1092</a>             linarith</span>
+<span id="L1093"><a href="#L1093">1093</a>           exact lt_of_le_of_lt hblk h3</span>
+<span id="L1094"><a href="#L1094">1094</a>       have h1 : i + ((p + ((q : ℕ) : ℤ) * n - i).toNat : ℤ) = p + ((q : ℕ) : ℤ) * n := by</span>
+<span id="L1095"><a href="#L1095">1095</a>         have h2 : (0 : ℤ) ≤ p + ((q : ℕ) : ℤ) * n - i := by omega</span>
+<span id="L1096"><a href="#L1096">1096</a>         rw [Int.toNat_of_nonneg h2]</span>
+<span id="L1097"><a href="#L1097">1097</a>         ring</span>
+<span id="L1098"><a href="#L1098">1098</a>       have h2 := chain (p + ((q : ℕ) : ℤ) * n - i).toNat</span>
+<span id="L1099"><a href="#L1099">1099</a>       rw [h1, residue_add_n (by omega : (0 : ℕ) &lt; n) hper p q] at h2</span>
+<span id="L1100"><a href="#L1100">1100</a>       linarith [hres_p]</span>
+<span id="L1101"><a href="#L1101">1101</a>     · -- the backward chain</span>
+<span id="L1102"><a href="#L1102">1102</a>       have hri : m &lt; residue L n x i := by</span>
+<span id="L1103"><a href="#L1103">1103</a>         have h2 : target L n m i &lt; x i := by</span>
+<span id="L1104"><a href="#L1104">1104</a>           have h3 := hf</span>
+<span id="L1105"><a href="#L1105">1105</a>           simp only [forward] at h3</span>
+<span id="L1106"><a href="#L1106">1106</a>           have h3&#x27; : target L n m i - x i ≤ 0 := le_of_not_gt h3</span>
+<span id="L1107"><a href="#L1107">1107</a>           have h4 : target L n m i ≤ x i := by linarith</span>
+<span id="L1108"><a href="#L1108">1108</a>           exact lt_of_le_of_ne h4 (Ne.symm hi)</span>
+<span id="L1109"><a href="#L1109">1109</a>         exact (residue_gt_iff x m i).mpr h2</span>
+<span id="L1110"><a href="#L1110">1110</a>       have chain : ∀ k : ℕ, m &lt; residue L n x (i - k) := by</span>
+<span id="L1111"><a href="#L1111">1111</a>         intro k</span>
+<span id="L1112"><a href="#L1112">1112</a>         induction k with</span>
+<span id="L1113"><a href="#L1113">1113</a>         | zero =&gt; simpa using hri</span>
+<span id="L1114"><a href="#L1114">1114</a>         | succ k ih =&gt;</span>
+<span id="L1115"><a href="#L1115">1115</a>           have hbwd : backward L n m x (i - k) := by</span>
+<span id="L1116"><a href="#L1116">1116</a>             have h2 : target L n m (i - k) &lt; x (i - k) := (residue_gt_iff x m (i - k)).mp ih</span>
+<span id="L1117"><a href="#L1117">1117</a>             simp only [backward]</span>
+<span id="L1118"><a href="#L1118">1118</a>             exact h2</span>
+<span id="L1119"><a href="#L1119">1119</a>           have h1 := hnf (i - k)</span>
+<span id="L1120"><a href="#L1120">1120</a>           have h2 : ¬ freeBwd L n m x (i - k) := h1.2 hbwd</span>
+<span id="L1121"><a href="#L1121">1121</a>           have hblk : target L n m (i - k) ≤ x (i - (k + 1)) := by</span>
+<span id="L1122"><a href="#L1122">1122</a>             have h4 : target L n m (i - k) ≤ x (i - k - 1) := by</span>
+<span id="L1123"><a href="#L1123">1123</a>               simpa only [freeBwd, not_lt] using h2</span>
+<span id="L1124"><a href="#L1124">1124</a>             have h5 : i - k - 1 = i - (k + 1) := by ring</span>
+<span id="L1125"><a href="#L1125">1125</a>             rw [h5] at h4</span>
+<span id="L1126"><a href="#L1126">1126</a>             exact h4</span>
+<span id="L1127"><a href="#L1127">1127</a>           have h3 : target L n m (i - (k + 1)) &lt; target L n m (i - k) := by</span>
+<span id="L1128"><a href="#L1128">1128</a>             have h := target_succ L n m (i - (k + 1))</span>
+<span id="L1129"><a href="#L1129">1129</a>             have h6 : (i - (k + 1)) + 1 = i - k := by ring</span>
+<span id="L1130"><a href="#L1130">1130</a>             rw [h6] at h</span>
+<span id="L1131"><a href="#L1131">1131</a>             linarith</span>
+<span id="L1132"><a href="#L1132">1132</a>           have h4 : m &lt; residue L n x (i - (k + 1)) := by</span>
+<span id="L1133"><a href="#L1133">1133</a>             rw [residue_gt_iff]</span>
+<span id="L1134"><a href="#L1134">1134</a>             linarith</span>
+<span id="L1135"><a href="#L1135">1135</a>           exact h4</span>
+<span id="L1136"><a href="#L1136">1136</a>       obtain ⟨q&#x27;, hq&#x27;⟩ : ∃ q : ℕ, ((q : ℕ) : ℤ) * n ≥ p - i := by</span>
+<span id="L1137"><a href="#L1137">1137</a>         refine ⟨(p - i).natAbs + 1, ?_⟩</span>
+<span id="L1138"><a href="#L1138">1138</a>         have h1 : ((p - i).natAbs + 1 : ℕ) * n ≥ (p - i).natAbs + 1 := by</span>
+<span id="L1139"><a href="#L1139">1139</a>           have h2 := Nat.mul_le_mul_left ((p - i).natAbs + 1) (by omega : (1 : ℕ) ≤ n)</span>
+<span id="L1140"><a href="#L1140">1140</a>           simpa using h2</span>
+<span id="L1141"><a href="#L1141">1141</a>         have h3 : (((p - i).natAbs + 1 : ℕ) : ℤ) * n ≥ (((p - i).natAbs + 1 : ℕ) : ℤ) := by</span>
+<span id="L1142"><a href="#L1142">1142</a>           exact_mod_cast h1</span>
+<span id="L1143"><a href="#L1143">1143</a>         have h4 : (((p - i).natAbs + 1 : ℕ) : ℤ) ≥ p - i := by</span>
+<span id="L1144"><a href="#L1144">1144</a>           have h5 : (p - i).natAbs ≥ p - i := Int.le_natAbs</span>
+<span id="L1145"><a href="#L1145">1145</a>           have h6 : (((p - i).natAbs + 1 : ℕ) : ℤ) = (p - i).natAbs + 1 := by</span>
+<span id="L1146"><a href="#L1146">1146</a>             push_cast</span>
+<span id="L1147"><a href="#L1147">1147</a>             omega</span>
+<span id="L1148"><a href="#L1148">1148</a>           linarith</span>
+<span id="L1149"><a href="#L1149">1149</a>         omega</span>
+<span id="L1150"><a href="#L1150">1150</a>       have h1 : i - ((i - p + ((q&#x27; : ℕ) : ℤ) * n).toNat : ℤ) = p - ((q&#x27; : ℕ) : ℤ) * n := by</span>
+<span id="L1151"><a href="#L1151">1151</a>         have h2 : (0 : ℤ) ≤ i - p + ((q&#x27; : ℕ) : ℤ) * n := by</span>
+<span id="L1152"><a href="#L1152">1152</a>           have h3 : p - i ≤ ((q&#x27; : ℕ) : ℤ) * n := hq&#x27;</span>
+<span id="L1153"><a href="#L1153">1153</a>           linarith</span>
+<span id="L1154"><a href="#L1154">1154</a>         rw [Int.toNat_of_nonneg h2]</span>
+<span id="L1155"><a href="#L1155">1155</a>         ring</span>
+<span id="L1156"><a href="#L1156">1156</a>       have h2 := chain (i - p + ((q&#x27; : ℕ) : ℤ) * n).toNat</span>
+<span id="L1157"><a href="#L1157">1157</a>       rw [h1, residue_sub_n (by omega : (0 : ℕ) &lt; n) hper p q&#x27;] at h2</span>
+<span id="L1158"><a href="#L1158">1158</a>       linarith [hres_p]</span>
+<span id="L1159"><a href="#L1159">1159</a> </span>
+<span id="L1160"><a href="#L1160">1160</a> /-! ## Attainment of the median -/</span>
+<span id="L1161"><a href="#L1161">1161</a> </span>
+<span id="L1162"><a href="#L1162">1162</a> /-- The median of a nonempty multiset of reals is one of its elements: it is the element</span>
+<span id="L1163"><a href="#L1163">1163</a> at rank `card / 2` of the sorted list. -/</span>
+<span id="L1164"><a href="#L1164">1164</a> theorem medianOf_mem {s : Multiset ℝ} (hne : 0 &lt; s.card) : medianOf s ∈ s := by</span>
+<span id="L1165"><a href="#L1165">1165</a>   have hlen : (s.sort).length = s.card := by</span>
+<span id="L1166"><a href="#L1166">1166</a>     simpa using (Multiset.length_sort s (r := (· ≤ ·)))</span>
+<span id="L1167"><a href="#L1167">1167</a>   have hlt : s.card / 2 &lt; (s.sort).length := by rw [hlen]; omega</span>
+<span id="L1168"><a href="#L1168">1168</a>   unfold medianOf</span>
+<span id="L1169"><a href="#L1169">1169</a>   rw [List.getD_eq_getElem _ 0 hlt]</span>
+<span id="L1170"><a href="#L1170">1170</a>   exact (Multiset.mem_sort _).mp (List.getElem_mem hlt)</span>
+<span id="L1171"><a href="#L1171">1171</a> </span>
+<span id="L1172"><a href="#L1172">1172</a> /-- **The median is attained** (report §4.3: &quot;`m` is one of the residues, so the robot</span>
+<span id="L1173"><a href="#L1173">1173</a> whose residue is `m` is already placed&quot;).  Some robot among the `n` robots has the median</span>
+<span id="L1174"><a href="#L1174">1174</a> of the residues as its residue, that is, it stands on its target. -/</span>
+<span id="L1175"><a href="#L1175">1175</a> theorem median_attained {n : ℕ} (hn : 0 &lt; n) {L : ℝ} (x : ℤ → ℝ) :</span>
+<span id="L1176"><a href="#L1176">1176</a>     ∃ v : Fin n, x (v : ℤ) = target L n (medianOf (residues L n x)) (v : ℤ) := by</span>
+<span id="L1177"><a href="#L1177">1177</a>   have hmem : medianOf (residues L n x) ∈ residues L n x :=</span>
+<span id="L1178"><a href="#L1178">1178</a>     medianOf_mem (by rw [residues_card]; exact hn)</span>
+<span id="L1179"><a href="#L1179">1179</a>   obtain ⟨v, hv, hve⟩ := Multiset.mem_map.mp hmem</span>
+<span id="L1180"><a href="#L1180">1180</a>   refine ⟨⟨v, Multiset.mem_range.mp hv⟩, ?_⟩</span>
+<span id="L1181"><a href="#L1181">1181</a>   simp only [target]</span>
+<span id="L1182"><a href="#L1182">1182</a>   rw [← hve, residue]</span>
+<span id="L1183"><a href="#L1183">1183</a>   ring</span>
+<span id="L1184"><a href="#L1184">1184</a> </span>
+<span id="L1185"><a href="#L1185">1185</a> /-- **A placed robot stays placed** (by (I1)): a robot that stands on its target at time</span>
+<span id="L1186"><a href="#L1186">1186</a> `0` stands on it at every time. -/</span>
+<span id="L1187"><a href="#L1187">1187</a> theorem placed_stays {n : ℕ} {L δ₀ : ℝ} (e : Execution n L δ₀) (m : ℝ)</span>
+<span id="L1188"><a href="#L1188">1188</a>     (hinv : ∀ t, Inv1 e m t) (i : ℤ) (h0 : (e.conf 0).x i = target L n m i) :</span>
+<span id="L1189"><a href="#L1189">1189</a>     ∀ t, (e.conf t).x i = target L n m i := by</span>
+<span id="L1190"><a href="#L1190">1190</a>   intro t</span>
+<span id="L1191"><a href="#L1191">1191</a>   have h := (hinv t).1 i</span>
+<span id="L1192"><a href="#L1192">1192</a>   rw [h0] at h</span>
+<span id="L1193"><a href="#L1193">1193</a>   obtain ⟨h1, h2⟩ := h</span>
+<span id="L1194"><a href="#L1194">1194</a>   simp only [min_self, max_self] at h1 h2</span>
+<span id="L1195"><a href="#L1195">1195</a>   linarith</span>
+<span id="L1196"><a href="#L1196">1196</a> </span>
+<span id="L1197"><a href="#L1197">1197</a> /-! ## Termination -/</span>
+<span id="L1198"><a href="#L1198">1198</a> </span>
+<span id="L1199"><a href="#L1199">1199</a> /-- **One step of the rule, measured by the distance to the target.**  A move never</span>
+<span id="L1200"><a href="#L1200">1200</a> increases the distance of the robot to its target, and a non-null move either brings</span>
+<span id="L1201"><a href="#L1201">1201</a> the robot onto its target or decreases that distance by at least `δ₀` (the</span>
+<span id="L1202"><a href="#L1202">1202</a> non-rigidity assumption A2 of [Flocchini2008Deployment]). -/</span>
+<span id="L1203"><a href="#L1203">1203</a> theorem rule_progress {n : ℕ} {L δ₀ : ℝ} {c : Conf n L} {i : ℤ} {u m : ℝ}</span>
+<span id="L1204"><a href="#L1204">1204</a>     (hr : Rule n L δ₀ c i u) (hm : medOf n L c = m) :</span>
+<span id="L1205"><a href="#L1205">1205</a>     |target L n m i - (c.x i + u)| ≤ |target L n m i - c.x i| ∧</span>
+<span id="L1206"><a href="#L1206">1206</a>     (u = 0 ∨ target L n m i - (c.x i + u) = 0 ∨</span>
+<span id="L1207"><a href="#L1207">1207</a>       |target L n m i - (c.x i + u)| ≤ |target L n m i - c.x i| - δ₀) := by</span>
+<span id="L1208"><a href="#L1208">1208</a>   simp only [Rule, tgtOf] at hr</span>
+<span id="L1209"><a href="#L1209">1209</a>   rw [hm] at hr</span>
+<span id="L1210"><a href="#L1210">1210</a>   rcases hr with ⟨_, h2⟩ | ⟨h1, ⟨_, h3, h4, h5⟩ | ⟨_, h3⟩⟩ |</span>
+<span id="L1211"><a href="#L1211">1211</a>       ⟨h1, ⟨_, h3, h4, h5⟩ | ⟨_, h3⟩⟩</span>
+<span id="L1212"><a href="#L1212">1212</a>   · subst h2; simp</span>
+<span id="L1213"><a href="#L1213">1213</a>   · refine ⟨?_, ?_⟩</span>
+<span id="L1214"><a href="#L1214">1214</a>     · rw [abs_of_nonneg (by linarith), abs_of_pos h1]; linarith</span>
+<span id="L1215"><a href="#L1215">1215</a>     · rcases h5 with h5 | h5</span>
+<span id="L1216"><a href="#L1216">1216</a>       · right; left; linarith</span>
+<span id="L1217"><a href="#L1217">1217</a>       · right; right; rw [abs_of_nonneg (by linarith), abs_of_pos h1]; linarith</span>
+<span id="L1218"><a href="#L1218">1218</a>   · subst h3; simp</span>
+<span id="L1219"><a href="#L1219">1219</a>   · refine ⟨?_, ?_⟩</span>
+<span id="L1220"><a href="#L1220">1220</a>     · rw [abs_of_nonpos (by linarith), abs_of_neg h1]; linarith</span>
+<span id="L1221"><a href="#L1221">1221</a>     · rcases h5 with h5 | h5</span>
+<span id="L1222"><a href="#L1222">1222</a>       · right; left; linarith</span>
+<span id="L1223"><a href="#L1223">1223</a>       · right; right; rw [abs_of_nonpos (by linarith), abs_of_neg h1]; linarith</span>
+<span id="L1224"><a href="#L1224">1224</a>   · subst h3; simp</span>
+<span id="L1225"><a href="#L1225">1225</a> </span>
+<span id="L1226"><a href="#L1226">1226</a> /-- A robot that stands on its target does not move. -/</span>
+<span id="L1227"><a href="#L1227">1227</a> theorem rule_at_target {n : ℕ} {L δ₀ : ℝ} {c : Conf n L} {i : ℤ} {u m : ℝ}</span>
+<span id="L1228"><a href="#L1228">1228</a>     (hr : Rule n L δ₀ c i u) (hm : medOf n L c = m) (h : c.x i = target L n m i) :</span>
+<span id="L1229"><a href="#L1229">1229</a>     u = 0 := by</span>
+<span id="L1230"><a href="#L1230">1230</a>   simp only [Rule, tgtOf] at hr</span>
+<span id="L1231"><a href="#L1231">1231</a>   rw [hm] at hr</span>
+<span id="L1232"><a href="#L1232">1232</a>   rcases hr with ⟨_, h2⟩ | ⟨h1, _⟩ | ⟨h1, _⟩</span>
+<span id="L1233"><a href="#L1233">1233</a>   · exact h2</span>
+<span id="L1234"><a href="#L1234">1234</a>   · exfalso; linarith</span>
+<span id="L1235"><a href="#L1235">1235</a>   · exfalso; linarith</span>
+<span id="L1236"><a href="#L1236">1236</a> </span>
+<span id="L1237"><a href="#L1237">1237</a> /-- The **distance** of the robot `i` to its target `m + i·d` at time `t`. -/</span>
+<span id="L1238"><a href="#L1238">1238</a> noncomputable def distTo {n : ℕ} {L δ₀ : ℝ} (e : Execution n L δ₀) (m : ℝ) (i : ℤ)</span>
+<span id="L1239"><a href="#L1239">1239</a>     (t : ℕ) : ℝ :=</span>
+<span id="L1240"><a href="#L1240">1240</a>   |target L n m i - (e.conf t).x i|</span>
+<span id="L1241"><a href="#L1241">1241</a> </span>
+<span id="L1242"><a href="#L1242">1242</a> /-- **One step of an execution, measured by the distance to the target**: the distance</span>
+<span id="L1243"><a href="#L1243">1243</a> never increases, and a step in which the robot moves either ends on the target or</span>
+<span id="L1244"><a href="#L1244">1244</a> decreases the distance by at least `δ₀`. -/</span>
+<span id="L1245"><a href="#L1245">1245</a> theorem exec_progress {n : ℕ} {L δ₀ : ℝ} (e : Execution n L δ₀) {m : ℝ}</span>
+<span id="L1246"><a href="#L1246">1246</a>     (hI3 : ∀ t, medOf n L (e.conf t) = m) (t : ℕ) (i : ℤ) :</span>
+<span id="L1247"><a href="#L1247">1247</a>     distTo e m i (t + 1) ≤ distTo e m i t ∧</span>
+<span id="L1248"><a href="#L1248">1248</a>     (e.step t i = 0 ∨ distTo e m i (t + 1) = 0 ∨</span>
+<span id="L1249"><a href="#L1249">1249</a>       distTo e m i (t + 1) ≤ distTo e m i t - δ₀) := by</span>
+<span id="L1250"><a href="#L1250">1250</a>   unfold distTo</span>
+<span id="L1251"><a href="#L1251">1251</a>   rw [e.evolve t i]</span>
+<span id="L1252"><a href="#L1252">1252</a>   by_cases ha : e.act t i</span>
+<span id="L1253"><a href="#L1253">1253</a>   · obtain ⟨h1, h2⟩ := rule_progress (e.rule t i ha) (hI3 t)</span>
+<span id="L1254"><a href="#L1254">1254</a>     refine ⟨h1, ?_⟩</span>
+<span id="L1255"><a href="#L1255">1255</a>     rcases h2 with h2 | h2 | h2</span>
+<span id="L1256"><a href="#L1256">1256</a>     · exact Or.inl h2</span>
+<span id="L1257"><a href="#L1257">1257</a>     · right; left; rw [h2]; simp</span>
+<span id="L1258"><a href="#L1258">1258</a>     · exact Or.inr (Or.inr h2)</span>
+<span id="L1259"><a href="#L1259">1259</a>   · rw [e.inact t i ha]</span>
+<span id="L1260"><a href="#L1260">1260</a>     simp</span>
+<span id="L1261"><a href="#L1261">1261</a> </span>
+<span id="L1262"><a href="#L1262">1262</a> /-- A robot at distance `0` from its target does not move. -/</span>
+<span id="L1263"><a href="#L1263">1263</a> theorem exec_at_target {n : ℕ} {L δ₀ : ℝ} (e : Execution n L δ₀) {m : ℝ}</span>
+<span id="L1264"><a href="#L1264">1264</a>     (hI3 : ∀ t, medOf n L (e.conf t) = m) (t : ℕ) (i : ℤ) (h : distTo e m i t = 0) :</span>
+<span id="L1265"><a href="#L1265">1265</a>     e.step t i = 0 := by</span>
+<span id="L1266"><a href="#L1266">1266</a>   by_cases ha : e.act t i</span>
+<span id="L1267"><a href="#L1267">1267</a>   · refine rule_at_target (e.rule t i ha) (hI3 t) ?_</span>
+<span id="L1268"><a href="#L1268">1268</a>     have h1 : target L n m i - (e.conf t).x i = 0 := abs_eq_zero.mp h</span>
+<span id="L1269"><a href="#L1269">1269</a>     linarith</span>
+<span id="L1270"><a href="#L1270">1270</a>   · exact e.inact t i ha</span>
+<span id="L1271"><a href="#L1271">1271</a> </span>
+<span id="L1272"><a href="#L1272">1272</a> /-- The distance to the target is non-increasing in time. -/</span>
+<span id="L1273"><a href="#L1273">1273</a> theorem distTo_anti {n : ℕ} {L δ₀ : ℝ} (e : Execution n L δ₀) {m : ℝ}</span>
+<span id="L1274"><a href="#L1274">1274</a>     (hI3 : ∀ t, medOf n L (e.conf t) = m) (i : ℤ) {s t : ℕ} (hst : s ≤ t) :</span>
+<span id="L1275"><a href="#L1275">1275</a>     distTo e m i t ≤ distTo e m i s := by</span>
+<span id="L1276"><a href="#L1276">1276</a>   induction t, hst using Nat.le_induction with</span>
+<span id="L1277"><a href="#L1277">1277</a>   | base =&gt; exact le_rfl</span>
+<span id="L1278"><a href="#L1278">1278</a>   | succ t _ ih =&gt; exact le_trans (exec_progress e hI3 t i).1 ih</span>
+<span id="L1279"><a href="#L1279">1279</a> </span>
+<span id="L1280"><a href="#L1280">1280</a> /-- **Termination of one robot** (report §4.3, &quot;Termination&quot;): every robot makes only</span>
+<span id="L1281"><a href="#L1281">1281</a> finitely many non-null moves, since each of them either ends on the target (after which</span>
+<span id="L1282"><a href="#L1282">1282</a> the robot never moves again) or covers at least `δ₀` of the bounded distance to the</span>
+<span id="L1283"><a href="#L1283">1283</a> target.  So from some time on the robot does not move. -/</span>
+<span id="L1284"><a href="#L1284">1284</a> theorem robot_stops {n : ℕ} {L δ₀ : ℝ} (e : Execution n L δ₀) {m : ℝ}</span>
+<span id="L1285"><a href="#L1285">1285</a>     (hI3 : ∀ t, medOf n L (e.conf t) = m) (i : ℤ) :</span>
+<span id="L1286"><a href="#L1286">1286</a>     ∃ T, ∀ t ≥ T, e.step t i = 0 := by</span>
+<span id="L1287"><a href="#L1287">1287</a>   by_contra hcon</span>
+<span id="L1288"><a href="#L1288">1288</a>   push_neg at hcon</span>
+<span id="L1289"><a href="#L1289">1289</a>   -- the robot never reaches its target</span>
+<span id="L1290"><a href="#L1290">1290</a>   have hpos : ∀ t, 0 &lt; distTo e m i t := by</span>
+<span id="L1291"><a href="#L1291">1291</a>     intro t</span>
+<span id="L1292"><a href="#L1292">1292</a>     rcases (abs_nonneg _ : (0 : ℝ) ≤ distTo e m i t).lt_or_eq with h | h</span>
+<span id="L1293"><a href="#L1293">1293</a>     · exact h</span>
+<span id="L1294"><a href="#L1294">1294</a>     · exfalso</span>
+<span id="L1295"><a href="#L1295">1295</a>       obtain ⟨t&#x27;, ht&#x27;, hne⟩ := hcon t</span>
+<span id="L1296"><a href="#L1296">1296</a>       have h0 : distTo e m i t&#x27; = 0 :=</span>
+<span id="L1297"><a href="#L1297">1297</a>         le_antisymm (by rw [h]; exact distTo_anti e hI3 i ht&#x27;) (abs_nonneg _)</span>
+<span id="L1298"><a href="#L1298">1298</a>       exact hne (exec_at_target e hI3 t&#x27; i h0)</span>
+<span id="L1299"><a href="#L1299">1299</a>   -- so every move covers at least `δ₀`</span>
+<span id="L1300"><a href="#L1300">1300</a>   have hdec : ∀ k : ℕ, ∃ T, distTo e m i T ≤ distTo e m i 0 - (k : ℝ) * δ₀ := by</span>
+<span id="L1301"><a href="#L1301">1301</a>     intro k</span>
+<span id="L1302"><a href="#L1302">1302</a>     induction k with</span>
+<span id="L1303"><a href="#L1303">1303</a>     | zero =&gt; exact ⟨0, by simp⟩</span>
+<span id="L1304"><a href="#L1304">1304</a>     | succ k ih =&gt;</span>
+<span id="L1305"><a href="#L1305">1305</a>       obtain ⟨T, hT⟩ := ih</span>
+<span id="L1306"><a href="#L1306">1306</a>       obtain ⟨t, ht, hne⟩ := hcon T</span>
+<span id="L1307"><a href="#L1307">1307</a>       refine ⟨t + 1, ?_⟩</span>
+<span id="L1308"><a href="#L1308">1308</a>       have hmono := distTo_anti e hI3 i ht</span>
+<span id="L1309"><a href="#L1309">1309</a>       rcases (exec_progress e hI3 t i).2 with h | h | h</span>
+<span id="L1310"><a href="#L1310">1310</a>       · exact absurd h hne</span>
+<span id="L1311"><a href="#L1311">1311</a>       · exact absurd h (ne_of_gt (hpos (t + 1)))</span>
+<span id="L1312"><a href="#L1312">1312</a>       · push_cast</span>
+<span id="L1313"><a href="#L1313">1313</a>         linarith</span>
+<span id="L1314"><a href="#L1314">1314</a>   obtain ⟨k, hk⟩ := exists_nat_gt (distTo e m i 0 / δ₀)</span>
+<span id="L1315"><a href="#L1315">1315</a>   have hk&#x27; : distTo e m i 0 &lt; (k : ℝ) * δ₀ := by</span>
+<span id="L1316"><a href="#L1316">1316</a>     rwa [div_lt_iff₀ e.hδ] at hk</span>
+<span id="L1317"><a href="#L1317">1317</a>   obtain ⟨T, hT⟩ := hdec k</span>
+<span id="L1318"><a href="#L1318">1318</a>   linarith [hpos T]</span>
+<span id="L1319"><a href="#L1319">1319</a> </span>
+<span id="L1320"><a href="#L1320">1320</a> /-- A function on the lift indices that is periodic of period `n` is periodic of period</span>
+<span id="L1321"><a href="#L1321">1321</a> any multiple of `n`. -/</span>
+<span id="L1322"><a href="#L1322">1322</a> lemma periodic_mul {n : ℕ} (f : ℤ → ℝ) (hf : ∀ i, f (i + n) = f i) (j q : ℤ) :</span>
+<span id="L1323"><a href="#L1323">1323</a>     f (j + n * q) = f j := by</span>
+<span id="L1324"><a href="#L1324">1324</a>   induction q using Int.induction_on with</span>
+<span id="L1325"><a href="#L1325">1325</a>   | zero =&gt; simp</span>
+<span id="L1326"><a href="#L1326">1326</a>   | succ q ih =&gt;</span>
+<span id="L1327"><a href="#L1327">1327</a>     rw [show j + (n : ℤ) * (q + 1) = (j + n * q) + n by ring, hf, ih]</span>
+<span id="L1328"><a href="#L1328">1328</a>   | pred q ih =&gt;</span>
+<span id="L1329"><a href="#L1329">1329</a>     have h := hf (j + n * (-(q : ℤ) - 1))</span>
+<span id="L1330"><a href="#L1330">1330</a>     rw [show j + (n : ℤ) * (-(q : ℤ) - 1) + n = j + n * (-(q : ℤ)) by ring, ih] at h</span>
+<span id="L1331"><a href="#L1331">1331</a>     exact h.symm</span>
+<span id="L1332"><a href="#L1332">1332</a> </span>
+<span id="L1333"><a href="#L1333">1333</a> /-- **Termination** (report §4.3): from some time on no robot moves.  The `n` robots</span>
+<span id="L1334"><a href="#L1334">1334</a> stop one by one (`robot_stops`); the robot with lift index `i` is the robot `i mod n`. -/</span>
+<span id="L1335"><a href="#L1335">1335</a> theorem all_stop {n : ℕ} (hn : 0 &lt; n) {L δ₀ : ℝ} (e : Execution n L δ₀) {m : ℝ}</span>
+<span id="L1336"><a href="#L1336">1336</a>     (hI3 : ∀ t, medOf n L (e.conf t) = m) :</span>
+<span id="L1337"><a href="#L1337">1337</a>     ∃ T, ∀ t ≥ T, ∀ i, e.step t i = 0 := by</span>
+<span id="L1338"><a href="#L1338">1338</a>   choose T hT using fun v : Fin n =&gt; robot_stops e hI3 (v : ℤ)</span>
+<span id="L1339"><a href="#L1339">1339</a>   refine ⟨Finset.univ.sup T, ?_⟩</span>
+<span id="L1340"><a href="#L1340">1340</a>   intro t ht i</span>
+<span id="L1341"><a href="#L1341">1341</a>   have hn&#x27; : (0 : ℤ) &lt; n := by exact_mod_cast hn</span>
+<span id="L1342"><a href="#L1342">1342</a>   have h0 : 0 ≤ i % (n : ℤ) := Int.emod_nonneg i (ne_of_gt hn&#x27;)</span>
+<span id="L1343"><a href="#L1343">1343</a>   have h1 : i % (n : ℤ) &lt; n := Int.emod_lt_of_pos i hn&#x27;</span>
+<span id="L1344"><a href="#L1344">1344</a>   have hi : e.step t i = e.step t (i % (n : ℤ)) := by</span>
+<span id="L1345"><a href="#L1345">1345</a>     have h := periodic_mul (e.step t) (e.step_per t) (i % (n : ℤ)) (i / (n : ℤ))</span>
+<span id="L1346"><a href="#L1346">1346</a>     rw [show i % (n : ℤ) + n * (i / (n : ℤ)) = i by</span>
+<span id="L1347"><a href="#L1347">1347</a>       rw [mul_comm]; exact Int.emod_add_ediv_mul i n] at h</span>
+<span id="L1348"><a href="#L1348">1348</a>     exact h</span>
+<span id="L1349"><a href="#L1349">1349</a>   let v : Fin n := ⟨(i % (n : ℤ)).toNat, by omega⟩</span>
+<span id="L1350"><a href="#L1350">1350</a>   have hv : ((v : ℕ) : ℤ) = i % (n : ℤ) := by</span>
+<span id="L1351"><a href="#L1351">1351</a>     simp only [v]</span>
+<span id="L1352"><a href="#L1352">1352</a>     exact Int.toNat_of_nonneg h0</span>
+<span id="L1353"><a href="#L1353">1353</a>   rw [hi, ← hv]</span>
+<span id="L1354"><a href="#L1354">1354</a>   exact hT v t (le_trans (Finset.le_sup (Finset.mem_univ v)) ht)</span>
+<span id="L1355"><a href="#L1355">1355</a> </span>
+<span id="L1356"><a href="#L1356">1356</a> /-- **Theorem 5 (the &quot;if&quot; half of Corollary 6).**  Let `n ≥ 3` be odd and let `e` be a</span>
+<span id="L1357"><a href="#L1357">1357</a> fair execution of the median algorithm on the ring of circumference `L`, starting from a</span>
+<span id="L1358"><a href="#L1358">1358</a> configuration whose robots stand in cyclic order (distinct points).  Then the execution</span>
+<span id="L1359"><a href="#L1359">1359</a> ends in the **uniform configuration**: from some time on, every robot stands at its</span>
+<span id="L1360"><a href="#L1360">1360</a> target, so the gaps between the robots are all `d = L/n`, and the configuration is</span>
+<span id="L1361"><a href="#L1361">1361</a> quiescent (no robot wants to move any more).</span>
+<span id="L1362"><a href="#L1362">1362</a> </span>
+<span id="L1363"><a href="#L1363">1363</a> The proof is the report&#x27;s: the median is attained (`median_attained`, `placed_stays`),</span>
+<span id="L1364"><a href="#L1364">1364</a> the robots stop (`all_stop`, from the `δ₀`-assumption), and the static configuration is</span>
+<span id="L1365"><a href="#L1365">1365</a> uniform by the progress lemma and fairness.  The statement is in the model of this file:</span>
+<span id="L1366"><a href="#L1366">1366</a> SSYNC steps with non-rigid moves, the rule written in the global frame (see the module</span>
+<span id="L1367"><a href="#L1367">1367</a> docstring for what that leaves out of the report&#x27;s Theorem 5). -/</span>
+<span id="L1368"><a href="#L1368">1368</a> theorem median_algorithm_deploys {n : ℕ} (hn : Odd n) (h3 : 3 ≤ n) {L : ℝ} (hL : 0 &lt; L)</span>
+<span id="L1369"><a href="#L1369">1369</a>     {δ₀ : ℝ} (hδ : 0 &lt; δ₀) (e : Execution n L δ₀)</span>
+<span id="L1370"><a href="#L1370">1370</a>     (horder : ∀ i, (e.conf 0).x i &lt; (e.conf 0).x (i + 1)) :</span>
+<span id="L1371"><a href="#L1371">1371</a>     ∃ T, ∀ t ≥ T, ∀ v : Fin n,</span>
+<span id="L1372"><a href="#L1372">1372</a>       (e.conf t).x (v : ℤ) = target L n (medOf n L (e.conf 0)) (v : ℤ) := by</span>
+<span id="L1373"><a href="#L1373">1373</a>   set m : ℝ := medOf n L (e.conf 0) with hmdef</span>
+<span id="L1374"><a href="#L1374">1374</a>   have hm : IsMedian (residues L n (e.conf 0).x) m := by</span>
+<span id="L1375"><a href="#L1375">1375</a>     have h1 : IsMedian (residues L n (e.conf 0).x) (medOf n L (e.conf 0)) := by</span>
+<span id="L1376"><a href="#L1376">1376</a>       refine isMedian_medianOf ?_ ?_</span>
+<span id="L1377"><a href="#L1377">1377</a>       · rw [residues_card]; exact hn</span>
+<span id="L1378"><a href="#L1378">1378</a>       · rw [residues_card]; exact by omega</span>
+<span id="L1379"><a href="#L1379">1379</a>     simpa only [hmdef] using h1</span>
+<span id="L1380"><a href="#L1380">1380</a>   have hinv := invariants hn hL hδ e m hm horder</span>
+<span id="L1381"><a href="#L1381">1381</a>   have hd : 0 &lt; gap L n := div_pos hL (by exact_mod_cast (by omega : (0 : ℕ) &lt; n))</span>
+<span id="L1382"><a href="#L1382">1382</a>   have hI3 : ∀ t, medOf n L (e.conf t) = m := fun t =&gt; (hinv t).2.2 t le_rfl</span>
+<span id="L1383"><a href="#L1383">1383</a>   -- termination: from some time `T₀` on no robot moves</span>
+<span id="L1384"><a href="#L1384">1384</a>   obtain ⟨T₀, hT₀⟩ := all_stop (by omega) e hI3</span>
+<span id="L1385"><a href="#L1385">1385</a>   -- attainment of the median: some robot stands on its target at every time</span>
+<span id="L1386"><a href="#L1386">1386</a>   have hplaced : ∀ t, ∃ v : Fin n, (e.conf t).x (v : ℤ) = target L n m (v : ℤ) := by</span>
+<span id="L1387"><a href="#L1387">1387</a>     obtain ⟨v, hv⟩ := median_attained (n := n) (L := L) (by omega) (e.conf 0).x</span>
+<span id="L1388"><a href="#L1388">1388</a>     exact fun t =&gt; ⟨v, placed_stays e m (fun t =&gt; (hinv t).1) (v : ℤ) hv t⟩</span>
+<span id="L1389"><a href="#L1389">1389</a>   -- the configuration does not change any more from `T₀` on</span>
+<span id="L1390"><a href="#L1390">1390</a>   have hconst : ∀ t, T₀ ≤ t → ∀ i, (e.conf t).x i = (e.conf T₀).x i := by</span>
+<span id="L1391"><a href="#L1391">1391</a>     intro t</span>
+<span id="L1392"><a href="#L1392">1392</a>     induction t using Nat.strong_induction_on with</span>
+<span id="L1393"><a href="#L1393">1393</a>     | h t ih =&gt;</span>
+<span id="L1394"><a href="#L1394">1394</a>       intro ht i</span>
+<span id="L1395"><a href="#L1395">1395</a>       by_cases h0 : t = T₀</span>
+<span id="L1396"><a href="#L1396">1396</a>       · subst h0; rfl</span>
+<span id="L1397"><a href="#L1397">1397</a>       · have h1 : T₀ ≤ t - 1 := by omega</span>
+<span id="L1398"><a href="#L1398">1398</a>         have h2 : (e.conf t).x i = (e.conf (t - 1)).x i := by</span>
+<span id="L1399"><a href="#L1399">1399</a>           have h3 := e.evolve (t - 1) i</span>
+<span id="L1400"><a href="#L1400">1400</a>           rw [show (t - 1 + 1 : ℕ) = t by omega] at h3</span>
+<span id="L1401"><a href="#L1401">1401</a>           rw [h3, hT₀ (t - 1) h1 i]</span>
+<span id="L1402"><a href="#L1402">1402</a>           simp</span>
+<span id="L1403"><a href="#L1403">1403</a>         rw [h2]</span>
+<span id="L1404"><a href="#L1404">1404</a>         exact ih (t - 1) (by omega) (by omega) i</span>
+<span id="L1405"><a href="#L1405">1405</a>   -- at the static configuration every robot stands at its target</span>
+<span id="L1406"><a href="#L1406">1406</a>   have hstatic : ∀ i, (e.conf T₀).x i = target L n m i := by</span>
+<span id="L1407"><a href="#L1407">1407</a>     by_contra hne</span>
+<span id="L1408"><a href="#L1408">1408</a>     push_neg at hne</span>
+<span id="L1409"><a href="#L1409">1409</a>     obtain ⟨i, hie⟩ := hne</span>
+<span id="L1410"><a href="#L1410">1410</a>     obtain ⟨r, hr⟩ : ∃ r, (forward L n m (e.conf T₀).x r ∧ freeFwd L n m (e.conf T₀).x r) ∨</span>
+<span id="L1411"><a href="#L1411">1411</a>         (backward L n m (e.conf T₀).x r ∧ freeBwd L n m (e.conf T₀).x r) := by</span>
+<span id="L1412"><a href="#L1412">1412</a>       refine progress_free_path hd (e.conf T₀).x (e.conf T₀).per ?_ ?_</span>
+<span id="L1413"><a href="#L1413">1413</a>       · obtain ⟨v, hv⟩ := hplaced T₀</span>
+<span id="L1414"><a href="#L1414">1414</a>         refine ⟨(v : ℤ), by omega, by omega, ?_⟩</span>
+<span id="L1415"><a href="#L1415">1415</a>         simpa only [hmdef] using hv</span>
+<span id="L1416"><a href="#L1416">1416</a>       · exact ⟨i, hie⟩</span>
+<span id="L1417"><a href="#L1417">1417</a>     -- the robot `r` performs a cycle after `T₀`, and then it must move</span>
+<span id="L1418"><a href="#L1418">1418</a>     obtain ⟨t, ht, hact⟩ := e.fair r T₀</span>
+<span id="L1419"><a href="#L1419">1419</a>     have hmedt : medOf n L (e.conf t) = m := by</span>
+<span id="L1420"><a href="#L1420">1420</a>       have h5 := (hinv t).2.2 t le_rfl</span>
+<span id="L1421"><a href="#L1421">1421</a>       simpa only [hmdef] using h5</span>
+<span id="L1422"><a href="#L1422">1422</a>     have hconf : (e.conf t).x = (e.conf T₀).x := by</span>
+<span id="L1423"><a href="#L1423">1423</a>       funext i</span>
+<span id="L1424"><a href="#L1424">1424</a>       exact hconst t ht i</span>
+<span id="L1425"><a href="#L1425">1425</a>     have hstep : e.step t r ≠ 0 := by</span>
+<span id="L1426"><a href="#L1426">1426</a>       rcases hr with hr | hr</span>
+<span id="L1427"><a href="#L1427">1427</a>       · have h1 : 0 &lt; target L n m r - (e.conf T₀).x r := by simpa only [forward] using hr.1</span>
+<span id="L1428"><a href="#L1428">1428</a>         have h2 : target L n m r &lt; (e.conf T₀).x (r + 1) := by simpa only [freeFwd] using hr.2</span>
+<span id="L1429"><a href="#L1429">1429</a>         rw [← hconf] at h1 h2</span>
+<span id="L1430"><a href="#L1430">1430</a>         exact rule_moves (e.rule t r hact) hmedt h1 h2</span>
+<span id="L1431"><a href="#L1431">1431</a>       · have h1&#x27; : target L n m r &lt; (e.conf T₀).x r := by simpa only [backward] using hr.1</span>
+<span id="L1432"><a href="#L1432">1432</a>         have h1 : target L n m r - (e.conf T₀).x r &lt; 0 := by linarith</span>
+<span id="L1433"><a href="#L1433">1433</a>         have h2 : (e.conf T₀).x (r - 1) &lt; target L n m r := by simpa only [freeBwd] using hr.2</span>
+<span id="L1434"><a href="#L1434">1434</a>         rw [← hconf] at h1 h2</span>
+<span id="L1435"><a href="#L1435">1435</a>         exact rule_moves_bwd (e.rule t r hact) hmedt h1 h2</span>
+<span id="L1436"><a href="#L1436">1436</a>     -- but nothing moves after `T₀`</span>
+<span id="L1437"><a href="#L1437">1437</a>     rw [hT₀ t ht r] at hstep</span>
+<span id="L1438"><a href="#L1438">1438</a>     exact (hstep rfl).elim</span>
+<span id="L1439"><a href="#L1439">1439</a>   -- the configuration is the uniform one from `T₀` on</span>
+<span id="L1440"><a href="#L1440">1440</a>   refine ⟨T₀, ?_⟩</span>
+<span id="L1441"><a href="#L1441">1441</a>   intro t ht v</span>
+<span id="L1442"><a href="#L1442">1442</a>   rw [hconst t ht (v : ℤ)]</span>
+<span id="L1443"><a href="#L1443">1443</a>   exact hstatic (v : ℤ)</span>
+<span id="L1444"><a href="#L1444">1444</a> </span>
+<span id="L1445"><a href="#L1445">1445</a> end MobilityMatters.Theorems.RingDeploymentOdd</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-23</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

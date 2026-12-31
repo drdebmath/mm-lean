@@ -1,0 +1,266 @@
+{
+ "hash": "36ae0219cd2e6be51e744d8cb3a2f9fc9c72707e6092ac617dc8b02ba6e6f39c",
+ "messages": [
+  {
+   "caption": "",
+   "data": "Assemble.Matter.Mechanism.move : Assemble.Matter.Mechanism → Set (ℤ × ℤ) → ℤ × ℤ → ℤ × ℤ → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 16
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Assemble.Matter.Mechanism.move : Assemble.Matter.Mechanism → Set (ℤ × ℤ) → ℤ × ℤ → ℤ × ℤ → Prop :=\nfun m =>\n  match (motive := Assemble.Matter.Mechanism → Set (ℤ × ℤ) → ℤ × ℤ → ℤ × ℤ → Prop) m with\n  | Assemble.Matter.Mechanism.rotation => Problems.RotationMove\n  | Assemble.Matter.Mechanism.sliding => Problems.RotationOrSlidingMove",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "Specs.Transforms : (Set (ℤ × ℤ) → ℤ × ℤ → ℤ × ℤ → Prop) → Set (ℤ × ℤ) → Set (ℤ × ℤ) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.Transforms : (Set (ℤ × ℤ) → ℤ × ℤ → ℤ × ℤ → Prop) → Set (ℤ × ℤ) → Set (ℤ × ℤ) → Prop :=\nfun Move S₀ F => ∃ T S, S 0 = S₀ ∧ S T = F ∧ ∀ t < T, ∃ p p', Move (S t) p p' ∧ S (t + 1) = insert p' (S t \\ {p})",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"centralised-transformations/mechanism/sliding\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"centralised-transformations\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"sliding\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Problems.RotationMove.rotationOrSliding' does not depend on any axioms",
+   "endPos": {
+    "column": 6,
+    "line": 33
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 33
+   },
+   "severity": "information"
+  }
+ ],
+ "seconds": 0.7,
+ "exit": 0,
+ "wrong_messages": [
+  {
+   "caption": "",
+   "data": "Unknown constant `MobilityMatters.Assemble.Matter.Mechanism.moveX`",
+   "endPos": {
+    "column": 39,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "lean.unknownIdentifier._namedError",
+   "pos": {
+    "column": 8,
+    "line": 16
+   },
+   "severity": "error"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Assemble.Matter.Mechanism.move : Assemble.Matter.Mechanism → Set (ℤ × ℤ) → ℤ × ℤ → ℤ × ℤ → Prop :=\nfun m =>\n  match (motive := Assemble.Matter.Mechanism → Set (ℤ × ℤ) → ℤ × ℤ → ℤ × ℤ → Prop) m with\n  | Assemble.Matter.Mechanism.rotation => Problems.RotationMove\n  | Assemble.Matter.Mechanism.sliding => Problems.RotationOrSlidingMove",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "Specs.Transforms : (Set (ℤ × ℤ) → ℤ × ℤ → ℤ × ℤ → Prop) → Set (ℤ × ℤ) → Set (ℤ × ℤ) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.Transforms : (Set (ℤ × ℤ) → ℤ × ℤ → ℤ × ℤ → Prop) → Set (ℤ × ℤ) → Set (ℤ × ℤ) → Prop :=\nfun Move S₀ F => ∃ T S, S 0 = S₀ ∧ S T = F ∧ ∀ t < T, ∃ p p', Move (S t) p p' ∧ S (t + 1) = insert p' (S t \\ {p})",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"centralised-transformations/mechanism/sliding\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"centralised-transformations\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"sliding\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Problems.RotationMove.rotationOrSliding' does not depend on any axioms",
+   "endPos": {
+    "column": 6,
+    "line": 33
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 33
+   },
+   "severity": "information"
+  }
+ ],
+ "wrong_exit": 1
+}

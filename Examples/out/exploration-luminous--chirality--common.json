@@ -1,0 +1,266 @@
+{
+ "hash": "14d3828ad2b6dc832b0356437a1f1222ce78f8aca477f0bc8c34dd30efd9031b",
+ "messages": [
+  {
+   "caption": "",
+   "data": "@Problems.snapshotUpTo_subgroup : ∀ {S : Type u_1} {G : Type u_2} [inst : Group G] [inst_1 : MulAction G S]\n  (H : Subgroup G) (s : S), MulAction.orbit (↥H) s ⊆ MulAction.orbit G s",
+   "endPos": {
+    "column": 6,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 16
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "theorem MobilityMatters.Problems.snapshotUpTo_subgroup.{u_2, u_3} : ∀ {S : Type u_2} {G : Type u_3} [inst : Group G]\n  [inst_1 : MulAction G S] (H : Subgroup G) (s : S), MulAction.orbit (↥H) s ⊆ MulAction.orbit G s :=\nfun {S} {G} [Group G] [MulAction G S] H s ⦃a⦄ a_1 => Exists.casesOn a_1 fun h h_1 => h_1 ▸ Exists.intro (↑h) rfl",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Problems.TerminatingExploration : {V : Type u_1} → {R : Type u_2} → (ℕ → R → V) → (ℕ → R → Prop) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.TerminatingExploration.{u_1, u_2} : {V : Type u_1} →\n  {R : Type u_2} → (ℕ → R → V) → (ℕ → R → Prop) → Prop :=\nfun {V} {R} pos enabled => (∀ (v : V), ∃ t r, pos t r = v) ∧ ∃ T, ∀ t ≥ T, ∀ (r : R), ¬enabled t r",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"exploration-luminous/chirality/common\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"exploration-luminous\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"grid-fsync-perpetual-chirality-phi2\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Problems.snapshotUpTo_subgroup' depends on axioms: [propext]",
+   "endPos": {
+    "column": 6,
+    "line": 33
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 33
+   },
+   "severity": "information"
+  }
+ ],
+ "seconds": 6.3,
+ "exit": 0,
+ "wrong_messages": [
+  {
+   "caption": "",
+   "data": "Unknown identifier `Problems.snapshotUpTo_subgroupX`",
+   "endPos": {
+    "column": 39,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "lean.unknownIdentifier._namedError",
+   "pos": {
+    "column": 8,
+    "line": 16
+   },
+   "severity": "error"
+  },
+  {
+   "caption": "",
+   "data": "theorem MobilityMatters.Problems.snapshotUpTo_subgroup.{u_2, u_3} : ∀ {S : Type u_2} {G : Type u_3} [inst : Group G]\n  [inst_1 : MulAction G S] (H : Subgroup G) (s : S), MulAction.orbit (↥H) s ⊆ MulAction.orbit G s :=\nfun {S} {G} [Group G] [MulAction G S] H s ⦃a⦄ a_1 => Exists.casesOn a_1 fun h h_1 => h_1 ▸ Exists.intro (↑h) rfl",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Problems.TerminatingExploration : {V : Type u_1} → {R : Type u_2} → (ℕ → R → V) → (ℕ → R → Prop) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.TerminatingExploration.{u_1, u_2} : {V : Type u_1} →\n  {R : Type u_2} → (ℕ → R → V) → (ℕ → R → Prop) → Prop :=\nfun {V} {R} pos enabled => (∀ (v : V), ∃ t r, pos t r = v) ∧ ∃ T, ∀ t ≥ T, ∀ (r : R), ¬enabled t r",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"exploration-luminous/chirality/common\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"exploration-luminous\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"grid-fsync-perpetual-chirality-phi2\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "'MobilityMatters.Problems.snapshotUpTo_subgroup' depends on axioms: [propext]",
+   "endPos": {
+    "column": 6,
+    "line": 33
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 33
+   },
+   "severity": "information"
+  }
+ ],
+ "wrong_exit": 1
+}

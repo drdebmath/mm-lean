@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit: luminous rows whose solver uses memory beyond the variant&#x27;s lights (12 Nov 2026) · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-working-notes">Working notes</a><span aria-hidden="true">›</span><span>Audit: luminous rows whose solver uses memory beyond the variant's lights (12 Nov 2026)</span></nav>
+<header class="rep-head">
+<h1>Audit: luminous rows whose solver uses memory beyond the variant's lights (12 Nov 2026)</h1>
+<div class="row">
+<span class="badge ">Working note</span>
+<span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/luminous-internal-state-audit.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">6 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#1-scope">1. Scope</a><a href="#2-what-each-engine-lets-a-program-store">2. What each engine lets a program store</a><a href="#3-the-proved-rows-over-the-generic-graph-engine">3. The PROVED rows over the generic graph engine</a><a href="#4-the-proved-rows-over-the-dedicated-luminous-assemblers-and-the-plane-engine">4. The PROVED rows over the dedicated luminous assemblers and the plane engine</a><a href="#5-consequences-for-item-28">5. Consequences for item 28</a><a href="#6-method">6. Method</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Read-only audit for defect queue item 28 (<code>proof/defect-queue-2026-11-11.md</code>).  No tracker line was changed.</p><p><b>Question.</b>  Among the rows booked <b>PROVED</b> in the variants whose memory axis is a light (<code>memory = lights</code>, and the light variants <code>fsta</code>, <code>fcom</code>), which rows rest on a solver that uses internal state beyond the light, or memory beyond what the variant records?</p><p><b>Answer.</b>  No PROVED result or optimality row does.  One PROVED lower bound has a non-vacuity witness that does: <code>lb_Das2025Triangular_triangular_fsync_perpetual_chirality_phi2_0</code>, whose witness is the nine-state <code>TriangularPair.pairAlg</code>.  The two rows that <code>pairAlg</code> proves directly are already booked PROVED (WEAKENED) for this reason.</p><section id="1-scope"><header><h2>1. Scope</h2></header><div class="prose"><p>The variants that record a light as memory (<code>Formalization/Claims.lean</code>, <code>assumptions_*</code>):</p><div class="table-wrap"><table><thead><tr><th>family</th><th>variants</th><th>memory</th></tr></thead><tbody><tr><td>exploration-luminous</td><td>30 (ring, grid, torus, triangular)</td><td><code>lights</code></td></tr><tr><td>gathering</td><td><code>two-lights</code>, <code>two-lights-crash</code>, <code>lights-ssync</code>, <code>lights-async</code>, <code>lights-ssync-selfstab</code></td><td><code>lights</code></td></tr><tr><td>gathering</td><td><code>two-fsta</code>, <code>two-fsta-rigid</code>, <code>two-fsta-async</code>, <code>fsta-ssync</code></td><td><code>fsta</code> (own light only)</td></tr><tr><td>gathering</td><td><code>two-fcom</code>, <code>two-fcom-ssync</code>, <code>two-fcom-rigid</code>, <code>fcom-ssync</code>, <code>fcom-sequential</code></td><td><code>fcom</code> (others' lights only)</td></tr><tr><td>mutual-visibility</td><td>11 light variants and <code>fsta-ssync</code></td><td><code>lights</code>, <code>fsta</code></td></tr><tr><td>pattern-formation</td><td><code>opaque-lights</code>, <code>opaque-lights-compass</code>, <code>fat-lights</code>, <code>fat-randomized-fsync</code></td><td><code>lights</code></td></tr><tr><td>pattern-sequences</td><td><code>lights-async</code>, <code>dancing-sequential</code></td><td><code>lights</code></td></tr><tr><td>uniform-circle-formation</td><td><code>opaque-lights</code>, <code>opaque-lights-fsync</code></td><td><code>lights</code></td></tr></tbody></table></div><p>The rows in these variants, as booked on 12 Nov 2026 (<code>site/build_progress.family_rows</code>):</p><div class="table-wrap"><table><thead><tr><th>family</th><th>PROVED</th><th>PROVED (WEAKENED)</th><th>PROVED (VACUOUS)</th></tr></thead><tbody><tr><td>exploration-luminous</td><td>61 (35 of them lower bounds)</td><td>2</td><td>1</td></tr><tr><td>gathering</td><td>30 (12 lower bounds)</td><td>3</td><td>—</td></tr><tr><td>mutual-visibility</td><td>3 (impossibilities and the two optimalities that restate them)</td><td>—</td><td>—</td></tr><tr><td>pattern-formation</td><td>—</td><td>2</td><td>—</td></tr><tr><td>pattern-sequences, uniform-circle-formation</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div><p>Of the 94 PROVED rows, 59 exhibit a solver (a result or an optimality's upper half), and 35 are lower bounds or impossibilities.  A lower bound proved over a model whose robots are <i>stronger</i> than the survey's still implies the survey's bound; only its non-vacuity witness can rest on the extra memory.</p></div></section><section id="2-what-each-engine-lets-a-program-store"><header><h2>2. What each engine lets a program store</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>engine</th><th>variants it serves (rows PROVED)</th><th>what a program reads</th><th>memory beyond the light</th></tr></thead><tbody><tr><td><code>Assemble/LuminousRing.lean</code> (<code>RingAlgo</code>: <code>rule : Algo (Fin colours)</code>, <code>Papers/Ooshita2022Ring.lean</code>: <code>View Col → Option (Col × Move)</code>)</td><td><code>ring-fsync-perpetual</code>, <code>ring-fsync-stop</code></td><td>the paper's view and its own light</td><td><b>none</b></td></tr><tr><td><code>Assemble/LuminousRingAsync.lean</code> (the same <code>RingAlgo</code>)</td><td><code>ring-async-perpetual</code>, <code>ring-async-stop</code></td><td>the same</td><td><b>none</b> (the pending snapshot of an ASYNC robot is the scheduler's, not the robot's)</td></tr><tr><td><code>Assemble/LuminousRingPhi2.lean</code> (<code>RingAlgo2</code>: <code>rule : Algo2 (Fin colours)</code>, <code>View2 Col → Option (Col × Move)</code>)</td><td><code>ring-async-perpetual-phi2</code>, <code>ring-async-stop-phi2</code></td><td>the radius-two view and its light</td><td><b>none</b></td></tr><tr><td><code>Assemble/LuminousGrid.lean</code> (<code>GridAlgo</code>: <code>rule : GView colours → Fin colours × Move</code>)</td><td><code>grid-fsync-stop</code></td><td>the view and its light</td><td><b>none</b></td></tr><tr><td><code>Assemble/LuminousGridVariants.lean</code> (<code>GridAlgo2</code>)</td><td><code>grid-fsync-stop-chirality</code>, <code>grid-fsync-stop-phi2</code></td><td>the same</td><td><b>none</b></td></tr><tr><td><code>Assemble/LuminousGridPerpetual.lean</code> (<code>GridAlgoR2</code>)</td><td><code>grid-fsync-perpetual-chirality</code>, <code>…-chirality-phi2</code></td><td>the same</td><td><b>none</b></td></tr><tr><td><code>Assemble/LuminousTorusPhi1.lean</code>, <code>Assemble/LuminousTorus.lean</code> (<code>TorusAlgo</code>: <code>rule : TView colours → Fin colours × TMove</code>)</td><td>the four torus variants</td><td>the same</td><td><b>none</b></td></tr><tr><td><code>Assemble/GraphRobots.lean</code> (<code>GraphRobotProgram</code>, <code>TriRobotProgram</code>, …: <code>compute : Fin K → view → Fin K × colour × act</code>)</td><td>the other luminous graph variants (crash rings, ASYNC grids, triangular grids)</td><td>its <b>internal state</b> <code>Fin K</code>, the view, and the sides <code>n</code> / <code>a, b</code></td><td><b>yes</b>: <code>K</code> states (<code>M-mem</code>) and the size (<code>M-n</code>)</td></tr><tr><td><code>Assemble/Plane.lean</code> (<code>PlaneAlgo</code>: <code>compute : planeView … → planeState × light × P</code>; <code>PlaneAlgo.algorithm</code>: <code>compute := fun _ snap =&gt; alg.compute (view snap)</code>), and <code>Assemble/PlaneArbitraryLights.lean</code> (the same <code>PlaneAlgo</code>, arbitrary initial colours)</td><td>every plane family above</td><td>the view with the light access of the variant: own and others' lights (<code>lights</code>), own only (<code>fsta</code>: <code>othersLights</code> empty), others' only (<code>fcom</code>: <code>ownLight = none</code>) — <code>Plane/LCM.lean</code>, <code>planeLightSystem</code></td><td><b>none</b>: the internal state <code>planeState</code> (<code>ℕ → Bool</code>) is written but never read; <code>keep</code> (FCOM Keep) and <code>halt</code> (termination) are the sources' own actions</td></tr></tbody></table></div><p>The generic graph engine is therefore the only place where a luminous program can store anything beyond its light.  The plane engine's unread <code>planeState</code> is a latent capability, not used by any proof.</p></div></section><section id="3-the-proved-rows-over-the-generic-graph-engine"><header><h2>3. The PROVED rows over the generic graph engine</h2></header><div class="prose"><p>Among the 30 exploration-luminous variants, the variants assembled by the generic engine are <code>ring-fsync-perpetual-crash</code>, <code>ring-async-perpetual-crash</code>, <code>ring-async-perpetual-crash-phi2</code>, <code>grid-fsync-perpetual</code>, the eight ASYNC grid variants, <code>grid-fsync-stop-chirality-phi2</code>, and the two triangular variants.  Their rows booked PROVED, PROVED (WEAKENED) or PROVED (VACUOUS):</p><div class="table-wrap"><table><thead><tr><th>row</th><th>booking</th><th>theorem</th><th>program, and what it stores</th></tr></thead><tbody><tr><td><code>lb_Das2025Triangular_triangular_fsync_perpetual_chirality_phi2_0</code></td><td><b>PROVED</b></td><td><code>Survey.ExplorationLuminous.TriangularOneRobot.lb_Das2025Triangular_triangular_fsync_perpetual_chirality_phi2_0</code></td><td>the impossibility itself holds for robots with any number of states (the adversary's rotations defeat a lone robot whatever it remembers); its <b>non-vacuity witness</b> is <code>TriangularPair.pairAlg</code> (<code>pair_solves</code>), two robots, one colour, <b>nine states</b>: the role (upper/lower), the vertical and the horizontal direction of the sweep, and the "not yet started" state</td></tr><tr><td><code>Das2025Triangular_triangular_fsync_perpetual_chirality_phi2_0</code></td><td>PROVED (WEAKENED)</td><td><code>TriangularPair.Das2025Triangular_triangular_fsync_perpetual_chirality_phi2_0</code></td><td><code>pairAlg</code>, as above</td></tr><tr><td><code>optimal_agents_triangular_fsync_perpetual_chirality_phi2</code></td><td>PROVED (WEAKENED)</td><td><code>TriangularPair.optimal_agents_triangular_fsync_perpetual_chirality_phi2</code></td><td>upper half <code>pairAlg</code>; lower half <code>TriangularOneRobot.not_task_one</code></td></tr><tr><td><code>lb_Das2025Triangular_triangular_fsync_perpetual_0</code></td><td>PROVED (VACUOUS)</td><td><code>TriangularOneRobot.lb_Das2025Triangular_triangular_fsync_perpetual_0_vacuous</code></td><td>no witness</td></tr></tbody></table></div><p>No other row of these variants is booked PROVED in any form.</p></div></section><section id="4-the-proved-rows-over-the-dedicated-luminous-assemblers-and-the-plane-engine"><header><h2>4. The PROVED rows over the dedicated luminous assemblers and the plane engine</h2></header><div class="prose"><p>All 59 solver rows (results and optimalities) and the remaining 34 lower bounds:</p><ul><li><b>exploration-luminous</b> (21 results and optimalities, 22 lower bounds): rings ([Ooshita2022Ring], [Nagahama2023Ring]), grids ([Bramas2023Chirality], [Nagahama2022Grid]), tori ([Darwich2023Torus]).  Every one is stated over a dedicated assembler of §2 whose algorithm is a <b>rule table on the view and the light</b>; the solvers (<code>LuminousRing</code>, <code>LuminousRingAsync</code>, <code>LuminousRingPhi2</code>, <code>LuminousGrid</code>, <code>LuminousGridVariants</code>, <code>LuminousGridPerpetual</code>, <code>LuminousTorus</code>, <code>LuminousTorusPhi1</code>, and <code>Theorems/GridThreeRobots*</code>) store nothing else.  The designated start (<code>start : ∀ n, Config …</code> and analogues) chooses the positions and the initial colours on each instance, as the variants' designated start allows; it is not memory.</li><li><b>gathering</b> (18 results and optimalities, 12 lower bounds), over <code>Plane.assembleT</code> or <code>PlaneArbitraryLights.assembleT</code>: the discharging theorems (<code>HeribanTwoLights.*</code>, <code>FcomSixAsync.*</code>, <code>TwoFcomSolves.*</code>, <code>TwoFcomAsyncSolves.*</code>, <code>TwoFcomTerminate.*</code>, <code>FstaDeltaKnown.*</code>, <code>FstaFixedUnit.*</code>, <code>TwoFstaLine.*</code>, <code>FcomSequentialTwo.*</code>, <code>FcomSequentialOneLower.*</code>, <code>IndulgentBridge.*</code>, <code>FaultNonvacuity.*</code>) build <code>PlaneAlgo</code>s, which read only the view at the variant's light access.  Two of them assume <b>knowledge</b> the variant may or may not record (<code>FstaDeltaKnown</code>: the minimum move <code>δ</code> known; <code>FstaFixedUnit</code>: a common unit of length); that is knowledge, not memory, and is outside this audit.</li><li><b>mutual-visibility</b> (3 rows, <code>byzantine</code>): impossibility for <code>n = 3</code> and the two optimalities restating it (<code>Proofs.proof_optimal_*_byzantine</code>), over <code>Plane.assembleT</code>; their witnesses are <code>PlaneAlgo</code>s.</li></ul></div></section><section id="5-consequences-for-item-28"><header><h2>5. Consequences for item 28</h2></header><div class="prose"><ul><li>Restricting <code>memory = lights</code> to <code>K = 1</code> in the generic graph engine (item 28) changes the booking of <b>no row booked PROVED as a result</b>.  It affects:<ul><li>the two triangular rows booked PROVED (WEAKENED), which would need the paper's two-colour algorithm;</li><li>the non-vacuity of <code>lb_Das2025Triangular_triangular_fsync_perpetual_chirality_phi2_0</code> (booked PROVED): its impossibility proof survives unchanged, but its witness would no longer be an algorithm of the model, so the row would read PROVED (VACUOUS) until a <code>K = 1</code> solver exists.  Until the fix, the witness lives in a model more capable than the survey's.</li></ul></li><li>The plane engine needs no change for this item.  Its unread <code>planeState</code> could be removed for clarity.</li><li>The <code>M-n</code> capability of the generic engine (the program reads the sides) is used by <b>no</b> PROVED row: <code>pairAlg</code> does not read <code>a, b</code>, and no other row of the generic luminous models is proved.</li></ul></div></section><section id="6-method"><header><h2>6. Method</h2></header><div class="prose"><p>The variants come from <code>assumptions_*</code> in <code>Formalization/Claims.lean</code>, and the bookings from <code>site/build_progress.family_rows</code> on the trackers of 12 Nov 2026.  The rows are matched to variants by their suffix.  For each variant, the model's assembler is read in <code>Survey/&lt;Family&gt;/Models.lean</code>, and for each assembler the structure of its algorithms and the <code>compute</code> of its engine.  For the gathering and mutual-visibility rows, the discharging theorems named in the trackers.</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/luminous-internal-state-audit.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

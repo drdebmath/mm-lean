@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collaborative exploration: statements side by side · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.pl-head{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:0 0 6px}
+.pl-variant{margin:38px 0 0}
+.pl-variant>h2{margin:0 0 4px;font-size:1.25rem}
+.pl-asm{display:flex;flex-wrap:wrap;gap:4px 6px;margin:0 0 14px}
+.pl-asm span{font:12px/1.5 var(--mono);padding:1px 7px;border:1px solid var(--line);background:var(--bg-sunken);border-radius:var(--radius-sm)}
+.pl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;border-radius:var(--radius)}
+.pl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:860px){.pl-cols{grid-template-columns:minmax(0,1fr)}}
+.pl-cols>div{padding:12px 16px;min-width:0}
+.pl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.pl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.pl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.pl-lab .k{color:var(--accent)}
+.pl-text{margin:0;font-size:.95rem;line-height:1.55;overflow-wrap:anywhere}
+.pl-text .ref{font-family:var(--mono);font-size:.82rem}
+.pl-cols pre{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;overflow-x:auto;background:var(--bg-code);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.pl-cols pre code{white-space:inherit}
+.pl-more{margin:4px 0 0}
+.pl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.pl-foot{overflow-wrap:anywhere;min-width:0}
+.pl-foot>*{min-width:0}
+.pl-row,.pl-cols{min-width:0;max-width:100%}
+.pl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.pl-note code{font-size:.78rem}
+.pl-none{font-size:.9rem;color:var(--muted);margin:0}
+.pl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg)}
+.pl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.pl-foot .st-proved{color:var(--tight)}
+.pl-foot .st-restricted{color:var(--near)}
+.pl-foot .st-refuted{color:var(--open)}
+.pl-foot .st-vacuous,.pl-foot .st-stated,.pl-foot .st-none{color:var(--muted)}
+.pl-foot a{font-family:var(--mono);font-size:.78rem}
+.pl-filter{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:18px 0 0}
+.pl-filter input{font:inherit;font-size:.9rem;padding:5px 8px;border:1px solid var(--line-strong);background:var(--bg-elev);color:var(--fg);border-radius:var(--radius-sm);width:min(100%,320px)}
+.pl-filter button{font:inherit;font-size:.82rem;padding:4px 10px;border:1px solid var(--line-strong);background:transparent;color:var(--fg);border-radius:999px;cursor:pointer}
+.pl-filter button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.pl-toc{columns:2 260px;margin:10px 0 0;padding:0;list-style:none;font-size:.9rem}
+.pl-toc li{margin:2px 0;break-inside:avoid}
+.pl-fams{width:100%;border-collapse:collapse;margin-top:18px}
+.pl-fams th,.pl-fams td{text-align:left;padding:7px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.pl-empty{margin:18px 0 0;color:var(--muted)}
+.pl-sum{margin:0;font-size:.88rem}
+.pl-vars{list-style:none;margin:18px 0 0;padding:0}
+.pl-v{padding:12px 0 10px;border-bottom:1px solid var(--line);min-width:0}
+.pl-v-head{display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:space-between;align-items:baseline;margin:0 0 6px}
+.pl-v-head a{font-weight:600;overflow-wrap:anywhere;min-width:0}
+.pl-v-n{font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.pl-v .pl-asm{margin:0}
+.pl-pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:30px 0 12px}
+.pl-pn a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);background:var(--bg-elev);text-decoration:none;overflow-wrap:anywhere;min-width:0;border-radius:var(--radius)}
+.pl-pn a.next{text-align:right}
+.pl-pn-l{font:var(--label);color:var(--muted)}
+@media (max-width:560px){.pl-pn{grid-template-columns:minmax(0,1fr)}.pl-pn>span:empty{display:none}}
+.pl-fams th.n,.pl-fams td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="../index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../results/index.html">Results</a>
+      <a href="../open-problems.html">Open Problems</a>
+      <a href="../false-results.html">Refutations</a>
+      <a href="../reports.html">Reports</a>
+      <a href="../lean.html">Lean</a>
+      <a href="../assumptions/index.html">Assumptions</a>
+      <div class="nav-more has-active"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="../progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="../graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="../explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="../statements/index.html" class="active" aria-current="page">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="../lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="../verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="../library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="../search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<script>
+var PLV=[["anonymous-nagents","AnonymousNAgents","obligation_Augustine2018Tradeoffs_anonymous_n_agents_0 obligation_Kshemkalyani2025Almost_anonymous_n_agents_1 obligation_lb_Kshemkalyani2019Efficient_anonymous_n_agents_0 obligation_optimal_time_anonymous_n_agents"],["anonymous-small-team","AnonymousSmallTeam","obligation_lb_Disser2019Pebbles_anonymous_small_team_0"],["connected","Connected","obligation_Mutzari2026Competitive_connected_0 open_connected_collaborative_exploration_0"],["graphs-global","GraphsGlobal",""],["large-global","LargeGlobal","obligation_lb_Dereniowski2015Fast_large_global_0 obligation_optimal_time_large_global"],["large-local","LargeLocal","obligation_lb_Dereniowski2015Fast_large_local_0 obligation_optimal_time_large_local"],["tree-async-global","TreeAsyncGlobal","obligation_Cosson2023BFDN_tree_async_global_0 obligation_Cosson2024Potential_tree_async_global_1 obligation_Cosson2026Polylog_tree_async_global_2 obligation_lb_Cosson2025Asynchronous_tree_async_global_0 obligation_optimal_time_tree_async_global"],["tree-async-whiteboards","TreeAsyncWhiteboards",""],["tree-global","TreeGlobal","obligation_Fraigniaud2006Collective_tree_global_0 obligation_Cosson2023BFDN_tree_global_1 obligation_Cosson2024Mining_tree_global_2 obligation_Cosson2024Potential_tree_global_3 obligation_Cosson2026Polylog_tree_global_4 obligation_lb_Disser2020General_tree_global_0"],["tree-nagents","TreeNAgents","obligation_Disser2020General_tree_n_agents_0 obligation_lb_Disser2020General_tree_n_agents_0 obligation_lb_Disser2020General_tree_n_agents_1"],["tree-silent","TreeSilent","obligation_Fraigniaud2006Collective_tree_silent_0 obligation_lb_Fraigniaud2006Collective_tree_silent_0 obligation_optimal_time_tree_silent"],["tree-whiteboards","TreeWhiteboards",""]],PLF="collaborative-exploration";
+(function(){
+  function go(){
+    var h=decodeURIComponent(location.hash.slice(1)); if(!h) return;
+    var f=h.replace(/^v-/,''), g=h.replace(/-\d+$/,'');
+    for(var i=0;i<PLV.length;i++){
+      var v=PLV[i];
+      if(h==='v-'+v[1]||g===v[1]||(' '+v[2]+' ').indexOf(' '+h+' ')>=0||f===v[0]){
+        location.replace(PLF+'/'+v[0]+'.html'+(h==='v-'+v[1]||f===v[0]?'':'#'+encodeURIComponent(h))); return;
+      }
+    }
+  }
+  go(); window.addEventListener('hashchange',go);
+})();
+</script>
+<nav class="crumbs"><a href="../index.html">Home</a><span aria-hidden="true">›</span><a href="index.html">Statements</a><span aria-hidden="true">›</span><span>Collaborative exploration</span></nav>
+<header><h1>Collaborative exploration</h1>
+<p class="lede">The entries of the survey on collaborative exploration, one page per variant: 61 entries over
+12 variants, 28 stated in Lean, 24 proved. On each page the survey's words
+are on the left and the Lean statement on the right.</p></header>
+<p class="muted pl-sum">Proved in Lean: 24 · Stated, not yet proved: 4 · Not stated in Lean: 33</p>
+<div class="pl-filter"><input type="search" id="pl-q" placeholder="Filter the variants: a word, a paper, a name" aria-label="Filter the variants"></div>
+<p class="pl-empty" id="pl-empty" hidden>No variant matches the filter.</p>
+<ul class="pl-vars"><li class="pl-v" id="v-AnonymousNAgents" data-k="Augustine2018Tradeoffs Augustine, Jr. 2018 Kshemkalyani2025Almost Kshemkalyani, Kumar, Molla et al. 2025 Kshemkalyani2019Efficient Kshemkalyani, Ali 2019"><div class="pl-v-head"><a href="collaborative-exploration/anonymous-nagents.html">Anonymous graphs with $k = n$ agents</a><span class="pl-v-n">6 entries · 4 stated in Lean · 4 proved</span></div><div class="pl-asm" aria-label="Assumptions"><span>communication = local</span><span>connectivity = free</span><span>direction = undirected</span><span>dynamics = static</span><span>team = k-eq-n</span><span>timing = sync</span></div></li><li class="pl-v" id="v-AnonymousSmallTeam" data-k="Disser2019Pebbles Disser, Hackfeld, Klimm 2019"><div class="pl-v-head"><a href="collaborative-exploration/anonymous-small-team.html">Anonymous graphs, a team of constant-memory agents</a><span class="pl-v-n">4 entries · 1 stated in Lean · 1 proved</span></div><div class="pl-asm" aria-label="Assumptions"><span>communication = local</span><span>connectivity = free</span><span>direction = undirected</span><span>dynamics = static</span><span>timing = sync</span></div></li><li class="pl-v" id="v-Connected" data-k="Mutzari2026Competitive Mutzari, Aumann, Kraus 2026"><div class="pl-v-head"><a href="collaborative-exploration/connected.html">Connected team, labelled graphs, shared knowledge</a><span class="pl-v-n">4 entries · 2 stated in Lean · 1 proved</span></div><div class="pl-asm" aria-label="Assumptions"><span>communication = global</span><span>connectivity = connected</span><span>direction = undirected</span><span>dynamics = static</span><span>node-ids = labelled</span><span>timing = sync</span></div></li><li class="pl-v" id="v-GraphsGlobal" data-k="Cosson2023BFDN Cosson, Massoulié, Viennot 2023"><div class="pl-v-head"><a href="collaborative-exploration/graphs-global.html">Arbitrary graphs, complete communication</a><span class="pl-v-n">4 entries · 0 stated in Lean · 0 proved</span></div><div class="pl-asm" aria-label="Assumptions"><span>communication = global</span><span>connectivity = free</span><span>direction = undirected</span><span>dynamics = static</span><span>node-ids = labelled</span><span>timing = sync</span></div></li><li class="pl-v" id="v-LargeGlobal" data-k="Dereniowski2015Fast Dereniowski, Disser, Kosowski et al. 2015"><div class="pl-v-head"><a href="collaborative-exploration/large-global.html">Large teams, complete communication</a><span class="pl-v-n">5 entries · 2 stated in Lean · 0 proved</span></div><div class="pl-asm" aria-label="Assumptions"><span>communication = global</span><span>connectivity = free</span><span>direction = undirected</span><span>dynamics = static</span><span>node-ids = labelled</span><span>team = large</span><span>timing = sync</span></div></li><li class="pl-v" id="v-LargeLocal" data-k="Dereniowski2015Fast Dereniowski, Disser, Kosowski et al. 2015"><div class="pl-v-head"><a href="collaborative-exploration/large-local.html">Large teams, local communication</a><span class="pl-v-n">4 entries · 2 stated in Lean · 1 proved</span></div><div class="pl-asm" aria-label="Assumptions"><span>communication = local</span><span>connectivity = free</span><span>direction = undirected</span><span>dynamics = static</span><span>node-ids = labelled</span><span>team = large</span><span>timing = sync</span></div></li><li class="pl-v" id="v-TreeAsyncGlobal" data-k="Cosson2023BFDN Cosson, Massoulié, Viennot 2023 Cosson2024Potential Cosson, Massoulié 2024 Cosson2026Polylog Cosson, Massoulié 2026 Cosson2025Asynchronous Cosson, Massoulié 2025"><div class="pl-v-head"><a href="collaborative-exploration/tree-async-global.html">Trees, asynchronous, complete communication</a><span class="pl-v-n">6 entries · 5 stated in Lean · 5 proved</span></div><div class="pl-asm" aria-label="Assumptions"><span>communication = global</span><span>connectivity = free</span><span>direction = undirected</span><span>dynamics = static</span><span>node-ids = labelled</span><span>topology = tree</span></div></li><li class="pl-v" id="v-TreeAsyncWhiteboards" data-k="Cosson2025Asynchronous Cosson, Massoulié 2025"><div class="pl-v-head"><a href="collaborative-exploration/tree-async-whiteboards.html">Trees, asynchronous, whiteboards only</a><span class="pl-v-n">4 entries · 0 stated in Lean · 0 proved</span></div><div class="pl-asm" aria-label="Assumptions"><span>connectivity = free</span><span>direction = undirected</span><span>dynamics = static</span><span>node-ids = labelled</span><span>node-memory = whiteboard</span><span>topology = tree</span></div></li><li class="pl-v" id="v-TreeGlobal" data-k="Fraigniaud2006Collective Fraigniaud, Gąsieniec, Kowalski et al. 2006 Cosson2023BFDN Cosson, Massoulié, Viennot 2023 Cosson2024Mining Cosson 2024 Cosson2024Potential Cosson, Massoulié 2024 Cosson2026Polylog Cosson, Massoulié 2026 Disser2020General Disser, Mousset, Noever et al. 2020"><div class="pl-v-head"><a href="collaborative-exploration/tree-global.html">Trees, complete communication</a><span class="pl-v-n">10 entries · 6 stated in Lean · 6 proved</span></div><div class="pl-asm" aria-label="Assumptions"><span>communication = global</span><span>connectivity = free</span><span>direction = undirected</span><span>dynamics = static</span><span>node-ids = labelled</span><span>timing = sync</span><span>topology = tree</span></div></li><li class="pl-v" id="v-TreeNAgents" data-k="Disser2020General Disser, Mousset, Noever et al. 2020"><div class="pl-v-head"><a href="collaborative-exploration/tree-nagents.html">Trees with $k = n$ agents</a><span class="pl-v-n">6 entries · 3 stated in Lean · 3 proved</span></div><div class="pl-asm" aria-label="Assumptions"><span>communication = global</span><span>connectivity = free</span><span>direction = undirected</span><span>dynamics = static</span><span>node-ids = labelled</span><span>team = k-eq-n</span><span>timing = sync</span><span>topology = tree</span></div></li><li class="pl-v" id="v-TreeSilent" data-k="Fraigniaud2006Collective Fraigniaud, Gąsieniec, Kowalski et al. 2006"><div class="pl-v-head"><a href="collaborative-exploration/tree-silent.html">Trees, no communication</a><span class="pl-v-n">4 entries · 3 stated in Lean · 3 proved</span></div><div class="pl-asm" aria-label="Assumptions"><span>connectivity = free</span><span>direction = undirected</span><span>dynamics = static</span><span>node-ids = labelled</span><span>timing = sync</span><span>topology = tree</span></div></li><li class="pl-v" id="v-TreeWhiteboards" data-k="Fraigniaud2006Collective Fraigniaud, Gąsieniec, Kowalski et al. 2006"><div class="pl-v-head"><a href="collaborative-exploration/tree-whiteboards.html">Trees, communication by whiteboards only</a><span class="pl-v-n">4 entries · 0 stated in Lean · 0 proved</span></div><div class="pl-asm" aria-label="Assumptions"><span>connectivity = free</span><span>direction = undirected</span><span>dynamics = static</span><span>node-ids = labelled</span><span>node-memory = whiteboard</span><span>timing = sync</span><span>topology = tree</span></div></li></ul>
+<script>
+(function(){
+  var q=document.getElementById('pl-q'), li=[].slice.call(document.querySelectorAll('.pl-v')), e=document.getElementById('pl-empty');
+  var txt=li.map(function(x,i){return (x.textContent+' '+x.dataset.k+' '+PLV[i][0]+' '+PLV[i][1]+' '+PLV[i][2]).toLowerCase();});
+  q.addEventListener('input',function(){
+    var ws=q.value.toLowerCase().split(/\s+/).filter(Boolean), n=0;
+    li.forEach(function(x,i){var ok=ws.every(function(w){return txt[i].indexOf(w)>=0;}); x.hidden=!ok; if(ok)n++;});
+    e.hidden=n>0;
+  });
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="../results/index.html">Results</a></li><li><a href="../open-problems.html">Open Problems</a></li><li><a href="../reports.html">Reports</a></li><li><a href="../status.html#results">Where the work stands</a></li><li><a href="../progress.html">Progress</a></li><li><a href="../false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="../lean.html">Formalisations</a></li><li><a href="../lean-intro.html">Lean intro</a></li><li><a href="../verification.html">Verification</a></li><li><a href="../library.html">Library</a></li><li><a href="../graph/index.html">Dependency graph</a></li><li><a href="../statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="../assumptions/index.html">Assumptions</a></li><li><a href="../examples/index.html">Worked examples</a></li><li><a href="../status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="../cite.html">How to cite</a></li><li><a href="../acknowledgements.html">Acknowledgements</a></li><li><a href="../cite.html#licence">Licence</a></li><li><a href="../changes.html">What changed</a></li><li><a href="../search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="../cite.html">How to cite</a></span>
+    <span>Built 2026-12-31</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

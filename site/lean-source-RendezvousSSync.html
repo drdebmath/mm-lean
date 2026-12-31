@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: RendezvousSSync.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-RendezvousSSync.html">Formalization</a> · <code>MobilityMatters/Theorems/RendezvousSSync.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Common.Schedule</span>
+<span id="L4"><a href="#L4">   4</a> public import MobilityMatters.Plane.Robots</span>
+<span id="L5"><a href="#L5">   5</a> </span>
+<span id="L6"><a href="#L6">   6</a> @[expose] public section</span>
+<span id="L7"><a href="#L7">   7</a> </span>
+<span id="L8"><a href="#L8">   8</a> /-!</span>
+<span id="L9"><a href="#L9">   9</a> # Two oblivious robots cannot gather under SSYNC</span>
+<span id="L10"><a href="#L10">  10</a> </span>
+<span id="L11"><a href="#L11">  11</a> **Linkage to the survey (artifact audit, hub task 330).**  Class: a result in its own model (fixed</span>
+<span id="L12"><a href="#L12">  12</a> rotation frames, rigid moves; stronger than the survey&#x27;s setting) with no bridge used by a row.</span>
+<span id="L13"><a href="#L13">  13</a> Record: `gathering/two-ssync/lower_bound/Flocchini2016Constant` (&quot;impossible&quot;, first shown by</span>
+<span id="L14"><a href="#L14">  14</a> Suzuki–Yamashita Thm 3.1); its generated row is proved independently in the generated engine by</span>
+<span id="L15"><a href="#L15">  15</a> `Survey/Gathering/Bridge.lean` (`not_solves`), which does not import this file.  User:</span>
+<span id="L16"><a href="#L16">  16</a> `Variants/Gathering/TwoSsync.lean` (`no_gathering_ssync`), itself not reachable from the root.</span>
+<span id="L17"><a href="#L17">  17</a> This file is reachable (root import).</span>
+<span id="L18"><a href="#L18">  18</a> </span>
+<span id="L19"><a href="#L19">  19</a> Suzuki and Yamashita (SIAM J. Comput. 1999, Theorem 3.1): there is no deterministic</span>
+<span id="L20"><a href="#L20">  20</a> algorithm by which two oblivious robots in the plane always gather (meet at one point)</span>
+<span id="L21"><a href="#L21">  21</a> under the semi-synchronous scheduler. Here the impossibility holds even with:</span>
+<span id="L22"><a href="#L22">  22</a> </span>
+<span id="L23"><a href="#L23">  23</a> * rigid moves (every move reaches its destination),</span>
+<span id="L24"><a href="#L24">  24</a> * a common unit of distance and common chirality (both frames are rotations),</span>
+<span id="L25"><a href="#L25">  25</a> * frames that never change.</span>
+<span id="L26"><a href="#L26">  26</a> </span>
+<span id="L27"><a href="#L27">  27</a> ## The model</span>
+<span id="L28"><a href="#L28">  28</a> </span>
+<span id="L29"><a href="#L29">  29</a> A configuration gives each robot `i : Fin 2` a point of the plane `P`. Robot `i` has a</span>
+<span id="L30"><a href="#L30">  30</a> local frame `L i`, a linear isometry. In a Look it sees the other robot at</span>
+<span id="L31"><a href="#L31">  31</a> `L i (other - self)`, in coordinates centred on itself. An algorithm `f` maps this</span>
+<span id="L32"><a href="#L32">  32</a> view to a destination in the same local coordinates. The robot then moves rigidly to</span>
+<span id="L33"><a href="#L33">  33</a> `self + (L i)⁻¹ (f view)`. An oblivious robot keeps no memory, so `f` is all there</span>
+<span id="L34"><a href="#L34">  34</a> is. In each SSYNC round the active robots look at the same configuration, then all</span>
+<span id="L35"><a href="#L35">  35</a> move.</span>
+<span id="L36"><a href="#L36">  36</a> </span>
+<span id="L37"><a href="#L37">  37</a> ## The adversary</span>
+<span id="L38"><a href="#L38">  38</a> </span>
+<span id="L39"><a href="#L39">  39</a> Give robot `1` the frame of robot `0` turned by 180°: `L 1 = -L 0`. Write</span>
+<span id="L40"><a href="#L40">  40</a> `w = c 1 - c 0` for the vector between the robots and `g w = (L 0)⁻¹ (f (L 0 w))`.</span>
+<span id="L41"><a href="#L41">  41</a> Then</span>
+<span id="L42"><a href="#L42">  42</a> * robot `0`, if active, moves by `+ g w`,</span>
+<span id="L43"><a href="#L43">  43</a> * robot `1`, if active, moves by `- g w`,</span>
+<span id="L44"><a href="#L44">  44</a> </span>
+<span id="L45"><a href="#L45">  45</a> because both see the same view. So `w` becomes `w - 2 • g w` when both move and</span>
+<span id="L46"><a href="#L46">  46</a> `w - g w` when one moves. If `w - 2 • g w ≠ 0` the adversary activates both. Otherwise</span>
+<span id="L47"><a href="#L47">  47</a> `g w = w - g w`, which is non-zero since `w ≠ 0`, and the adversary activates one robot,</span>
+<span id="L48"><a href="#L48">  48</a> alternating between them. The robots are never at the same point.</span>
+<span id="L49"><a href="#L49">  49</a> -/</span>
+<span id="L50"><a href="#L50">  50</a> </span>
+<span id="L51"><a href="#L51">  51</a> namespace MobilityMatters.Theorems</span>
+<span id="L52"><a href="#L52">  52</a> </span>
+<span id="L53"><a href="#L53">  53</a> open MobilityMatters.Schedule Classical</span>
+<span id="L54"><a href="#L54">  54</a> </span>
+<span id="L55"><a href="#L55">  55</a> /-- The plane. -/</span>
+<span id="L56"><a href="#L56">  56</a> abbrev P := EuclideanSpace ℝ (Fin 2)</span>
+<span id="L57"><a href="#L57">  57</a> </span>
+<span id="L58"><a href="#L58">  58</a> /-- The other robot. -/</span>
+<span id="L59"><a href="#L59">  59</a> def other (i : Fin 2) : Fin 2 := i.rev</span>
+<span id="L60"><a href="#L60">  60</a> </span>
+<span id="L61"><a href="#L61">  61</a> /-- A deterministic oblivious algorithm: from the view (the other robot&#x27;s position in</span>
+<span id="L62"><a href="#L62">  62</a> the robot&#x27;s local coordinates, centred on itself) to a destination in the same local</span>
+<span id="L63"><a href="#L63">  63</a> coordinates. -/</span>
+<span id="L64"><a href="#L64">  64</a> abbrev Algorithm := P → P</span>
+<span id="L65"><a href="#L65">  65</a> </span>
+<span id="L66"><a href="#L66">  66</a> /-- Fixed local frames: a linear isometry per robot (same unit of distance). -/</span>
+<span id="L67"><a href="#L67">  67</a> abbrev Frames := Fin 2 → (P ≃ₗᵢ[ℝ] P)</span>
+<span id="L68"><a href="#L68">  68</a> </span>
+<span id="L69"><a href="#L69">  69</a> /-- One atomic SSYNC round: every robot in `act` looks at `c`, computes and moves</span>
+<span id="L70"><a href="#L70">  70</a> rigidly to its destination; the others stay. -/</span>
+<span id="L71"><a href="#L71">  71</a> noncomputable def step (f : Algorithm) (L : Frames) (act : Set (Fin 2)) (c : Fin 2 → P) :</span>
+<span id="L72"><a href="#L72">  72</a>     Fin 2 → P :=</span>
+<span id="L73"><a href="#L73">  73</a>   fun i =&gt; if i ∈ act then c i + (L i).symm (f (L i (c (other i) - c i))) else c i</span>
+<span id="L74"><a href="#L74">  74</a> </span>
+<span id="L75"><a href="#L75">  75</a> /-- The execution of `f` from `c₀` under the round schedule `σ`. -/</span>
+<span id="L76"><a href="#L76">  76</a> noncomputable def run (f : Algorithm) (L : Frames) (σ : RoundSchedule (Fin 2))</span>
+<span id="L77"><a href="#L77">  77</a>     (c₀ : Fin 2 → P) : ℕ → Fin 2 → P</span>
+<span id="L78"><a href="#L78">  78</a>   | 0 =&gt; c₀</span>
+<span id="L79"><a href="#L79">  79</a>   | t + 1 =&gt; step f L (σ t) (run f L σ c₀ t)</span>
+<span id="L80"><a href="#L80">  80</a> </span>
+<span id="L81"><a href="#L81">  81</a> /-- `f` **gathers** from `c₀` under `σ` if the two robots are at the same point at some</span>
+<span id="L82"><a href="#L82">  82</a> time. (Gathering also asks that they stay there; reaching one point is the weaker</span>
+<span id="L83"><a href="#L83">  83</a> requirement, so the impossibility below is stronger.) -/</span>
+<span id="L84"><a href="#L84">  84</a> def Gathers (f : Algorithm) (L : Frames) (σ : RoundSchedule (Fin 2)) (c₀ : Fin 2 → P) :</span>
+<span id="L85"><a href="#L85">  85</a>     Prop :=</span>
+<span id="L86"><a href="#L86">  86</a>   ∃ t, run f L σ c₀ t 0 = run f L σ c₀ t 1</span>
+<span id="L87"><a href="#L87">  87</a> </span>
+<span id="L88"><a href="#L88">  88</a> /-! ## The adversary&#x27;s frames -/</span>
+<span id="L89"><a href="#L89">  89</a> </span>
+<span id="L90"><a href="#L90">  90</a> /-- Robot `0` keeps the frame `L₀`; robot `1` gets `L₀` turned by 180°. -/</span>
+<span id="L91"><a href="#L91">  91</a> noncomputable def mirrorFrames (L₀ : P ≃ₗᵢ[ℝ] P) : Frames :=</span>
+<span id="L92"><a href="#L92">  92</a>   ![L₀, L₀.trans (LinearIsometryEquiv.neg ℝ)]</span>
+<span id="L93"><a href="#L93">  93</a> </span>
+<span id="L94"><a href="#L94">  94</a> /-- The move `g w` of robot `0` when the other robot is at `w` relative to it. -/</span>
+<span id="L95"><a href="#L95">  95</a> noncomputable def g (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (w : P) : P := L₀.symm (f (L₀ w))</span>
+<span id="L96"><a href="#L96">  96</a> </span>
+<span id="L97"><a href="#L97">  97</a> /-- The vector from robot `0` to robot `1`. -/</span>
+<span id="L98"><a href="#L98">  98</a> def gap (c : Fin 2 → P) : P := c 1 - c 0</span>
+<span id="L99"><a href="#L99">  99</a> </span>
+<span id="L100"><a href="#L100"> 100</a> /-- Robot `0` moves by `g w`. -/</span>
+<span id="L101"><a href="#L101"> 101</a> theorem step_zero (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (act : Set (Fin 2)) (c : Fin 2 → P) :</span>
+<span id="L102"><a href="#L102"> 102</a>     step f (mirrorFrames L₀) act c 0 =</span>
+<span id="L103"><a href="#L103"> 103</a>       if 0 ∈ act then c 0 + g f L₀ (gap c) else c 0 := by</span>
+<span id="L104"><a href="#L104"> 104</a>   simp [step, mirrorFrames, other, g, gap]</span>
+<span id="L105"><a href="#L105"> 105</a> </span>
+<span id="L106"><a href="#L106"> 106</a> /-- Robot `1` sees the same view as robot `0`, so it moves by `- g w`. -/</span>
+<span id="L107"><a href="#L107"> 107</a> theorem step_one (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (act : Set (Fin 2)) (c : Fin 2 → P) :</span>
+<span id="L108"><a href="#L108"> 108</a>     step f (mirrorFrames L₀) act c 1 =</span>
+<span id="L109"><a href="#L109"> 109</a>       if 1 ∈ act then c 1 - g f L₀ (gap c) else c 1 := by</span>
+<span id="L110"><a href="#L110"> 110</a>   simp only [step, mirrorFrames, other, g, gap]</span>
+<span id="L111"><a href="#L111"> 111</a>   split_ifs</span>
+<span id="L112"><a href="#L112"> 112</a>   · simp [LinearIsometryEquiv.trans_apply, sub_eq_add_neg]</span>
+<span id="L113"><a href="#L113"> 113</a>   · rfl</span>
+<span id="L114"><a href="#L114"> 114</a> </span>
+<span id="L115"><a href="#L115"> 115</a> /-- The new gap after a round, for each possible set of active robots. -/</span>
+<span id="L116"><a href="#L116"> 116</a> theorem gap_step (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (act : Set (Fin 2)) (c : Fin 2 → P) :</span>
+<span id="L117"><a href="#L117"> 117</a>     gap (step f (mirrorFrames L₀) act c) =</span>
+<span id="L118"><a href="#L118"> 118</a>       gap c - ((if 0 ∈ act then g f L₀ (gap c) else 0) +</span>
+<span id="L119"><a href="#L119"> 119</a>         (if 1 ∈ act then g f L₀ (gap c) else 0)) := by</span>
+<span id="L120"><a href="#L120"> 120</a>   have h0 := step_zero f L₀ act c</span>
+<span id="L121"><a href="#L121"> 121</a>   have h1 := step_one f L₀ act c</span>
+<span id="L122"><a href="#L122"> 122</a>   unfold gap at *</span>
+<span id="L123"><a href="#L123"> 123</a>   rw [h0, h1]</span>
+<span id="L124"><a href="#L124"> 124</a>   split_ifs &lt;;&gt; abel</span>
+<span id="L125"><a href="#L125"> 125</a> </span>
+<span id="L126"><a href="#L126"> 126</a> /-! ## The adversary&#x27;s schedule -/</span>
+<span id="L127"><a href="#L127"> 127</a> </span>
+<span id="L128"><a href="#L128"> 128</a> /-- The adversary: activate both robots unless that would make them meet; then activate</span>
+<span id="L129"><a href="#L129"> 129</a> one, robot `0` in even rounds and robot `1` in odd rounds. -/</span>
+<span id="L130"><a href="#L130"> 130</a> noncomputable def adversary (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (t : ℕ) (c : Fin 2 → P) :</span>
+<span id="L131"><a href="#L131"> 131</a>     Set (Fin 2) :=</span>
+<span id="L132"><a href="#L132"> 132</a>   if gap c - (2 : ℕ) • g f L₀ (gap c) ≠ 0 then Set.univ</span>
+<span id="L133"><a href="#L133"> 133</a>     else {if Even t then 0 else 1}</span>
+<span id="L134"><a href="#L134"> 134</a> </span>
+<span id="L135"><a href="#L135"> 135</a> /-- The run played against the adversary, and the schedule it produces. The schedule</span>
+<span id="L136"><a href="#L136"> 136</a> in round `t` depends on the configuration at time `t` (an adaptive adversary). -/</span>
+<span id="L137"><a href="#L137"> 137</a> noncomputable def advRun (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (c₀ : Fin 2 → P) :</span>
+<span id="L138"><a href="#L138"> 138</a>     ℕ → Fin 2 → P</span>
+<span id="L139"><a href="#L139"> 139</a>   | 0 =&gt; c₀</span>
+<span id="L140"><a href="#L140"> 140</a>   | t + 1 =&gt; step f (mirrorFrames L₀) (adversary f L₀ t (advRun f L₀ c₀ t))</span>
+<span id="L141"><a href="#L141"> 141</a>       (advRun f L₀ c₀ t)</span>
+<span id="L142"><a href="#L142"> 142</a> </span>
+<span id="L143"><a href="#L143"> 143</a> noncomputable def advSchedule (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (c₀ : Fin 2 → P) :</span>
+<span id="L144"><a href="#L144"> 144</a>     RoundSchedule (Fin 2) :=</span>
+<span id="L145"><a href="#L145"> 145</a>   fun t =&gt; adversary f L₀ t (advRun f L₀ c₀ t)</span>
+<span id="L146"><a href="#L146"> 146</a> </span>
+<span id="L147"><a href="#L147"> 147</a> /-- `advRun` is the execution of `f` under `advSchedule`. -/</span>
+<span id="L148"><a href="#L148"> 148</a> theorem run_advSchedule (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (c₀ : Fin 2 → P) (t : ℕ) :</span>
+<span id="L149"><a href="#L149"> 149</a>     run f (mirrorFrames L₀) (advSchedule f L₀ c₀) c₀ t = advRun f L₀ c₀ t := by</span>
+<span id="L150"><a href="#L150"> 150</a>   induction t with</span>
+<span id="L151"><a href="#L151"> 151</a>   | zero =&gt; rfl</span>
+<span id="L152"><a href="#L152"> 152</a>   | succ t ih =&gt; simp only [run, advRun, ih, advSchedule]</span>
+<span id="L153"><a href="#L153"> 153</a> </span>
+<span id="L154"><a href="#L154"> 154</a> /-- **The key step.** If the robots are apart, they are still apart after the</span>
+<span id="L155"><a href="#L155"> 155</a> adversary&#x27;s round. -/</span>
+<span id="L156"><a href="#L156"> 156</a> theorem gap_ne_zero_step (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (t : ℕ) (c : Fin 2 → P)</span>
+<span id="L157"><a href="#L157"> 157</a>     (hc : gap c ≠ 0) :</span>
+<span id="L158"><a href="#L158"> 158</a>     gap (step f (mirrorFrames L₀) (adversary f L₀ t c) c) ≠ 0 := by</span>
+<span id="L159"><a href="#L159"> 159</a>   rw [gap_step]</span>
+<span id="L160"><a href="#L160"> 160</a>   by_cases h : gap c - (2 : ℕ) • g f L₀ (gap c) = 0</span>
+<span id="L161"><a href="#L161"> 161</a>   · -- one robot moves: the gap becomes `w - v = v`, and `v ≠ 0` because `w ≠ 0`</span>
+<span id="L162"><a href="#L162"> 162</a>     have hA : adversary f L₀ t c = {if Even t then 0 else 1} := by</span>
+<span id="L163"><a href="#L163"> 163</a>       unfold adversary; simp [h]</span>
+<span id="L164"><a href="#L164"> 164</a>     have hw : gap c = g f L₀ (gap c) + g f L₀ (gap c) := by</span>
+<span id="L165"><a href="#L165"> 165</a>       rw [two_nsmul, sub_eq_zero] at h; exact h</span>
+<span id="L166"><a href="#L166"> 166</a>     have hv : g f L₀ (gap c) ≠ 0 := by</span>
+<span id="L167"><a href="#L167"> 167</a>       intro hv; apply hc; rw [hw, hv, add_zero]</span>
+<span id="L168"><a href="#L168"> 168</a>     have e : gap c - g f L₀ (gap c) = g f L₀ (gap c) := by</span>
+<span id="L169"><a href="#L169"> 169</a>       rw [sub_eq_iff_eq_add]; exact hw</span>
+<span id="L170"><a href="#L170"> 170</a>     rw [hA]</span>
+<span id="L171"><a href="#L171"> 171</a>     by_cases he : Even t</span>
+<span id="L172"><a href="#L172"> 172</a>     · simp only [he, ↓reduceIte, Set.mem_singleton_iff, Fin.one_eq_zero_iff]</span>
+<span id="L173"><a href="#L173"> 173</a>       simp only [OfNat.ofNat_ne_one, ↓reduceIte, add_zero]</span>
+<span id="L174"><a href="#L174"> 174</a>       rw [e]; exact hv</span>
+<span id="L175"><a href="#L175"> 175</a>     · simp only [he, ↓reduceIte, Set.mem_singleton_iff]</span>
+<span id="L176"><a href="#L176"> 176</a>       simp only [zero_ne_one, ↓reduceIte, zero_add]</span>
+<span id="L177"><a href="#L177"> 177</a>       rw [e]; exact hv</span>
+<span id="L178"><a href="#L178"> 178</a>   · -- both robots move: the gap becomes `w - 2 • v`</span>
+<span id="L179"><a href="#L179"> 179</a>     have hA : adversary f L₀ t c = Set.univ := by unfold adversary; simp [h]</span>
+<span id="L180"><a href="#L180"> 180</a>     rw [hA]</span>
+<span id="L181"><a href="#L181"> 181</a>     simp only [Set.mem_univ, ↓reduceIte]</span>
+<span id="L182"><a href="#L182"> 182</a>     rwa [two_nsmul] at h</span>
+<span id="L183"><a href="#L183"> 183</a> </span>
+<span id="L184"><a href="#L184"> 184</a> /-- The robots are never at the same point. -/</span>
+<span id="L185"><a href="#L185"> 185</a> theorem advRun_apart (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (c₀ : Fin 2 → P) (h₀ : c₀ 0 ≠ c₀ 1)</span>
+<span id="L186"><a href="#L186"> 186</a>     (t : ℕ) : advRun f L₀ c₀ t 0 ≠ advRun f L₀ c₀ t 1 := by</span>
+<span id="L187"><a href="#L187"> 187</a>   have key : ∀ t, gap (advRun f L₀ c₀ t) ≠ 0 := by</span>
+<span id="L188"><a href="#L188"> 188</a>     intro t</span>
+<span id="L189"><a href="#L189"> 189</a>     induction t with</span>
+<span id="L190"><a href="#L190"> 190</a>     | zero =&gt; simp only [advRun, gap]; exact sub_ne_zero.mpr (Ne.symm h₀)</span>
+<span id="L191"><a href="#L191"> 191</a>     | succ t ih =&gt; exact gap_ne_zero_step f L₀ t _ ih</span>
+<span id="L192"><a href="#L192"> 192</a>   intro h</span>
+<span id="L193"><a href="#L193"> 193</a>   exact key t (by simp [gap, h])</span>
+<span id="L194"><a href="#L194"> 194</a> </span>
+<span id="L195"><a href="#L195"> 195</a> /-- In every round at least one robot is active, and every robot is active in round</span>
+<span id="L196"><a href="#L196"> 196</a> `t` or `t + 1`. -/</span>
+<span id="L197"><a href="#L197"> 197</a> theorem mem_adversary_or_succ (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (c c&#x27; : Fin 2 → P)</span>
+<span id="L198"><a href="#L198"> 198</a>     (t : ℕ) (a : Fin 2) : a ∈ adversary f L₀ t c ∨ a ∈ adversary f L₀ (t + 1) c&#x27; := by</span>
+<span id="L199"><a href="#L199"> 199</a>   classical</span>
+<span id="L200"><a href="#L200"> 200</a>   simp only [adversary]</span>
+<span id="L201"><a href="#L201"> 201</a>   split_ifs &lt;;&gt; simp_all [Nat.even_add_one] &lt;;&gt; fin_cases a &lt;;&gt;</span>
+<span id="L202"><a href="#L202"> 202</a>     by_cases he : Even t &lt;;&gt; simp_all</span>
+<span id="L203"><a href="#L203"> 203</a> </span>
+<span id="L204"><a href="#L204"> 204</a> /-- The adversary&#x27;s schedule is a legal SSYNC schedule: every round activates a</span>
+<span id="L205"><a href="#L205"> 205</a> non-empty set, and every robot is activated infinitely often. -/</span>
+<span id="L206"><a href="#L206"> 206</a> theorem advSchedule_isSSync (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (c₀ : Fin 2 → P) :</span>
+<span id="L207"><a href="#L207"> 207</a>     IsSSync (advSchedule f L₀ c₀) := by</span>
+<span id="L208"><a href="#L208"> 208</a>   classical</span>
+<span id="L209"><a href="#L209"> 209</a>   refine ⟨fun t =&gt; ?_, fun a t =&gt; ?_⟩</span>
+<span id="L210"><a href="#L210"> 210</a>   · simp only [advSchedule, adversary]</span>
+<span id="L211"><a href="#L211"> 211</a>     split_ifs &lt;;&gt; first | exact Set.univ_nonempty | exact Set.singleton_nonempty _</span>
+<span id="L212"><a href="#L212"> 212</a>   · rcases mem_adversary_or_succ f L₀ (advRun f L₀ c₀ t) (advRun f L₀ c₀ (t + 1)) t a with h | h</span>
+<span id="L213"><a href="#L213"> 213</a>     · exact ⟨t, le_rfl, h⟩</span>
+<span id="L214"><a href="#L214"> 214</a>     · exact ⟨t + 1, Nat.le_succ t, h⟩</span>
+<span id="L215"><a href="#L215"> 215</a> </span>
+<span id="L216"><a href="#L216"> 216</a> /-! ## The adversary&#x27;s frames are allowed under every assumption of the theorem -/</span>
+<span id="L217"><a href="#L217"> 217</a> </span>
+<span id="L218"><a href="#L218"> 218</a> /-- Both frames have the same unit: they are isometries. -/</span>
+<span id="L219"><a href="#L219"> 219</a> theorem mirrorFrames_isometry (L₀ : P ≃ₗᵢ[ℝ] P) (i : Fin 2) (v : P) :</span>
+<span id="L220"><a href="#L220"> 220</a>     ‖mirrorFrames L₀ i v‖ = ‖v‖ := (mirrorFrames L₀ i).norm_map v</span>
+<span id="L221"><a href="#L221"> 221</a> </span>
+<span id="L222"><a href="#L222"> 222</a> /-- Turning a frame by 180° keeps its handedness: in the plane, `-id` has determinant</span>
+<span id="L223"><a href="#L223"> 223</a> `(-1)² = 1`. So if `L₀` is a rotation, both frames are, and the robots share chirality. -/</span>
+<span id="L224"><a href="#L224"> 224</a> theorem det_mirror (L₀ : P ≃ₗᵢ[ℝ] P) :</span>
+<span id="L225"><a href="#L225"> 225</a>     LinearMap.det ((mirrorFrames L₀ 1).toLinearEquiv : P →ₗ[ℝ] P) =</span>
+<span id="L226"><a href="#L226"> 226</a>       LinearMap.det (L₀.toLinearEquiv : P →ₗ[ℝ] P) := by</span>
+<span id="L227"><a href="#L227"> 227</a>   have : ((mirrorFrames L₀ 1).toLinearEquiv : P →ₗ[ℝ] P) =</span>
+<span id="L228"><a href="#L228"> 228</a>       (-1 : ℝ) • (L₀.toLinearEquiv : P →ₗ[ℝ] P) := by</span>
+<span id="L229"><a href="#L229"> 229</a>     ext v; simp [mirrorFrames]</span>
+<span id="L230"><a href="#L230"> 230</a>   rw [this, LinearMap.det_smul, finrank_euclideanSpace_fin]</span>
+<span id="L231"><a href="#L231"> 231</a>   norm_num</span>
+<span id="L232"><a href="#L232"> 232</a> </span>
+<span id="L233"><a href="#L233"> 233</a> /-! ## The theorem -/</span>
+<span id="L234"><a href="#L234"> 234</a> </span>
+<span id="L235"><a href="#L235"> 235</a> /-- **Two oblivious robots cannot gather under SSYNC** (Suzuki–Yamashita).</span>
+<span id="L236"><a href="#L236"> 236</a> </span>
+<span id="L237"><a href="#L237"> 237</a> For every deterministic oblivious algorithm `f`, every frame `L₀` of robot `0` and every</span>
+<span id="L238"><a href="#L238"> 238</a> start with the robots apart, there are a frame for robot `1` (the same frame turned by</span>
+<span id="L239"><a href="#L239"> 239</a> 180°: same unit, same chirality) and a fair SSYNC schedule under which the robots are</span>
+<span id="L240"><a href="#L240"> 240</a> never at the same point, although every move is rigid. -/</span>
+<span id="L241"><a href="#L241"> 241</a> theorem no_gathering_ssync (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (c₀ : Fin 2 → P)</span>
+<span id="L242"><a href="#L242"> 242</a>     (h₀ : c₀ 0 ≠ c₀ 1) :</span>
+<span id="L243"><a href="#L243"> 243</a>     ∃ (L : Frames) (σ : RoundSchedule (Fin 2)),</span>
+<span id="L244"><a href="#L244"> 244</a>       L 0 = L₀ ∧</span>
+<span id="L245"><a href="#L245"> 245</a>       (∀ i v, ‖L i v‖ = ‖v‖) ∧</span>
+<span id="L246"><a href="#L246"> 246</a>       LinearMap.det ((L 1).toLinearEquiv : P →ₗ[ℝ] P) =</span>
+<span id="L247"><a href="#L247"> 247</a>         LinearMap.det ((L 0).toLinearEquiv : P →ₗ[ℝ] P) ∧</span>
+<span id="L248"><a href="#L248"> 248</a>       IsSSync σ ∧</span>
+<span id="L249"><a href="#L249"> 249</a>       ¬ Gathers f L σ c₀ := by</span>
+<span id="L250"><a href="#L250"> 250</a>   refine ⟨mirrorFrames L₀, advSchedule f L₀ c₀, rfl, mirrorFrames_isometry L₀,</span>
+<span id="L251"><a href="#L251"> 251</a>     det_mirror L₀, advSchedule_isSSync f L₀ c₀, ?_⟩</span>
+<span id="L252"><a href="#L252"> 252</a>   rintro ⟨t, ht⟩</span>
+<span id="L253"><a href="#L253"> 253</a>   rw [run_advSchedule] at ht</span>
+<span id="L254"><a href="#L254"> 254</a>   exact advRun_apart f L₀ c₀ h₀ t ht</span>
+<span id="L255"><a href="#L255"> 255</a> </span>
+<span id="L256"><a href="#L256"> 256</a> end MobilityMatters.Theorems</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: DispersionRingInvisible.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-DispersionRingInvisible.html">Formalization</a> · <code>MobilityMatters/Theorems/DispersionRingInvisible.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Theorems.RingOblivious</span>
+<span id="L4"><a href="#L4">   4</a> </span>
+<span id="L5"><a href="#L5">   5</a> @[expose] public section</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> /-!</span>
+<span id="L8"><a href="#L8">   8</a> # Terminating dispersion of anonymous randomized agents on a ring: the invisible-termination</span>
+<span id="L9"><a href="#L9">   9</a> model `M_inv`</span>
+<span id="L10"><a href="#L10">  10</a> </span>
+<span id="L11"><a href="#L11">  11</a> This file formalises the deterministic content of **Theorem 1** of the report</span>
+<span id="L12"><a href="#L12">  12</a> `proof/dispersion-ring.md` (&quot;Terminating O(1)-bit dispersion of anonymous randomized agents on</span>
+<span id="L13"><a href="#L13">  13</a> rings from arbitrary configurations&quot;), namely</span>
+<span id="L14"><a href="#L14">  14</a> </span>
+<span id="L15"><a href="#L15">  15</a> * **Step 1** (the lone agent): the run of a lone agent on the universal cover `ℤ` — its</span>
+<span id="L16"><a href="#L16">  16</a>   positions, its states and its termination round — depends only on its coins, and hence not</span>
+<span id="L17"><a href="#L17">  17</a>   on the size of the ring (`loneLine`, `loneLine_eq_run`, `lone_ring_run`);</span>
+<span id="L18"><a href="#L18">  18</a> * **the coupling lemma** (report, §3, Step 3, &quot;Coupling lemma&quot;): `coupling`;</span>
+<span id="L19"><a href="#L19">  19</a> * **the dummy lemma**: the dummy agent of the isolated run of the group is invisible, so the</span>
+<span id="L20"><a href="#L20">  20</a>   group behaves exactly as in the report&#x27;s instance of `k = n - 1` agents at node `0`</span>
+<span id="L21"><a href="#L21">  21</a>   (`view_dummy_invisible`, `groupCfg_eq_genuine`, `groupCfg_dummy_pos`);</span>
+<span id="L22"><a href="#L22">  22</a> * **the deterministic consequence** (report, §3, Step 3, end): `combined_run_fails`;</span>
+<span id="L23"><a href="#L23">  23</a> * **the corollary** (`no_deterministic_dispersion&#x27;`): no uniform deterministic algorithm solves</span>
+<span id="L24"><a href="#L24">  24</a>   terminating dispersion in the model `M_inv` on all rings from all initial configurations.</span>
+<span id="L25"><a href="#L25">  25</a>   (`no_deterministic_dispersion` is the same statement in an intermediate form, in which the</span>
+<span id="L26"><a href="#L26">  26</a>   group is the run that carries the dummy agent.)</span>
+<span id="L27"><a href="#L27">  27</a> </span>
+<span id="L28"><a href="#L28">  28</a> The probabilistic part of Theorem 1 (`σ(A) ≤ 1/(1+p)` for some `p &gt; 0`, with `p` coming</span>
+<span id="L29"><a href="#L29">  29</a> from the law of the lone agent&#x27;s termination round) is **not** formalised here; see the</span>
+<span id="L30"><a href="#L30">  30</a> &quot;Correspondence&quot; table at the end of this file.</span>
+<span id="L31"><a href="#L31">  31</a> </span>
+<span id="L32"><a href="#L32">  32</a> ## Linkage (audit task 327)</span>
+<span id="L33"><a href="#L33">  33</a> </span>
+<span id="L34"><a href="#L34">  34</a> Class (c): a result in its own model `M_inv` (anonymous ring, invisible terminated agents), not</span>
+<span id="L35"><a href="#L35">  35</a> a proof of a generated row. Work-registry id `dispersion-anonymous-invisible-stop-obstruction`,</span>
+<span id="L36"><a href="#L36">  36</a> canonical theorem `no_deterministic_dispersion&#x27;`. Imported by `DispersionTerminating.lean` and</span>
+<span id="L37"><a href="#L37">  37</a> `Formalization/ObligationsDispersion.lean`. No record of `data/statement-catalogue.json` is</span>
+<span id="L38"><a href="#L38">  38</a> proved from it. It bears on two records, both open questions whose generated declarations are</span>
+<span id="L39"><a href="#L39">  39</a> `True` placeholders proved by `trivial` in `Survey/Dispersion/Proofs.lean`, so neither is proved</span>
+<span id="L40"><a href="#L40">  40</a> from this file:</span>
+<span id="L41"><a href="#L41">  41</a> `dispersion/ring/open/content-bc9a05bc6f4f03fd94c18d7855a44a04a6f9086220fa824f90e68047a1ccd3ba`</span>
+<span id="L42"><a href="#L42">  42</a> (`Claims.dispersion.open_ring_dispersion_0`) and</span>
+<span id="L43"><a href="#L43">  43</a> `dispersion/base/open/content-9908e7d958866b5a8e40b63da597cf4c99ee2d89c9043d81d66bcd870c2bd7e5`</span>
+<span id="L44"><a href="#L44">  44</a> (`Claims.dispersion.open_base_dispersion_1`). `ObligationsDispersion.Invisible` restates the</span>
+<span id="L45"><a href="#L45">  45</a> question in the Framework (`openRingTermination`) and answers it in the negative from this file</span>
+<span id="L46"><a href="#L46">  46</a> (`no_terminating_dispersion_invisible_ring`, `no_terminating_dispersion_invisible_base`), over</span>
+<span id="L47"><a href="#L47">  47</a> `ringInvisibleRingModel` / `ringInvisibleBaseModel`: these carry the survey&#x27;s assumptions but</span>
+<span id="L48"><a href="#L48">  48</a> are the model `M_inv`, not the generated `model_ring` / `model_base`.</span>
+<span id="L49"><a href="#L49">  49</a> </span>
+<span id="L50"><a href="#L50">  50</a> ## The model `M_inv`</span>
+<span id="L51"><a href="#L51">  51</a> </span>
+<span id="L52"><a href="#L52">  52</a> The report&#x27;s model (report, §1 and §3, &quot;Model `M_inv`&quot;):</span>
+<span id="L53"><a href="#L53">  53</a> </span>
+<span id="L54"><a href="#L54">  54</a> * the graph is an anonymous ring `C_n` (`n ≥ 3`), each node has two ports; the port labels are</span>
+<span id="L55"><a href="#L55">  55</a>   chosen by the adversary, so the only labelling used here is the *oriented* one (port `0` leads</span>
+<span id="L56"><a href="#L56">  56</a>   clockwise at every node), which the adversary is free to choose (report, §3, Step 1: &quot;On every</span>
+<span id="L57"><a href="#L57">  57</a>   ring, use the *oriented* labelling&quot;);</span>
+<span id="L58"><a href="#L58">  58</a> * the agents are anonymous and identical; an agent carries a state of an arbitrary type `Q`, an</span>
+<span id="L59"><a href="#L59">  59</a>   entry port (`none` before its first move) and a flag saying whether it has terminated; an</span>
+<span id="L60"><a href="#L60">  60</a>   agent draws a private coin from a type `R` in each round;</span>
+<span id="L61"><a href="#L61">  61</a> * **rounds are synchronous**; in a round an *active* agent&#x27;s next state and action are a</span>
+<span id="L62"><a href="#L62">  62</a>   function of (a) its own state, (b) its own coin for this round, (c) the port it entered</span>
+<span id="L63"><a href="#L63">  63</a>   through, and (d) the **multiset of `(state, coin)` of the other *active* agents at its</span>
+<span id="L64"><a href="#L64">  64</a>   node** (`Rule`, `view`);</span>
+<span id="L65"><a href="#L65">  65</a> * **terminated agents never move and are invisible**: they are not in the multiset (d) and no</span>
+<span id="L66"><a href="#L66">  66</a>   agent can tell them apart from an empty node — assumption (b) of the report, and the model</span>
+<span id="L67"><a href="#L67">  67</a>   of Molla–Moses 2019 and Das–Bose–Sau 2021, who say explicitly that &quot;a robot cannot</span>
+<span id="L68"><a href="#L68">  68</a>   distinguish between an empty node and a node with a terminated robot&quot;;</span>
+<span id="L69"><a href="#L69">  69</a> * the transition rule does not mention the size `n` of the ring nor the number `k` of agents:</span>
+<span id="L70"><a href="#L70">  70</a>   this is the **uniformity** hypothesis (c) of the report;</span>
+<span id="L71"><a href="#L71">  71</a> * *success* on an instance means that all agents have terminated by some round and that the</span>
+<span id="L72"><a href="#L72">  72</a>   final configuration is dispersed, i.e. the final positions are pairwise distinct</span>
+<span id="L73"><a href="#L73">  73</a>   (`Succeeds`).</span>
+<span id="L74"><a href="#L74">  74</a> </span>
+<span id="L75"><a href="#L75">  75</a> The report deviates from the papers in one respect, which we record here: the papers let the</span>
+<span id="L76"><a href="#L76">  76</a> agents *communicate* during a round, so the &quot;view&quot; of an agent is whatever the co-located</span>
+<span id="L77"><a href="#L77">  77</a> agents tell it.  The report replaces this by assumption (a), &quot;the states/messages of the</span>
+<span id="L78"><a href="#L78">  78</a> **active** agents at its node&quot;.  We follow the report: the input of the rule is the multiset</span>
+<span id="L79"><a href="#L79">  79</a> of `(state, coin)` of the other active agents at the agent&#x27;s node.  This is faithful to</span>
+<span id="L80"><a href="#L80">  80</a> assumption (a) for the purpose of the impossibility proof, which only uses that the view of</span>
+<span id="L81"><a href="#L81">  81</a> an agent does not change when it is alone.</span>
+<span id="L82"><a href="#L82">  82</a> </span>
+<span id="L83"><a href="#L83">  83</a> ## Two deviations, both harmless</span>
+<span id="L84"><a href="#L84">  84</a> </span>
+<span id="L85"><a href="#L85">  85</a> 1. **The isolated run of the group carries a dummy agent.**  The two runs of the coupling</span>
+<span id="L86"><a href="#L86">  86</a>    lemma (the isolated run of the group, and the combined instance) must have the same set of</span>
+<span id="L87"><a href="#L87">  87</a>    agents, so that their views can be compared.  We therefore use the index type</span>
+<span id="L88"><a href="#L88">  88</a>    `Option (Fin m)`: the agents `some j` are the group, and the index `none` carries, in the</span>
+<span id="L89"><a href="#L89">  89</a>    isolated run of the group, an agent that has already terminated at node `0`</span>
+<span id="L90"><a href="#L90">  90</a>    (`groupCfg`).  Such an agent is invisible (assumption (b)) and never moves, so the group</span>
+<span id="L91"><a href="#L91">  91</a>    behaves exactly as in the report&#x27;s instance of `k = n - 1` agents at node `0`.  This is not</span>
+<span id="L92"><a href="#L92">  92</a>    left to the reader: the **dummy lemma** (`view_dummy_invisible`, `groupCfg_eq_genuine` and</span>
+<span id="L93"><a href="#L93">  93</a>    `groupCfg_dummy_pos`) proves that the run of `groupCfg` restricted to `some j` is the run of</span>
+<span id="L94"><a href="#L94">  94</a>    the genuine group of `m` agents at node `0` (`startCfg`), for every round, and that the</span>
+<span id="L95"><a href="#L95">  95</a>    dummy stays dead at node `0`.</span>
+<span id="L96"><a href="#L96">  96</a>    The dummy does make the *success condition* of the isolated run of the group stronger than</span>
+<span id="L97"><a href="#L97">  97</a>    dispersion: `Succeeds` on `groupCfg` also asks that no group agent ends on node `0`, the</span>
+<span id="L98"><a href="#L98">  98</a>    node of the dummy, which dispersion does not ask for.  The main corollary is therefore</span>
+<span id="L99"><a href="#L99">  99</a>    stated for the *genuine* instances (`SolvesDet`: every agent alive and in the initial</span>
+<span id="L100"><a href="#L100"> 100</a>    state), and the facts about the group are transferred to the run with the dummy by the</span>
+<span id="L101"><a href="#L101"> 101</a>    dummy lemma.</span>
+<span id="L102"><a href="#L102"> 102</a> 2. **The coupling lemma comes in two forms.**  `coupling` is the report&#x27;s form, with the</span>
+<span id="L103"><a href="#L103"> 103</a>    hypothesis `dist(u, 0) ≥ 2t + 1`; `coupling_aux` is the same statement with the node `u`</span>
+<span id="L104"><a href="#L104"> 104</a>    given by an integer representative `ū` satisfying `2t + 1 ≤ ū ≤ n - 2t - 1`, which is</span>
+<span id="L105"><a href="#L105"> 105</a>    the form used in the corollary (where the node is placed at `zstar - x`).</span>
+<span id="L106"><a href="#L106"> 106</a> </span>
+<span id="L107"><a href="#L107"> 107</a> ## The proof, in outline (report, §3, Theorem 1)</span>
+<span id="L108"><a href="#L108"> 108</a> </span>
+<span id="L109"><a href="#L109"> 109</a> 1. **Step 1 (a lone agent).**  Put one agent `c` alone on `C_n`.  It never meets anybody, so</span>
+<span id="L110"><a href="#L110"> 110</a>    its state sequence and its displacement on the universal cover depend only on its coins;</span>
+<span id="L111"><a href="#L111"> 111</a>    the joint law of `(T, D_T)` therefore does not depend on `n` (uniformity).</span>
+<span id="L112"><a href="#L112"> 112</a> 2. **Step 2 (a big group).**  For `n ≥ 6t + 3` let `G` be `n - 1` agents at node `0` of `C_n`.</span>
+<span id="L113"><a href="#L113"> 113</a>    If `G` succeeds, its final set `S` has `n - 1` nodes; some `z* ∈ S` is at distance at</span>
+<span id="L114"><a href="#L114"> 114</a>    least `3t + 1` from `0` (`card_near_zero`).  The isolated run of `G` used by the coupling</span>
+<span id="L115"><a href="#L115"> 115</a>    lemma carries a dummy agent, but the dummy lemma transfers the final positions and the</span>
+<span id="L116"><a href="#L116"> 116</a>    termination of the agents of `G` from the genuine instance of the report to that run.</span>
+<span id="L117"><a href="#L117"> 117</a> 3. **Step 3 (the combined instance `I`).**  Put `G` at node `0` and `c` alone at</span>
+<span id="L118"><a href="#L118"> 118</a>    `u := z* - x`.  Then `dist(u, 0) ≥ 2t + 1` (`rdist_zero_ge`).</span>
+<span id="L119"><a href="#L119"> 119</a> 4. **Coupling lemma.**  Give every agent the same coins in `I` as in its isolated run.  If `c`</span>
+<span id="L120"><a href="#L120"> 120</a>    terminates by round `t`, then every agent&#x27;s position and state in `I` equal those in its</span>
+<span id="L121"><a href="#L121"> 121</a>    isolated run, at every round (`coupling`).</span>
+<span id="L122"><a href="#L122"> 122</a> 5. **Conclusion.**  On the event of the coupling lemma, `c` ends on `u + x = z*` and some</span>
+<span id="L123"><a href="#L123"> 123</a>    agent of `G` also ends on `z*`; the final configuration of `I` is not dispersed, so `I` is</span>
+<span id="L124"><a href="#L124"> 124</a>    an instance on which the algorithm fails (`combined_run_fails`).</span>
+<span id="L125"><a href="#L125"> 125</a> -/</span>
+<span id="L126"><a href="#L126"> 126</a> </span>
+<span id="L127"><a href="#L127"> 127</a> namespace MobilityMatters.Theorems.DispersionRingInvisible</span>
+<span id="L128"><a href="#L128"> 128</a> </span>
+<span id="L129"><a href="#L129"> 129</a> universe u</span>
+<span id="L130"><a href="#L130"> 130</a> </span>
+<span id="L131"><a href="#L131"> 131</a> /-! ## The model `M_inv` -/</span>
+<span id="L132"><a href="#L132"> 132</a> </span>
+<span id="L133"><a href="#L133"> 133</a> /-- The two ports of a node of the ring.  In the *oriented* labelling used throughout this</span>
+<span id="L134"><a href="#L134"> 134</a> file (the labelling the adversary is free to choose, report §3, Step 1) `Port.zero` is the</span>
+<span id="L135"><a href="#L135"> 135</a> clockwise port and `Port.one` the counterclockwise one. -/</span>
+<span id="L136"><a href="#L136"> 136</a> inductive Port where</span>
+<span id="L137"><a href="#L137"> 137</a>   | zero</span>
+<span id="L138"><a href="#L138"> 138</a>   | one</span>
+<span id="L139"><a href="#L139"> 139</a>   deriving DecidableEq, Repr</span>
+<span id="L140"><a href="#L140"> 140</a> </span>
+<span id="L141"><a href="#L141"> 141</a> /-- What an agent does in a round: stay, leave through port `0`, leave through port `1`, or</span>
+<span id="L142"><a href="#L142"> 142</a> terminate. -/</span>
+<span id="L143"><a href="#L143"> 143</a> inductive Action where</span>
+<span id="L144"><a href="#L144"> 144</a>   | stay</span>
+<span id="L145"><a href="#L145"> 145</a>   | port0</span>
+<span id="L146"><a href="#L146"> 146</a>   | port1</span>
+<span id="L147"><a href="#L147"> 147</a>   | terminate</span>
+<span id="L148"><a href="#L148"> 148</a>   deriving DecidableEq, Repr</span>
+<span id="L149"><a href="#L149"> 149</a> </span>
+<span id="L150"><a href="#L150"> 150</a> /-- The local information an agent carries.  The report&#x27;s model keeps the port an agent</span>
+<span id="L151"><a href="#L151"> 151</a> entered through in the agent&#x27;s memory, next to its state. -/</span>
+<span id="L152"><a href="#L152"> 152</a> structure Agent (Q : Type) where</span>
+<span id="L153"><a href="#L153"> 153</a>   /-- The state of the agent. -/</span>
+<span id="L154"><a href="#L154"> 154</a>   state : Q</span>
+<span id="L155"><a href="#L155"> 155</a>   /-- The port through which the agent entered its current node; `none` before the first</span>
+<span id="L156"><a href="#L156"> 156</a>   move. -/</span>
+<span id="L157"><a href="#L157"> 157</a>   port : Option Port</span>
+<span id="L158"><a href="#L158"> 158</a>   /-- Whether the agent has terminated.  A terminated agent never moves again and is</span>
+<span id="L159"><a href="#L159"> 159</a>   invisible: it does not appear in the view of the other agents. -/</span>
+<span id="L160"><a href="#L160"> 160</a>   dead : Bool</span>
+<span id="L161"><a href="#L161"> 161</a> </span>
+<span id="L162"><a href="#L162"> 162</a> variable {Q R : Type}</span>
+<span id="L163"><a href="#L163"> 163</a> </span>
+<span id="L164"><a href="#L164"> 164</a> /-- The initial local information of an agent: the initial state, no entry port, not</span>
+<span id="L165"><a href="#L165"> 165</a> terminated. -/</span>
+<span id="L166"><a href="#L166"> 166</a> def initAgent (q : Q) : Agent Q := ⟨q, none, false⟩</span>
+<span id="L167"><a href="#L167"> 167</a> </span>
+<span id="L168"><a href="#L168"> 168</a> /-- The transition rule of a **uniform** algorithm: from the agent&#x27;s own state, its own coin</span>
+<span id="L169"><a href="#L169"> 169</a> for this round, the port it entered through, and the multiset of `(state, coin)` of the</span>
+<span id="L170"><a href="#L170"> 170</a> *other active* agents at its node, the agent&#x27;s next state and its action.</span>
+<span id="L171"><a href="#L171"> 171</a> </span>
+<span id="L172"><a href="#L172"> 172</a> The rule does not mention the node, the size of the ring, or the number of agents: this is</span>
+<span id="L173"><a href="#L173"> 173</a> hypothesis (c) of the report (*uniformity*). -/</span>
+<span id="L174"><a href="#L174"> 174</a> abbrev Rule (Q R : Type) := Q → R → Option Port → Multiset (Q × R) → Q × Action</span>
+<span id="L175"><a href="#L175"> 175</a> </span>
+<span id="L176"><a href="#L176"> 176</a> /-- A uniform algorithm for terminating dispersion: the initial state of an agent and the</span>
+<span id="L177"><a href="#L177"> 177</a> transition rule. -/</span>
+<span id="L178"><a href="#L178"> 178</a> structure Algo (Q R : Type) where</span>
+<span id="L179"><a href="#L179"> 179</a>   /-- The initial state of an agent. -/</span>
+<span id="L180"><a href="#L180"> 180</a>   initState : Q</span>
+<span id="L181"><a href="#L181"> 181</a>   /-- The transition rule; see `Rule`. -/</span>
+<span id="L182"><a href="#L182"> 182</a>   rule : Rule Q R</span>
+<span id="L183"><a href="#L183"> 183</a> </span>
+<span id="L184"><a href="#L184"> 184</a> variable {I G : Type} [Fintype I] [DecidableEq I] [DecidableEq G]</span>
+<span id="L185"><a href="#L185"> 185</a> </span>
+<span id="L186"><a href="#L186"> 186</a> /-- A configuration of a set of agents: for each agent, the node it is on and its local</span>
+<span id="L187"><a href="#L187"> 187</a> information.  Several agents may share a node. -/</span>
+<span id="L188"><a href="#L188"> 188</a> abbrev Cfg (I G Q : Type) := I → G × Agent Q</span>
+<span id="L189"><a href="#L189"> 189</a> </span>
+<span id="L190"><a href="#L190"> 190</a> /-- The **view** of agent `i` in round `t`: the multiset of `(state, coin)` of the other</span>
+<span id="L191"><a href="#L191"> 191</a> *active* agents at its node.</span>
+<span id="L192"><a href="#L192"> 192</a> </span>
+<span id="L193"><a href="#L193"> 193</a> Terminated agents are not in the multiset: they are invisible, assumption (b) of the report</span>
+<span id="L194"><a href="#L194"> 194</a> (&quot;terminated agents never move and are undetectable&quot;; in the papers of Molla–Moses and</span>
+<span id="L195"><a href="#L195"> 195</a> Das–Bose–Sau a terminated agent cannot be told apart from an empty node). -/</span>
+<span id="L196"><a href="#L196"> 196</a> def view (cfg : Cfg I G Q) (ω : I → ℕ → R) (t : ℕ) (i : I) : Multiset (Q × R) :=</span>
+<span id="L197"><a href="#L197"> 197</a>   ((Finset.univ.filter fun j =&gt;</span>
+<span id="L198"><a href="#L198"> 198</a>       j ≠ i ∧ ¬ ((cfg j).2.dead = true) ∧ (cfg j).1 = (cfg i).1).val.map</span>
+<span id="L199"><a href="#L199"> 199</a>     fun j =&gt; ((cfg j).2.state, ω j t))</span>
+<span id="L200"><a href="#L200"> 200</a> </span>
+<span id="L201"><a href="#L201"> 201</a> /-- The view of a lone agent is empty. -/</span>
+<span id="L202"><a href="#L202"> 202</a> lemma view_lone (cfg : Cfg (Fin 1) G Q) (ω : Fin 1 → ℕ → R) (t : ℕ) :</span>
+<span id="L203"><a href="#L203"> 203</a>     view cfg ω t 0 = 0 := by</span>
+<span id="L204"><a href="#L204"> 204</a>   have hfilter : (Finset.univ.filter fun j : Fin 1 =&gt;</span>
+<span id="L205"><a href="#L205"> 205</a>       j ≠ 0 ∧ ¬ ((cfg j).2.dead = true) ∧ (cfg j).1 = (cfg 0).1) = ∅ := by</span>
+<span id="L206"><a href="#L206"> 206</a>     ext j</span>
+<span id="L207"><a href="#L207"> 207</a>     have hj : j = 0 := by</span>
+<span id="L208"><a href="#L208"> 208</a>       apply Fin.ext</span>
+<span id="L209"><a href="#L209"> 209</a>       simp</span>
+<span id="L210"><a href="#L210"> 210</a>     simp [Finset.mem_filter, hj]</span>
+<span id="L211"><a href="#L211"> 211</a>   unfold view</span>
+<span id="L212"><a href="#L212"> 212</a>   rw [hfilter]</span>
+<span id="L213"><a href="#L213"> 213</a>   simp</span>
+<span id="L214"><a href="#L214"> 214</a> </span>
+<span id="L215"><a href="#L215"> 215</a> variable [CommRing G]</span>
+<span id="L216"><a href="#L216"> 216</a> </span>
+<span id="L217"><a href="#L217"> 217</a> /-- The output of the rule for an active agent: its next state and its action. -/</span>
+<span id="L218"><a href="#L218"> 218</a> def ruleOut (A : Algo Q R) (ag : Agent Q) (c : R) (v : Multiset (Q × R)) : Q × Action :=</span>
+<span id="L219"><a href="#L219"> 219</a>   A.rule ag.state c ag.port v</span>
+<span id="L220"><a href="#L220"> 220</a> </span>
+<span id="L221"><a href="#L221"> 221</a> /-- The node an agent reaches, and whether it terminates, given its action.  Port `0` leads</span>
+<span id="L222"><a href="#L222"> 222</a> clockwise, that is to `x + 1`; port `1` leads counterclockwise, that is to `x - 1`. -/</span>
+<span id="L223"><a href="#L223"> 223</a> def moveOf (x : G) (act : Action) : G × Bool :=</span>
+<span id="L224"><a href="#L224"> 224</a>   match act with</span>
+<span id="L225"><a href="#L225"> 225</a>   | .terminate =&gt; (x, true)</span>
+<span id="L226"><a href="#L226"> 226</a>   | .stay =&gt; (x, false)</span>
+<span id="L227"><a href="#L227"> 227</a>   | .port0 =&gt; (x + 1, false)</span>
+<span id="L228"><a href="#L228"> 228</a>   | .port1 =&gt; (x - 1, false)</span>
+<span id="L229"><a href="#L229"> 229</a> </span>
+<span id="L230"><a href="#L230"> 230</a> /-- The port an agent enters its new node through, given its action.  An agent that leaves</span>
+<span id="L231"><a href="#L231"> 231</a> through port `p` enters the next node through the *other* port, because in the oriented</span>
+<span id="L232"><a href="#L232"> 232</a> labelling the two ports of a node lead to the two neighbours. -/</span>
+<span id="L233"><a href="#L233"> 233</a> def portOf {Q : Type} (ag : Agent Q) (act : Action) : Option Port :=</span>
+<span id="L234"><a href="#L234"> 234</a>   match act with</span>
+<span id="L235"><a href="#L235"> 235</a>   | .terminate | .stay =&gt; ag.port</span>
+<span id="L236"><a href="#L236"> 236</a>   | .port0 =&gt; some Port.one</span>
+<span id="L237"><a href="#L237"> 237</a>   | .port1 =&gt; some Port.zero</span>
+<span id="L238"><a href="#L238"> 238</a> </span>
+<span id="L239"><a href="#L239"> 239</a> /-- One round, for an active agent standing at node `x`: its new node and its new local</span>
+<span id="L240"><a href="#L240"> 240</a> information. -/</span>
+<span id="L241"><a href="#L241"> 241</a> def stepParts (A : Algo Q R) (ag : Agent Q) (c : R) (v : Multiset (Q × R)) (x : G) :</span>
+<span id="L242"><a href="#L242"> 242</a>     G × Agent Q :=</span>
+<span id="L243"><a href="#L243"> 243</a>   let out : Q × Action := ruleOut A ag c v</span>
+<span id="L244"><a href="#L244"> 244</a>   let (x&#x27;, dead) : G × Bool := moveOf x out.2</span>
+<span id="L245"><a href="#L245"> 245</a>   (x&#x27;, { state := out.1, port := portOf ag out.2, dead := dead })</span>
+<span id="L246"><a href="#L246"> 246</a> </span>
+<span id="L247"><a href="#L247"> 247</a> /-- One round, for agent `i`.  A terminated agent does nothing at all. -/</span>
+<span id="L248"><a href="#L248"> 248</a> def step (A : Algo Q R) (cfg : Cfg I G Q) (ω : I → ℕ → R) (t : ℕ) (i : I) : G × Agent Q :=</span>
+<span id="L249"><a href="#L249"> 249</a>   if (cfg i).2.dead then cfg i</span>
+<span id="L250"><a href="#L250"> 250</a>   else stepParts A (cfg i).2 (ω i t) (view cfg ω t i) (cfg i).1</span>
+<span id="L251"><a href="#L251"> 251</a> </span>
+<span id="L252"><a href="#L252"> 252</a> /-- The run of the agents, in synchronous rounds. -/</span>
+<span id="L253"><a href="#L253"> 253</a> def run (A : Algo Q R) (ω : I → ℕ → R) (cfg0 : Cfg I G Q) : ℕ → Cfg I G Q</span>
+<span id="L254"><a href="#L254"> 254</a>   | 0 =&gt; cfg0</span>
+<span id="L255"><a href="#L255"> 255</a>   | t + 1 =&gt; fun i =&gt; step A (run A ω cfg0 t) ω t i</span>
+<span id="L256"><a href="#L256"> 256</a> </span>
+<span id="L257"><a href="#L257"> 257</a> /-- The algorithm succeeds on the instance: every agent has terminated by some round, and</span>
+<span id="L258"><a href="#L258"> 258</a> the final configuration is dispersed (the final positions are pairwise distinct). -/</span>
+<span id="L259"><a href="#L259"> 259</a> def Succeeds (A : Algo Q R) (cfg0 : Cfg I G Q) (ω : I → ℕ → R) : Prop :=</span>
+<span id="L260"><a href="#L260"> 260</a>   ∃ T, ∀ i, (run A ω cfg0 T i).2.dead = true ∧</span>
+<span id="L261"><a href="#L261"> 261</a>     ∀ i j, i ≠ j → (run A ω cfg0 T i).1 ≠ (run A ω cfg0 T j).1</span>
+<span id="L262"><a href="#L262"> 262</a> </span>
+<span id="L263"><a href="#L263"> 263</a> /-! ## Genuine instances -/</span>
+<span id="L264"><a href="#L264"> 264</a> </span>
+<span id="L265"><a href="#L265"> 265</a> /-- The **genuine initial configuration** of an instance of the dispersion problem: the `i`-th</span>
+<span id="L266"><a href="#L266"> 266</a> agent starts *alive*, in the initial state, on the node `x i`.</span>
+<span id="L267"><a href="#L267"> 267</a> </span>
+<span id="L268"><a href="#L268"> 268</a> Every instance of the report is of this form: the report describes an instance by the number</span>
+<span id="L269"><a href="#L269"> 269</a> of agents `k` and by their starting nodes, and all agents start alive, in the initial state,</span>
+<span id="L270"><a href="#L270"> 270</a> with the same program. -/</span>
+<span id="L271"><a href="#L271"> 271</a> def startCfg (A : Algo Q R) (x : I → G) : Cfg I G Q := fun i =&gt; (x i, initAgent A.initState)</span>
+<span id="L272"><a href="#L272"> 272</a> </span>
+<span id="L273"><a href="#L273"> 273</a> /-- **The algorithm solves terminating dispersion deterministically.**  The algorithm succeeds</span>
+<span id="L274"><a href="#L274"> 274</a> on *every* instance of the model `M_inv`: on every ring `C_n` with `n ≥ 3`, from every initial</span>
+<span id="L275"><a href="#L275"> 275</a> configuration with `k` agents, `1 ≤ k ≤ n`, all in the initial state.</span>
+<span id="L276"><a href="#L276"> 276</a> </span>
+<span id="L277"><a href="#L277"> 277</a> The algorithm is uniform (its transition rule does not mention `n` or `k`, hypothesis (c) of the</span>
+<span id="L278"><a href="#L278"> 278</a> report) and deterministic (`R = Unit`, so the stream of coins is the only possible one). -/</span>
+<span id="L279"><a href="#L279"> 279</a> def SolvesDet (A : Algo Q Unit) : Prop :=</span>
+<span id="L280"><a href="#L280"> 280</a>   ∀ (I : Type) [Fintype I] [DecidableEq I] (n : ℕ) (x : I → ZMod n),</span>
+<span id="L281"><a href="#L281"> 281</a>     3 ≤ n → 1 ≤ Fintype.card I → Fintype.card I ≤ n →</span>
+<span id="L282"><a href="#L282"> 282</a>     Succeeds A (startCfg A x) (fun _ _ =&gt; ())</span>
+<span id="L283"><a href="#L283"> 283</a> </span>
+<span id="L284"><a href="#L284"> 284</a> /-! ## Step 1: a lone agent -/</span>
+<span id="L285"><a href="#L285"> 285</a> </span>
+<span id="L286"><a href="#L286"> 286</a> /-- The coins of a lone agent: a stream of coins, one per round. -/</span>
+<span id="L287"><a href="#L287"> 287</a> def loneCoins (ω : ℕ → R) : Fin 1 → ℕ → R := fun _ s =&gt; ω s</span>
+<span id="L288"><a href="#L288"> 288</a> </span>
+<span id="L289"><a href="#L289"> 289</a> /-- The configuration of a lone agent standing at node `x`. -/</span>
+<span id="L290"><a href="#L290"> 290</a> def loneCfg (A : Algo Q R) (x : G) : Cfg (Fin 1) G Q := fun _ =&gt; (x, initAgent A.initState)</span>
+<span id="L291"><a href="#L291"> 291</a> </span>
+<span id="L292"><a href="#L292"> 292</a> /-- One round of a lone agent: its view is empty, so only its own coins matter. -/</span>
+<span id="L293"><a href="#L293"> 293</a> def loneStep (A : Algo Q R) (ω : ℕ → R) (t : ℕ) (x : ℤ × Agent Q) : ℤ × Agent Q :=</span>
+<span id="L294"><a href="#L294"> 294</a>   if x.2.dead then x</span>
+<span id="L295"><a href="#L295"> 295</a>   else stepParts A x.2 (ω t) (0 : Multiset (Q × R)) x.1</span>
+<span id="L296"><a href="#L296"> 296</a> </span>
+<span id="L297"><a href="#L297"> 297</a> /-- The run of a **lone** agent on the universal cover `ℤ`.  A lone agent never meets</span>
+<span id="L298"><a href="#L298"> 298</a> anybody, so its view is always empty and its behaviour depends only on its coins.  This is</span>
+<span id="L299"><a href="#L299"> 299</a> the object of Step 1 of the report: the positions (the displacements `D_r`), the states and</span>
+<span id="L300"><a href="#L300"> 300</a> the termination round of the lone agent do not depend on the size of the ring. -/</span>
+<span id="L301"><a href="#L301"> 301</a> def loneLine (A : Algo Q R) (ω : ℕ → R) : ℕ → ℤ × Agent Q</span>
+<span id="L302"><a href="#L302"> 302</a>   | 0 =&gt; (0, initAgent A.initState)</span>
+<span id="L303"><a href="#L303"> 303</a>   | t + 1 =&gt; loneStep A ω t (loneLine A ω t)</span>
+<span id="L304"><a href="#L304"> 304</a> </span>
+<span id="L305"><a href="#L305"> 305</a> /-- A lone agent&#x27;s step in the model is the lone agent&#x27;s step on the universal cover. -/</span>
+<span id="L306"><a href="#L306"> 306</a> lemma loneStep_eq_step (A : Algo Q R) (ω : ℕ → R) (t : ℕ) (x : ℤ × Agent Q) :</span>
+<span id="L307"><a href="#L307"> 307</a>     loneStep A ω t x = step A (fun _ =&gt; x) (loneCoins ω) t 0 := by</span>
+<span id="L308"><a href="#L308"> 308</a>   have hview : view (fun _ =&gt; x) (loneCoins ω) t 0 = 0 := view_lone _ _ _</span>
+<span id="L309"><a href="#L309"> 309</a>   simp only [loneStep, step, hview]</span>
+<span id="L310"><a href="#L310"> 310</a>   by_cases hd : x.2.dead = true</span>
+<span id="L311"><a href="#L311"> 311</a>   · simp only [hd, ite_true]</span>
+<span id="L312"><a href="#L312"> 312</a>   · simp only [hd, Bool.false_eq_true, ite_false]</span>
+<span id="L313"><a href="#L313"> 313</a>     rfl</span>
+<span id="L314"><a href="#L314"> 314</a> </span>
+<span id="L315"><a href="#L315"> 315</a> /-- **Step 1.**  The run of a lone agent on the universal cover is the run of the agent in</span>
+<span id="L316"><a href="#L316"> 316</a> the model: the two coincide, because the view of a lone agent is always empty. -/</span>
+<span id="L317"><a href="#L317"> 317</a> lemma loneLine_eq_run (A : Algo Q R) (ω : ℕ → R) (t : ℕ) :</span>
+<span id="L318"><a href="#L318"> 318</a>     loneLine A ω t = run A (loneCoins ω) (loneCfg A (0 : ℤ)) t 0 := by</span>
+<span id="L319"><a href="#L319"> 319</a>   induction t with</span>
+<span id="L320"><a href="#L320"> 320</a>   | zero =&gt; rfl</span>
+<span id="L321"><a href="#L321"> 321</a>   | succ t ih =&gt;</span>
+<span id="L322"><a href="#L322"> 322</a>     simp only [loneLine]</span>
+<span id="L323"><a href="#L323"> 323</a>     rw [ih]</span>
+<span id="L324"><a href="#L324"> 324</a>     have hrec : run A (loneCoins ω) (loneCfg A (0 : ℤ)) (t + 1) 0</span>
+<span id="L325"><a href="#L325"> 325</a>         = step A (run A (loneCoins ω) (loneCfg A (0 : ℤ)) t) (loneCoins ω) t 0 := rfl</span>
+<span id="L326"><a href="#L326"> 326</a>     rw [hrec]</span>
+<span id="L327"><a href="#L327"> 327</a>     exact (loneStep_eq_step A ω t _).symm</span>
+<span id="L328"><a href="#L328"> 328</a> </span>
+<span id="L329"><a href="#L329"> 329</a> /-- Moving a configuration by `a` moves the whole step by `a`. -/</span>
+<span id="L330"><a href="#L330"> 330</a> lemma step_translate (A : Algo Q R) (cfg : Cfg I G Q) (ω : I → ℕ → R) (t : ℕ) (a : G) (i : I)</span>
+<span id="L331"><a href="#L331"> 331</a>     (hview : view (fun j =&gt; ((cfg j).1 + a, (cfg j).2)) ω t i = view cfg ω t i) :</span>
+<span id="L332"><a href="#L332"> 332</a>     step A (fun j =&gt; ((cfg j).1 + a, (cfg j).2)) ω t i</span>
+<span id="L333"><a href="#L333"> 333</a>       = ((step A cfg ω t i).1 + a, (step A cfg ω t i).2) := by</span>
+<span id="L334"><a href="#L334"> 334</a>   have hdead : ((fun j =&gt; ((cfg j).1 + a, (cfg j).2)) i).2.dead = (cfg i).2.dead := rfl</span>
+<span id="L335"><a href="#L335"> 335</a>   by_cases hd : (cfg i).2.dead = true</span>
+<span id="L336"><a href="#L336"> 336</a>   · simp only [step, hd, ite_true]</span>
+<span id="L337"><a href="#L337"> 337</a>   · simp only [step, hd, Bool.false_eq_true, ite_false]</span>
+<span id="L338"><a href="#L338"> 338</a>     rw [hview]</span>
+<span id="L339"><a href="#L339"> 339</a>     obtain ⟨q&#x27;, act, hEq⟩ : ∃ q&#x27; : Q, ∃ act : Action,</span>
+<span id="L340"><a href="#L340"> 340</a>         ruleOut A (cfg i).2 (ω i t) (view cfg ω t i) = (q&#x27;, act) := ⟨_, _, rfl⟩</span>
+<span id="L341"><a href="#L341"> 341</a>     simp only [stepParts]</span>
+<span id="L342"><a href="#L342"> 342</a>     rw [hEq]</span>
+<span id="L343"><a href="#L343"> 343</a>     cases act &lt;;&gt; simp only [moveOf, portOf, Prod.mk.injEq] &lt;;&gt;</span>
+<span id="L344"><a href="#L344"> 344</a>       constructor &lt;;&gt; first | rfl | ring | simp_all</span>
+<span id="L345"><a href="#L345"> 345</a> </span>
+<span id="L346"><a href="#L346"> 346</a> /-- Translating the initial configuration translates the whole run: the rule does not</span>
+<span id="L347"><a href="#L347"> 347</a> mention the node. -/</span>
+<span id="L348"><a href="#L348"> 348</a> lemma run_translate (A : Algo Q R) (ω : I → ℕ → R) (cfg : Cfg I G Q) (a : G) (t : ℕ) :</span>
+<span id="L349"><a href="#L349"> 349</a>     ∀ i, run A ω (fun j =&gt; ((cfg j).1 + a, (cfg j).2)) t i</span>
+<span id="L350"><a href="#L350"> 350</a>       = ((run A ω cfg t i).1 + a, (run A ω cfg t i).2) := by</span>
+<span id="L351"><a href="#L351"> 351</a>   induction t with</span>
+<span id="L352"><a href="#L352"> 352</a>   | zero =&gt; intro i; rfl</span>
+<span id="L353"><a href="#L353"> 353</a>   | succ t ih =&gt;</span>
+<span id="L354"><a href="#L354"> 354</a>     intro i</span>
+<span id="L355"><a href="#L355"> 355</a>     have hcfg : run A ω (fun j =&gt; ((cfg j).1 + a, (cfg j).2)) t</span>
+<span id="L356"><a href="#L356"> 356</a>         = fun j =&gt; ((run A ω cfg t j).1 + a, (run A ω cfg t j).2) := by</span>
+<span id="L357"><a href="#L357"> 357</a>       funext j</span>
+<span id="L358"><a href="#L358"> 358</a>       exact Prod.ext (congrArg Prod.fst (ih j)) (congrArg Prod.snd (ih j))</span>
+<span id="L359"><a href="#L359"> 359</a>     have hview : view (fun j =&gt; ((run A ω cfg t j).1 + a, (run A ω cfg t j).2)) ω t i</span>
+<span id="L360"><a href="#L360"> 360</a>         = view (run A ω cfg t) ω t i := by</span>
+<span id="L361"><a href="#L361"> 361</a>       unfold view</span>
+<span id="L362"><a href="#L362"> 362</a>       have hf : (Finset.univ.filter fun j =&gt;</span>
+<span id="L363"><a href="#L363"> 363</a>             j ≠ i ∧ ¬ ((run A ω cfg t j).2.dead = true) ∧ (run A ω cfg t j).1 = (run A ω cfg t i).1)</span>
+<span id="L364"><a href="#L364"> 364</a>           = (Finset.univ.filter fun j =&gt;</span>
+<span id="L365"><a href="#L365"> 365</a>             j ≠ i ∧ ¬ ((run A ω cfg t j).2.dead = true) ∧ (run A ω cfg t j).1 + a = (run A ω cfg t i).1 + a) := by</span>
+<span id="L366"><a href="#L366"> 366</a>         ext j</span>
+<span id="L367"><a href="#L367"> 367</a>         simp only [Finset.mem_filter, Finset.mem_univ, true_and]</span>
+<span id="L368"><a href="#L368"> 368</a>         constructor &lt;;&gt; intro h</span>
+<span id="L369"><a href="#L369"> 369</a>         · exact ⟨h.1, h.2.1, congrArg (fun z =&gt; z + a) h.2.2⟩</span>
+<span id="L370"><a href="#L370"> 370</a>         · exact ⟨h.1, h.2.1, add_right_cancel h.2.2⟩</span>
+<span id="L371"><a href="#L371"> 371</a>       rw [hf]</span>
+<span id="L372"><a href="#L372"> 372</a>     have hrec : step A (run A ω (fun j =&gt; ((cfg j).1 + a, (cfg j).2)) t) ω t i</span>
+<span id="L373"><a href="#L373"> 373</a>         = run A ω (fun j =&gt; ((cfg j).1 + a, (cfg j).2)) (t + 1) i := rfl</span>
+<span id="L374"><a href="#L374"> 374</a>     have hrec&#x27; : step A (run A ω cfg t) ω t i = run A ω cfg (t + 1) i := rfl</span>
+<span id="L375"><a href="#L375"> 375</a>     rw [← hrec, hcfg, ← hrec&#x27;]</span>
+<span id="L376"><a href="#L376"> 376</a>     exact step_translate A (run A ω cfg t) ω t a i hview</span>
+<span id="L377"><a href="#L377"> 377</a> </span>
+<span id="L378"><a href="#L378"> 378</a> /-- The step of a lone agent on the ring `C_n` is the image modulo `n` of its step on the</span>
+<span id="L379"><a href="#L379"> 379</a> universal cover, translated by the node it starts from. -/</span>
+<span id="L380"><a href="#L380"> 380</a> lemma step_lone_ring (A : Algo Q R) (ω : ℕ → R) (ag : Agent Q) (t : ℕ) (a : ZMod n) (x : ℤ) :</span>
+<span id="L381"><a href="#L381"> 381</a>     step A (fun _ =&gt; (a + ((x : ℤ) : ZMod n), ag)) (loneCoins ω) t 0</span>
+<span id="L382"><a href="#L382"> 382</a>       = ((a + (((step A (fun _ =&gt; (x, ag)) (loneCoins ω) t 0).1 : ℤ) : ZMod n)),</span>
+<span id="L383"><a href="#L383"> 383</a>         (step A (fun _ =&gt; (x, ag)) (loneCoins ω) t 0).2) := by</span>
+<span id="L384"><a href="#L384"> 384</a>   by_cases hd : ag.dead = true</span>
+<span id="L385"><a href="#L385"> 385</a>   · simp only [step, hd, ite_true]</span>
+<span id="L386"><a href="#L386"> 386</a>   · simp only [step, hd, Bool.false_eq_true, ite_false]</span>
+<span id="L387"><a href="#L387"> 387</a>     rw [view_lone, view_lone]</span>
+<span id="L388"><a href="#L388"> 388</a>     obtain ⟨q&#x27;, act, hEq⟩ : ∃ q&#x27; : Q, ∃ act : Action,</span>
+<span id="L389"><a href="#L389"> 389</a>         ruleOut A ag (loneCoins ω 0 t) (0 : Multiset (Q × R)) = (q&#x27;, act) := ⟨_, _, rfl⟩</span>
+<span id="L390"><a href="#L390"> 390</a>     simp only [stepParts]</span>
+<span id="L391"><a href="#L391"> 391</a>     rw [hEq]</span>
+<span id="L392"><a href="#L392"> 392</a>     cases act &lt;;&gt; simp only [moveOf, portOf, Prod.mk.injEq] &lt;;&gt;</span>
+<span id="L393"><a href="#L393"> 393</a>       constructor &lt;;&gt; first | rfl | (push_cast; ring) | simp_all</span>
+<span id="L394"><a href="#L394"> 394</a> </span>
+<span id="L395"><a href="#L395"> 395</a> /-- **Step 1 (on the ring).**  On the ring `C_n` a lone agent that starts at node `a` is at</span>
+<span id="L396"><a href="#L396"> 396</a> node `a + D_r` after `r` rounds, where `D_r` is its displacement on the universal cover, and</span>
+<span id="L397"><a href="#L397"> 397</a> it has the state and the termination flag of the universal-cover run.  Nothing here depends</span>
+<span id="L398"><a href="#L398"> 398</a> on `n`: this is the &quot;the joint law of `(T, D_T)` does not depend on `n`&quot; of the report. -/</span>
+<span id="L399"><a href="#L399"> 399</a> lemma lone_ring_run (A : Algo Q R) (ω : ℕ → R) (n : ℕ) (a : ZMod n) (r : ℕ) :</span>
+<span id="L400"><a href="#L400"> 400</a>     run A (loneCoins ω) (loneCfg A a) r 0</span>
+<span id="L401"><a href="#L401"> 401</a>       = ((a + (((loneLine A ω r).1 : ℤ) : ZMod n)), (loneLine A ω r).2) := by</span>
+<span id="L402"><a href="#L402"> 402</a>   induction r with</span>
+<span id="L403"><a href="#L403"> 403</a>   | zero =&gt; simp [run, loneCfg, loneLine, initAgent]</span>
+<span id="L404"><a href="#L404"> 404</a>   | succ r ih =&gt;</span>
+<span id="L405"><a href="#L405"> 405</a>     have hrec : run A (loneCoins ω) (loneCfg A a) (r + 1) 0</span>
+<span id="L406"><a href="#L406"> 406</a>         = step A (run A (loneCoins ω) (loneCfg A a) r) (loneCoins ω) r 0 := rfl</span>
+<span id="L407"><a href="#L407"> 407</a>     have hcfg : run A (loneCoins ω) (loneCfg A a) r</span>
+<span id="L408"><a href="#L408"> 408</a>         = fun _ =&gt; ((a + (((loneLine A ω r).1 : ℤ) : ZMod n)), (loneLine A ω r).2) := by</span>
+<span id="L409"><a href="#L409"> 409</a>       funext j</span>
+<span id="L410"><a href="#L410"> 410</a>       have hj : j = 0 := by</span>
+<span id="L411"><a href="#L411"> 411</a>         apply Fin.ext</span>
+<span id="L412"><a href="#L412"> 412</a>         simp</span>
+<span id="L413"><a href="#L413"> 413</a>       rw [hj, ih]</span>
+<span id="L414"><a href="#L414"> 414</a>     rw [hrec, hcfg]</span>
+<span id="L415"><a href="#L415"> 415</a>     rw [step_lone_ring]</span>
+<span id="L416"><a href="#L416"> 416</a>     have hL : loneStep A ω r (loneLine A ω r) = loneLine A ω (r + 1) := rfl</span>
+<span id="L417"><a href="#L417"> 417</a>     rw [← loneStep_eq_step A ω r, hL]</span>
+<span id="L418"><a href="#L418"> 418</a> </span>
+<span id="L419"><a href="#L419"> 419</a> </span>
+<span id="L420"><a href="#L420"> 420</a> </span>
+<span id="L421"><a href="#L421"> 421</a> /-! ## The distance on the ring -/</span>
+<span id="L422"><a href="#L422"> 422</a> </span>
+<span id="L423"><a href="#L423"> 423</a> section RingDistance</span>
+<span id="L424"><a href="#L424"> 424</a> </span>
+<span id="L425"><a href="#L425"> 425</a> variable {n : ℕ} [NeZero n]</span>
+<span id="L426"><a href="#L426"> 426</a> </span>
+<span id="L427"><a href="#L427"> 427</a> /-- The distance between two nodes of the ring `C_n`: the number of edges in the shorter of</span>
+<span id="L428"><a href="#L428"> 428</a> the two ways around the ring.  This is the `dist` of the report. -/</span>
+<span id="L429"><a href="#L429"> 429</a> def rdist (n : ℕ) (a b : ZMod n) : ℕ := min ((a - b).val) (n - (a - b).val)</span>
+<span id="L430"><a href="#L430"> 430</a> </span>
+<span id="L431"><a href="#L431"> 431</a> /-- The distance from a node to itself is zero. -/</span>
+<span id="L432"><a href="#L432"> 432</a> lemma rdist_self (a : ZMod n) : rdist n a a = 0 := by</span>
+<span id="L433"><a href="#L433"> 433</a>   unfold rdist</span>
+<span id="L434"><a href="#L434"> 434</a>   rw [show (a - a : ZMod n) = 0 from sub_self a, (ZMod.val_eq_zero (0 : ZMod n)).mpr rfl]</span>
+<span id="L435"><a href="#L435"> 435</a>   simp</span>
+<span id="L436"><a href="#L436"> 436</a> </span>
+<span id="L437"><a href="#L437"> 437</a> /-- The distance from `0` to a node `a` is the shorter of the two ways around the ring. -/</span>
+<span id="L438"><a href="#L438"> 438</a> lemma rdist_zero (a : ZMod n) : rdist n a 0 = min a.val (n - a.val) := by</span>
+<span id="L439"><a href="#L439"> 439</a>   unfold rdist</span>
+<span id="L440"><a href="#L440"> 440</a>   rw [sub_zero]</span>
+<span id="L441"><a href="#L441"> 441</a> </span>
+<span id="L442"><a href="#L442"> 442</a> /-- A node is at distance at least `2t + 1` from `0` exactly when its representative is far</span>
+<span id="L443"><a href="#L443"> 443</a> from both `0` and `n`.  This is the condition `dist(u, 0) ≥ 2t + 1` of the report. -/</span>
+<span id="L444"><a href="#L444"> 444</a> lemma rdist_zero_ge (a : ZMod n) (t : ℕ) :</span>
+<span id="L445"><a href="#L445"> 445</a>     rdist n a 0 ≥ 2 * t + 1 ↔ 2 * t + 1 ≤ a.val ∧ a.val + (2 * t + 1) ≤ n := by</span>
+<span id="L446"><a href="#L446"> 446</a>   have hle := ZMod.val_le a</span>
+<span id="L447"><a href="#L447"> 447</a>   rw [rdist_zero, ge_iff_le, le_min_iff]</span>
+<span id="L448"><a href="#L448"> 448</a>   constructor</span>
+<span id="L449"><a href="#L449"> 449</a>   · rintro ⟨h1, h2⟩</span>
+<span id="L450"><a href="#L450"> 450</a>     exact ⟨h1, by omega⟩</span>
+<span id="L451"><a href="#L451"> 451</a>   · rintro ⟨h1, h2⟩</span>
+<span id="L452"><a href="#L452"> 452</a>     constructor &lt;;&gt; omega</span>
+<span id="L453"><a href="#L453"> 453</a> </span>
+<span id="L454"><a href="#L454"> 454</a> /-- The nodes of `C_n` whose representative is at most `t` are the images of `0, …, t`. -/</span>
+<span id="L455"><a href="#L455"> 455</a> lemma card_val_le (t : ℕ) (h : t &lt; n) :</span>
+<span id="L456"><a href="#L456"> 456</a>     (Finset.univ.filter fun x : ZMod n =&gt; x.val ≤ t).card = t + 1 := by</span>
+<span id="L457"><a href="#L457"> 457</a>   have hset : (Finset.univ.filter fun x : ZMod n =&gt; x.val ≤ t)</span>
+<span id="L458"><a href="#L458"> 458</a>       = (Finset.range (t + 1)).image (fun k : ℕ =&gt; (k : ZMod n)) := by</span>
+<span id="L459"><a href="#L459"> 459</a>     ext x</span>
+<span id="L460"><a href="#L460"> 460</a>     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image, Finset.mem_range]</span>
+<span id="L461"><a href="#L461"> 461</a>     constructor</span>
+<span id="L462"><a href="#L462"> 462</a>     · intro hx</span>
+<span id="L463"><a href="#L463"> 463</a>       refine ⟨x.val, by omega, ZMod.natCast_zmod_val x⟩</span>
+<span id="L464"><a href="#L464"> 464</a>     · rintro ⟨k, hk, rfl⟩</span>
+<span id="L465"><a href="#L465"> 465</a>       have hk&#x27; : (k : ZMod n).val = k := ZMod.val_natCast_of_lt (by omega)</span>
+<span id="L466"><a href="#L466"> 466</a>       omega</span>
+<span id="L467"><a href="#L467"> 467</a>   rw [hset]</span>
+<span id="L468"><a href="#L468"> 468</a>   have hinj : Set.InjOn (fun k : ℕ =&gt; (k : ZMod n)) (Finset.range (t + 1)) := by</span>
+<span id="L469"><a href="#L469"> 469</a>     intro k1 hk1 k2 hk2 heq</span>
+<span id="L470"><a href="#L470"> 470</a>     have hk1&#x27; : k1 &lt; t + 1 := Finset.mem_range.mp hk1</span>
+<span id="L471"><a href="#L471"> 471</a>     have hk2&#x27; : k2 &lt; t + 1 := Finset.mem_range.mp hk2</span>
+<span id="L472"><a href="#L472"> 472</a>     have h1 : (k1 : ZMod n).val = k1 := ZMod.val_natCast_of_lt (by omega)</span>
+<span id="L473"><a href="#L473"> 473</a>     have h2 : (k2 : ZMod n).val = k2 := ZMod.val_natCast_of_lt (by omega)</span>
+<span id="L474"><a href="#L474"> 474</a>     have h3 : (k1 : ZMod n).val = (k2 : ZMod n).val := congrArg ZMod.val heq</span>
+<span id="L475"><a href="#L475"> 475</a>     omega</span>
+<span id="L476"><a href="#L476"> 476</a>   rw [Finset.card_image_of_injOn hinj]</span>
+<span id="L477"><a href="#L477"> 477</a>   simp</span>
+<span id="L478"><a href="#L478"> 478</a> </span>
+<span id="L479"><a href="#L479"> 479</a> /-- The nodes of `C_n` whose representative is at least `n - t` are the images of</span>
+<span id="L480"><a href="#L480"> 480</a> `n - t, …, n - 1`. -/</span>
+<span id="L481"><a href="#L481"> 481</a> lemma card_val_ge (t : ℕ) (h : t ≤ n) :</span>
+<span id="L482"><a href="#L482"> 482</a>     (Finset.univ.filter fun x : ZMod n =&gt; n - x.val ≤ t).card = t := by</span>
+<span id="L483"><a href="#L483"> 483</a>   have hset : (Finset.univ.filter fun x : ZMod n =&gt; n - x.val ≤ t)</span>
+<span id="L484"><a href="#L484"> 484</a>       = (Finset.range t).image (fun k : ℕ =&gt; ((n - t + k : ℕ) : ZMod n)) := by</span>
+<span id="L485"><a href="#L485"> 485</a>     ext x</span>
+<span id="L486"><a href="#L486"> 486</a>     have hlt := ZMod.val_lt x</span>
+<span id="L487"><a href="#L487"> 487</a>     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_image, Finset.mem_range]</span>
+<span id="L488"><a href="#L488"> 488</a>     constructor</span>
+<span id="L489"><a href="#L489"> 489</a>     · intro hx</span>
+<span id="L490"><a href="#L490"> 490</a>       have hx&#x27; : n - t ≤ x.val := by omega</span>
+<span id="L491"><a href="#L491"> 491</a>       refine ⟨x.val - (n - t), by omega, ?_⟩</span>
+<span id="L492"><a href="#L492"> 492</a>       have h2 : (n - t) + (x.val - (n - t)) = x.val := Nat.add_sub_of_le hx&#x27;</span>
+<span id="L493"><a href="#L493"> 493</a>       have : ((n - t + (x.val - (n - t) : ℕ) : ℕ) : ZMod n) = x := by</span>
+<span id="L494"><a href="#L494"> 494</a>         rw [h2]</span>
+<span id="L495"><a href="#L495"> 495</a>         exact ZMod.natCast_zmod_val x</span>
+<span id="L496"><a href="#L496"> 496</a>       exact this</span>
+<span id="L497"><a href="#L497"> 497</a>     · rintro ⟨k, hk, rfl⟩</span>
+<span id="L498"><a href="#L498"> 498</a>       have hk&#x27;&#x27; : ((n - t + k : ℕ) : ZMod n).val = n - t + k := by</span>
+<span id="L499"><a href="#L499"> 499</a>         rw [ZMod.val_natCast_of_lt (by omega)]</span>
+<span id="L500"><a href="#L500"> 500</a>       have hle := ZMod.val_le ((n - t + k : ℕ) : ZMod n)</span>
+<span id="L501"><a href="#L501"> 501</a>       omega</span>
+<span id="L502"><a href="#L502"> 502</a>   rw [hset]</span>
+<span id="L503"><a href="#L503"> 503</a>   have hinj : Set.InjOn (fun k : ℕ =&gt; ((n - t + k : ℕ) : ZMod n)) (Finset.range t) := by</span>
+<span id="L504"><a href="#L504"> 504</a>     intro k1 hk1 k2 hk2 heq</span>
+<span id="L505"><a href="#L505"> 505</a>     have hk1&#x27; : k1 &lt; t := Finset.mem_range.mp hk1</span>
+<span id="L506"><a href="#L506"> 506</a>     have hk2&#x27; : k2 &lt; t := Finset.mem_range.mp hk2</span>
+<span id="L507"><a href="#L507"> 507</a>     have h1 : ((n - t + k1 : ℕ) : ZMod n).val = n - t + k1 := by</span>
+<span id="L508"><a href="#L508"> 508</a>       rw [ZMod.val_natCast_of_lt (by omega)]</span>
+<span id="L509"><a href="#L509"> 509</a>     have h2 : ((n - t + k2 : ℕ) : ZMod n).val = n - t + k2 := by</span>
+<span id="L510"><a href="#L510"> 510</a>       rw [ZMod.val_natCast_of_lt (by omega)]</span>
+<span id="L511"><a href="#L511"> 511</a>     have h3 : ((n - t + k1 : ℕ) : ZMod n).val = ((n - t + k2 : ℕ) : ZMod n).val :=</span>
+<span id="L512"><a href="#L512"> 512</a>       congrArg ZMod.val heq</span>
+<span id="L513"><a href="#L513"> 513</a>     omega</span>
+<span id="L514"><a href="#L514"> 514</a>   rw [Finset.card_image_of_injOn hinj]</span>
+<span id="L515"><a href="#L515"> 515</a>   simp</span>
+<span id="L516"><a href="#L516"> 516</a> </span>
+<span id="L517"><a href="#L517"> 517</a> /-- The number of nodes of `C_n` within `t` steps of `0` is `2t + 1`. -/</span>
+<span id="L518"><a href="#L518"> 518</a> lemma card_near_zero (t : ℕ) (h : 2 * t + 1 ≤ n) :</span>
+<span id="L519"><a href="#L519"> 519</a>     (Finset.univ.filter fun x : ZMod n =&gt; rdist n x 0 ≤ t).card = 2 * t + 1 := by</span>
+<span id="L520"><a href="#L520"> 520</a>   have hset : (Finset.univ.filter fun x : ZMod n =&gt; rdist n x 0 ≤ t)</span>
+<span id="L521"><a href="#L521"> 521</a>       = (Finset.univ.filter fun x : ZMod n =&gt; x.val ≤ t)</span>
+<span id="L522"><a href="#L522"> 522</a>         ∪ (Finset.univ.filter fun x : ZMod n =&gt; n - x.val ≤ t) := by</span>
+<span id="L523"><a href="#L523"> 523</a>     ext x</span>
+<span id="L524"><a href="#L524"> 524</a>     have hle := ZMod.val_le x</span>
+<span id="L525"><a href="#L525"> 525</a>     simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_union]</span>
+<span id="L526"><a href="#L526"> 526</a>     rw [rdist_zero, min_le_iff]</span>
+<span id="L527"><a href="#L527"> 527</a>   have hdisj : Disjoint (Finset.univ.filter fun x : ZMod n =&gt; x.val ≤ t)</span>
+<span id="L528"><a href="#L528"> 528</a>       (Finset.univ.filter fun x : ZMod n =&gt; n - x.val ≤ t) := by</span>
+<span id="L529"><a href="#L529"> 529</a>     rw [Finset.disjoint_left]</span>
+<span id="L530"><a href="#L530"> 530</a>     intro x hx1 hx2</span>
+<span id="L531"><a href="#L531"> 531</a>     have hle := ZMod.val_lt x</span>
+<span id="L532"><a href="#L532"> 532</a>     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx1 hx2</span>
+<span id="L533"><a href="#L533"> 533</a>     omega</span>
+<span id="L534"><a href="#L534"> 534</a>   rw [hset, Finset.card_union_of_disjoint hdisj]</span>
+<span id="L535"><a href="#L535"> 535</a>   rw [card_val_le t (by omega), card_val_ge t (by omega)]</span>
+<span id="L536"><a href="#L536"> 536</a>   omega</span>
+<span id="L537"><a href="#L537"> 537</a> </span>
+<span id="L538"><a href="#L538"> 538</a> end RingDistance</span>
+<span id="L539"><a href="#L539"> 539</a> </span>
+<span id="L540"><a href="#L540"> 540</a> /-! ## Displacements -/</span>
+<span id="L541"><a href="#L541"> 541</a> </span>
+<span id="L542"><a href="#L542"> 542</a> /-- In a run, the node of an agent is its starting node plus its net displacement, and the</span>
+<span id="L543"><a href="#L543"> 543</a> displacement is at most the number of rounds in absolute value. -/</span>
+<span id="L544"><a href="#L544"> 544</a> lemma run_displacement (A : Algo Q R) (ω : I → ℕ → R) (cfg0 : Cfg I G Q) :</span>
+<span id="L545"><a href="#L545"> 545</a>     ∀ t i, ∃ d : ℤ, (run A ω cfg0 t i).1 = (cfg0 i).1 + d ∧ Int.natAbs d ≤ t := by</span>
+<span id="L546"><a href="#L546"> 546</a>   intro t</span>
+<span id="L547"><a href="#L547"> 547</a>   induction t with</span>
+<span id="L548"><a href="#L548"> 548</a>   | zero =&gt; intro i; exact ⟨0, by simp [run], by simp⟩</span>
+<span id="L549"><a href="#L549"> 549</a>   | succ t ih =&gt;</span>
+<span id="L550"><a href="#L550"> 550</a>     intro i</span>
+<span id="L551"><a href="#L551"> 551</a>     obtain ⟨d, hd, hdn⟩ := ih i</span>
+<span id="L552"><a href="#L552"> 552</a>     have hrec : run A ω cfg0 (t + 1) i = step A (run A ω cfg0 t) ω t i := rfl</span>
+<span id="L553"><a href="#L553"> 553</a>     rw [hrec]</span>
+<span id="L554"><a href="#L554"> 554</a>     by_cases hdead : ((run A ω cfg0 t i).2.dead = true)</span>
+<span id="L555"><a href="#L555"> 555</a>     · have hstep : step A (run A ω cfg0 t) ω t i</span>
+<span id="L556"><a href="#L556"> 556</a>           = ((run A ω cfg0 t i).1, (run A ω cfg0 t i).2) := by</span>
+<span id="L557"><a href="#L557"> 557</a>         simp [step, hdead]</span>
+<span id="L558"><a href="#L558"> 558</a>       rw [hstep]</span>
+<span id="L559"><a href="#L559"> 559</a>       refine ⟨d, ?_, le_trans hdn (Nat.le_succ _)⟩</span>
+<span id="L560"><a href="#L560"> 560</a>       simp only [Prod.mk.injEq]</span>
+<span id="L561"><a href="#L561"> 561</a>       rw [hd]</span>
+<span id="L562"><a href="#L562"> 562</a>     · have hstep : step A (run A ω cfg0 t) ω t i</span>
+<span id="L563"><a href="#L563"> 563</a>           = stepParts A (run A ω cfg0 t i).2 (ω i t) (view (run A ω cfg0 t) ω t i)</span>
+<span id="L564"><a href="#L564"> 564</a>               (run A ω cfg0 t i).1 := by</span>
+<span id="L565"><a href="#L565"> 565</a>         simp [step, hdead]</span>
+<span id="L566"><a href="#L566"> 566</a>       rw [hstep]</span>
+<span id="L567"><a href="#L567"> 567</a>       obtain ⟨q&#x27;, act, hEq⟩ : ∃ q&#x27; : Q, ∃ act : Action,</span>
+<span id="L568"><a href="#L568"> 568</a>           ruleOut A (run A ω cfg0 t i).2 (ω i t) (view (run A ω cfg0 t) ω t i) = (q&#x27;, act) := ⟨_, _, rfl⟩</span>
+<span id="L569"><a href="#L569"> 569</a>       simp only [stepParts]</span>
+<span id="L570"><a href="#L570"> 570</a>       rw [hEq]</span>
+<span id="L571"><a href="#L571"> 571</a>       cases act with</span>
+<span id="L572"><a href="#L572"> 572</a>       | stay =&gt;</span>
+<span id="L573"><a href="#L573"> 573</a>         simp only [moveOf, portOf, Prod.mk.injEq]</span>
+<span id="L574"><a href="#L574"> 574</a>         refine ⟨d, ?_, le_trans hdn (Nat.le_succ _)⟩</span>
+<span id="L575"><a href="#L575"> 575</a>         rw [hd]</span>
+<span id="L576"><a href="#L576"> 576</a>       | terminate =&gt;</span>
+<span id="L577"><a href="#L577"> 577</a>         simp only [moveOf, portOf, Prod.mk.injEq]</span>
+<span id="L578"><a href="#L578"> 578</a>         refine ⟨d, ?_, le_trans hdn (Nat.le_succ _)⟩</span>
+<span id="L579"><a href="#L579"> 579</a>         rw [hd]</span>
+<span id="L580"><a href="#L580"> 580</a>       | port0 =&gt;</span>
+<span id="L581"><a href="#L581"> 581</a>         simp only [moveOf, portOf, Prod.mk.injEq]</span>
+<span id="L582"><a href="#L582"> 582</a>         refine ⟨d + 1, ?_, ?_⟩</span>
+<span id="L583"><a href="#L583"> 583</a>         · rw [hd, Int.cast_add]</span>
+<span id="L584"><a href="#L584"> 584</a>           ring</span>
+<span id="L585"><a href="#L585"> 585</a>         · have h := Int.natAbs_add_le d 1</span>
+<span id="L586"><a href="#L586"> 586</a>           have h1 : Int.natAbs 1 = 1 := by simp</span>
+<span id="L587"><a href="#L587"> 587</a>           omega</span>
+<span id="L588"><a href="#L588"> 588</a>       | port1 =&gt;</span>
+<span id="L589"><a href="#L589"> 589</a>         simp only [moveOf, portOf, Prod.mk.injEq]</span>
+<span id="L590"><a href="#L590"> 590</a>         refine ⟨d - 1, ?_, ?_⟩</span>
+<span id="L591"><a href="#L591"> 591</a>         · rw [hd, Int.cast_sub]</span>
+<span id="L592"><a href="#L592"> 592</a>           ring</span>
+<span id="L593"><a href="#L593"> 593</a>         · have h := Int.natAbs_add_le d (-1)</span>
+<span id="L594"><a href="#L594"> 594</a>           have h1 : Int.natAbs (-1) = 1 := by simp</span>
+<span id="L595"><a href="#L595"> 595</a>           omega</span>
+<span id="L596"><a href="#L596"> 596</a> </span>
+<span id="L597"><a href="#L597"> 597</a> /-- The lone agent moves at most one step per round on the universal cover. -/</span>
+<span id="L598"><a href="#L598"> 598</a> lemma loneLine_speed (A : Algo Q R) (ω : ℕ → R) : ∀ r, Int.natAbs (loneLine A ω r).1 ≤ r := by</span>
+<span id="L599"><a href="#L599"> 599</a>   intro r</span>
+<span id="L600"><a href="#L600"> 600</a>   induction r with</span>
+<span id="L601"><a href="#L601"> 601</a>   | zero =&gt; simp [loneLine]</span>
+<span id="L602"><a href="#L602"> 602</a>   | succ r ih =&gt;</span>
+<span id="L603"><a href="#L603"> 603</a>     have hrec : loneLine A ω (r + 1) = loneStep A ω r (loneLine A ω r) := rfl</span>
+<span id="L604"><a href="#L604"> 604</a>     rw [hrec]</span>
+<span id="L605"><a href="#L605"> 605</a>     by_cases hd : (loneLine A ω r).2.dead = true</span>
+<span id="L606"><a href="#L606"> 606</a>     · simp [loneStep, hd]</span>
+<span id="L607"><a href="#L607"> 607</a>       exact le_trans ih (Nat.le_succ _)</span>
+<span id="L608"><a href="#L608"> 608</a>     · have hstep : loneStep A ω r (loneLine A ω r)</span>
+<span id="L609"><a href="#L609"> 609</a>           = stepParts A (loneLine A ω r).2 (ω r) (0 : Multiset (Q × R)) (loneLine A ω r).1 := by</span>
+<span id="L610"><a href="#L610"> 610</a>         simp [loneStep, hd]</span>
+<span id="L611"><a href="#L611"> 611</a>       rw [hstep]</span>
+<span id="L612"><a href="#L612"> 612</a>       obtain ⟨q&#x27;, act, hEq⟩ : ∃ q&#x27; : Q, ∃ act : Action,</span>
+<span id="L613"><a href="#L613"> 613</a>           ruleOut A (loneLine A ω r).2 (ω r) (0 : Multiset (Q × R)) = (q&#x27;, act) := ⟨_, _, rfl⟩</span>
+<span id="L614"><a href="#L614"> 614</a>       simp only [stepParts]</span>
+<span id="L615"><a href="#L615"> 615</a>       rw [hEq]</span>
+<span id="L616"><a href="#L616"> 616</a>       cases act with</span>
+<span id="L617"><a href="#L617"> 617</a>       | stay =&gt;</span>
+<span id="L618"><a href="#L618"> 618</a>         simp only [moveOf, portOf, Prod.mk.injEq]</span>
+<span id="L619"><a href="#L619"> 619</a>         exact le_trans ih (Nat.le_succ _)</span>
+<span id="L620"><a href="#L620"> 620</a>       | terminate =&gt;</span>
+<span id="L621"><a href="#L621"> 621</a>         simp only [moveOf, portOf, Prod.mk.injEq]</span>
+<span id="L622"><a href="#L622"> 622</a>         exact le_trans ih (Nat.le_succ _)</span>
+<span id="L623"><a href="#L623"> 623</a>       | port0 =&gt;</span>
+<span id="L624"><a href="#L624"> 624</a>         simp only [moveOf, portOf, Prod.mk.injEq]</span>
+<span id="L625"><a href="#L625"> 625</a>         have h := Int.natAbs_add_le (loneLine A ω r).1 1</span>
+<span id="L626"><a href="#L626"> 626</a>         have h1 : Int.natAbs 1 = 1 := by simp</span>
+<span id="L627"><a href="#L627"> 627</a>         omega</span>
+<span id="L628"><a href="#L628"> 628</a>       | port1 =&gt;</span>
+<span id="L629"><a href="#L629"> 629</a>         simp only [moveOf, portOf, Prod.mk.injEq]</span>
+<span id="L630"><a href="#L630"> 630</a>         have h := Int.natAbs_add_le (loneLine A ω r).1 (-1)</span>
+<span id="L631"><a href="#L631"> 631</a>         have h1 : Int.natAbs (-1) = 1 := by simp</span>
+<span id="L632"><a href="#L632"> 632</a>         omega</span>
+<span id="L633"><a href="#L633"> 633</a> </span>
+<span id="L634"><a href="#L634"> 634</a> </span>
+<span id="L635"><a href="#L635"> 635</a> /-! ## The instances of the report -/</span>
+<span id="L636"><a href="#L636"> 636</a> </span>
+<span id="L637"><a href="#L637"> 637</a> variable {m : ℕ}</span>
+<span id="L638"><a href="#L638"> 638</a> </span>
+<span id="L639"><a href="#L639"> 639</a> /-- The coins of the instance: the group `G` has the coins `ωG` and the lone agent `c` has</span>
+<span id="L640"><a href="#L640"> 640</a> the coins `ωc`.  The index `none` carries the lone agent in the combined instance, and an</span>
+<span id="L641"><a href="#L641"> 641</a> agent that has already terminated in the isolated run of the group. -/</span>
+<span id="L642"><a href="#L642"> 642</a> def instCoins (ωG : Fin m → ℕ → R) (ωc : ℕ → R) : Option (Fin m) → ℕ → R :=</span>
+<span id="L643"><a href="#L643"> 643</a>   fun i t =&gt; match i with</span>
+<span id="L644"><a href="#L644"> 644</a>     | none =&gt; ωc t</span>
+<span id="L645"><a href="#L645"> 645</a>     | some j =&gt; ωG j t</span>
+<span id="L646"><a href="#L646"> 646</a> </span>
+<span id="L647"><a href="#L647"> 647</a> /-- The isolated run of the group `G`: the agents `some j` start at node `0` of the ring; the</span>
+<span id="L648"><a href="#L648"> 648</a> index `none` carries an agent that has already terminated at node `0`.</span>
+<span id="L649"><a href="#L649"> 649</a> </span>
+<span id="L650"><a href="#L650"> 650</a> Such an agent is invisible (assumption (b) of the report) and never moves, so the group</span>
+<span id="L651"><a href="#L651"> 651</a> behaves exactly as in the report&#x27;s instance of `k = n - 1` agents at node `0`.  We use this</span>
+<span id="L652"><a href="#L652"> 652</a> dummy only so that the two runs have the same set of agents; the deviation from the report</span>
+<span id="L653"><a href="#L653"> 653</a> is recorded in the module docstring. -/</span>
+<span id="L654"><a href="#L654"> 654</a> def groupCfg (A : Algo Q R) (n : ℕ) : Cfg (Option (Fin m)) (ZMod n) Q :=</span>
+<span id="L655"><a href="#L655"> 655</a>   fun i =&gt; match i with</span>
+<span id="L656"><a href="#L656"> 656</a>     | none =&gt; (0, { initAgent A.initState with dead := true })</span>
+<span id="L657"><a href="#L657"> 657</a>     | some _ =&gt; (0, initAgent A.initState)</span>
+<span id="L658"><a href="#L658"> 658</a> </span>
+<span id="L659"><a href="#L659"> 659</a> /-- The combined instance `I`: the group `G` at node `0` and the lone agent `c` at node `u`. -/</span>
+<span id="L660"><a href="#L660"> 660</a> def combCfg (A : Algo Q R) (n : ℕ) (u : ZMod n) : Cfg (Option (Fin m)) (ZMod n) Q :=</span>
+<span id="L661"><a href="#L661"> 661</a>   fun i =&gt; match i with</span>
+<span id="L662"><a href="#L662"> 662</a>     | none =&gt; (u, initAgent A.initState)</span>
+<span id="L663"><a href="#L663"> 663</a>     | some _ =&gt; (0, initAgent A.initState)</span>
+<span id="L664"><a href="#L664"> 664</a> </span>
+<span id="L665"><a href="#L665"> 665</a> /-! ## The coupling lemma -/</span>
+<span id="L666"><a href="#L666"> 666</a> </span>
+<span id="L667"><a href="#L667"> 667</a> /-- If two configurations agree at an agent, and the agent&#x27;s view is the same in the two</span>
+<span id="L668"><a href="#L668"> 668</a> configurations, then the agent&#x27;s step is the same in the two configurations.</span>
+<span id="L669"><a href="#L669"> 669</a> </span>
+<span id="L670"><a href="#L670"> 670</a> This is `step_agree` for two runs whose *sets of agents* differ: the isolated run of the group</span>
+<span id="L671"><a href="#L671"> 671</a> carries a dummy agent (`groupCfg`), the genuine run of the group does not.  The agent `i` of</span>
+<span id="L672"><a href="#L672"> 672</a> the second run corresponds to the agent `i&#x27;` of the first one. -/</span>
+<span id="L673"><a href="#L673"> 673</a> lemma step_agree_gen (A : Algo Q R) (I₁ I₂ : Type) [Fintype I₁] [DecidableEq I₁]</span>
+<span id="L674"><a href="#L674"> 674</a>     [Fintype I₂] [DecidableEq I₂] (cfgG : Cfg I₁ G Q) (cfgC : Cfg I₂ G Q)</span>
+<span id="L675"><a href="#L675"> 675</a>     (ωG : I₁ → ℕ → R) (ωC : I₂ → ℕ → R) (t : ℕ) (i : I₂) (i&#x27; : I₁)</span>
+<span id="L676"><a href="#L676"> 676</a>     (hcoin : ωC i t = ωG i&#x27; t)</span>
+<span id="L677"><a href="#L677"> 677</a>     (hview : view cfgC ωC t i = view cfgG ωG t i&#x27;)</span>
+<span id="L678"><a href="#L678"> 678</a>     (hpos : (cfgC i).1 = (cfgG i&#x27;).1)</span>
+<span id="L679"><a href="#L679"> 679</a>     (hstate : (cfgC i).2 = (cfgG i&#x27;).2) :</span>
+<span id="L680"><a href="#L680"> 680</a>     (step A cfgC ωC t i).1 = (step A cfgG ωG t i&#x27;).1 ∧</span>
+<span id="L681"><a href="#L681"> 681</a>       (step A cfgC ωC t i).2 = (step A cfgG ωG t i&#x27;).2 := by</span>
+<span id="L682"><a href="#L682"> 682</a>   by_cases hd : (cfgG i&#x27;).2.dead = true</span>
+<span id="L683"><a href="#L683"> 683</a>   · simp [step, hstate, hd, hpos]</span>
+<span id="L684"><a href="#L684"> 684</a>   · simp only [step, hstate, hd, Bool.false_eq_true, ite_false]</span>
+<span id="L685"><a href="#L685"> 685</a>     simp only [stepParts]</span>
+<span id="L686"><a href="#L686"> 686</a>     rw [hcoin, hview]</span>
+<span id="L687"><a href="#L687"> 687</a>     obtain ⟨q&#x27;, act, hEq⟩ : ∃ q&#x27; : Q, ∃ act : Action,</span>
+<span id="L688"><a href="#L688"> 688</a>         ruleOut A (cfgG i&#x27;).2 (ωG i&#x27; t) (view cfgG ωG t i&#x27;) = (q&#x27;, act) := ⟨_, _, rfl⟩</span>
+<span id="L689"><a href="#L689"> 689</a>     rw [hEq]</span>
+<span id="L690"><a href="#L690"> 690</a>     cases act &lt;;&gt; simp only [moveOf, portOf, Prod.mk.injEq, hstate] &lt;;&gt;</span>
+<span id="L691"><a href="#L691"> 691</a>       simp [hpos]</span>
+<span id="L692"><a href="#L692"> 692</a> </span>
+<span id="L693"><a href="#L693"> 693</a> /-- If two configurations agree at an agent, and the agent&#x27;s view is the same in the two</span>
+<span id="L694"><a href="#L694"> 694</a> configurations, then the agent&#x27;s step is the same in the two configurations. -/</span>
+<span id="L695"><a href="#L695"> 695</a> lemma step_agree (A : Algo Q R) (cfgG cfgC : Cfg I G Q) (ωG ωC : I → ℕ → R) (t : ℕ) (i : I)</span>
+<span id="L696"><a href="#L696"> 696</a>     (hcoin : ωC i t = ωG i t)</span>
+<span id="L697"><a href="#L697"> 697</a>     (hview : view cfgC ωC t i = view cfgG ωG t i)</span>
+<span id="L698"><a href="#L698"> 698</a>     (hpos : (cfgC i).1 = (cfgG i).1)</span>
+<span id="L699"><a href="#L699"> 699</a>     (hstate : (cfgC i).2 = (cfgG i).2) :</span>
+<span id="L700"><a href="#L700"> 700</a>     (step A cfgC ωC t i).1 = (step A cfgG ωG t i).1 ∧</span>
+<span id="L701"><a href="#L701"> 701</a>       (step A cfgC ωC t i).2 = (step A cfgG ωG t i).2 :=</span>
+<span id="L702"><a href="#L702"> 702</a>   step_agree_gen A I I cfgG cfgC ωG ωC t i i hcoin hview hpos hstate</span>
+<span id="L703"><a href="#L703"> 703</a> </span>
+<span id="L704"><a href="#L704"> 704</a> /-- **The views of the group agents agree.**  If the two configurations agree on the group</span>
+<span id="L705"><a href="#L705"> 705</a> agents, the lone agent of the first run has terminated, and the lone agent of the second run</span>
+<span id="L706"><a href="#L706"> 706</a> is either terminated or elsewhere, then the view of a group agent is the same in the two</span>
+<span id="L707"><a href="#L707"> 707</a> runs: the lone agent is invisible in the first case and out of reach in the second. -/</span>
+<span id="L708"><a href="#L708"> 708</a> lemma view_agree (ω : Option (Fin m) → ℕ → R)</span>
+<span id="L709"><a href="#L709"> 709</a>     (cfgG : Cfg (Option (Fin m)) (ZMod n) Q) (cfgC : Cfg (Option (Fin m)) (ZMod n) Q)</span>
+<span id="L710"><a href="#L710"> 710</a>     (j : Fin m) (t : ℕ)</span>
+<span id="L711"><a href="#L711"> 711</a>     (hpos : ∀ j&#x27;, (cfgC (some j&#x27;)).1 = (cfgG (some j&#x27;)).1)</span>
+<span id="L712"><a href="#L712"> 712</a>     (hstate : ∀ j&#x27;, (cfgC (some j&#x27;)).2 = (cfgG (some j&#x27;)).2)</span>
+<span id="L713"><a href="#L713"> 713</a>     (hdummy : (cfgG none).2.dead = true)</span>
+<span id="L714"><a href="#L714"> 714</a>     (hc : (cfgC none).2.dead = true ∨ (cfgC none).1 ≠ (cfgC (some j)).1) :</span>
+<span id="L715"><a href="#L715"> 715</a>     view cfgC ω t (some j) = view cfgG ω t (some j) := by</span>
+<span id="L716"><a href="#L716"> 716</a>   unfold view</span>
+<span id="L717"><a href="#L717"> 717</a>   have hfilt : (Finset.univ.filter fun j&#x27; : Option (Fin m) =&gt;</span>
+<span id="L718"><a href="#L718"> 718</a>         j&#x27; ≠ some j ∧ ¬ ((cfgC j&#x27;).2.dead = true) ∧ (cfgC j&#x27;).1 = (cfgC (some j)).1)</span>
+<span id="L719"><a href="#L719"> 719</a>       = Finset.univ.filter fun j&#x27; : Option (Fin m) =&gt;</span>
+<span id="L720"><a href="#L720"> 720</a>         j&#x27; ≠ some j ∧ ¬ ((cfgG j&#x27;).2.dead = true) ∧ (cfgG j&#x27;).1 = (cfgG (some j)).1 := by</span>
+<span id="L721"><a href="#L721"> 721</a>     ext j&#x27;</span>
+<span id="L722"><a href="#L722"> 722</a>     simp only [Finset.mem_filter, Finset.mem_univ, true_and]</span>
+<span id="L723"><a href="#L723"> 723</a>     constructor</span>
+<span id="L724"><a href="#L724"> 724</a>     · rintro ⟨hne, hde, hn⟩</span>
+<span id="L725"><a href="#L725"> 725</a>       rcases j&#x27; with _ | j&#x27;&#x27;</span>
+<span id="L726"><a href="#L726"> 726</a>       · exfalso</span>
+<span id="L727"><a href="#L727"> 727</a>         rcases hc with hc | hc</span>
+<span id="L728"><a href="#L728"> 728</a>         · exact hde hc</span>
+<span id="L729"><a href="#L729"> 729</a>         · exact hc hn</span>
+<span id="L730"><a href="#L730"> 730</a>       · refine And.intro hne (And.intro ?_ ?_)</span>
+<span id="L731"><a href="#L731"> 731</a>         · rw [← hstate j&#x27;&#x27;]</span>
+<span id="L732"><a href="#L732"> 732</a>           exact hde</span>
+<span id="L733"><a href="#L733"> 733</a>         · rw [← hpos j&#x27;&#x27;, ← hpos j]</span>
+<span id="L734"><a href="#L734"> 734</a>           exact hn</span>
+<span id="L735"><a href="#L735"> 735</a>     · rintro ⟨hne, hde, hn⟩</span>
+<span id="L736"><a href="#L736"> 736</a>       rcases j&#x27; with _ | j&#x27;&#x27;</span>
+<span id="L737"><a href="#L737"> 737</a>       · exfalso</span>
+<span id="L738"><a href="#L738"> 738</a>         exact hde hdummy</span>
+<span id="L739"><a href="#L739"> 739</a>       · refine And.intro hne (And.intro ?_ ?_)</span>
+<span id="L740"><a href="#L740"> 740</a>         · rw [hstate j&#x27;&#x27;]</span>
+<span id="L741"><a href="#L741"> 741</a>           exact hde</span>
+<span id="L742"><a href="#L742"> 742</a>         · rw [hpos j&#x27;&#x27;, hpos j]</span>
+<span id="L743"><a href="#L743"> 743</a>           exact hn</span>
+<span id="L744"><a href="#L744"> 744</a>   rw [hfilt]</span>
+<span id="L745"><a href="#L745"> 745</a>   refine Multiset.map_congr rfl ?_</span>
+<span id="L746"><a href="#L746"> 746</a>   intro j&#x27; hj&#x27;</span>
+<span id="L747"><a href="#L747"> 747</a>   rcases j&#x27; with _ | j&#x27;&#x27;</span>
+<span id="L748"><a href="#L748"> 748</a>   · exfalso</span>
+<span id="L749"><a href="#L749"> 749</a>     have hj2 : none ∈ Finset.univ.filter (fun j&#x27; : Option (Fin m) =&gt;</span>
+<span id="L750"><a href="#L750"> 750</a>         j&#x27; ≠ some j ∧ ¬ ((cfgG j&#x27;).2.dead = true) ∧ (cfgG j&#x27;).1 = (cfgG (some j)).1) := by</span>
+<span id="L751"><a href="#L751"> 751</a>       simpa using hj&#x27;</span>
+<span id="L752"><a href="#L752"> 752</a>     exact (Finset.mem_filter.mp hj2).2.2.1 hdummy</span>
+<span id="L753"><a href="#L753"> 753</a>   · simp only [hstate j&#x27;&#x27;]</span>
+<span id="L754"><a href="#L754"> 754</a> </span>
+<span id="L755"><a href="#L755"> 755</a> /-- The absolute value of `a - b - c` is at most the sum of the absolute values. -/</span>
+<span id="L756"><a href="#L756"> 756</a> lemma natAbs_sub_sub_le (a b c : ℤ) :</span>
+<span id="L757"><a href="#L757"> 757</a>     Int.natAbs (a - b - c) ≤ Int.natAbs a + Int.natAbs b + Int.natAbs c := by</span>
+<span id="L758"><a href="#L758"> 758</a>   have h1 : a - b - c = a + (-(b + c)) := by ring</span>
+<span id="L759"><a href="#L759"> 759</a>   have h2 : Int.natAbs (-(b + c)) = Int.natAbs (b + c) := Int.natAbs_neg _</span>
+<span id="L760"><a href="#L760"> 760</a>   have h3 := Int.natAbs_add_le b c</span>
+<span id="L761"><a href="#L761"> 761</a>   calc Int.natAbs (a - b - c) = Int.natAbs (a + (-(b + c))) := by rw [h1]</span>
+<span id="L762"><a href="#L762"> 762</a>     _ ≤ Int.natAbs a + Int.natAbs (-(b + c)) := Int.natAbs_add_le a (-(b + c))</span>
+<span id="L763"><a href="#L763"> 763</a>     _ = Int.natAbs a + Int.natAbs (b + c) := by rw [h2]</span>
+<span id="L764"><a href="#L764"> 764</a>     _ ≤ Int.natAbs a + (Int.natAbs b + Int.natAbs c) := by omega</span>
+<span id="L765"><a href="#L765"> 765</a>     _ = Int.natAbs a + Int.natAbs b + Int.natAbs c := by ring</span>
+<span id="L766"><a href="#L766"> 766</a> </span>
+<span id="L767"><a href="#L767"> 767</a> /-- From `Int.natAbs a ≤ k` we get `-k ≤ a` and `a ≤ k`. -/</span>
+<span id="L768"><a href="#L768"> 768</a> lemma natAbs_bounds (a : ℤ) (k : ℕ) (h : Int.natAbs a ≤ k) : -k ≤ a ∧ a ≤ k := by</span>
+<span id="L769"><a href="#L769"> 769</a>   rcases le_total 0 a with ha | ha</span>
+<span id="L770"><a href="#L770"> 770</a>   · have h1 := Int.natAbs_of_nonneg ha</span>
+<span id="L771"><a href="#L771"> 771</a>     exact ⟨by omega, by omega⟩</span>
+<span id="L772"><a href="#L772"> 772</a>   · have h1 := Int.ofNat_natAbs_of_nonpos ha</span>
+<span id="L773"><a href="#L773"> 773</a>     exact ⟨by omega, by omega⟩</span>
+<span id="L774"><a href="#L774"> 774</a> </span>
+<span id="L775"><a href="#L775"> 775</a> /-- The representative of an integer `k` with `0 ≤ k &lt; n` is `k`. -/</span>
+<span id="L776"><a href="#L776"> 776</a> lemma val_intCast_of_bounds (n : ℕ) [NeZero n] (k : ℤ) (h1 : 0 ≤ k) (h2 : k &lt; (n : ℤ)) :</span>
+<span id="L777"><a href="#L777"> 777</a>     ((k : ZMod n).val : ℤ) = k := by</span>
+<span id="L778"><a href="#L778"> 778</a>   rw [ZMod.val_intCast]</span>
+<span id="L779"><a href="#L779"> 779</a>   rw [Int.emod_eq_of_lt h1 h2]</span>
+<span id="L780"><a href="#L780"> 780</a> </span>
+<span id="L781"><a href="#L781"> 781</a> /-- **No meeting.**  During the first `t` rounds no agent of the group meets the lone</span>
+<span id="L782"><a href="#L782"> 782</a> agent: the group agents stay within `t` steps of the node `0`, the lone agent stays within</span>
+<span id="L783"><a href="#L783"> 783</a> `t` steps of `u`, and the two balls are disjoint because `ū` is far from both `0` and `n`. -/</span>
+<span id="L784"><a href="#L784"> 784</a> lemma no_meeting_aux (A : Algo Q R) (m : ℕ) (n : ℕ) (hn : n = m + 1)</span>
+<span id="L785"><a href="#L785"> 785</a>     (ωG : Fin m → ℕ → R) (ωc : ℕ → R) (u : ZMod n) (ū : ℤ) (t : ℕ)</span>
+<span id="L786"><a href="#L786"> 786</a>     (hū : u = (ū : ZMod n))</span>
+<span id="L787"><a href="#L787"> 787</a>     (h1 : 2 * t + 1 ≤ ū) (h2 : ū + (2 * t + 1) ≤ n)</span>
+<span id="L788"><a href="#L788"> 788</a>     (r : ℕ) (hr : r ≤ t) (j : Fin m)</span>
+<span id="L789"><a href="#L789"> 789</a>     (hcpos : (run A (instCoins ωG ωc) (combCfg A n u) r none).1</span>
+<span id="L790"><a href="#L790"> 790</a>       = u + (((loneLine A ωc r).1 : ℤ) : ZMod n)) :</span>
+<span id="L791"><a href="#L791"> 791</a>     (run A (instCoins ωG ωc) (groupCfg A n) r (some j)).1</span>
+<span id="L792"><a href="#L792"> 792</a>       ≠ (run A (instCoins ωG ωc) (combCfg A n u) r none).1 := by</span>
+<span id="L793"><a href="#L793"> 793</a>   letI : NeZero n := ⟨by omega⟩</span>
+<span id="L794"><a href="#L794"> 794</a>   obtain ⟨d, hd, hdn⟩ := run_displacement A (instCoins ωG ωc) (groupCfg A n) r (some j)</span>
+<span id="L795"><a href="#L795"> 795</a>   have hd0 : (groupCfg A n (some j)).1 = 0 := rfl</span>
+<span id="L796"><a href="#L796"> 796</a>   rw [hd0] at hd</span>
+<span id="L797"><a href="#L797"> 797</a>   have hnode : (run A (instCoins ωG ωc) (groupCfg A n) r (some j)).1 = (d : ZMod n) := by</span>
+<span id="L798"><a href="#L798"> 798</a>     rw [hd]; simp</span>
+<span id="L799"><a href="#L799"> 799</a>   have hdc : Int.natAbs (loneLine A ωc r).1 ≤ r := loneLine_speed A ωc r</span>
+<span id="L800"><a href="#L800"> 800</a>   intro heq</span>
+<span id="L801"><a href="#L801"> 801</a>   rw [hnode, hcpos, hū] at heq</span>
+<span id="L802"><a href="#L802"> 802</a>   have hdiv : (n : ℤ) ∣ (d : ℤ) - (loneLine A ωc r).1 - ū := by</span>
+<span id="L803"><a href="#L803"> 803</a>     have hz : (((d : ℤ) - (loneLine A ωc r).1 - ū : ℤ) : ZMod n) = 0 := by</span>
+<span id="L804"><a href="#L804"> 804</a>       rw [Int.cast_sub, Int.cast_sub]</span>
+<span id="L805"><a href="#L805"> 805</a>       have h3 : ((d : ℤ) : ZMod n) - ((loneLine A ωc r).1 : ZMod n) = (ū : ZMod n) := by</span>
+<span id="L806"><a href="#L806"> 806</a>         rw [sub_eq_iff_eq_add]</span>
+<span id="L807"><a href="#L807"> 807</a>         exact heq</span>
+<span id="L808"><a href="#L808"> 808</a>       rw [h3]</span>
+<span id="L809"><a href="#L809"> 809</a>       simp</span>
+<span id="L810"><a href="#L810"> 810</a>     exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hz</span>
+<span id="L811"><a href="#L811"> 811</a>   have hbound : Int.natAbs ((d : ℤ) - (loneLine A ωc r).1 - ū) ≤ n - 1 := by</span>
+<span id="L812"><a href="#L812"> 812</a>     have h3 := natAbs_sub_sub_le (d : ℤ) (loneLine A ωc r).1 ū</span>
+<span id="L813"><a href="#L813"> 813</a>     have h6 := natAbs_bounds d r hdn</span>
+<span id="L814"><a href="#L814"> 814</a>     have h7 := natAbs_bounds (loneLine A ωc r).1 r hdc</span>
+<span id="L815"><a href="#L815"> 815</a>     have h8 : Int.natAbs ū ≤ ū := by</span>
+<span id="L816"><a href="#L816"> 816</a>       rw [Int.natAbs_of_nonneg]</span>
+<span id="L817"><a href="#L817"> 817</a>       omega</span>
+<span id="L818"><a href="#L818"> 818</a>     omega</span>
+<span id="L819"><a href="#L819"> 819</a>   have hz : (d : ℤ) - (loneLine A ωc r).1 - ū = 0 :=</span>
+<span id="L820"><a href="#L820"> 820</a>     Int.eq_zero_of_abs_lt_dvd hdiv (by rw [Int.abs_eq_natAbs]; omega)</span>
+<span id="L821"><a href="#L821"> 821</a>   have h6 := natAbs_bounds d r hdn</span>
+<span id="L822"><a href="#L822"> 822</a>   have h7 := natAbs_bounds (loneLine A ωc r).1 r hdc</span>
+<span id="L823"><a href="#L823"> 823</a>   have h8 : Int.natAbs ū ≤ ū := by</span>
+<span id="L824"><a href="#L824"> 824</a>     rw [Int.natAbs_of_nonneg]</span>
+<span id="L825"><a href="#L825"> 825</a>     omega</span>
+<span id="L826"><a href="#L826"> 826</a>   omega</span>
+<span id="L827"><a href="#L827"> 827</a> </span>
+<span id="L828"><a href="#L828"> 828</a> /-- **No meeting, in the form of the report** (`dist(u, 0) ≥ 2t + 1`). -/</span>
+<span id="L829"><a href="#L829"> 829</a> lemma no_meeting (A : Algo Q R) (m : ℕ) (n : ℕ) (hn : n = m + 1)</span>
+<span id="L830"><a href="#L830"> 830</a>     (ωG : Fin m → ℕ → R) (ωc : ℕ → R) (u : ZMod n) (t : ℕ)</span>
+<span id="L831"><a href="#L831"> 831</a>     (hfar : rdist n u 0 ≥ 2 * t + 1) (r : ℕ) (hr : r ≤ t) (j : Fin m)</span>
+<span id="L832"><a href="#L832"> 832</a>     (hcpos : (run A (instCoins ωG ωc) (combCfg A n u) r none).1</span>
+<span id="L833"><a href="#L833"> 833</a>       = u + (((loneLine A ωc r).1 : ℤ) : ZMod n)) :</span>
+<span id="L834"><a href="#L834"> 834</a>     (run A (instCoins ωG ωc) (groupCfg A n) r (some j)).1</span>
+<span id="L835"><a href="#L835"> 835</a>       ≠ (run A (instCoins ωG ωc) (combCfg A n u) r none).1 := by</span>
+<span id="L836"><a href="#L836"> 836</a>   letI : NeZero n := ⟨by omega⟩</span>
+<span id="L837"><a href="#L837"> 837</a>   obtain ⟨h1, h2⟩ := (rdist_zero_ge u t).mp hfar</span>
+<span id="L838"><a href="#L838"> 838</a>   have hū : u = ((u.val : ℤ) : ZMod n) :=</span>
+<span id="L839"><a href="#L839"> 839</a>     (ZMod.natCast_zmod_val u).symm.trans (Int.cast_natCast (R := ZMod n) (u.val)).symm</span>
+<span id="L840"><a href="#L840"> 840</a>   have h1&#x27; : (2 : ℤ) * (t : ℤ) + 1 ≤ (u.val : ℤ) := by omega</span>
+<span id="L841"><a href="#L841"> 841</a>   have h2&#x27; : (u.val : ℤ) + (2 : ℤ) * (t : ℤ) + 1 ≤ (n : ℤ) := by omega</span>
+<span id="L842"><a href="#L842"> 842</a>   exact no_meeting_aux A m n hn ωG ωc u (u.val : ℤ) t hū h1&#x27; h2&#x27; r hr j hcpos</span>
+<span id="L843"><a href="#L843"> 843</a> </span>
+<span id="L844"><a href="#L844"> 844</a> /-- A terminated agent never moves again. -/</span>
+<span id="L845"><a href="#L845"> 845</a> lemma run_dead_stable (A : Algo Q R) (ω : I → ℕ → R) (cfg : Cfg I G Q) (s : ℕ) (i : I)</span>
+<span id="L846"><a href="#L846"> 846</a>     (h : (run A ω cfg s i).2.dead = true) :</span>
+<span id="L847"><a href="#L847"> 847</a>     (run A ω cfg (s + 1) i).1 = (run A ω cfg s i).1 := by</span>
+<span id="L848"><a href="#L848"> 848</a>   have hrec : run A ω cfg (s + 1) i = step A (run A ω cfg s) ω s i := rfl</span>
+<span id="L849"><a href="#L849"> 849</a>   rw [hrec]</span>
+<span id="L850"><a href="#L850"> 850</a>   simp [step, h]</span>
+<span id="L851"><a href="#L851"> 851</a> </span>
+<span id="L852"><a href="#L852"> 852</a> /-- A terminated agent neither moves nor changes its state. -/</span>
+<span id="L853"><a href="#L853"> 853</a> lemma run_dead_stable&#x27; (A : Algo Q R) (ω : I → ℕ → R) (cfg : Cfg I G Q) (s : ℕ) (i : I)</span>
+<span id="L854"><a href="#L854"> 854</a>     (h : (run A ω cfg s i).2.dead = true) :</span>
+<span id="L855"><a href="#L855"> 855</a>     (run A ω cfg (s + 1) i).1 = (run A ω cfg s i).1 ∧</span>
+<span id="L856"><a href="#L856"> 856</a>       (run A ω cfg (s + 1) i).2 = (run A ω cfg s i).2 := by</span>
+<span id="L857"><a href="#L857"> 857</a>   have hrec : run A ω cfg (s + 1) i = step A (run A ω cfg s) ω s i := rfl</span>
+<span id="L858"><a href="#L858"> 858</a>   rw [hrec]</span>
+<span id="L859"><a href="#L859"> 859</a>   simp [step, h]</span>
+<span id="L860"><a href="#L860"> 860</a> </span>
+<span id="L861"><a href="#L861"> 861</a> /-- A terminated agent stays terminated. -/</span>
+<span id="L862"><a href="#L862"> 862</a> lemma run_dead_mono (A : Algo Q R) (ω : I → ℕ → R) (cfg : Cfg I G Q) (s : ℕ) (i : I)</span>
+<span id="L863"><a href="#L863"> 863</a>     (h : (run A ω cfg s i).2.dead = true) :</span>
+<span id="L864"><a href="#L864"> 864</a>     (run A ω cfg (s + 1) i).2.dead = true := by</span>
+<span id="L865"><a href="#L865"> 865</a>   have hrec : run A ω cfg (s + 1) i = step A (run A ω cfg s) ω s i := rfl</span>
+<span id="L866"><a href="#L866"> 866</a>   rw [hrec]</span>
+<span id="L867"><a href="#L867"> 867</a>   simp [step, h]</span>
+<span id="L868"><a href="#L868"> 868</a> </span>
+<span id="L869"><a href="#L869"> 869</a> /-- An agent that has terminated by the end of a round has not moved in that round. -/</span>
+<span id="L870"><a href="#L870"> 870</a> lemma run_pos_stable_of_dead_succ (A : Algo Q R) (ω : I → ℕ → R) (cfg : Cfg I G Q) (t : ℕ) (i : I)</span>
+<span id="L871"><a href="#L871"> 871</a>     (h : (run A ω cfg (t + 1) i).2.dead = true) :</span>
+<span id="L872"><a href="#L872"> 872</a>     (run A ω cfg (t + 1) i).1 = (run A ω cfg t i).1 := by</span>
+<span id="L873"><a href="#L873"> 873</a>   have hrec : run A ω cfg (t + 1) i = step A (run A ω cfg t) ω t i := rfl</span>
+<span id="L874"><a href="#L874"> 874</a>   rw [hrec] at h ⊢</span>
+<span id="L875"><a href="#L875"> 875</a>   by_cases hd : (run A ω cfg t i).2.dead = true</span>
+<span id="L876"><a href="#L876"> 876</a>   · simp only [step, hd, ite_true]</span>
+<span id="L877"><a href="#L877"> 877</a>   · simp only [step, hd, Bool.false_eq_true, ite_false] at h ⊢</span>
+<span id="L878"><a href="#L878"> 878</a>     obtain ⟨q&#x27;, act, hEq⟩ : ∃ q&#x27; : Q, ∃ act : Action,</span>
+<span id="L879"><a href="#L879"> 879</a>         ruleOut A (run A ω cfg t i).2 (ω i t) (view (run A ω cfg t) ω t i) = (q&#x27;, act) := ⟨_, _, rfl⟩</span>
+<span id="L880"><a href="#L880"> 880</a>     simp only [stepParts] at h ⊢</span>
+<span id="L881"><a href="#L881"> 881</a>     rw [hEq] at h ⊢</span>
+<span id="L882"><a href="#L882"> 882</a>     cases act with</span>
+<span id="L883"><a href="#L883"> 883</a>     | terminate =&gt;</span>
+<span id="L884"><a href="#L884"> 884</a>       simp only [moveOf, portOf, Prod.mk.injEq] at h ⊢</span>
+<span id="L885"><a href="#L885"> 885</a>     | stay =&gt;</span>
+<span id="L886"><a href="#L886"> 886</a>       simp only [moveOf, portOf, Prod.mk.injEq] at h</span>
+<span id="L887"><a href="#L887"> 887</a>       simp at h</span>
+<span id="L888"><a href="#L888"> 888</a>     | port0 =&gt;</span>
+<span id="L889"><a href="#L889"> 889</a>       simp only [moveOf, portOf, Prod.mk.injEq] at h</span>
+<span id="L890"><a href="#L890"> 890</a>       simp at h</span>
+<span id="L891"><a href="#L891"> 891</a>     | port1 =&gt;</span>
+<span id="L892"><a href="#L892"> 892</a>       simp only [moveOf, portOf, Prod.mk.injEq] at h</span>
+<span id="L893"><a href="#L893"> 893</a>       simp at h</span>
+<span id="L894"><a href="#L894"> 894</a> </span>
+<span id="L895"><a href="#L895"> 895</a> /-- From the round at which an agent has terminated on, its node does not change. -/</span>
+<span id="L896"><a href="#L896"> 896</a> lemma run_dead_pos_const (A : Algo Q R) (ω : I → ℕ → R) (cfg : Cfg I G Q) (i : I) :</span>
+<span id="L897"><a href="#L897"> 897</a>     ∀ s t, s ≤ t → (run A ω cfg s i).2.dead = true →</span>
+<span id="L898"><a href="#L898"> 898</a>       (run A ω cfg t i).2.dead = true ∧ (run A ω cfg s i).1 = (run A ω cfg t i).1 := by</span>
+<span id="L899"><a href="#L899"> 899</a>   intro s t</span>
+<span id="L900"><a href="#L900"> 900</a>   induction t with</span>
+<span id="L901"><a href="#L901"> 901</a>   | zero =&gt;</span>
+<span id="L902"><a href="#L902"> 902</a>     intro hst h</span>
+<span id="L903"><a href="#L903"> 903</a>     have : s = 0 := by omega</span>
+<span id="L904"><a href="#L904"> 904</a>     subst this</span>
+<span id="L905"><a href="#L905"> 905</a>     exact ⟨h, rfl⟩</span>
+<span id="L906"><a href="#L906"> 906</a>   | succ t ih =&gt;</span>
+<span id="L907"><a href="#L907"> 907</a>     intro hst h</span>
+<span id="L908"><a href="#L908"> 908</a>     by_cases hst&#x27; : s = t + 1</span>
+<span id="L909"><a href="#L909"> 909</a>     · subst hst&#x27;</span>
+<span id="L910"><a href="#L910"> 910</a>       exact ⟨h, rfl⟩</span>
+<span id="L911"><a href="#L911"> 911</a>     · have hlt : s ≤ t := by omega</span>
+<span id="L912"><a href="#L912"> 912</a>       obtain ⟨hd_t, hpos⟩ := ih hlt h</span>
+<span id="L913"><a href="#L913"> 913</a>       have hmono : (run A ω cfg (t + 1) i).2.dead = true := run_dead_mono A ω cfg t i hd_t</span>
+<span id="L914"><a href="#L914"> 914</a>       exact ⟨hmono, hpos.trans (run_pos_stable_of_dead_succ A ω cfg t i hmono).symm⟩</span>
+<span id="L915"><a href="#L915"> 915</a> </span>
+<span id="L916"><a href="#L916"> 916</a> /-- The dummy agent of the isolated run of the group has terminated at every round. -/</span>
+<span id="L917"><a href="#L917"> 917</a> lemma groupCfg_dummy_dead (A : Algo Q R) (m : ℕ) (n : ℕ) (ωG : Fin m → ℕ → R) (ωc : ℕ → R)</span>
+<span id="L918"><a href="#L918"> 918</a>     (r : ℕ) :</span>
+<span id="L919"><a href="#L919"> 919</a>     (run A (instCoins ωG ωc) (groupCfg A n) r none).2.dead = true := by</span>
+<span id="L920"><a href="#L920"> 920</a>   induction r with</span>
+<span id="L921"><a href="#L921"> 921</a>   | zero =&gt; rfl</span>
+<span id="L922"><a href="#L922"> 922</a>   | succ r ih =&gt;</span>
+<span id="L923"><a href="#L923"> 923</a>     have hrec : run A (instCoins ωG ωc) (groupCfg A n) (r + 1) none</span>
+<span id="L924"><a href="#L924"> 924</a>         = step A (run A (instCoins ωG ωc) (groupCfg A n) r) (instCoins ωG ωc) r none := rfl</span>
+<span id="L925"><a href="#L925"> 925</a>     rw [hrec]</span>
+<span id="L926"><a href="#L926"> 926</a>     simp [step, ih]</span>
+<span id="L927"><a href="#L927"> 927</a> </span>
+<span id="L928"><a href="#L928"> 928</a> /-! ## The dummy agent of the isolated run of the group -/</span>
+<span id="L929"><a href="#L929"> 929</a> </span>
+<span id="L930"><a href="#L930"> 930</a> /-- **The dummy is invisible.**  If the index `none` carries a terminated agent, then the view</span>
+<span id="L931"><a href="#L931"> 931</a> of the group agent `some j` is the multiset of the `(state, coin)` of the other *active* group</span>
+<span id="L932"><a href="#L932"> 932</a> agents at its node: the terminated agent at `none` is not in the view, because terminated</span>
+<span id="L933"><a href="#L933"> 933</a> agents are invisible (assumption (b) of the report).</span>
+<span id="L934"><a href="#L934"> 934</a> </span>
+<span id="L935"><a href="#L935"> 935</a> The configuration of the group *with* the dummy is given here on the index type</span>
+<span id="L936"><a href="#L936"> 936</a> `Option (Fin m)`, the genuine configuration of the group on the index type `Fin m`; the two</span>
+<span id="L937"><a href="#L937"> 937</a> configurations agree on the group agents, and the group agent `j` of the genuine run has the</span>
+<span id="L938"><a href="#L938"> 938</a> same coins as the agent `some j` of the run with the dummy. -/</span>
+<span id="L939"><a href="#L939"> 939</a> lemma view_dummy_invisible (A : Algo Q R) (m : ℕ) (n : ℕ) (ωG : Fin m → ℕ → R) (ωc : ℕ → R)</span>
+<span id="L940"><a href="#L940"> 940</a>     (ωT : Fin m → ℕ → R) (hcoin : ∀ j t, ωG j t = ωT j t)</span>
+<span id="L941"><a href="#L941"> 941</a>     (cfgG : Cfg (Option (Fin m)) (ZMod n) Q) (cfgT : Cfg (Fin m) (ZMod n) Q)</span>
+<span id="L942"><a href="#L942"> 942</a>     (j : Fin m) (t : ℕ)</span>
+<span id="L943"><a href="#L943"> 943</a>     (hdummy : (cfgG none).2.dead = true)</span>
+<span id="L944"><a href="#L944"> 944</a>     (hpos : ∀ j&#x27;, (cfgG (some j&#x27;)).1 = (cfgT j&#x27;).1)</span>
+<span id="L945"><a href="#L945"> 945</a>     (hstate : ∀ j&#x27;, (cfgG (some j&#x27;)).2 = (cfgT j&#x27;).2) :</span>
+<span id="L946"><a href="#L946"> 946</a>     view cfgG (instCoins ωG ωc) t (some j) = view cfgT ωT t j := by</span>
+<span id="L947"><a href="#L947"> 947</a>   have hmemG : ∀ j&#x27; : Fin m,</span>
+<span id="L948"><a href="#L948"> 948</a>       (some j&#x27; ∈ (Finset.univ : Finset (Option (Fin m))).filter</span>
+<span id="L949"><a href="#L949"> 949</a>         (fun j&#x27;&#x27; =&gt; j&#x27;&#x27; ≠ some j ∧ ¬ ((cfgG j&#x27;&#x27;).2.dead = true)</span>
+<span id="L950"><a href="#L950"> 950</a>           ∧ (cfgG j&#x27;&#x27;).1 = (cfgG (some j)).1))</span>
+<span id="L951"><a href="#L951"> 951</a>       ↔ (j&#x27; ∈ (Finset.univ : Finset (Fin m)).filter</span>
+<span id="L952"><a href="#L952"> 952</a>         (fun j&#x27;&#x27; =&gt; j&#x27;&#x27; ≠ j ∧ ¬ ((cfgT j&#x27;&#x27;).2.dead = true)</span>
+<span id="L953"><a href="#L953"> 953</a>           ∧ (cfgT j&#x27;&#x27;).1 = (cfgT j).1)) := by</span>
+<span id="L954"><a href="#L954"> 954</a>     intro j&#x27;</span>
+<span id="L955"><a href="#L955"> 955</a>     simp only [Finset.mem_filter, Finset.mem_univ, true_and]</span>
+<span id="L956"><a href="#L956"> 956</a>     constructor</span>
+<span id="L957"><a href="#L957"> 957</a>     · rintro ⟨hne, hde, hn⟩</span>
+<span id="L958"><a href="#L958"> 958</a>       refine ⟨?_, ?_, ?_⟩</span>
+<span id="L959"><a href="#L959"> 959</a>       · intro heq</span>
+<span id="L960"><a href="#L960"> 960</a>         exact hne (congrArg some heq)</span>
+<span id="L961"><a href="#L961"> 961</a>       · rw [← hstate j&#x27;]</span>
+<span id="L962"><a href="#L962"> 962</a>         exact hde</span>
+<span id="L963"><a href="#L963"> 963</a>       · rw [← hpos j&#x27;, ← hpos j]</span>
+<span id="L964"><a href="#L964"> 964</a>         exact hn</span>
+<span id="L965"><a href="#L965"> 965</a>     · rintro ⟨hne, hde, hn⟩</span>
+<span id="L966"><a href="#L966"> 966</a>       refine ⟨?_, ?_, ?_⟩</span>
+<span id="L967"><a href="#L967"> 967</a>       · intro heq</span>
+<span id="L968"><a href="#L968"> 968</a>         exact hne (Option.some.inj heq)</span>
+<span id="L969"><a href="#L969"> 969</a>       · rw [hstate j&#x27;]</span>
+<span id="L970"><a href="#L970"> 970</a>         exact hde</span>
+<span id="L971"><a href="#L971"> 971</a>       · rw [hpos j&#x27;, hpos j]</span>
+<span id="L972"><a href="#L972"> 972</a>         exact hn</span>
+<span id="L973"><a href="#L973"> 973</a>   have hfin :</span>
+<span id="L974"><a href="#L974"> 974</a>       (Finset.univ : Finset (Option (Fin m))).filter</span>
+<span id="L975"><a href="#L975"> 975</a>         (fun j&#x27;&#x27; =&gt; j&#x27;&#x27; ≠ some j ∧ ¬ ((cfgG j&#x27;&#x27;).2.dead = true)</span>
+<span id="L976"><a href="#L976"> 976</a>           ∧ (cfgG j&#x27;&#x27;).1 = (cfgG (some j)).1)</span>
+<span id="L977"><a href="#L977"> 977</a>       = ((Finset.univ : Finset (Fin m)).filter</span>
+<span id="L978"><a href="#L978"> 978</a>         (fun j&#x27;&#x27; =&gt; j&#x27;&#x27; ≠ j ∧ ¬ ((cfgT j&#x27;&#x27;).2.dead = true)</span>
+<span id="L979"><a href="#L979"> 979</a>           ∧ (cfgT j&#x27;&#x27;).1 = (cfgT j).1)).map</span>
+<span id="L980"><a href="#L980"> 980</a>             ⟨fun j&#x27; =&gt; some j&#x27;, fun j1 j2 h =&gt; Option.some.inj h⟩ := by</span>
+<span id="L981"><a href="#L981"> 981</a>     ext x</span>
+<span id="L982"><a href="#L982"> 982</a>     cases x with</span>
+<span id="L983"><a href="#L983"> 983</a>     | none =&gt;</span>
+<span id="L984"><a href="#L984"> 984</a>       simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_map]</span>
+<span id="L985"><a href="#L985"> 985</a>       constructor</span>
+<span id="L986"><a href="#L986"> 986</a>       · intro h</span>
+<span id="L987"><a href="#L987"> 987</a>         exact absurd hdummy h.2.1</span>
+<span id="L988"><a href="#L988"> 988</a>       · rintro ⟨a, ha, hsome⟩</span>
+<span id="L989"><a href="#L989"> 989</a>         exact absurd (show some a = none from hsome) (by simp)</span>
+<span id="L990"><a href="#L990"> 990</a>     | some j&#x27; =&gt;</span>
+<span id="L991"><a href="#L991"> 991</a>       rw [Finset.mem_map]</span>
+<span id="L992"><a href="#L992"> 992</a>       constructor</span>
+<span id="L993"><a href="#L993"> 993</a>       · intro h</span>
+<span id="L994"><a href="#L994"> 994</a>         exact ⟨j&#x27;, (hmemG j&#x27;).mp h, rfl⟩</span>
+<span id="L995"><a href="#L995"> 995</a>       · rintro ⟨a, ha, hsome⟩</span>
+<span id="L996"><a href="#L996"> 996</a>         have heq : a = j&#x27; := Option.some.inj (show some a = some j&#x27; from hsome)</span>
+<span id="L997"><a href="#L997"> 997</a>         have ha&#x27; : j&#x27; ∈ (Finset.univ : Finset (Fin m)).filter</span>
+<span id="L998"><a href="#L998"> 998</a>             (fun j&#x27;&#x27; =&gt; j&#x27;&#x27; ≠ j ∧ ¬ ((cfgT j&#x27;&#x27;).2.dead = true)</span>
+<span id="L999"><a href="#L999"> 999</a>               ∧ (cfgT j&#x27;&#x27;).1 = (cfgT j).1) := by</span>
+<span id="L1000"><a href="#L1000">1000</a>           rw [← heq]</span>
+<span id="L1001"><a href="#L1001">1001</a>           exact ha</span>
+<span id="L1002"><a href="#L1002">1002</a>         exact (hmemG j&#x27;).mpr ha&#x27;</span>
+<span id="L1003"><a href="#L1003">1003</a>   have hval :</span>
+<span id="L1004"><a href="#L1004">1004</a>       ((Finset.univ : Finset (Option (Fin m))).filter</span>
+<span id="L1005"><a href="#L1005">1005</a>         (fun j&#x27;&#x27; =&gt; j&#x27;&#x27; ≠ some j ∧ ¬ ((cfgG j&#x27;&#x27;).2.dead = true)</span>
+<span id="L1006"><a href="#L1006">1006</a>           ∧ (cfgG j&#x27;&#x27;).1 = (cfgG (some j)).1)).val</span>
+<span id="L1007"><a href="#L1007">1007</a>       = ((Finset.univ : Finset (Fin m)).filter</span>
+<span id="L1008"><a href="#L1008">1008</a>         (fun j&#x27;&#x27; =&gt; j&#x27;&#x27; ≠ j ∧ ¬ ((cfgT j&#x27;&#x27;).2.dead = true)</span>
+<span id="L1009"><a href="#L1009">1009</a>           ∧ (cfgT j&#x27;&#x27;).1 = (cfgT j).1)).val.map (fun j&#x27; =&gt; some j&#x27;) := by</span>
+<span id="L1010"><a href="#L1010">1010</a>     rw [hfin, Finset.map_val]</span>
+<span id="L1011"><a href="#L1011">1011</a>     rfl</span>
+<span id="L1012"><a href="#L1012">1012</a>   unfold view</span>
+<span id="L1013"><a href="#L1013">1013</a>   rw [hval]</span>
+<span id="L1014"><a href="#L1014">1014</a>   rw [Multiset.map_map]</span>
+<span id="L1015"><a href="#L1015">1015</a>   apply Multiset.map_congr rfl</span>
+<span id="L1016"><a href="#L1016">1016</a>   intro a ha</span>
+<span id="L1017"><a href="#L1017">1017</a>   simp only [Function.comp_apply, instCoins]</span>
+<span id="L1018"><a href="#L1018">1018</a>   rw [hstate a, hcoin a t]</span>
+<span id="L1019"><a href="#L1019">1019</a> </span>
+<span id="L1020"><a href="#L1020">1020</a> /-- **The dummy lemma.**  The dummy agent of the isolated run of the group is invisible, so the</span>
+<span id="L1021"><a href="#L1021">1021</a> group behaves exactly as in the report&#x27;s instance of `k = n - 1` agents at node `0`: the run of</span>
+<span id="L1022"><a href="#L1022">1022</a> `groupCfg` restricted to `some j` is the run of the genuine group of `m` agents at node `0`</span>
+<span id="L1023"><a href="#L1023">1023</a> (`startCfg`), for every round. -/</span>
+<span id="L1024"><a href="#L1024">1024</a> lemma groupCfg_eq_genuine (A : Algo Q R) (m : ℕ) (n : ℕ) (ωG : Fin m → ℕ → R) (ωc : ℕ → R)</span>
+<span id="L1025"><a href="#L1025">1025</a>     (ωT : Fin m → ℕ → R) (hcoin : ∀ j t, ωG j t = ωT j t) :</span>
+<span id="L1026"><a href="#L1026">1026</a>     ∀ r : ℕ, ∀ j : Fin m,</span>
+<span id="L1027"><a href="#L1027">1027</a>       (run A (instCoins ωG ωc) (groupCfg (m := m) A n) r (some j)).1</span>
+<span id="L1028"><a href="#L1028">1028</a>         = (run A ωT (startCfg A (fun _ : Fin m =&gt; (0 : ZMod n))) r j).1 ∧</span>
+<span id="L1029"><a href="#L1029">1029</a>       (run A (instCoins ωG ωc) (groupCfg (m := m) A n) r (some j)).2</span>
+<span id="L1030"><a href="#L1030">1030</a>         = (run A ωT (startCfg A (fun _ : Fin m =&gt; (0 : ZMod n))) r j).2 := by</span>
+<span id="L1031"><a href="#L1031">1031</a>   intro r</span>
+<span id="L1032"><a href="#L1032">1032</a>   induction r with</span>
+<span id="L1033"><a href="#L1033">1033</a>   | zero =&gt;</span>
+<span id="L1034"><a href="#L1034">1034</a>     intro j</span>
+<span id="L1035"><a href="#L1035">1035</a>     exact ⟨rfl, rfl⟩</span>
+<span id="L1036"><a href="#L1036">1036</a>   | succ r ih =&gt;</span>
+<span id="L1037"><a href="#L1037">1037</a>     intro j</span>
+<span id="L1038"><a href="#L1038">1038</a>     have hrec1 : run A (instCoins ωG ωc) (groupCfg (m := m) A n) (r + 1) (some j)</span>
+<span id="L1039"><a href="#L1039">1039</a>         = step A (run A (instCoins ωG ωc) (groupCfg (m := m) A n) r) (instCoins ωG ωc) r (some j) := rfl</span>
+<span id="L1040"><a href="#L1040">1040</a>     have hrec2 : run A ωT (startCfg A (fun _ : Fin m =&gt; (0 : ZMod n))) (r + 1) j</span>
+<span id="L1041"><a href="#L1041">1041</a>         = step A (run A ωT (startCfg A (fun _ : Fin m =&gt; (0 : ZMod n))) r) ωT r j := rfl</span>
+<span id="L1042"><a href="#L1042">1042</a>     rw [hrec1, hrec2]</span>
+<span id="L1043"><a href="#L1043">1043</a>     -- the dummy is dead, so the view of the group agent is the same in the two runs</span>
+<span id="L1044"><a href="#L1044">1044</a>     have hview : view (run A (instCoins ωG ωc) (groupCfg (m := m) A n) r) (instCoins ωG ωc) r (some j)</span>
+<span id="L1045"><a href="#L1045">1045</a>         = view (run A ωT (startCfg A (fun _ : Fin m =&gt; (0 : ZMod n))) r) ωT r j :=</span>
+<span id="L1046"><a href="#L1046">1046</a>       view_dummy_invisible A m n ωG ωc ωT hcoin _ _ j r</span>
+<span id="L1047"><a href="#L1047">1047</a>         (groupCfg_dummy_dead A m n ωG ωc r) (fun j&#x27; =&gt; (ih j&#x27;).1) (fun j&#x27; =&gt; (ih j&#x27;).2)</span>
+<span id="L1048"><a href="#L1048">1048</a>     -- the coins of the group agent are the same in the two runs</span>
+<span id="L1049"><a href="#L1049">1049</a>     have hcoin&#x27; : (instCoins ωG ωc) (some j) r = ωT j r := by</span>
+<span id="L1050"><a href="#L1050">1050</a>       simp only [instCoins]</span>
+<span id="L1051"><a href="#L1051">1051</a>       exact hcoin j r</span>
+<span id="L1052"><a href="#L1052">1052</a>     obtain ⟨h1, h2⟩ := step_agree_gen A (Fin m) (Option (Fin m))</span>
+<span id="L1053"><a href="#L1053">1053</a>       (run A ωT (startCfg A (fun _ : Fin m =&gt; (0 : ZMod n))) r)</span>
+<span id="L1054"><a href="#L1054">1054</a>       (run A (instCoins ωG ωc) (groupCfg (m := m) A n) r)</span>
+<span id="L1055"><a href="#L1055">1055</a>       ωT (instCoins ωG ωc) r (some j) j hcoin&#x27; hview (ih j).1 (ih j).2</span>
+<span id="L1056"><a href="#L1056">1056</a>     exact ⟨h1, h2⟩</span>
+<span id="L1057"><a href="#L1057">1057</a> </span>
+<span id="L1058"><a href="#L1058">1058</a> /-- The dummy agent of the isolated run of the group stays dead at node `0`. -/</span>
+<span id="L1059"><a href="#L1059">1059</a> lemma groupCfg_dummy_pos (A : Algo Q R) (m : ℕ) (n : ℕ) (ωG : Fin m → ℕ → R) (ωc : ℕ → R)</span>
+<span id="L1060"><a href="#L1060">1060</a>     (r : ℕ) :</span>
+<span id="L1061"><a href="#L1061">1061</a>     (run A (instCoins ωG ωc) (groupCfg (m := m) A n) r none).1 = 0 ∧</span>
+<span id="L1062"><a href="#L1062">1062</a>       (run A (instCoins ωG ωc) (groupCfg (m := m) A n) r none).2.dead = true := by</span>
+<span id="L1063"><a href="#L1063">1063</a>   refine ⟨?_, groupCfg_dummy_dead A m n ωG ωc r⟩</span>
+<span id="L1064"><a href="#L1064">1064</a>   have hst := run_dead_pos_const A (instCoins ωG ωc) (groupCfg (m := m) A n) none 0 r (by omega) (by rfl)</span>
+<span id="L1065"><a href="#L1065">1065</a>   have h0 : (run A (instCoins ωG ωc) (groupCfg (m := m) A n) 0 none).1 = 0 := rfl</span>
+<span id="L1066"><a href="#L1066">1066</a>   exact hst.2.symm.trans h0</span>
+<span id="L1067"><a href="#L1067">1067</a> </span>
+<span id="L1068"><a href="#L1068">1068</a> /-- A terminated lone agent does not move. -/</span>
+<span id="L1069"><a href="#L1069">1069</a> lemma loneLine_pos_stable (A : Algo Q R) (ω : ℕ → R) (s : ℕ)</span>
+<span id="L1070"><a href="#L1070">1070</a>     (h : (loneLine A ω s).2.dead = true) :</span>
+<span id="L1071"><a href="#L1071">1071</a>     (loneLine A ω (s + 1)).1 = (loneLine A ω s).1 := by</span>
+<span id="L1072"><a href="#L1072">1072</a>   have hrec : loneLine A ω (s + 1) = loneStep A ω s (loneLine A ω s) := rfl</span>
+<span id="L1073"><a href="#L1073">1073</a>   rw [hrec]</span>
+<span id="L1074"><a href="#L1074">1074</a>   simp [loneStep, h]</span>
+<span id="L1075"><a href="#L1075">1075</a> </span>
+<span id="L1076"><a href="#L1076">1076</a> /-- The lone agent stays terminated once it has terminated. -/</span>
+<span id="L1077"><a href="#L1077">1077</a> lemma loneLine_dead_mono (A : Algo Q R) (ω : ℕ → R) (t : ℕ)</span>
+<span id="L1078"><a href="#L1078">1078</a>     (h : (loneLine A ω (t + 1)).2.dead = true) :</span>
+<span id="L1079"><a href="#L1079">1079</a>     ∀ s, t + 1 ≤ s → (loneLine A ω s).2.dead = true := by</span>
+<span id="L1080"><a href="#L1080">1080</a>   intro s</span>
+<span id="L1081"><a href="#L1081">1081</a>   induction s with</span>
+<span id="L1082"><a href="#L1082">1082</a>   | zero =&gt; intro hs; omega</span>
+<span id="L1083"><a href="#L1083">1083</a>   | succ s ih =&gt;</span>
+<span id="L1084"><a href="#L1084">1084</a>     intro hs</span>
+<span id="L1085"><a href="#L1085">1085</a>     by_cases hst : s + 1 = t + 1</span>
+<span id="L1086"><a href="#L1086">1086</a>     · have hst&#x27; : s + 1 = t + 1 := hst</span>
+<span id="L1087"><a href="#L1087">1087</a>       rw [hst&#x27;]</span>
+<span id="L1088"><a href="#L1088">1088</a>       exact h</span>
+<span id="L1089"><a href="#L1089">1089</a>     · have hprev : t + 1 ≤ s := by omega</span>
+<span id="L1090"><a href="#L1090">1090</a>       have hdead_s : (loneLine A ω s).2.dead = true := ih hprev</span>
+<span id="L1091"><a href="#L1091">1091</a>       have hrec : loneLine A ω (s + 1) = loneStep A ω s (loneLine A ω s) := rfl</span>
+<span id="L1092"><a href="#L1092">1092</a>       rw [hrec]</span>
+<span id="L1093"><a href="#L1093">1093</a>       simp [loneStep, hdead_s]</span>
+<span id="L1094"><a href="#L1094">1094</a> </span>
+<span id="L1095"><a href="#L1095">1095</a> /-- A terminated lone agent does not move and does not change its state. -/</span>
+<span id="L1096"><a href="#L1096">1096</a> lemma loneLine_stable (A : Algo Q R) (ω : ℕ → R) (s : ℕ)</span>
+<span id="L1097"><a href="#L1097">1097</a>     (h : (loneLine A ω s).2.dead = true) :</span>
+<span id="L1098"><a href="#L1098">1098</a>     (loneLine A ω (s + 1)).1 = (loneLine A ω s).1 ∧</span>
+<span id="L1099"><a href="#L1099">1099</a>       (loneLine A ω (s + 1)).2 = (loneLine A ω s).2 := by</span>
+<span id="L1100"><a href="#L1100">1100</a>   have hrec : loneLine A ω (s + 1) = loneStep A ω s (loneLine A ω s) := rfl</span>
+<span id="L1101"><a href="#L1101">1101</a>   rw [hrec]</span>
+<span id="L1102"><a href="#L1102">1102</a>   simp [loneStep, h]</span>
+<span id="L1103"><a href="#L1103">1103</a> </span>
+<span id="L1104"><a href="#L1104">1104</a> /-- If the lone agent is still active at round `r`, then `r ≤ t`. -/</span>
+<span id="L1105"><a href="#L1105">1105</a> lemma loneLine_alive_le (A : Algo Q R) (ω : ℕ → R) (t : ℕ)</span>
+<span id="L1106"><a href="#L1106">1106</a>     (hdead : (loneLine A ω (t + 1)).2.dead = true) (r : ℕ)</span>
+<span id="L1107"><a href="#L1107">1107</a>     (hlive : (loneLine A ω r).2.dead = false) : r ≤ t := by</span>
+<span id="L1108"><a href="#L1108">1108</a>   by_contra hcon</span>
+<span id="L1109"><a href="#L1109">1109</a>   have hr : t &lt; r := Nat.lt_of_not_ge hcon</span>
+<span id="L1110"><a href="#L1110">1110</a>   have hdead_r : (loneLine A ω r).2.dead = true :=</span>
+<span id="L1111"><a href="#L1111">1111</a>     loneLine_dead_mono A ω t hdead r (Nat.succ_le_of_lt hr)</span>
+<span id="L1112"><a href="#L1112">1112</a>   rw [hlive] at hdead_r</span>
+<span id="L1113"><a href="#L1113">1113</a>   exact Bool.false_ne_true hdead_r</span>
+<span id="L1114"><a href="#L1114">1114</a> </span>
+<span id="L1115"><a href="#L1115">1115</a> /-- **The coupling lemma** (report, §3, Step 3), in the form where the node `u` is given by</span>
+<span id="L1116"><a href="#L1116">1116</a> an integer representative `ū` with `2t + 1 ≤ ū ≤ n - 2t - 1`; this is the condition</span>
+<span id="L1117"><a href="#L1117">1117</a> `dist(u, 0) ≥ 2t + 1` of the report (see `coupling`).</span>
+<span id="L1118"><a href="#L1118">1118</a> </span>
+<span id="L1119"><a href="#L1119">1119</a> Give every agent the same coins in the combined instance `I` as in its isolated run.  If the</span>
+<span id="L1120"><a href="#L1120">1120</a> lone agent has terminated by round `t` in its isolated run, then every agent&#x27;s position and</span>
+<span id="L1121"><a href="#L1121">1121</a> state in `I` equal those in its isolated run, at every round. -/</span>
+<span id="L1122"><a href="#L1122">1122</a> theorem coupling_aux (A : Algo Q R) (m : ℕ) (n : ℕ) (hn : n = m + 1)</span>
+<span id="L1123"><a href="#L1123">1123</a>     (ωG : Fin m → ℕ → R) (ωc : ℕ → R) (u : ZMod n) (ū : ℤ) (t : ℕ)</span>
+<span id="L1124"><a href="#L1124">1124</a>     (hū : u = (ū : ZMod n))</span>
+<span id="L1125"><a href="#L1125">1125</a>     (h1 : 2 * t + 1 ≤ ū) (h2 : ū + (2 * t + 1) ≤ n)</span>
+<span id="L1126"><a href="#L1126">1126</a>     (hdead : (loneLine A ωc (t + 1)).2.dead = true) :</span>
+<span id="L1127"><a href="#L1127">1127</a>     ∀ r : ℕ,</span>
+<span id="L1128"><a href="#L1128">1128</a>       (∀ j : Fin m, (run A (instCoins ωG ωc) (combCfg A n u) r (some j)).1</span>
+<span id="L1129"><a href="#L1129">1129</a>           = (run A (instCoins ωG ωc) (groupCfg A n) r (some j)).1 ∧</span>
+<span id="L1130"><a href="#L1130">1130</a>         (run A (instCoins ωG ωc) (combCfg A n u) r (some j)).2</span>
+<span id="L1131"><a href="#L1131">1131</a>           = (run A (instCoins ωG ωc) (groupCfg A n) r (some j)).2) ∧</span>
+<span id="L1132"><a href="#L1132">1132</a>       ((run A (instCoins ωG ωc) (combCfg A n u) r none).1</span>
+<span id="L1133"><a href="#L1133">1133</a>           = u + ((loneLine A ωc r).1 : ZMod n)) ∧</span>
+<span id="L1134"><a href="#L1134">1134</a>       ((run A (instCoins ωG ωc) (combCfg A n u) r none).2 = (loneLine A ωc r).2) := by</span>
+<span id="L1135"><a href="#L1135">1135</a>   intro r</span>
+<span id="L1136"><a href="#L1136">1136</a>   induction r with</span>
+<span id="L1137"><a href="#L1137">1137</a>   | zero =&gt;</span>
+<span id="L1138"><a href="#L1138">1138</a>     refine ⟨?_, ?_, ?_⟩</span>
+<span id="L1139"><a href="#L1139">1139</a>     · intro j</span>
+<span id="L1140"><a href="#L1140">1140</a>       exact ⟨rfl, rfl⟩</span>
+<span id="L1141"><a href="#L1141">1141</a>     · simp [run, loneLine, combCfg, add_zero]</span>
+<span id="L1142"><a href="#L1142">1142</a>     · simp [run, loneLine, combCfg, initAgent]</span>
+<span id="L1143"><a href="#L1143">1143</a>   | succ r ih =&gt;</span>
+<span id="L1144"><a href="#L1144">1144</a>     obtain ⟨hG, hcpos, hcstate⟩ := ih</span>
+<span id="L1145"><a href="#L1145">1145</a>     -- the lone agent is either terminated, or still active and not past round `t`</span>
+<span id="L1146"><a href="#L1146">1146</a>     have hcase : (run A (instCoins ωG ωc) (combCfg A n u) r none).2.dead = true ∨</span>
+<span id="L1147"><a href="#L1147">1147</a>         ((loneLine A ωc r).2.dead = false ∧ r ≤ t) := by</span>
+<span id="L1148"><a href="#L1148">1148</a>       by_cases hd : (run A (instCoins ωG ωc) (combCfg A n u) r none).2.dead = true</span>
+<span id="L1149"><a href="#L1149">1149</a>       · exact Or.inl hd</span>
+<span id="L1150"><a href="#L1150">1150</a>       · right</span>
+<span id="L1151"><a href="#L1151">1151</a>         have hlive : (loneLine A ωc r).2.dead = false := by</span>
+<span id="L1152"><a href="#L1152">1152</a>           have h2 : (run A (instCoins ωG ωc) (combCfg A n u) r none).2 = (loneLine A ωc r).2 := hcstate</span>
+<span id="L1153"><a href="#L1153">1153</a>           rw [h2] at hd</span>
+<span id="L1154"><a href="#L1154">1154</a>           exact Bool.eq_false_of_not_eq_true hd</span>
+<span id="L1155"><a href="#L1155">1155</a>         exact ⟨hlive, loneLine_alive_le A ωc t hdead r hlive⟩</span>
+<span id="L1156"><a href="#L1156">1156</a>     -- the view of a group agent is the same in the two runs</span>
+<span id="L1157"><a href="#L1157">1157</a>     have hview : ∀ j : Fin m,</span>
+<span id="L1158"><a href="#L1158">1158</a>         view (run A (instCoins ωG ωc) (combCfg A n u) r) (instCoins ωG ωc) r (some j)</span>
+<span id="L1159"><a href="#L1159">1159</a>         = view (run A (instCoins ωG ωc) (groupCfg A n) r) (instCoins ωG ωc) r (some j) := by</span>
+<span id="L1160"><a href="#L1160">1160</a>       intro j</span>
+<span id="L1161"><a href="#L1161">1161</a>       refine view_agree (instCoins ωG ωc) _ _ j r ?_ ?_ ?_ ?_</span>
+<span id="L1162"><a href="#L1162">1162</a>       · intro j&#x27;; exact (hG j&#x27;).1</span>
+<span id="L1163"><a href="#L1163">1163</a>       · intro j&#x27;; exact (hG j&#x27;).2</span>
+<span id="L1164"><a href="#L1164">1164</a>       · exact groupCfg_dummy_dead A m n ωG ωc r</span>
+<span id="L1165"><a href="#L1165">1165</a>       · rcases hcase with hd | ⟨hlive, hle⟩</span>
+<span id="L1166"><a href="#L1166">1166</a>         · exact Or.inl hd</span>
+<span id="L1167"><a href="#L1167">1167</a>         · right</span>
+<span id="L1168"><a href="#L1168">1168</a>           have hne : (run A (instCoins ωG ωc) (groupCfg A n) r (some j)).1</span>
+<span id="L1169"><a href="#L1169">1169</a>               ≠ (run A (instCoins ωG ωc) (combCfg A n u) r none).1 :=</span>
+<span id="L1170"><a href="#L1170">1170</a>             no_meeting_aux A m n hn ωG ωc u ū t hū h1 h2 r hle j hcpos</span>
+<span id="L1171"><a href="#L1171">1171</a>           exact fun heq =&gt; hne (((hG j).1 ▸ heq).symm)</span>
+<span id="L1172"><a href="#L1172">1172</a>     -- the group agents&#x27; next states and positions agree</span>
+<span id="L1173"><a href="#L1173">1173</a>     have hstepG : ∀ j : Fin m,</span>
+<span id="L1174"><a href="#L1174">1174</a>         (run A (instCoins ωG ωc) (combCfg A n u) (r + 1) (some j)).1</span>
+<span id="L1175"><a href="#L1175">1175</a>           = (run A (instCoins ωG ωc) (groupCfg A n) (r + 1) (some j)).1 ∧</span>
+<span id="L1176"><a href="#L1176">1176</a>         (run A (instCoins ωG ωc) (combCfg A n u) (r + 1) (some j)).2</span>
+<span id="L1177"><a href="#L1177">1177</a>           = (run A (instCoins ωG ωc) (groupCfg A n) (r + 1) (some j)).2 := by</span>
+<span id="L1178"><a href="#L1178">1178</a>       intro j</span>
+<span id="L1179"><a href="#L1179">1179</a>       have hrec1 : run A (instCoins ωG ωc) (combCfg A n u) (r + 1) (some j)</span>
+<span id="L1180"><a href="#L1180">1180</a>           = step A (run A (instCoins ωG ωc) (combCfg A n u) r) (instCoins ωG ωc) r (some j) := rfl</span>
+<span id="L1181"><a href="#L1181">1181</a>       have hrec2 : run A (instCoins ωG ωc) (groupCfg A n) (r + 1) (some j)</span>
+<span id="L1182"><a href="#L1182">1182</a>           = step A (run A (instCoins ωG ωc) (groupCfg A n) r) (instCoins ωG ωc) r (some j) := rfl</span>
+<span id="L1183"><a href="#L1183">1183</a>       rw [hrec1, hrec2]</span>
+<span id="L1184"><a href="#L1184">1184</a>       obtain ⟨h1, h2⟩ := step_agree A (run A (instCoins ωG ωc) (groupCfg A n) r)</span>
+<span id="L1185"><a href="#L1185">1185</a>         (run A (instCoins ωG ωc) (combCfg A n u) r) (instCoins ωG ωc) (instCoins ωG ωc) r (some j)</span>
+<span id="L1186"><a href="#L1186">1186</a>         rfl (hview j) (hG j).1 (hG j).2</span>
+<span id="L1187"><a href="#L1187">1187</a>       exact ⟨h1, h2⟩</span>
+<span id="L1188"><a href="#L1188">1188</a>     -- the view of the lone agent in the combined run is empty, unless it has terminated</span>
+<span id="L1189"><a href="#L1189">1189</a>     have hcv : view (run A (instCoins ωG ωc) (combCfg A n u) r) (instCoins ωG ωc) r none = 0 ∨</span>
+<span id="L1190"><a href="#L1190">1190</a>         (run A (instCoins ωG ωc) (combCfg A n u) r none).2.dead = true := by</span>
+<span id="L1191"><a href="#L1191">1191</a>       rcases hcase with hd | ⟨hlive, hle⟩</span>
+<span id="L1192"><a href="#L1192">1192</a>       · exact Or.inr hd</span>
+<span id="L1193"><a href="#L1193">1193</a>       · refine Or.inl ?_</span>
+<span id="L1194"><a href="#L1194">1194</a>         have hfilter : (Finset.univ.filter fun j&#x27; : Option (Fin m) =&gt;</span>
+<span id="L1195"><a href="#L1195">1195</a>             j&#x27; ≠ none ∧ ¬ ((run A (instCoins ωG ωc) (combCfg A n u) r j&#x27;).2.dead = true)</span>
+<span id="L1196"><a href="#L1196">1196</a>               ∧ (run A (instCoins ωG ωc) (combCfg A n u) r j&#x27;).1</span>
+<span id="L1197"><a href="#L1197">1197</a>                 = (run A (instCoins ωG ωc) (combCfg A n u) r none).1) = ∅ := by</span>
+<span id="L1198"><a href="#L1198">1198</a>           ext j&#x27;</span>
+<span id="L1199"><a href="#L1199">1199</a>           constructor</span>
+<span id="L1200"><a href="#L1200">1200</a>           · intro h</span>
+<span id="L1201"><a href="#L1201">1201</a>             rcases j&#x27; with _ | j</span>
+<span id="L1202"><a href="#L1202">1202</a>             · simp at h</span>
+<span id="L1203"><a href="#L1203">1203</a>             · have hne : (run A (instCoins ωG ωc) (groupCfg A n) r (some j)).1</span>
+<span id="L1204"><a href="#L1204">1204</a>                   ≠ (run A (instCoins ωG ωc) (combCfg A n u) r none).1 :=</span>
+<span id="L1205"><a href="#L1205">1205</a>                 no_meeting_aux A m n hn ωG ωc u ū t hū h1 h2 r hle j hcpos</span>
+<span id="L1206"><a href="#L1206">1206</a>               have h1 := (Finset.mem_filter.mp h).2</span>
+<span id="L1207"><a href="#L1207">1207</a>               exact (hne ((hG j).1 ▸ h1.2.2)).elim</span>
+<span id="L1208"><a href="#L1208">1208</a>           · intro h</span>
+<span id="L1209"><a href="#L1209">1209</a>             simp at h</span>
+<span id="L1210"><a href="#L1210">1210</a>         unfold view</span>
+<span id="L1211"><a href="#L1211">1211</a>         rw [hfilter]</span>
+<span id="L1212"><a href="#L1212">1212</a>         simp</span>
+<span id="L1213"><a href="#L1213">1213</a>     -- the lone agent in the combined run</span>
+<span id="L1214"><a href="#L1214">1214</a>     have hpos1 : (run A (instCoins ωG ωc) (combCfg A n u) (r + 1) none).1</span>
+<span id="L1215"><a href="#L1215">1215</a>         = u + ((loneLine A ωc (r + 1)).1 : ZMod n) := by</span>
+<span id="L1216"><a href="#L1216">1216</a>       rcases hcase with hd | ⟨hlive, hle⟩</span>
+<span id="L1217"><a href="#L1217">1217</a>       · -- the lone agent has terminated: it does not move</span>
+<span id="L1218"><a href="#L1218">1218</a>         have hdead : (loneLine A ωc r).2.dead = true := by</span>
+<span id="L1219"><a href="#L1219">1219</a>           have h2 : (run A (instCoins ωG ωc) (combCfg A n u) r none).2 = (loneLine A ωc r).2 := hcstate</span>
+<span id="L1220"><a href="#L1220">1220</a>           rw [h2] at hd</span>
+<span id="L1221"><a href="#L1221">1221</a>           exact hd</span>
+<span id="L1222"><a href="#L1222">1222</a>         have hstable := loneLine_stable A ωc r hdead</span>
+<span id="L1223"><a href="#L1223">1223</a>         have hstab2 := run_dead_stable&#x27; A (instCoins ωG ωc) (combCfg A n u) r none hd</span>
+<span id="L1224"><a href="#L1224">1224</a>         rw [hstab2.1, hcpos, hstable.1]</span>
+<span id="L1225"><a href="#L1225">1225</a>       · -- the lone agent is active: its view is empty and it behaves as in the lone run</span>
+<span id="L1226"><a href="#L1226">1226</a>         have hcv&#x27; : view (run A (instCoins ωG ωc) (combCfg A n u) r) (instCoins ωG ωc) r none = 0 := by</span>
+<span id="L1227"><a href="#L1227">1227</a>           rcases hcv with h | h</span>
+<span id="L1228"><a href="#L1228">1228</a>           · exact h</span>
+<span id="L1229"><a href="#L1229">1229</a>           · have h2 : (run A (instCoins ωG ωc) (combCfg A n u) r none).2 = (loneLine A ωc r).2 := hcstate</span>
+<span id="L1230"><a href="#L1230">1230</a>             rw [h2] at h</span>
+<span id="L1231"><a href="#L1231">1231</a>             exact absurd h (by rw [hlive]; simp)</span>
+<span id="L1232"><a href="#L1232">1232</a>         have hcomb : (run A (instCoins ωG ωc) (combCfg A n u) r none)</span>
+<span id="L1233"><a href="#L1233">1233</a>             = ((u + ((loneLine A ωc r).1 : ZMod n)), (loneLine A ωc r).2) :=</span>
+<span id="L1234"><a href="#L1234">1234</a>           Prod.ext hcpos hcstate</span>
+<span id="L1235"><a href="#L1235">1235</a>         have hlr : (run A (loneCoins ωc) (loneCfg A u) r 0)</span>
+<span id="L1236"><a href="#L1236">1236</a>             = ((u + ((loneLine A ωc r).1 : ZMod n)), (loneLine A ωc r).2) := lone_ring_run A ωc n u r</span>
+<span id="L1237"><a href="#L1237">1237</a>         have hrec : run A (instCoins ωG ωc) (combCfg A n u) (r + 1) none</span>
+<span id="L1238"><a href="#L1238">1238</a>             = step A (run A (instCoins ωG ωc) (combCfg A n u) r) (instCoins ωG ωc) r none := rfl</span>
+<span id="L1239"><a href="#L1239">1239</a>         have hrec2 : run A (loneCoins ωc) (loneCfg A u) (r + 1) 0</span>
+<span id="L1240"><a href="#L1240">1240</a>             = step A (run A (loneCoins ωc) (loneCfg A u) r) (loneCoins ωc) r 0 := rfl</span>
+<span id="L1241"><a href="#L1241">1241</a>         have hstep : step A (run A (instCoins ωG ωc) (combCfg A n u) r) (instCoins ωG ωc) r none</span>
+<span id="L1242"><a href="#L1242">1242</a>             = step A (run A (loneCoins ωc) (loneCfg A u) r) (loneCoins ωc) r 0 := by</span>
+<span id="L1243"><a href="#L1243">1243</a>           simp only [step]</span>
+<span id="L1244"><a href="#L1244">1244</a>           rw [hcomb, hlr]</span>
+<span id="L1245"><a href="#L1245">1245</a>           rw [hcv&#x27;, view_lone]</span>
+<span id="L1246"><a href="#L1246">1246</a>           simp only [instCoins, loneCoins]</span>
+<span id="L1247"><a href="#L1247">1247</a>         rw [hrec]</span>
+<span id="L1248"><a href="#L1248">1248</a>         rw [hstep]</span>
+<span id="L1249"><a href="#L1249">1249</a>         rw [← hrec2]</span>
+<span id="L1250"><a href="#L1250">1250</a>         have hlr&#x27; : (run A (loneCoins ωc) (loneCfg A u) (r + 1) 0)</span>
+<span id="L1251"><a href="#L1251">1251</a>             = ((u + ((loneLine A ωc (r + 1)).1 : ZMod n)), (loneLine A ωc (r + 1)).2) :=</span>
+<span id="L1252"><a href="#L1252">1252</a>           lone_ring_run A ωc n u (r + 1)</span>
+<span id="L1253"><a href="#L1253">1253</a>         rw [hlr&#x27;]</span>
+<span id="L1254"><a href="#L1254">1254</a>     have hstate1 : (run A (instCoins ωG ωc) (combCfg A n u) (r + 1) none).2</span>
+<span id="L1255"><a href="#L1255">1255</a>         = (loneLine A ωc (r + 1)).2 := by</span>
+<span id="L1256"><a href="#L1256">1256</a>       rcases hcase with hd | ⟨hlive, hle⟩</span>
+<span id="L1257"><a href="#L1257">1257</a>       · have hdead : (loneLine A ωc r).2.dead = true := by</span>
+<span id="L1258"><a href="#L1258">1258</a>           have h2 : (run A (instCoins ωG ωc) (combCfg A n u) r none).2 = (loneLine A ωc r).2 := hcstate</span>
+<span id="L1259"><a href="#L1259">1259</a>           rw [h2] at hd</span>
+<span id="L1260"><a href="#L1260">1260</a>           exact hd</span>
+<span id="L1261"><a href="#L1261">1261</a>         have hstable := loneLine_stable A ωc r hdead</span>
+<span id="L1262"><a href="#L1262">1262</a>         have hstab2 := run_dead_stable&#x27; A (instCoins ωG ωc) (combCfg A n u) r none hd</span>
+<span id="L1263"><a href="#L1263">1263</a>         rw [hstab2.2, hcstate, hstable.2]</span>
+<span id="L1264"><a href="#L1264">1264</a>       · have hcv&#x27; : view (run A (instCoins ωG ωc) (combCfg A n u) r) (instCoins ωG ωc) r none = 0 := by</span>
+<span id="L1265"><a href="#L1265">1265</a>           rcases hcv with h | h</span>
+<span id="L1266"><a href="#L1266">1266</a>           · exact h</span>
+<span id="L1267"><a href="#L1267">1267</a>           · have h2 : (run A (instCoins ωG ωc) (combCfg A n u) r none).2 = (loneLine A ωc r).2 := hcstate</span>
+<span id="L1268"><a href="#L1268">1268</a>             rw [h2] at h</span>
+<span id="L1269"><a href="#L1269">1269</a>             exact absurd h (by rw [hlive]; simp)</span>
+<span id="L1270"><a href="#L1270">1270</a>         have hcomb : (run A (instCoins ωG ωc) (combCfg A n u) r none)</span>
+<span id="L1271"><a href="#L1271">1271</a>             = ((u + ((loneLine A ωc r).1 : ZMod n)), (loneLine A ωc r).2) :=</span>
+<span id="L1272"><a href="#L1272">1272</a>           Prod.ext hcpos hcstate</span>
+<span id="L1273"><a href="#L1273">1273</a>         have hlr : (run A (loneCoins ωc) (loneCfg A u) r 0)</span>
+<span id="L1274"><a href="#L1274">1274</a>             = ((u + ((loneLine A ωc r).1 : ZMod n)), (loneLine A ωc r).2) := lone_ring_run A ωc n u r</span>
+<span id="L1275"><a href="#L1275">1275</a>         have hrec2 : run A (loneCoins ωc) (loneCfg A u) (r + 1) 0</span>
+<span id="L1276"><a href="#L1276">1276</a>             = step A (run A (loneCoins ωc) (loneCfg A u) r) (loneCoins ωc) r 0 := rfl</span>
+<span id="L1277"><a href="#L1277">1277</a>         have hstep : step A (run A (instCoins ωG ωc) (combCfg A n u) r) (instCoins ωG ωc) r none</span>
+<span id="L1278"><a href="#L1278">1278</a>             = step A (run A (loneCoins ωc) (loneCfg A u) r) (loneCoins ωc) r 0 := by</span>
+<span id="L1279"><a href="#L1279">1279</a>           simp only [step]</span>
+<span id="L1280"><a href="#L1280">1280</a>           rw [hcomb, hlr]</span>
+<span id="L1281"><a href="#L1281">1281</a>           rw [hcv&#x27;, view_lone]</span>
+<span id="L1282"><a href="#L1282">1282</a>           simp only [instCoins, loneCoins]</span>
+<span id="L1283"><a href="#L1283">1283</a>         have hrec : run A (instCoins ωG ωc) (combCfg A n u) (r + 1) none</span>
+<span id="L1284"><a href="#L1284">1284</a>             = step A (run A (instCoins ωG ωc) (combCfg A n u) r) (instCoins ωG ωc) r none := rfl</span>
+<span id="L1285"><a href="#L1285">1285</a>         rw [hrec]</span>
+<span id="L1286"><a href="#L1286">1286</a>         rw [hstep]</span>
+<span id="L1287"><a href="#L1287">1287</a>         rw [← hrec2]</span>
+<span id="L1288"><a href="#L1288">1288</a>         have hlr&#x27; : (run A (loneCoins ωc) (loneCfg A u) (r + 1) 0)</span>
+<span id="L1289"><a href="#L1289">1289</a>             = ((u + ((loneLine A ωc (r + 1)).1 : ZMod n)), (loneLine A ωc (r + 1)).2) :=</span>
+<span id="L1290"><a href="#L1290">1290</a>           lone_ring_run A ωc n u (r + 1)</span>
+<span id="L1291"><a href="#L1291">1291</a>         rw [hlr&#x27;]</span>
+<span id="L1292"><a href="#L1292">1292</a>     exact ⟨hstepG, hpos1, hstate1⟩</span>
+<span id="L1293"><a href="#L1293">1293</a> </span>
+<span id="L1294"><a href="#L1294">1294</a> /-- **The coupling lemma** (report, §3, Step 3).  Give every agent the same coins in the</span>
+<span id="L1295"><a href="#L1295">1295</a> combined instance `I` as in its isolated run.  If the lone agent has terminated by round `t`</span>
+<span id="L1296"><a href="#L1296">1296</a> in its isolated run, and `dist(u, 0) ≥ 2t + 1`, then every agent&#x27;s position and state in `I`</span>
+<span id="L1297"><a href="#L1297">1297</a> equal those in its isolated run, at every round. -/</span>
+<span id="L1298"><a href="#L1298">1298</a> theorem coupling (A : Algo Q R) (m : ℕ) (n : ℕ) (hn : n = m + 1)</span>
+<span id="L1299"><a href="#L1299">1299</a>     (ωG : Fin m → ℕ → R) (ωc : ℕ → R) (u : ZMod n) (t : ℕ)</span>
+<span id="L1300"><a href="#L1300">1300</a>     (hfar : rdist n u 0 ≥ 2 * t + 1)</span>
+<span id="L1301"><a href="#L1301">1301</a>     (hdead : (loneLine A ωc (t + 1)).2.dead = true) :</span>
+<span id="L1302"><a href="#L1302">1302</a>     ∀ r : ℕ,</span>
+<span id="L1303"><a href="#L1303">1303</a>       (∀ j : Fin m, (run A (instCoins ωG ωc) (combCfg A n u) r (some j)).1</span>
+<span id="L1304"><a href="#L1304">1304</a>           = (run A (instCoins ωG ωc) (groupCfg A n) r (some j)).1 ∧</span>
+<span id="L1305"><a href="#L1305">1305</a>         (run A (instCoins ωG ωc) (combCfg A n u) r (some j)).2</span>
+<span id="L1306"><a href="#L1306">1306</a>           = (run A (instCoins ωG ωc) (groupCfg A n) r (some j)).2) ∧</span>
+<span id="L1307"><a href="#L1307">1307</a>       ((run A (instCoins ωG ωc) (combCfg A n u) r none).1</span>
+<span id="L1308"><a href="#L1308">1308</a>           = u + ((loneLine A ωc r).1 : ZMod n)) ∧</span>
+<span id="L1309"><a href="#L1309">1309</a>       ((run A (instCoins ωG ωc) (combCfg A n u) r none).2 = (loneLine A ωc r).2) := by</span>
+<span id="L1310"><a href="#L1310">1310</a>   letI : NeZero n := ⟨by omega⟩</span>
+<span id="L1311"><a href="#L1311">1311</a>   obtain ⟨h1, h2⟩ := (rdist_zero_ge u t).mp hfar</span>
+<span id="L1312"><a href="#L1312">1312</a>   have hū : u = ((u.val : ℤ) : ZMod n) :=</span>
+<span id="L1313"><a href="#L1313">1313</a>     (ZMod.natCast_zmod_val u).symm.trans (Int.cast_natCast (R := ZMod n) (u.val)).symm</span>
+<span id="L1314"><a href="#L1314">1314</a>   have h1&#x27; : (2 : ℤ) * (t : ℤ) + 1 ≤ (u.val : ℤ) := by omega</span>
+<span id="L1315"><a href="#L1315">1315</a>   have h2&#x27; : (u.val : ℤ) + (2 : ℤ) * (t : ℤ) + 1 ≤ (n : ℤ) := by omega</span>
+<span id="L1316"><a href="#L1316">1316</a>   exact coupling_aux A m n hn ωG ωc u (u.val : ℤ) t hū h1&#x27; h2&#x27; hdead</span>
+<span id="L1317"><a href="#L1317">1317</a> </span>
+<span id="L1318"><a href="#L1318">1318</a> /-! ## The deterministic consequence and the corollary -/</span>
+<span id="L1319"><a href="#L1319">1319</a> </span>
+<span id="L1320"><a href="#L1320">1320</a> /-- **The deterministic consequence** (report, §3, Step 3, end).  If the isolated run of the</span>
+<span id="L1321"><a href="#L1321">1321</a> group ends with an agent on `zstar`, and the lone agent terminates on `zstar` as well, then</span>
+<span id="L1322"><a href="#L1322">1322</a> the combined instance `I` fails: the two agents are on the same node, so the final</span>
+<span id="L1323"><a href="#L1323">1323</a> configuration of `I` is not dispersed. -/</span>
+<span id="L1324"><a href="#L1324">1324</a> theorem combined_run_fails (A : Algo Q R) (m : ℕ) (n : ℕ) (hn : n = m + 1)</span>
+<span id="L1325"><a href="#L1325">1325</a>     (ωG : Fin m → ℕ → R) (ωc : ℕ → R) (u : ZMod n) (ū : ℤ) (t : ℕ)</span>
+<span id="L1326"><a href="#L1326">1326</a>     (hū : u = (ū : ZMod n)) (h1 : 2 * t + 1 ≤ ū) (h2 : ū + (2 * t + 1) ≤ n)</span>
+<span id="L1327"><a href="#L1327">1327</a>     (hdead : (loneLine A ωc (t + 1)).2.dead = true)</span>
+<span id="L1328"><a href="#L1328">1328</a>     (zstar : ZMod n) (T : ℕ)</span>
+<span id="L1329"><a href="#L1329">1329</a>     (hGdead : ∀ j : Fin m, (run A (instCoins ωG ωc) (groupCfg A n) T (some j)).2.dead = true)</span>
+<span id="L1330"><a href="#L1330">1330</a>     (hzstar : ∃ j : Fin m, (run A (instCoins ωG ωc) (groupCfg A n) T (some j)).1 = zstar)</span>
+<span id="L1331"><a href="#L1331">1331</a>     (hzc : (run A (instCoins ωG ωc) (combCfg A n u) (t + 1) none).1 = zstar) :</span>
+<span id="L1332"><a href="#L1332">1332</a>     ¬ Succeeds A (combCfg A n u) (instCoins ωG ωc) := by</span>
+<span id="L1333"><a href="#L1333">1333</a>   rintro ⟨T&#x27;, hT&#x27;⟩</span>
+<span id="L1334"><a href="#L1334">1334</a>   have hdead&#x27; : ∀ i : Option (Fin m), (run A (instCoins ωG ωc) (combCfg A n u) T&#x27; i).2.dead = true :=</span>
+<span id="L1335"><a href="#L1335">1335</a>     fun i =&gt; (hT&#x27; i).1</span>
+<span id="L1336"><a href="#L1336">1336</a>   have hdis : ∀ i j : Option (Fin m), i ≠ j →</span>
+<span id="L1337"><a href="#L1337">1337</a>       (run A (instCoins ωG ωc) (combCfg A n u) T&#x27; i).1</span>
+<span id="L1338"><a href="#L1338">1338</a>         ≠ (run A (instCoins ωG ωc) (combCfg A n u) T&#x27; j).1 :=</span>
+<span id="L1339"><a href="#L1339">1339</a>     fun i j hne =&gt; (hT&#x27; i).2 i j hne</span>
+<span id="L1340"><a href="#L1340">1340</a>   obtain ⟨j, hj⟩ := hzstar</span>
+<span id="L1341"><a href="#L1341">1341</a>   -- the group agent `j` is on `zstar` in the combined instance too</span>
+<span id="L1342"><a href="#L1342">1342</a>   have hcoupleT := coupling_aux A m n hn ωG ωc u ū t hū h1 h2 hdead T</span>
+<span id="L1343"><a href="#L1343">1343</a>   have hcoupleT&#x27; := coupling_aux A m n hn ωG ωc u ū t hū h1 h2 hdead T&#x27;</span>
+<span id="L1344"><a href="#L1344">1344</a>   have hdeadT&#x27; : (run A (instCoins ωG ωc) (groupCfg A n) T&#x27; (some j)).2.dead = true := by</span>
+<span id="L1345"><a href="#L1345">1345</a>     have h2 := (hcoupleT&#x27;.1 j).2</span>
+<span id="L1346"><a href="#L1346">1346</a>     exact h2.symm ▸ hdead&#x27; (some j)</span>
+<span id="L1347"><a href="#L1347">1347</a>   have hgroupT&#x27; : (run A (instCoins ωG ωc) (groupCfg A n) T&#x27; (some j)).1</span>
+<span id="L1348"><a href="#L1348">1348</a>       = (run A (instCoins ωG ωc) (groupCfg A n) T (some j)).1 := by</span>
+<span id="L1349"><a href="#L1349">1349</a>     by_cases hle : T ≤ T&#x27;</span>
+<span id="L1350"><a href="#L1350">1350</a>     · exact (run_dead_pos_const A (instCoins ωG ωc) (groupCfg A n) (some j) T T&#x27; hle (hGdead j)).2.symm</span>
+<span id="L1351"><a href="#L1351">1351</a>     · exact (run_dead_pos_const A (instCoins ωG ωc) (groupCfg A n) (some j) T&#x27; T (by omega)</span>
+<span id="L1352"><a href="#L1352">1352</a>         hdeadT&#x27;).2</span>
+<span id="L1353"><a href="#L1353">1353</a>   have h1&#x27; : (run A (instCoins ωG ωc) (combCfg A n u) T&#x27; (some j)).1 = zstar := by</span>
+<span id="L1354"><a href="#L1354">1354</a>     have hposT&#x27; := (hcoupleT&#x27;.1 j).1</span>
+<span id="L1355"><a href="#L1355">1355</a>     rw [hposT&#x27;, hgroupT&#x27;]</span>
+<span id="L1356"><a href="#L1356">1356</a>     exact hj</span>
+<span id="L1357"><a href="#L1357">1357</a>   -- the lone agent is on `zstar` in the combined instance</span>
+<span id="L1358"><a href="#L1358">1358</a>   have hdead0 : (run A (instCoins ωG ωc) (combCfg A n u) (t + 1) none).2.dead = true := by</span>
+<span id="L1359"><a href="#L1359">1359</a>     have h2 := (coupling_aux A m n hn ωG ωc u ū t hū h1 h2 hdead (t + 1)).2.2</span>
+<span id="L1360"><a href="#L1360">1360</a>     rw [h2]</span>
+<span id="L1361"><a href="#L1361">1361</a>     exact hdead</span>
+<span id="L1362"><a href="#L1362">1362</a>   have h2&#x27; : (run A (instCoins ωG ωc) (combCfg A n u) T&#x27; none).1 = zstar := by</span>
+<span id="L1363"><a href="#L1363">1363</a>     have hconst : (run A (instCoins ωG ωc) (combCfg A n u) (t + 1) none).1</span>
+<span id="L1364"><a href="#L1364">1364</a>         = (run A (instCoins ωG ωc) (combCfg A n u) T&#x27; none).1 := by</span>
+<span id="L1365"><a href="#L1365">1365</a>       by_cases hle : t + 1 ≤ T&#x27;</span>
+<span id="L1366"><a href="#L1366">1366</a>       · exact (run_dead_pos_const A (instCoins ωG ωc) (combCfg A n u) none (t + 1) T&#x27; hle hdead0).2</span>
+<span id="L1367"><a href="#L1367">1367</a>       · exact ((run_dead_pos_const A (instCoins ωG ωc) (combCfg A n u) none T&#x27; (t + 1) (by omega)</span>
+<span id="L1368"><a href="#L1368">1368</a>           (hdead&#x27; none)).2).symm</span>
+<span id="L1369"><a href="#L1369">1369</a>     exact hconst.symm.trans hzc</span>
+<span id="L1370"><a href="#L1370">1370</a>   exact hdis (some j) none (by simp) (h1&#x27;.trans (h2&#x27;.symm.trans rfl))</span>
+<span id="L1371"><a href="#L1371">1371</a> </span>
+<span id="L1372"><a href="#L1372">1372</a> /-- **Corollary (no uniform deterministic algorithm), intermediate form.**  No uniform</span>
+<span id="L1373"><a href="#L1373">1373</a> deterministic algorithm solves terminating dispersion in the model `M_inv`.</span>
+<span id="L1374"><a href="#L1374">1374</a> </span>
+<span id="L1375"><a href="#L1375">1375</a> This is the same statement as `no_deterministic_dispersion&#x27;`, but the hypothesis is stated</span>
+<span id="L1376"><a href="#L1376">1376</a> for the runs that carry the dummy agent: the isolated run of the group is `groupCfg`, whose</span>
+<span id="L1377"><a href="#L1377">1377</a> success condition also asks that no group agent ends on the node `0` of the dummy.  The</span>
+<span id="L1378"><a href="#L1378">1378</a> hypothesis is therefore *stronger* than &quot;the algorithm solves dispersion&quot; (see</span>
+<span id="L1379"><a href="#L1379">1379</a> `no_deterministic_dispersion&#x27;` for the statement in terms of the genuine instances, and the</span>
+<span id="L1380"><a href="#L1380">1380</a> dummy lemma for the transfer). -/</span>
+<span id="L1381"><a href="#L1381">1381</a> theorem no_deterministic_dispersion (Q : Type) (A : Algo Q Unit) :</span>
+<span id="L1382"><a href="#L1382">1382</a>     ¬ (∀ (m : ℕ) (u : ZMod (m + 1)),</span>
+<span id="L1383"><a href="#L1383">1383</a>         Succeeds A (combCfg (m := m) A (m + 1) u) (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()))</span>
+<span id="L1384"><a href="#L1384">1384</a>         ∧ Succeeds A (groupCfg (m := m) A (m + 1)) (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()))</span>
+<span id="L1385"><a href="#L1385">1385</a>         ∧ Succeeds A (loneCfg A (0 : ZMod 3)) (loneCoins (fun _ =&gt; ()))) := by</span>
+<span id="L1386"><a href="#L1386">1386</a>   intro hsucc</span>
+<span id="L1387"><a href="#L1387">1387</a>   -- Step 1: the lone agent, alone on a ring, terminates; let `t` be the last round of</span>
+<span id="L1388"><a href="#L1388">1388</a>   -- activity and `x` its displacement.</span>
+<span id="L1389"><a href="#L1389">1389</a>   obtain ⟨T, hT⟩ := (hsucc 0 0).2.2</span>
+<span id="L1390"><a href="#L1390">1390</a>   have hdeadT : (loneLine A (fun _ =&gt; ()) T).2.dead = true := by</span>
+<span id="L1391"><a href="#L1391">1391</a>     have h0 := hT 0</span>
+<span id="L1392"><a href="#L1392">1392</a>     rw [lone_ring_run A (fun _ =&gt; ()) 3 (0 : ZMod 3) T] at h0</span>
+<span id="L1393"><a href="#L1393">1393</a>     exact h0.1</span>
+<span id="L1394"><a href="#L1394">1394</a>   have hT1 : 1 ≤ T := by</span>
+<span id="L1395"><a href="#L1395">1395</a>     have h0 : (run A (loneCoins (fun _ =&gt; ())) (loneCfg A (0 : ZMod 3)) 0 0).2.dead = false := rfl</span>
+<span id="L1396"><a href="#L1396">1396</a>     by_contra hcon</span>
+<span id="L1397"><a href="#L1397">1397</a>     have : T = 0 := by omega</span>
+<span id="L1398"><a href="#L1398">1398</a>     subst this</span>
+<span id="L1399"><a href="#L1399">1399</a>     exact absurd (hT 0).1 (by rw [h0]; simp)</span>
+<span id="L1400"><a href="#L1400">1400</a>   set t := T - 1 with ht</span>
+<span id="L1401"><a href="#L1401">1401</a>   have hteq : (t + 1 : ℕ) = T := by omega</span>
+<span id="L1402"><a href="#L1402">1402</a>   have hdead0 : (loneLine A (fun _ =&gt; ()) (t + 1)).2.dead = true := by</span>
+<span id="L1403"><a href="#L1403">1403</a>     have h := hdeadT</span>
+<span id="L1404"><a href="#L1404">1404</a>     rw [← hteq] at h</span>
+<span id="L1405"><a href="#L1405">1405</a>     exact h</span>
+<span id="L1406"><a href="#L1406">1406</a>   set x : ℤ := (loneLine A (fun _ =&gt; ()) (t + 1)).1 with hxdef</span>
+<span id="L1407"><a href="#L1407">1407</a>   have hx1 : -(t + 1 : ℤ) ≤ x ∧ x ≤ (t + 1 : ℤ) := natAbs_bounds x (t + 1) (by</span>
+<span id="L1408"><a href="#L1408">1408</a>     rw [hxdef]</span>
+<span id="L1409"><a href="#L1409">1409</a>     exact loneLine_speed A (fun _ =&gt; ()) (t + 1))</span>
+<span id="L1410"><a href="#L1410">1410</a>   -- Step 2: a big group at node `0`.</span>
+<span id="L1411"><a href="#L1411">1411</a>   set m := 6 * (t + 1) + 4 with hm</span>
+<span id="L1412"><a href="#L1412">1412</a>   have hn3 : 2 * (3 * (t + 1) + 1) + 1 ≤ m + 1 := by omega</span>
+<span id="L1413"><a href="#L1413">1413</a>   obtain ⟨T2, hT2⟩ := (hsucc m 0).2.1</span>
+<span id="L1414"><a href="#L1414">1414</a>   -- the final positions of the group</span>
+<span id="L1415"><a href="#L1415">1415</a>   let S : Finset (ZMod (m + 1)) :=</span>
+<span id="L1416"><a href="#L1416">1416</a>     (Finset.univ : Finset (Fin m)).image</span>
+<span id="L1417"><a href="#L1417">1417</a>       fun j =&gt; (run A (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()))</span>
+<span id="L1418"><a href="#L1418">1418</a>         (groupCfg (m := m) A (m + 1)) T2 (some j)).1</span>
+<span id="L1419"><a href="#L1419">1419</a>   have hinj : Function.Injective</span>
+<span id="L1420"><a href="#L1420">1420</a>       (fun j : Fin m =&gt; (run A (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()))</span>
+<span id="L1421"><a href="#L1421">1421</a>         (groupCfg (m := m) A (m + 1)) T2 (some j)).1) := by</span>
+<span id="L1422"><a href="#L1422">1422</a>     intro j1 j2 heq</span>
+<span id="L1423"><a href="#L1423">1423</a>     by_contra hne</span>
+<span id="L1424"><a href="#L1424">1424</a>     have hne&#x27; : some j1 ≠ some j2 := by</span>
+<span id="L1425"><a href="#L1425">1425</a>       intro hh</span>
+<span id="L1426"><a href="#L1426">1426</a>       exact hne (Option.some.inj hh)</span>
+<span id="L1427"><a href="#L1427">1427</a>     have h1 := (hT2 (some j1)).2 (some j1) (some j2) hne&#x27;</span>
+<span id="L1428"><a href="#L1428">1428</a>     have heq&#x27; : (run A (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()))</span>
+<span id="L1429"><a href="#L1429">1429</a>         (groupCfg (m := m) A (m + 1)) T2 (some j1)).1</span>
+<span id="L1430"><a href="#L1430">1430</a>         = (run A (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()))</span>
+<span id="L1431"><a href="#L1431">1431</a>         (groupCfg (m := m) A (m + 1)) T2 (some j2)).1 := heq</span>
+<span id="L1432"><a href="#L1432">1432</a>     rw [heq&#x27;] at h1</span>
+<span id="L1433"><a href="#L1433">1433</a>     exact h1 rfl</span>
+<span id="L1434"><a href="#L1434">1434</a>   have hcardS : S.card = m := by</span>
+<span id="L1435"><a href="#L1435">1435</a>     show ((Finset.univ : Finset (Fin m)).image</span>
+<span id="L1436"><a href="#L1436">1436</a>         (fun j =&gt; (run A (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()))</span>
+<span id="L1437"><a href="#L1437">1437</a>           (groupCfg (m := m) A (m + 1)) T2 (some j)).1)).card = m</span>
+<span id="L1438"><a href="#L1438">1438</a>     rw [Finset.card_image_of_injOn (Set.injOn_of_injective hinj)]</span>
+<span id="L1439"><a href="#L1439">1439</a>     simp</span>
+<span id="L1440"><a href="#L1440">1440</a>   have hdummy0 : (run A (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()))</span>
+<span id="L1441"><a href="#L1441">1441</a>       (groupCfg (m := m) A (m + 1)) T2 none).1 = 0 := by</span>
+<span id="L1442"><a href="#L1442">1442</a>     have hst := run_dead_pos_const A (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()))</span>
+<span id="L1443"><a href="#L1443">1443</a>       (groupCfg (m := m) A (m + 1)) none 0 T2 (by omega) (by rfl)</span>
+<span id="L1444"><a href="#L1444">1444</a>     have h0 : (run A (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()))</span>
+<span id="L1445"><a href="#L1445">1445</a>         (groupCfg (m := m) A (m + 1)) 0 none).1 = 0 := rfl</span>
+<span id="L1446"><a href="#L1446">1446</a>     have hh := hst.2</span>
+<span id="L1447"><a href="#L1447">1447</a>     rw [h0] at hh</span>
+<span id="L1448"><a href="#L1448">1448</a>     exact hh.symm</span>
+<span id="L1449"><a href="#L1449">1449</a>   have h0not : (0 : ZMod (m + 1)) ∉ S := by</span>
+<span id="L1450"><a href="#L1450">1450</a>     intro h0</span>
+<span id="L1451"><a href="#L1451">1451</a>     obtain ⟨j, hj, hjeq⟩ := Finset.mem_image.mp (show (0 : ZMod (m + 1)) ∈</span>
+<span id="L1452"><a href="#L1452">1452</a>         (Finset.univ : Finset (Fin m)).image</span>
+<span id="L1453"><a href="#L1453">1453</a>           (fun j =&gt; (run A (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()))</span>
+<span id="L1454"><a href="#L1454">1454</a>             (groupCfg (m := m) A (m + 1)) T2 (some j)).1) from h0)</span>
+<span id="L1455"><a href="#L1455">1455</a>     have hne : none ≠ some j := by simp</span>
+<span id="L1456"><a href="#L1456">1456</a>     have h1 := (hT2 none).2 none (some j) hne</span>
+<span id="L1457"><a href="#L1457">1457</a>     rw [hdummy0] at h1</span>
+<span id="L1458"><a href="#L1458">1458</a>     rw [hjeq] at h1</span>
+<span id="L1459"><a href="#L1459">1459</a>     exact h1 rfl</span>
+<span id="L1460"><a href="#L1460">1460</a>   -- Step 2 (the pigeonhole): a final position far from `0`</span>
+<span id="L1461"><a href="#L1461">1461</a>   letI : NeZero (m + 1) := ⟨by omega⟩</span>
+<span id="L1462"><a href="#L1462">1462</a>   have hnear := card_near_zero (n := m + 1) (3 * (t + 1) + 1) hn3</span>
+<span id="L1463"><a href="#L1463">1463</a>   have hex : ∃ zstar ∈ S, rdist (m + 1) zstar 0 ≥ 3 * (t + 1) + 2 := by</span>
+<span id="L1464"><a href="#L1464">1464</a>     by_contra hcon</span>
+<span id="L1465"><a href="#L1465">1465</a>     have hsub : S ⊆ Finset.univ.filter fun y : ZMod (m + 1) =&gt; rdist (m + 1) y 0 ≤ 3 * (t + 1) + 1 := by</span>
+<span id="L1466"><a href="#L1466">1466</a>       intro y hy</span>
+<span id="L1467"><a href="#L1467">1467</a>       have hlt : rdist (m + 1) y 0 &lt; 3 * (t + 1) + 2 := by</span>
+<span id="L1468"><a href="#L1468">1468</a>         by_contra hcon2</span>
+<span id="L1469"><a href="#L1469">1469</a>         exact hcon ⟨y, hy, by omega⟩</span>
+<span id="L1470"><a href="#L1470">1470</a>       simp only [Finset.mem_filter, Finset.mem_univ, true_and]</span>
+<span id="L1471"><a href="#L1471">1471</a>       exact Nat.le_of_lt_succ hlt</span>
+<span id="L1472"><a href="#L1472">1472</a>     have hle := Finset.card_le_card hsub</span>
+<span id="L1473"><a href="#L1473">1473</a>     omega</span>
+<span id="L1474"><a href="#L1474">1474</a>   obtain ⟨zstar, hzstarS, hzfar⟩ := hex</span>
+<span id="L1475"><a href="#L1475">1475</a>   have hzfar&#x27; : 3 * (t + 1) + 2 ≤ zstar.val ∧ zstar.val + (3 * (t + 1) + 2) ≤ m + 1 := by</span>
+<span id="L1476"><a href="#L1476">1476</a>     have h := rdist_zero (n := m + 1) zstar</span>
+<span id="L1477"><a href="#L1477">1477</a>     rw [h] at hzfar</span>
+<span id="L1478"><a href="#L1478">1478</a>     have hmin := le_min_iff.mp (show 3 * (t + 1) + 2 ≤ min zstar.val (m + 1 - zstar.val) from hzfar)</span>
+<span id="L1479"><a href="#L1479">1479</a>     constructor</span>
+<span id="L1480"><a href="#L1480">1480</a>     · exact hmin.1</span>
+<span id="L1481"><a href="#L1481">1481</a>     · have hle2 := ZMod.val_le zstar</span>
+<span id="L1482"><a href="#L1482">1482</a>       omega</span>
+<span id="L1483"><a href="#L1483">1483</a>   -- Step 3: the combined instance: the lone agent starts at `u = zstar - x`.</span>
+<span id="L1484"><a href="#L1484">1484</a>   set ū : ℤ := (zstar.val : ℤ) - x with hūdef</span>
+<span id="L1485"><a href="#L1485">1485</a>   set u : ZMod (m + 1) := (ū : ZMod (m + 1)) with hudef</span>
+<span id="L1486"><a href="#L1486">1486</a>   have hfar1 : 2 * (t : ℤ) + 1 ≤ ū := by</span>
+<span id="L1487"><a href="#L1487">1487</a>     rw [hūdef]</span>
+<span id="L1488"><a href="#L1488">1488</a>     have h1 : (3 * (t + 1) + 2 : ℤ) ≤ (zstar.val : ℤ) := by exact_mod_cast hzfar&#x27;.1</span>
+<span id="L1489"><a href="#L1489">1489</a>     omega</span>
+<span id="L1490"><a href="#L1490">1490</a>   have hfar2 : ū + (2 * (t : ℤ) + 1) ≤ m + 1 := by</span>
+<span id="L1491"><a href="#L1491">1491</a>     rw [hūdef]</span>
+<span id="L1492"><a href="#L1492">1492</a>     have h1 : (zstar.val : ℤ) + (3 * (t + 1) + 2 : ℤ) ≤ m + 1 := by exact_mod_cast hzfar&#x27;.2</span>
+<span id="L1493"><a href="#L1493">1493</a>     omega</span>
+<span id="L1494"><a href="#L1494">1494</a>   -- the lone agent terminates on `zstar`</span>
+<span id="L1495"><a href="#L1495">1495</a>   have hzc : (run A (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()))</span>
+<span id="L1496"><a href="#L1496">1496</a>       (combCfg (m := m) A (m + 1) u) (t + 1) none).1 = zstar := by</span>
+<span id="L1497"><a href="#L1497">1497</a>     have hcouple := coupling_aux A m (m + 1) rfl (fun _ _ =&gt; ()) (fun _ =&gt; ()) u ū t rfl</span>
+<span id="L1498"><a href="#L1498">1498</a>         hfar1 hfar2 hdead0 (t + 1)</span>
+<span id="L1499"><a href="#L1499">1499</a>     have hpos := (hcouple.2).1</span>
+<span id="L1500"><a href="#L1500">1500</a>     rw [hpos]</span>
+<span id="L1501"><a href="#L1501">1501</a>     have hcast : ((zstar.val : ℤ) : ZMod (m + 1)) = zstar := by</span>
+<span id="L1502"><a href="#L1502">1502</a>       rw [Int.cast_natCast (R := ZMod (m + 1)) zstar.val]</span>
+<span id="L1503"><a href="#L1503">1503</a>       exact (ZMod.natCast_zmod_val zstar)</span>
+<span id="L1504"><a href="#L1504">1504</a>     have h1 : (u : ZMod (m + 1)) + ((loneLine A (fun _ =&gt; ()) (t + 1)).1 : ZMod (m + 1))</span>
+<span id="L1505"><a href="#L1505">1505</a>         = ((zstar.val : ℤ) : ZMod (m + 1)) := by</span>
+<span id="L1506"><a href="#L1506">1506</a>       have hu : (u : ZMod (m + 1))</span>
+<span id="L1507"><a href="#L1507">1507</a>           = (((zstar.val : ℤ) - (loneLine A (fun _ =&gt; ()) (t + 1)).1 : ℤ) : ZMod (m + 1)) := by</span>
+<span id="L1508"><a href="#L1508">1508</a>         simp only [hudef, hūdef, hxdef]</span>
+<span id="L1509"><a href="#L1509">1509</a>       rw [hu]</span>
+<span id="L1510"><a href="#L1510">1510</a>       rw [Int.cast_sub]</span>
+<span id="L1511"><a href="#L1511">1511</a>       ring</span>
+<span id="L1512"><a href="#L1512">1512</a>     rw [h1, hcast]</span>
+<span id="L1513"><a href="#L1513">1513</a>   -- the group agent on `zstar` and the lone agent are on the same node: a contradiction</span>
+<span id="L1514"><a href="#L1514">1514</a>   obtain ⟨j, hj⟩ : ∃ j : Fin m,</span>
+<span id="L1515"><a href="#L1515">1515</a>       (run A (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()))</span>
+<span id="L1516"><a href="#L1516">1516</a>         (groupCfg (m := m) A (m + 1)) T2 (some j)).1 = zstar := by</span>
+<span id="L1517"><a href="#L1517">1517</a>     obtain ⟨j, hj, hjeq⟩ := Finset.mem_image.mp (show zstar ∈ (Finset.univ : Finset (Fin m)).image</span>
+<span id="L1518"><a href="#L1518">1518</a>         (fun j =&gt; (run A (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()))</span>
+<span id="L1519"><a href="#L1519">1519</a>           (groupCfg (m := m) A (m + 1)) T2 (some j)).1) from hzstarS)</span>
+<span id="L1520"><a href="#L1520">1520</a>     exact ⟨j, hjeq⟩</span>
+<span id="L1521"><a href="#L1521">1521</a>   have hGdead : ∀ j : Fin m,</span>
+<span id="L1522"><a href="#L1522">1522</a>       (run A (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()))</span>
+<span id="L1523"><a href="#L1523">1523</a>         (groupCfg (m := m) A (m + 1)) T2 (some j)).2.dead = true :=</span>
+<span id="L1524"><a href="#L1524">1524</a>     fun j =&gt; (hT2 (some j)).1</span>
+<span id="L1525"><a href="#L1525">1525</a>   exact combined_run_fails A m (m + 1) rfl (fun _ _ =&gt; ()) (fun _ =&gt; ()) u ū t rfl hfar1 hfar2</span>
+<span id="L1526"><a href="#L1526">1526</a>     hdead0 zstar T2 hGdead ⟨j, hj⟩ hzc (hsucc m u).1</span>
+<span id="L1527"><a href="#L1527">1527</a> </span>
+<span id="L1528"><a href="#L1528">1528</a> /-- **Corollary (no uniform deterministic algorithm).**  No uniform deterministic algorithm</span>
+<span id="L1529"><a href="#L1529">1529</a> solves terminating dispersion in the model `M_inv`: there are a number of agents, a ring and</span>
+<span id="L1530"><a href="#L1530">1530</a> an initial configuration on which the algorithm fails to disperse the agents.</span>
+<span id="L1531"><a href="#L1531">1531</a> </span>
+<span id="L1532"><a href="#L1532">1532</a> This is the deterministic content of Theorem 1 of the report: the proof is the proof of</span>
+<span id="L1533"><a href="#L1533">1533</a> Theorem 1 with `σ = 1` (the algorithm succeeds on every instance).  The hypothesis is</span>
+<span id="L1534"><a href="#L1534">1534</a> `SolvesDet`: the algorithm succeeds on every *genuine* instance, that is, on every ring</span>
+<span id="L1535"><a href="#L1535">1535</a> `C_n` with `n ≥ 3`, from every initial configuration with `1 ≤ k ≤ n` agents, all alive and</span>
+<span id="L1536"><a href="#L1536">1536</a> in the initial state.  The instances used in the proof are the three genuine instances of the</span>
+<span id="L1537"><a href="#L1537">1537</a> report: the lone agent, the group of `n - 1` agents at node `0`, and the combined instance</span>
+<span id="L1538"><a href="#L1538">1538</a> (the group at node `0` and the lone agent at `u`); the facts about the group are transferred</span>
+<span id="L1539"><a href="#L1539">1539</a> to the isolated run of the group, which carries a dummy agent, by the dummy lemma</span>
+<span id="L1540"><a href="#L1540">1540</a> `groupCfg_eq_genuine`. -/</span>
+<span id="L1541"><a href="#L1541">1541</a> theorem no_deterministic_dispersion&#x27; (Q : Type) (A : Algo Q Unit) : ¬ SolvesDet A := by</span>
+<span id="L1542"><a href="#L1542">1542</a>   intro hsucc</span>
+<span id="L1543"><a href="#L1543">1543</a>   -- Step 1: the lone agent, alone on a ring, terminates; let `t` be the last round of</span>
+<span id="L1544"><a href="#L1544">1544</a>   -- activity and `x` its displacement.</span>
+<span id="L1545"><a href="#L1545">1545</a>   obtain ⟨T, hT⟩ := hsucc (Fin 1) 3 (fun _ =&gt; (0 : ZMod 3)) (by omega) (by simp) (by simp)</span>
+<span id="L1546"><a href="#L1546">1546</a>   have hdeadT : (loneLine A (fun _ =&gt; ()) T).2.dead = true := by</span>
+<span id="L1547"><a href="#L1547">1547</a>     have h0 := (hT 0).1</span>
+<span id="L1548"><a href="#L1548">1548</a>     have h0&#x27; : (run A (loneCoins (fun _ =&gt; ())) (loneCfg A (0 : ZMod 3)) T 0).2.dead = true := by</span>
+<span id="L1549"><a href="#L1549">1549</a>       exact h0</span>
+<span id="L1550"><a href="#L1550">1550</a>     rw [lone_ring_run A (fun _ =&gt; ()) 3 (0 : ZMod 3) T] at h0&#x27;</span>
+<span id="L1551"><a href="#L1551">1551</a>     exact h0&#x27;</span>
+<span id="L1552"><a href="#L1552">1552</a>   have hT1 : 1 ≤ T := by</span>
+<span id="L1553"><a href="#L1553">1553</a>     have h0 : (run A (fun _ _ =&gt; ()) (startCfg A (fun _ : Fin 1 =&gt; (0 : ZMod 3))) 0 0).2.dead = false := rfl</span>
+<span id="L1554"><a href="#L1554">1554</a>     by_contra hcon</span>
+<span id="L1555"><a href="#L1555">1555</a>     have : T = 0 := by omega</span>
+<span id="L1556"><a href="#L1556">1556</a>     subst this</span>
+<span id="L1557"><a href="#L1557">1557</a>     exact absurd ((hT 0).1) (by rw [h0]; simp)</span>
+<span id="L1558"><a href="#L1558">1558</a>   set t := T - 1 with ht</span>
+<span id="L1559"><a href="#L1559">1559</a>   have hteq : (t + 1 : ℕ) = T := by omega</span>
+<span id="L1560"><a href="#L1560">1560</a>   have hdead0 : (loneLine A (fun _ =&gt; ()) (t + 1)).2.dead = true := by</span>
+<span id="L1561"><a href="#L1561">1561</a>     have h := hdeadT</span>
+<span id="L1562"><a href="#L1562">1562</a>     rw [← hteq] at h</span>
+<span id="L1563"><a href="#L1563">1563</a>     exact h</span>
+<span id="L1564"><a href="#L1564">1564</a>   set x : ℤ := (loneLine A (fun _ =&gt; ()) (t + 1)).1 with hxdef</span>
+<span id="L1565"><a href="#L1565">1565</a>   have hx1 : -(t + 1 : ℤ) ≤ x ∧ x ≤ (t + 1 : ℤ) := natAbs_bounds x (t + 1) (by</span>
+<span id="L1566"><a href="#L1566">1566</a>     rw [hxdef]</span>
+<span id="L1567"><a href="#L1567">1567</a>     exact loneLine_speed A (fun _ =&gt; ()) (t + 1))</span>
+<span id="L1568"><a href="#L1568">1568</a>   -- Step 2: a big group at node `0`.</span>
+<span id="L1569"><a href="#L1569">1569</a>   set m := 6 * (t + 1) + 4 with hm</span>
+<span id="L1570"><a href="#L1570">1570</a>   have hn3 : 2 * (3 * (t + 1) + 1) + 1 ≤ m + 1 := by omega</span>
+<span id="L1571"><a href="#L1571">1571</a>   obtain ⟨T2, hT2⟩ := hsucc (Fin m) (m + 1) (fun _ =&gt; (0 : ZMod (m + 1)))</span>
+<span id="L1572"><a href="#L1572">1572</a>     (by omega) (by simp only [Fintype.card_fin]; omega) (by simp only [Fintype.card_fin]; omega)</span>
+<span id="L1573"><a href="#L1573">1573</a>   -- the final positions of the group: they are pairwise distinct, because the group</span>
+<span id="L1574"><a href="#L1574">1574</a>   -- disperses (the genuine instance)</span>
+<span id="L1575"><a href="#L1575">1575</a>   let S : Finset (ZMod (m + 1)) :=</span>
+<span id="L1576"><a href="#L1576">1576</a>     (Finset.univ : Finset (Fin m)).image</span>
+<span id="L1577"><a href="#L1577">1577</a>       fun j =&gt; (run A (fun _ _ =&gt; ()) (startCfg A (fun _ : Fin m =&gt; (0 : ZMod (m + 1)))) T2 j).1</span>
+<span id="L1578"><a href="#L1578">1578</a>   have hinj : Function.Injective</span>
+<span id="L1579"><a href="#L1579">1579</a>       (fun j : Fin m =&gt; (run A (fun _ _ =&gt; ()) (startCfg A (fun _ : Fin m =&gt; (0 : ZMod (m + 1)))) T2 j).1) := by</span>
+<span id="L1580"><a href="#L1580">1580</a>     intro j1 j2 heq</span>
+<span id="L1581"><a href="#L1581">1581</a>     by_contra hne</span>
+<span id="L1582"><a href="#L1582">1582</a>     have h1 := (hT2 j1).2 j1 j2 hne</span>
+<span id="L1583"><a href="#L1583">1583</a>     have heq&#x27; : (run A (fun _ _ =&gt; ()) (startCfg A (fun _ : Fin m =&gt; (0 : ZMod (m + 1)))) T2 j1).1</span>
+<span id="L1584"><a href="#L1584">1584</a>         = (run A (fun _ _ =&gt; ()) (startCfg A (fun _ : Fin m =&gt; (0 : ZMod (m + 1)))) T2 j2).1 := heq</span>
+<span id="L1585"><a href="#L1585">1585</a>     exact h1 heq&#x27;</span>
+<span id="L1586"><a href="#L1586">1586</a>   have hcardS : S.card = m := by</span>
+<span id="L1587"><a href="#L1587">1587</a>     show ((Finset.univ : Finset (Fin m)).image</span>
+<span id="L1588"><a href="#L1588">1588</a>         (fun j =&gt; (run A (fun _ _ =&gt; ()) (startCfg A (fun _ : Fin m =&gt; (0 : ZMod (m + 1)))) T2 j).1)).card = m</span>
+<span id="L1589"><a href="#L1589">1589</a>     rw [Finset.card_image_of_injOn (Set.injOn_of_injective hinj)]</span>
+<span id="L1590"><a href="#L1590">1590</a>     simp</span>
+<span id="L1591"><a href="#L1591">1591</a>   -- Step 2 (the pigeonhole): a final position far from `0`</span>
+<span id="L1592"><a href="#L1592">1592</a>   letI : NeZero (m + 1) := ⟨by omega⟩</span>
+<span id="L1593"><a href="#L1593">1593</a>   have hnear := card_near_zero (n := m + 1) (3 * (t + 1) + 1) hn3</span>
+<span id="L1594"><a href="#L1594">1594</a>   have hex : ∃ zstar ∈ S, rdist (m + 1) zstar 0 ≥ 3 * (t + 1) + 2 := by</span>
+<span id="L1595"><a href="#L1595">1595</a>     by_contra hcon</span>
+<span id="L1596"><a href="#L1596">1596</a>     have hsub : S ⊆ Finset.univ.filter fun y : ZMod (m + 1) =&gt; rdist (m + 1) y 0 ≤ 3 * (t + 1) + 1 := by</span>
+<span id="L1597"><a href="#L1597">1597</a>       intro y hy</span>
+<span id="L1598"><a href="#L1598">1598</a>       have hlt : rdist (m + 1) y 0 &lt; 3 * (t + 1) + 2 := by</span>
+<span id="L1599"><a href="#L1599">1599</a>         by_contra hcon2</span>
+<span id="L1600"><a href="#L1600">1600</a>         exact hcon ⟨y, hy, by omega⟩</span>
+<span id="L1601"><a href="#L1601">1601</a>       simp only [Finset.mem_filter, Finset.mem_univ, true_and]</span>
+<span id="L1602"><a href="#L1602">1602</a>       exact Nat.le_of_lt_succ hlt</span>
+<span id="L1603"><a href="#L1603">1603</a>     have hle := Finset.card_le_card hsub</span>
+<span id="L1604"><a href="#L1604">1604</a>     omega</span>
+<span id="L1605"><a href="#L1605">1605</a>   obtain ⟨zstar, hzstarS, hzfar⟩ := hex</span>
+<span id="L1606"><a href="#L1606">1606</a>   have hzfar&#x27; : 3 * (t + 1) + 2 ≤ zstar.val ∧ zstar.val + (3 * (t + 1) + 2) ≤ m + 1 := by</span>
+<span id="L1607"><a href="#L1607">1607</a>     have h := rdist_zero (n := m + 1) zstar</span>
+<span id="L1608"><a href="#L1608">1608</a>     rw [h] at hzfar</span>
+<span id="L1609"><a href="#L1609">1609</a>     have hmin := le_min_iff.mp (show 3 * (t + 1) + 2 ≤ min zstar.val (m + 1 - zstar.val) from hzfar)</span>
+<span id="L1610"><a href="#L1610">1610</a>     constructor</span>
+<span id="L1611"><a href="#L1611">1611</a>     · exact hmin.1</span>
+<span id="L1612"><a href="#L1612">1612</a>     · have hle2 := ZMod.val_le zstar</span>
+<span id="L1613"><a href="#L1613">1613</a>       omega</span>
+<span id="L1614"><a href="#L1614">1614</a>   -- Step 3: the combined instance: the lone agent starts at `u = zstar - x`.</span>
+<span id="L1615"><a href="#L1615">1615</a>   set ū : ℤ := (zstar.val : ℤ) - x with hūdef</span>
+<span id="L1616"><a href="#L1616">1616</a>   set u : ZMod (m + 1) := (ū : ZMod (m + 1)) with hudef</span>
+<span id="L1617"><a href="#L1617">1617</a>   have hfar1 : 2 * (t : ℤ) + 1 ≤ ū := by</span>
+<span id="L1618"><a href="#L1618">1618</a>     rw [hūdef]</span>
+<span id="L1619"><a href="#L1619">1619</a>     have h1 : (3 * (t + 1) + 2 : ℤ) ≤ (zstar.val : ℤ) := by exact_mod_cast hzfar&#x27;.1</span>
+<span id="L1620"><a href="#L1620">1620</a>     omega</span>
+<span id="L1621"><a href="#L1621">1621</a>   have hfar2 : ū + (2 * (t : ℤ) + 1) ≤ m + 1 := by</span>
+<span id="L1622"><a href="#L1622">1622</a>     rw [hūdef]</span>
+<span id="L1623"><a href="#L1623">1623</a>     have h1 : (zstar.val : ℤ) + (3 * (t + 1) + 2 : ℤ) ≤ m + 1 := by exact_mod_cast hzfar&#x27;.2</span>
+<span id="L1624"><a href="#L1624">1624</a>     omega</span>
+<span id="L1625"><a href="#L1625">1625</a>   -- the lone agent terminates on `zstar`</span>
+<span id="L1626"><a href="#L1626">1626</a>   have hzc : (run A (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()))</span>
+<span id="L1627"><a href="#L1627">1627</a>       (combCfg (m := m) A (m + 1) u) (t + 1) none).1 = zstar := by</span>
+<span id="L1628"><a href="#L1628">1628</a>     have hcouple := coupling_aux A m (m + 1) rfl (fun _ _ =&gt; ()) (fun _ =&gt; ()) u ū t rfl</span>
+<span id="L1629"><a href="#L1629">1629</a>         hfar1 hfar2 hdead0 (t + 1)</span>
+<span id="L1630"><a href="#L1630">1630</a>     have hpos := (hcouple.2).1</span>
+<span id="L1631"><a href="#L1631">1631</a>     rw [hpos]</span>
+<span id="L1632"><a href="#L1632">1632</a>     have hcast : ((zstar.val : ℤ) : ZMod (m + 1)) = zstar := by</span>
+<span id="L1633"><a href="#L1633">1633</a>       rw [Int.cast_natCast (R := ZMod (m + 1)) zstar.val]</span>
+<span id="L1634"><a href="#L1634">1634</a>       exact (ZMod.natCast_zmod_val zstar)</span>
+<span id="L1635"><a href="#L1635">1635</a>     have h1 : (u : ZMod (m + 1)) + ((loneLine A (fun _ =&gt; ()) (t + 1)).1 : ZMod (m + 1))</span>
+<span id="L1636"><a href="#L1636">1636</a>         = ((zstar.val : ℤ) : ZMod (m + 1)) := by</span>
+<span id="L1637"><a href="#L1637">1637</a>       have hu : (u : ZMod (m + 1))</span>
+<span id="L1638"><a href="#L1638">1638</a>           = (((zstar.val : ℤ) - (loneLine A (fun _ =&gt; ()) (t + 1)).1 : ℤ) : ZMod (m + 1)) := by</span>
+<span id="L1639"><a href="#L1639">1639</a>         simp only [hudef, hūdef, hxdef]</span>
+<span id="L1640"><a href="#L1640">1640</a>       rw [hu]</span>
+<span id="L1641"><a href="#L1641">1641</a>       rw [Int.cast_sub]</span>
+<span id="L1642"><a href="#L1642">1642</a>       ring</span>
+<span id="L1643"><a href="#L1643">1643</a>     rw [h1, hcast]</span>
+<span id="L1644"><a href="#L1644">1644</a>   -- the group agent on `zstar`, in the isolated run of the group: the dummy lemma transfers</span>
+<span id="L1645"><a href="#L1645">1645</a>   -- the final position of the group from the genuine run to the run with the dummy</span>
+<span id="L1646"><a href="#L1646">1646</a>   have hdummy := groupCfg_eq_genuine A m (m + 1) (fun _ _ =&gt; ()) (fun _ =&gt; ()) (fun _ _ =&gt; ())</span>
+<span id="L1647"><a href="#L1647">1647</a>     (fun _ _ =&gt; rfl)</span>
+<span id="L1648"><a href="#L1648">1648</a>   obtain ⟨j, hj, hjeq⟩ := Finset.mem_image.mp (show zstar ∈ (Finset.univ : Finset (Fin m)).image</span>
+<span id="L1649"><a href="#L1649">1649</a>       (fun j =&gt; (run A (fun _ _ =&gt; ()) (startCfg A (fun _ : Fin m =&gt; (0 : ZMod (m + 1)))) T2 j).1) from hzstarS)</span>
+<span id="L1650"><a href="#L1650">1650</a>   have hj&#x27; : (run A (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()))</span>
+<span id="L1651"><a href="#L1651">1651</a>       (groupCfg (m := m) A (m + 1)) T2 (some j)).1 = zstar := by</span>
+<span id="L1652"><a href="#L1652">1652</a>     rw [(hdummy T2 j).1, hjeq]</span>
+<span id="L1653"><a href="#L1653">1653</a>   have hGdead : ∀ j : Fin m,</span>
+<span id="L1654"><a href="#L1654">1654</a>       (run A (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()))</span>
+<span id="L1655"><a href="#L1655">1655</a>         (groupCfg (m := m) A (m + 1)) T2 (some j)).2.dead = true := by</span>
+<span id="L1656"><a href="#L1656">1656</a>     intro j</span>
+<span id="L1657"><a href="#L1657">1657</a>     have h := (hdummy T2 j).2</span>
+<span id="L1658"><a href="#L1658">1658</a>     rw [h]</span>
+<span id="L1659"><a href="#L1659">1659</a>     exact (hT2 j).1</span>
+<span id="L1660"><a href="#L1660">1660</a>   -- the combined instance is a genuine instance: the algorithm succeeds on it</span>
+<span id="L1661"><a href="#L1661">1661</a>   have hcomb : Succeeds A (combCfg (m := m) A (m + 1) u)</span>
+<span id="L1662"><a href="#L1662">1662</a>       (instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ())) := by</span>
+<span id="L1663"><a href="#L1663">1663</a>     have h := hsucc (Option (Fin m)) (m + 1)</span>
+<span id="L1664"><a href="#L1664">1664</a>       (fun i =&gt; match i with</span>
+<span id="L1665"><a href="#L1665">1665</a>         | none =&gt; u</span>
+<span id="L1666"><a href="#L1666">1666</a>         | some _ =&gt; (0 : ZMod (m + 1)))</span>
+<span id="L1667"><a href="#L1667">1667</a>       (by omega)</span>
+<span id="L1668"><a href="#L1668">1668</a>       (by simp only [Fintype.card_option, Fintype.card_fin]; omega)</span>
+<span id="L1669"><a href="#L1669">1669</a>       (by simp only [Fintype.card_option, Fintype.card_fin]; omega)</span>
+<span id="L1670"><a href="#L1670">1670</a>     have hcfg : startCfg A (fun i =&gt; match i with</span>
+<span id="L1671"><a href="#L1671">1671</a>         | none =&gt; u</span>
+<span id="L1672"><a href="#L1672">1672</a>         | some _ =&gt; (0 : ZMod (m + 1))) = combCfg (m := m) A (m + 1) u := by</span>
+<span id="L1673"><a href="#L1673">1673</a>       funext i</span>
+<span id="L1674"><a href="#L1674">1674</a>       cases i with</span>
+<span id="L1675"><a href="#L1675">1675</a>       | none =&gt; rfl</span>
+<span id="L1676"><a href="#L1676">1676</a>       | some j =&gt; rfl</span>
+<span id="L1677"><a href="#L1677">1677</a>     have hcoins : (fun _ _ =&gt; ()) = instCoins (m := m) (fun _ _ =&gt; ()) (fun _ =&gt; ()) := by</span>
+<span id="L1678"><a href="#L1678">1678</a>       funext i t</span>
+<span id="L1679"><a href="#L1679">1679</a>       cases i with</span>
+<span id="L1680"><a href="#L1680">1680</a>       | none =&gt; rfl</span>
+<span id="L1681"><a href="#L1681">1681</a>       | some j =&gt; rfl</span>
+<span id="L1682"><a href="#L1682">1682</a>     rw [hcfg, hcoins] at h</span>
+<span id="L1683"><a href="#L1683">1683</a>     exact h</span>
+<span id="L1684"><a href="#L1684">1684</a>   -- the group agent on `zstar` and the lone agent are on the same node: a contradiction</span>
+<span id="L1685"><a href="#L1685">1685</a>   exact combined_run_fails A m (m + 1) rfl (fun _ _ =&gt; ()) (fun _ =&gt; ()) u ū t rfl hfar1 hfar2</span>
+<span id="L1686"><a href="#L1686">1686</a>     hdead0 zstar T2 hGdead ⟨j, hj&#x27;⟩ hzc hcomb</span>
+<span id="L1687"><a href="#L1687">1687</a> </span>
+<span id="L1688"><a href="#L1688">1688</a> /-! ## Correspondence with the human proof</span>
+<span id="L1689"><a href="#L1689">1689</a> </span>
+<span id="L1690"><a href="#L1690">1690</a> | human proof (report `proof/dispersion-ring.md`, §3) | Lean declaration | status |</span>
+<span id="L1691"><a href="#L1691">1691</a> |---|---|---|</span>
+<span id="L1692"><a href="#L1692">1692</a> | Model `M_inv`: uniform rule, invisible terminated agents, oriented labelling | `Rule`, `Algo`, `view`, `step`, `run`, `Succeeds` | formalised |</span>
+<span id="L1693"><a href="#L1693">1693</a> | a genuine instance: `k` agents, all alive, in the initial state, at given nodes | `startCfg` | formalised |</span>
+<span id="L1694"><a href="#L1694">1694</a> | the algorithm solves terminating dispersion on every instance | `SolvesDet` | formalised |</span>
+<span id="L1695"><a href="#L1695">1695</a> | Step 1: the lone agent&#x27;s run does not depend on `n` | `loneLine`, `loneLine_eq_run`, `lone_ring_run` | formalised |</span>
+<span id="L1696"><a href="#L1696">1696</a> | Step 2: the group of `n - 1` agents at node `0`; a final position far from `0` | `card_near_zero`, `card_val_le`, `card_val_ge` | formalised |</span>
+<span id="L1697"><a href="#L1697">1697</a> | Step 3: the combined instance `I`, the placement `u = z* - x`, `dist(u,0) ≥ 2t+1` | `combCfg`, `groupCfg`, `rdist`, `rdist_zero_ge` | formalised |</span>
+<span id="L1698"><a href="#L1698">1698</a> | the dummy agent of the isolated run of the group is invisible: the group behaves as in the instance of `k = n - 1` agents at node `0` | `view_dummy_invisible`, `groupCfg_eq_genuine` (the dummy lemma), `groupCfg_dummy_pos` | formalised |</span>
+<span id="L1699"><a href="#L1699">1699</a> | Coupling lemma (report, §3, Step 3) | `coupling` (and `coupling_aux`) | formalised |</span>
+<span id="L1700"><a href="#L1700">1700</a> | the balls of radius `t` around `0` and `u` are disjoint: no meeting | `no_meeting` (and `no_meeting_aux`) | formalised |</span>
+<span id="L1701"><a href="#L1701">1701</a> | the deterministic consequence: two agents end on `z*`, so `I` fails | `combined_run_fails` | formalised |</span>
+<span id="L1702"><a href="#L1702">1702</a> | Corollary: no uniform deterministic algorithm solves terminating dispersion in `M_inv` | `no_deterministic_dispersion&#x27;` (and `no_deterministic_dispersion`, the intermediate form in which the group carries the dummy agent) | formalised |</span>
+<span id="L1703"><a href="#L1703">1703</a> | the probabilistic bound `σ(A) ≤ 1/(1+p)`, `p &gt; 0` | — | **not formalised** (needs measure theory: the law of the lone agent&#x27;s termination round and the independence of the two coin families) |</span>
+<span id="L1704"><a href="#L1704">1704</a> </span>
+<span id="L1705"><a href="#L1705">1705</a> The last row is the only part of Theorem 1 that is missing: the formalisation above is the</span>
+<span id="L1706"><a href="#L1706">1706</a> deterministic content of the theorem, obtained by running the report&#x27;s proof with `σ = 1`.</span>
+<span id="L1707"><a href="#L1707">1707</a> The probabilistic argument itself (choosing `t` and `x` with `P(T ≤ t, D_T = x) ≥ σ/(2(2t+1))`</span>
+<span id="L1708"><a href="#L1708">1708</a> and using the independence of the two coin families) is a measure-theoretic argument that is</span>
+<span id="L1709"><a href="#L1709">1709</a> not formalised in this file.</span>
+<span id="L1710"><a href="#L1710">1710</a> -/</span>
+<span id="L1711"><a href="#L1711">1711</a> </span>
+<span id="L1712"><a href="#L1712">1712</a> end MobilityMatters.Theorems.DispersionRingInvisible</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

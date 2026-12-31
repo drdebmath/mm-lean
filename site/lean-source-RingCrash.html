@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: RingCrash.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-RingCrash.html">Formalization</a> · <code>MobilityMatters/Theorems/RingCrash.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Theorems.RingOblivious</span>
+<span id="L4"><a href="#L4">   4</a> </span>
+<span id="L5"><a href="#L5">   5</a> @[expose] public section</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> /-!</span>
+<span id="L8"><a href="#L8">   8</a> # `f + 2` oblivious robots cannot explore a ring perpetually with up to `f` crashes</span>
+<span id="L9"><a href="#L9">   9</a> </span>
+<span id="L10"><a href="#L10">  10</a> **Linkage to the survey (artifact audit, hub task 330).**  Class: a result in its own model,</span>
+<span id="L11"><a href="#L11">  11</a> bridged.  `Survey/ExplorationLuminous/RingCrashBridge.lean` carries</span>
+<span id="L12"><a href="#L12">  12</a> `exists_execution_missing_node` to the paper&#x27;s crash model (`crash_three_robots_need_two_colours`)</span>
+<span id="L13"><a href="#L13">  13</a> and bounds the open question `exploration-luminous/ring-fsync-perpetual-crash/open/…`</span>
+<span id="L14"><a href="#L14">  14</a> (`open_ring_fsync_perpetual_crash_exploration_luminous_0`) by `2 ≤ c ≤ 5` (`crash_open_bounds`);</span>
+<span id="L15"><a href="#L15">  15</a> the question stays open.  Also used by the library&#x27;s own obligation models</span>
+<span id="L16"><a href="#L16">  16</a> `Formalization/ObligationsRing.lean` and `Formalization/Proved.lean`.  Reachable (root import).</span>
+<span id="L17"><a href="#L17">  17</a> </span>
+<span id="L18"><a href="#L18">  18</a> This file formalises the theorem of `proof/crash-colours.md` (&quot;Crash-tolerant ring exploration:</span>
+<span id="L19"><a href="#L19">  19</a> f + 2 robots need two colours&quot;), for every `f ≥ 0`.</span>
+<span id="L20"><a href="#L20">  20</a> </span>
+<span id="L21"><a href="#L21">  21</a> **Theorem** (`no_perpetual_exploration`, `exists_execution_missing_node`). For every `f ≥ 0`</span>
+<span id="L22"><a href="#L22">  22</a> and every ring of `n ≥ 10 (f + 2)` nodes, whatever the algorithm and the starting configuration</span>
+<span id="L23"><a href="#L23">  23</a> of `f + 2` oblivious robots (one colour, visibility one, strong multiplicity detection, no</span>
+<span id="L24"><a href="#L24">  24</a> chirality, towers allowed), there are a set of at most `f` crashed robots and an FSYNC execution</span>
+<span id="L25"><a href="#L25">  25</a> in which some node is never visited. So the robots do not explore the ring perpetually, and with</span>
+<span id="L26"><a href="#L26">  26</a> `f + 2` robots at least two colours are necessary.</span>
+<span id="L27"><a href="#L27">  27</a> </span>
+<span id="L28"><a href="#L28">  28</a> ## The model</span>
+<span id="L29"><a href="#L29">  29</a> </span>
+<span id="L30"><a href="#L30">  30</a> It extends the model of `RingOblivious.lean` (whose `Act` and `Algo` it reuses) to `f + 2`</span>
+<span id="L31"><a href="#L31">  31</a> robots, FSYNC and crashes.</span>
+<span id="L32"><a href="#L32">  32</a> * The ring has `n` nodes, `ZMod n`; a configuration places the `f + 2` robots, `Fin (f + 2)`,</span>
+<span id="L33"><a href="#L33">  33</a>   on nodes, several robots possibly on one node.</span>
+<span id="L34"><a href="#L34">  34</a> * A robot sees the number of robots (crashed ones included) on its node and on its two</span>
+<span id="L35"><a href="#L35">  35</a>   neighbours. An algorithm `A o f s` decides from the numbers on its node, on the neighbour it</span>
+<span id="L36"><a href="#L36">  36</a>   calls &quot;first&quot; and on the one it calls &quot;second&quot;: stay, or move to the first or second</span>
+<span id="L37"><a href="#L37">  37</a>   neighbour. The ring has no common orientation, so which neighbour is &quot;first&quot; (`d = 1` or</span>
+<span id="L38"><a href="#L38">  38</a>   `d = -1`) is chosen by the adversary, for each robot and each round.</span>
+<span id="L39"><a href="#L39">  39</a> * FSYNC with crashes (`Step`, `Execution`): in every round every correct robot looks and moves;</span>
+<span id="L40"><a href="#L40">  40</a>   the crashed robots, a set `C` fixed at time 0, never move. The adversary chooses only `C`</span>
+<span id="L41"><a href="#L41">  41</a>   (of size at most `f`) and the orientations. The algorithm may depend on `n` and `f`, and the</span>
+<span id="L42"><a href="#L42">  42</a>   starting configuration is arbitrary: both are quantified before the adversary plays.</span>
+<span id="L43"><a href="#L43">  43</a> * Two simplifications only make the theorem stronger: the adversary crashes robots only at</span>
+<span id="L44"><a href="#L44">  44</a>   time 0 (a model in which robots may also crash later gives the adversary more executions), and</span>
+<span id="L45"><a href="#L45">  45</a>   a node counts as visited when any robot, even a crashed one, is on it (`ExploresPerpetually`).</span>
+<span id="L46"><a href="#L46">  46</a> </span>
+<span id="L47"><a href="#L47">  47</a> ## How the proof is organised</span>
+<span id="L48"><a href="#L48">  48</a> </span>
+<span id="L49"><a href="#L49">  49</a> * `exists_empty_arc`: some nine consecutive nodes `a + 1, …, a + 9` hold no robot at time 0</span>
+<span id="L50"><a href="#L50">  50</a>   (pigeonhole). This arc plays the role of `I`; `pos a x` is the offset of `x` in it (`0`</span>
+<span id="L51"><a href="#L51">  51</a>   outside) and `depth a x` its distance to the nearer node outside it. The middle node `a + 5`</span>
+<span id="L52"><a href="#L52">  52</a>   has depth 5.</span>
+<span id="L53"><a href="#L53">  53</a> * The adversary (`adversary`) crashes every robot but `0` and `1` (`crashed`), and turns each</span>
+<span id="L54"><a href="#L54">  54</a>   correct robot towards whichever of its two possible targets is shallower (`orient`). For a</span>
+<span id="L55"><a href="#L55">  55</a>   symmetric view this is the rule of the proof by hand: a robot that decides to move goes one</span>
+<span id="L56"><a href="#L56">  56</a>   step shallower.</span>
+<span id="L57"><a href="#L57">  57</a> * The abstract model: each correct robot is abstracted to its offset `0, …, 9` in the arc.</span>
+<span id="L58"><a href="#L58">  58</a>   Deep in the arc (offsets `2, …, 8`) a robot sees only the other correct robot, so its move</span>
+<span id="L59"><a href="#L59">  59</a>   is computed exactly from the two offsets and four entries of the algorithm (`adeep`,</span>
+<span id="L60"><a href="#L60">  60</a>   `tableOf`); outside or at depth one it may make any step (`amoves`). `next_sound` shows that</span>
+<span id="L61"><a href="#L61">  61</a>   every round of the adversary is a round of the abstract model.</span>
+<span id="L62"><a href="#L62">  62</a> * Invariant (J) of the proof by hand (`J`): no correct robot at depth 5, and at most one at</span>
+<span id="L63"><a href="#L63">  63</a>   depth `≥ 3`. The kernel checks that (J) is preserved by every abstract round, for each of the</span>
+<span id="L64"><a href="#L64">  64</a>   `3⁴ = 81` tables (`check_all`), so (J) holds forever (`run_inv`) and nobody visits `a + 5`.</span>
+<span id="L65"><a href="#L65">  65</a> </span>
+<span id="L66"><a href="#L66">  66</a> ## The steps of the proof by hand</span>
+<span id="L67"><a href="#L67">  67</a> </span>
+<span id="L68"><a href="#L68">  68</a> | proof by hand (`crash-colours.md`) | Lean |</span>
+<span id="L69"><a href="#L69">  69</a> | --- | --- |</span>
+<span id="L70"><a href="#L70">  70</a> | the adversary crashes `f` robots at time 0 | `crashed`, `card_crashed`, `adversary` |</span>
+<span id="L71"><a href="#L71">  71</a> | an empty arc `I` of at least 9 nodes (`n ≥ 10 (f + 2)`) | `exists_empty_arc` |</span>
+<span id="L72"><a href="#L72">  72</a> | depth of a node | `pos`, `dep`, `depth` |</span>
+<span id="L73"><a href="#L73">  73</a> | the rule: symmetric view and &quot;move&quot; ⇒ one step shallower | `orient` |</span>
+<span id="L74"><a href="#L74">  74</a> | Fact 1: at depth `≥ 2` a robot sees only the other correct robot | `cnt_eq`, `deep_views` |</span>
+<span id="L75"><a href="#L75">  75</a> | … so its view is `1·0·0`, `2·0·0` or `1·0·1` | `tableOf_eq`, `adeep_tableOf` |</span>
+<span id="L76"><a href="#L76">  76</a> | Fact 2: on a symmetric view a deep robot stays or goes shallower | `adeep`, `next_sound` |</span>
+<span id="L77"><a href="#L77">  77</a> | robots at depth `≤ 1` move arbitrarily (as in `depth_sides.py`) | `amoves`, `pos_out_succ`, … |</span>
+<span id="L78"><a href="#L78">  78</a> | robots near opposite ends of `I` never see each other | `acnt` (counts by offset, not depth) |</span>
+<span id="L79"><a href="#L79">  79</a> | Case `p ∈ {S, B}`, Case `p = A` (items 1–4) | `J`, `check`, `check_all` |</span>
+<span id="L80"><a href="#L80">  80</a> | (J) holds at all times, so no robot reaches depth 5 | `run_inv`, `run_depth_le_four` |</span>
+<span id="L81"><a href="#L81">  81</a> | the middle node of `I` is never visited | `exists_execution_missing_node` |</span>
+<span id="L82"><a href="#L82">  82</a> | hence no perpetual exploration | `no_perpetual_exploration` |</span>
+<span id="L83"><a href="#L83">  83</a> </span>
+<span id="L84"><a href="#L84">  84</a> Differences from the proof by hand:</span>
+<span id="L85"><a href="#L85">  85</a> * The proof by hand reads the decision on `1·0·1` as one of `S`, `A`, `B`. Here the algorithm may</span>
+<span id="L86"><a href="#L86">  86</a>   decide differently in its two frames (views `1·1·0` and `1·0·1`), and the adversary picks the</span>
+<span id="L87"><a href="#L87">  87</a>   shallower target; with the decisions on `1·0·0` and `2·0·0` this gives 81 tables instead of 12.</span>
+<span id="L88"><a href="#L88">  88</a>   One invariant, (J), covers all of them; for `p ∈ {S, B}` the proof by hand shows more (depth</span>
+<span id="L89"><a href="#L89">  89</a>   `≤ 2`), which is not needed.</span>
+<span id="L90"><a href="#L90">  90</a> * The arc is any nine empty consecutive nodes, not necessarily the longest empty arc.</span>
+<span id="L91"><a href="#L91">  91</a> * The two cases of the proof by hand are not separate Lean lemmas: the kernel checks (J) for all</span>
+<span id="L92"><a href="#L92">  92</a>   tables at once (`check_all`, by `decide +kernel`, 81 small checks over `10 × 10` offset pairs).</span>
+<span id="L93"><a href="#L93">  93</a> -/</span>
+<span id="L94"><a href="#L94">  94</a> </span>
+<span id="L95"><a href="#L95">  95</a> namespace MobilityMatters.Theorems.RingCrash</span>
+<span id="L96"><a href="#L96">  96</a> </span>
+<span id="L97"><a href="#L97">  97</a> open MobilityMatters.Theorems.RingOblivious (Act Algo)</span>
+<span id="L98"><a href="#L98">  98</a> </span>
+<span id="L99"><a href="#L99">  99</a> /-! ## The model -/</span>
+<span id="L100"><a href="#L100"> 100</a> </span>
+<span id="L101"><a href="#L101"> 101</a> /-- Where each of the `f + 2` robots is. Several robots may share a node (towers). -/</span>
+<span id="L102"><a href="#L102"> 102</a> abbrev Config (n f : ℕ) := Fin (f + 2) → ZMod n</span>
+<span id="L103"><a href="#L103"> 103</a> </span>
+<span id="L104"><a href="#L104"> 104</a> variable {n f : ℕ}</span>
+<span id="L105"><a href="#L105"> 105</a> </span>
+<span id="L106"><a href="#L106"> 106</a> /-- The number of robots on node `x`, crashed robots included. -/</span>
+<span id="L107"><a href="#L107"> 107</a> def cnt (c : Config n f) (x : ZMod n) : ℕ := (Finset.univ.filter fun i =&gt; c i = x).card</span>
+<span id="L108"><a href="#L108"> 108</a> </span>
+<span id="L109"><a href="#L109"> 109</a> /-- Where robot `i` goes if it calls `c i + d` its first neighbour. -/</span>
+<span id="L110"><a href="#L110"> 110</a> def target (A : Algo) (c : Config n f) (i : Fin (f + 2)) (d : ZMod n) : ZMod n :=</span>
+<span id="L111"><a href="#L111"> 111</a>   match A (cnt c (c i)) (cnt c (c i + d)) (cnt c (c i - d)) with</span>
+<span id="L112"><a href="#L112"> 112</a>   | .stay =&gt; c i</span>
+<span id="L113"><a href="#L113"> 113</a>   | .fst =&gt; c i + d</span>
+<span id="L114"><a href="#L114"> 114</a>   | .snd =&gt; c i - d</span>
+<span id="L115"><a href="#L115"> 115</a> </span>
+<span id="L116"><a href="#L116"> 116</a> /-- One FSYNC round in which the robots of `C` have crashed: crashed robots stay put, and every</span>
+<span id="L117"><a href="#L117"> 117</a> correct robot moves to its target for an orientation `d = ±1` chosen by the adversary. -/</span>
+<span id="L118"><a href="#L118"> 118</a> def Step (A : Algo) (C : Finset (Fin (f + 2))) (c c&#x27; : Config n f) : Prop :=</span>
+<span id="L119"><a href="#L119"> 119</a>   ∀ i, (i ∈ C → c&#x27; i = c i) ∧</span>
+<span id="L120"><a href="#L120"> 120</a>     (i ∉ C → ∃ d : ZMod n, (d = 1 ∨ d = -1) ∧ c&#x27; i = target A c i d)</span>
+<span id="L121"><a href="#L121"> 121</a> </span>
+<span id="L122"><a href="#L122"> 122</a> /-- An FSYNC execution from `c₀` in which the robots of `C` crash at time 0 (they stay on their</span>
+<span id="L123"><a href="#L123"> 123</a> starting nodes and are seen like any robot). -/</span>
+<span id="L124"><a href="#L124"> 124</a> structure Execution (A : Algo) (C : Finset (Fin (f + 2))) (c₀ : Config n f) where</span>
+<span id="L125"><a href="#L125"> 125</a>   conf : ℕ → Config n f</span>
+<span id="L126"><a href="#L126"> 126</a>   start : conf 0 = c₀</span>
+<span id="L127"><a href="#L127"> 127</a>   step : ∀ t, Step A C (conf t) (conf (t + 1))</span>
+<span id="L128"><a href="#L128"> 128</a> </span>
+<span id="L129"><a href="#L129"> 129</a> /-- Perpetual exploration: every node is visited infinitely often (by any robot). -/</span>
+<span id="L130"><a href="#L130"> 130</a> def ExploresPerpetually {A : Algo} {C : Finset (Fin (f + 2))} {c₀ : Config n f}</span>
+<span id="L131"><a href="#L131"> 131</a>     (e : Execution A C c₀) : Prop :=</span>
+<span id="L132"><a href="#L132"> 132</a>   ∀ x : ZMod n, ∀ t, ∃ t&#x27; ≥ t, ∃ i, e.conf t&#x27; i = x</span>
+<span id="L133"><a href="#L133"> 133</a> </span>
+<span id="L134"><a href="#L134"> 134</a> /-! ## An empty arc of nine nodes -/</span>
+<span id="L135"><a href="#L135"> 135</a> </span>
+<span id="L136"><a href="#L136"> 136</a> /-- **Pigeonhole.** With `f + 2` robots on `n ≥ 10 (f + 2)` nodes, some nine consecutive nodes</span>
+<span id="L137"><a href="#L137"> 137</a> `a + 1, …, a + 9` hold no robot: the nodes `a` for which one of them holds a robot are at most</span>
+<span id="L138"><a href="#L138"> 138</a> `9 (f + 2) &lt; n`. -/</span>
+<span id="L139"><a href="#L139"> 139</a> theorem exists_empty_arc (hn : 10 * (f + 2) ≤ n) (c₀ : Config n f) :</span>
+<span id="L140"><a href="#L140"> 140</a>     ∃ a : ZMod n, ∀ i, ∀ m : ℕ, 1 ≤ m → m ≤ 9 → c₀ i ≠ a + m := by</span>
+<span id="L141"><a href="#L141"> 141</a>   have : NeZero n := ⟨by omega⟩</span>
+<span id="L142"><a href="#L142"> 142</a>   let S : Finset (ZMod n) := Finset.univ.biUnion fun i =&gt;</span>
+<span id="L143"><a href="#L143"> 143</a>     (Finset.range 9).image fun m =&gt; c₀ i - ((m + 1 : ℕ) : ZMod n)</span>
+<span id="L144"><a href="#L144"> 144</a>   have hcard : S.card ≤ 9 * (f + 2) := by</span>
+<span id="L145"><a href="#L145"> 145</a>     calc S.card ≤ ∑ i : Fin (f + 2),</span>
+<span id="L146"><a href="#L146"> 146</a>           ((Finset.range 9).image fun m =&gt; c₀ i - ((m + 1 : ℕ) : ZMod n)).card :=</span>
+<span id="L147"><a href="#L147"> 147</a>           Finset.card_biUnion_le</span>
+<span id="L148"><a href="#L148"> 148</a>       _ ≤ ∑ _i : Fin (f + 2), 9 :=</span>
+<span id="L149"><a href="#L149"> 149</a>           Finset.sum_le_sum fun i _ =&gt; Finset.card_image_le.trans (by simp)</span>
+<span id="L150"><a href="#L150"> 150</a>       _ = 9 * (f + 2) := by simp [mul_comm]</span>
+<span id="L151"><a href="#L151"> 151</a>   obtain ⟨a, ha⟩ : ∃ a, a ∉ S := by</span>
+<span id="L152"><a href="#L152"> 152</a>     by_contra h</span>
+<span id="L153"><a href="#L153"> 153</a>     push Not at h</span>
+<span id="L154"><a href="#L154"> 154</a>     have : (Finset.univ : Finset (ZMod n)).card ≤ S.card := Finset.card_le_card fun x _ =&gt; h x</span>
+<span id="L155"><a href="#L155"> 155</a>     rw [Finset.card_univ, ZMod.card] at this</span>
+<span id="L156"><a href="#L156"> 156</a>     omega</span>
+<span id="L157"><a href="#L157"> 157</a>   refine ⟨a, fun i m h1 h9 he =&gt; ha ?_⟩</span>
+<span id="L158"><a href="#L158"> 158</a>   simp only [S, Finset.mem_biUnion, Finset.mem_univ, true_and, Finset.mem_image,</span>
+<span id="L159"><a href="#L159"> 159</a>     Finset.mem_range]</span>
+<span id="L160"><a href="#L160"> 160</a>   refine ⟨i, m - 1, by omega, ?_⟩</span>
+<span id="L161"><a href="#L161"> 161</a>   rw [he, Nat.sub_add_cancel h1]</span>
+<span id="L162"><a href="#L162"> 162</a>   ring</span>
+<span id="L163"><a href="#L163"> 163</a> </span>
+<span id="L164"><a href="#L164"> 164</a> /-! ## Positions in the arc -/</span>
+<span id="L165"><a href="#L165"> 165</a> </span>
+<span id="L166"><a href="#L166"> 166</a> /-- The offset of node `x` in the arc `a + 1, …, a + 9`, or `0` if `x` is outside it. -/</span>
+<span id="L167"><a href="#L167"> 167</a> def pos (a x : ZMod n) : ℕ := if 1 ≤ (x - a).val ∧ (x - a).val ≤ 9 then (x - a).val else 0</span>
+<span id="L168"><a href="#L168"> 168</a> </span>
+<span id="L169"><a href="#L169"> 169</a> /-- The offset of `x` in the arc `a + 1, …, a + 9` is at most `9`: `pos a x` is either `(x - a).val`, known to lie between `1` and `9`, or `0` when `x` is outside the arc. -/</span>
+<span id="L170"><a href="#L170"> 170</a> lemma pos_le (a x : ZMod n) : pos a x ≤ 9 := by</span>
+<span id="L171"><a href="#L171"> 171</a>   unfold pos; split_ifs with h &lt;;&gt; omega</span>
+<span id="L172"><a href="#L172"> 172</a> </span>
+<span id="L173"><a href="#L173"> 173</a> section</span>
+<span id="L174"><a href="#L174"> 174</a> variable [hn : Fact (11 ≤ n)]</span>
+<span id="L175"><a href="#L175"> 175</a> </span>
+<span id="L176"><a href="#L176"> 176</a> /-- Rings of at least eleven nodes are nonempty. -/</span>
+<span id="L177"><a href="#L177"> 177</a> theorem neZero_of_fact : NeZero n := ⟨by have := hn.out; omega⟩</span>
+<span id="L178"><a href="#L178"> 178</a> attribute [local instance] neZero_of_fact</span>
+<span id="L179"><a href="#L179"> 179</a> </span>
+<span id="L180"><a href="#L180"> 180</a> /-- Small offsets are not reduced. -/</span>
+<span id="L181"><a href="#L181"> 181</a> lemma val_cast {m : ℕ} (hm : m ≤ 10) : ((m : ZMod n)).val = m := by</span>
+<span id="L182"><a href="#L182"> 182</a>   rw [ZMod.val_natCast]; exact Nat.mod_eq_of_lt (by have := hn.out; omega)</span>
+<span id="L183"><a href="#L183"> 183</a> </span>
+<span id="L184"><a href="#L184"> 184</a> /-- The node `a + m` has offset `m`. -/</span>
+<span id="L185"><a href="#L185"> 185</a> lemma pos_add {a : ZMod n} {m : ℕ} (h1 : 1 ≤ m) (h9 : m ≤ 9) : pos a (a + m) = m := by</span>
+<span id="L186"><a href="#L186"> 186</a>   unfold pos; rw [add_sub_cancel_left, val_cast (by omega)]; simp [h1, h9]</span>
+<span id="L187"><a href="#L187"> 187</a> </span>
+<span id="L188"><a href="#L188"> 188</a> /-- A node with a nonzero offset `m` is `a + m`. -/</span>
+<span id="L189"><a href="#L189"> 189</a> lemma pos_spec {a x : ZMod n} (h : pos a x ≠ 0) :</span>
+<span id="L190"><a href="#L190"> 190</a>     1 ≤ pos a x ∧ pos a x ≤ 9 ∧ x = a + (pos a x : ℕ) := by</span>
+<span id="L191"><a href="#L191"> 191</a>   by_cases hc : 1 ≤ (x - a).val ∧ (x - a).val ≤ 9</span>
+<span id="L192"><a href="#L192"> 192</a>   · simp only [pos, ite_eq_left hc]</span>
+<span id="L193"><a href="#L193"> 193</a>     refine ⟨hc.1, hc.2, ?_⟩</span>
+<span id="L194"><a href="#L194"> 194</a>     rw [ZMod.natCast_zmod_val]; ring</span>
+<span id="L195"><a href="#L195"> 195</a>   · simp [pos, ite_eq_right hc] at h</span>
+<span id="L196"><a href="#L196"> 196</a> </span>
+<span id="L197"><a href="#L197"> 197</a> /-- If `pos a x = m` and `1 ≤ m`, then `x` is the node at offset `m` in the arc, namely `a + m` (with `m` cast to `ZMod n`). -/</span>
+<span id="L198"><a href="#L198"> 198</a> lemma eq_of_pos {a x : ZMod n} {m : ℕ} (h : pos a x = m) (h1 : 1 ≤ m) : x = a + m := by</span>
+<span id="L199"><a href="#L199"> 199</a>   have := (pos_spec (a := a) (x := x) (by omega)).2.2</span>
+<span id="L200"><a href="#L200"> 200</a>   rwa [h] at this</span>
+<span id="L201"><a href="#L201"> 201</a> </span>
+<span id="L202"><a href="#L202"> 202</a> /-- If `pos a x = 0`, so `x` is outside the arc `a + 1, …, a + 9`, then `x` is not `a + m` for any offset `m` with `1 ≤ m` and `m ≤ 9`. -/</span>
+<span id="L203"><a href="#L203"> 203</a> lemma pos_zero {a x : ZMod n} (h : pos a x = 0) {m : ℕ} (h1 : 1 ≤ m) (h9 : m ≤ 9) :</span>
+<span id="L204"><a href="#L204"> 204</a>     x ≠ a + m := by</span>
+<span id="L205"><a href="#L205"> 205</a>   rintro rfl; rw [pos_add h1 h9] at h; omega</span>
+<span id="L206"><a href="#L206"> 206</a> </span>
+<span id="L207"><a href="#L207"> 207</a> /-- For an offset `m` with `1 ≤ m` and `m ≤ 9`, the node `x` has offset `m` in the arc `a + 1, …, a + 9`, that is `pos a x = m`, exactly when `x = a + m`. -/</span>
+<span id="L208"><a href="#L208"> 208</a> lemma pos_eq_iff {a x : ZMod n} {m : ℕ} (h1 : 1 ≤ m) (h9 : m ≤ 9) : x = a + m ↔ pos a x = m :=</span>
+<span id="L209"><a href="#L209"> 209</a>   ⟨fun h =&gt; h ▸ pos_add h1 h9, fun h =&gt; eq_of_pos h h1⟩</span>
+<span id="L210"><a href="#L210"> 210</a> </span>
+<span id="L211"><a href="#L211"> 211</a> /-! One step from a node: the offset changes by one inside the arc, and a robot outside can</span>
+<span id="L212"><a href="#L212"> 212</a> only enter at an end. -/</span>
+<span id="L213"><a href="#L213"> 213</a> </span>
+<span id="L214"><a href="#L214"> 214</a> lemma pos_succ {a x : ZMod n} {m : ℕ} (h : pos a x = m) (h1 : 1 ≤ m) (h8 : m ≤ 8) :</span>
+<span id="L215"><a href="#L215"> 215</a>     pos a (x + 1) = m + 1 := by</span>
+<span id="L216"><a href="#L216"> 216</a>   rw [eq_of_pos h h1, add_assoc, ← Nat.cast_succ]</span>
+<span id="L217"><a href="#L217"> 217</a>   exact pos_add (by omega) (by omega)</span>
+<span id="L218"><a href="#L218"> 218</a> </span>
+<span id="L219"><a href="#L219"> 219</a> /-- Stepping one node backwards from a node `x` with offset `m`, where `2 ≤ m` and `m ≤ 9`, decreases the offset by one: `pos a (x - 1) = m - 1`. -/</span>
+<span id="L220"><a href="#L220"> 220</a> lemma pos_pred {a x : ZMod n} {m : ℕ} (h : pos a x = m) (h2 : 2 ≤ m) (h9 : m ≤ 9) :</span>
+<span id="L221"><a href="#L221"> 221</a>     pos a (x - 1) = m - 1 := by</span>
+<span id="L222"><a href="#L222"> 222</a>   have e : x - 1 = a + ((m - 1 : ℕ) : ZMod n) := by</span>
+<span id="L223"><a href="#L223"> 223</a>     rw [eq_of_pos h (by omega), Nat.cast_sub (by omega)]; push_cast; ring</span>
+<span id="L224"><a href="#L224"> 224</a>   rw [e]; exact pos_add (by omega) (by omega)</span>
+<span id="L225"><a href="#L225"> 225</a> </span>
+<span id="L226"><a href="#L226"> 226</a> /-- Stepping one node backwards from the first node of the arc leaves the arc: if `pos a x = 1`, then `pos a (x - 1) = 0`. -/</span>
+<span id="L227"><a href="#L227"> 227</a> lemma pos_one_pred {a x : ZMod n} (h : pos a x = 1) : pos a (x - 1) = 0 := by</span>
+<span id="L228"><a href="#L228"> 228</a>   rw [eq_of_pos h le_rfl]; simp [pos]</span>
+<span id="L229"><a href="#L229"> 229</a> </span>
+<span id="L230"><a href="#L230"> 230</a> /-- Stepping one node forwards from the last node of the arc leaves the arc: if `pos a x = 9`, then `pos a (x + 1) = 0`. -/</span>
+<span id="L231"><a href="#L231"> 231</a> lemma pos_nine_succ {a x : ZMod n} (h : pos a x = 9) : pos a (x + 1) = 0 := by</span>
+<span id="L232"><a href="#L232"> 232</a>   have e : x + 1 = a + ((10 : ℕ) : ZMod n) := by</span>
+<span id="L233"><a href="#L233"> 233</a>     rw [eq_of_pos h (by norm_num)]; push_cast; ring</span>
+<span id="L234"><a href="#L234"> 234</a>   rw [e]; unfold pos; rw [add_sub_cancel_left, val_cast le_rfl]; simp</span>
+<span id="L235"><a href="#L235"> 235</a> </span>
+<span id="L236"><a href="#L236"> 236</a> /-- Stepping one node forwards from outside the arc, where `pos a x = 0`, either stays outside the arc or enters it at its first node: `pos a (x + 1) = 0` or `pos a (x + 1) = 1`. -/</span>
+<span id="L237"><a href="#L237"> 237</a> lemma pos_out_succ {a x : ZMod n} (h : pos a x = 0) : pos a (x + 1) = 0 ∨ pos a (x + 1) = 1 := by</span>
+<span id="L238"><a href="#L238"> 238</a>   by_contra hc</span>
+<span id="L239"><a href="#L239"> 239</a>   push Not at hc</span>
+<span id="L240"><a href="#L240"> 240</a>   have hp := pos_spec hc.1</span>
+<span id="L241"><a href="#L241"> 241</a>   apply pos_zero h (m := pos a (x + 1) - 1) (by omega) (by omega)</span>
+<span id="L242"><a href="#L242"> 242</a>   calc x = (x + 1) - 1 := by ring</span>
+<span id="L243"><a href="#L243"> 243</a>     _ = a + ((pos a (x + 1) : ℕ) : ZMod n) - 1 := by rw [← hp.2.2]</span>
+<span id="L244"><a href="#L244"> 244</a>     _ = a + ((pos a (x + 1) - 1 : ℕ) : ZMod n) := by rw [Nat.cast_sub (by omega)]; push_cast; ring</span>
+<span id="L245"><a href="#L245"> 245</a> </span>
+<span id="L246"><a href="#L246"> 246</a> /-- Stepping one node backwards from outside the arc, where `pos a x = 0`, either stays outside the arc or enters it at its last node: `pos a (x - 1) = 0` or `pos a (x - 1) = 9`. -/</span>
+<span id="L247"><a href="#L247"> 247</a> lemma pos_out_pred {a x : ZMod n} (h : pos a x = 0) : pos a (x - 1) = 0 ∨ pos a (x - 1) = 9 := by</span>
+<span id="L248"><a href="#L248"> 248</a>   by_contra hc</span>
+<span id="L249"><a href="#L249"> 249</a>   push Not at hc</span>
+<span id="L250"><a href="#L250"> 250</a>   have hp := pos_spec hc.1</span>
+<span id="L251"><a href="#L251"> 251</a>   apply pos_zero h (m := pos a (x - 1) + 1) (by omega) (by omega)</span>
+<span id="L252"><a href="#L252"> 252</a>   calc x = (x - 1) + 1 := by ring</span>
+<span id="L253"><a href="#L253"> 253</a>     _ = a + ((pos a (x - 1) : ℕ) : ZMod n) + 1 := by rw [← hp.2.2]</span>
+<span id="L254"><a href="#L254"> 254</a>     _ = a + ((pos a (x - 1) + 1 : ℕ) : ZMod n) := by push_cast; ring</span>
+<span id="L255"><a href="#L255"> 255</a> </span>
+<span id="L256"><a href="#L256"> 256</a> end</span>
+<span id="L257"><a href="#L257"> 257</a> </span>
+<span id="L258"><a href="#L258"> 258</a> </span>
+<span id="L259"><a href="#L259"> 259</a> /-! ## The abstract model: two correct robots seen from the arc -/</span>
+<span id="L260"><a href="#L260"> 260</a> </span>
+<span id="L261"><a href="#L261"> 261</a> /-- The depth of offset `m`: its distance to the nearer node outside the arc (`0` outside). -/</span>
+<span id="L262"><a href="#L262"> 262</a> def dep (m : ℕ) : ℕ := if m = 0 then 0 else min m (10 - m)</span>
+<span id="L263"><a href="#L263"> 263</a> </span>
+<span id="L264"><a href="#L264"> 264</a> /-- The depth of node `x` in the arc `a + 1, …, a + 9`. -/</span>
+<span id="L265"><a href="#L265"> 265</a> def depth (a x : ZMod n) : ℕ := dep (pos a x)</span>
+<span id="L266"><a href="#L266"> 266</a> </span>
+<span id="L267"><a href="#L267"> 267</a> /-- The number of correct robots on offset `m` when they are on offsets `j` and `k`. -/</span>
+<span id="L268"><a href="#L268"> 268</a> def acnt (j k m : ℕ) : ℕ := (if j = m then 1 else 0) + (if k = m then 1 else 0)</span>
+<span id="L269"><a href="#L269"> 269</a> </span>
+<span id="L270"><a href="#L270"> 270</a> /-- The count `acnt j k m` of the two correct robots on offsets `j` and `k` at offset `m` does not depend on the order of the two offsets: `acnt j k m = acnt k j m`. -/</span>
+<span id="L271"><a href="#L271"> 271</a> lemma acnt_comm (j k m : ℕ) : acnt j k m = acnt k j m := Nat.add_comm _ _</span>
+<span id="L272"><a href="#L272"> 272</a> </span>
+<span id="L273"><a href="#L273"> 273</a> /-- Where a robot on offset `j` goes, the other correct robot being on `k`, if the robot calls</span>
+<span id="L274"><a href="#L274"> 274</a> the neighbour `j + 1` its first neighbour. -/</span>
+<span id="L275"><a href="#L275"> 275</a> def tplus (g : Algo) (j k : ℕ) : ℕ :=</span>
+<span id="L276"><a href="#L276"> 276</a>   match g (acnt j k j) (acnt j k (j + 1)) (acnt j k (j - 1)) with</span>
+<span id="L277"><a href="#L277"> 277</a>   | .stay =&gt; j</span>
+<span id="L278"><a href="#L278"> 278</a>   | .fst =&gt; j + 1</span>
+<span id="L279"><a href="#L279"> 279</a>   | .snd =&gt; j - 1</span>
+<span id="L280"><a href="#L280"> 280</a> </span>
+<span id="L281"><a href="#L281"> 281</a> /-- The same with the other orientation: `j - 1` is its first neighbour. -/</span>
+<span id="L282"><a href="#L282"> 282</a> def tminus (g : Algo) (j k : ℕ) : ℕ :=</span>
+<span id="L283"><a href="#L283"> 283</a>   match g (acnt j k j) (acnt j k (j - 1)) (acnt j k (j + 1)) with</span>
+<span id="L284"><a href="#L284"> 284</a>   | .stay =&gt; j</span>
+<span id="L285"><a href="#L285"> 285</a>   | .fst =&gt; j - 1</span>
+<span id="L286"><a href="#L286"> 286</a>   | .snd =&gt; j + 1</span>
+<span id="L287"><a href="#L287"> 287</a> </span>
+<span id="L288"><a href="#L288"> 288</a> /-- The adversary&#x27;s choice for a robot deep in the arc: the shallower of the two. -/</span>
+<span id="L289"><a href="#L289"> 289</a> def adeep (g : Algo) (j k : ℕ) : ℕ :=</span>
+<span id="L290"><a href="#L290"> 290</a>   if dep (tplus g j k) ≤ dep (tminus g j k) then tplus g j k else tminus g j k</span>
+<span id="L291"><a href="#L291"> 291</a> </span>
+<span id="L292"><a href="#L292"> 292</a> /-- The offsets a robot on offset `j` may reach in one round, the other correct robot being on</span>
+<span id="L293"><a href="#L293"> 293</a> `k`. Outside the arc or at depth one, any step is allowed. -/</span>
+<span id="L294"><a href="#L294"> 294</a> def amoves (g : Algo) (j k : ℕ) : List ℕ :=</span>
+<span id="L295"><a href="#L295"> 295</a>   if j = 0 then [0, 1, 9] else if j = 1 then [0, 1, 2] else if j = 9 then [0, 8, 9]</span>
+<span id="L296"><a href="#L296"> 296</a>   else [adeep g j k]</span>
+<span id="L297"><a href="#L297"> 297</a> </span>
+<span id="L298"><a href="#L298"> 298</a> /-- Invariant (J): no correct robot at depth 5 (the middle offset), and at most one at depth</span>
+<span id="L299"><a href="#L299"> 299</a> `≥ 3`. -/</span>
+<span id="L300"><a href="#L300"> 300</a> def J (j k : ℕ) : Bool := j != 5 &amp;&amp; k != 5 &amp;&amp; !(decide (3 ≤ dep j) &amp;&amp; decide (3 ≤ dep k))</span>
+<span id="L301"><a href="#L301"> 301</a> </span>
+<span id="L302"><a href="#L302"> 302</a> /-- A decision table on the four views a robot deep in the arc can have:</span>
+<span id="L303"><a href="#L303"> 303</a> `1·0·0`, `2·0·0`, `1·1·0` (the other robot on the first neighbour), `1·0·1`. -/</span>
+<span id="L304"><a href="#L304"> 304</a> def look (p q u v : Act) : Algo := fun o l r =&gt;</span>
+<span id="L305"><a href="#L305"> 305</a>   if o = 1 ∧ l = 0 ∧ r = 0 then p else if o = 2 ∧ l = 0 ∧ r = 0 then q</span>
+<span id="L306"><a href="#L306"> 306</a>   else if o = 1 ∧ l = 1 ∧ r = 0 then u else v</span>
+<span id="L307"><a href="#L307"> 307</a> </span>
+<span id="L308"><a href="#L308"> 308</a> /-- The table of `A`. -/</span>
+<span id="L309"><a href="#L309"> 309</a> def tableOf (A : Algo) : Algo := look (A 1 0 0) (A 2 0 0) (A 1 1 0) (A 1 0 1)</span>
+<span id="L310"><a href="#L310"> 310</a> </span>
+<span id="L311"><a href="#L311"> 311</a> /-- Does every round of the abstract model lead from a pair of offsets satisfying (J) to a pair</span>
+<span id="L312"><a href="#L312"> 312</a> satisfying (J)? -/</span>
+<span id="L313"><a href="#L313"> 313</a> def check (g : Algo) : Bool :=</span>
+<span id="L314"><a href="#L314"> 314</a>   (List.range 10).all fun j =&gt; (List.range 10).all fun k =&gt;</span>
+<span id="L315"><a href="#L315"> 315</a>     !J j k || (amoves g j k).all fun j&#x27; =&gt; (amoves g k j).all fun k&#x27; =&gt; J j&#x27; k&#x27;</span>
+<span id="L316"><a href="#L316"> 316</a> </span>
+<span id="L317"><a href="#L317"> 317</a> /-- **Invariant (J) is preserved**, for each of the 81 tables: the kernel checks it. This is the</span>
+<span id="L318"><a href="#L318"> 318</a> case analysis of the proof by hand (cases `p ∈ {S, B}` and `p = A`). -/</span>
+<span id="L319"><a href="#L319"> 319</a> theorem check_all (p q u v : Act) : check (look p q u v) = true := by</span>
+<span id="L320"><a href="#L320"> 320</a>   cases p &lt;;&gt; cases q &lt;;&gt; cases u &lt;;&gt; cases v &lt;;&gt; decide +kernel</span>
+<span id="L321"><a href="#L321"> 321</a> </span>
+<span id="L322"><a href="#L322"> 322</a> /-- What `check` says. -/</span>
+<span id="L323"><a href="#L323"> 323</a> lemma check_spec {g : Algo} (h : check g = true) {j k : ℕ} (hj : j ≤ 9) (hk : k ≤ 9)</span>
+<span id="L324"><a href="#L324"> 324</a>     (hJ : J j k = true) {j&#x27; k&#x27; : ℕ} (hj&#x27; : j&#x27; ∈ amoves g j k) (hk&#x27; : k&#x27; ∈ amoves g k j) :</span>
+<span id="L325"><a href="#L325"> 325</a>     J j&#x27; k&#x27; = true := by</span>
+<span id="L326"><a href="#L326"> 326</a>   simp only [check, List.all_eq_true, List.mem_range, Bool.or_eq_true, Bool.not_eq_true&#x27;] at h</span>
+<span id="L327"><a href="#L327"> 327</a>   rcases h j (by omega) k (by omega) with h | h</span>
+<span id="L328"><a href="#L328"> 328</a>   · rw [hJ] at h; cases h</span>
+<span id="L329"><a href="#L329"> 329</a>   · exact h j&#x27; hj&#x27; k&#x27; hk&#x27;</span>
+<span id="L330"><a href="#L330"> 330</a> </span>
+<span id="L331"><a href="#L331"> 331</a> /-- Deep in the arc a robot sees one of the four views of `look`. -/</span>
+<span id="L332"><a href="#L332"> 332</a> lemma deep_views {j : ℕ} (hj : 1 ≤ j) (k : ℕ) {l r : ℕ}</span>
+<span id="L333"><a href="#L333"> 333</a>     (hlr : (l = j + 1 ∧ r = j - 1) ∨ (l = j - 1 ∧ r = j + 1)) :</span>
+<span id="L334"><a href="#L334"> 334</a>     (acnt j k j = 1 ∧ acnt j k l = 0 ∧ acnt j k r = 0) ∨</span>
+<span id="L335"><a href="#L335"> 335</a>     (acnt j k j = 2 ∧ acnt j k l = 0 ∧ acnt j k r = 0) ∨</span>
+<span id="L336"><a href="#L336"> 336</a>     (acnt j k j = 1 ∧ acnt j k l = 1 ∧ acnt j k r = 0) ∨</span>
+<span id="L337"><a href="#L337"> 337</a>     (acnt j k j = 1 ∧ acnt j k l = 0 ∧ acnt j k r = 1) := by</span>
+<span id="L338"><a href="#L338"> 338</a>   unfold acnt; split_ifs &lt;;&gt; omega</span>
+<span id="L339"><a href="#L339"> 339</a> </span>
+<span id="L340"><a href="#L340"> 340</a> /-- On these four views the table of `A` decides like `A`. -/</span>
+<span id="L341"><a href="#L341"> 341</a> lemma tableOf_eq (A : Algo) {o l r : ℕ}</span>
+<span id="L342"><a href="#L342"> 342</a>     (h : (o = 1 ∧ l = 0 ∧ r = 0) ∨ (o = 2 ∧ l = 0 ∧ r = 0) ∨ (o = 1 ∧ l = 1 ∧ r = 0) ∨</span>
+<span id="L343"><a href="#L343"> 343</a>       (o = 1 ∧ l = 0 ∧ r = 1)) : tableOf A o l r = A o l r := by</span>
+<span id="L344"><a href="#L344"> 344</a>   rcases h with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ &lt;;&gt; rfl</span>
+<span id="L345"><a href="#L345"> 345</a> </span>
+<span id="L346"><a href="#L346"> 346</a> /-- Deep in the arc, `A` and its table move a robot alike. -/</span>
+<span id="L347"><a href="#L347"> 347</a> lemma adeep_tableOf (A : Algo) {j : ℕ} (hj : 1 ≤ j) (k : ℕ) :</span>
+<span id="L348"><a href="#L348"> 348</a>     adeep (tableOf A) j k = adeep A j k := by</span>
+<span id="L349"><a href="#L349"> 349</a>   have hp : tplus (tableOf A) j k = tplus A j k := by</span>
+<span id="L350"><a href="#L350"> 350</a>     unfold tplus; rw [tableOf_eq A (deep_views hj k (Or.inl ⟨rfl, rfl⟩))]</span>
+<span id="L351"><a href="#L351"> 351</a>   have hm : tminus (tableOf A) j k = tminus A j k := by</span>
+<span id="L352"><a href="#L352"> 352</a>     unfold tminus; rw [tableOf_eq A (deep_views hj k (Or.inr ⟨rfl, rfl⟩))]</span>
+<span id="L353"><a href="#L353"> 353</a>   unfold adeep; rw [hp, hm]</span>
+<span id="L354"><a href="#L354"> 354</a> </span>
+<span id="L355"><a href="#L355"> 355</a> /-! ## The adversary -/</span>
+<span id="L356"><a href="#L356"> 356</a> </span>
+<span id="L357"><a href="#L357"> 357</a> /-- The adversary&#x27;s choice of orientation for robot `i`: the one that leaves it shallower in</span>
+<span id="L358"><a href="#L358"> 358</a> the arc (`1` on a tie). -/</span>
+<span id="L359"><a href="#L359"> 359</a> def orient (A : Algo) (a : ZMod n) (c : Config n f) (i : Fin (f + 2)) : ZMod n :=</span>
+<span id="L360"><a href="#L360"> 360</a>   if depth a (target A c i 1) ≤ depth a (target A c i (-1)) then 1 else -1</span>
+<span id="L361"><a href="#L361"> 361</a> </span>
+<span id="L362"><a href="#L362"> 362</a> /-- The crashed robots: all but robots `0` and `1`. -/</span>
+<span id="L363"><a href="#L363"> 363</a> def crashed (f : ℕ) : Finset (Fin (f + 2)) := Finset.univ \ {0, 1}</span>
+<span id="L364"><a href="#L364"> 364</a> </span>
+<span id="L365"><a href="#L365"> 365</a> /-- At most `f` robots are crashed: `crashed f` removes robots `0` and `1` from all `f + 2` robots, leaving a finset of cardinality at most `f`. -/</span>
+<span id="L366"><a href="#L366"> 366</a> lemma card_crashed : (crashed f).card ≤ f := by</span>
+<span id="L367"><a href="#L367"> 367</a>   unfold crashed</span>
+<span id="L368"><a href="#L368"> 368</a>   rw [Finset.card_univ_sdiff, Fintype.card_fin, Finset.card_pair (by simp)]</span>
+<span id="L369"><a href="#L369"> 369</a>   omega</span>
+<span id="L370"><a href="#L370"> 370</a> </span>
+<span id="L371"><a href="#L371"> 371</a> /-- A robot `i` is in `crashed f`, the set of all robots except `0` and `1`, exactly when `i ≠ 0` and `i ≠ 1`. -/</span>
+<span id="L372"><a href="#L372"> 372</a> lemma mem_crashed {i : Fin (f + 2)} : i ∈ crashed f ↔ i ≠ 0 ∧ i ≠ 1 := by</span>
+<span id="L373"><a href="#L373"> 373</a>   simp [crashed]</span>
+<span id="L374"><a href="#L374"> 374</a> </span>
+<span id="L375"><a href="#L375"> 375</a> /-- One FSYNC round played by the adversary. -/</span>
+<span id="L376"><a href="#L376"> 376</a> def next (A : Algo) (a : ZMod n) (c : Config n f) : Config n f := fun i =&gt;</span>
+<span id="L377"><a href="#L377"> 377</a>   if i ∈ crashed f then c i else target A c i (orient A a c i)</span>
+<span id="L378"><a href="#L378"> 378</a> </span>
+<span id="L379"><a href="#L379"> 379</a> /-- The configurations of the adversary&#x27;s execution. -/</span>
+<span id="L380"><a href="#L380"> 380</a> def run (A : Algo) (a : ZMod n) (c₀ : Config n f) : ℕ → Config n f</span>
+<span id="L381"><a href="#L381"> 381</a>   | 0 =&gt; c₀</span>
+<span id="L382"><a href="#L382"> 382</a>   | t + 1 =&gt; next A a (run A a c₀ t)</span>
+<span id="L383"><a href="#L383"> 383</a> </span>
+<span id="L384"><a href="#L384"> 384</a> /-- The adversary&#x27;s execution is an FSYNC execution with the robots of `crashed f` crashed. -/</span>
+<span id="L385"><a href="#L385"> 385</a> def adversary (A : Algo) (a : ZMod n) (c₀ : Config n f) : Execution A (crashed f) c₀ where</span>
+<span id="L386"><a href="#L386"> 386</a>   conf := run A a c₀</span>
+<span id="L387"><a href="#L387"> 387</a>   start := rfl</span>
+<span id="L388"><a href="#L388"> 388</a>   step t i := ⟨fun h =&gt; by simp [run, next, h],</span>
+<span id="L389"><a href="#L389"> 389</a>     fun h =&gt; ⟨orient A a (run A a c₀ t) i, by unfold orient; split_ifs &lt;;&gt; simp,</span>
+<span id="L390"><a href="#L390"> 390</a>       by simp [run, next, h]⟩⟩</span>
+<span id="L391"><a href="#L391"> 391</a> </span>
+<span id="L392"><a href="#L392"> 392</a> /-- A robot moves at most one step. -/</span>
+<span id="L393"><a href="#L393"> 393</a> lemma target_mem (A : Algo) (c : Config n f) (i : Fin (f + 2)) {d : ZMod n}</span>
+<span id="L394"><a href="#L394"> 394</a>     (hd : d = 1 ∨ d = -1) :</span>
+<span id="L395"><a href="#L395"> 395</a>     target A c i d = c i ∨ target A c i d = c i + 1 ∨ target A c i d = c i - 1 := by</span>
+<span id="L396"><a href="#L396"> 396</a>   unfold target</span>
+<span id="L397"><a href="#L397"> 397</a>   rcases hd with rfl | rfl &lt;;&gt; split &lt;;&gt;</span>
+<span id="L398"><a href="#L398"> 398</a>     first | (left; rfl) | (right; left; ring1) | (right; right; ring1)</span>
+<span id="L399"><a href="#L399"> 399</a> </span>
+<span id="L400"><a href="#L400"> 400</a> section</span>
+<span id="L401"><a href="#L401"> 401</a> variable [Fact (11 ≤ n)]</span>
+<span id="L402"><a href="#L402"> 402</a> attribute [local instance] neZero_of_fact</span>
+<span id="L403"><a href="#L403"> 403</a> </span>
+<span id="L404"><a href="#L404"> 404</a> /-- Crashed robots stay outside the arc. -/</span>
+<span id="L405"><a href="#L405"> 405</a> def Outside (a : ZMod n) (c : Config n f) : Prop := ∀ i ∈ crashed f, pos a (c i) = 0</span>
+<span id="L406"><a href="#L406"> 406</a> </span>
+<span id="L407"><a href="#L407"> 407</a> /-- Inside the arc only the two correct robots are counted: the crashed robots are outside. -/</span>
+<span id="L408"><a href="#L408"> 408</a> lemma cnt_eq {a : ZMod n} {c : Config n f} (hc : Outside a c) {m : ℕ} (h1 : 1 ≤ m)</span>
+<span id="L409"><a href="#L409"> 409</a>     (h9 : m ≤ 9) : cnt c (a + m) = acnt (pos a (c 0)) (pos a (c 1)) m := by</span>
+<span id="L410"><a href="#L410"> 410</a>   unfold cnt acnt</span>
+<span id="L411"><a href="#L411"> 411</a>   rw [Finset.card_filter, Fin.sum_univ_succ, Fin.sum_univ_succ]</span>
+<span id="L412"><a href="#L412"> 412</a>   have hrest : ∑ i : Fin f, (if c i.succ.succ = a + m then 1 else 0) = 0 := by</span>
+<span id="L413"><a href="#L413"> 413</a>     apply Finset.sum_eq_zero</span>
+<span id="L414"><a href="#L414"> 414</a>     intro i _</span>
+<span id="L415"><a href="#L415"> 415</a>     rw [ite_eq_right_iff]</span>
+<span id="L416"><a href="#L416"> 416</a>     intro he</span>
+<span id="L417"><a href="#L417"> 417</a>     have hi : i.succ.succ ∈ crashed f :=</span>
+<span id="L418"><a href="#L418"> 418</a>       mem_crashed.mpr ⟨Fin.succ_ne_zero _, Fin.succ_succ_ne_one _⟩</span>
+<span id="L419"><a href="#L419"> 419</a>     exact absurd he (pos_zero (hc _ hi) h1 h9)</span>
+<span id="L420"><a href="#L420"> 420</a>   rw [hrest, add_zero]</span>
+<span id="L421"><a href="#L421"> 421</a>   simp only [pos_eq_iff h1 h9, Fin.succ_zero_eq_one]</span>
+<span id="L422"><a href="#L422"> 422</a> </span>
+<span id="L423"><a href="#L423"> 423</a> /-- **Soundness of the abstract model.** Seen from the arc, where robot `r` goes in a round of</span>
+<span id="L424"><a href="#L424"> 424</a> the adversary is one of the moves `amoves` allows; `s` is the other correct robot. -/</span>
+<span id="L425"><a href="#L425"> 425</a> lemma next_sound (A : Algo) {a : ZMod n} {c : Config n f} {r s : Fin (f + 2)}</span>
+<span id="L426"><a href="#L426"> 426</a>     (hr : r ∉ crashed f)</span>
+<span id="L427"><a href="#L427"> 427</a>     (hcnt : ∀ m : ℕ, 1 ≤ m → m ≤ 9 → cnt c (a + m) = acnt (pos a (c r)) (pos a (c s)) m) :</span>
+<span id="L428"><a href="#L428"> 428</a>     pos a (next A a c r) ∈ amoves (tableOf A) (pos a (c r)) (pos a (c s)) := by</span>
+<span id="L429"><a href="#L429"> 429</a>   have hnext : next A a c r = target A c r (orient A a c r) := by simp [next, hr]</span>
+<span id="L430"><a href="#L430"> 430</a>   have hd : orient A a c r = 1 ∨ orient A a c r = -1 := by unfold orient; split_ifs &lt;;&gt; simp</span>
+<span id="L431"><a href="#L431"> 431</a>   obtain ⟨j, hj⟩ : ∃ j, pos a (c r) = j := ⟨_, rfl⟩</span>
+<span id="L432"><a href="#L432"> 432</a>   obtain ⟨k, hk⟩ : ∃ k, pos a (c s) = k := ⟨_, rfl⟩</span>
+<span id="L433"><a href="#L433"> 433</a>   have hle : j ≤ 9 := hj ▸ pos_le a (c r)</span>
+<span id="L434"><a href="#L434"> 434</a>   rw [hj, hk] at hcnt</span>
+<span id="L435"><a href="#L435"> 435</a>   rw [hj, hk, hnext]</span>
+<span id="L436"><a href="#L436"> 436</a>   rcases (show j = 0 ∨ j = 1 ∨ j = 9 ∨ (2 ≤ j ∧ j ≤ 8) by omega) with</span>
+<span id="L437"><a href="#L437"> 437</a>     rfl | rfl | rfl | ⟨h2, h8⟩</span>
+<span id="L438"><a href="#L438"> 438</a>   · -- outside the arc: one step lands outside or on an end of the arc</span>
+<span id="L439"><a href="#L439"> 439</a>     rcases target_mem A c r hd with h | h | h &lt;;&gt; rw [h]</span>
+<span id="L440"><a href="#L440"> 440</a>     · simp [amoves, hj]</span>
+<span id="L441"><a href="#L441"> 441</a>     · rcases pos_out_succ hj with h&#x27; | h&#x27; &lt;;&gt; simp [amoves, h&#x27;]</span>
+<span id="L442"><a href="#L442"> 442</a>     · rcases pos_out_pred hj with h&#x27; | h&#x27; &lt;;&gt; simp [amoves, h&#x27;]</span>
+<span id="L443"><a href="#L443"> 443</a>   · -- depth one, at the end `a + 1`</span>
+<span id="L444"><a href="#L444"> 444</a>     rcases target_mem A c r hd with h | h | h &lt;;&gt; rw [h]</span>
+<span id="L445"><a href="#L445"> 445</a>     · simp [amoves, hj]</span>
+<span id="L446"><a href="#L446"> 446</a>     · simp [amoves, pos_succ hj le_rfl (by norm_num)]</span>
+<span id="L447"><a href="#L447"> 447</a>     · simp [amoves, pos_one_pred hj]</span>
+<span id="L448"><a href="#L448"> 448</a>   · -- depth one, at the end `a + 9`</span>
+<span id="L449"><a href="#L449"> 449</a>     rcases target_mem A c r hd with h | h | h &lt;;&gt; rw [h]</span>
+<span id="L450"><a href="#L450"> 450</a>     · simp [amoves, hj]</span>
+<span id="L451"><a href="#L451"> 451</a>     · simp [amoves, pos_nine_succ hj]</span>
+<span id="L452"><a href="#L452"> 452</a>     · simp [amoves, pos_pred hj (by norm_num) le_rfl]</span>
+<span id="L453"><a href="#L453"> 453</a>   · -- deep in the arc: the robot sees only the other correct robot</span>
+<span id="L454"><a href="#L454"> 454</a>     have hx : c r = a + j := eq_of_pos hj (by omega)</span>
+<span id="L455"><a href="#L455"> 455</a>     have e1 : c r + 1 = a + ((j + 1 : ℕ) : ZMod n) := by rw [hx]; push_cast; ring</span>
+<span id="L456"><a href="#L456"> 456</a>     have e2 : c r - 1 = a + ((j - 1 : ℕ) : ZMod n) := by</span>
+<span id="L457"><a href="#L457"> 457</a>       rw [hx, Nat.cast_sub (by omega)]; push_cast; ring</span>
+<span id="L458"><a href="#L458"> 458</a>     have c0 : cnt c (c r) = acnt j k j := by rw [hx]; exact hcnt j (by omega) hle</span>
+<span id="L459"><a href="#L459"> 459</a>     have c1 : cnt c (c r + 1) = acnt j k (j + 1) := by</span>
+<span id="L460"><a href="#L460"> 460</a>       rw [e1]; exact hcnt _ (by omega) (by omega)</span>
+<span id="L461"><a href="#L461"> 461</a>     have c2 : cnt c (c r - 1) = acnt j k (j - 1) := by</span>
+<span id="L462"><a href="#L462"> 462</a>       rw [e2]; exact hcnt _ (by omega) (by omega)</span>
+<span id="L463"><a href="#L463"> 463</a>     have p1 : pos a (c r + 1) = j + 1 := pos_succ hj (by omega) h8</span>
+<span id="L464"><a href="#L464"> 464</a>     have p2 : pos a (c r - 1) = j - 1 := pos_pred hj h2 hle</span>
+<span id="L465"><a href="#L465"> 465</a>     have hplus : pos a (target A c r 1) = tplus A j k := by</span>
+<span id="L466"><a href="#L466"> 466</a>       unfold target tplus</span>
+<span id="L467"><a href="#L467"> 467</a>       rw [c0, c1, c2]</span>
+<span id="L468"><a href="#L468"> 468</a>       cases A (acnt j k j) (acnt j k (j + 1)) (acnt j k (j - 1)) &lt;;&gt; simp only [hj, p1, p2]</span>
+<span id="L469"><a href="#L469"> 469</a>     have hminus : pos a (target A c r (-1)) = tminus A j k := by</span>
+<span id="L470"><a href="#L470"> 470</a>       unfold target tminus</span>
+<span id="L471"><a href="#L471"> 471</a>       have m1 : c r + -1 = c r - 1 := by ring</span>
+<span id="L472"><a href="#L472"> 472</a>       have m2 : c r - -1 = c r + 1 := by ring</span>
+<span id="L473"><a href="#L473"> 473</a>       rw [m1, m2, c0, c1, c2]</span>
+<span id="L474"><a href="#L474"> 474</a>       cases A (acnt j k j) (acnt j k (j - 1)) (acnt j k (j + 1)) &lt;;&gt; simp only [hj, p1, p2]</span>
+<span id="L475"><a href="#L475"> 475</a>     have ham : amoves (tableOf A) j k = [adeep A j k] := by</span>
+<span id="L476"><a href="#L476"> 476</a>       rw [amoves, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega),</span>
+<span id="L477"><a href="#L477"> 477</a>         adeep_tableOf A (by omega)]</span>
+<span id="L478"><a href="#L478"> 478</a>     rw [ham]</span>
+<span id="L479"><a href="#L479"> 479</a>     unfold orient adeep depth</span>
+<span id="L480"><a href="#L480"> 480</a>     rw [hplus, hminus]</span>
+<span id="L481"><a href="#L481"> 481</a>     split_ifs &lt;;&gt; simp [hplus, hminus]</span>
+<span id="L482"><a href="#L482"> 482</a> </span>
+<span id="L483"><a href="#L483"> 483</a> /-- **The invariant.** Along the adversary&#x27;s execution the crashed robots stay where they</span>
+<span id="L484"><a href="#L484"> 484</a> started, and the two correct robots satisfy (J). -/</span>
+<span id="L485"><a href="#L485"> 485</a> theorem run_inv (A : Algo) {a : ZMod n} {c₀ : Config n f} (h₀ : ∀ i, pos a (c₀ i) = 0)</span>
+<span id="L486"><a href="#L486"> 486</a>     (t : ℕ) : (∀ i ∈ crashed f, run A a c₀ t i = c₀ i) ∧</span>
+<span id="L487"><a href="#L487"> 487</a>       J (pos a (run A a c₀ t 0)) (pos a (run A a c₀ t 1)) = true := by</span>
+<span id="L488"><a href="#L488"> 488</a>   induction t with</span>
+<span id="L489"><a href="#L489"> 489</a>   | zero =&gt; exact ⟨fun i _ =&gt; rfl, by simp only [run, h₀]; decide⟩</span>
+<span id="L490"><a href="#L490"> 490</a>   | succ t ih =&gt;</span>
+<span id="L491"><a href="#L491"> 491</a>     obtain ⟨hC, hJ⟩ := ih</span>
+<span id="L492"><a href="#L492"> 492</a>     have hout : Outside a (run A a c₀ t) := fun i hi =&gt; by rw [hC i hi]; exact h₀ i</span>
+<span id="L493"><a href="#L493"> 493</a>     refine ⟨fun i hi =&gt; by simp only [run, next, ite_eq_left hi]; exact hC i hi, ?_⟩</span>
+<span id="L494"><a href="#L494"> 494</a>     have h0 := next_sound A (r := 0) (s := 1) (by simp [mem_crashed])</span>
+<span id="L495"><a href="#L495"> 495</a>       (fun m h1 h9 =&gt; cnt_eq hout h1 h9)</span>
+<span id="L496"><a href="#L496"> 496</a>     have h1 := next_sound A (r := 1) (s := 0) (by simp [mem_crashed])</span>
+<span id="L497"><a href="#L497"> 497</a>       (fun m h1 h9 =&gt; (cnt_eq hout h1 h9).trans (acnt_comm _ _ _))</span>
+<span id="L498"><a href="#L498"> 498</a>     exact check_spec (check_all (A 1 0 0) (A 2 0 0) (A 1 1 0) (A 1 0 1)) (pos_le _ _)</span>
+<span id="L499"><a href="#L499"> 499</a>       (pos_le _ _) hJ h0 h1</span>
+<span id="L500"><a href="#L500"> 500</a> </span>
+<span id="L501"><a href="#L501"> 501</a> /-- No robot ever reaches depth 5 (the depth lemma for this execution). -/</span>
+<span id="L502"><a href="#L502"> 502</a> theorem run_depth_le_four (A : Algo) {a : ZMod n} {c₀ : Config n f}</span>
+<span id="L503"><a href="#L503"> 503</a>     (h₀ : ∀ i, pos a (c₀ i) = 0) (t : ℕ) (i : Fin (f + 2)) : depth a (run A a c₀ t i) ≤ 4 := by</span>
+<span id="L504"><a href="#L504"> 504</a>   obtain ⟨hC, hJ⟩ := run_inv A h₀ t</span>
+<span id="L505"><a href="#L505"> 505</a>   have h5 : pos a (run A a c₀ t i) ≠ 5 := by</span>
+<span id="L506"><a href="#L506"> 506</a>     by_cases hi : i ∈ crashed f</span>
+<span id="L507"><a href="#L507"> 507</a>     · rw [hC i hi, h₀ i]; omega</span>
+<span id="L508"><a href="#L508"> 508</a>     · have : i = 0 ∨ i = 1 := by rw [mem_crashed] at hi; tauto</span>
+<span id="L509"><a href="#L509"> 509</a>       rcases this with rfl | rfl &lt;;&gt; intro h &lt;;&gt; rw [h] at hJ &lt;;&gt; simp [J] at hJ</span>
+<span id="L510"><a href="#L510"> 510</a>   have := pos_le a (run A a c₀ t i)</span>
+<span id="L511"><a href="#L511"> 511</a>   unfold depth dep</span>
+<span id="L512"><a href="#L512"> 512</a>   split_ifs &lt;;&gt; omega</span>
+<span id="L513"><a href="#L513"> 513</a> </span>
+<span id="L514"><a href="#L514"> 514</a> end</span>
+<span id="L515"><a href="#L515"> 515</a> </span>
+<span id="L516"><a href="#L516"> 516</a> /-! ## The theorem -/</span>
+<span id="L517"><a href="#L517"> 517</a> </span>
+<span id="L518"><a href="#L518"> 518</a> variable (f) in</span>
+<span id="L519"><a href="#L519"> 519</a> /-- **`f + 2` oblivious robots cannot explore a ring perpetually when up to `f` of them may</span>
+<span id="L520"><a href="#L520"> 520</a> crash.** On every ring of at least `10 (f + 2)` nodes, whatever the algorithm and the starting</span>
+<span id="L521"><a href="#L521"> 521</a> configuration (towers allowed), the adversary can crash at most `f` robots and play an FSYNC</span>
+<span id="L522"><a href="#L522"> 522</a> execution that never visits some node. -/</span>
+<span id="L523"><a href="#L523"> 523</a> theorem exists_execution_missing_node (hn : 10 * (f + 2) ≤ n) (A : Algo) (c₀ : Config n f) :</span>
+<span id="L524"><a href="#L524"> 524</a>     ∃ C : Finset (Fin (f + 2)), C.card ≤ f ∧</span>
+<span id="L525"><a href="#L525"> 525</a>       ∃ e : Execution A C c₀, ∃ x : ZMod n, ∀ t i, e.conf t i ≠ x := by</span>
+<span id="L526"><a href="#L526"> 526</a>   have : Fact (11 ≤ n) := ⟨by omega⟩</span>
+<span id="L527"><a href="#L527"> 527</a>   obtain ⟨a, ha⟩ := exists_empty_arc hn c₀</span>
+<span id="L528"><a href="#L528"> 528</a>   have h₀ : ∀ i, pos a (c₀ i) = 0 := fun i =&gt; by</span>
+<span id="L529"><a href="#L529"> 529</a>     by_contra h</span>
+<span id="L530"><a href="#L530"> 530</a>     obtain ⟨h1, h9, he⟩ := pos_spec h</span>
+<span id="L531"><a href="#L531"> 531</a>     exact ha i _ h1 h9 he</span>
+<span id="L532"><a href="#L532"> 532</a>   refine ⟨crashed f, card_crashed, adversary A a c₀, a + ((5 : ℕ) : ZMod n), fun t i he =&gt; ?_⟩</span>
+<span id="L533"><a href="#L533"> 533</a>   have hp : pos a (run A a c₀ t i) = 5 := by</span>
+<span id="L534"><a href="#L534"> 534</a>     have : run A a c₀ t i = a + ((5 : ℕ) : ZMod n) := he</span>
+<span id="L535"><a href="#L535"> 535</a>     rw [this, pos_add (by norm_num) (by norm_num)]</span>
+<span id="L536"><a href="#L536"> 536</a>   have := run_depth_le_four A h₀ t i</span>
+<span id="L537"><a href="#L537"> 537</a>   rw [depth, hp] at this</span>
+<span id="L538"><a href="#L538"> 538</a>   simp [dep] at this</span>
+<span id="L539"><a href="#L539"> 539</a> </span>
+<span id="L540"><a href="#L540"> 540</a> variable (f) in</span>
+<span id="L541"><a href="#L541"> 541</a> /-- The same, in words: no algorithm explores perpetually. -/</span>
+<span id="L542"><a href="#L542"> 542</a> theorem no_perpetual_exploration (hn : 10 * (f + 2) ≤ n) (A : Algo) (c₀ : Config n f) :</span>
+<span id="L543"><a href="#L543"> 543</a>     ∃ C : Finset (Fin (f + 2)), C.card ≤ f ∧</span>
+<span id="L544"><a href="#L544"> 544</a>       ∃ e : Execution A C c₀, ¬ ExploresPerpetually e := by</span>
+<span id="L545"><a href="#L545"> 545</a>   obtain ⟨C, hC, e, x, hx⟩ := exists_execution_missing_node f hn A c₀</span>
+<span id="L546"><a href="#L546"> 546</a>   refine ⟨C, hC, e, fun h =&gt; ?_⟩</span>
+<span id="L547"><a href="#L547"> 547</a>   obtain ⟨t, -, i, hi⟩ := h x 0</span>
+<span id="L548"><a href="#L548"> 548</a>   exact hx t i hi</span>
+<span id="L549"><a href="#L549"> 549</a> </span>
+<span id="L550"><a href="#L550"> 550</a> end MobilityMatters.Theorems.RingCrash</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

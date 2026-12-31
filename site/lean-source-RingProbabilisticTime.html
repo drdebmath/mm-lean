@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: RingProbabilisticTime.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-RingProbabilisticTime.html">Formalization</a> · <code>MobilityMatters/Theorems/RingProbabilisticTime.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Common.Goals</span>
+<span id="L4"><a href="#L4">   4</a> </span>
+<span id="L5"><a href="#L5">   5</a> @[expose] public section</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> /-!</span>
+<span id="L8"><a href="#L8">   8</a> # A trap for the four-robot probabilistic ring exploration algorithm</span>
+<span id="L9"><a href="#L9">   9</a> </span>
+<span id="L10"><a href="#L10">  10</a> **Linkage to the survey (artifact audit, hub task 330).**  Class: a result in its own model and a</span>
+<span id="L11"><a href="#L11">  11</a> supporting file.  It bears on the records of [Devismes2013Probabilistic] (variants `ring`,</span>
+<span id="L12"><a href="#L12">  12</a> `ring-ssync`, `ring-randomized-ssync` of `oblivious-exploration`): the trap refutes the published</span>
+<span id="L13"><a href="#L13">  13</a> four-robot algorithm for `n = 4L + 3 ≥ 11`.  Users: `Survey/ObliviousExploration/ProbabilisticContract.lean`,</span>
+<span id="L14"><a href="#L14">  14</a> `ProbabilisticFairStreams.lean`, `ProbabilisticExpectedTime.lean` (the measure-theoretic contract</span>
+<span id="L15"><a href="#L15">  15</a> and its remaining gates; no generated row is discharged) and</span>
+<span id="L16"><a href="#L16">  16</a> `Variants/ObliviousExploration/RingRandomizedSsync.lean` (`trap`, REFUTED for the published</span>
+<span id="L17"><a href="#L17">  17</a> algorithm).  Reachable (root import).</span>
+<span id="L18"><a href="#L18">  18</a> </span>
+<span id="L19"><a href="#L19">  19</a> This file formalises the trap of `proof/ring-probabilistic-time.md` (the report &quot;Time of</span>
+<span id="L20"><a href="#L20">  20</a> probabilistic terminating ring exploration with four robots (SSYNC)&quot;), which corrects the</span>
+<span id="L21"><a href="#L21">  21</a> algorithm of Devismes, Petit and Tixeuil [DPT] (INRIA report RR-6838, 2009; journal</span>
+<span id="L22"><a href="#L22">  22</a> version in *Theoretical Computer Science* 498 (2013) 1–15).</span>
+<span id="L23"><a href="#L23">  23</a> </span>
+<span id="L24"><a href="#L24">  24</a> The report&#x27;s Section 0 states:</span>
+<span id="L25"><a href="#L25">  25</a> </span>
+<span id="L26"><a href="#L26">  26</a> &gt; **The source algorithm has a gap.** The algorithm of INRIA report RR-6838 (Algorithm 1–4)</span>
+<span id="L27"><a href="#L27">  27</a> &gt; does **not** terminate with probability 1 when `n ≡ 3 (mod 4)` (`n ≥ 11`). A fair</span>
+<span id="L28"><a href="#L28">  28</a> &gt; *sequential* scheduler keeps the robots forever in configurations whose holes are</span>
+<span id="L29"><a href="#L29">  29</a> &gt; `(L-1, L, L, L)`, where `n = 4L+3` (Section 4.1). For these `n` the expected time is</span>
+<span id="L30"><a href="#L30">  30</a> &gt; infinite.</span>
+<span id="L31"><a href="#L31">  31</a> </span>
+<span id="L32"><a href="#L32">  32</a> The trap itself is described in the report&#x27;s Section 4.1:</span>
+<span id="L33"><a href="#L33">  33</a> </span>
+<span id="L34"><a href="#L34">  34</a> &gt; Take the holes `(g₀, g₁, g₂, g₃) = (L-1, L, L, L)`. Every robot is a neighbour of an</span>
+<span id="L35"><a href="#L35">  35</a> &gt; `l_max = L` hole, so rule 4(c) applies and every robot tries to move.</span>
+<span id="L36"><a href="#L36">  36</a> &gt;</span>
+<span id="L37"><a href="#L37">  37</a> &gt; * **One move keeps the shape.** Activate only `r₀`, which lies between `g₃ = L` and the</span>
+<span id="L38"><a href="#L38">  38</a> &gt;   short hole `g₀ = L-1`. Its only neighbouring `l_max`-hole is `g₃`. If its coin wins, it</span>
+<span id="L39"><a href="#L39">  39</a> &gt;   moves into `g₃`, and the gaps become `(L, L, L, L-1)`. This is the same configuration</span>
+<span id="L40"><a href="#L40">  40</a> &gt;   rotated: the short hole is now `g₃`, between `r₃` and `r₀`.</span>
+<span id="L41"><a href="#L41">  41</a> &gt; * **The schedule.** Activate exactly the robot at the left end of the short hole, alone.</span>
+<span id="L42"><a href="#L42">  42</a> &gt;   If its coin loses, activate it again.</span>
+<span id="L43"><a href="#L43">  43</a> &gt; * **The schedule is fair and sequential.** The short hole moves one place per successful</span>
+<span id="L44"><a href="#L44">  44</a> &gt;   move, so every robot is activated infinitely often.</span>
+<span id="L45"><a href="#L45">  45</a> &gt; * **The robots never stop.** With probability 1 the configuration keeps the shape</span>
+<span id="L46"><a href="#L46">  46</a> &gt;   `(L-1,L,L,L)` forever, never reaches a 4-segment, and never terminates. Every</span>
+<span id="L47"><a href="#L47">  47</a> &gt;   activation has probability 1/2 of a move, so the number of moves is infinite.</span>
+<span id="L48"><a href="#L48">  48</a> </span>
+<span id="L49"><a href="#L49">  49</a> ## The model</span>
+<span id="L50"><a href="#L50">  50</a> </span>
+<span id="L51"><a href="#L51">  51</a> The model is the one of the report&#x27;s Section 1, which is the model of [DPT], Section 2.</span>
+<span id="L52"><a href="#L52">  52</a> </span>
+<span id="L53"><a href="#L53">  53</a> * **The ring** has `n` nodes, `ZMod n`.  A configuration of the four robots is given by the</span>
+<span id="L54"><a href="#L54">  54</a>   four *holes* between them: `g i` is the number of free nodes between robot `i` and</span>
+<span id="L55"><a href="#L55">  55</a>   robot `i+1` (indices modulo `4`), so robot `i` lies between the hole `g (i-1)` (on its</span>
+<span id="L56"><a href="#L56">  56</a>   left, the negative direction) and the hole `g i` (on its right, the positive</span>
+<span id="L57"><a href="#L57">  57</a>   direction): `Gaps`, `prevIdx`, `leftHole`, `rightHole`.  A configuration *fits* on the</span>
+<span id="L58"><a href="#L58">  58</a>   ring of `n` nodes when the four robots and the four holes partition it</span>
+<span id="L59"><a href="#L59">  59</a>   (`Conf.Fits`); such a configuration is towerless, because the four robots are separated</span>
+<span id="L60"><a href="#L60">  60</a>   by the four holes.</span>
+<span id="L61"><a href="#L61">  61</a> * **The robots** are the four anonymous, oblivious robots of [DPT]: they have no memory and</span>
+<span id="L62"><a href="#L62">  62</a>   no light, and they see the whole ring, so the decision of the algorithm is a function</span>
+<span id="L63"><a href="#L63">  63</a>   of the holes alone.</span>
+<span id="L64"><a href="#L64">  64</a> * **The scheduler** is the paper&#x27;s *sequential fair scheduler*: at each instant one robot</span>
+<span id="L65"><a href="#L65">  65</a>   is activated and executes its Look–Compute–Move cycle atomically.  The scheduler is</span>
+<span id="L66"><a href="#L66">  66</a>   adaptive, it sees the configuration (`Computation`, `Computation.Fair`).</span>
+<span id="L67"><a href="#L67">  67</a> * **The coins.** A robot that *tries* to move tosses a fair coin and moves when it wins</span>
+<span id="L68"><a href="#L68">  68</a>   (`Computation.coin`).  The scheduler may also choose the edge when the view of the</span>
+<span id="L69"><a href="#L69">  69</a>   robot is symmetric; the trap does not use that freedom, because the robot at the left</span>
+<span id="L70"><a href="#L70">  70</a>   end of the short hole has a unique longest hole next to it.</span>
+<span id="L71"><a href="#L71">  71</a> * **Rule 4(c)** of Algorithm 2 of [DPT] — the rule that governs the trap — is formalised</span>
+<span id="L72"><a href="#L72">  72</a>   in `Applies4c`, `rule4c`, `round` and `Conf.step`.  The other rules of Phase I and</span>
+<span id="L73"><a href="#L73">  73</a>   Phases II and III are *not* formalised; the trap never leaves the case of rule 4(c), so</span>
+<span id="L74"><a href="#L74">  74</a>   they are not needed.</span>
+<span id="L75"><a href="#L75">  75</a> * **Terminal configurations.** &quot;Any configuration from which there is a probability 0 that</span>
+<span id="L76"><a href="#L76">  76</a>   a robot moves is said terminal&quot; ([DPT], Section 2).  `Terminal` says that the algorithm</span>
+<span id="L77"><a href="#L77">  77</a>   enables no robot; on a configuration to which rule 4(c) applies this is exactly the</span>
+<span id="L78"><a href="#L78">  78</a>   paper&#x27;s notion, since every robot then moves with probability `1/2`.</span>
+<span id="L79"><a href="#L79">  79</a> * **The goal** is *terminating exploration*: every node of the ring is visited and the</span>
+<span id="L80"><a href="#L80">  80</a>   computation reaches a terminal configuration (`TerminatingExploration`).</span>
+<span id="L81"><a href="#L81">  81</a> </span>
+<span id="L82"><a href="#L82">  82</a> ## The proof, in outline</span>
+<span id="L83"><a href="#L83">  83</a> </span>
+<span id="L84"><a href="#L84">  84</a> 1. **The trap configuration.**  `trapAt L m` is the gap vector with one hole of length</span>
+<span id="L85"><a href="#L85">  85</a>    `L - 1` (at index `m`) and three holes of length `L`.  `gapSum_trapAt`,</span>
+<span id="L86"><a href="#L86">  86</a>    `lmax_trapAt`, `Applies4c_trapAt` and `rule4c_trapAt` show that rule 4(c) applies to</span>
+<span id="L87"><a href="#L87">  87</a>    it and that the robot at the left end of the short hole — the one whose right hole is</span>
+<span id="L88"><a href="#L88">  88</a>    the short one — is told to move to its left, into the long hole next to it.</span>
+<span id="L89"><a href="#L89">  89</a> 2. **One move keeps the shape.**  `moveLeft_trapAt` and `round_trapAt` show that a</span>
+<span id="L90"><a href="#L90">  90</a>    successful move by that robot turns the trap into the trap again, with the short hole</span>
+<span id="L91"><a href="#L91">  91</a>    one place to the left.</span>
+<span id="L92"><a href="#L92">  92</a> 3. **The trap computation.**  `phase` (the index of the short hole), `trapConf` and</span>
+<span id="L93"><a href="#L93">  93</a>    `trapComputation` build the computation of the algorithm under the trap scheduler</span>
+<span id="L94"><a href="#L94">  94</a>    `TrapSched`: at every round the robot at the left end of the short hole is activated,</span>
+<span id="L95"><a href="#L95">  95</a>    alone (`trapComputation_sched`).  The start is a towerless configuration of the ring of</span>
+<span id="L96"><a href="#L96">  96</a>    `4L+3` nodes (`trapConf_fits`, `trapConf_towerless`).</span>
+<span id="L97"><a href="#L97">  97</a> 4. **The configuration never changes shape.**  `trapConf_gap` says that the gaps of the</span>
+<span id="L98"><a href="#L98">  98</a>    trap computation are always `trapAt L (phase coin t)`; hence `Enabled_trapAt` shows</span>
+<span id="L99"><a href="#L99">  99</a>    that every robot is always enabled, so the configuration is never terminal</span>
+<span id="L100"><a href="#L100"> 100</a>    (`not_terminal`) and the computation never terminates (`never_terminates`).</span>
+<span id="L101"><a href="#L101"> 101</a> 5. **Fairness.**  `wins`, `phase_eq_iter`, `wins_unbounded`, `wins_eq_of_unbounded` and</span>
+<span id="L102"><a href="#L102"> 102</a>    `orbit_univ` show that a coin won infinitely often makes the phase run through the</span>
+<span id="L103"><a href="#L103"> 103</a>    four robots, so the trap scheduler is fair on those computations</span>
+<span id="L104"><a href="#L104"> 104</a>    (`trapComputation_fair`).  In particular the computation in which every coin is won is</span>
+<span id="L105"><a href="#L105"> 105</a>    fair and never terminates (`trapComputation_fair_always`).</span>
+<span id="L106"><a href="#L106"> 106</a> 6. **The theorem.**  `trap` combines the two: under the trap scheduler *no* computation</span>
+<span id="L107"><a href="#L107"> 107</a>    terminates — so the probability of termination is `0`, and the paper&#x27;s claim that the</span>
+<span id="L108"><a href="#L108"> 108</a>    four probabilistic robots terminate with probability `1` is false for</span>
+<span id="L109"><a href="#L109"> 109</a>    `n = 4L+3 ≥ 11` — and there is a *fair* such computation.</span>
+<span id="L110"><a href="#L110"> 110</a> </span>
+<span id="L111"><a href="#L111"> 111</a> ## The correspondence table</span>
+<span id="L112"><a href="#L112"> 112</a> </span>
+<span id="L113"><a href="#L113"> 113</a> | human proof (report `proof/ring-probabilistic-time.md`) | Lean declaration | status |</span>
+<span id="L114"><a href="#L114"> 114</a> | --- | --- | --- |</span>
+<span id="L115"><a href="#L115"> 115</a> | §1, the model: the ring, the four holes, the robots, the scheduler, the coins | `Gaps`, `prevIdx`, `leftHole`, `rightHole`, `Conf`, `Conf.Fits`, `Conf.Towerless`, `Conf.towerless_of_fits`, `Computation`, `Computation.Fair` | proved |</span>
+<span id="L116"><a href="#L116"> 116</a> | §1, rule 4(c) of Algorithm 2 of [DPT] | `Applies4c`, `rule4c`, `round`, `Conf.step` | proved |</span>
+<span id="L117"><a href="#L117"> 117</a> | §1, terminal configurations and the goal of terminating exploration | `Terminal`, `Visited`, `TerminatingExploration` | proved |</span>
+<span id="L118"><a href="#L118"> 118</a> | §1, &quot;every computation starts from a towerless configuration&quot; | `trapConf_fits`, `trapConf_towerless` | proved |</span>
+<span id="L119"><a href="#L119"> 119</a> | §4.1, &quot;every robot is a neighbour of an `l_max` hole, so rule 4(c) applies&quot; | `lmax_trapAt`, `Applies4c_trapAt`, `rule4c_trapAt`, `Enabled_trapAt` | proved |</span>
+<span id="L120"><a href="#L120"> 120</a> | §4.1, &quot;one move keeps the shape&quot;: the gaps become a rotation of `(L-1,L,L,L)` | `moveLeft_trapAt`, `round_trapAt` | proved |</span>
+<span id="L121"><a href="#L121"> 121</a> | §4.1, &quot;the schedule&quot;: activate exactly the robot at the left end of the short hole | `phase`, `TrapSched`, `trapComputation`, `trapComputation_sched` | proved |</span>
+<span id="L122"><a href="#L122"> 122</a> | §4.1, &quot;the schedule is fair and sequential&quot; | `trapComputation_fair`, `trapComputation_fair_always` | proved |</span>
+<span id="L123"><a href="#L123"> 123</a> | §4.1, &quot;the robots never stop … the configuration keeps the shape forever&quot; | `trapConf_gap`, `not_terminal`, `never_terminates` | proved |</span>
+<span id="L124"><a href="#L124"> 124</a> | §0 and §4.1, the conclusion: the algorithm does not terminate with probability 1 for `n = 4L+3 ≥ 11` | `trap` | proved |</span>
+<span id="L125"><a href="#L125"> 125</a> | §4.1, &quot;the number of moves is infinite&quot; (a statement about the number of coin wins) | — | not formalised (the statement of `trap` is stronger: *no* computation terminates) |</span>
+<span id="L126"><a href="#L126"> 126</a> | §4.2, the repair of rule 4(c) | — | not formalised |</span>
+<span id="L127"><a href="#L127"> 127</a> | §4.3, the `Θ(n)` bound on the expected time | — | not formalised |</span>
+<span id="L128"><a href="#L128"> 128</a> </span>
+<span id="L129"><a href="#L129"> 129</a> ## What is and is not formalised</span>
+<span id="L130"><a href="#L130"> 130</a> </span>
+<span id="L131"><a href="#L131"> 131</a> The statement of `trap` is a *deterministic* one, and it is stronger than the report&#x27;s</span>
+<span id="L132"><a href="#L132"> 132</a> probabilistic claim: it says that **no** computation of the algorithm under the trap</span>
+<span id="L133"><a href="#L133"> 133</a> scheduler terminates, whatever the coin outcomes are.  Since the coin outcomes are the only</span>
+<span id="L134"><a href="#L134"> 134</a> source of randomness, the probability of termination under that scheduler is `0`, and the</span>
+<span id="L135"><a href="#L135"> 135</a> paper&#x27;s claim that &quot;the overall probability of non-terminating computations is `0`&quot;</span>
+<span id="L136"><a href="#L136"> 136</a> ([DPT], Section 2) is false for `n = 4L+3 ≥ 11`.</span>
+<span id="L137"><a href="#L137"> 137</a> </span>
+<span id="L138"><a href="#L138"> 138</a> What is *not* formalised is the counting statement of the report&#x27;s Section 4.1, &quot;every</span>
+<span id="L139"><a href="#L139"> 139</a> activation has probability `1/2` of a move, so the number of moves is infinite&quot;: that is a</span>
+<span id="L140"><a href="#L140"> 140</a> statement about the measure of the set of coin sequences, and it needs a measure on</span>
+<span id="L141"><a href="#L141"> 141</a> `{0,1}^ℕ`, which this file does not build.  The statement of `trap` does not need it.</span>
+<span id="L142"><a href="#L142"> 142</a> </span>
+<span id="L143"><a href="#L143"> 143</a> Two further points of the model are worth recording:</span>
+<span id="L144"><a href="#L144"> 144</a> </span>
+<span id="L145"><a href="#L145"> 145</a> * the robots of [DPT] have **no light**; the paper&#x27;s model is the one of anonymous,</span>
+<span id="L146"><a href="#L146"> 146</a>   oblivious, memoryless robots, and the report&#x27;s Section 1 says so;</span>
+<span id="L147"><a href="#L147"> 147</a> * only rule 4(c) of Phase I is formalised, together with the notions of terminal</span>
+<span id="L148"><a href="#L148"> 148</a>   configuration and of terminating exploration.  The trap never leaves the case of rule</span>
+<span id="L149"><a href="#L149"> 149</a>   4(c) (`trapConf_gap`), so the other rules are not needed; `Terminal` is therefore meant</span>
+<span id="L150"><a href="#L150"> 150</a>   for configurations to which rule 4(c) applies, and there it agrees with the paper.</span>
+<span id="L151"><a href="#L151"> 151</a> </span>
+<span id="L152"><a href="#L152"> 152</a> ## References</span>
+<span id="L153"><a href="#L153"> 153</a> </span>
+<span id="L154"><a href="#L154"> 154</a> * [DPT] Stéphane Devismes, Franck Petit, Sébastien Tixeuil. *Optimal Probabilistic Ring</span>
+<span id="L155"><a href="#L155"> 155</a>   Exploration by Asynchronous Oblivious Robots.* INRIA Research Report RR-6838, 2009;</span>
+<span id="L156"><a href="#L156"> 156</a>   journal version in *Theoretical Computer Science* 498 (2013) 1–15.</span>
+<span id="L157"><a href="#L157"> 157</a> -/</span>
+<span id="L158"><a href="#L158"> 158</a> </span>
+<span id="L159"><a href="#L159"> 159</a> namespace MobilityMatters.Theorems.RingProbabilisticTime</span>
+<span id="L160"><a href="#L160"> 160</a> </span>
+<span id="L161"><a href="#L161"> 161</a> /-! ## The model -/</span>
+<span id="L162"><a href="#L162"> 162</a> </span>
+<span id="L163"><a href="#L163"> 163</a> /-- The four holes of a configuration of four robots on a ring: `g i` is the number of</span>
+<span id="L164"><a href="#L164"> 164</a> free nodes between robot `i` and robot `i+1`, with the indices read modulo `4`.  Robot `i`</span>
+<span id="L165"><a href="#L165"> 165</a> sits between the hole `g (i-1)` (on its left, the negative direction) and the hole `g i`</span>
+<span id="L166"><a href="#L166"> 166</a> (on its right, the positive direction); this is the convention of the report&#x27;s Section 1</span>
+<span id="L167"><a href="#L167"> 167</a> and of the simulator `search/ring-prob4/phase1.py`. -/</span>
+<span id="L168"><a href="#L168"> 168</a> abbrev Gaps := Fin 4 → ℕ</span>
+<span id="L169"><a href="#L169"> 169</a> </span>
+<span id="L170"><a href="#L170"> 170</a> /-- The index before `i`, read modulo `4`: the hole to the left of robot `i` is the hole</span>
+<span id="L171"><a href="#L171"> 171</a> `g (prevIdx i)`. -/</span>
+<span id="L172"><a href="#L172"> 172</a> def prevIdx (i : Fin 4) : Fin 4 := ⟨(i.val + 3) % 4, Nat.mod_lt _ (by omega)⟩</span>
+<span id="L173"><a href="#L173"> 173</a> </span>
+<span id="L174"><a href="#L174"> 174</a> /-- `prevIdx 0 = 3`: the hole to the left of robot `0` is the fourth hole. -/</span>
+<span id="L175"><a href="#L175"> 175</a> @[simp] lemma prevIdx_zero : prevIdx 0 = 3 := rfl</span>
+<span id="L176"><a href="#L176"> 176</a> </span>
+<span id="L177"><a href="#L177"> 177</a> /-- `prevIdx 1 = 0`. -/</span>
+<span id="L178"><a href="#L178"> 178</a> @[simp] lemma prevIdx_one : prevIdx 1 = 0 := rfl</span>
+<span id="L179"><a href="#L179"> 179</a> </span>
+<span id="L180"><a href="#L180"> 180</a> /-- `prevIdx 2 = 1`. -/</span>
+<span id="L181"><a href="#L181"> 181</a> @[simp] lemma prevIdx_two : prevIdx 2 = 1 := rfl</span>
+<span id="L182"><a href="#L182"> 182</a> </span>
+<span id="L183"><a href="#L183"> 183</a> /-- `prevIdx 3 = 2`. -/</span>
+<span id="L184"><a href="#L184"> 184</a> @[simp] lemma prevIdx_three : prevIdx 3 = 2 := rfl</span>
+<span id="L185"><a href="#L185"> 185</a> </span>
+<span id="L186"><a href="#L186"> 186</a> /-- The hole to the left of robot `i`: the hole between robot `prevIdx i` and robot `i`. -/</span>
+<span id="L187"><a href="#L187"> 187</a> def leftHole (g : Gaps) (i : Fin 4) : ℕ := g (prevIdx i)</span>
+<span id="L188"><a href="#L188"> 188</a> </span>
+<span id="L189"><a href="#L189"> 189</a> /-- The hole to the right of robot `i`: the hole between robot `i` and robot `i+1`. -/</span>
+<span id="L190"><a href="#L190"> 190</a> def rightHole (g : Gaps) (i : Fin 4) : ℕ := g i</span>
+<span id="L191"><a href="#L191"> 191</a> </span>
+<span id="L192"><a href="#L192"> 192</a> /-- The length of the longest hole, `l_max` in the paper. -/</span>
+<span id="L193"><a href="#L193"> 193</a> def lmax (g : Gaps) : ℕ := max (max (g 0) (g 1)) (max (g 2) (g 3))</span>
+<span id="L194"><a href="#L194"> 194</a> </span>
+<span id="L195"><a href="#L195"> 195</a> /-- The sum of the lengths of the four holes. -/</span>
+<span id="L196"><a href="#L196"> 196</a> def gapSum (g : Gaps) : ℕ := g 0 + g 1 + g 2 + g 3</span>
+<span id="L197"><a href="#L197"> 197</a> </span>
+<span id="L198"><a href="#L198"> 198</a> /-- The direction of a move, in the frame of the robot: `left` is the negative direction,</span>
+<span id="L199"><a href="#L199"> 199</a> towards the hole `g (prevIdx i)`, and `right` is the positive direction, towards the hole</span>
+<span id="L200"><a href="#L200"> 200</a> `g i`. -/</span>
+<span id="L201"><a href="#L201"> 201</a> inductive Dir</span>
+<span id="L202"><a href="#L202"> 202</a>   | left</span>
+<span id="L203"><a href="#L203"> 203</a>   | right</span>
+<span id="L204"><a href="#L204"> 204</a> </span>
+<span id="L205"><a href="#L205"> 205</a> /-- The four robots are isolated: no hole is empty.  This is the case of Line 15 of</span>
+<span id="L206"><a href="#L206"> 206</a> Algorithm 2 of [DPT], whose `else` branch reads &quot;the four robots are isolated&quot;. -/</span>
+<span id="L207"><a href="#L207"> 207</a> def Isolated (g : Gaps) : Prop := (0 &lt; g 0) ∧ (0 &lt; g 1) ∧ (0 &lt; g 2) ∧ (0 &lt; g 3)</span>
+<span id="L208"><a href="#L208"> 208</a> </span>
+<span id="L209"><a href="#L209"> 209</a> /-- Every robot is a neighbour of a longest hole: the condition of Line 17 of Algorithm 2</span>
+<span id="L210"><a href="#L210"> 210</a> of [DPT], &quot;if every robot is neighbor of a `l_max`-hole&quot;. -/</span>
+<span id="L211"><a href="#L211"> 211</a> def AllNeighbourLmax (g : Gaps) : Prop :=</span>
+<span id="L212"><a href="#L212"> 212</a>   (leftHole g 0 = lmax g ∨ rightHole g 0 = lmax g) ∧</span>
+<span id="L213"><a href="#L213"> 213</a>   (leftHole g 1 = lmax g ∨ rightHole g 1 = lmax g) ∧</span>
+<span id="L214"><a href="#L214"> 214</a>   (leftHole g 2 = lmax g ∨ rightHole g 2 = lmax g) ∧</span>
+<span id="L215"><a href="#L215"> 215</a>   (leftHole g 3 = lmax g ∨ rightHole g 3 = lmax g)</span>
+<span id="L216"><a href="#L216"> 216</a> </span>
+<span id="L217"><a href="#L217"> 217</a> /-- **Rule 4(c) of Algorithm 2 of [DPT] applies** to the configuration `g` when the four</span>
+<span id="L218"><a href="#L218"> 218</a> robots are isolated and every robot is a neighbour of a longest hole. -/</span>
+<span id="L219"><a href="#L219"> 219</a> def Applies4c (g : Gaps) : Prop := Isolated g ∧ AllNeighbourLmax g</span>
+<span id="L220"><a href="#L220"> 220</a> </span>
+<span id="L221"><a href="#L221"> 221</a> /-- Whether rule 4(c) applies to `g` is decidable, so that the algorithm is computable. -/</span>
+<span id="L222"><a href="#L222"> 222</a> instance decidableApplies4c (g : Gaps) : Decidable (Applies4c g) := by</span>
+<span id="L223"><a href="#L223"> 223</a>   unfold Applies4c Isolated AllNeighbourLmax</span>
+<span id="L224"><a href="#L224"> 224</a>   infer_instance</span>
+<span id="L225"><a href="#L225"> 225</a> </span>
+<span id="L226"><a href="#L226"> 226</a> /-- **The move prescribed by rule 4(c)** to robot `i`: `none` when the rule does not apply</span>
+<span id="L227"><a href="#L227"> 227</a> or when `i` has no longest hole next to it, `some .left` when the only longest hole next to</span>
+<span id="L228"><a href="#L228"> 228</a> `i` is on its left, and `some .right` when it is on its right.  Line 18 of Algorithm 2</span>
+<span id="L229"><a href="#L229"> 229</a> reads &quot;Try to move through a neighboring `l_max`-hole&quot;; when both neighbouring holes are</span>
+<span id="L230"><a href="#L230"> 230</a> longest the paper leaves the choice of the edge to the adversary (Section 2), and this</span>
+<span id="L231"><a href="#L231"> 231</a> formalisation then takes the left one — the trap never needs that freedom, because the</span>
+<span id="L232"><a href="#L232"> 232</a> robot at the left end of the short hole has a unique longest hole next to it. -/</span>
+<span id="L233"><a href="#L233"> 233</a> def rule4c (g : Gaps) (i : Fin 4) : Option Dir :=</span>
+<span id="L234"><a href="#L234"> 234</a>   if Applies4c g then</span>
+<span id="L235"><a href="#L235"> 235</a>     if leftHole g i = lmax g then some Dir.left</span>
+<span id="L236"><a href="#L236"> 236</a>     else if rightHole g i = lmax g then some Dir.right</span>
+<span id="L237"><a href="#L237"> 237</a>     else none</span>
+<span id="L238"><a href="#L238"> 238</a>   else none</span>
+<span id="L239"><a href="#L239"> 239</a> </span>
+<span id="L240"><a href="#L240"> 240</a> /-- The robots that the algorithm enables in the configuration `g`: the robots that *try*</span>
+<span id="L241"><a href="#L241"> 241</a> to move.  Only rule 4(c) of Algorithm 2 is formalised here; on a configuration to which</span>
+<span id="L242"><a href="#L242"> 242</a> rule 4(c) applies this is exactly the set of robots that the paper&#x27;s Phase I moves. -/</span>
+<span id="L243"><a href="#L243"> 243</a> def Enabled (g : Gaps) (i : Fin 4) : Prop := (rule4c g i).isSome</span>
+<span id="L244"><a href="#L244"> 244</a> </span>
+<span id="L245"><a href="#L245"> 245</a> /-- A configuration is **terminal** when the algorithm enables no robot: in the paper&#x27;s</span>
+<span id="L246"><a href="#L246"> 246</a> words, &quot;any configuration from which there is a probability 0 that a robot moves&quot;</span>
+<span id="L247"><a href="#L247"> 247</a> ([DPT], Section 2).  The final arrow of Phase III is the terminal configuration of the</span>
+<span id="L248"><a href="#L248"> 248</a> algorithm.  Only rule 4(c) is formalised, so `Terminal` is meant for configurations to</span>
+<span id="L249"><a href="#L249"> 249</a> which rule 4(c) applies, and there it agrees with the paper. -/</span>
+<span id="L250"><a href="#L250"> 250</a> def Terminal (g : Gaps) : Prop := ∀ i, ¬ Enabled g i</span>
+<span id="L251"><a href="#L251"> 251</a> </span>
+<span id="L252"><a href="#L252"> 252</a> /-- The gap vector obtained when robot `i` moves to its left, into the hole</span>
+<span id="L253"><a href="#L253"> 253</a> `g (prevIdx i)`: that hole loses one node and the hole `g i` gains one. -/</span>
+<span id="L254"><a href="#L254"> 254</a> def moveLeft (g : Gaps) (i : Fin 4) : Gaps :=</span>
+<span id="L255"><a href="#L255"> 255</a>   fun j =&gt; if j = prevIdx i then g j - 1 else if j = i then g j + 1 else g j</span>
+<span id="L256"><a href="#L256"> 256</a> </span>
+<span id="L257"><a href="#L257"> 257</a> /-- The gap vector obtained when robot `i` moves to its right, into the hole `g i`: that</span>
+<span id="L258"><a href="#L258"> 258</a> hole loses one node and the hole `g (prevIdx i)` gains one. -/</span>
+<span id="L259"><a href="#L259"> 259</a> def moveRight (g : Gaps) (i : Fin 4) : Gaps :=</span>
+<span id="L260"><a href="#L260"> 260</a>   fun j =&gt; if j = prevIdx i then g j + 1 else if j = i then g j - 1 else g j</span>
+<span id="L261"><a href="#L261"> 261</a> </span>
+<span id="L262"><a href="#L262"> 262</a> /-- One round of the algorithm in the case of rule 4(c): the activated robot `i` moves in</span>
+<span id="L263"><a href="#L263"> 263</a> the direction prescribed by the rule when the coin `coin` is won, and stays otherwise. -/</span>
+<span id="L264"><a href="#L264"> 264</a> def round (g : Gaps) (i : Fin 4) (coin : Bool) : Gaps :=</span>
+<span id="L265"><a href="#L265"> 265</a>   match rule4c g i with</span>
+<span id="L266"><a href="#L266"> 266</a>   | none =&gt; g</span>
+<span id="L267"><a href="#L267"> 267</a>   | some Dir.left =&gt; if coin then moveLeft g i else g</span>
+<span id="L268"><a href="#L268"> 268</a>   | some Dir.right =&gt; if coin then moveRight g i else g</span>
+<span id="L269"><a href="#L269"> 269</a> </span>
+<span id="L270"><a href="#L270"> 270</a> /-- The distance from robot `0` to robot `i`, measured in the positive direction: the</span>
+<span id="L271"><a href="#L271"> 271</a> length of the holes and of the robots in between. -/</span>
+<span id="L272"><a href="#L272"> 272</a> def offset (g : Gaps) : Fin 4 → ℕ</span>
+<span id="L273"><a href="#L273"> 273</a>   | ⟨0, _⟩ =&gt; 0</span>
+<span id="L274"><a href="#L274"> 274</a>   | ⟨1, _⟩ =&gt; g 0 + 1</span>
+<span id="L275"><a href="#L275"> 275</a>   | ⟨2, _⟩ =&gt; g 0 + g 1 + 2</span>
+<span id="L276"><a href="#L276"> 276</a>   | ⟨3, _⟩ =&gt; g 0 + g 1 + g 2 + 3</span>
+<span id="L277"><a href="#L277"> 277</a> </span>
+<span id="L278"><a href="#L278"> 278</a> /-- A configuration of the four robots on the ring of `n` nodes: the position of robot `0`</span>
+<span id="L279"><a href="#L279"> 279</a> on the line `ℤ` (read modulo `n`) and the four holes between consecutive robots. -/</span>
+<span id="L280"><a href="#L280"> 280</a> structure Conf (n : ℕ) where</span>
+<span id="L281"><a href="#L281"> 281</a>   /-- The position of robot `0`, on the line `ℤ`. -/</span>
+<span id="L282"><a href="#L282"> 282</a>   base : ℤ</span>
+<span id="L283"><a href="#L283"> 283</a>   /-- The four holes between consecutive robots. -/</span>
+<span id="L284"><a href="#L284"> 284</a>   g : Gaps</span>
+<span id="L285"><a href="#L285"> 285</a> </span>
+<span id="L286"><a href="#L286"> 286</a> /-- The configuration fits on the ring of `n` nodes: the four robots and the four holes</span>
+<span id="L287"><a href="#L287"> 287</a> partition the ring. -/</span>
+<span id="L288"><a href="#L288"> 288</a> def Conf.Fits {n : ℕ} (c : Conf n) : Prop := gapSum c.g + 4 = n</span>
+<span id="L289"><a href="#L289"> 289</a> </span>
+<span id="L290"><a href="#L290"> 290</a> /-- The node occupied by robot `i`. -/</span>
+<span id="L291"><a href="#L291"> 291</a> def Conf.pos {n : ℕ} (c : Conf n) (i : Fin 4) : ZMod n :=</span>
+<span id="L292"><a href="#L292"> 292</a>   (c.base : ZMod n) + (offset c.g i : ZMod n)</span>
+<span id="L293"><a href="#L293"> 293</a> </span>
+<span id="L294"><a href="#L294"> 294</a> /-- The configuration is **towerless**: no two robots stand on the same node.  Every</span>
+<span id="L295"><a href="#L295"> 295</a> configuration that fits on the ring is towerless, because the four robots are separated by</span>
+<span id="L296"><a href="#L296"> 296</a> the four holes. -/</span>
+<span id="L297"><a href="#L297"> 297</a> def Conf.Towerless {n : ℕ} (c : Conf n) : Prop := ∀ i j, i ≠ j → c.pos i ≠ c.pos j</span>
+<span id="L298"><a href="#L298"> 298</a> </span>
+<span id="L299"><a href="#L299"> 299</a> /-- Two natural numbers smaller than `n` that are equal modulo `n` are equal. -/</span>
+<span id="L300"><a href="#L300"> 300</a> lemma natCast_inj {n : ℕ} {a b : ℕ} (ha : a &lt; n) (hb : b &lt; n)</span>
+<span id="L301"><a href="#L301"> 301</a>     (h : (a : ZMod n) = (b : ZMod n)) : a = b := by</span>
+<span id="L302"><a href="#L302"> 302</a>   rw [ZMod.natCast_eq_natCast_iff&#x27;] at h</span>
+<span id="L303"><a href="#L303"> 303</a>   rw [Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hb] at h</span>
+<span id="L304"><a href="#L304"> 304</a>   exact h</span>
+<span id="L305"><a href="#L305"> 305</a> </span>
+<span id="L306"><a href="#L306"> 306</a> /-- The distance of a robot from robot `0` is smaller than the number of nodes. -/</span>
+<span id="L307"><a href="#L307"> 307</a> lemma offset_lt {n : ℕ} {c : Conf n} (hf : c.Fits) (i : Fin 4) : offset c.g i &lt; n := by</span>
+<span id="L308"><a href="#L308"> 308</a>   fin_cases i &lt;;&gt; simp only [offset, gapSum, Conf.Fits] at * &lt;;&gt; omega</span>
+<span id="L309"><a href="#L309"> 309</a> </span>
+<span id="L310"><a href="#L310"> 310</a> /-- The distances of the robots from robot `0` are strictly increasing. -/</span>
+<span id="L311"><a href="#L311"> 311</a> lemma offset_lt&#x27; {n : ℕ} {c : Conf n} {i j : Fin 4} (h : i.val &lt; j.val) :</span>
+<span id="L312"><a href="#L312"> 312</a>     offset c.g i &lt; offset c.g j := by</span>
+<span id="L313"><a href="#L313"> 313</a>   fin_cases i &lt;;&gt; fin_cases j &lt;;&gt; simp only [offset] at * &lt;;&gt; omega</span>
+<span id="L314"><a href="#L314"> 314</a> </span>
+<span id="L315"><a href="#L315"> 315</a> /-- Every configuration that fits on the ring is towerless. -/</span>
+<span id="L316"><a href="#L316"> 316</a> lemma Conf.towerless_of_fits {n : ℕ} {c : Conf n} (hf : c.Fits) : c.Towerless := by</span>
+<span id="L317"><a href="#L317"> 317</a>   intro i j hij hpos</span>
+<span id="L318"><a href="#L318"> 318</a>   have hpos&#x27; : (offset c.g i : ZMod n) = (offset c.g j : ZMod n) := by</span>
+<span id="L319"><a href="#L319"> 319</a>     have h : (c.base : ZMod n) + (offset c.g i : ZMod n) =</span>
+<span id="L320"><a href="#L320"> 320</a>         (c.base : ZMod n) + (offset c.g j : ZMod n) := hpos</span>
+<span id="L321"><a href="#L321"> 321</a>     exact add_left_cancel h</span>
+<span id="L322"><a href="#L322"> 322</a>   have hoff : offset c.g i ≠ offset c.g j := by</span>
+<span id="L323"><a href="#L323"> 323</a>     intro heq</span>
+<span id="L324"><a href="#L324"> 324</a>     by_cases hij&#x27; : i.val &lt; j.val</span>
+<span id="L325"><a href="#L325"> 325</a>     · exact absurd (offset_lt&#x27; hij&#x27;) (by rw [heq]; omega)</span>
+<span id="L326"><a href="#L326"> 326</a>     · by_cases hj&#x27;i : j.val &lt; i.val</span>
+<span id="L327"><a href="#L327"> 327</a>       · exact absurd (offset_lt&#x27; hj&#x27;i) (by rw [heq]; omega)</span>
+<span id="L328"><a href="#L328"> 328</a>       · have hval : i.val = j.val := by omega</span>
+<span id="L329"><a href="#L329"> 329</a>         exact absurd (Fin.ext hval) hij</span>
+<span id="L330"><a href="#L330"> 330</a>   exact absurd (natCast_inj (offset_lt hf i) (offset_lt hf j) hpos&#x27;) hoff</span>
+<span id="L331"><a href="#L331"> 331</a> </span>
+<span id="L332"><a href="#L332"> 332</a> /-- One round of the algorithm on the ring: the activated robot `i` moves in the</span>
+<span id="L333"><a href="#L333"> 333</a> direction prescribed by rule 4(c) when the coin is won and the hole it moves into is not</span>
+<span id="L334"><a href="#L334"> 334</a> empty; the holes are updated accordingly, and the base moves only when robot `0` moves. -/</span>
+<span id="L335"><a href="#L335"> 335</a> def Conf.step {n : ℕ} (c : Conf n) (i : Fin 4) (coin : Bool) : Conf n :=</span>
+<span id="L336"><a href="#L336"> 336</a>   match rule4c c.g i with</span>
+<span id="L337"><a href="#L337"> 337</a>   | none =&gt; c</span>
+<span id="L338"><a href="#L338"> 338</a>   | some Dir.left =&gt;</span>
+<span id="L339"><a href="#L339"> 339</a>       if coin ∧ 0 &lt; c.g (prevIdx i) then</span>
+<span id="L340"><a href="#L340"> 340</a>         { c with g := moveLeft c.g i, base := c.base - (if i = 0 then 1 else 0) }</span>
+<span id="L341"><a href="#L341"> 341</a>       else c</span>
+<span id="L342"><a href="#L342"> 342</a>   | some Dir.right =&gt;</span>
+<span id="L343"><a href="#L343"> 343</a>       if coin ∧ 0 &lt; c.g i then</span>
+<span id="L344"><a href="#L344"> 344</a>         { c with g := moveRight c.g i, base := c.base + (if i = 0 then 1 else 0) }</span>
+<span id="L345"><a href="#L345"> 345</a>       else c</span>
+<span id="L346"><a href="#L346"> 346</a> </span>
+<span id="L347"><a href="#L347"> 347</a> /-- Two configurations with the same base and the same holes are equal. -/</span>
+<span id="L348"><a href="#L348"> 348</a> lemma Conf.ext_base_g {n : ℕ} {c c&#x27; : Conf n} (hb : c.base = c&#x27;.base) (hg : c.g = c&#x27;.g) :</span>
+<span id="L349"><a href="#L349"> 349</a>     c = c&#x27; := by</span>
+<span id="L350"><a href="#L350"> 350</a>   cases c</span>
+<span id="L351"><a href="#L351"> 351</a>   cases c&#x27;</span>
+<span id="L352"><a href="#L352"> 352</a>   simp_all</span>
+<span id="L353"><a href="#L353"> 353</a> </span>
+<span id="L354"><a href="#L354"> 354</a> /-- A **computation** of the algorithm on the ring of `n` nodes: at each round exactly one</span>
+<span id="L355"><a href="#L355"> 355</a> robot is activated (the sequential scheduler of [DPT]) and it tosses a coin, which</span>
+<span id="L356"><a href="#L356"> 356</a> decides whether it moves. -/</span>
+<span id="L357"><a href="#L357"> 357</a> structure Computation (n : ℕ) (c₀ : Conf n) where</span>
+<span id="L358"><a href="#L358"> 358</a>   /-- The configuration at each round. -/</span>
+<span id="L359"><a href="#L359"> 359</a>   conf : ℕ → Conf n</span>
+<span id="L360"><a href="#L360"> 360</a>   /-- The robot activated at each round. -/</span>
+<span id="L361"><a href="#L361"> 361</a>   robot : ℕ → Fin 4</span>
+<span id="L362"><a href="#L362"> 362</a>   /-- The coin tossed by the activated robot at each round. -/</span>
+<span id="L363"><a href="#L363"> 363</a>   coin : ℕ → Bool</span>
+<span id="L364"><a href="#L364"> 364</a>   /-- The initial configuration. -/</span>
+<span id="L365"><a href="#L365"> 365</a>   start : conf 0 = c₀</span>
+<span id="L366"><a href="#L366"> 366</a>   /-- The step relation. -/</span>
+<span id="L367"><a href="#L367"> 367</a>   step : ∀ t, conf (t + 1) = (conf t).step (robot t) (coin t)</span>
+<span id="L368"><a href="#L368"> 368</a> </span>
+<span id="L369"><a href="#L369"> 369</a> /-- The computation is **fair**: every robot is activated in infinitely many rounds.  This</span>
+<span id="L370"><a href="#L370"> 370</a> is the fairness of the sequential scheduler of [DPT], Section 2. -/</span>
+<span id="L371"><a href="#L371"> 371</a> def Computation.Fair {n : ℕ} {c₀ : Conf n} (c : Computation n c₀) : Prop :=</span>
+<span id="L372"><a href="#L372"> 372</a>   ∀ i t, ∃ t&#x27; ≥ t, c.robot t&#x27; = i</span>
+<span id="L373"><a href="#L373"> 373</a> </span>
+<span id="L374"><a href="#L374"> 374</a> /-- The node `x` is visited by some robot during the computation. -/</span>
+<span id="L375"><a href="#L375"> 375</a> def Visited {n : ℕ} {c₀ : Conf n} (c : Computation n c₀) (x : ZMod n) : Prop :=</span>
+<span id="L376"><a href="#L376"> 376</a>   ∃ t i, (c.conf t).pos i = x</span>
+<span id="L377"><a href="#L377"> 377</a> </span>
+<span id="L378"><a href="#L378"> 378</a> /-- **Terminating exploration**, the goal of [DPT]: every node of the ring is visited by</span>
+<span id="L379"><a href="#L379"> 379</a> some robot during the computation, and the computation contains a terminal configuration</span>
+<span id="L380"><a href="#L380"> 380</a> (the paper: &quot;a computation terminates if it contains a terminal configuration&quot;). -/</span>
+<span id="L381"><a href="#L381"> 381</a> def TerminatingExploration {n : ℕ} {c₀ : Conf n} (c : Computation n c₀) : Prop :=</span>
+<span id="L382"><a href="#L382"> 382</a>   (∀ x : ZMod n, Visited c x) ∧ (∃ t, Terminal (c.conf t).g)</span>
+<span id="L383"><a href="#L383"> 383</a> </span>
+<span id="L384"><a href="#L384"> 384</a> /-! ## Elementary facts about the holes -/</span>
+<span id="L385"><a href="#L385"> 385</a> </span>
+<span id="L386"><a href="#L386"> 386</a> lemma prevIdx_ne (i : Fin 4) : prevIdx i ≠ i := by</span>
+<span id="L387"><a href="#L387"> 387</a>   intro h</span>
+<span id="L388"><a href="#L388"> 388</a>   have := congrArg Fin.val h</span>
+<span id="L389"><a href="#L389"> 389</a>   simp [prevIdx] at this</span>
+<span id="L390"><a href="#L390"> 390</a>   omega</span>
+<span id="L391"><a href="#L391"> 391</a> </span>
+<span id="L392"><a href="#L392"> 392</a> /-- Four applications of `prevIdx` are the identity: the holes of the ring turn around</span>
+<span id="L393"><a href="#L393"> 393</a> once in four steps. -/</span>
+<span id="L394"><a href="#L394"> 394</a> lemma prevIdx_four (i : Fin 4) : prevIdx^[4] i = i := by</span>
+<span id="L395"><a href="#L395"> 395</a>   fin_cases i &lt;;&gt; decide</span>
+<span id="L396"><a href="#L396"> 396</a> </span>
+<span id="L397"><a href="#L397"> 397</a> /-- `prevIdx` is injective. -/</span>
+<span id="L398"><a href="#L398"> 398</a> lemma prevIdx_inj : Function.Injective prevIdx := by</span>
+<span id="L399"><a href="#L399"> 399</a>   intro a b h</span>
+<span id="L400"><a href="#L400"> 400</a>   have := congrArg Fin.val h</span>
+<span id="L401"><a href="#L401"> 401</a>   simp [prevIdx] at this</span>
+<span id="L402"><a href="#L402"> 402</a>   omega</span>
+<span id="L403"><a href="#L403"> 403</a> </span>
+<span id="L404"><a href="#L404"> 404</a> /-- The four elements `prevIdx^[r] x` (`r = 0, 1, 2, 3`) run through the whole of</span>
+<span id="L405"><a href="#L405"> 405</a> `Fin 4`: they are pairwise distinct, and `Fin 4` has four elements. -/</span>
+<span id="L406"><a href="#L406"> 406</a> lemma orbit_univ (x i : Fin 4) : ∃ j : Fin 4, prevIdx^[j] x = i := by</span>
+<span id="L407"><a href="#L407"> 407</a>   obtain ⟨r, hr, hval⟩ : ∃ r ∈ Finset.range 4, prevIdx^[r] x = i := by</span>
+<span id="L408"><a href="#L408"> 408</a>     fin_cases x &lt;;&gt; fin_cases i &lt;;&gt; decide</span>
+<span id="L409"><a href="#L409"> 409</a>   have hr&#x27; : r &lt; 4 := by simpa using hr</span>
+<span id="L410"><a href="#L410"> 410</a>   exact ⟨⟨r, hr&#x27;⟩, by simpa using hval⟩</span>
+<span id="L411"><a href="#L411"> 411</a> </span>
+<span id="L412"><a href="#L412"> 412</a> /-! ## The trap configuration -/</span>
+<span id="L413"><a href="#L413"> 413</a> </span>
+<span id="L414"><a href="#L414"> 414</a> /-- The trap configuration: one hole of length `L - 1`, at index `m`, and three holes of</span>
+<span id="L415"><a href="#L415"> 415</a> length `L`.  The hole at index `m` is between robot `m` and robot `m+1`, so robot `m` is</span>
+<span id="L416"><a href="#L416"> 416</a> at its left end. -/</span>
+<span id="L417"><a href="#L417"> 417</a> def trapAt (L : ℕ) (m : Fin 4) : Gaps := fun j =&gt; if j = m then L - 1 else L</span>
+<span id="L418"><a href="#L418"> 418</a> </span>
+<span id="L419"><a href="#L419"> 419</a> /-- The four holes of the trap have total length `(L-1) + 3L = 4L-1`, so together with</span>
+<span id="L420"><a href="#L420"> 420</a> the four robots they fill a ring of `4L+3` nodes. -/</span>
+<span id="L421"><a href="#L421"> 421</a> lemma gapSum_trapAt (L : ℕ) (m : Fin 4) : gapSum (trapAt L m) = (L - 1) + 3 * L := by</span>
+<span id="L422"><a href="#L422"> 422</a>   fin_cases m &lt;;&gt; simp [trapAt, gapSum] &lt;;&gt; omega</span>
+<span id="L423"><a href="#L423"> 423</a> </span>
+<span id="L424"><a href="#L424"> 424</a> /-- The longest hole of the trap has length `L`. -/</span>
+<span id="L425"><a href="#L425"> 425</a> lemma lmax_trapAt (L : ℕ) (m : Fin 4) : lmax (trapAt L m) = L := by</span>
+<span id="L426"><a href="#L426"> 426</a>   fin_cases m &lt;;&gt; simp [lmax, trapAt]</span>
+<span id="L427"><a href="#L427"> 427</a> </span>
+<span id="L428"><a href="#L428"> 428</a> /-- The hole to the left of the robot at the left end of the short hole is a longest</span>
+<span id="L429"><a href="#L429"> 429</a> hole, of length `L`. -/</span>
+<span id="L430"><a href="#L430"> 430</a> lemma leftHole_trapAt (L : ℕ) (m : Fin 4) : leftHole (trapAt L m) m = L := by</span>
+<span id="L431"><a href="#L431"> 431</a>   simp [leftHole, trapAt, prevIdx_ne m]</span>
+<span id="L432"><a href="#L432"> 432</a> </span>
+<span id="L433"><a href="#L433"> 433</a> /-- The hole to the right of the robot at the left end of the short hole is the short</span>
+<span id="L434"><a href="#L434"> 434</a> hole, of length `L-1`. -/</span>
+<span id="L435"><a href="#L435"> 435</a> lemma rightHole_trapAt (L : ℕ) (m : Fin 4) : rightHole (trapAt L m) m = L - 1 := by</span>
+<span id="L436"><a href="#L436"> 436</a>   simp [rightHole, trapAt]</span>
+<span id="L437"><a href="#L437"> 437</a> </span>
+<span id="L438"><a href="#L438"> 438</a> /-- Rule 4(c) applies to the trap: the four robots are isolated, and every robot is a</span>
+<span id="L439"><a href="#L439"> 439</a> neighbour of a longest hole. -/</span>
+<span id="L440"><a href="#L440"> 440</a> lemma Applies4c_trapAt (L : ℕ) (m : Fin 4) (hL : 2 ≤ L) : Applies4c (trapAt L m) := by</span>
+<span id="L441"><a href="#L441"> 441</a>   fin_cases m &lt;;&gt;</span>
+<span id="L442"><a href="#L442"> 442</a>     simp [Applies4c, Isolated, AllNeighbourLmax, trapAt, leftHole, rightHole, lmax] &lt;;&gt;</span>
+<span id="L443"><a href="#L443"> 443</a>     omega</span>
+<span id="L444"><a href="#L444"> 444</a> </span>
+<span id="L445"><a href="#L445"> 445</a> /-- The robot at the left end of the short hole is told by rule 4(c) to move to its left,</span>
+<span id="L446"><a href="#L446"> 446</a> into the long hole next to it: that hole is its only longest hole. -/</span>
+<span id="L447"><a href="#L447"> 447</a> lemma rule4c_trapAt (L : ℕ) (m : Fin 4) (hL : 2 ≤ L) :</span>
+<span id="L448"><a href="#L448"> 448</a>     rule4c (trapAt L m) m = some Dir.left := by</span>
+<span id="L449"><a href="#L449"> 449</a>   simp [rule4c, Applies4c_trapAt L m hL, leftHole_trapAt L m, lmax_trapAt L m]</span>
+<span id="L450"><a href="#L450"> 450</a> </span>
+<span id="L451"><a href="#L451"> 451</a> /-- Every robot of the trap is enabled by rule 4(c): they all try to move, so the</span>
+<span id="L452"><a href="#L452"> 452</a> probability that a robot moves is `1` and the configuration is never terminal. -/</span>
+<span id="L453"><a href="#L453"> 453</a> lemma Enabled_trapAt (L : ℕ) (m : Fin 4) (hL : 2 ≤ L) (i : Fin 4) :</span>
+<span id="L454"><a href="#L454"> 454</a>     Enabled (trapAt L m) i := by</span>
+<span id="L455"><a href="#L455"> 455</a>   have ha : Applies4c (trapAt L m) := Applies4c_trapAt L m hL</span>
+<span id="L456"><a href="#L456"> 456</a>   by_cases h : leftHole (trapAt L m) i = lmax (trapAt L m)</span>
+<span id="L457"><a href="#L457"> 457</a>   · simp [Enabled, rule4c, ha, h]</span>
+<span id="L458"><a href="#L458"> 458</a>   · have h2 : rightHole (trapAt L m) i = lmax (trapAt L m) := by</span>
+<span id="L459"><a href="#L459"> 459</a>       have hne : i ≠ m := by</span>
+<span id="L460"><a href="#L460"> 460</a>         intro hi</span>
+<span id="L461"><a href="#L461"> 461</a>         subst hi</span>
+<span id="L462"><a href="#L462"> 462</a>         exact h (by rw [leftHole_trapAt, lmax_trapAt])</span>
+<span id="L463"><a href="#L463"> 463</a>       simp [rightHole, trapAt, hne, lmax_trapAt]</span>
+<span id="L464"><a href="#L464"> 464</a>     simp [Enabled, rule4c, ha, h, h2]</span>
+<span id="L465"><a href="#L465"> 465</a> </span>
+<span id="L466"><a href="#L466"> 466</a> /-- **One move keeps the shape.**  When the robot at the left end of the short hole moves</span>
+<span id="L467"><a href="#L467"> 467</a> to its left, the short hole moves one place to the left: the gap vector becomes the trap</span>
+<span id="L468"><a href="#L468"> 468</a> again, with the short hole at index `prevIdx m`. -/</span>
+<span id="L469"><a href="#L469"> 469</a> lemma moveLeft_trapAt (L : ℕ) (m : Fin 4) (hL : 1 ≤ L) :</span>
+<span id="L470"><a href="#L470"> 470</a>     moveLeft (trapAt L m) m = trapAt L (prevIdx m) := by</span>
+<span id="L471"><a href="#L471"> 471</a>   funext j</span>
+<span id="L472"><a href="#L472"> 472</a>   fin_cases m &lt;;&gt; fin_cases j &lt;;&gt; simp [moveLeft, trapAt, prevIdx] &lt;;&gt; omega</span>
+<span id="L473"><a href="#L473"> 473</a> </span>
+<span id="L474"><a href="#L474"> 474</a> /-- **The round of the trap.**  A successful coin makes the short hole move one place to</span>
+<span id="L475"><a href="#L475"> 475</a> the left, and the configuration stays of the trap&#x27;s shape; a lost coin leaves everything</span>
+<span id="L476"><a href="#L476"> 476</a> unchanged. -/</span>
+<span id="L477"><a href="#L477"> 477</a> lemma round_trapAt (L : ℕ) (m : Fin 4) (hL : 2 ≤ L) (coin : Bool) :</span>
+<span id="L478"><a href="#L478"> 478</a>     round (trapAt L m) m coin = if coin then trapAt L (prevIdx m) else trapAt L m := by</span>
+<span id="L479"><a href="#L479"> 479</a>   rw [round, rule4c_trapAt L m hL]</span>
+<span id="L480"><a href="#L480"> 480</a>   by_cases hc : coin</span>
+<span id="L481"><a href="#L481"> 481</a>   · simp [hc, moveLeft_trapAt L m (by omega)]</span>
+<span id="L482"><a href="#L482"> 482</a>   · simp [hc]</span>
+<span id="L483"><a href="#L483"> 483</a> </span>
+<span id="L484"><a href="#L484"> 484</a> /-! ## The trap computation -/</span>
+<span id="L485"><a href="#L485"> 485</a> </span>
+<span id="L486"><a href="#L486"> 486</a> /-- The phase of the trap: the index of the short hole.  It moves one place to the left</span>
+<span id="L487"><a href="#L487"> 487</a> every time a coin is won. -/</span>
+<span id="L488"><a href="#L488"> 488</a> def phase (coin : ℕ → Bool) : ℕ → Fin 4</span>
+<span id="L489"><a href="#L489"> 489</a>   | 0 =&gt; 0</span>
+<span id="L490"><a href="#L490"> 490</a>   | t + 1 =&gt; if coin t then prevIdx (phase coin t) else phase coin t</span>
+<span id="L491"><a href="#L491"> 491</a> </span>
+<span id="L492"><a href="#L492"> 492</a> /-- The phase moves one place to the left in a round whose coin is won, and stays put</span>
+<span id="L493"><a href="#L493"> 493</a> otherwise. -/</span>
+<span id="L494"><a href="#L494"> 494</a> lemma phase_succ (coin : ℕ → Bool) (t : ℕ) :</span>
+<span id="L495"><a href="#L495"> 495</a>     phase coin (t + 1) = if coin t then prevIdx (phase coin t) else phase coin t := rfl</span>
+<span id="L496"><a href="#L496"> 496</a> </span>
+<span id="L497"><a href="#L497"> 497</a> /-- The number of coins won among the rounds `0, …, t-1`. -/</span>
+<span id="L498"><a href="#L498"> 498</a> def wins (coin : ℕ → Bool) : ℕ → ℕ</span>
+<span id="L499"><a href="#L499"> 499</a>   | 0 =&gt; 0</span>
+<span id="L500"><a href="#L500"> 500</a>   | t + 1 =&gt; wins coin t + (if coin t then 1 else 0)</span>
+<span id="L501"><a href="#L501"> 501</a> </span>
+<span id="L502"><a href="#L502"> 502</a> /-- The number of wins grows by one in a round whose coin is won, and stays put</span>
+<span id="L503"><a href="#L503"> 503</a> otherwise. -/</span>
+<span id="L504"><a href="#L504"> 504</a> lemma wins_succ (coin : ℕ → Bool) (t : ℕ) :</span>
+<span id="L505"><a href="#L505"> 505</a>     wins coin (t + 1) = wins coin t + (if coin t then 1 else 0) := rfl</span>
+<span id="L506"><a href="#L506"> 506</a> </span>
+<span id="L507"><a href="#L507"> 507</a> /-- The number of wins never decreases from one round to the next. -/</span>
+<span id="L508"><a href="#L508"> 508</a> lemma wins_mono (coin : ℕ → Bool) (t : ℕ) : wins coin t ≤ wins coin (t + 1) := by</span>
+<span id="L509"><a href="#L509"> 509</a>   rw [wins_succ]</span>
+<span id="L510"><a href="#L510"> 510</a>   split &lt;;&gt; omega</span>
+<span id="L511"><a href="#L511"> 511</a> </span>
+<span id="L512"><a href="#L512"> 512</a> /-- The number of wins is monotone in time. -/</span>
+<span id="L513"><a href="#L513"> 513</a> lemma wins_mono_le (coin : ℕ → Bool) {a b : ℕ} (h : a ≤ b) : wins coin a ≤ wins coin b := by</span>
+<span id="L514"><a href="#L514"> 514</a>   induction b, h using Nat.le_induction with</span>
+<span id="L515"><a href="#L515"> 515</a>   | base =&gt; exact Nat.le_refl _</span>
+<span id="L516"><a href="#L516"> 516</a>   | succ b _ ih =&gt; exact Nat.le_trans ih (wins_mono coin b)</span>
+<span id="L517"><a href="#L517"> 517</a> </span>
+<span id="L518"><a href="#L518"> 518</a> /-- The phase is the `wins`-th iterate of `prevIdx` applied to the initial phase. -/</span>
+<span id="L519"><a href="#L519"> 519</a> lemma phase_eq_iter (coin : ℕ → Bool) (t : ℕ) :</span>
+<span id="L520"><a href="#L520"> 520</a>     phase coin t = prevIdx^[wins coin t] (phase coin 0) := by</span>
+<span id="L521"><a href="#L521"> 521</a>   induction t with</span>
+<span id="L522"><a href="#L522"> 522</a>   | zero =&gt; rfl</span>
+<span id="L523"><a href="#L523"> 523</a>   | succ t ih =&gt;</span>
+<span id="L524"><a href="#L524"> 524</a>     rw [phase_succ, wins_succ, ih]</span>
+<span id="L525"><a href="#L525"> 525</a>     by_cases hc : coin t = true</span>
+<span id="L526"><a href="#L526"> 526</a>     · rw [ite_eq_left hc, ite_eq_left hc]</span>
+<span id="L527"><a href="#L527"> 527</a>       have hone : wins coin t + 1 = Nat.succ (wins coin t) := by omega</span>
+<span id="L528"><a href="#L528"> 528</a>       rw [hone, Function.iterate_succ_apply&#x27;]</span>
+<span id="L529"><a href="#L529"> 529</a>     · rw [ite_eq_right hc, ite_eq_right hc]</span>
+<span id="L530"><a href="#L530"> 530</a>       simp only [Nat.add_zero]</span>
+<span id="L531"><a href="#L531"> 531</a> </span>
+<span id="L532"><a href="#L532"> 532</a> /-- The configuration of the trap computation at round `t`: the gaps are those of the trap</span>
+<span id="L533"><a href="#L533"> 533</a> with the short hole at index `phase coin t`, and the base follows the moves of robot `0`. -/</span>
+<span id="L534"><a href="#L534"> 534</a> def trapConf (L : ℕ) (coin : ℕ → Bool) : ℕ → Conf (4 * L + 3)</span>
+<span id="L535"><a href="#L535"> 535</a>   | 0 =&gt; { base := 0, g := trapAt L 0 }</span>
+<span id="L536"><a href="#L536"> 536</a>   | t + 1 =&gt; (trapConf L coin t).step (phase coin t) (coin t)</span>
+<span id="L537"><a href="#L537"> 537</a> </span>
+<span id="L538"><a href="#L538"> 538</a> /-- **The trap computation.**  At every round the robot at the left end of the short hole</span>
+<span id="L539"><a href="#L539"> 539</a> is activated, alone: that is the robot whose right hole is the short one. -/</span>
+<span id="L540"><a href="#L540"> 540</a> def trapComputation (L : ℕ) (coin : ℕ → Bool) : Computation (4 * L + 3) (trapConf L coin 0)</span>
+<span id="L541"><a href="#L541"> 541</a>     where</span>
+<span id="L542"><a href="#L542"> 542</a>   conf := trapConf L coin</span>
+<span id="L543"><a href="#L543"> 543</a>   robot := phase coin</span>
+<span id="L544"><a href="#L544"> 544</a>   coin := coin</span>
+<span id="L545"><a href="#L545"> 545</a>   start := rfl</span>
+<span id="L546"><a href="#L546"> 546</a>   step := fun _ =&gt; rfl</span>
+<span id="L547"><a href="#L547"> 547</a> </span>
+<span id="L548"><a href="#L548"> 548</a> /-- The **trap scheduler**: at every round, the robot whose right hole is the short hole —</span>
+<span id="L549"><a href="#L549"> 549</a> the hole of length `L - 1` — is activated, alone.  This is the schedule of the report&#x27;s</span>
+<span id="L550"><a href="#L550"> 550</a> Section 4.1, &quot;activate exactly the robot at the left end of the short hole&quot;. -/</span>
+<span id="L551"><a href="#L551"> 551</a> def TrapSched (L : ℕ) {n : ℕ} {c₀ : Conf n} (c : Computation n c₀) : Prop :=</span>
+<span id="L552"><a href="#L552"> 552</a>   ∀ t, (c.conf t).g (c.robot t) = L - 1</span>
+<span id="L553"><a href="#L553"> 553</a> </span>
+<span id="L554"><a href="#L554"> 554</a> /-- The gaps of the trap computation are always those of the trap: the configuration keeps</span>
+<span id="L555"><a href="#L555"> 555</a> its shape forever. -/</span>
+<span id="L556"><a href="#L556"> 556</a> lemma trapConf_gap (L : ℕ) (hL : 2 ≤ L) (coin : ℕ → Bool) (t : ℕ) :</span>
+<span id="L557"><a href="#L557"> 557</a>     (trapConf L coin t).g = trapAt L (phase coin t) := by</span>
+<span id="L558"><a href="#L558"> 558</a>   induction t with</span>
+<span id="L559"><a href="#L559"> 559</a>   | zero =&gt; rfl</span>
+<span id="L560"><a href="#L560"> 560</a>   | succ t ih =&gt;</span>
+<span id="L561"><a href="#L561"> 561</a>     rw [trapConf]</span>
+<span id="L562"><a href="#L562"> 562</a>     have hr : rule4c (trapAt L (phase coin t)) (phase coin t) = some Dir.left :=</span>
+<span id="L563"><a href="#L563"> 563</a>       rule4c_trapAt L (phase coin t) hL</span>
+<span id="L564"><a href="#L564"> 564</a>     have hguard : 0 &lt; (trapAt L (phase coin t)) (prevIdx (phase coin t)) := by</span>
+<span id="L565"><a href="#L565"> 565</a>       simp [trapAt, prevIdx_ne (phase coin t)]</span>
+<span id="L566"><a href="#L566"> 566</a>       omega</span>
+<span id="L567"><a href="#L567"> 567</a>     by_cases hc : coin t = true</span>
+<span id="L568"><a href="#L568"> 568</a>     · simp [Conf.step, hr, hguard, hc, phase_succ, ih,</span>
+<span id="L569"><a href="#L569"> 569</a>         moveLeft_trapAt L (phase coin t) (by omega)]</span>
+<span id="L570"><a href="#L570"> 570</a>     · have hc&#x27; : coin t = false := Bool.eq_false_of_not_eq_true hc</span>
+<span id="L571"><a href="#L571"> 571</a>       simp [Conf.step, hr, hguard, hc&#x27;, phase_succ, ih]</span>
+<span id="L572"><a href="#L572"> 572</a> </span>
+<span id="L573"><a href="#L573"> 573</a> /-- The trap computation follows the trap scheduler. -/</span>
+<span id="L574"><a href="#L574"> 574</a> lemma trapComputation_sched (L : ℕ) (hL : 2 ≤ L) (coin : ℕ → Bool) :</span>
+<span id="L575"><a href="#L575"> 575</a>     TrapSched L (trapComputation L coin) := by</span>
+<span id="L576"><a href="#L576"> 576</a>   intro t</span>
+<span id="L577"><a href="#L577"> 577</a>   have hg : ((trapComputation L coin).conf t).g = trapAt L (phase coin t) :=</span>
+<span id="L578"><a href="#L578"> 578</a>     trapConf_gap L hL coin t</span>
+<span id="L579"><a href="#L579"> 579</a>   have hr : (trapComputation L coin).robot t = phase coin t := rfl</span>
+<span id="L580"><a href="#L580"> 580</a>   rw [hg, hr]</span>
+<span id="L581"><a href="#L581"> 581</a>   simp [trapAt]</span>
+<span id="L582"><a href="#L582"> 582</a> </span>
+<span id="L583"><a href="#L583"> 583</a> /-- The configuration of the trap computation fits on the ring of `4L+3` nodes. -/</span>
+<span id="L584"><a href="#L584"> 584</a> lemma trapConf_fits (L : ℕ) (hL : 2 ≤ L) (coin : ℕ → Bool) (t : ℕ) :</span>
+<span id="L585"><a href="#L585"> 585</a>     (trapConf L coin t).Fits := by</span>
+<span id="L586"><a href="#L586"> 586</a>   simp only [Conf.Fits]</span>
+<span id="L587"><a href="#L587"> 587</a>   have hg : (trapConf L coin t).g = trapAt L (phase coin t) := trapConf_gap L hL coin t</span>
+<span id="L588"><a href="#L588"> 588</a>   rw [hg]</span>
+<span id="L589"><a href="#L589"> 589</a>   have h := gapSum_trapAt L (phase coin t)</span>
+<span id="L590"><a href="#L590"> 590</a>   rw [h]</span>
+<span id="L591"><a href="#L591"> 591</a>   omega</span>
+<span id="L592"><a href="#L592"> 592</a> </span>
+<span id="L593"><a href="#L593"> 593</a> /-- The configuration of the trap computation is never terminal: every robot is always</span>
+<span id="L594"><a href="#L594"> 594</a> enabled, so the probability that a robot moves is `1`. -/</span>
+<span id="L595"><a href="#L595"> 595</a> lemma not_terminal (L : ℕ) (hL : 2 ≤ L) (coin : ℕ → Bool) (t : ℕ) :</span>
+<span id="L596"><a href="#L596"> 596</a>     ¬ Terminal ((trapComputation L coin).conf t).g := by</span>
+<span id="L597"><a href="#L597"> 597</a>   have hg : ((trapComputation L coin).conf t).g = trapAt L (phase coin t) :=</span>
+<span id="L598"><a href="#L598"> 598</a>     trapConf_gap L hL coin t</span>
+<span id="L599"><a href="#L599"> 599</a>   rw [hg]</span>
+<span id="L600"><a href="#L600"> 600</a>   intro ht</span>
+<span id="L601"><a href="#L601"> 601</a>   exact ht (phase coin t) (Enabled_trapAt L (phase coin t) hL (phase coin t))</span>
+<span id="L602"><a href="#L602"> 602</a> </span>
+<span id="L603"><a href="#L603"> 603</a> /-- The start of the trap computation is a towerless configuration of the ring of `4L+3`</span>
+<span id="L604"><a href="#L604"> 604</a> nodes, as the paper requires. -/</span>
+<span id="L605"><a href="#L605"> 605</a> lemma trapConf_towerless (L : ℕ) (hL : 2 ≤ L) (coin : ℕ → Bool) (t : ℕ) :</span>
+<span id="L606"><a href="#L606"> 606</a>     (trapConf L coin t).Towerless :=</span>
+<span id="L607"><a href="#L607"> 607</a>   Conf.towerless_of_fits (trapConf_fits L hL coin t)</span>
+<span id="L608"><a href="#L608"> 608</a> </span>
+<span id="L609"><a href="#L609"> 609</a> /-- **The trap computation never terminates.** -/</span>
+<span id="L610"><a href="#L610"> 610</a> lemma never_terminates (L : ℕ) (hL : 2 ≤ L) (coin : ℕ → Bool) :</span>
+<span id="L611"><a href="#L611"> 611</a>     ¬ TerminatingExploration (trapComputation L coin) := by</span>
+<span id="L612"><a href="#L612"> 612</a>   rintro ⟨_, ⟨t, ht⟩⟩</span>
+<span id="L613"><a href="#L613"> 613</a>   exact not_terminal L hL coin t ht</span>
+<span id="L614"><a href="#L614"> 614</a> </span>
+<span id="L615"><a href="#L615"> 615</a> /-! ## Fairness of the trap scheduler -/</span>
+<span id="L616"><a href="#L616"> 616</a> </span>
+<span id="L617"><a href="#L617"> 617</a> /-- If the coin is won infinitely often, the number of wins is unbounded. -/</span>
+<span id="L618"><a href="#L618"> 618</a> lemma wins_unbounded (coin : ℕ → Bool) (hinf : ∀ T, ∃ t ≥ T, coin t = true) :</span>
+<span id="L619"><a href="#L619"> 619</a>     ∀ M, ∃ t, M ≤ wins coin t := by</span>
+<span id="L620"><a href="#L620"> 620</a>   intro M</span>
+<span id="L621"><a href="#L621"> 621</a>   induction M with</span>
+<span id="L622"><a href="#L622"> 622</a>   | zero =&gt; exact ⟨0, Nat.zero_le _⟩</span>
+<span id="L623"><a href="#L623"> 623</a>   | succ M ih =&gt;</span>
+<span id="L624"><a href="#L624"> 624</a>     obtain ⟨t0, ht0⟩ := ih</span>
+<span id="L625"><a href="#L625"> 625</a>     by_cases h : M + 1 ≤ wins coin t0</span>
+<span id="L626"><a href="#L626"> 626</a>     · exact ⟨t0, h⟩</span>
+<span id="L627"><a href="#L627"> 627</a>     · have hw : wins coin t0 = M := by omega</span>
+<span id="L628"><a href="#L628"> 628</a>       obtain ⟨t1, ht1, hc1⟩ := hinf (t0 + 1)</span>
+<span id="L629"><a href="#L629"> 629</a>       refine ⟨t1 + 1, ?_⟩</span>
+<span id="L630"><a href="#L630"> 630</a>       have hmono : wins coin t0 ≤ wins coin t1 := wins_mono_le coin (by omega)</span>
+<span id="L631"><a href="#L631"> 631</a>       rw [wins_succ]</span>
+<span id="L632"><a href="#L632"> 632</a>       simp [hc1]</span>
+<span id="L633"><a href="#L633"> 633</a>       omega</span>
+<span id="L634"><a href="#L634"> 634</a> </span>
+<span id="L635"><a href="#L635"> 635</a> /-- In one round the number of wins grows by at most one. -/</span>
+<span id="L636"><a href="#L636"> 636</a> lemma wins_step (coin : ℕ → Bool) (t : ℕ) : wins coin (t + 1) ≤ wins coin t + 1 := by</span>
+<span id="L637"><a href="#L637"> 637</a>   rw [wins_succ]</span>
+<span id="L638"><a href="#L638"> 638</a>   split &lt;;&gt; omega</span>
+<span id="L639"><a href="#L639"> 639</a> </span>
+<span id="L640"><a href="#L640"> 640</a> /-- If the number of wins is unbounded, then the number of wins takes every value that is</span>
+<span id="L641"><a href="#L641"> 641</a> at least the number of wins already reached. -/</span>
+<span id="L642"><a href="#L642"> 642</a> lemma wins_eq_of_unbounded {coin : ℕ → Bool} (hunb : ∀ M, ∃ t, M ≤ wins coin t)</span>
+<span id="L643"><a href="#L643"> 643</a>     (T : ℕ) (v : ℕ) (hv : wins coin T ≤ v) : ∃ t ≥ T, wins coin t = v := by</span>
+<span id="L644"><a href="#L644"> 644</a>   have hex : ∃ t, T ≤ t ∧ v ≤ wins coin t := by</span>
+<span id="L645"><a href="#L645"> 645</a>     obtain ⟨t, ht⟩ := hunb v</span>
+<span id="L646"><a href="#L646"> 646</a>     by_cases h : T ≤ t</span>
+<span id="L647"><a href="#L647"> 647</a>     · exact ⟨t, h, ht⟩</span>
+<span id="L648"><a href="#L648"> 648</a>     · refine ⟨T, le_rfl, ?_⟩</span>
+<span id="L649"><a href="#L649"> 649</a>       have hlt : t ≤ T := by omega</span>
+<span id="L650"><a href="#L650"> 650</a>       have hmono : wins coin t ≤ wins coin T := wins_mono_le coin hlt</span>
+<span id="L651"><a href="#L651"> 651</a>       omega</span>
+<span id="L652"><a href="#L652"> 652</a>   have hspec : T ≤ Nat.find hex ∧ v ≤ wins coin (Nat.find hex) := Nat.find_spec hex</span>
+<span id="L653"><a href="#L653"> 653</a>   have hmin : ∀ t, T ≤ t → t &lt; Nat.find hex → v ≤ wins coin t → False := by</span>
+<span id="L654"><a href="#L654"> 654</a>     intro t ht1 ht2 ht3</span>
+<span id="L655"><a href="#L655"> 655</a>     have hnot : ¬ (Nat.find hex ≤ t) := by omega</span>
+<span id="L656"><a href="#L656"> 656</a>     exact absurd (Nat.find_min&#x27; hex ⟨ht1, ht3⟩) hnot</span>
+<span id="L657"><a href="#L657"> 657</a>   by_cases hs0 : Nat.find hex = T</span>
+<span id="L658"><a href="#L658"> 658</a>   · refine ⟨Nat.find hex, hspec.1, ?_⟩</span>
+<span id="L659"><a href="#L659"> 659</a>     have h2 : v ≤ wins coin T := by</span>
+<span id="L660"><a href="#L660"> 660</a>       have h3 := hspec.2</span>
+<span id="L661"><a href="#L661"> 661</a>       rw [hs0] at h3</span>
+<span id="L662"><a href="#L662"> 662</a>       exact h3</span>
+<span id="L663"><a href="#L663"> 663</a>     rw [hs0]</span>
+<span id="L664"><a href="#L664"> 664</a>     omega</span>
+<span id="L665"><a href="#L665"> 665</a>   · have hsn : T &lt; Nat.find hex := by omega</span>
+<span id="L666"><a href="#L666"> 666</a>     have hsm : wins coin (Nat.find hex - 1) &lt; v := by</span>
+<span id="L667"><a href="#L667"> 667</a>       by_cases h1 : Nat.find hex - 1 &lt; Nat.find hex</span>
+<span id="L668"><a href="#L668"> 668</a>       · by_contra h2</span>
+<span id="L669"><a href="#L669"> 669</a>         push Not at h2</span>
+<span id="L670"><a href="#L670"> 670</a>         exact hmin (Nat.find hex - 1) (by omega) h1 h2</span>
+<span id="L671"><a href="#L671"> 671</a>       · omega</span>
+<span id="L672"><a href="#L672"> 672</a>     refine ⟨Nat.find hex, hspec.1, ?_⟩</span>
+<span id="L673"><a href="#L673"> 673</a>     have hle : wins coin (Nat.find hex) ≤ wins coin (Nat.find hex - 1) + 1 := by</span>
+<span id="L674"><a href="#L674"> 674</a>       have hsucc : Nat.find hex = (Nat.find hex - 1) + 1 := by omega</span>
+<span id="L675"><a href="#L675"> 675</a>       rw [hsucc]</span>
+<span id="L676"><a href="#L676"> 676</a>       exact wins_step coin (Nat.find hex - 1)</span>
+<span id="L677"><a href="#L677"> 677</a>     omega</span>
+<span id="L678"><a href="#L678"> 678</a> </span>
+<span id="L679"><a href="#L679"> 679</a> /-- **Fairness of the trap scheduler.**  When the coin is won infinitely often, the trap</span>
+<span id="L680"><a href="#L680"> 680</a> scheduler activates every robot infinitely often: the short hole moves one place to the</span>
+<span id="L681"><a href="#L681"> 681</a> left at every successful move, so the phase runs through the four robots. -/</span>
+<span id="L682"><a href="#L682"> 682</a> lemma trapComputation_fair (L : ℕ) (_hL : 2 ≤ L) (coin : ℕ → Bool)</span>
+<span id="L683"><a href="#L683"> 683</a>     (hinf : ∀ T, ∃ t ≥ T, coin t = true) : (trapComputation L coin).Fair := by</span>
+<span id="L684"><a href="#L684"> 684</a>   have hunb : ∀ M, ∃ t, M ≤ wins coin t := wins_unbounded coin hinf</span>
+<span id="L685"><a href="#L685"> 685</a>   intro i T</span>
+<span id="L686"><a href="#L686"> 686</a>   obtain ⟨t1, ht1, h1⟩ := wins_eq_of_unbounded hunb T (wins coin T) le_rfl</span>
+<span id="L687"><a href="#L687"> 687</a>   obtain ⟨t2, ht2, h2⟩ := wins_eq_of_unbounded hunb t1 (wins coin t1 + 1) (by omega)</span>
+<span id="L688"><a href="#L688"> 688</a>   obtain ⟨t3, ht3, h3⟩ := wins_eq_of_unbounded hunb t2 (wins coin t2 + 1) (by omega)</span>
+<span id="L689"><a href="#L689"> 689</a>   obtain ⟨t4, ht4, h4⟩ := wins_eq_of_unbounded hunb t3 (wins coin t3 + 1) (by omega)</span>
+<span id="L690"><a href="#L690"> 690</a>   let ts : Fin 4 → ℕ := fun</span>
+<span id="L691"><a href="#L691"> 691</a>     | ⟨0, _⟩ =&gt; t1</span>
+<span id="L692"><a href="#L692"> 692</a>     | ⟨1, _⟩ =&gt; t2</span>
+<span id="L693"><a href="#L693"> 693</a>     | ⟨2, _⟩ =&gt; t3</span>
+<span id="L694"><a href="#L694"> 694</a>     | ⟨3, _⟩ =&gt; t4</span>
+<span id="L695"><a href="#L695"> 695</a>   have hwins : ∀ r : Fin 4, wins coin (ts r) = wins coin t1 + r.val := by</span>
+<span id="L696"><a href="#L696"> 696</a>     intro r</span>
+<span id="L697"><a href="#L697"> 697</a>     fin_cases r &lt;;&gt; simp [ts, h1, h2, h3, h4]</span>
+<span id="L698"><a href="#L698"> 698</a>   have hphase : ∀ r : Fin 4,</span>
+<span id="L699"><a href="#L699"> 699</a>       phase coin (ts r) = prevIdx^[r.val] (prevIdx^[wins coin t1] 0) := by</span>
+<span id="L700"><a href="#L700"> 700</a>     intro r</span>
+<span id="L701"><a href="#L701"> 701</a>     rw [phase_eq_iter, hwins, Nat.add_comm, Function.iterate_add]</span>
+<span id="L702"><a href="#L702"> 702</a>     show (prevIdx^[r.val] ∘ prevIdx^[wins coin t1]) 0 = prevIdx^[r.val] (prevIdx^[wins coin t1] 0)</span>
+<span id="L703"><a href="#L703"> 703</a>     rfl</span>
+<span id="L704"><a href="#L704"> 704</a>   obtain ⟨j, hj⟩ := orbit_univ (prevIdx^[wins coin t1] 0) i</span>
+<span id="L705"><a href="#L705"> 705</a>   have hr : (trapComputation L coin).robot (ts j) = phase coin (ts j) := rfl</span>
+<span id="L706"><a href="#L706"> 706</a>   have hts : T ≤ ts j := by</span>
+<span id="L707"><a href="#L707"> 707</a>     have h1&#x27; : t1 ≤ ts j := by</span>
+<span id="L708"><a href="#L708"> 708</a>       fin_cases j &lt;;&gt; simp [ts] &lt;;&gt; omega</span>
+<span id="L709"><a href="#L709"> 709</a>     omega</span>
+<span id="L710"><a href="#L710"> 710</a>   refine ⟨ts j, hts, ?_⟩</span>
+<span id="L711"><a href="#L711"> 711</a>   · rw [hr, hphase j, hj]</span>
+<span id="L712"><a href="#L712"> 712</a> </span>
+<span id="L713"><a href="#L713"> 713</a> /-- **A fair trap computation.**  In the computation in which every coin is won, the trap</span>
+<span id="L714"><a href="#L714"> 714</a> scheduler is fair and the computation never terminates. -/</span>
+<span id="L715"><a href="#L715"> 715</a> lemma trapComputation_fair_always (L : ℕ) (hL : 2 ≤ L) :</span>
+<span id="L716"><a href="#L716"> 716</a>     (trapComputation L (fun _ =&gt; true)).Fair ∧</span>
+<span id="L717"><a href="#L717"> 717</a>       ¬ TerminatingExploration (trapComputation L (fun _ =&gt; true)) := by</span>
+<span id="L718"><a href="#L718"> 718</a>   constructor</span>
+<span id="L719"><a href="#L719"> 719</a>   · apply trapComputation_fair L hL (fun _ =&gt; true)</span>
+<span id="L720"><a href="#L720"> 720</a>     intro T</span>
+<span id="L721"><a href="#L721"> 721</a>     exact ⟨T, le_rfl, rfl⟩</span>
+<span id="L722"><a href="#L722"> 722</a>   · exact never_terminates L hL (fun _ =&gt; true)</span>
+<span id="L723"><a href="#L723"> 723</a> </span>
+<span id="L724"><a href="#L724"> 724</a> /-! ## The theorem -/</span>
+<span id="L725"><a href="#L725"> 725</a> </span>
+<span id="L726"><a href="#L726"> 726</a> /-- **The trap.**  Let `L ≥ 2` and `n = 4L + 3 ≥ 11`.  The algorithm of Devismes, Petit and</span>
+<span id="L727"><a href="#L727"> 727</a> Tixeuil ([DPT], Algorithms 1–4) does **not** solve the exploration problem on the ring of</span>
+<span id="L728"><a href="#L728"> 728</a> `n` nodes.  Indeed, from the towerless start whose holes are `(L-1, L, L, L)`:</span>
+<span id="L729"><a href="#L729"> 729</a> </span>
+<span id="L730"><a href="#L730"> 730</a> * the trap scheduler — which activates, at every round, the robot at the left end of the</span>
+<span id="L731"><a href="#L731"> 731</a>   short hole, alone — admits **no** terminating computation at all, so the probability of</span>
+<span id="L732"><a href="#L732"> 732</a>   termination is `0`, and the paper&#x27;s claim that the four probabilistic robots terminate</span>
+<span id="L733"><a href="#L733"> 733</a>   with probability `1` is false for `n = 4L+3 ≥ 11`;</span>
+<span id="L734"><a href="#L734"> 734</a> * on the computations in which the coin is won infinitely often the trap scheduler is</span>
+<span id="L735"><a href="#L735"> 735</a>   fair, and in particular there is a **fair** computation which never terminates. -/</span>
+<span id="L736"><a href="#L736"> 736</a> theorem trap (L : ℕ) (hL : 2 ≤ L) :</span>
+<span id="L737"><a href="#L737"> 737</a>     (∀ coin : ℕ → Bool,</span>
+<span id="L738"><a href="#L738"> 738</a>         ((trapComputation L coin).conf 0).Towerless ∧</span>
+<span id="L739"><a href="#L739"> 739</a>         TrapSched L (trapComputation L coin) ∧</span>
+<span id="L740"><a href="#L740"> 740</a>         ¬ (∃ t, Terminal ((trapComputation L coin).conf t).g)) ∧</span>
+<span id="L741"><a href="#L741"> 741</a>     (∃ coin : ℕ → Bool, (trapComputation L coin).Fair ∧</span>
+<span id="L742"><a href="#L742"> 742</a>       ¬ TerminatingExploration (trapComputation L coin)) := by</span>
+<span id="L743"><a href="#L743"> 743</a>   constructor</span>
+<span id="L744"><a href="#L744"> 744</a>   · intro coin</span>
+<span id="L745"><a href="#L745"> 745</a>     refine ⟨trapConf_towerless L hL coin 0, trapComputation_sched L hL coin, ?_⟩</span>
+<span id="L746"><a href="#L746"> 746</a>     rintro ⟨t, ht⟩</span>
+<span id="L747"><a href="#L747"> 747</a>     exact not_terminal L hL coin t ht</span>
+<span id="L748"><a href="#L748"> 748</a>   · exact ⟨fun _ =&gt; true, trapComputation_fair_always L hL⟩</span>
+<span id="L749"><a href="#L749"> 749</a> </span>
+<span id="L750"><a href="#L750"> 750</a> end MobilityMatters.Theorems.RingProbabilisticTime</span>
+<span id="L751"><a href="#L751"> 751</a> </span>
+<span id="L752"><a href="#L752"> 752</a> #print axioms MobilityMatters.Theorems.RingProbabilisticTime.trap</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network decontamination · Results · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.rx-summary { margin: 0 0 28px; }
+.rx-h { margin: 0 0 6px; }
+.rx-head { margin: 0 0 6px; font-size: 1.05rem; }
+.rx-bar { display: flex; height: 14px; overflow: hidden; background: var(--bg-sunken); box-shadow: inset 0 0 0 1px var(--line); margin: 4px 0 10px; }
+.rx-bar-sm { height: 8px; margin: 0; min-width: 90px; }
+.rx-seg { display: block; height: 100%; }
+.rx-tight { background: var(--tight); } .rx-near { background: var(--near); } .rx-gray { background: var(--gray-line); }
+.rx-line { background: var(--accent-line); } .rx-sunk { background: var(--bg-sunken); } .rx-open { background: var(--open); }
+.rx-lean { background: var(--lean-line); }
+.rx-pend { background: repeating-linear-gradient(45deg, var(--tight-line) 0 4px, var(--near-line) 4px 8px); }
+.rx-legend { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.88rem; }
+.rx-key { display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: -1px; box-shadow: inset 0 0 0 1px var(--line); }
+.rx-st { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; font-size: 0.9rem; }
+.rx-st li { display: flex; gap: 8px; align-items: baseline; }
+.rx-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.rx-card { border-top: 1px solid var(--line); padding: 10px 0 0; min-width: 0; }
+.rx-card h3 { margin: 2px 0 6px; font-size: 1.05rem; }
+.rx-card p { margin: 0 0 6px; font-size: 0.92rem; }
+.rx-hub { margin: 0 0 28px; }
+.rx-stats { grid-template-columns: repeat(auto-fit, minmax(min(118px, 100%), 1fr)); gap: 8px; margin: 6px 0 12px; }
+.rx-stats .stat { padding: 8px 12px 7px; box-shadow: none; }
+.rx-stats .stat b { font-size: 1.35rem; }
+.rx-stats .stat.tone-open b { color: var(--open); }
+.rx-links { margin: 0; display: grid; gap: 0; font-size: 0.93rem; }
+.rx-links > div { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 2px 14px; padding: 5px 0; border-top: 1px solid var(--line); }
+.rx-links dt { font:var(--label); color: var(--fg-soft); }
+.rx-links dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.rx-fams td { vertical-align: middle; }
+.rx-fams .rx-model th { font:var(--label); color: var(--fg-soft); padding-top: 18px; }
+.rx-num { white-space: nowrap; font-size: 0.88rem; }
+.rx-barcell { width: 40%; }
+.rx-var { vertical-align: top; font-weight: 600; }
+.rx-rows td { vertical-align: top; }
+.rg-band > header h3 { margin: 0; }
+.rx-legend-box { margin: 0 0 16px; }
+.rx-legend-box .rg-legend { margin-top: 8px; }
+.rc-item { border-top: 1px solid var(--line-strong); padding: 8px 0; }
+.rc-item > summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.rc-item > summary::marker { color: var(--accent); }
+.rc-t { flex: 1 1 26em; min-width: 0; overflow-wrap: anywhere; }
+.rc-meta { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 0.85rem; }
+.rc-body { padding: 8px 0 4px 18px; max-width: 90ch; }
+.rc-body p { font-size: 0.95rem; overflow-wrap: anywhere; }
+.rc-body h4 { margin: 10px 0 4px; font:var(--label); color: var(--fg-soft); }
+.rc-item:target > summary { background: var(--accent-soft); }
+.rg-scroll { max-width: 100%; }
+main, .page-head { min-width: 0; }
+@media (max-width: 600px) {
+  .rx-fams thead { display: none; }
+  .rx-fams tr:not(.rx-model) { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .rx-fams tr:not(.rx-model) td { display: block; border: 0; padding: 0 4px; }
+  .rx-fams .rx-barcell { grid-column: 1 / -1; width: auto; }
+  .rx-fams .rx-model, .rx-fams .rx-model th { display: block; }
+  .rc-body { padding-left: 0; }
+  .rx-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rx-links > div { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="../index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../results/index.html" class="active" aria-current="page">Results</a>
+      <a href="../open-problems.html">Open Problems</a>
+      <a href="../false-results.html">Refutations</a>
+      <a href="../reports.html">Reports</a>
+      <a href="../lean.html">Lean</a>
+      <a href="../assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="../progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="../graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="../explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="../statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="../lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="../verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="../library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="../search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">›</span><a href="index.html">Results</a><span aria-hidden="true">›</span><span>Network decontamination</span></nav>
+<header class="page-head"><p class="eyebrow">Results · Mobile agents on graphs</p><h1>Network decontamination</h1><p class="lede">A team of agents must clean a contaminated network, or equivalently capture an invisible, arbitrarily fast intruder, using as few agents as possible.</p>
+<nav class="toc rs-toc" aria-label="On this page"><a href="#rows">All results</a><a href="#contributions">Contributions</a></nav>
+</header>
+<section class="rx-hub" aria-labelledby="hub-h"><h2 class="rx-h" id="hub-h">This family at a glance</h2><div class="stats rx-stats"><div class="stat " title="Variants of the survey"><b>4</b><span>variants</span></div><div class="stat " title="Results, lower bounds, optimality claims and open questions the survey records; 4 of them have a Lean statement"><b>19</b><span>survey entries</span></div><div class="stat tone-accent" title="Lean statements generated from the survey entries (an entry can give more than one)"><b>4</b><span>stated in Lean</span></div><div class="stat tone-proved" title="Proved in the generated model of the variant"><b>4</b><span>proved</span></div><div class="stat " title="The negation of the Lean statement is proved"><b>0</b><span>refuted</span></div></div><dl class="rx-links"><div><dt>Statements</dt><dd><a href="../statements/decontamination.html">The survey and Lean, side by side</a></dd></div><div><dt>Assumptions</dt><dd><a href="../assumptions/index.html#m-mobile-agents-on-graphs">Assumptions of the models of mobile agents on graphs</a> · <a href="../assumptions/index.html#problem-axes">2 assumptions specific to this family</a></dd></div><div><dt>Explainers</dt><dd><a href="../explainers/refutation-hypercube-decontamination-property-4.html">Decontaminating a hypercube: one node breaks Property 4</a></dd></div><div><dt>Refutations</dt><dd><a href="../false-results.html#papers">1 error found in a paper</a></dd></div><div><dt>Dependency graph</dt><dd><a href="../graph/index.html#results/survey-decontamination">This family's part of the library</a></dd></div><div><dt>Survey</dt><dd><a href="https://debasishpattanayak.com/mobility-matters/#/problem/decontamination">The problem in the survey</a></dd></div><div><dt>Lean source</dt><dd><a href="https://github.com/drdebmath/mm-lean/tree/main/MobilityMatters/Survey/Decontamination">The proofs on GitHub</a> · <a href="https://github.com/drdebmath/mm-lean/tree/main/MobilityMatters/Formalization/Claims/Decontamination">The statements on GitHub</a></dd></div></dl></section>
+<section class="rx-summary"><p class="rx-head"><b>4</b> of <b>4</b> results proved in Lean</p><span class="rx-bar" role="img" aria-label="4 of 4 results proved"><span class="rx-seg rx-tight" style="width:100.00%" title="proved: 4"></span></span><ul class="rx-legend"><li><span class="rx-key rx-tight" aria-hidden="true"></span><b>4</b> proved</li></ul></section>
+<section id="rows" class="rg-tables"><header><h2>All results of the family</h2></header><p class="muted">Every result the survey records for this family, variant by variant: upper bounds (an algorithm that solves the problem), lower bounds (an impossibility), optimality claims and open questions. Each is a Lean statement over the Lean model of its variant; the code name is the statement's name in the library.</p><div class="filters"><label for="rq" class="muted">Filter</label><input id="rq" type="search" placeholder="variant, result, reference, status"></div><div class="table-wrap"><table class="rg-table rx-rows"><thead><tr><th>Variant</th><th>Result</th><th>Status</th></tr></thead><tbody><tr><td rowspan="2" class="rx-var">Hypercubes</td><td>Result <span class="muted">[Flocchini2008Hypercubes]</span><br><code class="rs-row">obligation_Flocchini2008Hypercubes_hypercube_0</code></td><td><span class="badge rs-st st-proved">proved</span></td></tr><tr><td>Lower bound <span class="muted">[Flocchini2008Hypercubes]</span><br><code class="rs-row">obligation_lb_Flocchini2008Hypercubes_hypercube_0</code></td><td><span class="badge rs-st st-proved">proved</span></td></tr><tr><td rowspan="2" class="rx-var">Dynamic graphs, monotone strategies</td><td>Lower bound <span class="muted">[Bar2026Monotone]</span><br><code class="rs-row">obligation_lb_Bar2026Monotone_dynamic_monotone_0</code></td><td><span class="badge rs-st st-proved">proved</span></td></tr><tr><td>Lower bound <span class="muted">[Bar2026Monotone]</span><br><code class="rs-row">obligation_lb_Bar2026Monotone_dynamic_monotone_1</code></td><td><span class="badge rs-st st-proved">proved</span></td></tr></tbody></table></div></section>
+<section class="rg-tables" id="contributions"><header><h2>Contributions</h2></header><p class="muted">Proofs and supporting work contributed to this family, each checked by the Lean kernel: new theorems over the survey's models, lemmas the proofs rest on, and models of the source papers. 2 in all: 2 supporting work. Open an entry for what it proves, what it leaves out and its Lean declarations.</p><details class="rc-item" id="c-6907"><summary><span class="rc-t">Model and proof (decontamination/dynamic-monotone): [Bar2026Monotone] Theorems 1 and 2, lower bounds n-1 and m-n+2 on the agents</span><span class="rc-meta"><span class="badge rs-st st-stated">supporting work</span><span class="muted">debasish · 24 Dec 2026 · commit <code>e96873c3d</code></span></span></summary><div class="rc-body"><p><b>What it proves.</b> <code>lb_wheel_every_n</code> is the row for each <code>n &gt; 4</code>. The two generated lower-bound rows are proved exactly as generated, in their uniform form, through the 5-node wheel: <code>lb_Bar2026Monotone_1</code> (weaker than Theorem 2) and row 0. The model has a solved instance (<code>crossOnce_solves</code>) and a failing algorithm (<code>idleAlgo_fails</code>).</p><p><b>What it leaves out.</b> Not stated, open here: Theorem 2 with port numbers known to the algorithm. Not formalised: 4 agents on <code>K_{3,3}</code> (<code>n = 6</code>). The upper bounds of the source (Theorems 3 to 5) are not part of the task.</p><h4>The survey results it bears on, with their status today</h4><ul class="rs-decls"><li><span class="badge rs-st st-proved">proved</span> <code class="rs-row">obligation_lb_Bar2026Monotone_dynamic_monotone_0</code></li><li><span class="badge rs-st st-proved">proved</span> <code class="rs-row">obligation_lb_Bar2026Monotone_dynamic_monotone_1</code></li></ul></div></details><details class="rc-item" id="c-6906"><summary><span class="rc-t">Model and proof (decontamination/hypercube): [Flocchini2008Hypercubes], $O(n/sqrt(\log  n))$ agents and $O(n \log  n)$ time, with the lower bound</span><span class="rc-meta"><span class="badge rs-st st-stated">supporting work</span><span class="muted">debasish · 24 Dec 2026 · commit <code>fca38c8eb</code></span></span></summary><div class="rc-body"><p><b>What it proves.</b> Both generated rows of the variant, stated exactly as generated, over the hand-written leaf model <code>model_hypercube</code> (fair SSYNC with atomic cycles, time in epochs). Beside them: a solver for every large enough team (<code>exists_solver_of_team</code>), an instance that <code>levelSweep</code> solves (<code>sweep_solves_edgeWorld</code>), the failure of the idle program (<code>idleHypercube_fails</code>), and a memory bound that is $O(\log  n)$ bits only for identifiers polynomial in n (<code>levelSweep_bitsBy</code>).</p><p><b>What it leaves out.</b> Not formalised: the exact team of Algorithm <code>Clean</code> (Lemma 4, p. 172, stated only in words), the pathwidth of the hypercube, and Theorems 5-12 of the source.</p><h4>The survey results it bears on, with their status today</h4><ul class="rs-decls"><li><span class="badge rs-st st-proved">proved</span> <code class="rs-row">obligation_Flocchini2008Hypercubes_hypercube_0</code></li><li><span class="badge rs-st st-proved">proved</span> <code class="rs-row">obligation_lb_Flocchini2008Hypercubes_hypercube_0</code></li></ul></div></details></section>
+<p class="muted rs-next"><a href="index.html">All families</a></p>
+<script>
+(function(){
+  document.querySelectorAll('.rg-scroll').forEach(function(sc){if(sc.scrollWidth>sc.clientWidth)sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;});
+  document.querySelectorAll('.rg-svg').forEach(function(svg){
+    var nodes={};svg.querySelectorAll('.gn').forEach(function(g){nodes[g.getAttribute('data-id')]=g;});
+    function closure(id){var seen={},todo=[id];while(todo.length){var x=todo.pop();if(seen[x])continue;seen[x]=1;
+      var g=nodes[x];if(!g)continue;(g.getAttribute('data-deps')||'').split(' ').forEach(function(d){if(d)todo.push(d);});}return seen;}
+    function on(id){var s=closure(id);svg.classList.add('rg-focus');
+      Object.keys(nodes).forEach(function(k){nodes[k].classList.toggle('hl',!!s[k]);nodes[k].classList.toggle('hl-self',k===id);});
+      svg.querySelectorAll('.ge').forEach(function(e){e.classList.toggle('hl',!!(s[e.getAttribute('data-from')]&&s[e.getAttribute('data-to')]));});}
+    function off(){svg.classList.remove('rg-focus');svg.querySelectorAll('.hl,.hl-self').forEach(function(e){e.classList.remove('hl','hl-self');});}
+    Object.keys(nodes).forEach(function(k){var g=nodes[k],t=g.closest('a')||g;
+      t.addEventListener('mouseenter',function(){on(k);});t.addEventListener('mouseleave',off);
+      t.addEventListener('focus',function(){on(k);});t.addEventListener('blur',off);});
+  });
+})();
+</script>
+<script>
+(function(){
+  function open(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);
+    if(t&&t.tagName==='DETAILS'){t.open=true;t.scrollIntoView({block:'start'});}}
+  open();addEventListener('hashchange',open);
+  var q=document.getElementById('rq');if(!q)return;
+  q.addEventListener('input',function(){var t=q.value.toLowerCase();
+    document.querySelectorAll('.rx-rows tbody tr').forEach(function(r){r.hidden=false;});
+    if(!t)return;
+    var groups=[],cur=null;document.querySelectorAll('.rx-rows tbody tr').forEach(function(r){
+      if(r.querySelector('.rx-var')){cur={v:r.querySelector('.rx-var').textContent.toLowerCase(),rows:[]};groups.push(cur);}
+      cur.rows.push(r);});
+    groups.forEach(function(g){var vm=g.v.indexOf(t)>=0;var any=false;
+      g.rows.forEach(function(r){var m=vm||r.textContent.toLowerCase().indexOf(t)>=0;if(m)any=true;});
+      g.rows.forEach(function(r){r.hidden=!any;});});
+  });
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="../results/index.html">Results</a></li><li><a href="../open-problems.html">Open Problems</a></li><li><a href="../reports.html">Reports</a></li><li><a href="../status.html#results">Where the work stands</a></li><li><a href="../progress.html">Progress</a></li><li><a href="../false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="../lean.html">Formalisations</a></li><li><a href="../lean-intro.html">Lean intro</a></li><li><a href="../verification.html">Verification</a></li><li><a href="../library.html">Library</a></li><li><a href="../graph/index.html">Dependency graph</a></li><li><a href="../statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="../assumptions/index.html">Assumptions</a></li><li><a href="../examples/index.html">Worked examples</a></li><li><a href="../status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="../cite.html">How to cite</a></li><li><a href="../acknowledgements.html">Acknowledgements</a></li><li><a href="../cite.html#licence">Licence</a></li><li><a href="../changes.html">What changed</a></li><li><a href="../search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="../cite.html">How to cite</a></span>
+    <span>Built 2026-12-31</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

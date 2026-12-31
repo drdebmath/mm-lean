@@ -1,0 +1,2386 @@
+{
+ "_note": [
+  "Reviewed index of the survey's assumption keys (repair 5 of the formalisation audit of 23 Nov 2026), read by scripts/assumption_index.py.",
+  "canonical: for a key with several `-- atlas:` tags the one the index shows (one of the tags); for an untagged key the declaration that states the value. alternatives: other declarations of the value (specialised engines, bridges). missing: no Lean semantics yet, with the hub tasks that would supply them.",
+  "Declarations are fully qualified without `MobilityMatters.` and are checked against their file at every build; line numbers are not stored."
+ ],
+ "mobile-agents-on-graphs/dynamics/static": {
+  "canonical": {
+   "decl": "Graphs.Static",
+   "file": "MobilityMatters/Graphs/Dynamics.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-agents-on-graphs/direction/directed": {
+  "canonical": {
+   "decl": "Graphs.StronglyConnected",
+   "file": "MobilityMatters/Graphs/Dynamics.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-agents-on-graphs/direction/undirected": {
+  "canonical": {
+   "decl": "Graphs.Undirected",
+   "file": "MobilityMatters/Graphs/Dynamics.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-agents-on-graphs/ids/anonymous": {
+  "canonical": {
+   "decl": "Graphs.Anonymous",
+   "file": "MobilityMatters/Graphs/Agents.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-agents-on-graphs/algorithm/deterministic": {
+  "canonical": {
+   "decl": "Graphs.DeterministicStep",
+   "file": "MobilityMatters/Graphs/Agents.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-agents-on-graphs/algorithm/randomized": {
+  "canonical": {
+   "decl": "Graphs.RandomizedStep",
+   "file": "MobilityMatters/Graphs/Agents.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-agents-on-graphs/faults/none": {
+  "canonical": {
+   "decl": "Graphs.NoFaults",
+   "file": "MobilityMatters/Graphs/Agents.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-agents-on-graphs/communication/global": {
+  "canonical": {
+   "decl": "Graphs.globalReadable",
+   "file": "MobilityMatters/Graphs/Agents.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-agents-on-graphs/topology/arbitrary": {
+  "canonical": {
+   "decl": "Graphs.ArbitraryTopology",
+   "file": "MobilityMatters/Graphs/Dynamics.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-agents-on-graphs/topology/ring": {
+  "canonical": {
+   "decl": "Graphs.IsRing",
+   "file": "MobilityMatters/Graphs/Dynamics.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-agents-on-graphs/topology/tree": {
+  "canonical": {
+   "decl": "Graphs.IsTreeTopology",
+   "file": "MobilityMatters/Graphs/Dynamics.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-agents-on-graphs/topology/grid": {
+  "canonical": {
+   "decl": "Graphs.IsGrid",
+   "file": "MobilityMatters/Graphs/Dynamics.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-agents-on-graphs/topology/complete": {
+  "canonical": {
+   "decl": "Graphs.IsComplete",
+   "file": "MobilityMatters/Graphs/Dynamics.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-agents-on-graphs/topology/hypercube": {
+  "canonical": {
+   "decl": "Graphs.IsHypercube",
+   "file": "MobilityMatters/Graphs/Dynamics.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-agents-on-graphs/topology/bipartite": {
+  "canonical": {
+   "decl": "Graphs.IsBipartiteTopology",
+   "file": "MobilityMatters/Graphs/Dynamics.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-robots-in-the-plane/body/fat": {
+  "canonical": {
+   "decl": "Plane.FatConfig",
+   "file": "MobilityMatters/Plane/Robots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-robots-in-the-plane/body/point": {
+  "canonical": {
+   "decl": "Plane.PointConfig",
+   "file": "MobilityMatters/Plane/Robots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-robots-in-the-plane/scheduler/async": {
+  "canonical": {
+   "decl": "Schedule.IsAsync",
+   "file": "MobilityMatters/Common/Schedule.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-robots-in-the-plane/scheduler/ssync": {
+  "canonical": {
+   "decl": "Schedule.IsSSync",
+   "file": "MobilityMatters/Common/Schedule.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-robots-in-the-plane/scheduler/sequential": {
+  "canonical": {
+   "decl": "Schedule.IsSequential",
+   "file": "MobilityMatters/Common/Schedule.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-robots-in-the-plane/scheduler/fsync": {
+  "canonical": {
+   "decl": "Schedule.IsFSync",
+   "file": "MobilityMatters/Common/Schedule.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-robots-in-the-plane/movement/non-rigid": {
+  "canonical": {
+   "decl": "Plane.NonRigidMove",
+   "file": "MobilityMatters/Plane/Robots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-robots-in-the-plane/movement/rigid": {
+  "canonical": {
+   "decl": "Plane.RigidMove",
+   "file": "MobilityMatters/Plane/Robots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-robots-in-the-plane/multiplicity/none": {
+  "canonical": {
+   "decl": "Common.Multiplicity.observe",
+   "file": "MobilityMatters/Common/Multiplicity.lean",
+   "note": "the observation the plane engine applies (Assemble/Plane/Core.lean, `seen := Multiplicity.observe d`), arm `.none`; the plane snapshot is an equal special case"
+  }
+ },
+ "mobile-robots-in-the-plane/multiplicity/weak": {
+  "canonical": {
+   "decl": "Common.Multiplicity.observe",
+   "file": "MobilityMatters/Common/Multiplicity.lean",
+   "note": "the observation the plane engine applies, arm `.weak`; the plane snapshot is an equal special case"
+  }
+ },
+ "mobile-robots-in-the-plane/multiplicity/strong": {
+  "canonical": {
+   "decl": "Common.Multiplicity.observe",
+   "file": "MobilityMatters/Common/Multiplicity.lean",
+   "note": "the observation the plane engine applies, arm `.strong`; the plane snapshot is an equal special case"
+  }
+ },
+ "mobile-robots-in-the-plane/visibility/limited": {
+  "canonical": {
+   "decl": "Plane.SeesLimited",
+   "file": "MobilityMatters/Plane/Robots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-robots-in-the-plane/visibility/unlimited": {
+  "canonical": {
+   "decl": "Plane.SeesUnlimited",
+   "file": "MobilityMatters/Plane/Robots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-robots-in-the-plane/opacity/opaque": {
+  "canonical": {
+   "decl": "Plane.SeesOpaque",
+   "file": "MobilityMatters/Plane/Robots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "mobile-robots-in-the-plane/opacity/transparent": {
+  "canonical": {
+   "decl": "Plane.SeesTransparent",
+   "file": "MobilityMatters/Plane/Robots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "programmable-matter/orientation/none": {
+  "canonical": {
+   "decl": "Matter.NoOrientation",
+   "file": "MobilityMatters/Matter/Amoebots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "programmable-matter/orientation/chirality": {
+  "canonical": {
+   "decl": "Matter.CommonChirality",
+   "file": "MobilityMatters/Matter/Amoebots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "programmable-matter/orientation/direction": {
+  "canonical": {
+   "decl": "Matter.CommonDirection",
+   "file": "MobilityMatters/Matter/Amoebots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "programmable-matter/orientation/full": {
+  "canonical": {
+   "decl": "Matter.FullOrientation",
+   "file": "MobilityMatters/Matter/Amoebots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "programmable-matter/scheduler/weak": {
+  "canonical": {
+   "decl": "Matter.WeakScheduler",
+   "file": "MobilityMatters/Matter/Amoebots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "programmable-matter/scheduler/strong": {
+  "canonical": {
+   "decl": "Matter.StrongScheduler",
+   "file": "MobilityMatters/Matter/Amoebots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "programmable-matter/scheduler/sequential": {
+  "canonical": {
+   "decl": "Matter.SequentialScheduler",
+   "file": "MobilityMatters/Matter/Amoebots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "programmable-matter/memory/oblivious": {
+  "canonical": {
+   "decl": "Matter.ObliviousRule",
+   "file": "MobilityMatters/Matter/Amoebots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "programmable-matter/memory/constant": {
+  "canonical": {
+   "decl": "Matter.ConstantMemoryRule",
+   "file": "MobilityMatters/Matter/Amoebots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "programmable-matter/algorithm/deterministic": {
+  "canonical": {
+   "decl": "Matter.DeterministicRule",
+   "file": "MobilityMatters/Matter/Amoebots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "programmable-matter/algorithm/randomized": {
+  "canonical": {
+   "decl": "Matter.RandomizedRule",
+   "file": "MobilityMatters/Matter/Amoebots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "programmable-matter/shape/holes": {
+  "canonical": {
+   "decl": "Matter.ConnectedShape",
+   "file": "MobilityMatters/Matter/Amoebots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "programmable-matter/shape/simply-connected": {
+  "canonical": {
+   "decl": "Matter.SimplyConnectedShape",
+   "file": "MobilityMatters/Matter/Amoebots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "programmable-matter/connectivity/connected": {
+  "canonical": {
+   "decl": "Matter.StaysConnected",
+   "file": "MobilityMatters/Matter/Amoebots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "programmable-matter/connectivity/may-disconnect": {
+  "canonical": {
+   "decl": "Matter.ConnectedAtEnds",
+   "file": "MobilityMatters/Matter/Amoebots.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "exploration-luminous/scheduler/async": {
+  "canonical": {
+   "decl": "Schedule.IsAsync",
+   "file": "MobilityMatters/Common/Schedule.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "exploration-luminous/scheduler/ssync": {
+  "canonical": {
+   "decl": "Schedule.IsSSync",
+   "file": "MobilityMatters/Common/Schedule.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "exploration-luminous/scheduler/fsync": {
+  "canonical": {
+   "decl": "Schedule.IsFSync",
+   "file": "MobilityMatters/Common/Schedule.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "exploration-luminous/visibility/phi-1": {
+  "canonical": {
+   "decl": "Assemble.GraphRobots.Visibility",
+   "file": "MobilityMatters/Assemble/GraphRobots/Core.lean",
+   "note": "the visibility range of the robots-on-graphs engine; `Problems.ballView_mono` is a theorem about the views, not a definition"
+  }
+ },
+ "exploration-luminous/visibility/phi-2": {
+  "canonical": {
+   "decl": "Assemble.GraphRobots.Visibility",
+   "file": "MobilityMatters/Assemble/GraphRobots/Core.lean",
+   "note": "the visibility range of the robots-on-graphs engine; `Problems.ballView_mono` is a theorem about the views, not a definition"
+  }
+ },
+ "exploration-luminous/visibility/phi-3": {
+  "canonical": {
+   "decl": "Assemble.GraphRobots.Visibility",
+   "file": "MobilityMatters/Assemble/GraphRobots/Core.lean",
+   "note": "the visibility range of the robots-on-graphs engine; `Problems.ballView_mono` is a theorem about the views, not a definition"
+  }
+ },
+ "exploration-luminous/goal/both": {
+  "canonical": {
+   "decl": "Problems.BothGoals",
+   "file": "MobilityMatters/Problems/Exploration.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "exploration-luminous/goal/terminating": {
+  "canonical": {
+   "decl": "Problems.TerminatingExploration",
+   "file": "MobilityMatters/Problems/Exploration.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "exploration-luminous/goal/perpetual": {
+  "canonical": {
+   "decl": "Problems.PerpetualExploration",
+   "file": "MobilityMatters/Problems/Exploration.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "exploration-luminous/network/arbitrary": {
+  "canonical": {
+   "decl": "Graphs.ArbitraryTopology",
+   "file": "MobilityMatters/Graphs/Dynamics.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "exploration-luminous/network/ring": {
+  "canonical": {
+   "decl": "Graphs.IsRing",
+   "file": "MobilityMatters/Graphs/Dynamics.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "exploration-luminous/network/grid": {
+  "canonical": {
+   "decl": "Graphs.IsGrid",
+   "file": "MobilityMatters/Graphs/Dynamics.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "exploration-luminous/network/torus": {
+  "canonical": {
+   "decl": "Problems.IsTorus",
+   "file": "MobilityMatters/Problems/Exploration.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "oblivious-exploration/goal/exclusive-perpetual": {
+  "canonical": {
+   "decl": "Survey.ObliviousExploration.ExclusivePerpetualGoal",
+   "file": "MobilityMatters/Survey/ObliviousExploration/Goal.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "centralised-transformations/mechanism/rotation": {
+  "canonical": {
+   "decl": "Problems.RotationMove",
+   "file": "MobilityMatters/Problems/Other.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "centralised-transformations/mechanism/sliding": {
+  "canonical": {
+   "decl": "Problems.RotationOrSlidingMove",
+   "file": "MobilityMatters/Problems/Other.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "hybrid-shape-formation/space/3d": {
+  "canonical": {
+   "decl": "Problems.FCCNode",
+   "file": "MobilityMatters/Problems/Other.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "hybrid-shape-formation/space/2d": {
+  "canonical": {
+   "decl": "Problems.triToFCC",
+   "file": "MobilityMatters/Problems/Other.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "leader-election-amoebots/movement/stationary": {
+  "canonical": {
+   "decl": "Problems.Stationary",
+   "file": "MobilityMatters/Problems/Other.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "leader-election-amoebots/movement/moving": {
+  "canonical": {
+   "decl": "Problems.Moving",
+   "file": "MobilityMatters/Problems/Other.lean",
+   "note": "the general definition; the engine selectors and theorems tagged with the same value are alternatives"
+  }
+ },
+ "deciding-agents/team/unknown": {
+  "canonical": {
+   "decl": "Assemble.DecidingAgents.Team.ok",
+   "file": "MobilityMatters/Assemble/DecidingAgents.lean",
+   "note": "match arm `.unknown, k => 1 ≤ k`, read by InstanceOk (l.283) of the deciding-agents engine used by the generated models (Survey/DecidingAgents/Models/Base.lean); the agents are told no team size (knowOf l.221 gives none)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.DecidingAgents.Team.unknown",
+    "file": "MobilityMatters/Assemble/DecidingAgents.lean",
+    "note": "constructor (label) selected by axes_base; semantics via Team.ok and knowOf"
+   }
+  ]
+ },
+ "deciding-agents/team/single": {
+  "canonical": {
+   "decl": "Assemble.DecidingAgents.Team.ok",
+   "file": "MobilityMatters/Assemble/DecidingAgents.lean",
+   "note": "match arm `.single, k => k = 1`, read by InstanceOk (l.283); selected by the single, single-map, single-size models"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.DecidingAgents.Team.single",
+    "file": "MobilityMatters/Assemble/DecidingAgents.lean",
+    "note": "constructor (label) the generated axes select"
+   }
+  ]
+ },
+ "deciding-agents/team/known": {
+  "canonical": {
+   "decl": "Assemble.DecidingAgents.Team.ok",
+   "file": "MobilityMatters/Assemble/DecidingAgents.lean",
+   "note": "match arm `.known, k => 2 ≤ k`, read by InstanceOk (l.283); the knowledge half (agents are told k) is knowOf l.221"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.DecidingAgents.knowOf",
+    "file": "MobilityMatters/Assemble/DecidingAgents.lean",
+    "note": "field `team := if ax.team = .known then some c.k else none` (l.221): the agents are told k"
+   },
+   {
+    "decl": "Assemble.DecidingAgents.Team.known",
+    "file": "MobilityMatters/Assemble/DecidingAgents.lean",
+    "note": "constructor (label) selected by the known-team model"
+   }
+  ]
+ },
+ "deciding-agents/certificate/none": {
+  "canonical": {
+   "decl": "Assemble.DecidingAgents.Decides",
+   "file": "MobilityMatters/Assemble/DecidingAgents.lean",
+   "note": "decision without a certificate: the run reads only the instance inputs (runOf l.287); every agent decides, all yes on yes-instances, some no on no-instances; the goal of every generated deciding-agents model"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.DecidingAgents.Certificate.none",
+    "file": "MobilityMatters/Assemble/DecidingAgents.lean",
+    "note": "the single constructor of Certificate (label, no builder branches on it)"
+   }
+  ]
+ },
+ "deciding-agents/certificate/given": {
+  "canonical": {
+   "decl": "Assemble.DecidingAgents.MAV",
+   "file": "MobilityMatters/Assemble/DecidingAgentsVerify.lean",
+   "note": "[Bampas2018Mobile] Def. 5: on yes-instances some certificate (chosen before the ids) makes all agents accept, on no-instances every certificate leads some agent to reject; goal of the hand-written verification model (Survey/DecidingAgents/VerificationCert.lean axes_verification)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.DecidingAgents.certConfig",
+    "file": "MobilityMatters/Assemble/DecidingAgentsVerify.lean",
+    "note": "configuration whose inputs are the pairs <x_i, y_i> (pairBits)"
+   },
+   {
+    "decl": "Assemble.DecidingAgents.verifyAssumptions",
+    "file": "MobilityMatters/Assemble/DecidingAgentsVerify.lean",
+    "note": "label only: prepends (certificate, given) to the assumptions"
+   },
+   {
+    "decl": "Survey.DecidingAgents.Models.axes_verification",
+    "file": "MobilityMatters/Survey/DecidingAgents/VerificationCert.lean",
+    "note": "axes of the hand-written verification model (Certificate keeps only `none`; `given` is carried by the use of MAV)"
+   }
+  ]
+ },
+ "deciding-agents/knowledge/none": {
+  "canonical": {
+   "decl": "Assemble.DecidingAgents.knowOf",
+   "file": "MobilityMatters/Assemble/DecidingAgents.lean",
+   "note": "with knowledge = none both `size` (l.219) and `map` (l.220) are `none`: the program's init receives no n and no map"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.DecidingAgents.Knowledge.none",
+    "file": "MobilityMatters/Assemble/DecidingAgents.lean",
+    "note": "constructor (label) selected by the generated axes"
+   }
+  ]
+ },
+ "deciding-agents/knowledge/size": {
+  "canonical": {
+   "decl": "Assemble.DecidingAgents.knowOf",
+   "file": "MobilityMatters/Assemble/DecidingAgents.lean",
+   "note": "field `size := if ax.knowledge = .size then some c.g.n else none` (l.219): the agents are told n; used by the single-size model"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.DecidingAgents.Knowledge.size",
+    "file": "MobilityMatters/Assemble/DecidingAgents.lean",
+    "note": "constructor (label)"
+   }
+  ]
+ },
+ "deciding-agents/knowledge/map": {
+  "canonical": {
+   "decl": "Assemble.DecidingAgents.knowOf",
+   "file": "MobilityMatters/Assemble/DecidingAgents.lean",
+   "note": "field `map := if ax.knowledge = .map then some c.g else none` (l.220): the agents are given the port graph; used by the single-map model"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.DecidingAgents.Knowledge.map",
+    "file": "MobilityMatters/Assemble/DecidingAgents.lean",
+    "note": "constructor (label)"
+   }
+  ]
+ },
+ "black-hole-search/appearance/eventual": {
+  "canonical": {
+   "decl": "Papers.BlackHoleEmerging.ESolves",
+   "file": "MobilityMatters/Papers/BlackHoleEmerging.lean",
+   "note": "for every node u and time t0 (t0 ≥ 1 if u is the home base) the run with the black hole appearing at u from t0 (erun/hole) reaches a solved round; selected by the black-hole engine for synchronous timing (Assemble/BlackHole.lean EventualSolves l.430-431, SolvesAt l.441); async eventual is not assembled (task 341)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.BlackHole.SolvesAt",
+    "file": "MobilityMatters/Assemble/BlackHole.lean",
+    "note": "engine selector arm `.eventual` (via EventualSolves) used by the emerging-sync models"
+   },
+   {
+    "decl": "Assemble.BlackHole.EventualCostBound",
+    "file": "MobilityMatters/Assemble/BlackHole.lean",
+    "note": "cost counted in rounds after the appearance, uniform over node and time"
+   },
+   {
+    "decl": "Papers.BlackHoleEmerging.hole",
+    "file": "MobilityMatters/Papers/BlackHoleEmerging.lean",
+    "note": "the black hole at u from time t0 on"
+   },
+   {
+    "decl": "Assemble.GraphAgents.BlackHoleAppearance.eventual",
+    "file": "MobilityMatters/Assemble/GraphAgents/Core.lean",
+    "note": "graph-agent engine label only: documented as not assembled there"
+   }
+  ]
+ },
+ "black-hole-search/appearance/initial": {
+  "canonical": {
+   "decl": "Assemble.BlackHole.SolvesAt",
+   "file": "MobilityMatters/Assemble/BlackHole.lean",
+   "note": "match arm `.initial`: for every black-hole node b ≠ home, fixed from the start, the team solves (SolvesWith); the goal of the generated black-hole-search models (e.g. Models/AsyncSod.lean)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.BlackHole.CostBound",
+    "file": "MobilityMatters/Assemble/BlackHole.lean",
+    "note": "arm `.initial`: cost bound for a black hole present from the start (CostBoundWith)"
+   },
+   {
+    "decl": "Assemble.BlackHole.Appearance.initial",
+    "file": "MobilityMatters/Assemble/BlackHole.lean",
+    "note": "constructor (label) the generated axes select"
+   },
+   {
+    "decl": "Assemble.GraphAgents.BlackHoleAppearance.initial",
+    "file": "MobilityMatters/Assemble/GraphAgents/Core.lean",
+    "note": "graph-agent engine label; semantics there is the destructive black hole of ExecOk from round 0"
+   }
+  ]
+ },
+ "collaborative-exploration/connectivity/connected": {
+  "missing": {
+   "reason": "The graph-agent engine has no per-round connectivity restriction on the team and no connected offline optimum, so the variant `connected` has no model and its rows are not stated.",
+   "evidence": "MobilityMatters/Survey/CollaborativeExploration/Goal.lean:83",
+   "tasks": [
+    358
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.GraphAgents.TeamConnectivity.connected",
+    "file": "MobilityMatters/Assemble/GraphAgents/Core.lean",
+    "note": "label only, documented 'not assembled': the engine does not restrict the team's positions"
+   }
+  ]
+ },
+ "collaborative-exploration/connectivity/free": {
+  "canonical": {
+   "decl": "Assemble.GraphAgents.TeamConnectivity.free",
+   "file": "MobilityMatters/Assemble/GraphAgents/Core.lean",
+   "note": "value `free` (no restriction: agents may be anywhere) selected by every generated collaborative-exploration model (`connectivity := .free`); the engine imposes no position constraint, which is exactly this value; the constructor itself is read only by the assumption list (Core.lean:887)"
+  }
+ },
+ "dispersion/orientation/unoriented": {
+  "canonical": {
+   "decl": "Graphs.AgentsRound.PortGraph",
+   "file": "MobilityMatters/Graphs/AgentsRound.lean",
+   "note": "the engine's port-labelled graph: ports numbered 0..deg-1 at each node, the two ends of an edge number independently, no orientation; the instance field GraphAgentInstance.G of every generated dispersion model, quantified over all such graphs"
+  },
+  "alternatives": [
+   {
+    "decl": "Graphs.PortNumbering",
+    "file": "MobilityMatters/Graphs/Agents.lean",
+    "note": "general per-node bijection of neighbours with Fin deg, assigned independently at each endpoint (tagged for node-ids/anonymous)"
+   },
+   {
+    "decl": "Assemble.GraphAgents.Orientation.unoriented",
+    "file": "MobilityMatters/Assemble/GraphAgents/Core.lean",
+    "note": "label; read only by the assumption list (Core.lean:824)"
+   }
+  ]
+ },
+ "dispersion/orientation/oriented": {
+  "missing": {
+   "reason": "The orientation axis is only written into the assumption list; the engine numbers ports independently at every node, so no declaration gives the ports a consistent N/E/S/W meaning.",
+   "evidence": "MobilityMatters/Assemble/GraphAgents/Core.lean:824",
+   "tasks": [
+    354
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.GraphAgents.Orientation.oriented",
+    "file": "MobilityMatters/Assemble/GraphAgents/Core.lean",
+    "note": "label selected by grid-oriented, crash-grid-oriented, byzantine-grid models, but no Compose.Parts field reads it: those models equal their unoriented siblings"
+   }
+  ]
+ },
+ "mobile-agents-on-graphs/topology/path": {
+  "missing": {
+   "reason": "The graph-agent (and graph-robot) Topology inductive has no `path` value; the only variant recording topology = path (treasure-hunt/line-pebbles, infinite path) has no model.",
+   "evidence": "MobilityMatters/Assemble/GraphAgents/Core.lean:234",
+   "tasks": [
+    835
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.EnergyDelivery.IsPath",
+    "file": "MobilityMatters/Assemble/EnergyDelivery.lean",
+    "note": "finite path predicate of the energy-delivery engine's own `graph` axis (Fin n only, no infinite path); not the graph-agent topology axis"
+   }
+  ]
+ },
+ "treasure-hunt/agent-memory/finite": {
+  "missing": {
+   "reason": "The graph-agent engine implements only unbounded memory (ENGINE_IMPLICIT_AXES); a finite-state agent is not modelled, so line-pebbles has no model.",
+   "evidence": "scripts/generate_models.py:9325",
+   "tasks": [
+    785,
+    835
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.GraphAgents.GraphAgentProgram.usesReg",
+    "file": "MobilityMatters/Assemble/GraphAgents/Core.lean",
+    "note": "programs with usesReg = false are constant-memory, but the models quantify over all programs; no model restricts to K states independent of the graph"
+   }
+  ]
+ },
+ "treasure-hunt/agent-memory/unbounded": {
+  "canonical": {
+   "decl": "Assemble.GraphAgents.GraphAgentProgram.usesReg",
+   "file": "MobilityMatters/Assemble/GraphAgents/Core.lean",
+   "note": "the program may keep an unbounded natural-number register; generated treasure-hunt models (compose over GraphAgentProgram) quantify over all programs, so memory is unbounded (generator ENGINE_IMPLICIT_AXES, scripts/generate_models.py:9325)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.GraphAgents.GraphUniformProgram.usesReg",
+    "file": "MobilityMatters/Assemble/GraphAgents/Core.lean",
+    "note": "same register in the uniform (index-free) program"
+   }
+  ]
+ },
+ "treasure-hunt/markers/none": {
+  "canonical": {
+   "decl": "Problems.NoMarks",
+   "file": "MobilityMatters/Problems/Exploration.lean",
+   "note": "general predicate: node state is trivial (also tagged for exploration/markers/none); the graph-agent engine used by the treasure-hunt models has no marker slot, which is this value"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.GraphAgents.Markers.none",
+    "file": "MobilityMatters/Assemble/GraphAgents/Core.lean",
+    "note": "label selected by the generated treasure-hunt axes (`markers := .none`)"
+   }
+  ]
+ },
+ "treasure-hunt/markers/pebbles": {
+  "missing": {
+   "reason": "The graph-agent engine has no pebbles (the view has no marker slot), so treasure-hunt variants with carried pebbles get no model.",
+   "evidence": "scripts/generate_models.py:203",
+   "tasks": [
+    396,
+    835,
+    836
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Problems.Pebbles",
+    "file": "MobilityMatters/Problems/Exploration.lean",
+    "note": "counting constraint only (at most p pebbles on nodes); no carried bag, no see/drop/pick-up semantics; tagged for exploration/markers/pebbles"
+   },
+   {
+    "decl": "Assemble.GraphAgents.Markers.pebbles",
+    "file": "MobilityMatters/Assemble/GraphAgents/Core.lean",
+    "note": "label; listed in UNIMPLEMENTED_VALUES, variants get no model"
+   }
+  ]
+ },
+ "online-exploration/knowledge/none": {
+  "missing": {
+   "reason": "The family has no generated model; the only engine (WeightEstimates) gives the robot the graph and intervals, so the classical setting (graph revealed online) is not modelled.",
+   "evidence": "MobilityMatters/Survey/OnlineExploration/EstimateModels.lean:10",
+   "tasks": [
+    152,
+    727
+   ]
+  }
+ },
+ "online-exploration/knowledge/estimates": {
+  "canonical": {
+   "decl": "Assemble.WeightEstimates.Known",
+   "file": "MobilityMatters/Assemble/WeightEstimates.lean",
+   "note": "[Gehnen2025Graph] Def. 2: the robot knows the connected graph and for every edge an interval [lo, hi] with 0 < lo ≤ hi, and s ≠ t; true weights inside the interval (Instance) are revealed on visiting an endpoint (revealed); used by the hand-written model_estimates_vartheta"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.WeightEstimates.revealed",
+    "file": "MobilityMatters/Assemble/WeightEstimates.lean",
+    "note": "weights revealed once an endpoint is visited"
+   },
+   {
+    "decl": "Assemble.WeightEstimates.Instance",
+    "file": "MobilityMatters/Assemble/WeightEstimates.lean",
+    "note": "true weights within the announced intervals"
+   },
+   {
+    "decl": "Assemble.WeightEstimates.Known.vartheta",
+    "file": "MobilityMatters/Assemble/WeightEstimates.lean",
+    "note": "the ratio θ = max hi/lo (the real quantity of the model)"
+   },
+   {
+    "decl": "Survey.OnlineExploration.model_estimates_vartheta",
+    "file": "MobilityMatters/Survey/OnlineExploration/EstimateModels.lean",
+    "note": "hand-written model of the variant estimates (task 60); generated model pending (task 830)"
+   }
+  ]
+ },
+ "online-exploration/minors/arbitrary": {
+  "canonical": {
+   "decl": "Assemble.WeightEstimates.Known.connected",
+   "file": "MobilityMatters/Assemble/WeightEstimates.lean",
+   "note": "the only restriction on G in the estimates engine is connectivity (any connected graph); used by model_estimates_vartheta, whose variant takes minors = arbitrary by default; the variant general has no model (task 152)"
+  },
+  "alternatives": [
+   {
+    "decl": "Graphs.ArbitraryTopology",
+    "file": "MobilityMatters/Graphs/Dynamics.lean",
+    "note": "general predicate G.Connected (tagged for mobile-agents-on-graphs/topology/arbitrary); not selected by an online-exploration model"
+   }
+  ]
+ },
+ "online-exploration/minors/minor-free": {
+  "missing": {
+   "reason": "No Lean declaration defines graph minors or H-minor-freeness, and the family's minor-free variant has no model (rows stated over an arbitrary M).",
+   "evidence": "MobilityMatters/Formalization/Claims/OnlineExploration/Planar.lean:54",
+   "tasks": [
+    152
+   ]
+  }
+ },
+ "online-exploration/minors/planar": {
+  "missing": {
+   "reason": "The family has no model of planar weighted graphs revealed online; the planar rows are not stated or stated over an arbitrary M.",
+   "evidence": "MobilityMatters/Formalization/Claims/OnlineExploration/Planar.lean:54",
+   "tasks": [
+    152
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.EnergyDelivery.IsPlanar",
+    "file": "MobilityMatters/Assemble/EnergyDelivery.lean",
+    "note": "planarity (straight-line drawing without crossings) in the energy-delivery engine; no online-exploration model reads it"
+   }
+  ]
+ },
+ "energy-delivery/graph/arbitrary": {
+  "canonical": {
+   "decl": "Assemble.EnergyDelivery.GraphClass.holds",
+   "file": "MobilityMatters/Assemble/EnergyDelivery.lean",
+   "note": "match arm `.arbitrary => True`; with the connectivity conjunct of InstanceOk (l.147-148) G is any connected graph; selected by the general and uniform models"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.EnergyDelivery.GraphClass.arbitrary",
+    "file": "MobilityMatters/Assemble/EnergyDelivery.lean",
+    "note": "constructor (label)"
+   }
+  ]
+ },
+ "energy-delivery/graph/planar": {
+  "canonical": {
+   "decl": "Assemble.EnergyDelivery.IsPlanar",
+   "file": "MobilityMatters/Assemble/EnergyDelivery.lean",
+   "note": "a straight-line crossing-free drawing with distinct node points (planarity by Fáry); selected by GraphClass.holds for `.planar`; used by the planar-uniform model"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.EnergyDelivery.GraphClass.holds",
+    "file": "MobilityMatters/Assemble/EnergyDelivery.lean",
+    "note": "engine selector arm `.planar => IsPlanar G`"
+   }
+  ]
+ },
+ "energy-delivery/graph/path": {
+  "canonical": {
+   "decl": "Assemble.EnergyDelivery.IsPath",
+   "file": "MobilityMatters/Assemble/EnergyDelivery.lean",
+   "note": "the nodes can be listed so that adjacency is consecutiveness; selected by GraphClass.holds for `.path`; used by the path and path-uniform models"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.EnergyDelivery.GraphClass.holds",
+    "file": "MobilityMatters/Assemble/EnergyDelivery.lean",
+    "note": "engine selector arm `.path => IsPath G`"
+   }
+  ]
+ },
+ "energy-delivery/budgets/individual": {
+  "canonical": {
+   "decl": "Assemble.EnergyDelivery.EInstance.budget",
+   "file": "MobilityMatters/Assemble/EnergyDelivery.lean",
+   "note": "each agent i has its own budget B_i (Fin k → ℝ); with budgets = individual InstanceOk (l.147) adds only positivity, no equality; selected by the general and path models"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.EnergyDelivery.Budgets.individual",
+    "file": "MobilityMatters/Assemble/EnergyDelivery.lean",
+    "note": "constructor (label) read by InstanceOk's uniform guard"
+   }
+  ]
+ },
+ "energy-delivery/budgets/uniform": {
+  "canonical": {
+   "decl": "Assemble.EnergyDelivery.InstanceOk",
+   "file": "MobilityMatters/Assemble/EnergyDelivery.lean",
+   "note": "conjunct `ax.budgets = .uniform → ∀ i j, w.budget i = w.budget j` (l.149): all budgets equal; the model's admits; selected by the uniform, path-uniform, planar-uniform models"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.EnergyDelivery.Budgets.uniform",
+    "file": "MobilityMatters/Assemble/EnergyDelivery.lean",
+    "note": "constructor (label)"
+   }
+  ]
+ },
+ "collision-free-exploration/team/any": {
+  "canonical": {
+   "decl": "Assemble.CollisionFree.TeamOk",
+   "file": "MobilityMatters/Assemble/CollisionFree.lean",
+   "note": "arm `.any` (l.271): 2 <= k <= n, enforced through WellFormed (l.281); agents are not told k (Know has no team field) (CollisionFree engine; every generated model Survey/CollisionFreeExploration/Models/*.lean is `assemble axes_<v> familyGoal`, which uses it)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.CollisionFree.CFTeam.any",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "axis constructor read by TeamOk/axesToAssumptions"
+   }
+  ]
+ },
+ "collision-free-exploration/team/two": {
+  "canonical": {
+   "decl": "Assemble.CollisionFree.TeamOk",
+   "file": "MobilityMatters/Assemble/CollisionFree.lean",
+   "note": "arm `.two` (l.272): k = 2 and n >= 3 (two-node graphs excluded, hub task 187) (CollisionFree engine; every generated model Survey/CollisionFreeExploration/Models/*.lean is `assemble axes_<v> familyGoal`, which uses it)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.CollisionFree.CFTeam.two",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "axis constructor read by TeamOk/axesToAssumptions"
+   }
+  ]
+ },
+ "collision-free-exploration/coverage/each": {
+  "canonical": {
+   "decl": "Assemble.CollisionFree.Covers",
+   "file": "MobilityMatters/Assemble/CollisionFree.lean",
+   "note": "arm `.each` (l.457): every agent visits every node; with AllStop (l.462) every agent stops (at its start node when labelled) (CollisionFree engine; every generated model Survey/CollisionFreeExploration/Models/*.lean is `assemble axes_<v> familyGoal`, which uses it)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.CollisionFree.CFCoverage.each",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "axis constructor read by Covers"
+   }
+  ]
+ },
+ "collision-free-exploration/coverage/team": {
+  "canonical": {
+   "decl": "Assemble.CollisionFree.Covers",
+   "file": "MobilityMatters/Assemble/CollisionFree.lean",
+   "note": "arm `.team` (l.458): every node is visited by some agent; AllStop (l.462) requires all agents to stop (CollisionFree engine; every generated model Survey/CollisionFreeExploration/Models/*.lean is `assemble axes_<v> familyGoal`, which uses it)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.CollisionFree.CFCoverage.team",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "axis constructor read by Covers"
+   }
+  ]
+ },
+ "collision-free-exploration/knowledge/none": {
+  "canonical": {
+   "decl": "Assemble.CollisionFree.know",
+   "file": "MobilityMatters/Assemble/CollisionFree.lean",
+   "note": "for `.none` the wildcard arms give bound := none and map := none: the agent is told nothing (CollisionFree engine; every generated model Survey/CollisionFreeExploration/Models/*.lean is `assemble axes_<v> familyGoal`, which uses it)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.CollisionFree.CFKnowledge.none",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "axis constructor read by know/WellFormed"
+   }
+  ]
+ },
+ "collision-free-exploration/knowledge/bound-n": {
+  "canonical": {
+   "decl": "Assemble.CollisionFree.know",
+   "file": "MobilityMatters/Assemble/CollisionFree.lean",
+   "note": "arm `.boundN` (l.383): the agent is told w.bound (CollisionFree engine; every generated model Survey/CollisionFreeExploration/Models/*.lean is `assemble axes_<v> familyGoal`, which uses it)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.CollisionFree.WellFormed",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "l.283: with boundN the instance satisfies n <= bound, so the told value is an upper bound on n"
+   },
+   {
+    "decl": "Assemble.CollisionFree.CFKnowledge.boundN",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "axis constructor"
+   }
+  ]
+ },
+ "collision-free-exploration/knowledge/exact-n": {
+  "canonical": {
+   "decl": "Assemble.CollisionFree.know",
+   "file": "MobilityMatters/Assemble/CollisionFree.lean",
+   "note": "arm `.exactN` (l.384): the agent is told n itself (hub task 186) (CollisionFree engine; every generated model Survey/CollisionFreeExploration/Models/*.lean is `assemble axes_<v> familyGoal`, which uses it)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.CollisionFree.CFKnowledge.exactN",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "axis constructor"
+   }
+  ]
+ },
+ "collision-free-exploration/knowledge/map": {
+  "canonical": {
+   "decl": "Assemble.CollisionFree.know",
+   "file": "MobilityMatters/Assemble/CollisionFree.lean",
+   "note": "arm `.map` (l.387): the agent is told the port graph and its own start node (CFMap.me), not the team or the others' start nodes (CollisionFree engine; every generated model Survey/CollisionFreeExploration/Models/*.lean is `assemble axes_<v> familyGoal`, which uses it)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.CollisionFree.CFMap",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "the map structure (graph plus own node)"
+   },
+   {
+    "decl": "Assemble.CollisionFree.CFKnowledge.map",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "axis constructor"
+   }
+  ]
+ },
+ "collision-free-exploration/vision/none": {
+  "canonical": {
+   "decl": "Assemble.CollisionFree.viewCore",
+   "file": "MobilityMatters/Assemble/CollisionFree.lean",
+   "note": "for vision `.none`: presence := false (l.330-332) and CFVision.radius = none, so ball/same/link are empty: no perception of other agents (CollisionFree engine; every generated model Survey/CollisionFreeExploration/Models/*.lean is `assemble axes_<v> familyGoal`, which uses it)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.CollisionFree.CFVision.radius",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "wildcard arm gives none for `.none`"
+   },
+   {
+    "decl": "Assemble.CollisionFree.Seen",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "nodes seen: none for `.none` (used by viewCore_congr)"
+   },
+   {
+    "decl": "Assemble.CollisionFree.CFVision.none",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "axis constructor"
+   }
+  ]
+ },
+ "collision-free-exploration/vision/presence": {
+  "canonical": {
+   "decl": "Assemble.CollisionFree.viewCore",
+   "file": "MobilityMatters/Assemble/CollisionFree.lean",
+   "note": "arm `.presence` (l.331): the view's presence bit is true iff some neighbour is occupied by another agent, without saying which (CollisionFree engine; every generated model Survey/CollisionFreeExploration/Models/*.lean is `assemble axes_<v> familyGoal`, which uses it)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.CollisionFree.Seen",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "l.592: under presence the seen nodes are the node and its neighbours"
+   },
+   {
+    "decl": "Assemble.CollisionFree.CFVision.presence",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "axis constructor"
+   }
+  ]
+ },
+ "collision-free-exploration/vision/radius-1": {
+  "canonical": {
+   "decl": "Assemble.CollisionFree.CFVision.radius",
+   "file": "MobilityMatters/Assemble/CollisionFree.lean",
+   "note": "arm `.radius1` (l.310): radius 1; viewCore's ball/same/link (l.333-346) reveal degrees, labels and occupancy of every node within port-walk distance <= radius (CollisionFree engine; every generated model Survey/CollisionFreeExploration/Models/*.lean is `assemble axes_<v> familyGoal`, which uses it)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.CollisionFree.viewCore",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "the view that reads CFVision.radius (ball, same, link fields)"
+   },
+   {
+    "decl": "Assemble.CollisionFree.Seen",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "nodes within distance 1"
+   },
+   {
+    "decl": "Assemble.CollisionFree.CFVision.radius1",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "axis constructor"
+   }
+  ]
+ },
+ "collision-free-exploration/vision/radius-2": {
+  "canonical": {
+   "decl": "Assemble.CollisionFree.CFVision.radius",
+   "file": "MobilityMatters/Assemble/CollisionFree.lean",
+   "note": "arm `.radius2` (l.311): radius 2; viewCore's ball/same/link (l.333-346) reveal the ball of radius 2 with occupancy (CollisionFree engine; every generated model Survey/CollisionFreeExploration/Models/*.lean is `assemble axes_<v> familyGoal`, which uses it)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.CollisionFree.viewCore",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "the view that reads CFVision.radius (ball, same, link fields)"
+   },
+   {
+    "decl": "Assemble.CollisionFree.Seen",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "nodes within distance 2"
+   },
+   {
+    "decl": "Assemble.CollisionFree.CFVision.radius2",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "axis constructor"
+   }
+  ]
+ },
+ "collision-free-exploration/help/none": {
+  "canonical": {
+   "decl": "Assemble.CollisionFree.Admissible",
+   "file": "MobilityMatters/Assemble/CollisionFree.lean",
+   "note": "l.378: with help `.none` the algorithm has 0 pebble colours (no pebbles placed) (CollisionFree engine; every generated model Survey/CollisionFreeExploration/Models/*.lean is `assemble axes_<v> familyGoal`, which uses it)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.CollisionFree.CFHelp.none",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "axis constructor read by Admissible"
+   }
+  ]
+ },
+ "collision-free-exploration/help/pebbles": {
+  "canonical": {
+   "decl": "Assemble.CollisionFree.Admissible",
+   "file": "MobilityMatters/Assemble/CollisionFree.lean",
+   "note": "l.378: with help `.pebbles` the oracle may place pebbles of up to alg.colours colours (counted by the colour measure) (CollisionFree engine; every generated model Survey/CollisionFreeExploration/Models/*.lean is `assemble axes_<v> familyGoal`, which uses it)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.CollisionFree.pebbles",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "the oracle's placement, computed from (G, start nodes) only (wake and bound masked, hub task 186); read into View.pebble by viewCore"
+   },
+   {
+    "decl": "Assemble.CollisionFree.CFHelp.pebbles",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "axis constructor"
+   }
+  ]
+ },
+ "collision-free-exploration/start/delay": {
+  "canonical": {
+   "decl": "Assemble.CollisionFree.step",
+   "file": "MobilityMatters/Assemble/CollisionFree.lean",
+   "note": "l.435: an agent does nothing before its wake round w.wake i, which the adversary chooses freely in the instance (CFInstance.wake, l.266; WellFormed constrains it only for simultaneous) (CollisionFree engine; every generated model Survey/CollisionFreeExploration/Models/*.lean is `assemble axes_<v> familyGoal`, which uses it)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.CollisionFree.CFInstance",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "field wake : Fin k -> N, the adversary's wake-up rounds"
+   },
+   {
+    "decl": "Assemble.CollisionFree.CFStart.delay",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "axis constructor"
+   }
+  ]
+ },
+ "collision-free-exploration/start/simultaneous": {
+  "canonical": {
+   "decl": "Assemble.CollisionFree.WellFormed",
+   "file": "MobilityMatters/Assemble/CollisionFree.lean",
+   "note": "l.284: with start `.simultaneous` every wake round is 0 (CollisionFree engine; every generated model Survey/CollisionFreeExploration/Models/*.lean is `assemble axes_<v> familyGoal`, which uses it)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.CollisionFree.CFStart.simultaneous",
+    "file": "MobilityMatters/Assemble/CollisionFree.lean",
+    "note": "axis constructor read by WellFormed"
+   }
+  ]
+ },
+ "uniform-deployment-graphs/goal/exact": {
+  "canonical": {
+   "decl": "Assemble.UniformDeployment.Deployed",
+   "file": "MobilityMatters/Assemble/UniformDeployment.lean",
+   "note": "arm `.exact` (l.271): agents on distinct nodes forming a UniformSet; Done (l.276) adds that every agent has halted (atomic engine UniformDeployment, used by every generated model of Survey/UniformDeploymentGraphs/Models; the event engine reuses it)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.UniformDeployment.GoalKind.exact",
+    "file": "MobilityMatters/Assemble/UniformDeployment.lean",
+    "note": "axis constructor (ax.goal) read by Deployed"
+   },
+   {
+    "decl": "Assemble.UniformDeploymentAsync.ADone",
+    "file": "MobilityMatters/Assemble/UniformDeploymentAsync.lean",
+    "note": "event engine (model_static_ring_fifo): no agent in transit, Deployed ax.goal, all halted"
+   }
+  ]
+ },
+ "uniform-deployment-graphs/goal/almost": {
+  "canonical": {
+   "decl": "Assemble.UniformDeployment.Deployed",
+   "file": "MobilityMatters/Assemble/UniformDeployment.lean",
+   "note": "arm `.almost` (l.272): for some agent i0, the others are on distinct nodes of a UniformSet of k nodes; Done (l.276) adds that every agent has halted (atomic engine UniformDeployment, used by every generated model of Survey/UniformDeploymentGraphs/Models; the event engine reuses it)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.UniformDeployment.GoalKind.almost",
+    "file": "MobilityMatters/Assemble/UniformDeployment.lean",
+    "note": "axis constructor (ax.goal) read by Deployed"
+   },
+   {
+    "decl": "Assemble.UniformDeploymentAsync.ADone",
+    "file": "MobilityMatters/Assemble/UniformDeploymentAsync.lean",
+    "note": "event engine: reuses Deployed ax.goal"
+   }
+  ]
+ },
+ "uniform-deployment-myopic/scheduler/async": {
+  "missing": {
+   "reason": "The family has no model or engine: scripts/generate_models.py has no entry for uniform-deployment-myopic (its family table lists only uniform-deployment-graphs at l.2334) and no Lean file mentions the family; the model tasks are planned.",
+   "evidence": "scripts/generate_models.py:2334",
+   "tasks": [
+    837,
+    838,
+    839,
+    893,
+    894,
+    895
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.GraphRobots.Assumptions.Family.Scheduler.Async.meaning",
+    "file": "MobilityMatters/Assemble/GraphRobots/Assumptions/Family/Scheduler/Async.lean",
+    "note": "ASYNC schedule -- GraphRobots engine (owner: robots-on-graphs model), not bound to this family; a candidate value module for the planned model"
+   }
+  ]
+ },
+ "uniform-deployment-myopic/scheduler/ssync": {
+  "missing": {
+   "reason": "The family has no model or engine: scripts/generate_models.py has no entry for uniform-deployment-myopic (its family table lists only uniform-deployment-graphs at l.2334) and no Lean file mentions the family; the model tasks are planned.",
+   "evidence": "scripts/generate_models.py:2334",
+   "tasks": [
+    837,
+    838,
+    839,
+    893,
+    894,
+    895
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.GraphRobots.Assumptions.Family.Scheduler.SSync.meaning",
+    "file": "MobilityMatters/Assemble/GraphRobots/Assumptions/Family/Scheduler/SSync.lean",
+    "note": "IsSSync schedule -- GraphRobots engine (owner: robots-on-graphs model), not bound to this family; a candidate value module for the planned model"
+   }
+  ]
+ },
+ "uniform-deployment-myopic/scheduler/fsync": {
+  "missing": {
+   "reason": "The family has no model or engine: scripts/generate_models.py has no entry for uniform-deployment-myopic (its family table lists only uniform-deployment-graphs at l.2334) and no Lean file mentions the family; the model tasks are planned.",
+   "evidence": "scripts/generate_models.py:2334",
+   "tasks": [
+    837,
+    838,
+    839,
+    893,
+    894,
+    895
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.GraphRobots.Assumptions.Family.Scheduler.FSync.meaning",
+    "file": "MobilityMatters/Assemble/GraphRobots/Assumptions/Family/Scheduler/FSync.lean",
+    "note": "fully synchronous schedule -- GraphRobots engine (owner: robots-on-graphs model), not bound to this family; a candidate value module for the planned model"
+   }
+  ]
+ },
+ "uniform-deployment-myopic/chirality/none": {
+  "missing": {
+   "reason": "The family has no model or engine: scripts/generate_models.py has no entry for uniform-deployment-myopic (its family table lists only uniform-deployment-graphs at l.2334) and no Lean file mentions the family; the model tasks are planned.",
+   "evidence": "scripts/generate_models.py:2334",
+   "tasks": [
+    837,
+    838,
+    839,
+    893,
+    894,
+    895
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.GraphRobots.Assumptions.Family.Chirality.None.meaning",
+    "file": "MobilityMatters/Assemble/GraphRobots/Assumptions/Family/Chirality/None.lean",
+    "note": "no common chirality (adversary may flip frames) -- GraphRobots engine (owner: robots-on-graphs model), not bound to this family; a candidate value module for the planned model"
+   }
+  ]
+ },
+ "uniform-deployment-myopic/chirality/common": {
+  "missing": {
+   "reason": "The family has no model or engine: scripts/generate_models.py has no entry for uniform-deployment-myopic (its family table lists only uniform-deployment-graphs at l.2334) and no Lean file mentions the family; the model tasks are planned.",
+   "evidence": "scripts/generate_models.py:2334",
+   "tasks": [
+    837,
+    838,
+    839,
+    893,
+    894,
+    895
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.GraphRobots.Assumptions.Family.Chirality.Common.meaning",
+    "file": "MobilityMatters/Assemble/GraphRobots/Assumptions/Family/Chirality/Common.lean",
+    "note": "common chirality -- GraphRobots engine (owner: robots-on-graphs model), not bound to this family; a candidate value module for the planned model"
+   }
+  ]
+ },
+ "uniform-deployment-myopic/termination/explicit": {
+  "missing": {
+   "reason": "The family has no model or engine: scripts/generate_models.py has no entry for uniform-deployment-myopic (its family table lists only uniform-deployment-graphs at l.2334) and no Lean file mentions the family; the model tasks are planned. No Lean goal of discrete uniform deployment by myopic luminous robots with a terminal colour exists (GraphRobots goal modules cover exploration only).",
+   "evidence": "scripts/generate_models.py:2334",
+   "tasks": [
+    837,
+    838,
+    839,
+    893,
+    894,
+    895
+   ]
+  }
+ },
+ "uniform-deployment-myopic/termination/quiescent": {
+  "missing": {
+   "reason": "The family has no model or engine: scripts/generate_models.py has no entry for uniform-deployment-myopic (its family table lists only uniform-deployment-graphs at l.2334) and no Lean file mentions the family; the model tasks are planned. No Lean goal of discrete uniform deployment by robots with quiescence exists (GraphRobots goal modules cover exploration only; Common.Async.AState.Quiescent means no pending action, not this goal).",
+   "evidence": "scripts/generate_models.py:2334",
+   "tasks": [
+    837,
+    838,
+    839,
+    893,
+    894,
+    895
+   ]
+  }
+ },
+ "gathering-oblivious-graphs/scheduler/fsync": {
+  "canonical": {
+   "decl": "Schedule.IsFSync",
+   "file": "MobilityMatters/Common/Schedule.lean",
+   "note": "every robot acts in every round; selected by Scheduler.allows (.fsync) in all oblivious-graph engines"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.ObliviousGraphGathering.Scheduler.allows",
+    "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+    "note": "ring/complete/hypercube/grid/NVT engines' selector; arm line 251: .fsync => IsFSync"
+   },
+   {
+    "decl": "Assemble.ObliviousGraphGathering.Scheduler.fsync",
+    "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+    "note": "axis value constructor set by generated models (e.g. axes_complete_fsync_strong)"
+   }
+  ]
+ },
+ "gathering-oblivious-graphs/scheduler/ssync": {
+  "canonical": {
+   "decl": "Schedule.IsSSync",
+   "file": "MobilityMatters/Common/Schedule.lean",
+   "note": "non-empty fair subset per round, atomic LCM; selected by Scheduler.allows (.ssync)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.ObliviousGraphGathering.Scheduler.allows",
+    "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+    "note": "ring/complete/hypercube/grid/NVT engines' selector; arm line 252: .ssync => IsSSync"
+   },
+   {
+    "decl": "Assemble.ObliviousGraphGathering.Scheduler.ssync",
+    "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+    "note": "axis value constructor (ring-ssync-blind)"
+   }
+  ]
+ },
+ "gathering-oblivious-graphs/scheduler/sequential": {
+  "canonical": {
+   "decl": "Schedule.IsSequential",
+   "file": "MobilityMatters/Common/Schedule.lean",
+   "note": "exactly one robot per round, fair; selected by Scheduler.allows (.sequential)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.ObliviousGraphGathering.Scheduler.allows",
+    "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+    "note": "ring/complete/hypercube/grid/NVT engines' selector; arm line 253: .sequential, .arbitrary => IsSequential (254 adds RoundRobin)"
+   },
+   {
+    "decl": "Assemble.ObliviousGraphGathering.Scheduler.sequential",
+    "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+    "note": "axis value constructor (ring-sequential and the *-rr variants)"
+   }
+  ]
+ },
+ "gathering-oblivious-graphs/scheduler/async": {
+  "missing": {
+   "reason": "The oblivious-graph engines are round based (atomic Look-Compute-Move); Scheduler has no async value and the generator gives the async variants (ring-async-weak, grid-async-blind, tree-async-blind) no model.",
+   "evidence": "MobilityMatters/Assemble/ObliviousGraphGathering.lean:28",
+   "tasks": [
+    819,
+    820,
+    821
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Schedule.AsyncSchedule",
+    "file": "MobilityMatters/Common/Schedule.lean",
+    "note": "general ASYNC timing structure (tagged for the plane/exploration-luminous via IsAsync); no model of this family reads it, and its moves take time whereas the survey's graph moves are instantaneous"
+   },
+   {
+    "decl": "Schedule.IsAsync",
+    "file": "MobilityMatters/Common/Schedule.lean",
+    "note": "general ASYNC predicate (True on an AsyncSchedule), tagged for other owners; not selected by any gathering-oblivious-graphs engine"
+   }
+  ]
+ },
+ "gathering-oblivious-graphs/order/any": {
+  "canonical": {
+   "decl": "Assemble.ObliviousGraphGathering.Scheduler.allows",
+   "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+   "note": "arm line 253: .sequential, .arbitrary => IsSequential only (any fair order); for fsync/ssync the order is not read. Generated models set order := .arbitrary when the variant records no order"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.ObliviousGraphGathering.Order.arbitrary",
+    "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+    "note": "axis value constructor (generator maps survey default order to .arbitrary); semantics only via Scheduler.allows"
+   }
+  ]
+ },
+ "gathering-oblivious-graphs/order/round-robin": {
+  "canonical": {
+   "decl": "Assemble.ObliviousGraphGathering.RoundRobin",
+   "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+   "note": "one fixed cyclic order pi chosen by the adversary, robot pi j at rounds t with t % k = j; conjoined with IsSequential by Scheduler.allows"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.ObliviousGraphGathering.Scheduler.allows",
+    "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+    "note": "ring/complete/hypercube/grid/NVT engines' selector; arm line 254: .sequential, .roundRobin => IsSequential and RoundRobin"
+   },
+   {
+    "decl": "Assemble.ObliviousGraphGathering.Order.roundRobin",
+    "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+    "note": "axis value constructor set by the *-rr variants"
+   }
+  ]
+ },
+ "gathering-oblivious-graphs/multiplicity/none": {
+  "canonical": {
+   "decl": "Assemble.ObliviousGraphGathering.cap",
+   "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+   "note": "view cap selected by axes.multiplicity in view/cview/hview/gview/nview of all oblivious-graph engines; arm line 212: .none => min c 1 (occupied or not)"
+  },
+  "alternatives": [
+   {
+    "decl": "Common.Multiplicity.none",
+    "file": "MobilityMatters/Common/Multiplicity.lean",
+    "note": "shared axis value constructor (docstring: view is the set of occupied positions); the generated axes set it"
+   },
+   {
+    "decl": "Common.Multiplicity.observe",
+    "file": "MobilityMatters/Common/Multiplicity.lean",
+    "note": "general multiset view tagged for the plane; not used by the oblivious-graph engines"
+   }
+  ]
+ },
+ "gathering-oblivious-graphs/multiplicity/weak": {
+  "canonical": {
+   "decl": "Assemble.ObliviousGraphGathering.cap",
+   "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+   "note": "view cap selected by axes.multiplicity in view/cview/hview/gview/nview of all oblivious-graph engines; arm line 213: .weak => min c 2 (one robot or more)"
+  },
+  "alternatives": [
+   {
+    "decl": "Common.Multiplicity.weak",
+    "file": "MobilityMatters/Common/Multiplicity.lean",
+    "note": "shared axis value constructor (docstring: each occupied position marked single/multiple); set by ring-async-weak's axes but that variant has no model"
+   },
+   {
+    "decl": "Common.Multiplicity.observe",
+    "file": "MobilityMatters/Common/Multiplicity.lean",
+    "note": "general view tagged for the plane; not used here"
+   }
+  ]
+ },
+ "gathering-oblivious-graphs/multiplicity/strong": {
+  "canonical": {
+   "decl": "Assemble.ObliviousGraphGathering.cap",
+   "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+   "note": "view cap selected by axes.multiplicity in view/cview/hview/gview/nview of all oblivious-graph engines; arm line 214: .strong => c (exact count)"
+  },
+  "alternatives": [
+   {
+    "decl": "Common.Multiplicity.strong",
+    "file": "MobilityMatters/Common/Multiplicity.lean",
+    "note": "shared axis value constructor (docstring: exact number per position); set by complete-fsync-strong"
+   },
+   {
+    "decl": "Common.Multiplicity.observe",
+    "file": "MobilityMatters/Common/Multiplicity.lean",
+    "note": "general view tagged for the plane; not used here"
+   }
+  ]
+ },
+ "gathering-oblivious-graphs/network/ring": {
+  "canonical": {
+   "decl": "Assemble.ObliviousGraphGathering.RingInstance",
+   "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+   "note": "ring of n >= 3 nodes as ZMod n (neighbours x+-1, moves by Move.delta); used by the generated ring models through TeamRingInstance/assembleT"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.ObliviousGraphGathering.TeamRingInstance",
+    "file": "MobilityMatters/Assemble/ObliviousGraphGatheringTeam.lean",
+    "note": "instance of the generated ring models (assembleT): a RingInstance plus team k"
+   },
+   {
+    "decl": "Assemble.ObliviousGraphGathering.Network.ring",
+    "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+    "note": "axis value constructor; only written into the assumptions, ring semantics come from RingInstance"
+   },
+   {
+    "decl": "Graphs.IsRing",
+    "file": "MobilityMatters/Graphs/Dynamics.lean",
+    "note": "general ring predicate (connected, 2-regular), tagged for other owners; not selected by this engine"
+   }
+  ]
+ },
+ "gathering-oblivious-graphs/network/complete": {
+  "canonical": {
+   "decl": "Assemble.ObliviousGraphGathering.CInstance",
+   "file": "MobilityMatters/Assemble/ObliviousCompleteGathering.lean",
+   "note": "complete graph on Fin n, n >= 3: a move goes to any node (frames are permutations of Fin n); engine assembleCompleteT routed by VARIANT_MODELS for complete-rr and complete-fsync-strong"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.ObliviousGraphGathering.assembleCompleteT",
+    "file": "MobilityMatters/Assemble/ObliviousCompleteGathering.lean",
+    "note": "the complete-graph engine selected by the generated models"
+   },
+   {
+    "decl": "Assemble.ObliviousGraphGathering.Network.complete",
+    "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+    "note": "axis value constructor; label only, semantics in the complete engine"
+   },
+   {
+    "decl": "Graphs.IsComplete",
+    "file": "MobilityMatters/Graphs/Dynamics.lean",
+    "note": "general predicate G = top; not selected by this engine"
+   }
+  ]
+ },
+ "gathering-oblivious-graphs/network/hypercube": {
+  "canonical": {
+   "decl": "Assemble.ObliviousGraphGathering.HInstance",
+   "file": "MobilityMatters/Assemble/ObliviousHypercubeGathering.lean",
+   "note": "hypercube of dimension d >= 1 on words Fin d -> Bool, moves flip one bit (hdest); engine assembleHypercubeT routed for hypercube-rr"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.ObliviousGraphGathering.assembleHypercubeT",
+    "file": "MobilityMatters/Assemble/ObliviousHypercubeGathering.lean",
+    "note": "the hypercube engine selected by the generated model"
+   },
+   {
+    "decl": "Assemble.ObliviousGraphGathering.Network.hypercube",
+    "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+    "note": "axis value constructor; label only"
+   },
+   {
+    "decl": "Graphs.IsHypercube",
+    "file": "MobilityMatters/Graphs/Dynamics.lean",
+    "note": "general predicate (isomorphic to Q_j); not selected by this engine"
+   }
+  ]
+ },
+ "gathering-oblivious-graphs/network/infinite-grid": {
+  "canonical": {
+   "decl": "Assemble.ObliviousGraphGathering.gridGraph",
+   "file": "MobilityMatters/Assemble/ObliviousGridGathering.lean",
+   "note": "infinite square grid on Z x Z, adjacency at L1 distance 1; the engine assembleInfiniteGrid (routed for infinite-grid-rr) moves by unit GMove steps and measures startDistance in this graph"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.ObliviousGraphGathering.GInstance",
+    "file": "MobilityMatters/Assemble/ObliviousGridGathering.lean",
+    "note": "instance of the infinite-grid engine: team and start in Z x Z"
+   },
+   {
+    "decl": "Assemble.ObliviousGraphGathering.assembleInfiniteGrid",
+    "file": "MobilityMatters/Assemble/ObliviousGridGathering.lean",
+    "note": "the infinite-grid engine selected by the generated model; the network is written into the assumptions by axesToAssumptionsNet (axes.network is set to .ring and not read)"
+   }
+  ]
+ },
+ "gathering-oblivious-graphs/network/non-vertex-transitive": {
+  "canonical": {
+   "decl": "Assemble.ObliviousGraphGathering.NInstance",
+   "file": "MobilityMatters/Assemble/ObliviousGraphGatheringNVT.lean",
+   "note": "a connected graph on Fin n that is not vertex-transitive (field not_vt); engine assembleNVT routed for non-vertex-transitive-rr"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.ObliviousGraphGathering.IsVertexTransitive",
+    "file": "MobilityMatters/Assemble/ObliviousGraphGatheringNVT.lean",
+    "note": "vertex-transitivity (every node mapped to every other by an automorphism), negated in NInstance"
+   },
+   {
+    "decl": "Assemble.ObliviousGraphGathering.assembleNVT",
+    "file": "MobilityMatters/Assemble/ObliviousGraphGatheringNVT.lean",
+    "note": "the NVT engine selected by the generated model; network written by axesToAssumptionsNet"
+   }
+  ]
+ },
+ "gathering-oblivious-graphs/network/arbitrary": {
+  "missing": {
+   "reason": "No oblivious-graph engine has an arbitrary-graph instance: Network has only ring/complete/hypercube and the NVT/grid engines are class-specific; no variant of the family records network = arbitrary, so nothing selects a general graph.",
+   "evidence": "scripts/generate_models.py:1756",
+   "tasks": []
+  },
+  "alternatives": [
+   {
+    "decl": "Graphs.ArbitraryTopology",
+    "file": "MobilityMatters/Graphs/Dynamics.lean",
+    "note": "general predicate (connected graph), tagged for other owners; not selected by any model of this family"
+   }
+  ]
+ },
+ "gathering-oblivious-graphs/network/finite-grid": {
+  "missing": {
+   "reason": "The only finite-grid variant (grid-async-blind) is ASYNC and gets no model; no engine of the family has an a x b grid instance (GridClasses defines only the lower-bound start class, natively, with no engine).",
+   "evidence": "MobilityMatters/Survey/GatheringObliviousGraphs/GridClasses.lean:11",
+   "tasks": [
+    819
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Graphs.IsGrid",
+    "file": "MobilityMatters/Graphs/Dynamics.lean",
+    "note": "general predicate (connected, isomorphic to gridGraph a b), tagged for other owners; not selected here"
+   },
+   {
+    "decl": "Graphs.gridGraph",
+    "file": "MobilityMatters/Graphs/Dynamics.lean",
+    "note": "general a x b grid graph; not selected here"
+   }
+  ]
+ },
+ "gathering-oblivious-graphs/network/tree": {
+  "missing": {
+   "reason": "The only tree variant (tree-async-blind) is ASYNC and gets no model; Network has no tree value and no engine of the family has a tree instance.",
+   "evidence": "MobilityMatters/Assemble/ObliviousGraphGathering.lean:25",
+   "tasks": [
+    821
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Graphs.IsTreeTopology",
+    "file": "MobilityMatters/Graphs/Dynamics.lean",
+    "note": "general predicate G.IsTree, tagged for mobile-agents-on-graphs; not selected here"
+   },
+   {
+    "decl": "Problems.IsTreeNetwork",
+    "file": "MobilityMatters/Problems/Exploration.lean",
+    "note": "general predicate G.IsTree, tagged for exploration-recolourable; not selected here"
+   }
+  ]
+ },
+ "gathering/start/any": {
+  "missing": {
+   "reason": "The plane engine has no start axis (PlaneAxes has no such field); every generated gathering model admits every start (the goal meaning's start condition is True unless connectedGatheringStart), which is the default reading, not a declaration of 'every solvable start' (unsolvable starts are not excluded).",
+   "evidence": "MobilityMatters/Survey/Gathering/Models.lean:119",
+   "tasks": [
+    374,
+    813
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.Plane.Assumptions.Family.Gathering.Goal.meaning",
+    "file": "MobilityMatters/Assemble/Plane/Assumptions/Family/Gathering/Goal.lean",
+    "note": "its field start (line 45) admits every start unless axes.connectedGatheringStart; implicit level-0 behaviour, not tied to the start axis"
+   }
+  ]
+ },
+ "gathering/start/restricted": {
+  "missing": {
+   "reason": "The plane engine has no start axis, so the only variant recording start = restricted (crash-async-restricted) gets no model; no declaration states a variant-named restricted family of starts.",
+   "evidence": "MobilityMatters/Survey/Gathering/Models.lean:119",
+   "tasks": [
+    374,
+    813
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.Plane.PlaneAxes.connectedGatheringStart",
+    "file": "MobilityMatters/Assemble/Plane/Core.lean",
+    "note": "engine flag restricting starts to a connected visibility graph for the limited-* variants (PLANE_GATHERING_CONNECTED_STARTS); a specific restriction not driven by the start axis"
+   },
+   {
+    "decl": "Assemble.Plane.Assumptions.Family.Gathering.Goal.meaning",
+    "file": "MobilityMatters/Assemble/Plane/Assumptions/Family/Gathering/Goal.lean",
+    "note": "reads connectedGatheringStart in its start condition (line 45)"
+   }
+  ]
+ },
+ "mobile-robots-in-the-plane/scheduler/round-robin": {
+  "missing": {
+   "reason": "The plane engine's scheduler has no round-robin value (PlaneScheduler = async|ssync|sequential|fsync; generator PLANE_AXES scheduler map has no 'round-robin'), so gathering/byzantine-round-robin has no model or claims file.",
+   "evidence": "scripts/generate_models.py:916; MobilityMatters/Assemble/Plane/Core.lean:79",
+   "tasks": [
+    812,
+    852
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.ObliviousGraphGathering.RoundRobin",
+    "file": "MobilityMatters/Assemble/ObliviousGraphGathering.lean",
+    "note": "round-robin predicate on graph RoundSchedules of the oblivious-graph-gathering engine (order axis); not a plane event scheduler"
+   },
+   {
+    "decl": "Common.Async.roundRobin",
+    "file": "MobilityMatters/Common/Async.lean",
+    "note": "fixed identity-order Look/Compute/Move event generator used for sanity instances (planeAsyncEvents); not a scheduler class with adversarial order"
+   },
+   {
+    "decl": "Schedule.IsSequential",
+    "file": "MobilityMatters/Common/Schedule.lean",
+    "note": "parent value 'sequential' (one robot per round, fair); round-robin refines it"
+   }
+  ]
+ },
+ "mobile-robots-in-the-plane/view/adversarial-defected": {
+  "missing": {
+   "reason": "The plane engine's Look shows every robot in sight (sightPositions, i.e. view = full); a defected view in which only K robots are seen is not modelled, so the generator gives the variant(s) no model and the claims are STATED ONLY over an arbitrary M.",
+   "evidence": "Lean/verify/survey/00-models.md:206; MobilityMatters/Formalization/Claims/Gathering/DefectedFsync.lean:23",
+   "tasks": [
+    817,
+    856
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.Plane.sightRobots",
+    "file": "MobilityMatters/Assemble/Plane/Sight.lean",
+    "note": "the plane engine's Look: every robot within visibility not hidden by opacity (full view); no K-robot restriction"
+   }
+  ]
+ },
+ "mobile-robots-in-the-plane/view/distance-defected": {
+  "missing": {
+   "reason": "The plane engine's Look shows every robot in sight (sightPositions, i.e. view = full); a defected view in which only K robots are seen is not modelled, so the generator gives the variant(s) no model and the claims are STATED ONLY over an arbitrary M.",
+   "evidence": "Lean/verify/survey/00-models.md:208; MobilityMatters/Formalization/Claims/Gathering/DefectedDistanceFsync.lean",
+   "tasks": [
+    815,
+    816,
+    854,
+    855
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.Plane.sightRobots",
+    "file": "MobilityMatters/Assemble/Plane/Sight.lean",
+    "note": "the plane engine's Look: every robot within visibility not hidden by opacity (full view); no K-robot restriction"
+   }
+  ]
+ },
+ "mobile-robots-in-the-plane/view/points-defected": {
+  "missing": {
+   "reason": "The plane engine's Look shows every robot in sight (sightPositions, i.e. view = full); a defected view in which only K robots are seen is not modelled, so the generator gives the variant(s) no model and the claims are STATED ONLY over an arbitrary M. (variants defected-fsync-non-rigid and defected-adversarial-one-axis now record points-defected).",
+   "evidence": "Lean/verify/survey/00-models.md:207; MobilityMatters/Formalization/Claims/Gathering/DefectedFsyncNonRigid.lean",
+   "tasks": [
+    814,
+    818,
+    853,
+    857
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.Plane.sightRobots",
+    "file": "MobilityMatters/Assemble/Plane/Sight.lean",
+    "note": "the plane engine's Look: every robot within visibility not hidden by opacity (full view); no K-robot restriction"
+   }
+  ]
+ },
+ "mobile-robots-in-the-plane/view/full": {
+  "canonical": {
+   "decl": "Assemble.Plane.sightRobots",
+   "file": "MobilityMatters/Assemble/Plane/Sight.lean",
+   "note": "plane engine (no view axis; full view is built in): the robots in sight are all robots its visibility reaches (visibleRobots) not hidden by the sight/opacity relation; consumed by sightPositions/sightLook in every generated plane model"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.Plane.sightPositions",
+    "file": "MobilityMatters/Assemble/Plane/Sight.lean",
+    "note": "the snapshot positions built from sightRobots (named by 00-models.md as the full view)"
+   },
+   {
+    "decl": "Plane.visibleRobots",
+    "file": "MobilityMatters/Plane/LCM.lean",
+    "note": "domain-layer view: every robot within the visibility radius (transparent reading)"
+   }
+  ]
+ },
+ "mobile-robots-in-the-plane/faults/mobility": {
+  "missing": {
+   "reason": "PlaneFaults has only byzantine|crash|none and the generator's plane faults map has no 'mobility', so the variants with mobility faults (gathering two-lights-mobility, lights-mobility-opaque; mutual-visibility crash-one-axis, crash-ssync, mobility-async) get no model.",
+   "evidence": "MobilityMatters/Assemble/Plane/Core.lean:365; scripts/generate_models.py:927; MobilityMatters/Formalization/Claims/Gathering/LightsMobilityOpaque.lean:22",
+   "tasks": [
+    350,
+    827,
+    828,
+    858,
+    862,
+    872
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.Plane.PlaneFaults.crash",
+    "file": "MobilityMatters/Assemble/Plane/Core.lean",
+    "note": "crash faults (robot stops forever); coincides with mobility faults only for oblivious robots, not with lights"
+   }
+  ]
+ },
+ "programmable-matter/scheduler/synchronous": {
+  "missing": {
+   "reason": "The matter engine's scheduler axis has only weak|strong|sequential (MATTER_AXES); the only variant recording synchronous (leader-election-amoebots/circuits) is not stated: no value synchronous for scheduler.",
+   "evidence": "scripts/generate_models.py:111; MobilityMatters/Formalization/Claims/LeaderElectionAmoebots/Circuits.lean:27",
+   "tasks": [
+    826
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Schedule.IsFSync",
+    "file": "MobilityMatters/Common/Schedule.lean",
+    "note": "general every-entity-every-round predicate (plane/graph FSYNC); not selected by the matter engine and without next-round message delivery"
+   }
+  ]
+ },
+ "programmable-matter/communication/local": {
+  "canonical": {
+   "decl": "Matter.ConstantMemoryRule",
+   "file": "MobilityMatters/Matter/Amoebots.lean",
+   "note": "constant memory and local communication: the rule reads and writes its own and its neighbours' (per-port ZMod 6) states; selected by Assemble.Matter.Memory.rule for memory=constant. Caveat: the assembled view carries no neighbour state and a particle changes only its own state (Assemble/Matter.lean:199-205), so the engine constrains the program shape only; no matter axis 'communication' exists"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.Matter.Memory.rule",
+    "file": "MobilityMatters/Assemble/Matter.lean",
+    "note": "engine selector: constant => ConstantMemoryRule"
+   },
+   {
+    "decl": "Matter.PortCommunication.incoming",
+    "file": "MobilityMatters/Matter/PortCommunication.lean",
+    "note": "2014 endpoint-owned edge-flag interface: a particle reads the flag its facing neighbour owns; domain layer, not used by generated models"
+   },
+   {
+    "decl": "Matter.EdgeFlags.View",
+    "file": "MobilityMatters/Matter/EdgeFlagEngine.lean",
+    "note": "local view of the edge-flag engine (incoming/outgoing neighbour flags); not used by generated models"
+   }
+  ]
+ },
+ "programmable-matter/communication/circuits": {
+  "missing": {
+   "reason": "No Lean model of reconfigurable circuits/beeps: MATTER_AXES has no 'communication' axis and leader-election-amoebots/circuits is recorded as 'Not stated (no model)'.",
+   "evidence": "scripts/generate_models.py:105; MobilityMatters/Formalization/Claims/LeaderElectionAmoebots/Circuits.lean:27",
+   "tasks": [
+    826
+   ]
+  }
+ },
+ "hybrid-maintenance/structure/tree": {
+  "missing": {
+   "reason": "hybrid-maintenance (new family) has no Lean model, claims file, generator entry or value module; the matter generator has no 'structure'/'agents' axis.",
+   "evidence": "scripts/generate_models.py:105",
+   "tasks": [
+    825,
+    868
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Graphs.IsTreeTopology",
+    "file": "MobilityMatters/Graphs/Dynamics.lean",
+    "note": "general SimpleGraph.IsTree predicate for graph topologies; not a lattice tile structure nor selected by any hybrid-maintenance model"
+   }
+  ]
+ },
+ "hybrid-maintenance/structure/line": {
+  "missing": {
+   "reason": "hybrid-maintenance (new family) has no Lean model, claims file, generator entry or value module; the matter generator has no 'structure'/'agents' axis.",
+   "evidence": "scripts/generate_models.py:105",
+   "tasks": [
+    822,
+    823,
+    824,
+    865,
+    866,
+    867
+   ]
+  }
+ },
+ "hybrid-maintenance/agents/any": {
+  "missing": {
+   "reason": "hybrid-maintenance (new family) has no Lean model, claims file, generator entry or value module; the matter generator has no 'structure'/'agents' axis.",
+   "evidence": "scripts/generate_models.py:105",
+   "tasks": [
+    823,
+    824,
+    866,
+    867
+   ]
+  }
+ },
+ "hybrid-maintenance/agents/one": {
+  "missing": {
+   "reason": "hybrid-maintenance (new family) has no Lean model, claims file, generator entry or value module; the matter generator has no 'structure'/'agents' axis.",
+   "evidence": "scripts/generate_models.py:105",
+   "tasks": [
+    822,
+    825,
+    865,
+    868
+   ]
+  }
+ },
+ "linear-search/robots/three": {
+  "canonical": {
+   "decl": "Problems.RobotsThree",
+   "file": "MobilityMatters/Problems/Other.lean",
+   "note": "k = 3; selected by the search engine's Robots.three value module (tagged only evacuation/robots/three). The only linear-search variant with three robots (line-three-emerging) has no model (emerges)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.Search.Assumptions.Family.Robots.Three.meaning",
+    "file": "MobilityMatters/Assemble/Search/Assumptions/Family/Robots/Three.lean",
+    "note": "search engine value module: ok k := Problems.RobotsThree k"
+   },
+   {
+    "decl": "Assemble.Search.Robots.three",
+    "file": "MobilityMatters/Assemble/Search/Core.lean",
+    "note": "axis constructor"
+   }
+  ]
+ },
+ "linear-search/emergence/emerges": {
+  "missing": {
+   "reason": "The search engine has no emergence time: Emergence has only 'present', the generator maps only present, and the variants with emerges get no model.",
+   "evidence": "MobilityMatters/Assemble/Search/Core.lean:223; scripts/generate_models.py:101",
+   "tasks": [
+    349,
+    869,
+    870,
+    871
+   ]
+  }
+ },
+ "linear-search/emergence/present": {
+  "canonical": {
+   "decl": "Assemble.Search.Found",
+   "file": "MobilityMatters/Assemble/Search/Core.lean",
+   "note": "the engine's built-in semantics: a robot has found the target by time t once it reached it at some s in [0,t], i.e. detectable from time 0 at first visit (Core.lean:224)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.Search.Emergence.present",
+    "file": "MobilityMatters/Assemble/Search/Core.lean",
+    "note": "axis constructor; a label only, read nowhere except axesToAssumptions"
+   }
+  ]
+ },
+ "moving-target-search/domain/rays": {
+  "canonical": {
+   "decl": "Assemble.MovingTarget.DomainOk",
+   "file": "MobilityMatters/Assemble/MovingTarget.lean",
+   "note": "MovingTarget engine selector, arm .rays (line 219): 2 <= m and the target's ray < m"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.MovingTarget.MTDomain.rays",
+    "file": "MobilityMatters/Assemble/MovingTarget.lean",
+    "note": "axis constructor"
+   },
+   {
+    "decl": "Search.RaysTarget",
+    "file": "MobilityMatters/Search/Domains.lean",
+    "note": "linear-search star domain predicate; not read by the MovingTarget engine"
+   },
+   {
+    "decl": "Assemble.Search.Assumptions.Family.Domain.Rays.meaning",
+    "file": "MobilityMatters/Assemble/Search/Assumptions/Family/Domain/Rays.lean",
+    "note": "general search engine's rays domain; not used for moving-target-search"
+   }
+  ]
+ },
+ "moving-target-search/domain/line": {
+  "canonical": {
+   "decl": "Assemble.MovingTarget.DomainOk",
+   "file": "MobilityMatters/Assemble/MovingTarget.lean",
+   "note": "MovingTarget engine selector, arm .line (line 218): m = 2 (the line as a 2-star), target ray < 2"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.MovingTarget.MTDomain.line",
+    "file": "MobilityMatters/Assemble/MovingTarget.lean",
+    "note": "axis constructor"
+   },
+   {
+    "decl": "Search.LineTarget",
+    "file": "MobilityMatters/Search/Domains.lean",
+    "note": "linear-search line predicate |x| >= 1; not read by the MovingTarget engine"
+   },
+   {
+    "decl": "Assemble.Search.Assumptions.Family.Domain.Line.meaning",
+    "file": "MobilityMatters/Assemble/Search/Assumptions/Family/Domain/Line.lean",
+    "note": "general search engine's line domain; not used for moving-target-search"
+   }
+  ]
+ },
+ "moving-target-search/robots/any": {
+  "canonical": {
+   "decl": "Assemble.MovingTarget.RobotsOk",
+   "file": "MobilityMatters/Assemble/MovingTarget.lean",
+   "note": "MovingTarget engine team selector, arm .any => 1 <= k (line 211), used by WellFormed and Admissible"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.MovingTarget.MTRobots.any",
+    "file": "MobilityMatters/Assemble/MovingTarget.lean",
+    "note": "axis constructor"
+   },
+   {
+    "decl": "Problems.RobotsAny",
+    "file": "MobilityMatters/Problems/Other.lean",
+    "note": "general team-size predicate used by the search engine; the MovingTarget engine does not read it"
+   },
+   {
+    "decl": "Assemble.Search.Assumptions.Family.Robots.Any.meaning",
+    "file": "MobilityMatters/Assemble/Search/Assumptions/Family/Robots/Any.lean",
+    "note": "general search engine value module; not used for moving-target-search"
+   }
+  ]
+ },
+ "moving-target-search/robots/one": {
+  "canonical": {
+   "decl": "Assemble.MovingTarget.RobotsOk",
+   "file": "MobilityMatters/Assemble/MovingTarget.lean",
+   "note": "MovingTarget engine team selector, arm .one => k = 1 (line 212), used by WellFormed and Admissible"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.MovingTarget.MTRobots.one",
+    "file": "MobilityMatters/Assemble/MovingTarget.lean",
+    "note": "axis constructor"
+   },
+   {
+    "decl": "Problems.RobotsOne",
+    "file": "MobilityMatters/Problems/Other.lean",
+    "note": "general team-size predicate used by the search engine; the MovingTarget engine does not read it"
+   },
+   {
+    "decl": "Assemble.Search.Assumptions.Family.Robots.One.meaning",
+    "file": "MobilityMatters/Assemble/Search/Assumptions/Family/Robots/One.lean",
+    "note": "general search engine value module; not used for moving-target-search"
+   }
+  ]
+ },
+ "moving-target-search/robots/two": {
+  "canonical": {
+   "decl": "Assemble.MovingTarget.RobotsOk",
+   "file": "MobilityMatters/Assemble/MovingTarget.lean",
+   "note": "MovingTarget engine team selector, arm .two => k = 2 (line 213), used by WellFormed and Admissible; 'both must reach the target' is the goal Captured (every robot on the target, line 309)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.MovingTarget.MTRobots.two",
+    "file": "MobilityMatters/Assemble/MovingTarget.lean",
+    "note": "axis constructor"
+   },
+   {
+    "decl": "Problems.RobotsTwo",
+    "file": "MobilityMatters/Problems/Other.lean",
+    "note": "general team-size predicate used by the search engine; the MovingTarget engine does not read it"
+   },
+   {
+    "decl": "Assemble.Search.Assumptions.Family.Robots.Two.meaning",
+    "file": "MobilityMatters/Assemble/Search/Assumptions/Family/Robots/Two.lean",
+    "note": "general search engine value module; not used for moving-target-search"
+   }
+  ]
+ },
+ "moving-target-search/direction/unknown": {
+  "canonical": {
+   "decl": "Assemble.MovingTarget.DirectionOk",
+   "file": "MobilityMatters/Assemble/MovingTarget.lean",
+   "note": "MovingTarget engine selector, arm .unknown => True (line 223), part of WellFormed"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.MovingTarget.MTDirection.unknown",
+    "file": "MobilityMatters/Assemble/MovingTarget.lean",
+    "note": "axis constructor"
+   }
+  ]
+ },
+ "moving-target-search/direction/away": {
+  "canonical": {
+   "decl": "Assemble.MovingTarget.DirectionOk",
+   "file": "MobilityMatters/Assemble/MovingTarget.lean",
+   "note": "MovingTarget engine selector, arm .away => w.toward = false (line 224), part of WellFormed; WellFormed (line 230) adds u < 1 when moving away"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.MovingTarget.MTDirection.away",
+    "file": "MobilityMatters/Assemble/MovingTarget.lean",
+    "note": "axis constructor"
+   }
+  ]
+ },
+ "moving-target-search/direction/toward": {
+  "canonical": {
+   "decl": "Assemble.MovingTarget.DirectionOk",
+   "file": "MobilityMatters/Assemble/MovingTarget.lean",
+   "note": "MovingTarget engine selector, arm .toward => w.toward = true (line 225), part of WellFormed"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.MovingTarget.MTDirection.toward",
+    "file": "MobilityMatters/Assemble/MovingTarget.lean",
+    "note": "axis constructor"
+   }
+  ]
+ },
+ "moving-target-search/knowledge/none": {
+  "canonical": {
+   "decl": "Assemble.MovingTarget.SameKnown",
+   "file": "MobilityMatters/Assemble/MovingTarget.lean",
+   "note": "MovingTarget engine: instances indistinguishable to the robots (used by the causality condition CommOk); for 'none': neither d nor u fixed between indistinguishable instances"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.MovingTarget.MTKnowledge.none",
+    "file": "MobilityMatters/Assemble/MovingTarget.lean",
+    "note": "axis constructor"
+   }
+  ]
+ },
+ "moving-target-search/knowledge/speed": {
+  "canonical": {
+   "decl": "Assemble.MovingTarget.SameKnown",
+   "file": "MobilityMatters/Assemble/MovingTarget.lean",
+   "note": "MovingTarget engine: instances indistinguishable to the robots (used by the causality condition CommOk); for 'speed': instances that look the same share u (knowsSpeed .speed = true)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.MovingTarget.knowsSpeed",
+    "file": "MobilityMatters/Assemble/MovingTarget.lean",
+    "note": "selector: .speed/.full => true"
+   },
+   {
+    "decl": "Assemble.MovingTarget.MTKnowledge.speed",
+    "file": "MobilityMatters/Assemble/MovingTarget.lean",
+    "note": "axis constructor"
+   }
+  ]
+ },
+ "moving-target-search/knowledge/distance": {
+  "canonical": {
+   "decl": "Assemble.MovingTarget.SameKnown",
+   "file": "MobilityMatters/Assemble/MovingTarget.lean",
+   "note": "MovingTarget engine: instances indistinguishable to the robots (used by the causality condition CommOk); for 'distance': instances that look the same share d (knowsDistance .distance = true)"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.MovingTarget.knowsDistance",
+    "file": "MobilityMatters/Assemble/MovingTarget.lean",
+    "note": "selector: .distance/.full => true"
+   },
+   {
+    "decl": "Assemble.MovingTarget.MTKnowledge.distance",
+    "file": "MobilityMatters/Assemble/MovingTarget.lean",
+    "note": "axis constructor"
+   }
+  ]
+ },
+ "moving-target-search/knowledge/full": {
+  "canonical": {
+   "decl": "Assemble.MovingTarget.SameKnown",
+   "file": "MobilityMatters/Assemble/MovingTarget.lean",
+   "note": "MovingTarget engine: instances indistinguishable to the robots (used by the causality condition CommOk); for 'full': instances that look the same share d and u; only the ray is unknown"
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.MovingTarget.knowsDistance",
+    "file": "MobilityMatters/Assemble/MovingTarget.lean",
+    "note": "selector: .distance/.full => true"
+   },
+   {
+    "decl": "Assemble.MovingTarget.knowsSpeed",
+    "file": "MobilityMatters/Assemble/MovingTarget.lean",
+    "note": "selector: .speed/.full => true"
+   },
+   {
+    "decl": "Assemble.MovingTarget.MTKnowledge.full",
+    "file": "MobilityMatters/Assemble/MovingTarget.lean",
+    "note": "axis constructor"
+   }
+  ]
+ },
+ "segment-search/robots/any": {
+  "missing": {
+   "reason": "No segment-search model is assembled: the family is claims-only (STATED ONLY abstract obligations over an arbitrary M; segment visibility and distance knowledge have no Search model).",
+   "evidence": "MobilityMatters/Formalization/Claims/SegmentSearch/TwoKnown.lean:3; scripts/formalize.py:12947",
+   "tasks": [
+    88
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Problems.RobotsAny",
+    "file": "MobilityMatters/Problems/Other.lean",
+    "note": "team size k >= 1 only; segment-search 'any' means k >= 2 with segment visibility, so it does not state the value"
+   }
+  ]
+ },
+ "segment-search/robots/two": {
+  "missing": {
+   "reason": "No segment-search model is assembled: the family is claims-only (STATED ONLY abstract obligations over an arbitrary M; segment visibility and distance knowledge have no Search model).",
+   "evidence": "MobilityMatters/Formalization/Claims/SegmentSearch/TwoKnown.lean:3; scripts/formalize.py:12947",
+   "tasks": [
+    88,
+    351
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Problems.RobotsTwo",
+    "file": "MobilityMatters/Problems/Other.lean",
+    "note": "team size k = 2 only; omits the visible segment between the two robots"
+   }
+  ]
+ },
+ "segment-search/distance/unknown": {
+  "missing": {
+   "reason": "No segment-search model is assembled: the family is claims-only (STATED ONLY abstract obligations over an arbitrary M; segment visibility and distance knowledge have no Search model).",
+   "evidence": "MobilityMatters/Formalization/Claims/SegmentSearch/TwoKnown.lean:3; scripts/formalize.py:12947",
+   "tasks": [
+    88
+   ]
+  }
+ },
+ "segment-search/distance/known": {
+  "missing": {
+   "reason": "No segment-search model is assembled: the family is claims-only (STATED ONLY abstract obligations over an arbitrary M; segment visibility and distance knowledge have no Search model).",
+   "evidence": "MobilityMatters/Formalization/Claims/SegmentSearch/TwoKnown.lean:3; scripts/formalize.py:12947",
+   "tasks": [
+    88,
+    351
+   ]
+  }
+ },
+ "segment-search/task/evacuation": {
+  "missing": {
+   "reason": "No segment-search model is assembled: the family is claims-only (STATED ONLY abstract obligations over an arbitrary M; segment visibility and distance knowledge have no Search model).",
+   "evidence": "MobilityMatters/Formalization/Claims/SegmentSearch/TwoKnown.lean:3; scripts/formalize.py:12947",
+   "tasks": [
+    351,
+    889
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.Search.Assumptions.Family.LinearSearch.Goal.Evacuation.meaning",
+    "file": "MobilityMatters/Assemble/Search/Assumptions/Family/LinearSearch/Goal/Evacuation.lean",
+    "note": "linear-search evacuation goal (every robot reaches the exit); no segment visibility, not used by segment-search"
+   }
+  ]
+ },
+ "segment-search/task/search": {
+  "missing": {
+   "reason": "No segment-search model is assembled: the family is claims-only (STATED ONLY abstract obligations over an arbitrary M; segment visibility and distance knowledge have no Search model).",
+   "evidence": "MobilityMatters/Formalization/Claims/SegmentSearch/TwoKnown.lean:3; scripts/formalize.py:12947",
+   "tasks": [
+    88
+   ]
+  },
+  "alternatives": [
+   {
+    "decl": "Assemble.Search.Assumptions.Family.LinearSearch.Goal.Search.meaning",
+    "file": "MobilityMatters/Assemble/Search/Assumptions/Family/LinearSearch/Goal/Search.lean",
+    "note": "linear-search search goal (a robot reaches the target); the segment-search task ends when the target lies on a segment between two robots, which this does not state"
+   }
+  ]
+ },
+ "oblivious-exploration/scheduler/async": {
+  "canonical": {
+   "decl": "Assemble.GraphRobots.Assumptions.Family.Scheduler.Async.meaning",
+   "file": "MobilityMatters/Assemble/GraphRobots/Assumptions/Family/Scheduler/Async.lean",
+   "note": "the split robots-on-graphs engine's ASYNC value (fair round schedule, trace of a fair asynchronous execution); shared with exploration-luminous (scripts/graphrobot_assumption_files.json)"
+  },
+  "alternatives": [
+   {
+    "decl": "Schedule.IsAsync",
+    "file": "MobilityMatters/Common/Schedule.lean",
+    "note": "the general predicate, tagged for the plane and exploration-luminous"
+   }
+  ]
+ },
+ "oblivious-exploration/scheduler/ssync": {
+  "canonical": {
+   "decl": "Assemble.GraphRobots.Assumptions.Family.Scheduler.SSync.meaning",
+   "file": "MobilityMatters/Assemble/GraphRobots/Assumptions/Family/Scheduler/SSync.lean",
+   "note": "the split robots-on-graphs engine's SSYNC value; shared with exploration-luminous (scripts/graphrobot_assumption_files.json)"
+  },
+  "alternatives": [
+   {
+    "decl": "Schedule.IsSSync",
+    "file": "MobilityMatters/Common/Schedule.lean",
+    "note": "the general predicate, tagged for the plane and exploration-luminous"
+   }
+  ]
+ },
+ "evacuation/goal/search": {
+  "canonical": {
+   "decl": "Assemble.Search.Assumptions.Family.Evacuation.Goal.Search.meaning",
+   "file": "MobilityMatters/Assemble/Search/Assumptions/Family/Evacuation/Goal/Search.lean",
+   "note": "the split search engine's goal `search` of evacuation: some non-faulty robot reaches the hidden point (scripts/search_assumption_files.json)"
+  }
+ }
+}

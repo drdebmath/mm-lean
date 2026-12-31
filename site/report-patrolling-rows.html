@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrolling rows · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-patrolling">Patrolling</a><span aria-hidden="true">›</span><span>Patrolling rows</span></nav>
+<header class="rep-head">
+<h1>Patrolling rows</h1>
+<div class="row">
+<span class="badge ">Progress log</span>
+<span class="muted rep-links">survey: <a href="https://debasishpattanayak.com/mobility-matters/#/problem/patrolling">patrolling</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/patrolling-rows.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">8 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#model">Model</a><a href="#what-is-being-proved">What is being proved</a><a href="#defective-statements">Defective statements</a><a href="#files">Files</a><a href="#build">Build</a><a href="#model-finding-11-nov-2026-the-common-start">Model finding (11 Nov 2026): the common start</a><a href="#state-at-the-end-of-the-11-nov-2026-claude-lane">State at the end of the 11 Nov 2026 Claude lane</a><a href="#fix-queue-11-nov-2026-g-p1-g-p2-g-p3-left-open">Fix queue, 11 Nov 2026 (G-P1, G-P2; G-P3 left open)</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Session date: 11 Nov 2026. Family <code>patrolling</code>. Generated statements: <code>MobilityMatters/Formalization/Claims.lean</code>, namespace <code>patrolling</code>. Model: <code>MobilityMatters/Survey/Patrolling/Models.lean</code> (<code>assemble</code> in <code>MobilityMatters/Assemble/Search.lean</code>, read only).</p><section id="model"><header><h2>Model</h2></header><div class="prose"><p><code>model_circle</code> is the closed fence, one-way, distinct positive speeds, no faults. A world is a well-formed <code>SearchInstance</code>. An algorithm is an admissible <code>SearchStrategy</code>. <code>Solves</code> is one-way motion plus <code>Idle</code> at the strategy's <code>fenceBound(len, team, speeds)</code>. <code>cost</code> is that same bound (the expectation of a constant). <code>RNeedsAt</code> is therefore an inequality on <code>fenceBound</code> for every solver, read with <code>RNeedsAt.of_attained</code> on the same world: the parameter tuple is <code>(len, team, speeds)</code>, and the cost depends only on that tuple.</p><p><code>Claim … Bound.finite</code> asks only for one admissible algorithm that admits some world and patrols every world it admits. The survey's ratios are not in those statements. Discharging one is <code>PROVED (WEAKENED)</code>.</p></div></section><section id="what-is-being-proved"><header><h2>What is being proved</h2></header><div class="prose"><ol><li><code>obligation_lb_Czyzowicz2011Patrolling_circle_0</code> on <code>model_circle</code>, exactly <code>L / Σ_{i &lt; k} v_i</code> (Czyzowicz–Gąsieniec–Kosowski–Martin, Proposition 2, scaled from the unit circle). In a window of length <code>T</code> each one-way robot of speed <code>v_i</code> covers an arc of length at most <code>v_i T</code>.</li><li>A solver in the same model: one robot circles at speed <code>v_0</code>, idle time <code>L / v_0</code>. This is what makes the lower bound non-vacuous, and it discharges the circle <code>Claim … Bound.finite</code> rows (and the two-way circle rows, since staying on the circle is two-way motion).</li><li>Exact matching uppers are <b>not generated</b>. No <code>RClaimAt</code> states idle time <code>L / Σ v_i</code> (equal speeds, equally spaced, one direction) or <code>2L / Σ v_i</code> (segment partition). No optimality proposition is generated.</li></ol></div></section><section id="defective-statements"><header><h2>Defective statements</h2></header><div class="prose"><ul><li><code>obligation_Czyzowicz2017Patrolmen_graph_faulty_0</code>. The generated <code>Claim</code> is about <code>model_graph_faulty</code>: equal unit speed, and <code>fenceBound</code> depends only on <code>(len, team, speeds)</code>. <code>DomainOk .graph</code> is any point set. For any claimed idle time the adversary picks two points farther apart than that time allows, so the finite claim is false for a model-shape reason. Not booked as a refutation. Generator fix: connected metric graphs with edge lengths, and an idle-time bound that sees the domain. (<code>CPT(G)</code> and <code>|E|</code> are already unstated for this reason.)</li><li>Exact circle and segment uppers. Generator fix: <code>RClaimAt</code> with <code>f w = L / Σ_{i&lt;k} v_i</code> for the one-way circle at equal speeds (robots equally spaced, same direction), and <code>f w = 2L / Σ_{i&lt;k} v_i</code> for the segment partition (robot <code>i</code> zigzags on a piece of length proportional to <code>v_i</code>).</li></ul></div></section><section id="files"><header><h2>Files</h2></header><div class="prose"><ul><li><code>MobilityMatters/Survey/Patrolling/Circle.lean</code> — geometry, cyclic solver, weakened circle and two-way claims. Builds (<code>lake build MobilityMatters.Survey.Patrolling.Circle</code>, exit 0).</li><li><code>MobilityMatters/Survey/Patrolling/CircleLower.lean</code> — the exact lower bound. <b>Done (11 Nov 2026, Claude lane)</b>: <code>obligation_lb_Czyzowicz2011Patrolling_circle_0</code> proved exactly as generated (axioms propext, Classical.choice, Quot.sound). Proof by counting, not arc length: <code>N</code> equally spaced points are pairwise <code>2ρ sin(π/N)</code> apart; a robot of speed <code>v</code> visits at most <code>1 + vT/c</code> of them in a window of length <code>T</code> (<code>visits_card</code>); so <code>N c ≤ k c + T Σv</code> (<code>grid_count</code>), and <code>N c → L</code> (<code>circle_counting</code>, <code>idle_lower</code>). Also: <code>cyclic_cost_eq</code> (the one-robot cyclic solver attains the bound exactly, so the row is not vacuous and tight at <code>k = 1</code>), <code>lb_circle_two_way</code> (same bound on <code>model_circle_two_way</code>, not a generated row).</li><li><code>MobilityMatters/Survey/Patrolling/CircleCyclic.lean</code> — <code>k</code> equally spaced robots (idle <code>L/(kv)</code>, both halves on trajectories) and the common-start diagnostic.</li><li><code>MobilityMatters/Survey/Patrolling/SegmentSweep.lean</code> — one-robot sweep solver for <code>model_segment</code> and the five segment <code>Claim … Bound.finite</code> rows.</li></ul></div></section><section id="build"><header><h2>Build</h2></header><div class="prose"><p><code>Circle.lean</code> builds (olean 11 Nov 12:24). <code>LEAN_NUM_THREADS=2 lake build MobilityMatters.Survey.Patrolling.CircleLower</code> exit 0 (11 Nov 2026).</p></div></section><section id="model-finding-11-nov-2026-the-common-start"><header><h2>Model finding (11 Nov 2026): the common start</h2></header><div class="prose"><p><code>Admissible</code> asks <code>γ w r i 0 = w.start</code> for every robot. In [Czyzowicz2011Patrolling, Def. 1–2] a traversal algorithm is any tuple of trajectories, starting positions included, and the idle time quantifies every window <code>[K, K+T]</code>, <code>K ≥ 0</code>. With a common start, <code>k ≥ 4</code> robots of equal speed <code>v</code> cannot reach the antipode of the start in <code>[0, L/(kv)]</code> (chord <code>L/π &gt; L/k</code>), so the cyclic idle time <code>L/(kv)</code> and the partition idle time are not attainable in the generated models. Proved: <code>CircleCyclic.startup_lower</code>, <code>CircleCyclic.startup_gap_equal_speeds</code>. The lower bound is unaffected (its proof never reads the start).</p></div></section><section id="state-at-the-end-of-the-11-nov-2026-claude-lane"><header><h2>State at the end of the 11 Nov 2026 Claude lane</h2></header><div class="prose"><p>Proved (all builds exit 0; axioms propext, Classical.choice, Quot.sound; no sorry):</p><div class="table-wrap"><table><thead><tr><th>file</th><th>theorems</th></tr></thead><tbody><tr><td><code>Circle.lean</code> (Grok lane)</td><td><code>obligation_Czyzowicz2011Patrolling_circle_0</code>, <code>obligation_Dumitrescu2014Fence_circle_1</code>, <code>obligation_Kawamura2020Simple_circle_2</code>, <code>obligation_Haeupler2019Optimal_circle_3</code>, <code>obligation_Czyzowicz2011Patrolling_circle_two_way_0</code>, <code>obligation_Dumitrescu2014Fence_circle_two_way_1</code> (all <code>Claim … Bound.finite</code>, WEAKENED)</td></tr><tr><td><code>CircleLower.lean</code></td><td><code>obligation_lb_Czyzowicz2011Patrolling_circle_0</code> (<b>exact</b>), <code>cyclic_cost_eq</code> (tight at <code>k = 1</code>), <code>lb_circle_two_way</code> (not a row), core lemmas <code>card_mul_le_of_separated</code>, <code>visits_card</code>, <code>grid_count</code>, <code>gridPoint_sep</code>, <code>circle_counting</code>, <code>idle_lower</code></td></tr><tr><td><code>CircleCyclic.lean</code></td><td><code>cyclicK_idle</code> (k equally spaced robots, idle <code>L/(kv)</code>), <code>cyclic_equal_speeds_optimal</code> (both halves, on trajectories), <code>startup_lower</code>, <code>startup_gap_equal_speeds</code> (diagnostic for the common start)</td></tr><tr><td><code>SegmentSweep.lean</code></td><td>one-robot tent-wave sweep of <code>[0, L]</code>, idle <code>2L/v₀</code>; <code>obligation_Czyzowicz2011Patrolling_segment_0</code>, <code>obligation_Kawamura2015Fence_segment_1</code>, <code>obligation_Dumitrescu2014Fence_segment_2</code>, <code>obligation_Kawamura2020Simple_segment_3</code>, <code>obligation_Haeupler2019Optimal_segment_4</code> (WEAKENED)</td></tr></tbody></table></div><p>Booked in <code>verify/survey/patrolling.md</code> (section <i>Rows booked 11 Nov 2026</i>): 1 PROVED, 11 PROVED (WEAKENED); <code>graph_faulty_0</code> stays STATED ONLY (model shape). Generator fixes G-P1 (start positions), G-P2 (emit the <code>RClaimAt</code> uppers and optimality), G-P3 (metric graphs) are written there.</p><p>Import lines to add to <code>MobilityMatters.lean</code> (not edited here):</p><pre><code class="language-lean">import MobilityMatters.Survey.Patrolling.Circle
+import MobilityMatters.Survey.Patrolling.CircleLower
+import MobilityMatters.Survey.Patrolling.CircleCyclic
+import MobilityMatters.Survey.Patrolling.SegmentSweep</code></pre><p>Next steps, if the generator lands G-P1/G-P2: the circle equal-speed <code>RClaimAt</code> is <code>cyclicK_idle</code> plus the admissibility boilerplate of <code>Circle.lean</code>; the segment partition <code>RClaimAt</code> needs <code>k</code> pieces proportional to <code>v_i</code> (the hand-written <code>partitionTraj</code> of <code>Survey/Patrolling.lean</code> is the motion; it has to be embedded in <code>segmentPlane</code>).</p></div></section><section id="fix-queue-11-nov-2026-g-p1-g-p2-g-p3-left-open"><header><h2>Fix queue, 11 Nov 2026 (G-P1, G-P2; G-P3 left open)</h2></header><div class="prose"><p><b>G-P1.</b> <code>Assemble/Search.lean</code> gains <code>PatrolAdmissible</code> (as <code>Admissible</code>, but the start conjunct is <code>alg.γ w r i 0 ∈ w.fence</code>), <code>Admissible.patrol</code>, <code>start_mem_fence_of_fenceDomain</code> and <code>assemblePatrol</code> (as <code>assemble</code>, with <code>PatrolAdmissible</code> algorithms). <code>Admissible</code> and <code>assemble</code> are byte-for-byte unchanged, so no other search family is touched; a match-based encoding inside <code>Admissible</code> was tried in isolation and breaks <code>rfl</code>/<code>simp</code>/<code>rw</code> on the non-patrolling form, so it was not used. <code>generate_models.py</code>: the patrolling family has <code>"model": "assemblePatrol"</code>.</p><p><b>G-P2.</b> <code>formalize.py</code>, reviewed table <code>REAL_PARAM_VARIANTS</code>: * circle, result 0 ([Czyzowicz2011Patrolling, Thm 2], every <code>k ≥ 1</code>): override to <code>L/S</code> on the domain of equal speeds (<code>domain_lean</code>), the team quantified (<code>team_always</code>, <code>1 ≤ k</code>); * segment (new entry, fingerprint <code>9cea966316af6075</code>): result 0 ([Czyzowicz2011Patrolling, Prop. 1], every <code>k ≥ 1</code>): <code>2L/S</code>; lower 1 ([Haeupler2019Optimal, Thm 2.1]): <code>L/H</code>, <code>H = Σ v_i/(1+v_i/v_max)</code>; results 1–4 and lower 0 in <code>not_stated</code> with reasons; the optimality record (<code>tight</code>) yields its lower half only. * new reviewed-entry options in <code>real_param_bound</code>: <code>team_always</code>, <code>domain_lean</code>. * the survey's data has drifted (new family <code>segment-search</code>, edits elsewhere); the generators were run against the data repository's HEAD (<code>git archive HEAD data</code>, a scratch copy) through a wrapper that sets <code>formalize.ATLAS</code> / <code>generate_models.DATA</code>. Against that copy the committed <code>Claims.lean</code> and models regenerate byte-for-byte before the change; after it, only the patrolling rows of <code>Claims.lean</code> and the four model lines change.</p><p><b>Rows.</b> <code>CircleCyclic.obligation_Czyzowicz2011Patrolling_circle_0</code> (k robots equally spaced at the team's slowest speed, <code>cyclicKStrategy</code>) and <code>SegmentPartition.obligation_Czyzowicz2011Patrolling_segment_0</code> (the partition, via the hand-written <code>partitionTraj</code> on a rescaled <code>SegmentWorld</code>) prove the restated rows exactly. New rows <code>lb_Haeupler2019Optimal_segment_1</code> and <code>optimal_time_segment</code> are STATED ONLY. <code>startup_lower</code> / <code>startup_gap_equal_speeds</code> are now stated for common-start strategies.</p><p>New file: <code>MobilityMatters/Survey/Patrolling/SegmentPartition.lean</code> (import line to add: <code>import MobilityMatters.Survey.Patrolling.SegmentPartition</code>).</p><p><b>G-P3</b> is not small (metric graph domain, <code>CPT</code> and <code>|E|</code> as real parameters in the Framework, the <code>f + 1</code> crash semantics); the precise scope is in the tracker.</p><p><b>Same fix-queue session, other families (11 Nov 2026).</b> Evacuation rows 29 and 98 are emitted one weight at a time (reviewed <code>per_value</code> of <code>REAL_PARAM_VARIANTS</code>) and proved (<code>WeightedLower.Georgiou2023WeightedLine_line_weighted_wireless_0</code>, <code>WeightedLower.optimal_time_line_weighted_wireless</code>; the negations now concern <code>legacy_…</code> statements). Row 75 (<code>line-crash</code> upper) is restated as <code>∀ k, k = 3 → RClaim … (Bound.exact k) (atMost 7.438)</code> (<code>SECTOR_TEAM_UPPER_TABLE</code>; the earlier <code>4 + 2√2</code> was the asymptotic ratio picked up from the note). Linear-search <code>lb_Kupavskii2018Lower_line_byzantine_0</code> is restated per team (<code>LOWER_TEAM_TABLE</code>, <code>RNeedsAt … (team = 3) (522/100)</code>). Not fixed: evacuation row 76 (<code>lb_Kupavskii2018Lower_line_crash_0</code>, <code>RNeeds 5.232</code> over every team) needs the same <code>LOWER_TEAM_TABLE</code> entry.</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/patrolling-rows.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

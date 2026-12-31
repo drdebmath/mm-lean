@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: GridTwoRobotsLocal.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-GridTwoRobotsLocal.html">Formalization</a> · <code>MobilityMatters/Theorems/GridTwoRobotsLocal.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Theorems.GridTwoRobotsCentre</span>
+<span id="L4"><a href="#L4">   4</a> </span>
+<span id="L5"><a href="#L5">   5</a> @[expose] public section</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> set_option linter.unusedVariables false</span>
+<span id="L8"><a href="#L8">   8</a> set_option synthInstance.maxSize 4096</span>
+<span id="L9"><a href="#L9">   9</a> set_option synthInstance.maxHeartbeats 400000</span>
+<span id="L10"><a href="#L10">  10</a> </span>
+<span id="L11"><a href="#L11">  11</a> /-!</span>
+<span id="L12"><a href="#L12">  12</a> # Lemma 1 (local symmetry) for two robots</span>
+<span id="L13"><a href="#L13">  13</a> </span>
+<span id="L14"><a href="#L14">  14</a> **Linkage to the survey (artifact audit, hub task 329).**  Class (d): a side development, not</span>
+<span id="L15"><a href="#L15">  15</a> used by any row proof.  No module imports it (only the root does), and the proof of Theorem 1</span>
+<span id="L16"><a href="#L16">  16</a> (`GridTwoRobotsTheorem`, row `open_grid_fsync_stop_exploration_luminous_0`) goes through</span>
+<span id="L17"><a href="#L17">  17</a> `GridTwoRobotsCentre`, `Sym`, `Iso` and the strip files instead.  Its results (`patNb_eq`,</span>
+<span id="L18"><a href="#L18">  18</a> `orbit_corner_free`, `realises_of_preserves`) are correct statements of Lemma 1 in the generated</span>
+<span id="L19"><a href="#L19">  19</a> grid model; the &quot;Status (5 Nov 2026)&quot; below describes this file only.</span>
+<span id="L20"><a href="#L20">  20</a> </span>
+<span id="L21"><a href="#L21">  21</a> This file formalises Lemma 1 of `proof/grid-two-robots.md` §4.1 in the general grid model</span>
+<span id="L22"><a href="#L22">  22</a> of Nagahama, Ooshita and Inoue (`Assemble/LuminousGrid.lean`), for algorithms with two robots:</span>
+<span id="L23"><a href="#L23">  23</a> which frames realise the canonical view of a robot, so which moves are deterministic</span>
+<span id="L24"><a href="#L24">  24</a> and which the scheduler (adversary) chooses.</span>
+<span id="L25"><a href="#L25">  25</a> </span>
+<span id="L26"><a href="#L26">  26</a> **Status (5 Nov 2026).** Stages 1, 2 and 3 are proved: the pattern lemma, the orbit</span>
+<span id="L27"><a href="#L27">  27</a> tables of every neighbourhood type (by `decide +kernel`), and the pattern of a neighbourhood on</span>
+<span id="L28"><a href="#L28">  28</a> the grid (`patNb_eq`).  Stage 3(b) gives the realising frames (`realises_of_preserves`).</span>
+<span id="L29"><a href="#L29">  29</a> </span>
+<span id="L30"><a href="#L30">  30</a> ## Stage 1: pattern lemma</span>
+<span id="L31"><a href="#L31">  31</a> </span>
+<span id="L32"><a href="#L32">  32</a> With two robots, a neighbourhood of a robot has at most one occupied neighbour.</span>
+<span id="L33"><a href="#L33">  33</a> The neighbourhood is encoded as a pattern `Dir → Pat`, where `Pat = wall | empty | other`.</span>
+<span id="L34"><a href="#L34">  34</a> If `g0` realises the canonical view, then a frame `g ∈ syms` realises it iff it preserves</span>
+<span id="L35"><a href="#L35">  35</a> the pattern. The direction `⇐` is like `hreal` in `trap_step` of</span>
+<span id="L36"><a href="#L36">  36</a> `Theorems/GridTwoRobotsGlobal.lean`; for it the wall cell, the empty cell and the occupied</span>
+<span id="L37"><a href="#L37">  37</a> cell must be pairwise distinct `GCell`s, which holds since an occupied node has a positive</span>
+<span id="L38"><a href="#L38">  38</a> count.</span>
+<span id="L39"><a href="#L39">  39</a> -/</span>
+<span id="L40"><a href="#L40">  40</a> </span>
+<span id="L41"><a href="#L41">  41</a> namespace MobilityMatters.Theorems.GridTwoRobotsLocal</span>
+<span id="L42"><a href="#L42">  42</a> </span>
+<span id="L43"><a href="#L43">  43</a> open MobilityMatters.Theorems.GridTwoRobotsCentre (content_one content_none one)</span>
+<span id="L44"><a href="#L44">  44</a> </span>
+<span id="L45"><a href="#L45">  45</a> open MobilityMatters.Theorems.GridThreeRobotsTwoColours (Dir syms nbrPos Move opp)</span>
+<span id="L46"><a href="#L46">  46</a> open MobilityMatters.Assemble.LuminousGrid</span>
+<span id="L47"><a href="#L47">  47</a> open MobilityMatters.Theorems.GridTwoRobotsGlobal (OffB Adj newPos emptyG dist dist_nbr</span>
+<span id="L48"><a href="#L48">  48</a>   dist_self contentG_free offB_nbr)</span>
+<span id="L49"><a href="#L49">  49</a> </span>
+<span id="L50"><a href="#L50">  50</a> /-- The three values of a neighbourhood pattern: a **wall** (the neighbour does not exist),</span>
+<span id="L51"><a href="#L51">  51</a> an **empty** node, or **other** (an occupied node). -/</span>
+<span id="L52"><a href="#L52">  52</a> inductive Pat where</span>
+<span id="L53"><a href="#L53">  53</a>   | wall</span>
+<span id="L54"><a href="#L54">  54</a>   | empty</span>
+<span id="L55"><a href="#L55">  55</a>   | other</span>
+<span id="L56"><a href="#L56">  56</a>   deriving DecidableEq</span>
+<span id="L57"><a href="#L57">  57</a> </span>
+<span id="L58"><a href="#L58">  58</a> /-- The count list of an empty node with `k` colours: `k` zeroes. -/</span>
+<span id="L59"><a href="#L59">  59</a> def emptyCounts (k : ℕ) : List ℕ := List.ofFn (fun _ : Fin k =&gt; 0)</span>
+<span id="L60"><a href="#L60">  60</a> </span>
+<span id="L61"><a href="#L61">  61</a> /-- The pattern value of a node content as a robot sees it at `φ = 1`:</span>
+<span id="L62"><a href="#L62">  62</a> a wall, an empty node, or an occupied node. -/</span>
+<span id="L63"><a href="#L63">  63</a> def patOf (k : ℕ) (c : GCell) : Pat :=</span>
+<span id="L64"><a href="#L64">  64</a>   match c with</span>
+<span id="L65"><a href="#L65">  65</a>   | .wall =&gt; .wall</span>
+<span id="L66"><a href="#L66">  66</a>   | .node counts =&gt; if counts = emptyCounts k then .empty else .other</span>
+<span id="L67"><a href="#L67">  67</a> </span>
+<span id="L68"><a href="#L68">  68</a> /-- The pattern of a neighbourhood: the pattern value in each direction. -/</span>
+<span id="L69"><a href="#L69">  69</a> def patNb (k : ℕ) (N : Dir → GCell) : Dir → Pat := fun d =&gt; patOf k (N d)</span>
+<span id="L70"><a href="#L70">  70</a> </span>
+<span id="L71"><a href="#L71">  71</a> lemma patOf_wall (k : ℕ) : patOf k GCell.wall = .wall := rfl</span>
+<span id="L72"><a href="#L72">  72</a> </span>
+<span id="L73"><a href="#L73">  73</a> lemma patOf_emptyG (k : ℕ) : patOf k (emptyG k) = .empty := by</span>
+<span id="L74"><a href="#L74">  74</a>   unfold patOf emptyG emptyCounts</span>
+<span id="L75"><a href="#L75">  75</a>   simp</span>
+<span id="L76"><a href="#L76">  76</a> </span>
+<span id="L77"><a href="#L77">  77</a> lemma emptyCounts_eq (k : ℕ) : emptyCounts k = List.replicate k 0 := by</span>
+<span id="L78"><a href="#L78">  78</a>   unfold emptyCounts</span>
+<span id="L79"><a href="#L79">  79</a>   induction k with</span>
+<span id="L80"><a href="#L80">  80</a>   | zero =&gt; rfl</span>
+<span id="L81"><a href="#L81">  81</a>   | succ k ih =&gt;</span>
+<span id="L82"><a href="#L82">  82</a>     rw [List.ofFn_succ, ih]</span>
+<span id="L83"><a href="#L83">  83</a>     rfl</span>
+<span id="L84"><a href="#L84">  84</a> </span>
+<span id="L85"><a href="#L85">  85</a> /-- The three pattern values are pairwise distinct on the contents:</span>
+<span id="L86"><a href="#L86">  86</a> a wall is not an empty node, and an occupied node is neither. -/</span>
+<span id="L87"><a href="#L87">  87</a> lemma wall_ne_emptyG (k : ℕ) : (GCell.wall : GCell) ≠ emptyG k := by</span>
+<span id="L88"><a href="#L88">  88</a>   unfold emptyG</span>
+<span id="L89"><a href="#L89">  89</a>   intro h</span>
+<span id="L90"><a href="#L90">  90</a>   cases h</span>
+<span id="L91"><a href="#L91">  91</a> </span>
+<span id="L92"><a href="#L92">  92</a> lemma emptyG_ne_wall (k : ℕ) : emptyG k ≠ (GCell.wall : GCell) := by</span>
+<span id="L93"><a href="#L93">  93</a>   unfold emptyG</span>
+<span id="L94"><a href="#L94">  94</a>   intro h</span>
+<span id="L95"><a href="#L95">  95</a>   cases h</span>
+<span id="L96"><a href="#L96">  96</a> </span>
+<span id="L97"><a href="#L97">  97</a> lemma patOf_eq_wall (k : ℕ) {c : GCell} (h : patOf k c = .wall) : c = .wall := by</span>
+<span id="L98"><a href="#L98">  98</a>   cases c with</span>
+<span id="L99"><a href="#L99">  99</a>   | wall =&gt; rfl</span>
+<span id="L100"><a href="#L100"> 100</a>   | node counts =&gt;</span>
+<span id="L101"><a href="#L101"> 101</a>     unfold patOf at h</span>
+<span id="L102"><a href="#L102"> 102</a>     by_cases hcount : counts = emptyCounts k</span>
+<span id="L103"><a href="#L103"> 103</a>     · simp [hcount] at h</span>
+<span id="L104"><a href="#L104"> 104</a>     · simp [hcount] at h</span>
+<span id="L105"><a href="#L105"> 105</a> </span>
+<span id="L106"><a href="#L106"> 106</a> lemma patOf_eq_empty (k : ℕ) {c : GCell} (h : patOf k c = .empty) : c = emptyG k := by</span>
+<span id="L107"><a href="#L107"> 107</a>   cases c with</span>
+<span id="L108"><a href="#L108"> 108</a>   | wall =&gt;</span>
+<span id="L109"><a href="#L109"> 109</a>     unfold patOf at h</span>
+<span id="L110"><a href="#L110"> 110</a>     cases h</span>
+<span id="L111"><a href="#L111"> 111</a>   | node counts =&gt;</span>
+<span id="L112"><a href="#L112"> 112</a>     unfold patOf at h</span>
+<span id="L113"><a href="#L113"> 113</a>     by_cases hcount : counts = emptyCounts k</span>
+<span id="L114"><a href="#L114"> 114</a>     · unfold emptyG</span>
+<span id="L115"><a href="#L115"> 115</a>       have heq : counts = List.ofFn (fun _ : Fin k =&gt; 0) := by</span>
+<span id="L116"><a href="#L116"> 116</a>         rw [hcount]</span>
+<span id="L117"><a href="#L117"> 117</a>         rfl</span>
+<span id="L118"><a href="#L118"> 118</a>       rw [heq]</span>
+<span id="L119"><a href="#L119"> 119</a>     · simp [hcount] at h</span>
+<span id="L120"><a href="#L120"> 120</a> </span>
+<span id="L121"><a href="#L121"> 121</a> lemma not_wall_of_patOf_other (k : ℕ) {c : GCell} (h : patOf k c = .other) : c ≠ .wall := by</span>
+<span id="L122"><a href="#L122"> 122</a>   intro heq</span>
+<span id="L123"><a href="#L123"> 123</a>   rw [heq] at h</span>
+<span id="L124"><a href="#L124"> 124</a>   unfold patOf at h</span>
+<span id="L125"><a href="#L125"> 125</a>   cases h</span>
+<span id="L126"><a href="#L126"> 126</a> </span>
+<span id="L127"><a href="#L127"> 127</a> lemma not_emptyG_of_patOf_other (k : ℕ) {c : GCell} (h : patOf k c = .other) : c ≠ emptyG k := by</span>
+<span id="L128"><a href="#L128"> 128</a>   intro heq</span>
+<span id="L129"><a href="#L129"> 129</a>   rw [heq] at h</span>
+<span id="L130"><a href="#L130"> 130</a>   have h2 := patOf_emptyG k</span>
+<span id="L131"><a href="#L131"> 131</a>   rw [h2] at h</span>
+<span id="L132"><a href="#L132"> 132</a>   cases h</span>
+<span id="L133"><a href="#L133"> 133</a> </span>
+<span id="L134"><a href="#L134"> 134</a> /-- From pattern equality to content equality, when the two contents have the same</span>
+<span id="L135"><a href="#L135"> 135</a> pattern: if both are walls they are equal, if both are empty they are `emptyG`,</span>
+<span id="L136"><a href="#L136"> 136</a> and if both are occupied the two directions coincide (there is at most one</span>
+<span id="L137"><a href="#L137"> 137</a> occupied neighbour), so the contents coincide. -/</span>
+<span id="L138"><a href="#L138"> 138</a> lemma eq_of_patOf_eq (k : ℕ) {N : Dir → GCell}</span>
+<span id="L139"><a href="#L139"> 139</a>     (huniq : ∀ d1 d2 : Dir, patOf k (N d1) = .other → patOf k (N d2) = .other → d1 = d2)</span>
+<span id="L140"><a href="#L140"> 140</a>     {d1 d2 : Dir} (h : patOf k (N d1) = patOf k (N d2)) : N d1 = N d2 := by</span>
+<span id="L141"><a href="#L141"> 141</a>   by_cases hw : patOf k (N d1) = .wall</span>
+<span id="L142"><a href="#L142"> 142</a>   · have hw2 : patOf k (N d2) = .wall := by rw [← h]; exact hw</span>
+<span id="L143"><a href="#L143"> 143</a>     rw [patOf_eq_wall k hw, patOf_eq_wall k hw2]</span>
+<span id="L144"><a href="#L144"> 144</a>   · by_cases he : patOf k (N d1) = .empty</span>
+<span id="L145"><a href="#L145"> 145</a>     · have he2 : patOf k (N d2) = .empty := by rw [← h]; exact he</span>
+<span id="L146"><a href="#L146"> 146</a>       rw [patOf_eq_empty k he, patOf_eq_empty k he2]</span>
+<span id="L147"><a href="#L147"> 147</a>     · have ho : patOf k (N d1) = .other := by</span>
+<span id="L148"><a href="#L148"> 148</a>         cases hp : patOf k (N d1) with</span>
+<span id="L149"><a href="#L149"> 149</a>         | wall =&gt; exact absurd hp hw</span>
+<span id="L150"><a href="#L150"> 150</a>         | empty =&gt; exact absurd hp he</span>
+<span id="L151"><a href="#L151"> 151</a>         | other =&gt; rfl</span>
+<span id="L152"><a href="#L152"> 152</a>       have ho2 : patOf k (N d2) = .other := by rw [← h]; exact ho</span>
+<span id="L153"><a href="#L153"> 153</a>       have hd : d1 = d2 := huniq d1 d2 ho ho2</span>
+<span id="L154"><a href="#L154"> 154</a>       rw [hd]</span>
+<span id="L155"><a href="#L155"> 155</a> </span>
+<span id="L156"><a href="#L156"> 156</a> /-- **Pattern lemma (stage 1).** If `g0` realises the canonical view of a neighbourhood</span>
+<span id="L157"><a href="#L157"> 157</a> with at most one occupied neighbour, then a frame `g ∈ syms` realises it iff it preserves</span>
+<span id="L158"><a href="#L158"> 158</a> the neighbourhood pattern. -/</span>
+<span id="L159"><a href="#L159"> 159</a> theorem realises_iff_pat (k : ℕ) (N : Dir → GCell)</span>
+<span id="L160"><a href="#L160"> 160</a>     (huniq : ∀ d1 d2 : Dir, patOf k (N d1) = .other → patOf k (N d2) = .other → d1 = d2)</span>
+<span id="L161"><a href="#L161"> 161</a>     (g0 g : Dir → Dir) (hg0 : ∀ j, N (g0 j) = canonG N j) :</span>
+<span id="L162"><a href="#L162"> 162</a>     (∀ j, N (g j) = canonG N j) ↔ (∀ j, patOf k (N (g j)) = patOf k (N (g0 j))) := by</span>
+<span id="L163"><a href="#L163"> 163</a>   constructor</span>
+<span id="L164"><a href="#L164"> 164</a>   · intro h j</span>
+<span id="L165"><a href="#L165"> 165</a>     have heq : N (g j) = N (g0 j) := by rw [h j, hg0 j]</span>
+<span id="L166"><a href="#L166"> 166</a>     rw [heq]</span>
+<span id="L167"><a href="#L167"> 167</a>   · intro hpat j</span>
+<span id="L168"><a href="#L168"> 168</a>     have heq : N (g j) = N (g0 j) := eq_of_patOf_eq k huniq (hpat j)</span>
+<span id="L169"><a href="#L169"> 169</a>     rw [heq, hg0 j]</span>
+<span id="L170"><a href="#L170"> 170</a> </span>
+<span id="L171"><a href="#L171"> 171</a> /-! ## Stage 2: the orbit table</span>
+<span id="L172"><a href="#L172"> 172</a> </span>
+<span id="L173"><a href="#L173"> 173</a> The neighbourhood of a robot with two robots on the grid is a **pattern**</span>
+<span id="L174"><a href="#L174"> 174</a> `Dir → Pat`: a wall mask plus at most one `other`.  Here the pattern is encoded</span>
+<span id="L175"><a href="#L175"> 175</a> explicitly.</span>
+<span id="L176"><a href="#L176"> 176</a> </span>
+<span id="L177"><a href="#L177"> 177</a> * `w : Dir → Bool` — the wall mask, `true` where the neighbour is a wall;</span>
+<span id="L178"><a href="#L178"> 178</a> * `other : Option Dir` — the direction of the unique occupied neighbour, if any.</span>
+<span id="L179"><a href="#L179"> 179</a> </span>
+<span id="L180"><a href="#L180"> 180</a> We quantify over every pattern that can occur: the walls are none, one side, or</span>
+<span id="L181"><a href="#L181"> 181</a> two adjacent sides of a corner, and `other`, if present, is not in a wall</span>
+<span id="L182"><a href="#L182"> 182</a> direction.  Each pattern is `patFrom w other` (below); the `decide +kernel` checks</span>
+<span id="L183"><a href="#L183"> 183</a> quantify over the finitely many wall masks `w : Dir → Bool` and directions of</span>
+<span id="L184"><a href="#L184"> 184</a> `other` of each case, which is what makes them finite.  For a pattern `pat`, a frame `g0 ∈ syms` and a rule</span>
+<span id="L185"><a href="#L185"> 185</a> direction `d`, the **orbit** of `d` is `{ g d | g ∈ syms, ∀ j, pat (g j) = pat (g0 j) }`.</span>
+<span id="L186"><a href="#L186"> 186</a> </span>
+<span id="L187"><a href="#L187"> 187</a> The results are stated individually, one per geometric case:</span>
+<span id="L188"><a href="#L188"> 188</a> </span>
+<span id="L189"><a href="#L189"> 189</a> * `orbit_free`: off the boundary with no `other`, the orbit is all four</span>
+<span id="L190"><a href="#L190"> 190</a>   directions;</span>
+<span id="L191"><a href="#L191"> 191</a> * `orbit_other_forced`: off the boundary with `other` in direction `u`, if</span>
+<span id="L192"><a href="#L192"> 192</a>   `g0 d = u` or `g0 d` is opposite to `u`, every pattern-preserving `g` has</span>
+<span id="L193"><a href="#L193"> 193</a>   `g d = g0 d`;</span>
+<span id="L194"><a href="#L194"> 194</a> * `orbit_other_perp`: off the boundary with `other` in direction `u`, otherwise</span>
+<span id="L195"><a href="#L195"> 195</a>   the orbit is exactly the two directions perpendicular to `u`;</span>
+<span id="L196"><a href="#L196"> 196</a> * `orbit_wall_adj`: on a side with outward normal `w`, with `other` adjacent</span>
+<span id="L197"><a href="#L197"> 197</a>   along the wall, every orbit is a singleton;</span>
+<span id="L198"><a href="#L198"> 198</a> * `orbit_wall_free`: on a side with outward normal `w`, with `other` on the inward</span>
+<span id="L199"><a href="#L199"> 199</a>   neighbour (direction opposite to `w`): `±w` are fixed, and the two along-wall</span>
+<span id="L200"><a href="#L200"> 200</a>   directions form an orbit;</span>
+<span id="L201"><a href="#L201"> 201</a> * `orbit_wall_free_none`: on a side with outward normal `w` and no `other`: the same</span>
+<span id="L202"><a href="#L202"> 202</a>   conclusion (`±w` are fixed, the two along-wall directions form an orbit);</span>
+<span id="L203"><a href="#L203"> 203</a> * `orbit_corner_adj`: on a corner, with `other` adjacent, every orbit is a</span>
+<span id="L204"><a href="#L204"> 204</a>   singleton;</span>
+<span id="L205"><a href="#L205"> 205</a> * `orbit_corner_free`: on a corner, otherwise: the two inward directions form</span>
+<span id="L206"><a href="#L206"> 206</a>   an orbit, and so do the two wall directions.</span>
+<span id="L207"><a href="#L207"> 207</a> </span>
+<span id="L208"><a href="#L208"> 208</a> Every statement is an `∃`-statement (for each orbit element there is a</span>
+<span id="L209"><a href="#L209"> 209</a> pattern-preserving `g` with that value at `d`) together with the universal</span>
+<span id="L210"><a href="#L210"> 210</a> direction (`∀ g`, pattern-preserving implies the value is in the orbit).  The</span>
+<span id="L211"><a href="#L211"> 211</a> checks are `decide +kernel`, copying the style of `trap_check`, `trap_step` and</span>
+<span id="L212"><a href="#L212"> 212</a> `edge_trap` in `GridTwoRobotsGlobal`.</span>
+<span id="L213"><a href="#L213"> 213</a> </span>
+<span id="L214"><a href="#L214"> 214</a> To keep the `decide` checks small, the patterns are given by explicit tables of</span>
+<span id="L215"><a href="#L215"> 215</a> functions.  `patFrom w other : Dir → Pat` is the pattern determined by a wall mask</span>
+<span id="L216"><a href="#L216"> 216</a> `w` and the direction `other` of the occupied neighbour.</span>
+<span id="L217"><a href="#L217"> 217</a> -/</span>
+<span id="L218"><a href="#L218"> 218</a> </span>
+<span id="L219"><a href="#L219"> 219</a> /-- The pattern determined by a wall mask `w` and an optional `other` direction.</span>
+<span id="L220"><a href="#L220"> 220</a> The `other` direction is encoded as `some u` for a direction `u : Dir`; in the</span>
+<span id="L221"><a href="#L221"> 221</a> `decide +kernel` checks we quantify only over the masks `w` and the direction `u`</span>
+<span id="L222"><a href="#L222"> 222</a> separately (there is no `Fintype (Option Dir)` instance, so `∀ other : Option Dir`</span>
+<span id="L223"><a href="#L223"> 223</a> does not yield a decidable `∀`).  We also give the two concrete pattern functions. -/</span>
+<span id="L224"><a href="#L224"> 224</a> def patFrom (w : Dir → Bool) (other : Option Dir) : Dir → Pat :=</span>
+<span id="L225"><a href="#L225"> 225</a>   fun d =&gt; if w d then .wall else if other = some d then .other else .empty</span>
+<span id="L226"><a href="#L226"> 226</a> </span>
+<span id="L227"><a href="#L227"> 227</a> /-- The pattern with no occupied neighbour: walls where `w` is true, empty elsewhere. -/</span>
+<span id="L228"><a href="#L228"> 228</a> def patFree (w : Dir → Bool) : Dir → Pat :=</span>
+<span id="L229"><a href="#L229"> 229</a>   fun d =&gt; if w d then .wall else .empty</span>
+<span id="L230"><a href="#L230"> 230</a> </span>
+<span id="L231"><a href="#L231"> 231</a> /-- The pattern with an occupied neighbour in direction `u` and walls where `w` is true. -/</span>
+<span id="L232"><a href="#L232"> 232</a> def patOther (w : Dir → Bool) (u : Dir) : Dir → Pat :=</span>
+<span id="L233"><a href="#L233"> 233</a>   fun d =&gt; if w d then .wall else if d = u then .other else .empty</span>
+<span id="L234"><a href="#L234"> 234</a> </span>
+<span id="L235"><a href="#L235"> 235</a> lemma patFrom_free (w : Dir → Bool) (d : Dir) :</span>
+<span id="L236"><a href="#L236"> 236</a>     patFrom w none d = patFree w d := by</span>
+<span id="L237"><a href="#L237"> 237</a>   unfold patFrom patFree</span>
+<span id="L238"><a href="#L238"> 238</a>   by_cases h : w d = true</span>
+<span id="L239"><a href="#L239"> 239</a>   · simp [h]</span>
+<span id="L240"><a href="#L240"> 240</a>   · simp [h]</span>
+<span id="L241"><a href="#L241"> 241</a> </span>
+<span id="L242"><a href="#L242"> 242</a> lemma patFrom_other (w : Dir → Bool) (u d : Dir) :</span>
+<span id="L243"><a href="#L243"> 243</a>     patFrom w (some u) d = patOther w u d := by</span>
+<span id="L244"><a href="#L244"> 244</a>   unfold patFrom patOther</span>
+<span id="L245"><a href="#L245"> 245</a>   by_cases h : w d = true</span>
+<span id="L246"><a href="#L246"> 246</a>   · simp [h]</span>
+<span id="L247"><a href="#L247"> 247</a>   · by_cases h2 : d = u</span>
+<span id="L248"><a href="#L248"> 248</a>     · subst h2</span>
+<span id="L249"><a href="#L249"> 249</a>       simp [h]</span>
+<span id="L250"><a href="#L250"> 250</a>     · simp [h, h2, Ne.symm h2]</span>
+<span id="L251"><a href="#L251"> 251</a> </span>
+<span id="L252"><a href="#L252"> 252</a> /-- `preserves pat g0 g`: the frame `g` preserves the pattern `pat` around `g0`, i.e.</span>
+<span id="L253"><a href="#L253"> 253</a> `∀ j, pat (g j) = pat (g0 j)`, as a boolean (so `decide +kernel` can check it). -/</span>
+<span id="L254"><a href="#L254"> 254</a> def preserves (pat : Dir → Pat) (g0 g : Dir → Dir) : Bool :=</span>
+<span id="L255"><a href="#L255"> 255</a>   (List.finRange 4).all fun j =&gt; decide (pat (g j) = pat (g0 j))</span>
+<span id="L256"><a href="#L256"> 256</a> </span>
+<span id="L257"><a href="#L257"> 257</a> lemma preserves_eq_true_iff (pat : Dir → Pat) (g0 g : Dir → Dir) :</span>
+<span id="L258"><a href="#L258"> 258</a>     preserves pat g0 g = true ↔ ∀ j, pat (g j) = pat (g0 j) := by</span>
+<span id="L259"><a href="#L259"> 259</a>   unfold preserves</span>
+<span id="L260"><a href="#L260"> 260</a>   rw [List.all_eq_true]</span>
+<span id="L261"><a href="#L261"> 261</a>   constructor</span>
+<span id="L262"><a href="#L262"> 262</a>   · intro h j</span>
+<span id="L263"><a href="#L263"> 263</a>     exact of_decide_eq_true (h j (by simp))</span>
+<span id="L264"><a href="#L264"> 264</a>   · intro h j _</span>
+<span id="L265"><a href="#L265"> 265</a>     exact decide_eq_true (h j)</span>
+<span id="L266"><a href="#L266"> 266</a> </span>
+<span id="L267"><a href="#L267"> 267</a> lemma preserves_self (pat : Dir → Pat) (g0 : Dir → Dir) : preserves pat g0 g0 = true := by</span>
+<span id="L268"><a href="#L268"> 268</a>   unfold preserves</span>
+<span id="L269"><a href="#L269"> 269</a>   rw [List.all_eq_true]</span>
+<span id="L270"><a href="#L270"> 270</a>   intro j _</span>
+<span id="L271"><a href="#L271"> 271</a>   exact decide_eq_true rfl</span>
+<span id="L272"><a href="#L272"> 272</a> </span>
+<span id="L273"><a href="#L273"> 273</a> /-- **Off the boundary, no `other`: the orbit is all four directions.**  The wall mask is</span>
+<span id="L274"><a href="#L274"> 274</a> all false (no walls) and there is no occupied neighbour: for every `g0 ∈ syms` and every</span>
+<span id="L275"><a href="#L275"> 275</a> rule direction `d`, every target direction `e` is achieved by some pattern-preserving</span>
+<span id="L276"><a href="#L276"> 276</a> `g ∈ syms`. -/</span>
+<span id="L277"><a href="#L277"> 277</a> theorem orbit_free : ∀ w : Dir → Bool, (∀ δ, w δ = false) →</span>
+<span id="L278"><a href="#L278"> 278</a>     ∀ g0 ∈ syms, ∀ d e : Dir,</span>
+<span id="L279"><a href="#L279"> 279</a>       ∃ g ∈ syms, preserves (patFree w) g0 g = true ∧ g d = e := by</span>
+<span id="L280"><a href="#L280"> 280</a>   decide +kernel</span>
+<span id="L281"><a href="#L281"> 281</a> </span>
+<span id="L282"><a href="#L282"> 282</a> /-- **Off the boundary, with `other` in direction `u`: the forced directions are forced.**</span>
+<span id="L283"><a href="#L283"> 283</a> If `g0 d = u` or `g0 d` is opposite to `u`, every pattern-preserving `g` has `g d = g0 d`. -/</span>
+<span id="L284"><a href="#L284"> 284</a> theorem orbit_other_forced : ∀ w : Dir → Bool, (∀ δ, w δ = false) → ∀ u : Dir,</span>
+<span id="L285"><a href="#L285"> 285</a>     ∀ g0 ∈ syms, ∀ d : Dir, g0 d = u ∨ g0 d = opp u →</span>
+<span id="L286"><a href="#L286"> 286</a>       ∀ g ∈ syms, preserves (patOther w u) g0 g = true → g d = g0 d := by</span>
+<span id="L287"><a href="#L287"> 287</a>   decide +kernel</span>
+<span id="L288"><a href="#L288"> 288</a> </span>
+<span id="L289"><a href="#L289"> 289</a> /-- **Off the boundary, with `other` in direction `u`: the perpendicular orbit.**  If</span>
+<span id="L290"><a href="#L290"> 290</a> `g0 d` is neither `u` nor opposite to `u`, the orbit of `d` is exactly two directions:</span>
+<span id="L291"><a href="#L291"> 291</a> some direction `e` perpendicular to `u` and its opposite, each achieved by a</span>
+<span id="L292"><a href="#L292"> 292</a> pattern-preserving `g`, and no pattern-preserving `g` gives any other value. -/</span>
+<span id="L293"><a href="#L293"> 293</a> theorem orbit_other_perp : ∀ w : Dir → Bool, (∀ δ, w δ = false) → ∀ u : Dir,</span>
+<span id="L294"><a href="#L294"> 294</a>     ∀ g0 ∈ syms, ∀ d : Dir, g0 d ≠ u → g0 d ≠ opp u →</span>
+<span id="L295"><a href="#L295"> 295</a>       ∃ e : Dir, e ≠ u ∧ e ≠ opp u ∧</span>
+<span id="L296"><a href="#L296"> 296</a>         (∃ g1 ∈ syms, preserves (patOther w u) g0 g1 = true ∧ g1 d = e) ∧</span>
+<span id="L297"><a href="#L297"> 297</a>         (∃ g2 ∈ syms, preserves (patOther w u) g0 g2 = true ∧ g2 d = opp e) ∧</span>
+<span id="L298"><a href="#L298"> 298</a>         (∀ g ∈ syms, preserves (patOther w u) g0 g = true → g d = e ∨ g d = opp e) := by</span>
+<span id="L299"><a href="#L299"> 299</a>   decide +kernel</span>
+<span id="L300"><a href="#L300"> 300</a> </span>
+<span id="L301"><a href="#L301"> 301</a> /-- **On a side, with `other` adjacent along the wall: singleton orbits.**  The walls are</span>
+<span id="L302"><a href="#L302"> 302</a> exactly the outward normal `w0`, and the occupied neighbour `u` is one of the two</span>
+<span id="L303"><a href="#L303"> 303</a> along-wall directions: every orbit is a singleton (`g d = g0 d`). -/</span>
+<span id="L304"><a href="#L304"> 304</a> theorem orbit_wall_adj : ∀ w : Dir → Bool, ∀ w0 : Dir,</span>
+<span id="L305"><a href="#L305"> 305</a>     (∀ δ, w δ = decide (δ = w0)) →</span>
+<span id="L306"><a href="#L306"> 306</a>     ∀ u : Dir, u ≠ w0 → u ≠ opp w0 → ∀ g0 ∈ syms, ∀ d : Dir,</span>
+<span id="L307"><a href="#L307"> 307</a>       ∀ g ∈ syms, preserves (patOther w u) g0 g = true → g d = g0 d := by</span>
+<span id="L308"><a href="#L308"> 308</a>   decide +kernel</span>
+<span id="L309"><a href="#L309"> 309</a> </span>
+<span id="L310"><a href="#L310"> 310</a> /-- **On a side, otherwise: `±w0` fixed, the two along-wall directions form an orbit.**</span>
+<span id="L311"><a href="#L311"> 311</a> The walls are exactly the outward normal `w0`, and the occupied neighbour is the inward</span>
+<span id="L312"><a href="#L312"> 312</a> one (in direction `opp w0`):</span>
+<span id="L313"><a href="#L313"> 313</a> if `g0 d = w0` or `g0 d = opp w0` then `g d = g0 d`; otherwise</span>
+<span id="L314"><a href="#L314"> 314</a> `g d ∈ {g0 d, opp (g0 d)}` and both values are achieved. -/</span>
+<span id="L315"><a href="#L315"> 315</a> theorem orbit_wall_free : ∀ w : Dir → Bool, ∀ w0 : Dir,</span>
+<span id="L316"><a href="#L316"> 316</a>     (∀ δ, w δ = decide (δ = w0)) →</span>
+<span id="L317"><a href="#L317"> 317</a>     ∀ g0 ∈ syms, ∀ d : Dir,</span>
+<span id="L318"><a href="#L318"> 318</a>       (g0 d = w0 ∨ g0 d = opp w0 →</span>
+<span id="L319"><a href="#L319"> 319</a>         ∀ g ∈ syms, preserves (patOther w (opp w0)) g0 g = true → g d = g0 d) ∧</span>
+<span id="L320"><a href="#L320"> 320</a>       (g0 d ≠ w0 → g0 d ≠ opp w0 →</span>
+<span id="L321"><a href="#L321"> 321</a>         (∃ g1 ∈ syms, preserves (patOther w (opp w0)) g0 g1 = true ∧ g1 d = g0 d) ∧</span>
+<span id="L322"><a href="#L322"> 322</a>         (∃ g2 ∈ syms, preserves (patOther w (opp w0)) g0 g2 = true ∧ g2 d = opp (g0 d)) ∧</span>
+<span id="L323"><a href="#L323"> 323</a>         (∀ g ∈ syms, preserves (patOther w (opp w0)) g0 g = true →</span>
+<span id="L324"><a href="#L324"> 324</a>           g d = g0 d ∨ g d = opp (g0 d))) := by</span>
+<span id="L325"><a href="#L325"> 325</a>   decide +kernel</span>
+<span id="L326"><a href="#L326"> 326</a> </span>
+<span id="L327"><a href="#L327"> 327</a> /-- **On a side, with no `other`: `±w0` fixed, the two along-wall directions form an orbit.**</span>
+<span id="L328"><a href="#L328"> 328</a> The walls are exactly the outward normal `w0` and there is no occupied neighbour:</span>
+<span id="L329"><a href="#L329"> 329</a> if `g0 d = w0` or `g0 d = opp w0` then `g d = g0 d`; otherwise</span>
+<span id="L330"><a href="#L330"> 330</a> `g d ∈ {g0 d, opp (g0 d)}` and both values are achieved. -/</span>
+<span id="L331"><a href="#L331"> 331</a> theorem orbit_wall_free_none : ∀ w : Dir → Bool, ∀ w0 : Dir,</span>
+<span id="L332"><a href="#L332"> 332</a>     (∀ δ, w δ = decide (δ = w0)) →</span>
+<span id="L333"><a href="#L333"> 333</a>     ∀ g0 ∈ syms, ∀ d : Dir,</span>
+<span id="L334"><a href="#L334"> 334</a>       (g0 d = w0 ∨ g0 d = opp w0 →</span>
+<span id="L335"><a href="#L335"> 335</a>         ∀ g ∈ syms, preserves (patFree w) g0 g = true → g d = g0 d) ∧</span>
+<span id="L336"><a href="#L336"> 336</a>       (g0 d ≠ w0 → g0 d ≠ opp w0 →</span>
+<span id="L337"><a href="#L337"> 337</a>         (∃ g1 ∈ syms, preserves (patFree w) g0 g1 = true ∧ g1 d = g0 d) ∧</span>
+<span id="L338"><a href="#L338"> 338</a>         (∃ g2 ∈ syms, preserves (patFree w) g0 g2 = true ∧ g2 d = opp (g0 d)) ∧</span>
+<span id="L339"><a href="#L339"> 339</a>         (∀ g ∈ syms, preserves (patFree w) g0 g = true →</span>
+<span id="L340"><a href="#L340"> 340</a>           g d = g0 d ∨ g d = opp (g0 d))) := by</span>
+<span id="L341"><a href="#L341"> 341</a>   decide +kernel</span>
+<span id="L342"><a href="#L342"> 342</a> </span>
+<span id="L343"><a href="#L343"> 343</a> /-- **On a corner, with `other` adjacent: singleton orbits.**  The walls are exactly two</span>
+<span id="L344"><a href="#L344"> 344</a> adjacent directions `a`, `b`, and the occupied neighbour `u` is one of the two inward</span>
+<span id="L345"><a href="#L345"> 345</a> directions: every orbit is a singleton (`g d = g0 d`). -/</span>
+<span id="L346"><a href="#L346"> 346</a> theorem orbit_corner_adj : ∀ w : Dir → Bool, ∀ a b : Dir,</span>
+<span id="L347"><a href="#L347"> 347</a>     (∀ δ, w δ = (decide (δ = a) || decide (δ = b))) →</span>
+<span id="L348"><a href="#L348"> 348</a>       (a ≠ b ∧ b ≠ opp a) →</span>
+<span id="L349"><a href="#L349"> 349</a>       ∀ u : Dir, u ≠ a → u ≠ b → ∀ g0 ∈ syms, ∀ d : Dir,</span>
+<span id="L350"><a href="#L350"> 350</a>         ∀ g ∈ syms, preserves (patOther w u) g0 g = true → g d = g0 d := by</span>
+<span id="L351"><a href="#L351"> 351</a>   decide +kernel</span>
+<span id="L352"><a href="#L352"> 352</a> </span>
+<span id="L353"><a href="#L353"> 353</a> /-- **On a corner, otherwise: the two inward directions form an orbit, and so do the two</span>
+<span id="L354"><a href="#L354"> 354</a> wall directions.**  The walls are exactly two adjacent directions `a`, `b`, and there is</span>
+<span id="L355"><a href="#L355"> 355</a> no occupied neighbour: if `g0 d` is one of the inward directions `opp a`, `opp b`, the</span>
+<span id="L356"><a href="#L356"> 356</a> orbit of `d` is exactly `{opp a, opp b}`, both values achieved; if `g0 d` is one of the</span>
+<span id="L357"><a href="#L357"> 357</a> wall directions `a`, `b`, the orbit of `d` is exactly `{a, b}`, both values achieved. -/</span>
+<span id="L358"><a href="#L358"> 358</a> theorem orbit_corner_free : ∀ w : Dir → Bool, ∀ a b : Dir,</span>
+<span id="L359"><a href="#L359"> 359</a>     (∀ δ, w δ = (decide (δ = a) || decide (δ = b))) →</span>
+<span id="L360"><a href="#L360"> 360</a>       (a ≠ b ∧ b ≠ opp a) →</span>
+<span id="L361"><a href="#L361"> 361</a>       ∀ g0 ∈ syms, ∀ d : Dir,</span>
+<span id="L362"><a href="#L362"> 362</a>         ((g0 d = opp a ∨ g0 d = opp b) →</span>
+<span id="L363"><a href="#L363"> 363</a>           (∃ g1 ∈ syms, preserves (patFree w) g0 g1 = true ∧ g1 d = opp a) ∧</span>
+<span id="L364"><a href="#L364"> 364</a>           (∃ g2 ∈ syms, preserves (patFree w) g0 g2 = true ∧ g2 d = opp b) ∧</span>
+<span id="L365"><a href="#L365"> 365</a>           (∀ g ∈ syms, preserves (patFree w) g0 g = true →</span>
+<span id="L366"><a href="#L366"> 366</a>             g d = opp a ∨ g d = opp b)) ∧</span>
+<span id="L367"><a href="#L367"> 367</a>         ((g0 d = a ∨ g0 d = b) →</span>
+<span id="L368"><a href="#L368"> 368</a>           (∃ g1 ∈ syms, preserves (patFree w) g0 g1 = true ∧ g1 d = a) ∧</span>
+<span id="L369"><a href="#L369"> 369</a>           (∃ g2 ∈ syms, preserves (patFree w) g0 g2 = true ∧ g2 d = b) ∧</span>
+<span id="L370"><a href="#L370"> 370</a>           (∀ g ∈ syms, preserves (patFree w) g0 g = true →</span>
+<span id="L371"><a href="#L371"> 371</a>             g d = a ∨ g d = b)) := by</span>
+<span id="L372"><a href="#L372"> 372</a>   decide +kernel</span>
+<span id="L373"><a href="#L373"> 373</a> </span>
+<span id="L374"><a href="#L374"> 374</a> /-! ## Stage 3: the pattern of a neighbourhood on the grid</span>
+<span id="L375"><a href="#L375"> 375</a> </span>
+<span id="L376"><a href="#L376"> 376</a> Robot `i` at node `p`, robot `j` the only other robot.  The wall mask is</span>
+<span id="L377"><a href="#L377"> 377</a> `w δ = (nbrPos m n p δ).isNone`, and the occupied neighbour, if any, is the</span>
+<span id="L378"><a href="#L378"> 378</a> direction `u` with `nbrPos m n p u = some (c j).pos`.</span>
+<span id="L379"><a href="#L379"> 379</a> </span>
+<span id="L380"><a href="#L380"> 380</a> (a) `patOf k (nbhdG m n c p)` is the pattern `patFrom w o` with that `w` and that</span>
+<span id="L381"><a href="#L381"> 381</a> `o` (as an `Option Dir`: `some u` when `j` is on a neighbour, `none` otherwise).</span>
+<span id="L382"><a href="#L382"> 382</a> </span>
+<span id="L383"><a href="#L383"> 383</a> (b) Combining (a) with `realises_iff_pat` and the stage-2 orbit theorems: for</span>
+<span id="L384"><a href="#L384"> 384</a> every `g0` realising the view and every target in the orbit of `g0 d` given by</span>
+<span id="L385"><a href="#L385"> 385</a> stage 2, there is a realising frame `g` with `g d =` that target.</span>
+<span id="L386"><a href="#L386"> 386</a> -/</span>
+<span id="L387"><a href="#L387"> 387</a> </span>
+<span id="L388"><a href="#L388"> 388</a> section Stage3</span>
+<span id="L389"><a href="#L389"> 389</a> variable {k : ℕ} {c : GConfig k 2} {i j : Fin 2} {p q : ℕ × ℕ} {m n : ℕ}</span>
+<span id="L390"><a href="#L390"> 390</a>   (hij : i ≠ j)</span>
+<span id="L391"><a href="#L391"> 391</a> </span>
+<span id="L392"><a href="#L392"> 392</a> /-- Two directions with the same neighbour are equal (no hypothesis on `p`). -/</span>
+<span id="L393"><a href="#L393"> 393</a> lemma nbrPos_inj&#x27; {m n : ℕ} {p q : ℕ × ℕ} {u v : Dir}</span>
+<span id="L394"><a href="#L394"> 394</a>     (hu : nbrPos m n p u = some q) (hv : nbrPos m n p v = some q) : u = v := by</span>
+<span id="L395"><a href="#L395"> 395</a>   obtain ⟨a, b⟩ := p</span>
+<span id="L396"><a href="#L396"> 396</a>   fin_cases u &lt;;&gt; fin_cases v &lt;;&gt; simp [nbrPos] at hu hv ⊢ &lt;;&gt;</span>
+<span id="L397"><a href="#L397"> 397</a>     (try split_ifs at hu hv) &lt;;&gt; simp_all [Prod.ext_iff] &lt;;&gt; omega</span>
+<span id="L398"><a href="#L398"> 398</a> </span>
+<span id="L399"><a href="#L399"> 399</a> /-- The occupied neighbour of `p` among the two robots, if any: the direction `u` with</span>
+<span id="L400"><a href="#L400"> 400</a> `nbrPos m n p u = some (c j).pos`, when it exists. -/</span>
+<span id="L401"><a href="#L401"> 401</a> noncomputable def otherDir (m n : ℕ) (c : GConfig k 2) (p : ℕ × ℕ) (j : Fin 2) :</span>
+<span id="L402"><a href="#L402"> 402</a>     Option Dir :=</span>
+<span id="L403"><a href="#L403"> 403</a>   if h : ∃ u, nbrPos m n p u = some (c j).pos then some (Classical.choose h) else none</span>
+<span id="L404"><a href="#L404"> 404</a> </span>
+<span id="L405"><a href="#L405"> 405</a> /-- When the other robot is on a neighbour of `p`, `otherDir` is that direction. -/</span>
+<span id="L406"><a href="#L406"> 406</a> lemma otherDir_some (hu : nbrPos m n p u = some (c j).pos) :</span>
+<span id="L407"><a href="#L407"> 407</a>     otherDir m n c p j = some u := by</span>
+<span id="L408"><a href="#L408"> 408</a>   unfold otherDir</span>
+<span id="L409"><a href="#L409"> 409</a>   rw [dite_eq_left_of_eq_true (eq_true ⟨u, hu⟩)]</span>
+<span id="L410"><a href="#L410"> 410</a>   congr 1</span>
+<span id="L411"><a href="#L411"> 411</a>   have h1 := Classical.choose_spec (⟨u, hu⟩ : ∃ u, nbrPos m n p u = some (c j).pos)</span>
+<span id="L412"><a href="#L412"> 412</a>   have h2 : ∀ v, nbrPos m n p v = some (c j).pos → v = u :=</span>
+<span id="L413"><a href="#L413"> 413</a>     fun v hv =&gt; nbrPos_inj&#x27; hv hu</span>
+<span id="L414"><a href="#L414"> 414</a>   exact h2 (Classical.choose _) h1</span>
+<span id="L415"><a href="#L415"> 415</a> </span>
+<span id="L416"><a href="#L416"> 416</a> /-- When the other robot is not on any neighbour of `p` (whether on `p` or elsewhere),</span>
+<span id="L417"><a href="#L417"> 417</a> `otherDir` is `none`. -/</span>
+<span id="L418"><a href="#L418"> 418</a> lemma otherDir_none (h : ∀ u q, nbrPos m n p u = some q → (c j).pos ≠ q) :</span>
+<span id="L419"><a href="#L419"> 419</a>     otherDir m n c p j = none := by</span>
+<span id="L420"><a href="#L420"> 420</a>   unfold otherDir</span>
+<span id="L421"><a href="#L421"> 421</a>   split</span>
+<span id="L422"><a href="#L422"> 422</a>   · rename_i hex</span>
+<span id="L423"><a href="#L423"> 423</a>     obtain ⟨u, hu⟩ := hex</span>
+<span id="L424"><a href="#L424"> 424</a>     exact absurd rfl (h u (c j).pos hu)</span>
+<span id="L425"><a href="#L425"> 425</a>   · rfl</span>
+<span id="L426"><a href="#L426"> 426</a> </span>
+<span id="L427"><a href="#L427"> 427</a> /-- A neighbour of `p` is not `p` itself. -/</span>
+<span id="L428"><a href="#L428"> 428</a> lemma nbrPos_ne_self (h : nbrPos m n p δ = some q) : q ≠ p := by</span>
+<span id="L429"><a href="#L429"> 429</a>   intro heq</span>
+<span id="L430"><a href="#L430"> 430</a>   subst heq</span>
+<span id="L431"><a href="#L431"> 431</a>   obtain ⟨a, b⟩ := q</span>
+<span id="L432"><a href="#L432"> 432</a>   fin_cases δ &lt;;&gt; simp [nbrPos] at h &lt;;&gt; (try split_ifs at h) &lt;;&gt; simp_all [Prod.ext_iff] &lt;;&gt; omega</span>
+<span id="L433"><a href="#L433"> 433</a> </span>
+<span id="L434"><a href="#L434"> 434</a> /-- When `otherDir` is `some d`, the other robot is on the neighbour in direction `d`. -/</span>
+<span id="L435"><a href="#L435"> 435</a> lemma nbrPos_of_otherDir_some (h : otherDir m n c p j = some d) :</span>
+<span id="L436"><a href="#L436"> 436</a>     nbrPos m n p d = some (c j).pos := by</span>
+<span id="L437"><a href="#L437"> 437</a>   unfold otherDir at h</span>
+<span id="L438"><a href="#L438"> 438</a>   split at h</span>
+<span id="L439"><a href="#L439"> 439</a>   · rename_i hex</span>
+<span id="L440"><a href="#L440"> 440</a>     have h1 := Classical.choose_spec hex</span>
+<span id="L441"><a href="#L441"> 441</a>     have h2 : Classical.choose hex = d := Option.some.inj h</span>
+<span id="L442"><a href="#L442"> 442</a>     rw [h2] at h1</span>
+<span id="L443"><a href="#L443"> 443</a>     exact h1</span>
+<span id="L444"><a href="#L444"> 444</a>   · exact absurd h (by simp)</span>
+<span id="L445"><a href="#L445"> 445</a> </span>
+<span id="L446"><a href="#L446"> 446</a> include hij in</span>
+<span id="L447"><a href="#L447"> 447</a> /-- With two robots, `i` at `p` and `j` the other one, the pattern of the neighbourhood of `p`</span>
+<span id="L448"><a href="#L448"> 448</a> is `patFrom` of the wall mask of `p` and of `otherDir m n c p j`: in each direction `δ`, a</span>
+<span id="L449"><a href="#L449"> 449</a> wall where `p` has no neighbour, `other` where the neighbour holds robot `j`, and empty</span>
+<span id="L450"><a href="#L450"> 450</a> elsewhere. -/</span>
+<span id="L451"><a href="#L451"> 451</a> lemma patNb_nbhdG (hall : ∀ x, x = i ∨ x = j) (hp : (c i).pos = p) (δ : Dir) :</span>
+<span id="L452"><a href="#L452"> 452</a>     patOf k (nbhdG m n c p δ) =</span>
+<span id="L453"><a href="#L453"> 453</a>       patFrom (fun e =&gt; (nbrPos m n p e).isNone) (otherDir m n c p j) δ := by</span>
+<span id="L454"><a href="#L454"> 454</a>   unfold patFrom</span>
+<span id="L455"><a href="#L455"> 455</a>   cases hδ : nbrPos m n p δ with</span>
+<span id="L456"><a href="#L456"> 456</a>   | none =&gt;</span>
+<span id="L457"><a href="#L457"> 457</a>     rw [ite_eq_left_of_eq_true _ _ (eq_true (by simp [hδ]))]</span>
+<span id="L458"><a href="#L458"> 458</a>     simp only [nbhdG, hδ]</span>
+<span id="L459"><a href="#L459"> 459</a>     exact patOf_wall k</span>
+<span id="L460"><a href="#L460"> 460</a>   | some q0 =&gt;</span>
+<span id="L461"><a href="#L461"> 461</a>     have hq0 : (nbrPos m n p δ).isNone = false := by simp [hδ]</span>
+<span id="L462"><a href="#L462"> 462</a>     rw [ite_eq_right_of_eq_false _ _ (eq_false (by simp [hq0]))]</span>
+<span id="L463"><a href="#L463"> 463</a>     have hNb : nbhdG m n c p δ = contentG c q0 := by rw [nbhdG, hδ]</span>
+<span id="L464"><a href="#L464"> 464</a>     rw [hNb]</span>
+<span id="L465"><a href="#L465"> 465</a>     by_cases hj : (c j).pos = q0</span>
+<span id="L466"><a href="#L466"> 466</a>     · have hjd : otherDir m n c p j = some δ := otherDir_some (hδ.trans (by rw [hj]))</span>
+<span id="L467"><a href="#L467"> 467</a>       rw [ite_eq_left_of_eq_true _ _ (eq_true hjd)]</span>
+<span id="L468"><a href="#L468"> 468</a>       have hiq : (c i).pos ≠ q0 := by</span>
+<span id="L469"><a href="#L469"> 469</a>         intro h&#x27;</span>
+<span id="L470"><a href="#L470"> 470</a>         rw [← h&#x27;] at hδ</span>
+<span id="L471"><a href="#L471"> 471</a>         exact nbrPos_ne_self hδ hp</span>
+<span id="L472"><a href="#L472"> 472</a>       rw [show contentG c q0 = MobilityMatters.Theorems.GridTwoRobotsCentre.one k (c j).col from</span>
+<span id="L473"><a href="#L473"> 473</a>         content_one c j i (Ne.symm hij) (fun x =&gt; (hall x).symm) q0 hj hiq]</span>
+<span id="L474"><a href="#L474"> 474</a>       simp only [patOf, MobilityMatters.Theorems.GridTwoRobotsCentre.one]</span>
+<span id="L475"><a href="#L475"> 475</a>       rw [ite_eq_right_of_eq_false]</span>
+<span id="L476"><a href="#L476"> 476</a>       apply eq_false</span>
+<span id="L477"><a href="#L477"> 477</a>       intro heq</span>
+<span id="L478"><a href="#L478"> 478</a>       have h1 := congrArg (fun l : List ℕ =&gt; l[(c j).col.val]?) heq</span>
+<span id="L479"><a href="#L479"> 479</a>       simp [emptyCounts] at h1</span>
+<span id="L480"><a href="#L480"> 480</a>     · have hiq : (c i).pos ≠ q0 := by</span>
+<span id="L481"><a href="#L481"> 481</a>         intro h&#x27;</span>
+<span id="L482"><a href="#L482"> 482</a>         rw [← h&#x27;] at hδ</span>
+<span id="L483"><a href="#L483"> 483</a>         exact nbrPos_ne_self hδ hp</span>
+<span id="L484"><a href="#L484"> 484</a>       have hno : otherDir m n c p j ≠ some δ := by</span>
+<span id="L485"><a href="#L485"> 485</a>         intro hno</span>
+<span id="L486"><a href="#L486"> 486</a>         have := nbrPos_of_otherDir_some hno</span>
+<span id="L487"><a href="#L487"> 487</a>         exact hj (Option.some.inj (this.symm.trans hδ))</span>
+<span id="L488"><a href="#L488"> 488</a>       rw [ite_eq_right_of_eq_false _ _ (eq_false hno)]</span>
+<span id="L489"><a href="#L489"> 489</a>       rw [content_none c i j hij hall q0 hiq hj]</span>
+<span id="L490"><a href="#L490"> 490</a>       exact patOf_emptyG k</span>
+<span id="L491"><a href="#L491"> 491</a> </span>
+<span id="L492"><a href="#L492"> 492</a> include hij in</span>
+<span id="L493"><a href="#L493"> 493</a> /-- The pattern of a neighbourhood: (a). -/</span>
+<span id="L494"><a href="#L494"> 494</a> lemma patNb_eq (hall : ∀ x, x = i ∨ x = j) (hp : (c i).pos = p) :</span>
+<span id="L495"><a href="#L495"> 495</a>     patNb k (nbhdG m n c p) = patFrom (fun e =&gt; (nbrPos m n p e).isNone) (otherDir m n c p j) :=</span>
+<span id="L496"><a href="#L496"> 496</a>   funext (patNb_nbhdG hij hall hp)</span>
+<span id="L497"><a href="#L497"> 497</a> </span>
+<span id="L498"><a href="#L498"> 498</a> </span>
+<span id="L499"><a href="#L499"> 499</a> include hij in</span>
+<span id="L500"><a href="#L500"> 500</a> /-- At most one direction of a neighbourhood is occupied (stage 3(b)). -/</span>
+<span id="L501"><a href="#L501"> 501</a> lemma uniq_other (hall : ∀ x, x = i ∨ x = j) (hp : (c i).pos = p) (d1 d2 : Dir)</span>
+<span id="L502"><a href="#L502"> 502</a>     (h1 : patOf k (nbhdG m n c p d1) = .other) (h2 : patOf k (nbhdG m n c p d2) = .other) :</span>
+<span id="L503"><a href="#L503"> 503</a>     d1 = d2 := by</span>
+<span id="L504"><a href="#L504"> 504</a>   rw [patNb_nbhdG hij hall hp] at h1 h2</span>
+<span id="L505"><a href="#L505"> 505</a>   unfold patFrom at h1 h2</span>
+<span id="L506"><a href="#L506"> 506</a>   split_ifs at h1 h2 with ha hb hc hd</span>
+<span id="L507"><a href="#L507"> 507</a>   rw [hb] at hd; exact Option.some.inj hd</span>
+<span id="L508"><a href="#L508"> 508</a> </span>
+<span id="L509"><a href="#L509"> 509</a> include hij in</span>
+<span id="L510"><a href="#L510"> 510</a> /-- **Stage 3(b): pattern-preserving frames realise the view.**  If `g0` realises the</span>
+<span id="L511"><a href="#L511"> 511</a> canonical view of robot `i` at `p`, then every frame `g` that preserves the pattern</span>
+<span id="L512"><a href="#L512"> 512</a> `patFrom w (otherDir m n c p j)` around `g0` realises it too.  With `patFrom_free` and</span>
+<span id="L513"><a href="#L513"> 513</a> `patFrom_other`, the orbit tables of stage 2 give, for each neighbourhood type, the</span>
+<span id="L514"><a href="#L514"> 514</a> frames available to the scheduler. -/</span>
+<span id="L515"><a href="#L515"> 515</a> theorem realises_of_preserves (hall : ∀ x, x = i ∨ x = j) (hp : (c i).pos = p)</span>
+<span id="L516"><a href="#L516"> 516</a>     (g0 g : Dir → Dir) (hg0 : ∀ d, nbhdG m n c p (g0 d) = canonG (nbhdG m n c p) d)</span>
+<span id="L517"><a href="#L517"> 517</a>     (hpres : preserves (patFrom (fun e =&gt; (nbrPos m n p e).isNone) (otherDir m n c p j))</span>
+<span id="L518"><a href="#L518"> 518</a>       g0 g = true) :</span>
+<span id="L519"><a href="#L519"> 519</a>     ∀ d, nbhdG m n c p (g d) = canonG (nbhdG m n c p) d := by</span>
+<span id="L520"><a href="#L520"> 520</a>   refine (realises_iff_pat k _ (uniq_other hij hall hp) g0 g hg0).2 ?_</span>
+<span id="L521"><a href="#L521"> 521</a>   intro d</span>
+<span id="L522"><a href="#L522"> 522</a>   rw [preserves_eq_true_iff] at hpres</span>
+<span id="L523"><a href="#L523"> 523</a>   rw [patNb_nbhdG hij hall hp, patNb_nbhdG hij hall hp]</span>
+<span id="L524"><a href="#L524"> 524</a>   exact hpres d</span>
+<span id="L525"><a href="#L525"> 525</a> </span>
+<span id="L526"><a href="#L526"> 526</a> end Stage3</span>
+<span id="L527"><a href="#L527"> 527</a> </span>
+<span id="L528"><a href="#L528"> 528</a> end MobilityMatters.Theorems.GridTwoRobotsLocal</span>
+<span id="L529"><a href="#L529"> 529</a> </span>
+<span id="L530"><a href="#L530"> 530</a> </span>
+<span id="L531"><a href="#L531"> 531</a> #print axioms MobilityMatters.Theorems.GridTwoRobotsLocal.patNb_eq</span>
+<span id="L532"><a href="#L532"> 532</a> #print axioms MobilityMatters.Theorems.GridTwoRobotsLocal.orbit_corner_free</span>
+<span id="L533"><a href="#L533"> 533</a> #print axioms MobilityMatters.Theorems.GridTwoRobotsLocal.realises_of_preserves</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

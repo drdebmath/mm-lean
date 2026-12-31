@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The split of the geometric-search engine by assumption — report (13 Nov 2026) · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-working-notes">Working notes</a><span aria-hidden="true">›</span><span>The split of the geometric-search engine by assumption — report (13 Nov 2026)</span></nav>
+<header class="rep-head">
+<h1>The split of the geometric-search engine by assumption — report (13 Nov 2026)</h1>
+<div class="row">
+<span class="badge ">Working note</span>
+<span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/assumption-split-search.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">10 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#1-inventory-findings">1. Inventory findings</a><a href="#2-design-what-made-it-possible-in-one-session">2. Design (what made it possible in one session)</a><a href="#3-what-was-done">3. What was done</a><a href="#4-changed-public-statements-audit-statement-audit-txt-decls-py">4. Changed public statements (audit <code>statement-audit.txt</code>, <code>decls.py</code>)</a><a href="#5-axis-value-file">5. Axis/value → file</a><a href="#6-measurements-measure-py-cpu-per-file-re-timed-with-one-thread-for-the-128-new-changed-files-times-tsv-net-cpu-3-7-s-per-file">6. Measurements (<code>measure.py</code>; CPU per file re-timed with one thread for the 128 new/changed files: <code>times.tsv</code>; "net" = CPU − 3.7 s per file)</a><a href="#7-what-still-imports-the-old-engine">7. What still imports the old engine</a><a href="#8-checks-after-the-last-change-foreground">8. Checks (after the last change, foreground)</a><a href="#9-ownership-review">9. Ownership review</a><a href="#10-lessons-for-the-plane-4-6-sessions-and-graph-agent-4-6-engines">10. Lessons for the plane (4–6 sessions) and graph-agent (4–6) engines</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Inventory (written before any change): <code>inventory.md</code>.  <b>Nothing committed.</b>  Cumulative patch: <code>stage-final.patch</code> (tracked changes but <code>scratch/READY.txt</code>, plus the 58 new files of <code>new-files.txt</code>); earlier stages <code>stage-B.patch</code>, <code>stage-C.patch</code>.</p><section id="1-inventory-findings"><header><h2>1. Inventory findings</h2></header><div class="prose"></div></section><section id="2-design-what-made-it-possible-in-one-session"><header><h2>2. Design (what made it possible in one session)</h2></header><div class="prose"></div></section><section id="3-what-was-done"><header><h2>3. What was done</h2></header><div class="prose"><p>Converted: <b>57/57 models</b> (4 families).  Decoupled: moving-target-search (28 models, own engine). Proofs restated: patrolling (6 files).  Left on the old form: the proofs of evacuation (61 files) and linear-search (17), and 3 moving-target proof files that import them.</p></div></section><section id="4-changed-public-statements-audit-statement-audit-txt-decls-py"><header><h2>4. Changed public statements (audit <code>statement-audit.txt</code>, <code>decls.py</code>)</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>declaration</th><th>old</th><th>new</th></tr></thead><tbody><tr><td><code>Circle.circle_domain</code>, <code>speeds_pos</code></td><td><code>{axes}</code> with <code>axes.domain = .circle</code> / <code>axes.speeds = .distinct</code>, <code>WellFormed axes w</code></td><td><code>{P : Compose.Parts}</code> with <code>P.domain = Domain.Circle.meaning</code> / <code>P.speeds = Speeds.Distinct.meaning</code>, <code>Compose.WellFormed P w</code></td></tr><tr><td><code>Circle.cyclic_admissible</code></td><td><code>(axes)</code> robots any, faults none, randomness deterministic (unused), speeds distinct, domain circle → <code>Admissible axes cyclicStrategy</code> (common start)</td><td><code>(P)</code> robots <code>Any</code>, faults <code>None</code>, <b><code>AdmitsCoinFree</code></b> (every algorithm value), speeds <code>Distinct</code>, domain <code>Circle</code>, <b><code>AcceptsCommonStart</code></b> (every goal) → <code>Compose.Admissible P cyclicStrategy</code> — more general (any randomness value, any goal incl. the patrolling start)</td></tr><tr><td><code>cyclic_admissible_circle/_two_way</code></td><td><code>Admissible axes_circle(_two_way) cyclicStrategy</code> (common start)</td><td><code>Compose.Admissible parts_circle(_two_way) cyclicStrategy</code> (the model's, patrolling start)</td></tr><tr><td><code>unitWorld_wellFormed_circle/_two_way</code>, <code>circle_movement_idle</code>, <code>CircleCyclic.unitWorldK_wellFormed</code>, <code>SegmentSweep.segment_domain/segment_speeds_pos/unitSegment_wellFormed</code>, <code>SegmentPartition.unitSegmentK_wellFormed</code></td><td>over <code>WellFormed axes_&lt;v&gt;</code></td><td>over <code>Compose.WellFormed parts_&lt;v&gt;</code> (definitionally the same; old = new term)</td></tr><tr><td><code>CircleLower.lower_of_solves</code></td><td><code>(axes)</code> domain circle, speeds distinct, <code>PatrolAdmissible axes alg</code>, <code>WellFormed axes w</code></td><td><code>(P)</code> domain <code>Circle</code>, speeds <code>Distinct</code>, <code>Compose.Admissible P alg</code>, <code>Compose.WellFormed P w</code> (any goal)</td></tr><tr><td><code>CircleCyclic.startup_lower</code>, <code>startup_gap_equal_speeds</code></td><td><code>(hadm : Admissible axes_circle alg)</code>, <code>WellFormed axes_circle w</code></td><td>the two conjuncts used: <code>hstart0 : ∀ w, WellFormed → commonStart alg w</code>, <code>hspeed : ∀ w, WellFormed → speeds.ok alg w</code> (over <code>parts_circle</code>) — weaker hypothesis, stronger theorem</td></tr><tr><td><code>CircleCyclic.cyclicK_patrolAdmissible</code>, <code>SegmentPartition.part_patrolAdmissible</code></td><td><code>PatrolAdmissible axes_circle/axes_segment …</code></td><td><code>Compose.Admissible parts_circle/parts_segment …</code> (definitionally the same)</td></tr><tr><td><code>SegmentSweep.sweep_admissible</code></td><td><code>Admissible axes_segment sweepStrategy</code> (common start)</td><td><code>Compose.Admissible parts_segment sweepStrategy</code> (the model's) + <b>new</b> <code>sweep_start</code> (the common start), from which the old form is rebuilt</td></tr></tbody></table></div><p>Derivations: generic ones through <code>SplitCheck.{wellFormed,admissible,patrolAdmissible}_eq_recorded</code> (every axes, any goal value: <code>recordedFamily</code> picks a family that records it) and the value lemmas; the per-variant ones are the new term (definitional equality).  <b>Nothing weakened.</b> Added (written): 239 theorems (114 generated equalities, 72 <code>SplitCheck</code>, 32 assumption-file lemmas, 19 <code>old_*</code>, <code>sweep_start</code>, <code>Compose.assemble_assumptions</code>), 74 defs, 2 abbrevs, 11 structures.</p></div></section><section id="5-axis-value-file"><header><h2>5. Axis/value → file</h2></header><div class="prose"></div></section><section id="6-measurements-measure-py-cpu-per-file-re-timed-with-one-thread-for-the-128-new-changed-files-times-tsv-net-cpu-3-7-s-per-file"><header><h2>6. Measurements (<code>measure.py</code>; CPU per file re-timed with one thread for the 128 new/changed files: <code>times.tsv</code>; "net" = CPU − 3.7 s per file)</h2></header><div class="prose"><p>Raw file counts rise (one file per assumption); lines and net CPU fall wherever the old engine leaves. Proof files still on the old engine pay for the new small files (+4 counted files each). <b>Files rebuilt when one meaning changes</b> (files / CPU-min): <b>old engine <code>Search.lean</code> 276 / 15.7 → 87 / 13.3</b> (only its own proofs remain); communication <code>f2f</code> 131 / 13.3; faults <code>crash</code> 55 / 7.3; domain <code>disk</code> 79 / 5.2; speeds <code>distinct</code> 77 / 8.4; goal evacuation <code>all</code> 127 / 11.7; axis file <code>Faults</code> 215 / 18.4; assembler <code>Compose</code> 200 / 16.1; <b>core 332 / 23.6</b> (it sits under every model and every proof of the class, as the old engine did, plus moving target); <code>MovingTarget</code> 76 / 4.7 (unchanged). <code>coupling_report --variants</code> (statement change / model change / closure files·CPU, median): Chauffeuring 8/8 · 5→6 · 37/1.8 → 55/<b>1.2</b>; Evacuation 14/44 · 15→16 · 29/1.3 → 47/<b>0.6</b>; LinearSearch 15/36 · 32→33 · 182/7.8 → 219/7.8; Patrolling 11→12/14→15 · 8→10 · 36/1.8 → 99/2.1; MovingTargetSearch unchanged 22 · 20 · 168 → 203/5.3.  <code>check_closure --summary</code>: all 749 → 750 files, median 44 → 45, p90 78; Patrolling median 34 → 35; EvacuationRows 56.5 → 60.5; MovingTargetSearch 104 → 102. <b>Allowlist 189 → 195 entries</b>: 26 raised by +4 and 6 added (61–64 files), all proof files that stay on the old engine (cause annotated in each line: the split core/assumption group, <code>Tasks</code>, <code>Compose</code>, <code>PolygonPoints</code> enter their closure); 7 lowered (<code>Open</code> 102 → 101, six moving-target files −2).</p></div></section><section id="7-what-still-imports-the-old-engine"><header><h2>7. What still imports the old engine</h2></header><div class="prose"></div></section><section id="8-checks-after-the-last-change-foreground"><header><h2>8. Checks (after the last change, foreground)</h2></header><div class="prose"></div></section><section id="9-ownership-review"><header><h2>9. Ownership review</h2></header><div class="prose"></div></section><section id="10-lessons-for-the-plane-4-6-sessions-and-graph-agent-4-6-engines"><header><h2>10. Lessons for the plane (4–6 sessions) and graph-agent (4–6) engines</h2></header><div class="prose"></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/assumption-split-search.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

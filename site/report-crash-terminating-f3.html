@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crash-tolerant terminating ring exploration with three crashes: six robots, three colours? · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-exploration-luminous">Exploration by luminous robots</a><span aria-hidden="true">›</span><span>Crash-tolerant terminating ring exploration with three crashes: six robots, three colours?</span></nav>
+<header class="rep-head">
+<h1>Crash-tolerant terminating ring exploration with three crashes: six robots, three colours?</h1>
+<p class="lede">Crash-tolerant terminating ring, f = 3, six robots, three colours: not settled; two CAT3 caterpillars fail with 3 crashes (three trap mechanisms from CAT3's one-crash recovery rules, Lemma O), so the recovery must be redesigned; a SAT synthesis (1-3 CPU-hours) is specified and awaits approval</p>
+<div class="row">
+<span class="badge partial">Partly solved</span>
+<span class="muted rep-links">survey: <a href="https://debasishpattanayak.com/mobility-matters/#/problem/exploration-luminous">exploration-luminous</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/crash-terminating-f3.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">8 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#0-status">0. Status</a><a href="#1-the-model">1. The model</a><a href="#2-the-literature">2. The literature</a><a href="#3-method">3. Method</a><a href="#4-results">4. Results</a><a href="#5-computer-checks-reproduction">5. Computer checks (reproduction)</a><a href="#6-caveats">6. Caveats</a><a href="#7-what-remains-open-and-the-larger-experiment-proposed-not-run">7. What remains open, and the larger experiment proposed (not run)</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p><b>Question.</b> With $f+3 = 6$ robots, FSYNC, visibility $\varphi = 1$, no chirality, strong multiplicity, towers, a start chosen by the algorithm, $n$ unknown, and at most $f = 3$ crashes (crashed robots stay visible and look like correct ones), is there a <i>terminating</i> exploration algorithm with <b>three</b> colours? The lower bound is $\lfloor (f+2)/2\rfloor + 1 = 3$ (<code>proof/crash-terminating-colours.md</code>, Theorem C). The referee of the $f = 2$ report suggested two caterpillars of CAT3 (<code>proof/crash-terminating-f2.md</code>) that walk in opposite directions, with new meeting rules.</p><section id="0-status"><header><h2>0. Status</h2></header><div class="prose"><p><b>Not solved.</b> This is a negative and diagnostic report. Nothing here has been refereed.</p><div class="table-wrap"><table><thead><tr><th>Item</th><th>Statement</th><th>Status / confidence</th></tr></thead><tbody><tr><td><b>N1</b></td><td>Two copies of CAT3 (its 30 rules unchanged), started back to back (<code>1 2 0 \| 0 2 1</code>, both caterpillars in P2).</td><td>Exhaustive check ($7\le n\le 40$): passes $F = 0, 1$. Fails $F = 2$ for <b>every even</b> $n$. Fails $F = 3$ for <b>every</b> $n$. Certain for the range checked (each failure has a printed trace).</td></tr><tr><td><b>N2</b></td><td>The same 30 rules, with the second caterpillar one phase ahead and one empty node between the teams (start <code>1 2 0 · {0,1} 2</code>).</td><td>Passes $F\le 2$ for every $7\le n\le 60$. Fails $F = 3$ for <b>every</b> $8\le n\le 40$. Certain for the range checked. As a result it is of no interest: CAT3 already handles $f = 2$ with 5 robots.</td></tr><tr><td><b>N3</b></td><td>Adding the rule $(\{0\},(2),\{0\})\to 0,\cdot$ (a blocked leader stops) to N1 or N2.</td><td>Still fails $F = 3$ for every $n$ checked ($7\le n\le 30$).</td></tr><tr><td><b>Lemma O</b> (trap)</td><td>Take any rule table that contains the G–W leader rule $(\varnothing,(2),\{0\})\to 2$, moving away from the 0. A correct lone 2 between two <b>lone crashed 0s at distance 3</b>, with no other robot ever entering those four nodes, oscillates forever. With at most 2 crashed robots and one correct robot, these are the <b>only</b> local traps of CAT3's table (<code>lone_traps.py</code>).</td><td>Proved (§4.1). It is reachable in N2+N3 with 3 crashes (trace in §5).</td></tr><tr><td><b>Fake heartbeat</b></td><td>In N2 a lone correct robot between a crashed 2 and a crashed 0 cycles forever through CAT3's rules 28, 13 and 5. This uses 3 crashes.</td><td>Trace in §5.</td></tr><tr><td><b>Synthesis</b></td><td>A lazy search with conflict-directed backjumping keeps the caterpillar gait fixed, prefers CAT3's recovery rules, and lets every other view take any of its 9 actions.</td><td><b>Inconclusive.</b> It neither found a table nor proved that none exists, even for one ring ($n = 10$ or $n = 11$), within the CPU budget. This is <i>not</i> evidence of impossibility.</td></tr><tr><td><b>3-colour answer for $f = 3$</b></td><td>Is $c_T(3) = 3$?</td><td><b>Open.</b> Neither a 6-robot, 3-colour algorithm nor an impossibility is known.</td></tr><tr><td><b>Strict reading</b></td><td>–</td><td>Not applicable, because no algorithm was found. All the N1/N2 runs that pass already end with crashed robots enabled, as CAT3 does.</td></tr></tbody></table></div><p>What this report gives: - a validated, generic C checker; - the precise failure mechanisms; - a design constraint (Lemma O); - a proposal for a larger experiment (§7), which was <b>not</b> run, following the rule in <code>AGENTS.md</code>.</p><hr></div></section><section id="1-the-model"><header><h2>1. The model</h2></header><div class="prose"><p>The model is that of <code>proof/crash-terminating-f2.md</code> §1, with $k = 6$ and $f = 3$.</p><ul><li><b>Ring.</b> An anonymous, unoriented ring of $n$ nodes. There is no chirality and $n$ is unknown.</li><li><b>Robots.</b> Lights with 3 colours $\{0,1,2\}$.</li><li><b>View.</b> A robot sees its own colour, the multiset of the other colours on its node, and the multisets on its two neighbouring nodes, up to reflection.</li><li><b>Guards.</b> A guard $(L,(X)S,R)$ requires the own-node multiset $S$ to match exactly. A robot whose view is the mirror image of a guard obeys the mirrored move. If a robot's view is symmetric and a rule moves it, the adversary picks the direction (the checker branches on both; no such view occurs in any table here).</li><li><b>Crashes.</b> A robot can crash at any round, before Look (phase a), or between Compute and Move (phase b: it takes its new colour but does not move).</li><li><b>Goal.</b> Every node is visited, and from some time on no <b>correct</b> robot is enabled. The strict reading ("no robot at all is enabled") is noted where relevant.</li></ul></div></section><section id="2-the-literature"><header><h2>2. The literature</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>Paper</th><th>Model</th><th>Result</th><th>Answers the question?</th></tr></thead><tbody><tr><td>Ooshita, Tixeuil, Inf. Comput. 2022 ([arXiv 1805.03965](https://arxiv.org/pdf/1805.03965))</td><td>ring, $\varphi = 1$, no faults</td><td>terminating exploration: 3 robots, FSYNC</td><td>No: no crashes.</td></tr><tr><td>Ooshita et al., [OPODIS 2024](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.OPODIS.2024.12)</td><td>ring, $f$ crashes, perpetual</td><td>$f+2$ robots (FSYNC); §5 asks about the terminating case</td><td>No: it poses the question.</td></tr><tr><td>Ooshita et al., CANDAR-W 2025</td><td>same, perpetual</td><td>robot/colour trade-offs</td><td>No: perpetual only.</td></tr><tr><td>ours: <code>crash-terminating.md</code>, <code>crash-terminating-colours.md</code></td><td>same, terminating</td><td>$f+2$ robots impossible; $c_T(f)\ge\lfloor (f+2)/2\rfloor+1$, so $c_T(3)\ge 3$</td><td>the lower bound targeted here</td></tr><tr><td>ours: <code>crash-terminating-f1-two-colours.md</code>, <code>crash-terminating-f2.md</code></td><td>same, $f = 1, 2$</td><td>$c_T(1) = 2$, $c_T(2) = 3$</td><td>only $f\le 2$</td></tr></tbody></table></div><p><b>Search.</b> On 22 October 2026 I ran one web search ("crash-tolerant terminating exploration ring luminous robots three crashes colors 2026"). It returned only the papers above. The earlier, more thorough checks in the $f = 1$ and $f = 2$ reports also found nothing on crash-tolerant <i>terminating</i> exploration.</p><p><b>Verdict.</b> No published answer is known to us (≈85%). I did not access DBLP, Semantic Scholar, Google Scholar or late-2026 proceedings.</p></div></section><section id="3-method"><header><h2>3. Method</h2></header><div class="prose"><p>All code is in <code>Lean/search/crash-f3/</code>.</p><ul><li><b><code>ring6.c</code></b> is a generic exhaustive checker. It takes any number of robots up to 8, a rule file and a start.<ul><li>It considers every subset of correct robots within the budget, at every round, in phase a or b.</li><li>It branches on symmetric moving views and counts rule conflicts.</li><li>It detects cycles by grey/black DFS, with memoisation on (positions, colours, alive set, budget, visited arc). The visited set is always one arc, which is checked.</li><li><b>Validation.</b> On CAT3 (<code>cat3.rules</code>, the table of the $f = 2$ report) with the 5-robot start, its numbers of states, terminal states and strict-bad terminal states equal those of the referee's <code>refring.c</code> log for every $13\le n\le 32$.</li></ul></li><li><b><code>summ.sh</code>, <code>try.sh</code></b> list the failing $n$ for a rule file (start N1 or N2 respectively), and print the first failure trace.</li><li><b><code>search.c</code></b> is a lazy rule-table synthesis with conflict-directed backjumping.<ul><li>The base rules are fixed (<code>gait.rules</code>, CAT3's rules 1–9).</li><li>Preferred actions (<code>PREFS=cat3rec.rules</code>, CAT3's rules 10–30) are tried first.</li><li>Every other view is free. The first time a correct robot meets a free view, the search branches over its action, trying no-op first.</li><li>A failure yields a conflict set: the decision levels of all views of correct robots on the failing DFS path.</li></ul></li><li><b><code>lone_traps.py</code></b> is a local check. It places one correct robot among at most $M$ crashed robots on the line (window $[-3,3]$), and reports every placement in which the correct robot cycles forever.</li></ul><p>Logs are in <code>search/crash-f3/logs/</code>.</p></div></section><section id="4-results"><header><h2>4. Results</h2></header><div class="prose"><h3>4.1 Lemma O (oscillation trap)</h3><p><b>Lemma O.</b> Suppose a rule table contains the G–W leader rule $(\varnothing,(2),\{0\})\to 2$, moving away from the 0. Suppose some configuration has, on nodes $u, u+1, u+2, u+3$, exactly $\{0^*\},\{2\},\varnothing,\{0^*\}$: - two lone crashed 0s; - a correct lone 2 at $u+1$; - and no robot enters $u,\dots,u+3$ afterwards.</p><p>Then the 2 is enabled forever, so the run does not terminate.</p><p><i>Proof.</i> 1. At $u+1$ the 2 sees $\{0\}$ on one side and $\varnothing$ on the other, so it moves to $u+2$. 2. At $u+2$ its view is the mirror image, so it moves back to $u+1$. 3. Its colour never changes. Robots outside $[u,u+3]$ see at most the crashed 0s at $u$ and $u+3$, never the 2, so their views do not depend on it. $\square$</p><p><b>How the adversary reaches it.</b> 1. A pair (follower 0, leader 2) walks towards a lone crashed 0, and the leader is at distance 2 from it. 2. In the round in which the leader steps next to the crashed 0, the follower crashes in phase a.</p><p>This needs one spare crash, beyond whatever made the pair and the lone crashed 0.</p><ul><li><b>For $f\le 2$ in CAT3</b>, the configuration is not reachable. <code>ring6</code> confirms that CAT3 passes.</li><li><b>With $f = 3$ it is reachable.</b> In the doubled designs the pair gets there through CAT3's "wander" (a pair walking back along its trail, <code>crash-terminating-f2.md</code> §5.2). On the ring, the wander now meets debris: the crashed robots of its own team, or of the other team.</li></ul><p><code>lone_traps.py cat3.rules 2 3</code> finds exactly 2 traps among the 819 local placements with at most 2 crashed robots: Lemma O and its mirror image. With 3 crashed robots there are 36 traps, among them the fake heartbeat of §4.3.</p><p><b>Design constraint.</b> Any 2-robot unit has a leader that moves away from its follower. So a similar trap exists for every pair gait, with crashed robots of suitable colours at the two ends. A design for $f = 3$ therefore has to guarantee one of two things: - <b>No wander:</b> no unit ever reverses onto visited ground while a crash is still left. - <b>No arrival at a lone crashed robot of the "end" colour with a crash still left in the budget.</b></p><p>CAT3's recovery rules (rule 11, "the tower 2 steps out away from the 0") do not meet the first condition: the tower $\{2,0\}$ next to a lone 0 is the same view in recovery case s1 and when a pair arrives at the other team.</p><h3>4.2 N1 and N2: the doubled CAT3 table</h3><div class="table-wrap"><table><thead><tr><th>design</th><th>$F$</th><th>$n$</th><th>result</th></tr></thead><tbody><tr><td>N1 (back to back, same phase)</td><td>0, 1</td><td>7–40</td><td>pass</td></tr><tr><td>N1</td><td>2</td><td>7–40</td><td>fails for every even $n$ (17 of 34)</td></tr><tr><td>N1</td><td>3</td><td>7–40</td><td>fails for every $n$</td></tr><tr><td>N2 (offset by one phase, one empty node between)</td><td>0, 1</td><td>7–60</td><td>pass</td></tr><tr><td>N2</td><td>2</td><td>7–60</td><td>pass ($n = 60$: 1 667 573 states, worst case 272 rounds)</td></tr><tr><td>N2</td><td>3</td><td>8–40</td><td>fails for every $n$</td></tr><tr><td>N1/N2 + $(\{0\},(2),\{0\})\to 0$</td><td>3</td><td>7–30</td><td>fails for every $n$</td></tr></tbody></table></div><p>Why N1 fails at $F = 2$ for even $n$: the fault-free front-to-front meeting puts two P2 fronts (both 1) next to each other. - Each front then sees $(\{1\},(1),\{2\})$, which is CAT3's rule 24 ("passing a crashed 2"), and moves onto the other team. - One crash then produces a wander. The wandering pair bounces between the two sides of the cluster forever, through rule 11 (<code>logs/cat3x2_F2_n20_trace.txt</code>). - The phase offset of N2 removes this meeting, and $F\le 2$ then passes.</p><h3>4.3 The $F = 3$ failure mechanisms (N2 and N2+N3)</h3><ol><li><b>Bounce between debris</b> (<code>logs/cat3x2_F3_n11_trace.txt</code>).<ul><li>One team loses its back (case s1) and recovers into a pair.</li><li>The other team loses two robots.</li><li>The pair walks into the other team's lone crashed 0, collapses into a tower $\{2,0\}$, and is sent back by rule 11. It then hits its own crashed 0 and is sent back again: a period-4 cycle.</li><li>The rule of N3 removes this bounce, but not the next two mechanisms.</li></ul></li><li><b>Wander into Lemma O</b> (<code>logs/v1_offset_F3_n16_lemmaO.txt</code>, $n = 16$).<ul><li>Two survivors meet a crashed 2 on their <i>forward</i> side, because the other team's crash puts it there. Rules 24 and 25 then send them away from it, which is backwards.</li><li>They lap the ring and arrive at a lone crashed 0. The third crash hits the follower.</li></ul></li><li><b>Fake heartbeat</b> (<code>logs/offset_F3_n17_fake_heartbeat.txt</code>, $n = 17$). A correct robot sits between a crashed 2 and a crashed 0 and cycles for ever:<ul><li>rule 28, $(\{0\},(1),\{2\})\to 0$;</li><li>then rule 13, it moves onto the crashed 2;</li><li>then rule 5, it steps out of the tower $\{0,2^*\}$ as a 1, back to its node. The three crashed robots imitate the caterpillar's heartbeat.</li></ul></li></ol><p>All three mechanisms rest on <b>CAT3's recovery rules</b> (5, 11, 13, 24, 25, 28), not on missing rules. Adding rules for views that are not yet used cannot remove them. A 3-colour solution along these lines needs a <b>redesign of the one-crash recovery</b> of the caterpillar, not only new meeting rules. This corrects the expectation in the $f = 2$ referee report (E4).</p><h3>4.4 Synthesis attempts (inconclusive)</h3><div class="table-wrap"><table><thead><tr><th>run</th><th>oracle</th><th>result</th></tr></thead><tbody><tr><td>base = all of CAT3, free = other views</td><td>$F = 3$, $n\in\{10,11\}$</td><td>gave up after 20 000 steps, depth ≈190</td></tr><tr><td>base = gait, CAT3 recovery preferred</td><td>$F = 3$, $n = 11$</td><td>gave up after 100 000 steps (112 s), depth ≈473</td></tr><tr><td>same</td><td>$F = 2$, $n = 10$</td><td>gave up after 10 000 steps</td></tr></tbody></table></div><p>Each step re-runs the whole exhaustive check. With 6 robots, a single ring meets hundreds of free views, and chronological backjumping thrashes. <b>These runs say nothing about whether a table exists.</b></p></div></section><section id="5-computer-checks-reproduction"><header><h2>5. Computer checks (reproduction)</h2></header><div class="prose"><pre><code>cd Lean/search/crash-f3
+cc -O2 -o ring6 ring6.c ; cc -O2 -o search search.c
+./ring6 cat3.rules 2 13 32 "-2:2 -1:0 0:0 1:2 2:1"      # = referee's CAT3 counts (validation)
+./summ.sh cat3.rules 3 7 40                              # N1
+./try.sh cat3.rules 8 30 ; ./try.sh v1.rules 8 30        # N2, N2+N3 (first failure trace)
+./ring6 cat3.rules 2 7 60 "-3:1 -2:2 -1:0 1:0 1:1 2:2"   # N2, F = 2
+.venv/bin/python lone_traps.py cat3.rules 2 3            # Lemma O is the only &lt;=2-crash trap</code></pre><p><b>CPU.</b> The whole session used about 4 CPU-minutes on one core. Most of it went to the synthesis runs of §4.4; every check in §4.2 takes under 2 s.</p></div></section><section id="6-caveats"><header><h2>6. Caveats</h2></header><div class="prose"><ul><li><b>Checked ranges.</b> The pass results for N1 and N2 cover only the $n$ checked. No argument for all $n$ was attempted, because $F = 3$ fails anyway.</li><li><b>Scope of the negative results.</b> The failures concern these designs, which reuse CAT3's recovery rules. They say nothing about 3 colours in general.</li><li><b>Lemma O.</b> It is exact, but it is a trap only if the configuration is reachable and no other robot interferes. It is a design constraint, not an impossibility theorem.</li><li><b>The search.</b> <code>search.c</code> is sound when it reports a failure, since the conflict sets are over-approximations. It is complete only if it is run to the end, which did not happen.</li></ul></div></section><section id="7-what-remains-open-and-the-larger-experiment-proposed-not-run"><header><h2>7. What remains open, and the larger experiment proposed (not run)</h2></header><div class="prose"><ol><li><b>$c_T(3) = 3$?</b> Open. The smallest open case of the conjecture $c_T(f) = \lfloor (f+2)/2\rfloor + 1$.</li><li><b>Proposed experiment: SAT-based counterexample-guided synthesis.</b><ul><li><b>What.</b> Variables $x_{v,a}$ for each view $v$ seen so far and each action $a$, with the 9 actions as an exactly-one constraint, using <code>python-sat</code> (CaDiCaL).<ul><li>Loop: solve, then run <code>ring6</code> on a set of rings ($n\in\{9,\dots,16\}$, $F = 3$).</li><li>Each failing DFS path adds the clause "not all of the (view, action) pairs used on this path".</li><li>Hard constraints: the caterpillar gait (rules 1–9), so that the fault-free run is the CAT3 one, and no local trap of <code>lone_traps.py</code> with at most 3 crashed robots.</li></ul></li><li><b>Two variants.</b><ul><li>(a) Recovery rules free (the redesign of §4.3).</li><li>(b) A different post-crash unit, for example a pair with a colour alternation. Lemma O then needs crashed robots of two different colours at the two ends.</li></ul></li><li><b>Size.</b> Probably $10^4$–$10^5$ checker calls of about 5–50 ms each.</li><li><b>Estimated time.</b> 1–3 CPU-hours per variant, on 1–2 cores.</li><li><b>Outcome.</b> Either a candidate table, which would then need the all-$n$ abstraction (<code>allsizes.py</code> and a lap check, rebuilt for 6 robots), or UNSAT for the fixed gait. UNSAT would show that "two CAT3 caterpillars" cannot work with 3 colours.</li><li><b>Approval.</b> This exceeds the 10-CPU-minute rule and needs the user's approval.</li></ul></li><li><b>Strict reading.</b> To be checked on any algorithm found. Note that CAT3's tables already fail the strict reading for $f = 2$.</li></ol></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/crash-terminating-f3.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

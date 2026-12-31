@@ -1,0 +1,234 @@
+{
+ "hash": "5286207a37755d9dc8faf77c3fdee168c5afa653cb77053f252b7fb86df6dcef",
+ "messages": [
+  {
+   "caption": "",
+   "data": "@Problems.KnowsMap : {V : Type u_1} → {W : Type u_2} → SimpleGraph V → SimpleGraph W → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 16
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.KnowsMap.{u_1, u_2} : {V : Type u_1} →\n  {W : Type u_2} → SimpleGraph V → SimpleGraph W → Prop :=\nfun {V} {W} G M => Nonempty (G ≃g M)",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.LocatesBlackHole : {V : Type u_1} →\n  {k : ℕ} → (ℕ → Fin k → V) → V → (ℕ → Fin k → Prop) → (ℕ → Fin k → Option V) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.LocatesBlackHole.{u_1} : {V : Type u_1} →\n  {k : ℕ} → (ℕ → Fin k → V) → V → (ℕ → Fin k → Prop) → (ℕ → Fin k → Option V) → Prop :=\nfun {V} {k} pos bh alive answer =>\n  (∀ (t : ℕ) (a : Fin k), pos t a = bh → ∀ t' ≥ t, ¬alive t' a) ∧ ∃ T a, alive T a ∧ answer T a = some bh",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"black-hole-search/knowledge/map\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"black-hole-search\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"sync-map\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "seconds": 6.0,
+ "exit": 0,
+ "wrong_messages": [
+  {
+   "caption": "",
+   "data": "Unknown identifier `Problems.KnowsMapX`",
+   "endPos": {
+    "column": 26,
+    "line": 16
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "lean.unknownIdentifier._namedError",
+   "pos": {
+    "column": 8,
+    "line": 16
+   },
+   "severity": "error"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Problems.KnowsMap.{u_1, u_2} : {V : Type u_1} →\n  {W : Type u_2} → SimpleGraph V → SimpleGraph W → Prop :=\nfun {V} {W} G M => Nonempty (G ≃g M)",
+   "endPos": {
+    "column": 6,
+    "line": 19
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 19
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "@Specs.LocatesBlackHole : {V : Type u_1} →\n  {k : ℕ} → (ℕ → Fin k → V) → V → (ℕ → Fin k → Prop) → (ℕ → Fin k → Option V) → Prop",
+   "endPos": {
+    "column": 6,
+    "line": 22
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 22
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "def MobilityMatters.Specs.LocatesBlackHole.{u_1} : {V : Type u_1} →\n  {k : ℕ} → (ℕ → Fin k → V) → V → (ℕ → Fin k → Prop) → (ℕ → Fin k → Option V) → Prop :=\nfun {V} {k} pos bh alive answer =>\n  (∀ (t : ℕ) (a : Fin k), pos t a = bh → ∀ t' ≥ t, ¬alive t' a) ∧ ∃ T a, alive T a ∧ answer T a = some bh",
+   "endPos": {
+    "column": 6,
+    "line": 25
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 25
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"black-hole-search/knowledge/map\"",
+   "endPos": {
+    "column": 5,
+    "line": 28
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 28
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"black-hole-search\"",
+   "endPos": {
+    "column": 5,
+    "line": 29
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 29
+   },
+   "severity": "information"
+  },
+  {
+   "caption": "",
+   "data": "\"sync-map\"",
+   "endPos": {
+    "column": 5,
+    "line": 30
+   },
+   "isSilent": false,
+   "keepFullRange": false,
+   "kind": "[anonymous]",
+   "pos": {
+    "column": 0,
+    "line": 30
+   },
+   "severity": "information"
+  }
+ ],
+ "wrong_exit": 1
+}

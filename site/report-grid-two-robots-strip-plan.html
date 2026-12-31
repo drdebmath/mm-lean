@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-robot grid impossibility: the strip lemma is proved (5 Nov 2026) · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-working-notes">Working notes</a><span aria-hidden="true">›</span><span>Two-robot grid impossibility: the strip lemma is proved (5 Nov 2026)</span></nav>
+<header class="rep-head">
+<h1>Two-robot grid impossibility: the strip lemma is proved (5 Nov 2026)</h1>
+<div class="row">
+<span class="badge ">Working note</span>
+<span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/grid-two-robots-strip-plan.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">5 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#the-proof-of-stripns-new-files-about-2000-lines">The proof of <code>StripNS</code> (new files, about 2000 lines)</a><a href="#what-is-now-proved-no-sorry-axioms-propext-classical-choice-quot-sound">What is now proved (no <code>sorry</code>; axioms <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>)</a><a href="#the-one-remaining-statement-stripns-lemmas-5-and-6-of-the-report">The one remaining statement: <code>StripNS</code> (Lemmas 5 and 6 of the report)</a><a href="#plan-for-stripns">Plan for <code>StripNS</code></a><a href="#changes-from-the-report-all-simplifications-allowed-by-tworobotsfail-needing-one-grid">Changes from the report (all simplifications allowed by <code>TwoRobotsFail</code> needing one grid)</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p><b>Status: done.</b> <code>StripNS alg</code> is proved for every two-robot algorithm (<code>GridTwoRobotsStrip.stripNS</code>), and with it <code>TwoRobotsFail</code> and the agent complexity 3 of <code>grid-fsync-stop</code> (<code>GridTwoRobotsTheorem.twoRobotsFail</code>, <code>agentComplexity_three_grid</code>).  No <code>sorry</code>; every export depends only on <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; <code>lake build MobilityMatters.Theorems.GridTwoRobotsTheorem</code> succeeds.</p><section id="the-proof-of-stripns-new-files-about-2000-lines"><header><h2>The proof of <code>StripNS</code> (new files, about 2000 lines)</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>file</th><th>content</th></tr></thead><tbody><tr><td><code>Theorems/GridTwoRobotsStripLine.lean</code></td><td>Centre's line system under reversal of the axis (<code>negS</code>, <code>kap_negS</code>), towers (<code>kap_tower</code>), linearity and rebasing of the next pivot (<code>kap_lin</code>, <code>kap_relStep</code>), events now (<code>kap_now</code>).</td></tr><tr><td><code>Theorems/GridTwoRobotsStripDepth.lean</code></td><td><b>Lemma 5, memoryless.</b> The canonical witness of a pair (<code>canonW</code>), the row of its next pivot (<code>NPR</code>, equal to that of any witness, <code>np_match</code>), the frames <code>Fr</code> = Centre's <code>F</code> with a reference point <code>ρC</code> chosen per round so that a turn sends the next pivot towards the nearer north/south wall; the invariant <code>Inv</code> (a horizontal pair and its next pivot are in the band of depth <code>Hm</code>), kept by a round (<code>inv_step</code>), true near a wall (<code>inv_entry</code>); columns change only in the band or at a separation (<code>cols_or_band</code>).</td></tr><tr><td><code>Theorems/GridTwoRobotsStripNF.lean</code></td><td>Normal forms (<code>nf</code>, <code>flipOf</code>), the relation <code>Rel c z o</code> (image by a column translation/reflection), one round of an image (<code>step_rel</code>, via <code>stepG_iso</code>/<code>frame_iso</code>), invariance of the pair predicates (<code>rel_inv</code>, <code>rel_dist</code>, ...).</td></tr><tr><td><code>Theorems/GridTwoRobotsStripOrbit.lean</code></td><td>The deterministic dynamics <code>Φ</code> of the normal forms (terminal configurations are fixed points), Lemma 5 along the orbit (<code>orbit_inv</code>, <code>asym_band</code>), the finite set <code>Bset</code> of band normal forms (<code>card ≤ card Param</code>, independent of <code>N</code>), and <b>Lemma 6</b> (<code>window_orbit</code>, the abstract <code>window</code> applied).</td></tr><tr><td><code>Theorems/GridTwoRobotsStrip.lean</code></td><td>The scheduler <code>σS</code> (frames <code>hOf o ∘ π0 z</code>, mirror bits from <code>traj</code>), its realisation in the grid (<code>real</code>, <code>adm_round</code>), safety (<code>safe</code>), the band at the end of the phase (<code>band_end</code>), the freezes (<code>freeze_from</code>), and <b><code>stripNS</code></b>.</td></tr><tr><td><code>Theorems/GridTwoRobotsTheorem.lean</code></td><td><code>twoRobotsFail : TwoRobotsFail</code> and <code>agentComplexity_three_grid</code>.</td></tr></tbody></table></div><p>Constants: <code>K = card (St k) + 1</code>, <code>Hm = d0 + 6 + K</code>, <code>D = Hm + 4</code>, <code>W = card (Param k (Hm+1)) + 10</code>, <code>N0 = 2 Hm + 20</code>.</p><h3>Simplifications against the plan below</h3><ul><li><b>No memory and no Wseq in the strip.</b>  The adversary uses Centre's frames with a <i>fresh</i> canonical witness every round; the side of a horizontal turn is fixed by choosing Centre's box centre <code>ρ</code> per round (<code>(P.1 ∓ K, P.2)</code>, <code>P</code> the pivot), so Centre's <code>sim_setup</code>, <code>sim_some</code>, <code>sim_none</code> and <code>choose_ok</code> are reused verbatim.  The depth invariant is a one-round statement about the next pivot's row; reversing the axis (<code>kap_negS</code>) and towers (<code>kap_tower</code>) make the canonical witness agree with any other.</li><li><b>Terminal configurations are fixed points of <code>Φ</code> and count as symmetric</b>, so the abstract <code>window</code> applies to the whole orbit unchanged; the real run is glued to the freeze at the first terminal round (<code>admF_glue'</code>: the first scheduler need only be admissible before the gluing).</li><li><b>Start orientation</b>: the run <code>traj</code> starts with orientation <code>false</code>; the configuration is the reflection of the run about the start column when the start has the second robot to the west (<code>col = r + sg o0 (traj − r)</code>), so no change of <code>GridTwoRobotsWindow</code> was needed.</li></ul><p>Imports to add to <code>MobilityMatters.lean</code> (by the main session):</p><pre><code>import MobilityMatters.Theorems.GridTwoRobotsStripLine
+import MobilityMatters.Theorems.GridTwoRobotsStripDepth
+import MobilityMatters.Theorems.GridTwoRobotsStripNF
+import MobilityMatters.Theorems.GridTwoRobotsStripOrbit
+import MobilityMatters.Theorems.GridTwoRobotsStrip
+import MobilityMatters.Theorems.GridTwoRobotsTheorem</code></pre><p>(and, if not yet there, the six imports listed in the next section).</p><hr><h1>The earlier plan (kept for reference)</h1><p>Status of the Lean proof of Theorem 1 of <code>proof/grid-two-robots.md</code> §4.1 (<code>TwoRobotsFail</code> of <code>MobilityMatters/Survey/ExplorationLuminous/GridOpen.lean</code>).</p></div></section><section id="what-is-now-proved-no-sorry-axioms-propext-classical-choice-quot-sound"><header><h2>What is now proved (no <code>sorry</code>; axioms <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>)</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>file</th><th>content</th></tr></thead><tbody><tr><td><code>Theorems/GridTwoRobotsSym.lean</code></td><td><code>canonG_perm</code>: the canonical view is invariant under the 8 symmetries (for count lists of one length). <code>withStart</code>. Transposition of a square grid: <code>runG_tr</code>, <code>admissible_tr</code>.</td></tr><tr><td><code>Theorems/GridTwoRobotsPhases.lean</code></td><td><code>runF</code>/<code>AdmF</code> (executions from any configuration), <code>glue</code> (<code>runF_glue_pre/post</code>, <code>admF_glue</code>), <b><code>iterate_phases</code></b> (phases that are safe for ever or until a good configuration give a scheduler that is safe for ever), <code>runF_tr</code>, <code>admF_tr</code>.</td></tr><tr><td><code>Theorems/GridTwoRobotsFail.lean</code></td><td>The modes (<code>Good</code>: separated / corner / NS / EW), <code>sep_phase</code> (Lemma 3), <code>corner_phase</code>, <code>ns_phase</code> and <code>ew_phase</code> (the latter by transposition), <b><code>phases_ok</code></b>, <code>start_good</code>, <code>pick</code> (the target), <b><code>fails_of_strip : StripNS alg → ∃ N, 3 ≤ N ∧ ¬ SolvesGrid alg N N</code></b> (uses Lemma 4 <code>centre</code> for a start far from the walls).</td></tr><tr><td><code>Theorems/GridTwoRobotsFinal.lean</code></td><td><b><code>twoRobotsFail_of_strip : (∀ alg, alg.robots = 2 → StripNS alg) → TwoRobotsFail</code></b> and <code>agentComplexity_three_of_strip</code>.</td></tr><tr><td><code>Theorems/GridTwoRobotsWindow.lean</code></td><td><b>The combinatorial core of Lemma 6, abstractly</b> (<code>window</code>): normal forms <code>z_t = Φ^[t] z0</code> evolve deterministically, the column moves by <code>± e z_t</code> (orientation flips by <code>fl</code>), the orientation is free at symmetric normal forms and chosen by look-ahead (<code>greedy</code>, towards the start column <code>r</code>). If the asymmetric normal forms of the orbit lie in a finite set <code>B</code>, every symmetric configuration of the run is within <code>card B + 1</code> of <code>r</code>. Pigeonhole <code>nsym_le</code>, greedy bound <code>greedy_ok</code>, <code>traj_between</code>.</td></tr><tr><td><code>Theorems/GridTwoRobotsIso.lean</code></td><td>One round is equivariant under any node map that respects what the robots see (<code>IsoAt</code>, <code>viewG_iso</code>, <code>frame_iso</code>, <code>stepG_iso</code>); instances: translations along the rows (<code>isoAt_shift</code>) and reflections in vertical lines (<code>isoAt_refl</code>) away from the east and west walls.</td></tr></tbody></table></div><p>Imports to add to <code>MobilityMatters.lean</code> (by the main session):</p><pre><code>import MobilityMatters.Theorems.GridTwoRobotsSym
+import MobilityMatters.Theorems.GridTwoRobotsPhases
+import MobilityMatters.Theorems.GridTwoRobotsFail
+import MobilityMatters.Theorems.GridTwoRobotsFinal
+import MobilityMatters.Theorems.GridTwoRobotsIso
+import MobilityMatters.Theorems.GridTwoRobotsWindow</code></pre></div></section><section id="the-one-remaining-statement-stripns-lemmas-5-and-6-of-the-report"><header><h2>The one remaining statement: <code>StripNS</code> (Lemmas 5 and 6 of the report)</h2></header><div class="prose"><pre><code>def StripNS (alg : GridAlgo) : Prop :=
+  ∀ d0 : ℕ, ∃ D W N0 : ℕ, ∀ N, N0 ≤ N → ∀ (c : GConfig alg.colours alg.robots) (x y : ℕ),
+    OnGrid N c → NSc N c → Close 5 c → RowBand N d0 c → ColFar W y c →
+    D &lt; x → x + D + 1 &lt; N →
+    ∃ σ, AdmF alg N N c σ ∧
+      ((∀ t, Avoid (x, y) (runF alg N N c σ t)) ∨
+        ∃ t1, 0 &lt; t1 ∧ (∀ t &lt; t1, Avoid (x, y) (runF alg N N c σ t)) ∧
+          ¬ NSc N (runF alg N N c σ t1) ∧ RowBand N D (runF alg N N c σ t1) ∧
+          Close 7 (runF alg N N c σ t1))</code></pre><p>In words: an NS-phase (columns in <code>[3, N-4]</code>) that starts with the robots at distance ≤ 5, within <code>d0</code> of the north or south wall, and with their columns at least <code>W</code> from the column <code>y</code> of the target, never puts a robot on the target <code>(x, y)</code> (row deeper than <code>D</code>), for ever or until the first round where a robot reaches column 2 or <code>N-3</code>; at that round the robots are within <code>D</code> of the north/south wall and at distance ≤ 7.  <code>D</code>, <code>W</code>, <code>N0</code> may depend on the algorithm and on <code>d0</code> (not on <code>N</code>).  This is true by the report's Lemmas 5–6 (with the referee's corrections E2–E5).</p></div></section><section id="plan-for-stripns"><header><h2>Plan for <code>StripNS</code></h2></header><div class="prose"><p>Fix <code>alg</code> (two robots <code>i0</code>, <code>i1</code>), <code>d0</code>, the grid <code>N × N</code>.  "NS-config": columns in <code>[3, N-4]</code>.</p><ol><li><b>Terminal regimes</b> (already available).  If the robots are at distance ≥ 6: <code>separated_freeze</code> (each robot stays within 2 of its node).  If both are off the boundary at distance ≥ 2: <code>pair_freeze</code> (within 1; no inner-corner exception in NS-mode since columns ≥ 3).  The strip scheduler runs until the first such round and is then glued (<code>glue</code>, <code>admF_glue</code>) to the freeze; safety holds if that round is in the band (depth ≤ D), which is what Lemma 5 gives at choice points.</li><li><b>Normal forms (makes the policy equivariant by construction).</b>  For an NS-config <code>c</code> with <code>δ = col(i1) − col(i0) ∈ [−7, 7]</code>: <code>nf c</code> puts robot <code>i0</code> in column <code>C0 = 3</code> by a translation (<code>δ ≥ 0</code>) or by the reflection <code>reflC (col(i0) + C0)</code> (<code>δ &lt; 0</code>).  The adversary's frames at <code>c</code> are <code>h ∘ π0 (nf c)</code> (<code>h = id</code> or <code>rflD</code>), where <code>π0</code> is any frame choice on normalised configurations, admissible by <code>frame_iso</code>.  By <code>stepG_iso</code>:<ul><li><code>nf (c_{t+1}) = Φ (nf c_t)</code> for a fixed map <code>Φ</code> (<b>the normal forms are deterministic</b>, whatever the mirror bits);</li><li><code>col_{i0}(c_{t+1}) = col_{i0}(c_t) + ε_t · e(nf c_t)</code>, <code>ε_t ∈ {±1}</code> the orientation;</li><li>at a configuration with <code>δ = 0</code> (both robots in one column <code>a</code>, fixed by the reflection in that column) both <code>id ∘ π0</code> and <code>rflD ∘ π0</code> are admissible: <b>the mirror bit</b>.  Its two futures have the same normal forms and mirror-image columns about <code>a</code>.</li></ul></li><li><b>Depth (Lemma 5)</b> — a statement about the deterministic orbit of <code>Φ</code> only.  <code>π0</code> on an off-boundary pair = Centre's frames (<code>F</code>, <code>sim_setup</code>, <code>sim_some</code>, <code>sim_none</code> of <code>GridTwoRobotsCentre.lean</code>, with a fresh witness <code>⟨toZ pos i0, v, s, 0, 0⟩</code> each round), but the side of a <b>horizontal turn</b> chosen by the row of the next pivot (<code>kap</code>): towards the nearer north/south wall (Centre's <code>chooseAx</code> with only the row coordinate; <code>choose_ok</code> becomes "|row − wall row| does not increase").  Iso: separate (then step 1).  On every other normalised configuration (a robot on row 0 or <code>N−1</code>): the canonical frames of the normal form.  Invariant (as Centre's <code>Inv</code>, row coordinate only): every pivot of an off-boundary stretch has depth ≤ <code>max(d0, 8) + K</code>, <code>K = card (St k) + 1</code>; positions in a finite stretch are within <code>K</code> of the pivot; an infinite stretch is a run (a vertical pair that drifts until a robot is on row 0 or <code>N−1</code>; Centre's <code>dsum_bounded</code>/<code>x_bound</code>), or a horizontal oscillation/drift in its (shallow) row.  Consequence: <b>every configuration with <code>δ ≠ 0</code>, and every configuration where a robot changes column, has depth ≤ D := max(d0, 8) + 2K + 8</b>; deep configurations are vertical runs (<code>δ = 0</code>, no column change).</li><li><b>Window (Lemma 6)</b> — a statement about the normal forms and the mirror bits.  The abstract argument is <b>done</b> (<code>GridTwoRobotsWindow.window</code>); what remains is to instantiate it: <code>Z</code> = normalised configurations, <code>Φ</code>, <code>e</code>, <code>fl</code> from step 2, <code>sym</code> = "δ = 0", <code>B</code> = the band normal forms (step 3 shows the asymmetric ones are in it), and to realise <code>traj</code>'s bits as frames (<code>id ∘ π0</code> or <code>rflD ∘ π0</code> at <code>δ = 0</code>).  <code>traj</code> starts with orientation <code>false</code>; for a start with <code>δ &lt; 0</code>, reflect the phase first (<code>isoAt_refl</code>) or generalise <code>traj 0</code>.<ul><li>Band normal forms: <code>δ ∈ [0, 7]</code>, rows within <code>D</code> of a wall, colours: at most <code>S = 2·(2D+2)²·8·k²</code> of them (a finite set independent of <code>N</code>).</li><li>Pigeonhole (as Centre's <code>repeat_</code>/<code>find_lt</code>, for <code>Φ</code> on this finite set): from any band normal form, the next normal form with <code>δ = 0</code> comes within <code>S</code> rounds or never (if never within <code>S</code>, a normal form repeats, the orbit is periodic, and contains no <code>δ = 0</code>). Hence between two symmetric configurations the column of <code>i0</code> changes by ≤ <code>S</code>.</li><li>Mirror bits by look-ahead (Centre's <code>kap</code>, on <code>Φ</code>): at a mirror bit in column <code>a</code>, the next symmetric configuration is in column <code>a + A</code> or <code>a − A</code> (<code>A</code> computed from the normal forms); choose the one nearer the start column <code>r</code> (attraction; repulsion from <code>y</code> works too).  Then every symmetric column is within <code>S + 8</code> of <code>r</code>.</li><li>A configuration with <code>δ ≠ 0</code> is in the band (step 3), so it is not the target; a deep configuration is symmetric, so its column is within <code>S + 8</code> of <code>r</code>, hence not <code>y</code> when <code>W &gt; S + 8</code>.  So <b>D and W := S + 16 work</b>; the phase ends (column 2 or <code>N−3</code>) only at a column change, hence in the band, and the robots are then at distance ≤ 7 (a round after distance ≤ 5, or step 1 applies).</li></ul></li></ol><p>Estimated size: normal forms and their determinism (step 2) 400 lines; depth (step 3) 900 lines (reusing Centre's line system and its simulation lemmas); window (step 4) 500 lines; gluing with the freezes and the final statement 300 lines.</p></div></section><section id="changes-from-the-report-all-simplifications-allowed-by-tworobotsfail-needing-one-grid"><header><h2>Changes from the report (all simplifications allowed by <code>TwoRobotsFail</code> needing one grid)</h2></header><div class="prose"><ul><li>Square grid <code>N × N</code> with <code>N</code> chosen after the algorithm; the target node is chosen after the start (one of three candidates per coordinate, <code>pick</code>), far from the start and the walls.</li><li>The EW-mode is the NS-mode of the transposed configuration (<code>runF_tr</code>), so only one strip lemma is needed.</li><li>Phases need no memory: the iteration (<code>iterate_phases</code>) restarts from any good configuration; the reference of a later phase is the start column of that phase.</li><li>Lemma 4 (<code>centre</code>) is used only for a start far from all walls; afterwards every phase starts near a wall.</li></ul></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/grid-two-robots-strip-plan.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

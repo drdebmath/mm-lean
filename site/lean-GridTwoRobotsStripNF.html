@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The strip lemma, part 3: normal forms · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<div><h1>The strip lemma, part 3: normal forms</h1><p class="lede">The Lean file <a href="lean-source-GridTwoRobotsStripNF.html"><code>GridTwoRobotsStripNF.lean</code></a> (<a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/GridTwoRobotsStripNF.lean">on GitHub</a>), with its module docstring and every documented theorem, definition and structure. The statements are the ones Lean checks; the links point to the report the file formalises and to the line of the source the declaration is on.</p><p class="muted">Report: <a href="report-grid-two-robots.html">Terminating grid exploration: two robots are impossible</a></p><p class="muted"><a href="lean.html">All formalisations</a></p><section class="rl" id="side-by-side"><h2>Report and Lean, side by side</h2><p class="rl-intro">The main result of the file: on the right, the Lean statement that the kernel checked (the signature, without the proof); on the left, its docstring. No docstring of this file names a numbered statement of a report, so no statement of a report is set next to the Lean: nothing is matched by resemblance.</p><article class="rl-row" id="pair-step-rel"><div class="rl-cols"><div><p class="rl-lab"><span class="k">Lean docstring</span></p><div class="rl-text"><p><b>One round of the image of a normal form.</b></p></div></div><div><p class="rl-lab"><span class="k">Lean</span><a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/GridTwoRobotsStripNF.lean#L171" title="MobilityMatters/Theorems/GridTwoRobotsStripNF.lean, line 171, on GitHub"><code>step_rel</code></a></p><pre class="lean"><code><span class="kw">theorem</span> step_rel (alg : GridAlgo) (N : ℕ) (π : Fin alg.robots → Dir → Dir)
+    {i0 : Fin alg.robots} (c z : GConfig alg.colours alg.robots) (o : Bool)
+    (hR : Rel i0 c z o) (hz0 : (z i0).pos.2 = 3)
+    (hz : ∀ i, 3 ≤ (z i).pos.2 ∧ (z i).pos.2 + 2 ≤ N)
+    (hc : ∀ i, 3 ≤ (c i).pos.2 ∧ (c i).pos.2 + 4 ≤ N) :
+    (∀ i, (π i ∈ syms ∧ ∀ j, nbhdG N N z (z i).pos (π i j) = canonG (nbhdG N N z (z i).pos) j) →
+      ((<span class="kw">fun</span> d =&gt; hOf o (π i d)) ∈ syms ∧ ∀ j, nbhdG N N c (c i).pos (hOf o (π i j)) =
+        canonG (nbhdG N N c (c i).pos) j)) ∧
+    Rel i0 (stepG alg N N (<span class="kw">fun</span> i d =&gt; hOf o (π i d)) c) (stepG alg N N π z) o ∧
+    ((stepG alg N N (<span class="kw">fun</span> i d =&gt; hOf o (π i d)) c i0).pos.2 : ℤ) =
+      (c i0).pos.2 + sg o * ((stepG alg N N π z i0).pos.2 - 3)</code></pre></div></div><div class="rl-foot"><span class="st st-doc">Docstring only</span><span class="st st-main">Main result</span><span><a href="#decl-step-rel">entry</a> · <a href="lean-source-GridTwoRobotsStripNF.html#L171">line 171</a> · <a href="graph/index.html#find=MobilityMatters.Theorems.GridTwoRobotsStripNF.step_rel" title="MobilityMatters.Theorems.GridTwoRobotsStripNF.step_rel on the dependency graph">graph</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/GridTwoRobotsStripNF.lean#L171">GitHub</a></span><span class="why">Not paired: the docstring names no numbered statement of a report.</span></div></article></section><details class="why"><summary><span class="q" aria-hidden="true">?</span>How to read the Lean on this page</summary><div class="whybox"><div><b>Why is there a space between a function and its argument?</b><code>GConfig k</code> means “GConfig applied to k”, which school mathematics writes GConfig(k). Lean writes applying a function with a <b>space</b> and no brackets, because it is used all the time. With several arguments, <code>GConfig k r</code> means <code>(GConfig k) r</code>: first GConfig is applied to k, and the result is applied to the next argument. This is how a function of several inputs works in Lean. Here <code>GConfig</code> is applied to <code>k</code>: types and statements can take inputs too, so <code>GConfig k</code> is a single thing, read “GConfig of k”. Brackets are only for grouping, and applying a function comes before every other operation: <code>GConfig k = …</code> means <code>(GConfig k) = …</code>.</div><div><b>What does the colon in <code>(c z : GConfig k r)</code> mean?</b>A colon means “has type”. <code>(c z : GConfig k r)</code> reads “c z are of type GConfig k r”. Every input and every expression in Lean has a type, and Lean checks that they fit together.</div><div><b>What does the dot in <code>alg.robots</code> mean?</b><code>alg.robots</code> is <b>dot notation</b>: Lean looks at the type of <code>alg</code> and uses the definition called <code>robots</code> that belongs to that type, with <code>alg</code> as its input. So it reads “robots of alg”. It saves writing the full name.</div><div><b>What does <code>fun x =&gt; …</code> mean?</b><code>fun x =&gt; x + 1</code> is the function that sends <code>x</code> to <code>x + 1</code>, without giving it a name. With several inputs, <code>fun a b =&gt; …</code> takes them in order.</div></div></details><div class="prose"><p><b>Linkage to the survey (artifact audit, hub task 329).</b>  Class: a supporting lemma file of the chain to <code>GridTwoRobotsTheorem</code> (row <code>open_grid_fsync_stop_exploration_luminous_0</code>); imported by <code>GridTwoRobotsStripOrbit</code>.  Proves no row itself.  Reachable (root import).</p><p>Building block for <code>StripNS</code> (Lemma 6 of <a href="report-grid-two-robots.html"><code>proof/grid-two-robots.md</code></a>).  In the NS-mode the dynamics is equivariant under the translations along the rows and the reflections in vertical lines (<code>GridTwoRobotsIso.lean</code>).</p><ul><li><b>The normal form</b> (<code>nf</code>): the first robot in column 3, the second one in a column to its east or in its column (a reflection if needed, <code>flipOf</code>).</li><li><b>The relation</b> <code>Rel c z o</code>: <code>c</code> is the image of <code>z</code> by a translation (<code>o = false</code>) or a reflection (<code>o = true</code>) of the columns.  It composes (<code>rel_comp</code>), holds between a configuration and its normal form (<code>rel_nf</code>), and does not depend on <code>o</code> when both robots of <code>z</code> are in one column (<code>rel_sym</code>).</li><li><b>One round</b> (<code>step_rel</code>): if <code>c</code> is the image of a normal form <code>z</code> and <code>c</code> is in the NS-mode, the frames <code>hOf o ∘ π</code> are admissible at <code>c</code> exactly when <code>π</code> is at <code>z</code>, and the round from <code>c</code> is the image of the round from <code>z</code>, with the first robot's column moved by <code>± (its column after the round from z - 3)</code>.</li><li><b>Shapes</b> (<code>rel_dist</code>, <code>rel_inv</code>, ...): rows, colours and the distance are kept, so are the pair predicates of the depth invariant.</li></ul></div><section id="decl-Rel" class="decl"><header><h3><span class="badge">Definition</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/GridTwoRobotsStripNF.lean#L60" title="MobilityMatters/Theorems/GridTwoRobotsStripNF.lean, line 60, on GitHub"><code>Rel</code></a> <span class="decl-meta muted">· <a href="lean-source-GridTwoRobotsStripNF.html#L60">line 60</a> · <a href="graph/index.html#find=MobilityMatters.Theorems.GridTwoRobotsStripNF.Rel" title="MobilityMatters.Theorems.GridTwoRobotsStripNF.Rel on the dependency graph">graph</a></span></h3></header><div class="prose"><p><code>c</code> is the image of <code>z</code> by a translation (<code>o = false</code>) or a reflection (<code>o = true</code>) of the columns.</p></div><pre class="lean"><code><span class="kw">def</span> Rel (c z : GConfig k r) (o : Bool) : Prop</code></pre></section><section id="decl-nf" class="decl"><header><h3><span class="badge">Definition</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/GridTwoRobotsStripNF.lean#L65" title="MobilityMatters/Theorems/GridTwoRobotsStripNF.lean, line 65, on GitHub"><code>nf</code></a> <span class="decl-meta muted">· <a href="lean-source-GridTwoRobotsStripNF.html#L65">line 65</a> · <a href="graph/index.html#find=MobilityMatters.Theorems.GridTwoRobotsStripNF.nf" title="MobilityMatters.Theorems.GridTwoRobotsStripNF.nf on the dependency graph">graph</a></span></h3></header><div class="prose"><p><b>The normal form</b>: the first robot in column 3, the second to its east.</p></div><pre class="lean"><code><span class="kw">def</span> nf (y : GConfig k r) : GConfig k r</code></pre></section><section id="decl-flipOf" class="decl"><header><h3><span class="badge">Definition</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/GridTwoRobotsStripNF.lean#L70" title="MobilityMatters/Theorems/GridTwoRobotsStripNF.lean, line 70, on GitHub"><code>flipOf</code></a> <span class="decl-meta muted">· <a href="lean-source-GridTwoRobotsStripNF.html#L70">line 70</a> · <a href="graph/index.html#find=MobilityMatters.Theorems.GridTwoRobotsStripNF.flipOf" title="MobilityMatters.Theorems.GridTwoRobotsStripNF.flipOf on the dependency graph">graph</a></span></h3></header><div class="prose"><p>The normal form is a reflection.</p></div><pre class="lean"><code><span class="kw">def</span> flipOf (y : GConfig k r) : Bool</code></pre></section><h2 id="the-isometries">The isometries</h2><section id="decl-hOf" class="decl"><header><h3><span class="badge">Definition</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/GridTwoRobotsStripNF.lean#L119" title="MobilityMatters/Theorems/GridTwoRobotsStripNF.lean, line 119, on GitHub"><code>hOf</code></a> <span class="decl-meta muted">· <a href="lean-source-GridTwoRobotsStripNF.html#L119">line 119</a> · <a href="graph/index.html#find=MobilityMatters.Theorems.GridTwoRobotsStripNF.hOf" title="MobilityMatters.Theorems.GridTwoRobotsStripNF.hOf on the dependency graph">graph</a></span></h3></header><div class="prose"><p>The direction map of the isometry.</p></div><pre class="lean"><code><span class="kw">def</span> hOf (o : Bool) : Dir → Dir</code></pre></section><section id="decl-phiOf" class="decl"><header><h3><span class="badge">Definition</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/GridTwoRobotsStripNF.lean#L122" title="MobilityMatters/Theorems/GridTwoRobotsStripNF.lean, line 122, on GitHub"><code>phiOf</code></a> <span class="decl-meta muted">· <a href="lean-source-GridTwoRobotsStripNF.html#L122">line 122</a> · <a href="graph/index.html#find=MobilityMatters.Theorems.GridTwoRobotsStripNF.phiOf" title="MobilityMatters.Theorems.GridTwoRobotsStripNF.phiOf on the dependency graph">graph</a></span></h3></header><div class="prose"><p>The node map of the isometry that sends column 3 to column <code>a</code>.</p></div><pre class="lean"><code><span class="kw">def</span> phiOf (o : Bool) (a : ℕ) : ℕ × ℕ → ℕ × ℕ</code></pre></section><section id="decl-step-rel" class="decl"><header><h3><span class="badge proved">Theorem</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/GridTwoRobotsStripNF.lean#L171" title="MobilityMatters/Theorems/GridTwoRobotsStripNF.lean, line 171, on GitHub"><code>step_rel</code></a> <span class="decl-meta muted">· <a href="lean-source-GridTwoRobotsStripNF.html#L171">line 171</a> · <a href="graph/index.html#find=MobilityMatters.Theorems.GridTwoRobotsStripNF.step_rel" title="MobilityMatters.Theorems.GridTwoRobotsStripNF.step_rel on the dependency graph">graph</a></span></h3></header><div class="prose"><p><b>One round of the image of a normal form.</b></p></div><pre class="lean"><code><span class="kw">theorem</span> step_rel (alg : GridAlgo) (N : ℕ) (π : Fin alg.robots → Dir → Dir)
+    {i0 : Fin alg.robots} (c z : GConfig alg.colours alg.robots) (o : Bool)
+    (hR : Rel i0 c z o) (hz0 : (z i0).pos.2 = 3)
+    (hz : ∀ i, 3 ≤ (z i).pos.2 ∧ (z i).pos.2 + 2 ≤ N)
+    (hc : ∀ i, 3 ≤ (c i).pos.2 ∧ (c i).pos.2 + 4 ≤ N) :
+    (∀ i, (π i ∈ syms ∧ ∀ j, nbhdG N N z (z i).pos (π i j) = canonG (nbhdG N N z (z i).pos) j) →
+      ((<span class="kw">fun</span> d =&gt; hOf o (π i d)) ∈ syms ∧ ∀ j, nbhdG N N c (c i).pos (hOf o (π i j)) =
+        canonG (nbhdG N N c (c i).pos) j)) ∧
+    Rel i0 (stepG alg N N (<span class="kw">fun</span> i d =&gt; hOf o (π i d)) c) (stepG alg N N π z) o ∧
+    ((stepG alg N N (<span class="kw">fun</span> i d =&gt; hOf o (π i d)) c i0).pos.2 : ℤ) =
+      (c i0).pos.2 + sg o * ((stepG alg N N π z i0).pos.2 - 3)</code></pre></section><h2 id="shapes">Shapes</h2></div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

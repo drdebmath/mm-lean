@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referee report: four oblivious robots with visibility 2 explore a torus without chirality · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="report-torus-four-oblivious-phi2.html">Four oblivious robots with visibility 2 explore a torus without chirality</a><span aria-hidden="true">›</span><span>Referee report</span></nav>
+<header class="rep-head">
+<h1>Referee report: four oblivious robots with visibility 2 explore a torus without chirality</h1>
+<p class="ref-callout"><span class="ref-k">Referee report on</span><a href="report-torus-four-oblivious-phi2.html">Four oblivious robots with visibility 2 explore a torus without chirality</a><span class="badge proved">Solved</span></p>
+<div class="row"><span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/torus-four-oblivious-phi2-review.md">source</a></span></div>
+<details class="contents" open><summary>Contents <span class="n">6 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#verdict">Verdict</a><a href="#1-the-model-against-the-paper-3-of-darwich-et-al">1. The model, against the paper (§3 of Darwich et al.)</a><a href="#2-independent-check-written-before-i-read-the-authors-code">2. Independent check (written before I read the authors' code)</a><a href="#3-the-start-configuration">3. The start configuration</a><a href="#4-the-global-argument-and-the-window-lemma">4. The global argument and the window lemma</a><a href="#5-literature">5. Literature</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Report refereed: <code>proof/torus-four-oblivious-phi2.md</code>. Code: <code>search/torus-phi2/</code>. Referee scripts: <code>search/torus-phi2/review/</code> (<code>rcheck.c</code>, <code>rcheck_mut.c</code>, <code>range_9_40.txt</code>, <code>range_extra.txt</code>, <code>small_sides.txt</code>). Date: 21 October 2026.</p><section id="verdict"><header><h2>Verdict</h2></header><div class="prose"><p><b>Correct, with minor fixes</b> (none of them affects the theorem). Q4 is a valid four-robot oblivious algorithm for perpetual exploration of the torus in the model of Darwich et al. (TCS 2023), with $\varphi = 2$, FSYNC, opaque robots, no common chirality, self-inconsistent frames and exclusivity. My independent simulator, written only from the rule table in §4.1, finds no collision, no swap, no undefined view and no node avoided by a reachable cycle on any torus with $9 \le C, R \le 40$. The global argument (§4.3), checked by hand, is sound. The conjecture of Darwich et al. (§8: "five robots are necessary with oblivious robots when the visibility range is two") is therefore refuted. With their Theorem 2, four is the optimal number of robots.</p><p>My confidence that the theorem holds for all tori with $C, R \ge 9$ is about 95%. For $9 \le C, R \le 40$ it is about 99%, because two independent exhaustive checks agree.</p></div></section><section id="1-the-model-against-the-paper-3-of-darwich-et-al"><header><h2>1. The model, against the paper (§3 of Darwich et al.)</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>point</th><th>paper</th><th>report</th><th>verdict</th></tr></thead><tbody><tr><td>view</td><td>"subgraph induced by the nodes within distance Φ"; with $\varphi = 2$ that is 12 nodes besides the robot's own</td><td>the same</td><td>correct</td></tr><tr><td>opacity</td><td>"if three robots are aligned, the two extremities cannot see each other"; "removes the state of a node $u$ if there is another robot between $u$ and $r$"</td><td>a straight node at distance 2 is hidden when the neighbour between is occupied; a diagonal node is never hidden</td><td>correct. $(0,0)$, $(1,0)$, $(1,1)$ are not aligned, so no robot lies "between" a robot and its diagonal node.</td></tr><tr><td>hidden node</td><td>its state is removed</td><td>reads as empty</td><td>equivalent. The robot sees the blocker, so it knows which node is hidden, and no information is lost or gained.</td></tr><tr><td>frames</td><td>the set IT of transformations: 4 rotations, plus a reflection and its compositions when there is no chirality; the adversary picks one per robot per round (self-inconsistent)</td><td>all 8 elements of $D_4$, per robot per round</td><td>correct</td></tr><tr><td>moves</td><td>the robot moves $f^{-1}(T(f(V_C)))$</td><td>equivariant $T$; the scheduler resolves ambiguous moves</td><td>correct. For a view $V$, the set of possible moves is $\{g^{-1}m : gV = \text{rule view}\}$. This is what I implemented.</td></tr><tr><td>exclusivity</td><td>no shared node, and no two robots traverse one edge simultaneously (no swap)</td><td>the same</td><td>correct</td></tr><tr><td>sides</td><td>$C, R \ge n\Phi + 1$, that is 9 for $n = 4$</td><td>the same</td><td>correct. Q4 also works for the $n = 5$ condition, $C, R \ge 11$, which is a subset.</td></tr><tr><td>Init</td><td>"a mapping from any considered torus to a non-empty set of initial configurations" (a designated start, chosen by the algorithm)</td><td>one fixed start shape</td><td>correct. Exploration from <i>every</i> start is not required by the paper; its own algorithms also use designated starts.</td></tr><tr><td>PTE</td><td>Definition 1: in every execution, every node is occupied after every time $t$</td><td>every node is visited infinitely often in every execution</td><td>correct. On a fixed torus this is equivalent to: for every node $v$, the reachable configuration graph restricted to the configurations not containing $v$ is acyclic.</td></tr><tr><td>conjecture</td><td>§8: "five robots are necessary with oblivious robots when the visibility range is two", in the no-chirality setting</td><td>refuted</td><td>stated for exactly this model. "Oblivious" in the paper means $\lvert Cl\rvert = 1$.</td></tr><tr><td>lower bound</td><td>Theorem 2: three anonymous oblivious myopic robots with chirality, any $\Phi$</td><td>used to show that 4 is optimal</td><td>correct. Impossibility with chirality implies impossibility without it, and Q4 is uniform over all tori, as Lemma 1 of the paper requires.</td></tr></tbody></table></div><p><b>The other reading of opacity.</b> As the brief asked, I re-checked Q4 under two stricter readings: * <b>(R1)</b> a diagonal node $(dx, dy)$ is hidden when both $(dx, 0)$ and $(0, dy)$ are occupied. Q4 is <b>correct</b>: OK on all 144 tori with $9 \le C, R \le 20$. * <b>(R2)</b> a diagonal node is hidden when either $(dx, 0)$ or $(0, dy)$ is occupied. Q4 <b>fails</b>: a cycle avoids node $(2,0)$ on every torus with $9 \le C, R \le 20$.</p><p>R2 contradicts the paper's own definition ("three robots aligned"), so it is not the paper's model. The report should still say that Q4 depends on seeing a diagonal node past one occupied neighbour (see fix F3).</p></div></section><section id="2-independent-check-written-before-i-read-the-authors-code"><header><h2>2. Independent check (written before I read the authors' code)</h2></header><div class="prose"><p><code>review/rcheck.c</code> is a C program that I wrote from the rule table text alone: * It closes the 12 rules under $D_4$, and checks that no two rules overlap with different moves. * It computes each robot's view on the torus, with occlusion. * It aborts on any view not in the table. * It enumerates <b>every</b> combination of possible moves of the four robots in every reachable configuration (each robot's set of moves comes from all 8 frames). * It reports a failure on any collision or any swap along an edge. * It tests PTE as follows: for every node $v$, it runs Kahn's algorithm on the reachable graph restricted to the configurations that avoid $v$. If any configuration remains, a reachable cycle avoids $v$.</p><p><b>Results.</b> Start 0 is the report's start. Starts 1–3 move the landmark to $(-4, 4)$, $(-4, 0)$ and $(-4, -2)$.</p><div class="table-wrap"><table><thead><tr><th>check</th><th>tori</th><th>result</th></tr></thead><tbody><tr><td>paper's opacity, start 0 (the report's start)</td><td>all 1024, $9 \le C, R \le 40$</td><td><b>1024 OK, 0 failures</b></td></tr><tr><td>paper's opacity, start 1</td><td>all 1024, 9..40</td><td>1024 OK</td></tr><tr><td>paper's opacity, start 2</td><td>all 1024, 9..40</td><td>1024 OK</td></tr><tr><td>paper's opacity, start 3</td><td>144, 9..20</td><td>144 OK</td></tr><tr><td>opacity R1 (diagonal hidden by both neighbours), start 0</td><td>144, 9..20</td><td>144 OK</td></tr><tr><td>opacity R2 (diagonal hidden by either neighbour), start 0</td><td>144, 9..20</td><td>144 FAIL (a cycle avoids a node)</td></tr><tr><td>reachable configurations</td><td>$9\times9$: 288; $17\times13$: 12376; $40\times40$: 249600</td><td>12376 agrees exactly with the report's <code>pyverify.py</code> count</td></tr></tbody></table></div><p><b>Sanity check of the checker</b> (<code>rcheck_mut.c</code>). Replacing the move of the only ambiguous rule $(-1,0),(0,-1),(1,1)$ gives:</p><div class="table-wrap"><table><thead><tr><th>new move</th><th>result</th><th>expected?</th></tr></thead><tbody><tr><td>Idle</td><td>PTE failure</td><td>yes, detected</td></tr><tr><td>W</td><td>collision</td><td>yes, detected</td></tr><tr><td>S</td><td>collision</td><td>yes, detected</td></tr><tr><td>N</td><td>OK</td><td>yes: N is the image of E under the view's diagonal symmetry, so it is the same rule</td></tr></tbody></table></div><p><b>Small sides</b> (outside the paper's assumption; this concerns the report's open item "small tori"). For $C \in \{7, 8\}$ and $7 \le R \le 20$, Q4 passes. For sides 5 or 6 it fails: a view appears that is not in the table. So Q4 seems to work down to sides 7, but I tested $C \in \{7,8\}$ only, not every pair with a side of 7 or 8.</p><p><b>CPU time.</b> About 11 CPU-minutes on one core in total. That is slightly over the budget of about 10 minutes, because a first sweep was larger than planned; I stopped it after 3 of its 12 range runs.</p></div></section><section id="3-the-start-configuration"><header><h2>3. The start configuration</h2></header><div class="prose"><p>The start is the triple $\{(0,0),(0,2),(1,1)\}$ and the landmark $(-4,2)$: * it is legal (four distinct nodes, with no robot inside another's view across the gap); * the triple travels East, away from the landmark; * the landmark is at Manhattan distance $\ge 4$ from every robot of the triple, so it is isolated and idle.</p></div></section><section id="4-the-global-argument-and-the-window-lemma"><header><h2>4. The global argument and the window lemma</h2></header><div class="prose"><p>I re-derived the following by hand from the transition table of Lemma 2 (which matches <code>lemma_macro.txt</code>): * the four A-type to A-type cycle displacements: $(-3,0)$, $(-2,1)$, $(0,3)$ and $(-1,2)$; * the drift ($b - a$ grows by 3 per cycle; $b$ is monotone non-decreasing and $a$ is monotone non-increasing); * both sweep invariants (rows with $\rho$, columns with $\kappa$), case by case, including the base case where the intervals are empty.</p><p>All of them check out. The conclusion is correct: $b \to \infty$ or $a \to -\infty$, and $R + 4$ (or $C + 4$) lifted lines cover the torus.</p><p>Lemma 3, on whether the plane analysis is exact, is correct: * With spreads of at most 4 along the direction of travel and 5 across it, a second, wrapped copy of a robot is at torus offset $\ge 9 - 5 = 4 &gt; 2$. So views, collisions and swaps coincide with those on $\mathbb Z^2$. * An exit is at most 5 ahead of the landmark, and the next approach is $C - 4$ ahead. So the travel segment is non-empty-or-zero exactly when $C \ge 9$, and the 9-torus is the tight case. * My 9..40 sweep confirms this edge case. * In the cross direction, the wrapped copy of a B-type landmark ($dy = 4$ or $-2$) is at least 5 rows from the band when $R \ge 9$, so it is never seen.</p><p>Lemma 4, on full laps, is correct in substance. The window $[app + 1, ex - 1]$ is exactly the part of the row that the travel segment does not cover. The meeting after the lap is counted as the intersection over its branches, which is right.</p><h3>Fixes</h3><ul><li><b>F1 (code, cosmetic).</b> In <code>lapcover.py</code>, the final <code>print</code> uses the condition <code>if ok or True</code>. So it always prints "all full", even though <code>ok</code> is False because of the B-type misses.<ul><li>The claim for A-type laps is still right, because no <code>MISSING</code> line is printed for an approach with $dy \in \{0, 2\}$.</li><li>The script should compute <code>ok</code> over the A-type approaches only, and print according to it.</li><li>The docstring says the landmark is at $(6, nd)$, but the code uses <code>XAPP = 4</code>.</li></ul></li><li><b>F2 (wording, Lemma 3.1).</b> "Spans at most 4 columns … and 5 across" should read "the coordinates differ by at most 4 along the direction of travel and 5 across it" (5 and 6 nodes). The arithmetic $4 + 2$, $5 + 2 &lt; 9$ is the right one for differences. Also, "the exit lies at most 9 ≤ C ahead of the approach point" mixes frames:<ul><li>9 is the exit's coordinate in the next approach's frame, where the landmark is at $x = 4$ and the approach robots are at $x \in \{0, 1\}$;</li><li>the claim needed is $ex \le app + C$, which holds for $C \ge 9$. Say this explicitly.</li></ul></li><li><b>F3 (caveat §6).</b> Replace "Q4 was not re-checked under such a reading" with the referee's results:<ul><li>correct when a diagonal is hidden only if both of its orthogonal neighbours are occupied;</li><li>incorrect if one occupied neighbour hides it (reading R2), which contradicts the paper's "aligned" definition.</li></ul></li><li><b>F4 (minor, §4.3).</b> Lemma 3.3 says the triple "sees again only when it comes back to it from behind". Add the cross-direction check: the wrapped copy of the landmark in the cross direction is $\ge 5$ rows from the band when $R \ge 9$.</li><li><b>F5 (status).</b> The proof for $C, R &gt; 40$ still rests on the Python enumerations (<code>macro*.py</code>, <code>lapcover.py</code>) on $\mathbb Z^2$, which I did not re-implement. They are consistent with my independent torus checks; for example, a wrong macro transition would show up on some torus up to 40. They are not independently proven. This is correctly stated in caveat §6.</li></ul></div></section><section id="5-literature"><header><h2>5. Literature</h2></header><div class="prose"><p><b>Searches</b> (21 October 2026): * web searches, standard and extended, for perpetual torus exploration by oblivious or myopic robots without chirality with visibility 2; * OpenAlex forward citations of both versions: TCS 2023 (W4386170081), cited by 3, and SSS 2022 (W4312567474), cited by 1.</p><p><b>Citing works:</b> * Crash-tolerant perpetual exploration of myopic luminous robots with fewer colors on rings (CANDARW 2025): about rings. * Gathering semi-synchronously scheduled two-state robots (TCS 2026): about gathering. * Circle formation by asynchronous opaque fat robots on an infinite grid (2024): about pattern formation.</p><p>None of them concerns the torus with $\varphi = 2$.</p><p><b>Related grid papers.</b> These are the papers the report cites: * Rauch et al. 2021: finite grid, 5 oblivious robots; * Bramas et al., DAM 2025: infinite grid, 8 oblivious robots; * Bramas et al., TCS 2026: asynchronous grid; * Das et al., SSS 2024: triangular grid.</p><p>None of them answers the question.</p><p><b>Literature verdict.</b> The question is open in the literature, and the result is new. I agree with the report's confidence of about 85%; the remaining risk is an uncited thesis or preprint.</p><p><b>Not accessed:</b> * Google Scholar "cited by"; * the full texts behind Springer and Elsevier; * Omar Darwich's thesis, if one exists (not found).</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="report-torus-four-oblivious-phi2.html">← the report</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/torus-four-oblivious-phi2-review.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

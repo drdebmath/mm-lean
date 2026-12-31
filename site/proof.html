@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>Two Robots Never Meet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column for the argument; wide two-column bands where prose sits beside the Lean it explains. */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #17202b;
+  --muted: #586474;
+  --rule: #d8dee7;
+  --accent: #2b55c9;
+  --r0: #0b8574;
+  --r1: #b25a08;
+  --code-bg: #edf1f6;
+  --code-ink: #1f2a37;
+  --kw: #2b55c9;
+  --cm: #6b7787;
+  --ok: #19774a;
+  --font-display: "Spectral", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141b; --surface: #161d27; --ink: #e5eaf1; --muted: #97a3b4; --rule: #273244;
+    --accent: #86a6ff; --r0: #3cc8b4; --r1: #f0a54a; --code-bg: #121923; --code-ink: #d6dee8;
+    --kw: #86a6ff; --cm: #7d8a9c; --ok: #4fc58a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141b; --surface: #161d27; --ink: #e5eaf1; --muted: #97a3b4; --rule: #273244;
+  --accent: #86a6ff; --r0: #3cc8b4; --r1: #f0a54a; --code-bg: #121923; --code-ink: #d6dee8;
+  --kw: #86a6ff; --cm: #7d8a9c; --ok: #4fc58a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 17px/1.6 var(--font-body);
+  padding-inline: 20px; padding-block: 0 64px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+.prose { max-width: 680px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); letter-spacing: -0.01em; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.25rem; }
+p { margin: 0; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+:not(pre) > code { background: var(--code-bg); padding: 0.08em 0.32em; border-radius: 4px;  overflow-wrap: anywhere; }
+section, .steps, .step > * { min-width: 0; }
+.step.wide { grid-template-columns: minmax(0, 1fr); }
+.step.wide .why { max-width: 820px; }
+.r0 { color: var(--r0); font-weight: 600; }
+.r1 { color: var(--r1); font-weight: 600; }
+.label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+
+header.top { padding-block: 56px 28px; display: grid; gap: 18px; }
+.lede { font-size: 1.2rem; color: var(--ink); max-width: 680px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: 0.92rem; }
+.facts span::before { content: "✓ "; color: var(--ok); font-weight: 600; }
+
+section { padding-block: 40px; border-top: 1px solid var(--rule); display: grid; gap: 18px; }
+
+.statement {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
+  padding: 22px 24px; display: grid; gap: 12px; max-width: 760px;
+}
+.statement p { font-family: var(--font-display); font-size: 1.18rem; line-height: 1.5; }
+
+/* simulation */
+.sim { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.stage { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+canvas { display: block; width: 100%; aspect-ratio: 4 / 3; max-width: 100%; }
+.stage-foot { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 14px; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+.panel { display: grid; gap: 14px; min-width: 0; }
+.field { display: grid; gap: 6px; }
+select, input[type="range"] { width: 100%; font: inherit; }
+select { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+button {
+  font: 600 0.95rem var(--font-body); padding: 8px 14px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--rule); background: var(--surface); color: var(--ink);
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 0.95rem; }
+.check input { margin-top: 0.3em; }
+.readout { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; }
+.readout dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-variant-numeric: tabular-nums; }
+.readout dt { color: var(--muted); }
+.readout dd { margin: 0; font-family: var(--font-mono); font-size: 0.9rem; overflow-wrap: anywhere; }
+.rule-line { font-size: 0.95rem; }
+.log { max-height: 190px; overflow: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+.log table { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.log th, .log td { text-align: left; padding: 5px 12px; border-bottom: 1px solid var(--rule); }
+.log th { position: sticky; top: 0; background: var(--surface); color: var(--muted); font-weight: 600; }
+.log td.num { font-family: var(--font-mono); font-size: 0.82rem; }
+.banner { padding: 10px 14px; border-radius: 8px; font-weight: 600; background: var(--code-bg); }
+
+/* proof walk-through */
+.steps { display: grid; gap: 0; counter-reset: step; }
+.step { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 28px; padding-block: 30px; border-top: 1px solid var(--rule); }
+.step:first-child { border-top: 0; }
+.step .why { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.step h3 { counter-increment: step; display: flex; gap: 10px; align-items: baseline; }
+.step h3::before { content: counter(step); font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); }
+.step .tactics { font-size: 0.93rem; color: var(--muted); }
+pre {
+  margin: 0; background: var(--code-bg); color: var(--code-ink); border-radius: 10px;
+  padding: 16px 18px; overflow-x: auto; font: 0.82rem/1.55 var(--font-mono); min-width: 0;
+}
+pre .kw { color: var(--kw); font-weight: 600; }
+pre .cm { color: var(--cm); font-style: italic; }
+.math { font-family: var(--font-display); font-style: italic; }
+
+.glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 28px; }
+.glossary div { display: grid; gap: 2px; }
+.glossary code { justify-self: start; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.two > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
+ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+
+@media (max-width: 820px) {
+  .sim, .step, .two { grid-template-columns: minmax(0, 1fr); }
+  body { padding-inline: 16px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+sup.fn { font-size: 0.7em; line-height: 0; margin-left: 1px; }
+sup.fn a { text-decoration: none; font-family: var(--font-body); font-weight: 600; }
+ol.notes { max-width: 820px; display: grid; gap: 10px; padding-left: 1.6em; font-size: 0.95rem; }
+ol.notes li:target { background: var(--code-bg); border-radius: 6px; outline: 4px solid var(--code-bg); }
+ol.notes a.back { text-decoration: none; }
+html { scroll-padding-top: 16px; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<nav style="padding-top:18px;font-size:.9rem"><a href="index.html">← Home: all pages</a></nav>
+<header class="top">
+  <div class="label">Mobility Matters · a Lean 4 proof</div>
+  <h1>Two robots never meet</h1>
+  <p class="lede">Two oblivious robots in the plane cannot be programmed to always gather under the semi-synchronous scheduler. This page explains how the Lean proof of that fact works, and lets you play the adversary's strategy against any algorithm.</p>
+  <div class="facts">
+    <span>Checked by Lean 4 with Mathlib</span>
+    <span>No <code>sorry</code></span>
+    <span>Axioms: <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code></span>
+  </div>
+</header>
+
+<section id="background">
+  <h2>Part 1. What you need before the proof</h2>
+  <p class="prose">This page assumes nothing beyond school algebra. Each idea below is used later, and nothing later is used before it is defined here. If you already know robots and Lean, skip to <a href="#theorem">the theorem</a>.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="why">
+        <h3>Points and vectors in the plane</h3>
+        <p>The plane is the set of pairs of real numbers<sup class="fn" id="fnref-real"><a href="#fn-real" aria-label="Note 1">1</a></sup> <span class="math">(x, y)</span>. A pair can be read as a <em>point</em> (a place) or as a <em>vector</em> (a displacement, an arrow)<sup class="fn" id="fnref-vector"><a href="#fn-vector" aria-label="Note 2">2</a></sup>. You can add vectors, subtract points (<span class="math">q − p</span> is the arrow from <span class="math">p</span> to <span class="math">q</span>), and scale by a number<sup class="fn" id="fnref-scalar"><a href="#fn-scalar" aria-label="Note 3">3</a></sup>: <span class="math">2·v = v + v</span>.</p>
+        <p>The <em>length</em> of a vector<sup class="fn" id="fnref-norm"><a href="#fn-norm" aria-label="Note 4">4</a></sup> is <span class="math">‖v‖ = √(x² + y²)</span>. The vector <span class="math">0</span> is the only vector of length 0, so two points are equal exactly when their difference is <span class="math">0</span>. The whole proof works with the single vector <span class="math">w</span> from robot 0 to robot 1: the robots are together exactly when <span class="math">w = 0</span>.</p>
+      </div>
+      <div class="why">
+        <p class="label">In Lean</p>
+        <p><code>ℝ</code> is the real numbers. <code>EuclideanSpace ℝ (Fin 2)</code> is the plane<sup class="fn" id="fnref-euclid"><a href="#fn-euclid" aria-label="Note 5">5</a></sup> with its usual length. The file calls it <code>P</code>. <code>‖v‖</code> is the length. <code>(2 : ℕ) • v</code> is "the natural number 2 times <span class="math">v</span>", that is <span class="math">v + v</span>.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="why">
+        <h3>Two robots, and how they see</h3>
+        <p>There are two <em>robots</em>, called 0 and 1. Each is a point in the plane. A <em>configuration</em> says<sup class="fn" id="fnref-function"><a href="#fn-function" aria-label="Note 6">6</a></sup> where each robot is.</p>
+        <p>The robots work in <em>Look–Compute–Move</em> cycles. In <em>Look</em>, a robot takes a snapshot of where the other robot is. In <em>Compute</em>, it runs its algorithm on the snapshot to get a destination. In <em>Move</em>, it goes there.</p>
+        <p>The robots are <em>oblivious</em>: they keep no memory between cycles. So the destination depends only on the snapshot. They are <em>anonymous</em> and run the <em>same</em> algorithm. They are <em>deterministic</em>: the same snapshot always gives the same destination. In this proof every move is <em>rigid</em>: the robot always reaches its destination. Rigid moves help the robots, so an impossibility with rigid moves is stronger.</p>
+      </div>
+      <div class="why">
+        <p class="label">In Lean</p>
+        <p><code>Fin 2</code> is the type with exactly two elements, <code>0</code> and <code>1</code>: the robots. A configuration is a function <code>c : Fin 2 → P</code>; <code>c 0</code> is where robot 0 is. <code>other i</code> is the other robot. An algorithm is just a function <code>f : P → P</code> from a snapshot to a destination; there is no memory to pass along.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="why">
+        <h3>Frames: why two robots can see the same picture</h3>
+        <p>The robots share no compass. Each robot measures the snapshot in its own <em>frame</em>: its own idea of which way is "right" and which way is "up", with itself at the origin. Mathematically, a frame is a <em>linear isometry</em><sup class="fn" id="fnref-linear"><a href="#fn-linear" aria-label="Note 7">7</a></sup> <span class="math">L</span>: a map of the plane that keeps lengths<sup class="fn" id="fnref-isometry"><a href="#fn-isometry" aria-label="Note 8">8</a></sup> (<span class="math">‖L v‖ = ‖v‖</span>) and respects addition and scaling. In the plane, these are the rotations and the reflections<sup class="fn" id="fnref-rotref"><a href="#fn-rotref" aria-label="Note 9">9</a></sup>.</p>
+        <p>A robot at <span class="math">p</span> with frame <span class="math">L</span> sees the other robot, at <span class="math">q</span>, at the local position <span class="math">L(q − p)</span>. If its algorithm answers the local destination <span class="math">d</span>, it moves to <span class="math">p + L<sup>−1</sup>(d)</span>, where <span class="math">L<sup>−1</sup></span> undoes<sup class="fn" id="fnref-inverse"><a href="#fn-inverse" aria-label="Note 10">10</a></sup> <span class="math">L</span>.</p>
+        <p>Because frames keep lengths, both robots agree on the <em>unit of distance</em>. The <em>determinant</em> of a linear map<sup class="fn" id="fnref-det"><a href="#fn-det" aria-label="Note 11">11</a></sup> is <span class="math">+1</span> for a rotation and <span class="math">−1</span> for a reflection. Two frames with the same determinant agree on which way is clockwise: the robots share <em>chirality</em><sup class="fn" id="fnref-chirality"><a href="#fn-chirality" aria-label="Note 12">12</a></sup>.</p>
+        <p><em>Turning by 180°</em> is the map<sup class="fn" id="fnref-neg"><a href="#fn-neg" aria-label="Note 13">13</a></sup> <span class="math">v ↦ −v</span>. It is a rotation: in the plane its determinant is <span class="math">(−1)·(−1) = 1</span>. This is the only frame trick the proof uses.</p>
+      </div>
+      <div class="why">
+        <p class="label">In Lean</p>
+        <p><code>P ≃ₗᵢ[ℝ] P</code> is the type of linear isometries of <code>P</code> onto itself. For a frame <code>L</code>, <code>L v</code> applies it, <code>L.symm</code> is the inverse map, and <code>L.trans M</code> means "first <code>L</code>, then <code>M</code>". <code>LinearIsometryEquiv.neg ℝ</code> is <span class="math">v ↦ −v</span>. <code>LinearMap.det</code> is the determinant. <code>Frames := Fin 2 → (P ≃ₗᵢ[ℝ] P)</code> gives each robot a frame, fixed for the whole run.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="why">
+        <h3>Schedulers: who moves when</h3>
+        <p>Time is a sequence of <em>rounds</em><sup class="fn" id="fnref-nat"><a href="#fn-nat" aria-label="Note 14">14</a></sup> <span class="math">t = 0, 1, 2, …</span>. A <em>scheduler</em> decides, in each round, which robots are <em>active</em><sup class="fn" id="fnref-set"><a href="#fn-set" aria-label="Note 15">15</a></sup>. All active robots Look at the same configuration, then all move. The others stay put.</p>
+        <ul>
+          <li><b>FSYNC</b> (fully synchronous): every robot is active in every round.</li>
+          <li><b>SSYNC</b> (semi-synchronous): in every round <em>some non-empty</em> set of robots is active, and the scheduler is <em>fair</em>: every robot is active in infinitely many rounds.</li>
+        </ul>
+        <p>The scheduler is an <em>adversary</em>: an impossibility proof may choose it, as long as it obeys these rules. Ours is also <em>adaptive</em>: it looks at the current configuration<sup class="fn" id="fnref-adaptive"><a href="#fn-adaptive" aria-label="Note 16">16</a></sup> before choosing.</p>
+        <p class="tactics">On the right, the Lean definitions. <code>A</code> is the type of robots, left general (<code>Type*</code> means "a type of any universe level", see <a href="#reading-lean">Reading Lean</a>); here it is <code>Fin 2</code>. A schedule <code>σ</code> is a function from round numbers <code>ℕ</code> to sets of robots. <code>(σ t).Nonempty</code> says the set is not empty. Fairness reads: for every robot <code>a</code> and every time <code>t</code>, there is a later time <code>t' ≥ t</code> at which <code>a</code> is active.</p>
+      </div>
+      <pre><code class="lean">variable {A : Type*}
+
+/-! ## Round-based schedulers -/
+
+/-- A round-based scheduler: in round `t` the robots of `active t` each execute one
+atomic cycle. -/
+def RoundSchedule (A : Type*) := ℕ → Set A
+
+/-- Fairness: every robot is activated in infinitely many rounds. -/
+def RoundSchedule.Fair (σ : RoundSchedule A) : Prop :=
+  ∀ a t, ∃ t' ≥ t, a ∈ σ t'
+
+-- atlas: mobile-robots-in-the-plane/scheduler/ssync
+-- atlas: exploration-luminous/scheduler/ssync</code></pre>
+    </div>
+
+    <div class="step wide">
+      <div class="why">
+        <h3>Gathering</h3>
+        <p>An algorithm <em>gathers</em> if, from every start, the robots end up at one point and stay there, whatever the scheduler does within its rules. The Lean file asks for less: that they are at the same point at <em>some</em> time. Showing that even this weaker goal fails makes the theorem stronger.</p>
+      </div>
+    </div>
+
+    <div class="step wide">
+      <div class="why">
+        <h3 id="reading-lean">Reading Lean</h3>
+        <p>Lean is a programming language in which you can also write mathematical statements and proofs, and a <em>kernel</em> checks every proof step. The page shows the exact code Lean checked. Here is everything you need to read it.</p>
+        <ul>
+          <li><code>def name … := body</code> defines something. <code>abbrev</code> is a <code>def</code> that Lean unfolds automatically. <code>theorem name … : statement := proof</code> states a fact and proves it.</li>
+          <li><b>Types.</b> Every object in Lean has a <em>type</em>, which says what kind of object it is: <code>ℕ</code> is the type of natural numbers, <code>P</code> the type of points of the plane, <code>Prop</code> the type of statements. A type is like a set, except that every object belongs to exactly one type.</li>
+          <li><b><code>Type</code> and <code>Type*</code>.</b> Types are themselves objects, so they have a type too: <code>ℕ : Type</code> says "ℕ is a type". To avoid a paradox (a "type of all types" leads to contradictions, as the "set of all sets" does), Lean has a ladder of levels, called <em>universes</em>: <code>Type</code> (also written <code>Type 0</code>) contains ordinary types, <code>Type 1</code> contains <code>Type</code>, and so on. <code>Type*</code> means "a type at <em>any</em> level". So <code>def RoundSchedule (A : Type*) := ℕ → Set A</code> reads: "for any type <code>A</code> (here, the robots), a round schedule is a function from round numbers to sets of elements of <code>A</code>." Writing <code>Type*</code> instead of <code>Type</code> just makes the definition as general as possible; in this proof <code>A</code> is always <code>Fin 2</code>, which lives in <code>Type</code>.</li>
+          <li><b>Parameters in braces.</b> <code>(A : Type*)</code> is a parameter you write out; <code>{A : Type*}</code> is an <em>implicit</em> parameter that Lean works out by itself from the other arguments. <code>variable {A : Type*}</code> at the top of a file adds that implicit parameter to every definition below it.</li>
+          <li><b>Dot notation.</b> <code>σ.Fair</code> is short for <code>RoundSchedule.Fair σ</code>: since <code>σ</code> is a <code>RoundSchedule</code>, Lean looks for a definition named <code>RoundSchedule.Fair</code>. Likewise <code>L.symm</code>, <code>(σ t).Nonempty</code>.</li>
+          <li><code>(x : T)</code> means "<code>x</code> of type <code>T</code>". <code>A → B</code> is the type of functions from <code>A</code> to <code>B</code>. <code>fun i => …</code> is the function sending <code>i</code> to <code>…</code>. <code>f x</code> applies <code>f</code> to <code>x</code>; no parentheses are needed.</li>
+          <li><code>∀</code> is "for all", <code>∃</code> "there exists", <code>∧</code> "and", <code>∨</code> "or", <code>¬</code> "not", <code>≠</code> "is not equal to". <code>Prop</code> is the type of statements.</li>
+          <li><code>if … then … else …</code> is a case split. <code>Set (Fin 2)</code> is a set of robots, <code>i ∈ act</code> says robot <code>i</code> is in it, <code>Set.univ</code> is the set of all robots, <code>{a}</code> the set with only <code>a</code>. <code>![a, b]</code> is the function sending <code>0</code> to <code>a</code> and <code>1</code> to <code>b</code>.</li>
+          <li>A definition with cases <code>| 0 => …</code> and <code>| t + 1 => …</code> is defined by <em>recursion</em><sup class="fn" id="fnref-recursion"><a href="#fn-recursion" aria-label="Note 17">17</a></sup>: the value at time 0, then the value at time <span class="math">t + 1</span> from the value at time <span class="math">t</span>.</li>
+          <li><b><code>noncomputable</code></b>. Every Lean <code>def</code> is, by default, also compiled into a program that can be run. Some definitions are perfectly good mathematics but cannot be run: here, a real number is an exact infinite object, so no program can decide in finite time whether a vector of reals is exactly <span class="math">0</span>, and the adversary's <code>if w − 2v ≠ 0</code> asks just that. The word <code>noncomputable</code> tells Lean not to try to produce a program. It does not change what the definition <em>means</em> or what the theorems say; it only says "this is mathematics, not an executable".</li>
+          <li><b><code>open Classical</code></b> lets the file use <em>classical logic</em><sup class="fn" id="fnref-classical"><a href="#fn-classical" aria-label="Note 18">18</a></sup>: every statement is true or false (the law of excluded middle), so <code>if</code> may test any statement, even one no program can decide. This is ordinary mathematics.</li>
+          <li><b>Axioms.</b> Lean reports which basic principles a proof uses. This one uses only the three standard ones: <code>propext</code> (two statements that imply each other are equal), <code>Quot.sound</code> (used to build quotients, such as the real numbers<sup class="fn" id="fnref-quotient"><a href="#fn-quotient" aria-label="Note 19">19</a></sup>) and <code>Classical.choice</code> (from any non-empty collection one may pick an element<sup class="fn" id="fnref-choice"><a href="#fn-choice" aria-label="Note 20">20</a></sup>; excluded middle follows from it). There is no <code>sorry</code>: no step is left unproved.</li>
+          <li><code>by …</code> starts a proof written with <em>tactics</em>, commands that transform the goal. The ones used here: <code>simp</code> (simplify by unfolding definitions and rewriting with known facts), <code>rw</code> (rewrite with an equation), <code>abel</code> (rearrange sums and differences of vectors), <code>norm_num</code> (arithmetic), <code>split_ifs</code> and <code>by_cases</code> (split into cases), <code>induction</code> (prove for 0, then from <span class="math">t</span> to <span class="math">t+1</span>), <code>fin_cases</code> (check each robot separately), <code>intro</code>/<code>rintro</code> (assume the hypothesis of the goal), <code>refine</code>/<code>exact</code> (supply the proof term), <code>have</code> (prove an intermediate fact), <code>rfl</code> (both sides are equal by definition).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="theorem">
+  <h2>Part 2. The theorem</h2>
+  <div class="statement">
+    <div class="label">Suzuki &amp; Yamashita, SIAM J. Comput. 1999, Theorem 3.1</div>
+    <p>For every deterministic algorithm for two oblivious robots, every coordinate frame of the first robot and every start with the robots apart, there are a frame for the second robot and a fair SSYNC schedule under which the robots are never at the same point.</p>
+  </div>
+  <div class="prose" style="display:grid;gap:12px">
+    <p>The Lean version is stronger than the usual statement. It holds even when every move is rigid (each robot always reaches its destination), and when the robots share a unit of distance and a sense of clockwise. The only freedom the adversary uses is that the robots disagree on which way is "forward": the second robot's frame is the first robot's frame turned by 180°.</p>
+    <p>The whole proof is one idea. With those frames, both robots see the same picture, so a deterministic algorithm sends them in exactly opposite directions. If both moving would make them meet, the adversary lets only one of them move.</p>
+  </div>
+</section>
+
+<section id="play">
+  <h2>Part 3. Play the adversary</h2>
+  <p class="prose">Pick an algorithm. Each robot sees the other in its own frame and moves where the algorithm says. The adversary chooses who moves, exactly as defined in the Lean file. The small arrows show each robot's local x-axis; they always point in opposite directions.</p>
+  <div class="sim">
+    <div class="stage">
+      <canvas id="cv" width="800" height="600" aria-label="Positions of the two robots"></canvas>
+      <div class="stage-foot">
+        <span><span class="r0">●</span> robot 0</span>
+        <span><span class="r1">●</span> robot 1</span>
+        <span>The view zooms to keep both robots in sight.</span>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="field">
+        <label class="label" for="alg">Algorithm f (view → destination)</label>
+        <select id="alg">
+          <option value="mid">Move to the midpoint: f(v) = v/2</option>
+          <option value="other">Move onto the other robot: f(v) = v</option>
+          <option value="third">Move a third of the way: f(v) = v/3</option>
+          <option value="past">Overshoot: f(v) = 1.5 v</option>
+          <option value="turn">Turn 40° and close in: f(v) = 0.7 · rot₄₀(v)</option>
+          <option value="stay">Stay put: f(v) = 0</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label" for="theta">Robot 0's frame: rotation <span id="thetaVal">0°</span></label>
+        <input id="theta" type="range" min="0" max="359" value="0">
+      </div>
+      <label class="check"><input id="fsync" type="checkbox"> <span>Ignore the adversary and move both robots every round (FSYNC)</span></label>
+      <div class="buttons">
+        <button id="stepBtn" class="primary">Step</button>
+        <button id="playBtn">Play</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+      <div class="readout" aria-live="polite">
+        <dl>
+          <dt>Round</dt><dd id="oRound">0</dd>
+          <dt>Moved</dt><dd id="oActive">–</dd>
+          <dt>Distance</dt><dd id="oGap">–</dd>
+        </dl>
+        <p class="rule-line" id="oRule">Press Step to play the first round.</p>
+      </div>
+      <div class="banner" id="oBanner" hidden></div>
+      <div class="log">
+        <table>
+          <thead><tr><th>t</th><th>moved</th><th>distance after</th></tr></thead>
+          <tbody id="logBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section>
+  <h2>Part 4. The proof, bottom up</h2>
+  <p class="prose">The file <code>MobilityMatters/Theorems/RendezvousSSync.lean</code> builds the proof from the ground up: first the objects (plane, robots, frames, algorithms), then one round, then whole runs, then the adversary's frames and schedule, then the facts about them, and only at the end the theorem. Each step shows the code Lean checked next to what it says; every name it uses was introduced in an earlier step or in Part 1.</p>
+  <div class="steps">
+
+    <div class="step">
+      <div class="why">
+        <h3>The objects</h3>
+        <p><code>P</code> is the plane, <code>other i</code> is the other robot (<code>i.rev</code> reverses <code>Fin 2</code>, swapping 0 and 1), an <code>Algorithm</code> is any map from a snapshot to a destination, and <code>Frames</code> gives each robot a fixed frame. The text between <code>/--</code> and <code>-/</code> is a comment for the reader; Lean ignores it.</p>
+      </div>
+      <pre><code class="lean">* robot `1`, if active, moves by `- g w`,
+
+because both see the same view. So `w` becomes `w - 2 • g w` when both move and
+`w - g w` when one moves. If `w - 2 • g w ≠ 0` the adversary activates both. Otherwise
+`g w = w - g w`, which is non-zero since `w ≠ 0`, and the adversary activates one robot,
+alternating between them. The robots are never at the same point.
+-/
+
+namespace MobilityMatters.Theorems
+
+open MobilityMatters.Schedule Classical
+
+/-- The plane. -/</code></pre>
+    </div>
+
+    <div class="step">
+      <div class="why">
+        <h3>One round, and a whole run</h3>
+        <p>A configuration <code>c</code> places each robot at a point. In a round, every active robot looks at the same configuration. It sees the other robot at <span class="math">L<sub>i</sub>(other − self)</span>, in coordinates centred on itself, and moves rigidly to <span class="math">self + L<sub>i</sub><sup>−1</sup>(f(view))</span>. The algorithm <code>f</code> is any function; an oblivious robot has nothing else to go on.</p>
+        <p><code>step</code> is one round: an active robot <code>i</code> sees <code>c (other i) - c i</code> in its frame, the algorithm answers, and <code>(L i).symm</code> turns the answer back into global coordinates. Both are <code>noncomputable</code> (see Part 1) because they compute with real numbers. <code>run</code> repeats rounds under a schedule <code>σ</code>, by recursion on time. <code>Gathers</code> only asks that the robots reach one point once. That is weaker than gathering, so proving it never happens is a stronger result.</p>
+      </div>
+      <pre><code class="lean">
+/-- The other robot. -/
+def other (i : Fin 2) : Fin 2 := i.rev
+
+/-- A deterministic oblivious algorithm: from the view (the other robot's position in
+the robot's local coordinates, centred on itself) to a destination in the same local
+coordinates. -/
+abbrev Algorithm := P → P
+
+/-- Fixed local frames: a linear isometry per robot (same unit of distance). -/
+abbrev Frames := Fin 2 → (P ≃ₗᵢ[ℝ] P)
+
+/-- One atomic SSYNC round: every robot in `act` looks at `c`, computes and moves
+rigidly to its destination; the others stay. -/
+noncomputable def step (f : Algorithm) (L : Frames) (act : Set (Fin 2)) (c : Fin 2 → P) :
+    Fin 2 → P :=
+  fun i =&gt; if i ∈ act then c i + (L i).symm (f (L i (c (other i) - c i))) else c i
+</code></pre>
+    </div>
+
+    <div class="step">
+      <div class="why">
+        <h3>Mirror frames</h3>
+        <p>Robot <span class="r0">0</span> keeps any frame <span class="math">L₀</span>. Robot <span class="r1">1</span> gets <span class="math">−L₀</span>, the same frame turned by 180°. Write <span class="math">w</span> for the vector from robot 0 to robot 1, and <span class="math">g(w) = L₀<sup>−1</sup>(f(L₀ w))</span> for robot 0's move.</p>
+      </div>
+      <pre><code class="lean">noncomputable def run (f : Algorithm) (L : Frames) (σ : RoundSchedule (Fin 2))
+    (c₀ : Fin 2 → P) : ℕ → Fin 2 → P
+  | 0 =&gt; c₀
+  | t + 1 =&gt; step f L (σ t) (run f L σ c₀ t)
+
+/-- `f` **gathers** from `c₀` under `σ` if the two robots are at the same point at some
+time. (Gathering also asks that they stay there; reaching one point is the weaker
+requirement, so the impossibility below is stronger.) -/
+def Gathers (f : Algorithm) (L : Frames) (σ : RoundSchedule (Fin 2)) (c₀ : Fin 2 → P) :
+    Prop :=
+  ∃ t, run f L σ c₀ t 0 = run f L σ c₀ t 1</code></pre>
+    </div>
+
+    <div class="step">
+      <div class="why">
+        <h3>Both robots see the same thing</h3>
+        <p>Robot 1 sees robot 0 at <span class="math">−L₀(−w) = L₀ w</span>: the same view as robot 0. So it computes the same local destination, and in global coordinates it moves by <span class="math">−g(w)</span>.</p>
+        <p class="tactics"><code>simp</code> unfolds the definitions and does the sign algebra. <code>split_ifs</code> treats "robot 1 moves" and "robot 1 stays" separately.</p>
+      </div>
+      <pre><code class="lean">/-! ## The adversary's frames -/
+
+/-- Robot `0` keeps the frame `L₀`; robot `1` gets `L₀` turned by 180°. -/
+noncomputable def mirrorFrames (L₀ : P ≃ₗᵢ[ℝ] P) : Frames :=
+  ![L₀, L₀.trans (LinearIsometryEquiv.neg ℝ)]
+
+/-- The move `g w` of robot `0` when the other robot is at `w` relative to it. -/
+noncomputable def g (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (w : P) : P := L₀.symm (f (L₀ w))
+
+/-- The vector from robot `0` to robot `1`. -/
+def gap (c : Fin 2 → P) : P := c 1 - c 0
+
+/-- Robot `0` moves by `g w`. -/
+theorem step_zero (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (act : Set (Fin 2)) (c : Fin 2 → P) :</code></pre>
+    </div>
+
+    <div class="step">
+      <div class="why">
+        <h3>How the gap changes</h3>
+        <p>Each active robot shrinks the gap by <span class="math">g(w)</span>. If both move, the new gap is <span class="math">w − 2g(w)</span>. If one moves, it is <span class="math">w − g(w)</span>, whichever robot it is.</p>
+        <p class="tactics"><code>split_ifs</code> gives four cases (who moves); <code>abel</code> closes each by rearranging sums of vectors.</p>
+      </div>
+      <pre><code class="lean">      if 0 ∈ act then c 0 + g f L₀ (gap c) else c 0 := by
+  simp [step, mirrorFrames, other, g, gap]
+
+/-- Robot `1` sees the same view as robot `0`, so it moves by `- g w`. -/
+theorem step_one (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (act : Set (Fin 2)) (c : Fin 2 → P) :
+    step f (mirrorFrames L₀) act c 1 =
+      if 1 ∈ act then c 1 - g f L₀ (gap c) else c 1 := by
+  simp only [step, mirrorFrames, other, g, gap]
+  split_ifs
+  · simp [LinearIsometryEquiv.trans_apply, sub_eq_add_neg]</code></pre>
+    </div>
+
+    <div class="step">
+      <div class="why">
+        <h3>The adversary</h3>
+        <p>If <span class="math">w − 2g(w) ≠ 0</span>, both robots move. Otherwise only one moves: robot 0 in even rounds, robot 1 in odd rounds. The adversary looks at the current configuration before choosing, so the run and the schedule are defined together, round by round.</p>
+        <p class="tactics"><code>run_advSchedule</code> checks, by induction on <span class="math">t</span>, that this run is the run of <code>f</code> under the schedule it produced.</p>
+      </div>
+      <pre><code class="lean">
+/-- The new gap after a round, for each possible set of active robots. -/
+theorem gap_step (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (act : Set (Fin 2)) (c : Fin 2 → P) :
+    gap (step f (mirrorFrames L₀) act c) =
+      gap c - ((if 0 ∈ act then g f L₀ (gap c) else 0) +
+        (if 1 ∈ act then g f L₀ (gap c) else 0)) := by
+  have h0 := step_zero f L₀ act c
+  have h1 := step_one f L₀ act c
+  unfold gap at *
+  rw [h0, h1]
+  split_ifs &lt;;&gt; abel
+
+/-! ## The adversary's schedule -/
+
+/-- The adversary: activate both robots unless that would make them meet; then activate
+one, robot `0` in even rounds and robot `1` in odd rounds. -/
+noncomputable def adversary (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (t : ℕ) (c : Fin 2 → P) :
+    Set (Fin 2) :=
+  if gap c - (2 : ℕ) • g f L₀ (gap c) ≠ 0 then Set.univ
+    else {if Even t then 0 else 1}
+
+/-- The run played against the adversary, and the schedule it produces. The schedule
+in round `t` depends on the configuration at time `t` (an adaptive adversary). -/
+noncomputable def advRun (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (c₀ : Fin 2 → P) :
+    ℕ → Fin 2 → P
+  | 0 =&gt; c₀
+  | t + 1 =&gt; step f (mirrorFrames L₀) (adversary f L₀ t (advRun f L₀ c₀ t))</code></pre>
+    </div>
+
+    <div class="step">
+      <div class="why">
+        <h3>The key step</h3>
+        <p>Suppose the robots are apart, so <span class="math">w ≠ 0</span>, and write <span class="math">v = g(w)</span>.</p>
+        <ul>
+          <li>If <span class="math">w − 2v ≠ 0</span>, both move, and the new gap is exactly that non-zero vector.</li>
+          <li>If <span class="math">w − 2v = 0</span>, then <span class="math">w = v + v</span>. One robot moves and the gap becomes <span class="math">w − v = v</span>. And <span class="math">v ≠ 0</span>, since otherwise <span class="math">w = 0</span>.</li>
+        </ul>
+        <p class="tactics"><code>by_cases h</code> makes the split. The <code>have</code> lines are the small facts above: <code>hw</code> is <span class="math">w = v + v</span>, <code>hv</code> is <span class="math">v ≠ 0</span>, <code>e</code> is <span class="math">w − v = v</span>.</p>
+      </div>
+      <pre><code class="lean">
+noncomputable def advSchedule (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (c₀ : Fin 2 → P) :
+    RoundSchedule (Fin 2) :=
+  fun t =&gt; adversary f L₀ t (advRun f L₀ c₀ t)
+
+/-- `advRun` is the execution of `f` under `advSchedule`. -/
+theorem run_advSchedule (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (c₀ : Fin 2 → P) (t : ℕ) :
+    run f (mirrorFrames L₀) (advSchedule f L₀ c₀) c₀ t = advRun f L₀ c₀ t := by
+  induction t with
+  | zero =&gt; rfl
+  | succ t ih =&gt; simp only [run, advRun, ih, advSchedule]
+
+/-- **The key step.** If the robots are apart, they are still apart after the
+adversary's round. -/
+theorem gap_ne_zero_step (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (t : ℕ) (c : Fin 2 → P)
+    (hc : gap c ≠ 0) :
+    gap (step f (mirrorFrames L₀) (adversary f L₀ t c) c) ≠ 0 := by
+  rw [gap_step]
+  by_cases h : gap c - (2 : ℕ) • g f L₀ (gap c) = 0
+  · -- one robot moves: the gap becomes `w - v = v`, and `v ≠ 0` because `w ≠ 0`
+    have hA : adversary f L₀ t c = {if Even t then 0 else 1} := by
+      unfold adversary; simp [h]
+    have hw : gap c = g f L₀ (gap c) + g f L₀ (gap c) := by
+      rw [two_nsmul, sub_eq_zero] at h; exact h
+    have hv : g f L₀ (gap c) ≠ 0 := by
+      intro hv; apply hc; rw [hw, hv, add_zero]
+    have e : gap c - g f L₀ (gap c) = g f L₀ (gap c) := by
+      rw [sub_eq_iff_eq_add]; exact hw
+    rw [hA]</code></pre>
+    </div>
+
+    <div class="step">
+      <div class="why">
+        <h3>Apart forever</h3>
+        <p>Induction on the round number. At time 0 the robots are apart by assumption. The key step carries "apart" from each round to the next.</p>
+      </div>
+      <pre><code class="lean">    · simp only [he, ↓reduceIte, Set.mem_singleton_iff, Fin.one_eq_zero_iff]
+      simp only [OfNat.ofNat_ne_one, ↓reduceIte, add_zero]
+      rw [e]; exact hv
+    · simp only [he, ↓reduceIte, Set.mem_singleton_iff]
+      simp only [zero_ne_one, ↓reduceIte, zero_add]
+      rw [e]; exact hv
+  · -- both robots move: the gap becomes `w - 2 • v`
+    have hA : adversary f L₀ t c = Set.univ := by unfold adversary; simp [h]
+    rw [hA]
+    simp only [Set.mem_univ, ↓reduceIte]</code></pre>
+    </div>
+
+    <div class="step">
+      <div class="why">
+        <h3>The schedule is fair SSYNC</h3>
+        <p>SSYNC needs a non-empty set of movers in every round, and every robot moving infinitely often. Every round moves both robots or one, so the set is never empty. For fairness, every robot moves in round <span class="math">t</span> or <span class="math">t + 1</span>. A single-robot round alternates with the parity of <span class="math">t</span>, and a both-robots round includes everyone.</p>
+        <p class="tactics"><code>fin_cases a</code> checks robot 0 and robot 1 separately, and <code>by_cases he : Even t</code> the two parities.</p>
+      </div>
+      <pre><code class="lean">
+/-- The robots are never at the same point. -/
+theorem advRun_apart (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (c₀ : Fin 2 → P) (h₀ : c₀ 0 ≠ c₀ 1)
+    (t : ℕ) : advRun f L₀ c₀ t 0 ≠ advRun f L₀ c₀ t 1 := by
+  have key : ∀ t, gap (advRun f L₀ c₀ t) ≠ 0 := by
+    intro t
+    induction t with
+    | zero =&gt; simp only [advRun, gap]; exact sub_ne_zero.mpr (Ne.symm h₀)
+    | succ t ih =&gt; exact gap_ne_zero_step f L₀ t _ ih
+  intro h
+  exact key t (by simp [gap, h])
+
+/-- In every round at least one robot is active, and every robot is active in round
+`t` or `t + 1`. -/
+theorem mem_adversary_or_succ (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (c c' : Fin 2 → P)
+    (t : ℕ) (a : Fin 2) : a ∈ adversary f L₀ t c ∨ a ∈ adversary f L₀ (t + 1) c' := by
+  classical
+  simp only [adversary]
+  split_ifs &lt;;&gt; simp_all [Nat.even_add_one] &lt;;&gt; fin_cases a &lt;;&gt;
+    by_cases he : Even t &lt;;&gt; simp_all</code></pre>
+    </div>
+
+    <div class="step">
+      <div class="why">
+        <h3>The frames are legal</h3>
+        <p>Both frames are isometries, so the robots share a unit of distance. Turning by 180° is the map <span class="math">−id</span>, with determinant <span class="math">(−1)² = 1</span> in the plane. So it keeps handedness: if robot 0's frame is a rotation, so is robot 1's, and the robots agree on clockwise.</p>
+        <p class="tactics"><code>LinearMap.det_smul</code> pulls the scalar <span class="math">−1</span> out as <span class="math">(−1)<sup>dim</sup></span>. <code>finrank_euclideanSpace_fin</code> says the dimension is 2.</p>
+      </div>
+      <pre><code class="lean">/-- The adversary's schedule is a legal SSYNC schedule: every round activates a
+non-empty set, and every robot is activated infinitely often. -/
+theorem advSchedule_isSSync (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (c₀ : Fin 2 → P) :
+    IsSSync (advSchedule f L₀ c₀) := by
+  classical
+  refine ⟨fun t =&gt; ?_, fun a t =&gt; ?_⟩
+  · simp only [advSchedule, adversary]
+    split_ifs &lt;;&gt; first | exact Set.univ_nonempty | exact Set.singleton_nonempty _
+  · rcases mem_adversary_or_succ f L₀ (advRun f L₀ c₀ t) (advRun f L₀ c₀ (t + 1)) t a with h | h
+    · exact ⟨t, le_rfl, h⟩
+    · exact ⟨t + 1, Nat.le_succ t, h⟩
+
+/-! ## The adversary's frames are allowed under every assumption of the theorem -/
+
+/-- Both frames have the same unit: they are isometries. -/
+theorem mirrorFrames_isometry (L₀ : P ≃ₗᵢ[ℝ] P) (i : Fin 2) (v : P) :</code></pre>
+    </div>
+
+    <div class="step">
+      <div class="why">
+        <h3>The theorem</h3>
+        <p>Put the pieces together. The adversary supplies the frames and the schedule. Each property comes from one of the lemmas above. If the robots met at some time <span class="math">t</span>, the run under the schedule would be <code>advRun</code>, where they are apart at every time.</p>
+      </div>
+      <pre><code class="lean">
+/-- Turning a frame by 180° keeps its handedness: in the plane, `-id` has determinant
+`(-1)² = 1`. So if `L₀` is a rotation, both frames are, and the robots share chirality. -/
+theorem det_mirror (L₀ : P ≃ₗᵢ[ℝ] P) :
+    LinearMap.det ((mirrorFrames L₀ 1).toLinearEquiv : P →ₗ[ℝ] P) =
+      LinearMap.det (L₀.toLinearEquiv : P →ₗ[ℝ] P) := by
+  have : ((mirrorFrames L₀ 1).toLinearEquiv : P →ₗ[ℝ] P) =
+      (-1 : ℝ) • (L₀.toLinearEquiv : P →ₗ[ℝ] P) := by
+    ext v; simp [mirrorFrames]
+  rw [this, LinearMap.det_smul, finrank_euclideanSpace_fin]
+  norm_num
+
+/-! ## The theorem -/
+
+/-- **Two oblivious robots cannot gather under SSYNC** (Suzuki–Yamashita).
+
+For every deterministic oblivious algorithm `f`, every frame `L₀` of robot `0` and every
+start with the robots apart, there are a frame for robot `1` (the same frame turned by
+180°: same unit, same chirality) and a fair SSYNC schedule under which the robots are
+never at the same point, although every move is rigid. -/
+theorem no_gathering_ssync (f : Algorithm) (L₀ : P ≃ₗᵢ[ℝ] P) (c₀ : Fin 2 → P)
+    (h₀ : c₀ 0 ≠ c₀ 1) :</code></pre>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="two">
+    <div>
+      <h2>Part 5. Why SSYNC matters</h2>
+      <p>Under FSYNC both robots always move, and "move to the midpoint" gathers in one round. Tick the FSYNC box above to see it. The proof needs the adversary's power to move just one robot. It uses that power only in the one situation where moving both would make them meet.</p>
+      <p>With a common compass (agreement on both axes) the mirror frames are not allowed, and the robots can gather.</p>
+    </div>
+    <div>
+      <h2>Scope of the result</h2>
+      <ul>
+        <li>Holds for every deterministic algorithm <code>f</code> and every start with the robots apart.</li>
+        <li>Holds with rigid moves, a common unit and common chirality, and frames that never change.</li>
+        <li>The adversary is adaptive: it chooses who moves after seeing the configuration.</li>
+        <li>Not covered: randomized algorithms, robots with lights (memory), or more than two robots.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="notes">
+  <h2>Notes on the mathematical terms</h2>
+  <ol class="notes">
+    <li id="fn-real"><b>Real numbers</b> (ℝ): all numbers on the number line, including fractions and numbers such as √2 and π that are not fractions. A real number is known exactly, not to a fixed number of decimal places. <a class="back" href="#fnref-real" aria-label="Back to text">↩</a></li>
+    <li id="fn-vector"><b>Vector</b>: an arrow with a length and a direction, but no fixed starting place. In the plane it is written as a pair <span class="math">(x, y)</span>: move <span class="math">x</span> to the right and <span class="math">y</span> up. Adding vectors chains the arrows; <span class="math">−v</span> is <span class="math">v</span> reversed. <a class="back" href="#fnref-vector" aria-label="Back to text">↩</a></li>
+    <li id="fn-scalar"><b>Scalar multiplication</b>: multiplying a vector by a number (a <em>scalar</em>) stretches it: <span class="math">a·(x, y) = (ax, ay)</span>. A negative scalar also reverses it. <a class="back" href="#fnref-scalar" aria-label="Back to text">↩</a></li>
+    <li id="fn-norm"><b>Norm</b> (length) <span class="math">‖v‖</span>: the length of the arrow, by Pythagoras <span class="math">√(x² + y²)</span>. It is never negative, and it is 0 only for the zero vector. Lean writes <code>‖v‖</code>. <a class="back" href="#fnref-norm" aria-label="Back to text">↩</a></li>
+    <li id="fn-euclid"><b>Euclidean space</b>: the space of tuples of real numbers with the usual (Pythagorean) distance. <code>EuclideanSpace ℝ (Fin 2)</code> is the 2-dimensional one, the plane: its points are indexed by the two coordinates <code>0</code> and <code>1</code>. <a class="back" href="#fnref-euclid" aria-label="Back to text">↩</a></li>
+    <li id="fn-function"><b>Function</b>: a rule <span class="math">f : A → B</span> that gives, for every element <span class="math">a</span> of the set <span class="math">A</span>, exactly one element <span class="math">f(a)</span> of <span class="math">B</span>. A configuration is a function from the set of robots to the plane. <a class="back" href="#fnref-function" aria-label="Back to text">↩</a></li>
+    <li id="fn-linear"><b>Linear map</b>: a map <span class="math">L</span> of the plane with <span class="math">L(u + v) = L u + L v</span> and <span class="math">L(a·v) = a·L v</span>. It sends the origin to the origin and straight lines through it to straight lines through it. Every linear map of the plane is given by a 2×2 matrix. <a class="back" href="#fnref-linear" aria-label="Back to text">↩</a></li>
+    <li id="fn-isometry"><b>Linear isometry</b>: a linear map that keeps every length, <span class="math">‖L v‖ = ‖v‖</span>. It then keeps all distances and angles too: it moves the plane rigidly around the origin, without stretching. "Iso-metry" means "same measure". Its matrix has orthonormal columns (an <em>orthogonal matrix</em>). <a class="back" href="#fnref-isometry" aria-label="Back to text">↩</a></li>
+    <li id="fn-rotref"><b>Rotation and reflection</b>: a rotation turns the plane about the origin by some angle θ, with matrix <span class="math">(cos θ, −sin θ; sin θ, cos θ)</span>. A reflection flips it across a line through the origin, like a mirror. Every linear isometry of the plane is exactly one of the two. <a class="back" href="#fnref-rotref" aria-label="Back to text">↩</a></li>
+    <li id="fn-inverse"><b>Inverse map</b> <span class="math">L<sup>−1</sup></span>: the map that undoes <span class="math">L</span>, so <span class="math">L<sup>−1</sup>(L v) = v</span>. Every isometry has one, which is again an isometry. In Lean, <code>L.symm</code>; the symbol <code>≃</code> in <code>≃ₗᵢ</code> records that the map is invertible (an <em>equivalence</em>). <a class="back" href="#fnref-inverse" aria-label="Back to text">↩</a></li>
+    <li id="fn-det"><b>Determinant</b>: a number attached to a linear map; for the matrix <span class="math">(a, b; c, d)</span> it is <span class="math">ad − bc</span>. Its absolute value is the factor by which areas are scaled, and its sign says whether orientation (clockwise vs. counter-clockwise) is kept (+) or flipped (−). Isometries keep area, so their determinant is ±1. For a scalar times a map, <span class="math">det(a·L) = a<sup>dim</sup>·det L</span>, where dim is the dimension (2 in the plane); Lean calls this <code>LinearMap.det_smul</code>. <a class="back" href="#fnref-det" aria-label="Back to text">↩</a></li>
+    <li id="fn-chirality"><b>Chirality</b> (handedness): agreement on which way is clockwise. Two frames have the same chirality when the map from one to the other is a rotation, that is, when their determinants are equal. <a class="back" href="#fnref-chirality" aria-label="Back to text">↩</a></li>
+    <li id="fn-neg"><b>The map v ↦ −v</b>: rotation by 180°, matrix <span class="math">(−1, 0; 0, −1)</span>, determinant <span class="math">(−1)(−1) − 0 = 1</span>. It is also <span class="math">(−1)·id</span>, a scalar times the identity map <span class="math">id(v) = v</span>. <a class="back" href="#fnref-neg" aria-label="Back to text">↩</a></li>
+    <li id="fn-nat"><b>Natural numbers</b> (ℕ): <span class="math">0, 1, 2, …</span>. Rounds are numbered by them, so a schedule is a function from ℕ. <a class="back" href="#fnref-nat" aria-label="Back to text">↩</a></li>
+    <li id="fn-set"><b>Set</b>: a collection of things, here of robots. With two robots there are four sets: ∅ (empty), {0}, {1}, {0, 1}. <em>Non-empty</em> means at least one element. <a class="back" href="#fnref-set" aria-label="Back to text">↩</a></li>
+    <li id="fn-adaptive"><b>Adaptive adversary</b>: an adversary whose choice in round <span class="math">t</span> may depend on everything that has happened up to round <span class="math">t</span>. Against a deterministic algorithm, it could equally fix the whole schedule in advance by simulating the run, so adaptivity is no extra power here. <a class="back" href="#fnref-adaptive" aria-label="Back to text">↩</a></li>
+    <li id="fn-recursion"><b>Recursion and induction</b>: to define something for every natural number, give its value at 0 and a rule for <span class="math">t + 1</span> from <span class="math">t</span>. To prove a statement for every natural number (<em>induction</em>), prove it for 0 and prove that it passes from <span class="math">t</span> to <span class="math">t + 1</span>. <a class="back" href="#fnref-recursion" aria-label="Back to text">↩</a></li>
+    <li id="fn-classical"><b>Classical logic and the law of excluded middle</b>: every statement is either true or false, even when no procedure can tell which. Lean's basic logic is <em>constructive</em> (a proof of "A or B" must say which); <code>Classical</code> adds excluded middle, as in ordinary mathematics. <a class="back" href="#fnref-classical" aria-label="Back to text">↩</a></li>
+    <li id="fn-quotient"><b>Quotient</b>: a set built by declaring some elements equal. Lean builds the real numbers as sequences of fractions that get closer and closer together (<em>Cauchy sequences</em>), two sequences being declared equal when their difference tends to 0. <a class="back" href="#fnref-quotient" aria-label="Back to text">↩</a></li>
+    <li id="fn-choice"><b>Axiom of choice</b>: a standard axiom of mathematics, saying that one may pick an element from every non-empty set at once, even without a rule for which. Lean's <code>Classical.choice</code> is this axiom; excluded middle can be derived from it (Diaconescu's theorem). <a class="back" href="#fnref-choice" aria-label="Back to text">↩</a></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Check it yourself</h2>
+  <pre><code>cd ~/Research/Lean
+lake exe cache get
+lake build MobilityMatters.Theorems.RendezvousSSync</code></pre>
+  <p class="prose">The proof is in <code>Lean/MobilityMatters/Theorems/RendezvousSSync.lean</code>, part of the Lean formalisation of the assumptions of the Mobility Matters atlas. The snippets on this page are copied from that file by <code>site/build.py</code>.</p>
+</section>
+</div>
+
+<script>
+(function () {
+  // Lean syntax colouring: comments and keywords.
+  var KW = /\b(theorem|def|noncomputable|abbrev|structure|by|fun|if|then|else|have|exact|intro|rintro|refine|rw|rwa|simp|simp_all|split_ifs|by_cases|induction|with|unfold|apply|abel|norm_num|ext|rcases|fin_cases|classical|first|show|rfl)\b/g;
+  function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  document.querySelectorAll("code.lean").forEach(function (el) {
+    // doc comments first, then line comments and keywords in the remaining code
+    el.innerHTML = el.textContent.split(/(\/-[\s\S]*?-\/)/).map(function (part) {
+      if (part.indexOf("/-") === 0) return '<span class="cm">' + esc(part) + "</span>";
+      return part.split("\n").map(function (line) {
+        var i = line.indexOf("--");
+        var code = i >= 0 ? line.slice(0, i) : line;
+        var cm = i >= 0 ? '<span class="cm">' + esc(line.slice(i)) + "</span>" : "";
+        return esc(code).replace(KW, '<span class="kw">$1</span>') + cm;
+      }).join("\n");
+    }).join("");
+  });
+
+  // ---- The simulation follows the Lean model exactly ----
+  var ALGS = {
+    mid: function (v) { return [v[0] / 2, v[1] / 2]; },
+    other: function (v) { return [v[0], v[1]]; },
+    third: function (v) { return [v[0] / 3, v[1] / 3]; },
+    past: function (v) { return [1.5 * v[0], 1.5 * v[1]]; },
+    turn: function (v) { var r = rot(v, 40 * Math.PI / 180); return [0.7 * r[0], 0.7 * r[1]]; },
+    stay: function () { return [0, 0]; }
+  };
+  function rot(v, a) { var c = Math.cos(a), s = Math.sin(a); return [c * v[0] - s * v[1], s * v[0] + c * v[1]]; }
+  function sub(a, b) { return [a[0] - b[0], a[1] - b[1]]; }
+  function add(a, b) { return [a[0] + b[0], a[1] + b[1]]; }
+  function norm(v) { return Math.hypot(v[0], v[1]); }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var cv = $("cv"), ctx = cv.getContext("2d");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var MAX_ROUNDS = 400;
+  var state, anim = null, timer = null;
+
+  function theta() { return (+$("theta").value) * Math.PI / 180; }
+  // L0 = rotation by theta; L1 = -L0 (the mirror frame). Inverses alongside.
+  function L(i, v) { var r = rot(v, theta()); return i === 0 ? r : [-r[0], -r[1]]; }
+  function Linv(i, v) { var r = rot(v, -theta()); return i === 0 ? r : [-r[0], -r[1]]; }
+
+  function reset() {
+    stop();
+    state = { t: 0, c: [[-1, 0], [1, 0.25]], trail: [], gathered: false };
+    $("logBody").innerHTML = "";
+    $("oRound").textContent = "0";
+    $("oActive").textContent = "–";
+    $("oGap").textContent = fmt(norm(sub(state.c[1], state.c[0])));
+    $("oRule").textContent = "Press Step to play the first round.";
+    $("oBanner").hidden = true;
+    view = null;
+    draw(state.c);
+  }
+
+  function fmt(x) { return x === 0 ? "0" : (x >= 1e-3 && x < 1e4 ? x.toFixed(4) : x.toExponential(3)); }
+
+  // One round of `step`, with the adversary of the Lean file choosing `act`.
+  function round() {
+    if (state.gathered || state.t >= MAX_ROUNDS) return;
+    var f = ALGS[$("alg").value];
+    var c = state.c;
+    var w = sub(c[1], c[0]);
+    var g = Linv(0, f(L(0, w)));
+    var both = sub(w, [2 * g[0], 2 * g[1]]);
+    var act, why;
+    if ($("fsync").checked) {
+      act = [0, 1]; why = "FSYNC: both robots move every round; there is no adversary.";
+    } else if (norm(both) > 1e-12 * norm(w)) {
+      act = [0, 1]; why = "w − 2g(w) ≠ 0, so the adversary moves both robots.";
+    } else {
+      act = [state.t % 2 === 0 ? 0 : 1];
+      why = "w − 2g(w) = 0: both moving would make them meet, so only robot " + act[0] + " moves.";
+    }
+    var next = c.map(function (p, i) {
+      if (act.indexOf(i) < 0) return p;
+      var view = L(i, sub(c[1 - i], p));
+      return add(p, Linv(i, f(view)));
+    });
+    // Re-centre on the midpoint. The algorithm only sees differences, so this changes
+    // nothing in the model, and it keeps full floating-point precision as the robots close in.
+    var m = [(next[0][0] + next[1][0]) / 2, (next[0][1] + next[1][1]) / 2];
+    next = next.map(function (p) { return sub(p, m); });
+    c = c.map(function (p) { return sub(p, m); });
+    state.trail = state.trail.map(function (cc) { return cc.map(function (p) { return sub(p, m); }); });
+    state.trail.push(c);
+    if (state.trail.length > 40) state.trail.shift();
+    state.t += 1;
+    var d = norm(sub(next[1], next[0]));
+    var label = act.length === 2 ? "both" : "robot " + act[0];
+    $("oRound").textContent = String(state.t);
+    $("oActive").textContent = label;
+    $("oGap").textContent = fmt(d);
+    $("oRule").textContent = why;
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>" + state.t + "</td><td>" + label + "</td><td class=\"num\">" + fmt(d) + "</td>";
+    $("logBody").prepend(tr);
+    if (d <= 1e-12 * norm(w)) {
+      state.gathered = true;
+      $("oBanner").hidden = false;
+      $("oBanner").textContent = "Gathered in round " + state.t + ". This can happen only without the adversary.";
+      stop();
+    } else if (state.t >= MAX_ROUNDS) {
+      $("oBanner").hidden = false;
+      $("oBanner").textContent = "Still apart after " + MAX_ROUNDS + " rounds. The proof covers every round, forever.";
+      stop();
+    }
+    animate(c, next);
+    state.c = next;
+  }
+
+  // ---- drawing ----
+  var view = null;
+  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function fitView(c) {
+    var cx = (c[0][0] + c[1][0]) / 2, cy = (c[0][1] + c[1][1]) / 2;
+    var span = Math.max(norm(sub(c[1], c[0])), 1e-300);
+    return { cx: cx, cy: cy, scale: 0.45 * Math.min(cv.width, cv.height) / span };
+  }
+  function draw(c) {
+    var W = cv.width, H = cv.height;
+    var target = fitView(c);
+    view = target;
+    ctx.fillStyle = css("--surface");
+    ctx.fillRect(0, 0, W, H);
+    function toPx(p) { return [W / 2 + (p[0] - view.cx) * view.scale, H / 2 - (p[1] - view.cy) * view.scale]; }
+    // faint grid through the midpoint
+    ctx.strokeStyle = css("--rule"); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.moveTo(W / 2, 0); ctx.lineTo(W / 2, H); ctx.stroke();
+    // trail
+    state.trail.forEach(function (cc, k) {
+      var a = (k + 1) / (state.trail.length + 1) * 0.35;
+      [0, 1].forEach(function (i) {
+        var p = toPx(cc[i]);
+        if (p[0] < -20 || p[0] > W + 20 || p[1] < -20 || p[1] > H + 20) return;
+        ctx.globalAlpha = a; ctx.fillStyle = css(i === 0 ? "--r0" : "--r1");
+        ctx.beginPath(); ctx.arc(p[0], p[1], 5, 0, 2 * Math.PI); ctx.fill();
+      });
+    });
+    ctx.globalAlpha = 1;
+    // segment between robots
+    var a = toPx(c[0]), b = toPx(c[1]);
+    ctx.setLineDash([6, 6]); ctx.strokeStyle = css("--muted");
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.setLineDash([]);
+    // robots with their local x-axis
+    [0, 1].forEach(function (i) {
+      var p = toPx(c[i]);
+      var ax = Linv(i, [1, 0]); // local x-axis in global coordinates
+      var col = css(i === 0 ? "--r0" : "--r1");
+      ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2;
+      var ex = p[0] + 34 * ax[0], ey = p[1] - 34 * ax[1];
+      ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(ex, ey); ctx.stroke();
+      var ang = Math.atan2(ey - p[1], ex - p[0]);
+      ctx.beginPath(); ctx.moveTo(ex, ey);
+      ctx.lineTo(ex - 9 * Math.cos(ang - 0.4), ey - 9 * Math.sin(ang - 0.4));
+      ctx.lineTo(ex - 9 * Math.cos(ang + 0.4), ey - 9 * Math.sin(ang + 0.4));
+      ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.arc(p[0], p[1], 9, 0, 2 * Math.PI); ctx.fill();
+      ctx.font = "600 15px " + css("--font-body");
+      ctx.fillStyle = css("--ink");
+      ctx.fillText("robot " + i, p[0] + 12, p[1] + 24);
+    });
+    // scale bar
+    ctx.fillStyle = css("--muted"); ctx.font = "13px " + css("--font-mono");
+    ctx.fillText("distance " + fmt(norm(sub(c[1], c[0]))), 14, H - 14);
+  }
+  function animate(from, to) {
+    if (reduce) { draw(to); return; }
+    var t0 = performance.now(), dur = 420;
+    if (anim) cancelAnimationFrame(anim);
+    function frame(now) {
+      var s = Math.min(1, (now - t0) / dur);
+      var e = s < 0.5 ? 2 * s * s : 1 - Math.pow(-2 * s + 2, 2) / 2;
+      var mid = [0, 1].map(function (i) { return [from[i][0] + e * (to[i][0] - from[i][0]), from[i][1] + e * (to[i][1] - from[i][1])]; });
+      // keep the zoom steady while moving: fit the larger of the two configurations
+      var dFrom = norm(sub(from[1], from[0])), dTo = norm(sub(to[1], to[0])), dMid = norm(sub(mid[1], mid[0]));
+      draw(dMid > 1e-9 * Math.max(dFrom, dTo) ? mid : to);
+      if (s < 1) anim = requestAnimationFrame(frame); else { anim = null; draw(to); }
+    }
+    anim = requestAnimationFrame(frame);
+  }
+
+  function stop() { if (timer) { clearInterval(timer); timer = null; } $("playBtn").textContent = "Play"; }
+  $("stepBtn").addEventListener("click", function () { stop(); round(); });
+  $("playBtn").addEventListener("click", function () {
+    if (timer) { stop(); return; }
+    $("playBtn").textContent = "Pause";
+    round();
+    timer = setInterval(round, reduce ? 250 : 600);
+  });
+  $("resetBtn").addEventListener("click", reset);
+  $("alg").addEventListener("change", reset);
+  $("fsync").addEventListener("change", reset);
+  $("theta").addEventListener("input", function () {
+    $("thetaVal").textContent = $("theta").value + "°";
+    draw(state.c);
+  });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () { draw(state.c); });
+  reset();
+})();
+</script>
+</body>
+</html>

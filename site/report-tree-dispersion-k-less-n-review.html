@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referee report: proof/tree-dispersion-k-less-n.md · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="report-tree-dispersion-k-less-n.html">Rooted dispersion of $k&lt;n$ agents on a tree of height $D$: is $\Theta(\min(k,D^2))$ the answer?</a><span aria-hidden="true">›</span><span>Referee report</span></nav>
+<header class="rep-head">
+<h1>Referee report: <code>proof/tree-dispersion-k-less-n.md</code></h1>
+<p class="ref-callout"><span class="ref-k">Referee report on</span><a href="report-tree-dispersion-k-less-n.html">Rooted dispersion of $k&lt;n$ agents on a tree of height $D$: is $\Theta(\min(k,D^2))$ the answer?</a><span class="badge partial">Partly solved</span></p>
+<div class="row"><span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/tree-dispersion-k-less-n-review.md">source</a></span></div>
+<details class="contents" open><summary>Contents <span class="n">5 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#verdict-in-one-paragraph">Verdict in one paragraph</a><a href="#errors-and-gaps">Errors and gaps</a><a href="#detailed-checks">Detailed checks</a><a href="#literature">Literature</a><a href="#required-changes-summary">Required changes (summary)</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Referee checks: <code>search/tree-k-less-n/review/adversarial.py</code>. It imports the author's <code>sim.run</code> and runs on adversarial trees: a deep path with a wide star, spiders, caterpillars, stars at several depths and complete trees, with $k$ around the switch point $h_k\approx\lceil\sqrt k\rceil$ and $k\le 400$. It took about 12 CPU-seconds.</p><section id="verdict-in-one-paragraph"><header><h2>Verdict in one paragraph</h2></header><div class="prose"><p>The mathematics is essentially right, and the headline answer stands: $O(\min(k,D^2))$ is achievable in the local model, and $\Theta(\min(k,D^2))$ is tight at both ends. But one stated bound is <b>false as written</b>. Theorem 1 claims time at most $\min(h_k^2,\ S(S+1)+2k)$. In a phase-2 run the time is about $3k$, while $h_k^2$ can be as small as $(S+1)^2\approx k$. The asymptotic claim $O(\min(h_k^2,k))$ is correct, with constant 4. There is one load-bearing model point to make explicit (terminated agents visible); it has a cheap fix. There are several small corrections. Theorems 2 and 3 are correct, with minor caveats.</p><div class="table-wrap"><table><thead><tr><th>claim</th><th>verdict</th></tr></thead><tbody><tr><td>§1 model</td><td>Matches the survey variant <code>tree-rooted</code>: static, undirected, $k\le n$, IDs, local, sync, tree, rooted. The terminated-agent visibility assumption needs a remark (E2).</td></tr><tr><td>Lemma 1 (phase 1, exact time $h_k^2$)</td><td><b>Correct.</b> I checked the schedule, the convergecast, the done wave and the flow by hand; see the details below.</td></tr><tr><td>Lemma 2 (phase 2, $\le 2(k-1)$ rounds)</td><td><b>Correct.</b> This is Augustine–Moses's <i>Path-Ring-Tree-LogN</i>, which should be credited (E3).</td></tr><tr><td>Theorem 1, bound $\min(h_k^2, S(S+1)+2k)$</td><td><b>False as stated</b> (E1). The correct statement is $T=h_k^2$ if $h_k\le S$, else $T\le S(S+1)+2k-2\le 3k+3\sqrt k$; in all cases $T\le 4\min(h_k^2,k)$.</td></tr><tr><td>Theorem 1, memory $O(\log k+\log\Delta)$ + ID</td><td><b>Correct</b>, under the stated within-round convention.</td></tr><tr><td>Theorem 2(a)</td><td><b>Correct.</b></td></tr><tr><td>Theorem 2(b)</td><td><b>Correct.</b> The hypotheses of Lemma 4.1 transfer from Theorem A; the padding is legal; $\lvert T^*\rvert&lt;k$ implies not dispersed.</td></tr><tr><td>Theorem 3 and its Corollary</td><td><b>Correct</b>, with one unstated hypothesis: $\mathcal A$ must not use knowledge of $n$ (E5). The Corollary's arithmetic checks out.</td></tr><tr><td>Literature</td><td><b>Adequate.</b> No source found that states $O(\min(k,D^2))$.</td></tr></tbody></table></div></div></section><section id="errors-and-gaps"><header><h2>Errors and gaps</h2></header><div class="prose"><p><b>E1 (substantive; Status §0 bullet 1, Theorem 1 statement in §4.2, §4.4).</b> The claim "terminates within $\min(h_k^2,\ S(S+1)+2k)\le\min(h_k^2,3k+3\sqrt k+3)$" is false.</p><p><i>Counterexample.</i> Take $k=n=16$, so $S=4$, $P=20$. The tree is the path $v_0\cdots v_4$ with 11 leaves at $v_4$. Then $h_k=5$, $h_k^2=25$, and the algorithm takes <b>47</b> rounds in the author's own simulator. In the referee sweep, 570 of 1 313 phase-2 runs had $T&gt;h_k^2$; the smallest was $k=4$ with $T=11&gt;9$.</p><p>The proof itself only shows "$\le 4h_k^2$ for $k\ge16$". The simulator never tested the min claim: <code>check</code> and <code>stats.py</code> test $h_k^2$ only when $h_k\le S$.</p><p><i>Fix.</i> State: "$T=h_k^2$ if $h_k\le\lceil\sqrt k\rceil$; otherwise $T\le S(S+1)+2k-2\le3k+3\sqrt k$. In all cases $T\le4\min(h_k^2,k)$, for every $k\ge1$."</p><p><i>Proof of the fix.</i> * In phase 2, $h_k\ge S+1$ gives $h_k^2&gt;k$, so $\min(h_k^2,k)=k$. Also $S^2+S\le 2k+2$ for all $k\ge2$: check $k\le 9$ directly, and for $k\ge 9$ use $S&lt;\sqrt k+1$. * In phase 1, $T=h_k^2\le S^2\le(\sqrt k+1)^2\le4k$. * The sweep's maximum of $T/\min(h_k^2,k)$ was 3.6, at $k=5$.</p><p>The asymptotic claims ($O(\min(h_k^2,k))$, §4.4) are unaffected. Also, Lemma 2 gives $P+2k-2$, which is slightly sharper than the stated $S(S+1)+2k$.</p><p><b>E2 (model; §1 and Caveats).</b> "Terminated agents remain visible" is load-bearing: * Phase 2 detects an occupied node by seeing an agent there. The root agent terminates at round 0, and the tour passes through the root repeatedly. * All of $B(S)$ is terminated at round $P$.</p><p>Augustine–Moses (arXiv 1707.05629, §4.1) point out exactly this danger: their <i>Path-Ring-Tree-LogN</i> keeps a $2n$ round counter because "if a robot terminates early, … another robot may also choose to settle at that node". So the convention differs from at least one of the sources cited for the model.</p><p><i>Cheap fix.</i> In a run that reaches phase 2, the root agent and every phase-1 agent stay idle, settled and visible until round $P+2k-2$, which every agent can compute from $k$, and terminate then. The phase-1 done wave ends everything at $h_k^2$, so no visibility is needed afterwards. The time bounds are unchanged. With this change Theorem 1 holds whether or not terminated agents are visible. Either add this, or flag the assumption in the Theorem 1 statement, not only in the Caveats.</p><p><b>E3 (attribution; §3, §4.2 Phase 2, Literature table).</b> Phase 2 is Augustine–Moses's <i>Path-Ring-Tree-LogN</i>: leave by $(p+1)\bmod\deg$, and settle when the node is empty. They prove $\le2n$ rounds for $k=n$. Lemma 2's $2(k-1)$ bound for $k&lt;n$ (via "visited nodes are occupied") is a small, correct extension, but the walk should be credited.</p><p><b>E4 (minor; Lemma 1 / done wave wording).</b> "Settled agents terminate at home at $\rho=d$" is correct only if the agent terminates <i>after</i> the communication step of that round. Its children read $\mathit{done}$ from it, and at $d=i-1$ the explorers read its $\mathit{up}$ port, in that same round. The simulator does this: <code>newrole</code> is applied after the loop. Say so in the text.</p><p><b>E5 (minor; Theorem 3).</b> The coupling of the runs on $T$ and $T_U$ needs $\mathcal A$ to use no knowledge of $n$, nor of $D$ or $\Delta$ beyond what it observes. If it did, the two runs would get different inputs. * BFDN$_\ell$ satisfies this (it is online, with no parameters). * Cosson–Massoulié describe their algorithm for an "unknown tree"; I found no use of $n$, but I did not read the full algorithm.</p><p>Add the hypothesis "$\mathcal A$ is oblivious to $n$". The off-by-one is harmless: the argument actually gives $\tau\le E_{\mathcal A}(k-1,D)$, so the $+1$ is slack.</p><p><b>E6 (minor; simulator description, §5).</b> <code>sim.py</code> builds <code>snap</code> but never uses it. Agents read the live states of co-located agents. I checked that no value written in the current round is read in a way the protocol forbids: $\mathit{done}$ goes from explorers to depth-1 agents within a round, which is intra-round communication and allowed; $F$ values are from earlier rounds. So the results are valid, but the description "from a snapshot" is inaccurate. The comment "relabel so that the root is a random node" in <code>random_tree</code> is also stale.</p><p><b>E7 (minor; Status §0).</b> "Each half was known separately ($O(D^2)$ … Kshemkalyani–Molla–Sharma)": their $D$ is the <b>diameter</b> (Thm 1.3, "diameter $D$"), not the height. This is harmless, since the height is at most the diameter, which is at most twice the height. It is worth one clause.</p></div></section><section id="detailed-checks"><header><h2>Detailed checks</h2></header><div class="prose"><h3>Theorem 1, phase 1</h3><ul><li><b>Schedule.</b> Stage $i$ has $2i$ rounds.<ul><li>A settled agent at depth $d$ is at its parent at $\rho=d-1$, home at $\rho=d$, home at $2i-d$, and at its parent at $2i+1-d$.</li><li>The parent at depth $d-1$ is home at $\rho=d-1$ and at $2i-(d-1)=2i+1-d$, so both meetings happen.</li><li>Down-sweep rounds ($\le d\le i-1$) and convergecast rounds ($\ge i+1$) are disjoint.</li><li>The depth-1 agent ends at the root at $\rho=2i$, which is $\rho=0$ of stage $i+1$, exactly when the root's explorers need its report.</li><li>A depth-2 agent returns home at $\rho=2i$ and moves up in round $0$ of the next stage. This is consistent.</li><li>Newly settled depth-$i$ agents are home at $\rho=i=2i-d$ and report at $\rho=i+1$, when the depth-$(i-1)$ parent is home.</li></ul></li><li><b>Global demand with local communication.</b> Only the root's explorers need the global number $F(\mathrm{root})$. It is assembled by the convergecast of the previous stage, which is pipelined up the levels in rounds $i+1,\dots,2i$. The done bit is pushed down by the next down-sweep, which reaches every settled agent because every settled agent takes part in every down-sweep. This is correct.</li><li><b>Done first at $i=h_k$.</b> $k_i=k-\lvert B(i-1)\rvert$ and $F(\mathrm{root})$ is the number of depth-$i$ nodes, so $k_i\le F(\mathrm{root})$ if and only if $\lvert B(i)\rvert\ge k$. $F(\mathrm{root})=0$ with $k_i\ge1$ would force $k&gt;n$. The time is exactly $i(i-1)+i=h_k^2$.</li><li><b>Switch without knowing $D$.</b> $S$ is a function of $k$, and every agent knows $t$. At $P=S(S+1)$, $I_{S+1}$ holds (the depth-1 agents are at the root, all others are home), so "go home and terminate" is well defined.</li><li><b>Memory.</b><ul><li>The counters are bounded by $P+2k=O(k)$.</li><li>$F$ can be capped at $k$: $\min(k,\cdot)$ commutes with the capped sums, and the greedy never sends more than $k$.</li><li>The port choice by rank and prefix sums is computed by streaming over co-located agents, under the same convention as Augustine–Moses and Kshemkalyani et al.</li><li>This is fine.</li></ul></li></ul><h3>Theorem 1, phase 2</h3><ul><li>The right-hand Euler tour of a tree visits a connected subtree after $t$ steps, with $t\le2\lvert E_t\rvert$.</li><li>While the group is non-empty, every visited node is occupied, so at most $k-1$ nodes have been visited. Hence the group is empty after at most $2k-3$ steps.</li><li>The group starts at $P+1$, so all agents have terminated by $P+2k-2$. The simulator confirms $T\le P+2k-2$ in all 1 313 adversarial phase-2 runs.</li><li>The worst constant observed was $T/k=3.6$, at $k=5$.</li></ul><h3>Simulation (adversarial)</h3><p>The referee ran 1 931 runs: * trees: a path to depth $S-1,S,S+1,S+2,2S,k-1$ with a star of $k-d$ leaves and an optional deep tail; spiders with $2..k$ legs; caterpillars; several stars along a long path; complete binary and ternary trees; * $k\in\{2,\dots,39\}$ plus 15 values up to 400.</p><p>Results: * all runs dispersed and terminated, with no stranded explorer and no schedule assertion failing; * every phase-1 run ended at exactly $h_k^2$ (618 runs); * every phase-2 run ended within $P+2k-2$; * 570 runs violated the literal $\min$ bound (E1).</p><h3>Theorem 2</h3><ul><li><b>(a).</b> The broom has one node per depth $&lt;D$, so $k$ distinct nodes need depth $\ge\min(k-1,D)$. This holds for randomised algorithms too. Correct.</li><li><b>(b), hypotheses.</b><ul><li>Theorem A verified the hypotheses of Lemma 4.1 for $(n',L,m)$ against any number of agents up to $3n'$.</li><li>Here $n'=k'=\lfloor k/2\rfloor$, and $k\le2k'+1\le3k'$. The inequalities $k'\ge L16^m$ and $m\ge2$ use only $(D+1)^{12}\le k'$.</li><li>The revealer's actions depend only on $(k',L,m)$ and the agents' positions, so they transfer verbatim.</li></ul></li><li><b>(b), "fewer than $k$ revealed implies not dispersed".</b><ul><li>By the §4.2 repair, $\lvert T_{t^*}\rvert\le\frac76k'\le\frac7{12}k&lt;k$.</li><li>At every round $s\le t^*$ the agents stand on visited nodes, and visited nodes are in $T_s\subseteq T_{t^*}$, so fewer than $k$ distinct nodes are occupied.</li><li>This holds independently of the remark about $v$, which is true but not needed.</li></ul></li><li><b>(b), padding.</b> The padding is at a leaf $w$ that appeared at $t^*$ and is unvisited. It needs $r\ge k-\frac7{12}k-D\ge1$, which holds since $D\le k'^{1/12}$. The final height is exactly $D$ and the size exactly $n$. Any $n\ge k$ is allowed. Legal.</li><li><b>(b), the two regimes.</b> $m=D-1$ for $D\lesssim c\ln k/\ln\ln k$ ($c&lt;1/6$, $k$ large), which gives $\binom{D-1}2$. Otherwise $m=\lfloor\ln k'/(6\ln(D+1))\rfloor\ge2$, and $L\binom m2\ge(D-1)(m-1)/4$. Correct.</li><li><b>(b), transfer to the local model.</b> It transfers via Augustine–Moses §3.1 and Kshemkalyani et al. Thm 2.3: a local, anonymous, port-labelled algorithm is a strong-model strategy, and the revealer chooses the port numbers. Fine.</li></ul><h3>Theorem 3</h3><ul><li>A node $x\in U$ that is unvisited at $\tau-1$ and has children in $T$ exists.</li><li>The runs on $T$ and $T_U$ agree up to $\tau-1$: every node visited by then has the same children in both trees.</li><li>If $\tau-1\ge E_{\mathcal A}(k-1,D)$, the run on $T$ would have visited $x$ by $\tau-1$, a contradiction.</li><li>Then $\ge k$ known nodes, each within distance $2D$, can be matched to the agents with unlimited central control. Correct (with E5).</li></ul><p><b>Corollary checks.</b> * BFDN$_\ell$ (Thm 8): $4n/k^{1/\ell}+2^{\ell+1}(\ell+1+\min(\log\Delta,\log k/\ell))D^{1+1/\ell}$. With $n&lt;k$ this gives the stated forms. * For $D\le\sqrt k$: $\sqrt k=o(D^2)$ if and only if $D=\omega(k^{1/4})$, and then $D^{3/2}\log k=o(D^2)$. * For $\sqrt k\le D\le k^{1-\varepsilon}$: $(1-\varepsilon)(1+1/\ell)&lt;1$ if and only if $\ell&gt;(1-\varepsilon)/\varepsilon$. * Cosson–Massoulié Thm 1.2 is $2n/k+O(D\log^2k)$ with $k\ge2$. Its model ("an edge is revealed when an agent becomes adjacent to it") is the strong model. It is still a preprint, as the report says.</p></div></section><section id="literature"><header><h2>Literature</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>paper</th><th>model</th><th>result</th><th>answers / implies?</th></tr></thead><tbody><tr><td>Augustine–Moses, arXiv 1707.05629</td><td>local, IDs, $k=n$, knows $n$</td><td>Rooted-Tree-LogN $O(D^2)$; Path-Ring-Tree-LogN $\le2n$ (Euler walk)</td><td>Phase 1 adapts the former; phase 2 is the latter (E3).</td></tr><tr><td>Kshemkalyani–Molla–Sharma (arXiv 1909.01957, JPDC)</td><td>local rooted tree; $D$ = diameter</td><td>Thm 1.3(a): $k\le n$, $O(D^2)$, $O(\max(D,\Delta\log k))$ bits; Thm 2.3: $\Omega(D^2)$ for $k=n$</td><td>Verified as the report quotes it. Does not give $\min(k,D^2)$.</td></tr><tr><td>Sudo et al., arXiv 2310.04376 / DC 2025</td><td>local, rooted</td><td>$O(k)$ with $O(\Delta+\log k)$; $O(k\log k)$ with $O(\log(k+\Delta))$</td><td>Verified as quoted.</td></tr><tr><td>Kshemkalyani–Kumar–Molla–Sharma, arXiv 2503.16216</td><td>local, sync</td><td>$O(k)$, $O(\log(k+\Delta))$</td><td>Verified as quoted.</td></tr><tr><td>BFDN (Cosson–Massoulié–Viennot), Thm 8</td><td>strong</td><td>as quoted</td><td>Verified.</td></tr><tr><td>Cosson–Massoulié 2026, Thm 1.2</td><td>strong (edges revealed on adjacency)</td><td>$2n/k+O(D\log^2k)$</td><td>Verified as quoted; preprint.</td></tr></tbody></table></div><p>An extended web search for an $O(\min(k,D^2))$ statement, or a $k&lt;n$ tree lower bound, found nothing beyond these papers.</p><p><b>Verdict:</b> I agree with the report's novelty assessment (medium-high).</p><p><b>Not accessed:</b> the ICPP 2026 brief announcement; the TCS version of Disser et al. (as in the earlier review).</p></div></section><section id="required-changes-summary"><header><h2>Required changes (summary)</h2></header><div class="prose"><ol><li><b>E1:</b> replace the $\min(h_k^2,\cdot)$ bound everywhere (§0, the Theorem 1 statement, Remark (i) context) by the case statement and $T\le4\min(h_k^2,k)$. Make <code>stats.py</code> or <code>sim.py</code> assert the corrected bound.</li><li><b>E2:</b> either delay termination to round $P+2k-2$ in phase-2 runs (preferred: it removes the visibility assumption), or state the visibility assumption in Theorem 1 itself and note the contrast with Augustine–Moses.</li><li><b>E3:</b> credit Path-Ring-Tree-LogN for phase 2.</li><li><b>E4–E7:</b> wording fixes as above.</li></ol><p>With these changes, Theorems 1–3 and the answer in §4.4 are correct. Confidence: high for Theorems 1 (corrected) and 2, and high for Theorem 3's reduction.</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="report-tree-dispersion-k-less-n.html">← the report</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/tree-dispersion-k-less-n-review.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

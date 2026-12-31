@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: GridTwoRobots.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-GridTwoRobots.html">Formalization</a> · <code>MobilityMatters/Theorems/GridTwoRobots.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Theorems.GridThreeRobotsTwoColours</span>
+<span id="L4"><a href="#L4">   4</a> </span>
+<span id="L5"><a href="#L5">   5</a> @[expose] public section</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> set_option linter.unusedVariables false</span>
+<span id="L8"><a href="#L8">   8</a> </span>
+<span id="L9"><a href="#L9">   9</a> /-!</span>
+<span id="L10"><a href="#L10">  10</a> # Two robots cannot explore a grid terminally (FSYNC, `φ = 1`, no chirality): the local part</span>
+<span id="L11"><a href="#L11">  11</a> </span>
+<span id="L12"><a href="#L12">  12</a> Linkage (audit task 328): class (d), superseded.  This file works in its own shape model on top</span>
+<span id="L13"><a href="#L13">  13</a> of `GridThreeRobotsTwoColours.lean`; the proof of the report&#x27;s Theorem 1 that answers the row</span>
+<span id="L14"><a href="#L14">  14</a> `open_grid_fsync_stop_exploration_luminous_0` (record</span>
+<span id="L15"><a href="#L15">  15</a> `exploration-luminous/grid-fsync-stop/open/content-8c435d4577f0dd7bedda783a6ba979ab7df582ecb97dc8d0c2c9adac23235065`)</span>
+<span id="L16"><a href="#L16">  16</a> was later carried out in the general grid model (`Assemble/LuminousGrid.lean`) without this</span>
+<span id="L17"><a href="#L17">  17</a> file: Lemma 2 `GridTwoRobotsGlobal.pair_freeze`, Lemma 4 `GridTwoRobotsCentre.centre`,</span>
+<span id="L18"><a href="#L18">  18</a> Lemmas 5 and 6 `GridTwoRobotsStrip.stripNS`, Theorem 1 `GridTwoRobotsTheorem.twoRobotsFail`</span>
+<span id="L19"><a href="#L19">  19</a> and `GridTwoRobotsTheorem.open_question_answered`.  Its only user is the library-model file</span>
+<span id="L20"><a href="#L20">  20</a> `Survey/ExplorationLuminous/Proofs/GridLibrary.lean` (`forcedDirs_check`, recorded as an</span>
+<span id="L21"><a href="#L21">  21</a> ingredient of the vacuous library-model discharges).  Reachable (root import).</span>
+<span id="L22"><a href="#L22">  22</a> </span>
+<span id="L23"><a href="#L23">  23</a> This file formalises **result (A)** of the report `proof/grid-two-robots.md`</span>
+<span id="L24"><a href="#L24">  24</a> (*Terminating grid exploration, FSYNC, phi = 1, no chirality: two robots are impossible;</span>
+<span id="L25"><a href="#L25">  25</a> three robots with two colours suffice*), Section 4.1, namely its Theorem 1:</span>
+<span id="L26"><a href="#L26">  26</a> </span>
+<span id="L27"><a href="#L27">  27</a> &gt; **Theorem 1.**</span>
+<span id="L28"><a href="#L28">  28</a> &gt; - Let `A` be any algorithm for 2 robots with `k` colours (FSYNC, `phi = 1`, no chirality,</span>
+<span id="L29"><a href="#L29">  29</a> &gt;   towers allowed). Let `N(k) = 10^5 k^4`.</span>
+<span id="L30"><a href="#L30">  30</a> &gt; - On every `m x n` grid with `m, n &gt;= N(k)`, from every initial configuration, `A` has an</span>
+<span id="L31"><a href="#L31">  31</a> &gt;   execution in which some node is never visited.</span>
+<span id="L32"><a href="#L32">  32</a> &gt; - Hence `A` solves neither terminating nor perpetual exploration.</span>
+<span id="L33"><a href="#L33">  33</a> </span>
+<span id="L34"><a href="#L34">  34</a> The report proves Theorem 1 by a long adversary argument: the adversary is the scheduler&#x27;s</span>
+<span id="L35"><a href="#L35">  35</a> choice of frame.  In this formalisation the argument is split into a **local part** (the</span>
+<span id="L36"><a href="#L36">  36</a> symmetry of the views, Lemma 1; the confinement of a lone robot, Lemma 3) and a **global part**</span>
+<span id="L37"><a href="#L37">  37</a> (the &quot;freeze&quot; of two separated robots, Lemma 2, which needs the two-robot dynamics over many</span>
+<span id="L38"><a href="#L38">  38</a> rounds; the &quot;centre&quot; Lemma 4 and the two strip lemmas, Lemmas 5 and 6, with the greedy window</span>
+<span id="L39"><a href="#L39">  39</a> and the final counting).</span>
+<span id="L40"><a href="#L40">  40</a> </span>
+<span id="L41"><a href="#L41">  41</a> **This file formalises the model and the local part (Lemmas 1 and 3).**  The global part</span>
+<span id="L42"><a href="#L42">  42</a> (Lemmas 2, 4, 5, 6 and the counting, and hence the full Theorem 1) is **not** formalised in this</span>
+<span id="L43"><a href="#L43">  43</a> file; it is proved in the general grid model by the files named in the linkage paragraph above</span>
+<span id="L44"><a href="#L44">  44</a> (Lemma 2 as `GridTwoRobotsGlobal.pair_freeze`).</span>
+<span id="L45"><a href="#L45">  45</a> </span>
+<span id="L46"><a href="#L46">  46</a> ## The model</span>
+<span id="L47"><a href="#L47">  47</a> </span>
+<span id="L48"><a href="#L48">  48</a> The model of Nagahama, Ooshita and Inoue (IJNC 12(1), 2022, Sections 2.1-2.3), as in</span>
+<span id="L49"><a href="#L49">  49</a> Section 1 of the report and reused from `MobilityMatters.Theorems.GridThreeRobotsTwoColours`:</span>
+<span id="L50"><a href="#L50">  50</a> </span>
+<span id="L51"><a href="#L51">  51</a> * an anonymous `m x n` grid; a node is a pair `(row, column)`; rows are numbered from north</span>
+<span id="L52"><a href="#L52">  52</a>   and columns from west;</span>
+<span id="L53"><a href="#L53">  53</a> * two robots (`Fin 2`), each with a light of one of `k` colours and no other memory; several</span>
+<span id="L54"><a href="#L54">  54</a>   robots may share a node (a **tower**), and swaps along an edge are allowed;</span>
+<span id="L55"><a href="#L55">  55</a> * rounds are **FSYNC**: in every round every robot looks, computes and moves;</span>
+<span id="L56"><a href="#L56">  56</a> * the **view** (`φ = 1`) of a robot is its own colour, the content of its own node, and the</span>
+<span id="L57"><a href="#L57">  57</a>   contents of its four neighbours; a neighbour that does not exist is a **wall**;</span>
+<span id="L58"><a href="#L58">  58</a> * **no chirality**: the robot cannot tell which of the eight symmetries of the square is the</span>
+<span id="L59"><a href="#L59">  59</a>   true one.  The rule table is written on the **canonical view**, the least of the eight</span>
+<span id="L60"><a href="#L60">  60</a>   permuted copies of the neighbourhood, and the direction the rule chooses is a direction of</span>
+<span id="L61"><a href="#L61">  61</a>   the canonical frame.  The scheduler picks, for every robot and every round, the frame that</span>
+<span id="L62"><a href="#L62">  62</a>   realises the canonical view (`framesShape`); the world direction of the move is the one the</span>
+<span id="L63"><a href="#L63">  63</a>   scheduler&#x27;s frame assigns to it;</span>
+<span id="L64"><a href="#L64">  64</a> * **terminating exploration** means that every node is visited, and eventually no robot moves</span>
+<span id="L65"><a href="#L65">  65</a>   nor changes colour.</span>
+<span id="L66"><a href="#L66">  66</a> </span>
+<span id="L67"><a href="#L67">  67</a> The reuse of the three-robot file is at the level of the *shape* of a neighbourhood: with two</span>
+<span id="L68"><a href="#L68">  68</a> robots, a neighbour holds either nothing or the other robot, so the **shape** of a</span>
+<span id="L69"><a href="#L69">  69</a> neighbourhood (which neighbours are walls, which one holds the other robot) determines</span>
+<span id="L70"><a href="#L70">  70</a> everything the adversary needs; this is the referee&#x27;s correction E1 of the report (&quot;the</span>
+<span id="L71"><a href="#L71">  71</a> stabiliser depends only on the wall/empty/occupied pattern, since at most one neighbour is</span>
+<span id="L72"><a href="#L72">  72</a> occupied; so the check is valid for every `k`&quot;).  The colours enter only through the index of</span>
+<span id="L73"><a href="#L73">  73</a> the rule table.</span>
+<span id="L74"><a href="#L74">  74</a> </span>
+<span id="L75"><a href="#L75">  75</a> ## The proof, in outline</span>
+<span id="L76"><a href="#L76">  76</a> </span>
+<span id="L77"><a href="#L77">  77</a> 1. **The shapes.**  `Shape` is the colour-free content of a node; `canonShape` and</span>
+<span id="L78"><a href="#L78">  78</a>    `frameShape` are the canonical view of a shape and the frame realising it;</span>
+<span id="L79"><a href="#L79">  79</a>    `framesShape` is the set of frames the scheduler may choose, and `stabShape` the</span>
+<span id="L80"><a href="#L80">  80</a>    stabiliser of the canonical view.  `forcedDirs` are the world directions on which all the</span>
+<span id="L81"><a href="#L81">  81</a>    frames agree, and `orbitDirs` the set of world directions the scheduler can realise when</span>
+<span id="L82"><a href="#L82">  82</a>    the rule chooses a given canonical direction.</span>
+<span id="L83"><a href="#L83">  83</a> </span>
+<span id="L84"><a href="#L84">  84</a> 2. **Lemma 1 (the report&#x27;s Lemma 1, local symmetry).**  The world directions a robot can be</span>
+<span id="L85"><a href="#L85">  85</a>    *forced* to take -- those on which all the frames of the scheduler agree -- are exactly</span>
+<span id="L86"><a href="#L86">  86</a>    those of the report&#x27;s list.  The check is a finite one, over the 39 shapes that occur with</span>
+<span id="L87"><a href="#L87">  87</a>    two robots (`forcedDirs_check`), and it does not depend on the number of colours.  The six</span>
+<span id="L88"><a href="#L88">  88</a>    cases of the report (interior / side / corner, the other robot adjacent or not) are the</span>
+<span id="L89"><a href="#L89">  89</a>    corollaries `lemma1_interior_alone`, `lemma1_interior_adjacent`, `lemma1_side_alone`,</span>
+<span id="L90"><a href="#L90">  90</a>    `lemma1_side_adjacent`, `lemma1_corner_alone`, `lemma1_corner_adjacent`.</span>
+<span id="L91"><a href="#L91">  91</a> </span>
+<span id="L92"><a href="#L92">  92</a> 3. **Lemma 1&#x27; (the orbits).**  For a *lone* robot (one that sees no other robot), the set of</span>
+<span id="L93"><a href="#L93">  93</a>    world directions the scheduler can realise when the rule chooses a canonical direction `d`</span>
+<span id="L94"><a href="#L94">  94</a>    is: all four directions (no wall seen), the inward direction or the two directions along</span>
+<span id="L95"><a href="#L95">  95</a>    the wall (one wall seen), the two directions that are not walls (two walls seen).  Again a</span>
+<span id="L96"><a href="#L96">  96</a>    finite check (`orbit_check`).</span>
+<span id="L97"><a href="#L97">  97</a> </span>
+<span id="L98"><a href="#L98">  98</a> 4. **Lemma 3 (the trap).**  A `2 x 2` block of the grid is a trap for a lone robot: from</span>
+<span id="L99"><a href="#L99">  99</a>    every node of the block, every direction the scheduler can realise leads back into the</span>
+<span id="L100"><a href="#L100"> 100</a>    block.  The shape part is the finite check `trap_check` (the trap condition `trapCond` and</span>
+<span id="L101"><a href="#L101"> 101</a>    the check `orbitCheckOne`); the geometric part (`block_trap_cond`, `block_trap_check`) says</span>
+<span id="L102"><a href="#L102"> 102</a>    that the walls of a node of a block are among the two outward directions of the block</span>
+<span id="L103"><a href="#L103"> 103</a>    (`nodeWalls_subset_blockOut`), and that the trap condition then holds.</span>
+<span id="L104"><a href="#L104"> 104</a> </span>
+<span id="L105"><a href="#L105"> 105</a> 5. **The adversary&#x27;s step.**  `adversary_frame_keeps_in_block` is the local step of the</span>
+<span id="L106"><a href="#L106"> 106</a>    adversary: for a lone robot in a block, the scheduler can choose a frame that realises</span>
+<span id="L107"><a href="#L107"> 107</a>    the canonical view and sends the robot to another node of the block.  (This is the content</span>
+<span id="L108"><a href="#L108"> 108</a>    of the `trapCond` and `orbitCheckOne` of the previous step, packaged for the model of</span>
+<span id="L109"><a href="#L109"> 109</a>    Section 3 below.)</span>
+<span id="L110"><a href="#L110"> 110</a> </span>
+<span id="L111"><a href="#L111"> 111</a> 6. **What is missing.**  The report&#x27;s *global* part: the freeze of Lemma 2 (the two-robots</span>
+<span id="L112"><a href="#L112"> 112</a>    case, where the two robots see each other), the centre of Lemma 4, the two strip lemmas</span>
+<span id="L113"><a href="#L113"> 113</a>    Lemmas 5 and 6 with the greedy window, and the final counting that turns the confinement</span>
+<span id="L114"><a href="#L114"> 114</a>    of the robots into an unvisited node.  The corresponding statement of Theorem 1 is</span>
+<span id="L115"><a href="#L115"> 115</a>    therefore **not** proved here (it is proved elsewhere, see the linkage paragraph); the file</span>
+<span id="L116"><a href="#L116"> 116</a>    proves the model and the local lemmas, and the local step of the adversary.</span>
+<span id="L117"><a href="#L117"> 117</a> </span>
+<span id="L118"><a href="#L118"> 118</a> ## Correspondence</span>
+<span id="L119"><a href="#L119"> 119</a> </span>
+<span id="L120"><a href="#L120"> 120</a> | the report `proof/grid-two-robots.md` | Lean | status |</span>
+<span id="L121"><a href="#L121"> 121</a> |---|---|---|</span>
+<span id="L122"><a href="#L122"> 122</a> | §1, the model of Nagahama, Ooshita and Inoue (IJNC 2022, §2.1-2.3) | `Shape`, `Cont`, `View`, `Bot`, `Config`, `step`, `Execution` | proved |</span>
+<span id="L123"><a href="#L123"> 123</a> | §1, the view at `φ = 1`, walls shown as &quot;bottom&quot; | `shapeAt`, `nodeWalls`, `Cont.wall` | proved |</span>
+<span id="L124"><a href="#L124"> 124</a> | §1, no chirality: the scheduler picks the frame among the eight symmetries | `canonShape`, `frameShape`, `framesShape`, `stabShape` | proved |</span>
+<span id="L125"><a href="#L125"> 125</a> | §1, towers allowed | `Config` (several robots may share a node) | proved |</span>
+<span id="L126"><a href="#L126"> 126</a> | §1, terminating exploration | `Execution` (the scheduler chooses the frames) | proved |</span>
+<span id="L127"><a href="#L127"> 127</a> | §4.1, **Lemma 1** (local symmetry): the deterministic directions of a robot | `forcedDirs`, `forcedDirs_check`, `lemma1_interior_alone`, `lemma1_interior_adjacent`, `lemma1_side_alone`, `lemma1_side_adjacent`, `lemma1_corner_alone`, `lemma1_corner_adjacent` | proved |</span>
+<span id="L128"><a href="#L128"> 128</a> | §4.1, the &quot;orbit&quot; of the rule&#x27;s direction under the stabiliser | `orbitDirs`, `orbit_check` | proved |</span>
+<span id="L129"><a href="#L129"> 129</a> | §4.1, **Lemma 3** (a lone robot is confined) | `trapCond`, `trap_check`, `block_trap_cond`, `block_trap_check` | proved (a `2 x 2` block, as the referee suggests) |</span>
+<span id="L130"><a href="#L130"> 130</a> | §4.1, the adversary&#x27;s local step (the trap) | `orbitCheckOne_spec`, `adversary_frame_keeps_in_block` | proved |</span>
+<span id="L131"><a href="#L131"> 131</a> | §4.1, **Lemma 2** (the freeze of two separated robots) | `GridTwoRobotsGlobal.pair_freeze` | not here; proved in the general grid model |</span>
+<span id="L132"><a href="#L132"> 132</a> | §4.1, **Lemma 4** (the centre), **Lemma 5** (the band depth), **Lemma 6** (the greedy window) | `GridTwoRobotsCentre.centre`, `GridTwoRobotsStrip.stripNS` | not here; proved in the general grid model |</span>
+<span id="L133"><a href="#L133"> 133</a> | §4.1, **Theorem 1** (two robots cannot explore) | `GridTwoRobotsTheorem.twoRobotsFail` | not here; proved in the general grid model |</span>
+<span id="L134"><a href="#L134"> 134</a> | §4.1, the constants `L = 2 k^2`, `N(k) = 10^5 k^4` | -- | **not** formalised: the bounds of `GridTwoRobotsCentre` and `GridTwoRobotsFail` are existential |</span>
+<span id="L135"><a href="#L135"> 135</a> -/</span>
+<span id="L136"><a href="#L136"> 136</a> </span>
+<span id="L137"><a href="#L137"> 137</a> namespace MobilityMatters.Theorems.GridTwoRobots</span>
+<span id="L138"><a href="#L138"> 138</a> </span>
+<span id="L139"><a href="#L139"> 139</a> open MobilityMatters.Theorems.GridThreeRobotsTwoColours</span>
+<span id="L140"><a href="#L140"> 140</a> </span>
+<span id="L141"><a href="#L141"> 141</a> /-! ## The model -/</span>
+<span id="L142"><a href="#L142"> 142</a> </span>
+<span id="L143"><a href="#L143"> 143</a> /-- The **shape** of a node, as a robot sees it, forgetting the colours: a **wall** (the node</span>
+<span id="L144"><a href="#L144"> 144</a> does not exist), an **empty** node, or a node holding the **other** robot.  With two robots</span>
+<span id="L145"><a href="#L145"> 145</a> this is all there is: a neighbour holds either nothing or the other robot, and the colours</span>
+<span id="L146"><a href="#L146"> 146</a> enter only through the index of the rule table. -/</span>
+<span id="L147"><a href="#L147"> 147</a> inductive Shape where</span>
+<span id="L148"><a href="#L148"> 148</a>   /-- A wall: the neighbour does not exist. -/</span>
+<span id="L149"><a href="#L149"> 149</a>   | wall</span>
+<span id="L150"><a href="#L150"> 150</a>   /-- An empty node. -/</span>
+<span id="L151"><a href="#L151"> 151</a>   | empty</span>
+<span id="L152"><a href="#L152"> 152</a>   /-- A node holding the other robot. -/</span>
+<span id="L153"><a href="#L153"> 153</a>   | other</span>
+<span id="L154"><a href="#L154"> 154</a>   deriving DecidableEq, Repr</span>
+<span id="L155"><a href="#L155"> 155</a> </span>
+<span id="L156"><a href="#L156"> 156</a> instance : Fintype Shape where</span>
+<span id="L157"><a href="#L157"> 157</a>   elems := {Shape.wall, Shape.empty, Shape.other}</span>
+<span id="L158"><a href="#L158"> 158</a>   complete := by intro c; cases c &lt;;&gt; simp</span>
+<span id="L159"><a href="#L159"> 159</a> </span>
+<span id="L160"><a href="#L160"> 160</a> /-- The `Cell` of the three-robot model that a shape corresponds to.  The correspondence</span>
+<span id="L161"><a href="#L161"> 161</a> preserves the order used by the canonicalisation (an empty cell is the least, a wall the</span>
+<span id="L162"><a href="#L162"> 162</a> greatest), so the canonical view of a shape is the canonical view of the corresponding</span>
+<span id="L163"><a href="#L163"> 163</a> neighbourhood of cells. -/</span>
+<span id="L164"><a href="#L164"> 164</a> def Shape.toCell : Shape → Cell</span>
+<span id="L165"><a href="#L165"> 165</a>   | .wall =&gt; .wall</span>
+<span id="L166"><a href="#L166"> 166</a>   | .empty =&gt; .empty</span>
+<span id="L167"><a href="#L167"> 167</a>   | .other =&gt; .w1</span>
+<span id="L168"><a href="#L168"> 168</a> </span>
+<span id="L169"><a href="#L169"> 169</a> /-- The shape of a `Cell` of the three-robot model. -/</span>
+<span id="L170"><a href="#L170"> 170</a> def Cell.toShape : Cell → Shape</span>
+<span id="L171"><a href="#L171"> 171</a>   | .wall =&gt; .wall</span>
+<span id="L172"><a href="#L172"> 172</a>   | .empty =&gt; .empty</span>
+<span id="L173"><a href="#L173"> 173</a>   | _ =&gt; .other</span>
+<span id="L174"><a href="#L174"> 174</a> </span>
+<span id="L175"><a href="#L175"> 175</a> /-- The permuted shape: `permS σ sh` puts the content of the world direction `σ i` at the</span>
+<span id="L176"><a href="#L176"> 176</a> place `i`. -/</span>
+<span id="L177"><a href="#L177"> 177</a> def permS (σ : Dir → Dir) (sh : Dir → Shape) : Dir → Shape := fun d =&gt; sh (σ d)</span>
+<span id="L178"><a href="#L178"> 178</a> </span>
+<span id="L179"><a href="#L179"> 179</a> /-- Equality of two shapes, as a Boolean test. -/</span>
+<span id="L180"><a href="#L180"> 180</a> def shapeEq (a b : Dir → Shape) : Bool := decide (∀ d, a d = b d)</span>
+<span id="L181"><a href="#L181"> 181</a> </span>
+<span id="L182"><a href="#L182"> 182</a> /-- The **canonical view** of a shape: the least of its eight permuted copies.  This is the</span>
+<span id="L183"><a href="#L183"> 183</a> `best` of `search/grid2/model.py`, computed with the canonicalisation of the three-robot</span>
+<span id="L184"><a href="#L184"> 184</a> file. -/</span>
+<span id="L185"><a href="#L185"> 185</a> def canonShape (sh : Dir → Shape) : Dir → Shape :=</span>
+<span id="L186"><a href="#L186"> 186</a>   fun d =&gt; Cell.toShape (canon (fun d&#x27; =&gt; (sh d&#x27;).toCell) d)</span>
+<span id="L187"><a href="#L187"> 187</a> </span>
+<span id="L188"><a href="#L188"> 188</a> /-- The frame that realises the canonical view of a shape. -/</span>
+<span id="L189"><a href="#L189"> 189</a> def frameShape (sh : Dir → Shape) : Dir → Dir := canonFrame (fun d&#x27; =&gt; (sh d&#x27;).toCell)</span>
+<span id="L190"><a href="#L190"> 190</a> </span>
+<span id="L191"><a href="#L191"> 191</a> /-- The **frames** the scheduler may choose for a robot with the shape `sh`: the symmetries of</span>
+<span id="L192"><a href="#L192"> 192</a> the square that realise the canonical view.  These are the frames of `view_of` in</span>
+<span id="L193"><a href="#L193"> 193</a> `search/grid2/model.py`. -/</span>
+<span id="L194"><a href="#L194"> 194</a> def framesShape (sh : Dir → Shape) : List (Dir → Dir) :=</span>
+<span id="L195"><a href="#L195"> 195</a>   syms.filter fun σ =&gt; shapeEq (permS σ sh) (canonShape sh)</span>
+<span id="L196"><a href="#L196"> 196</a> </span>
+<span id="L197"><a href="#L197"> 197</a> /-- The **stabiliser** of the canonical view of a shape: the symmetries that fix it.  A</span>
+<span id="L198"><a href="#L198"> 198</a> canonical direction is *forced* (the same world direction in every frame) exactly when the</span>
+<span id="L199"><a href="#L199"> 199</a> stabiliser fixes it. -/</span>
+<span id="L200"><a href="#L200"> 200</a> def stabShape (sh : Dir → Shape) : List (Dir → Dir) :=</span>
+<span id="L201"><a href="#L201"> 201</a>   syms.filter fun σ =&gt; shapeEq (permS σ (canonShape sh)) (canonShape sh)</span>
+<span id="L202"><a href="#L202"> 202</a> </span>
+<span id="L203"><a href="#L203"> 203</a> /-- The canonical directions that are **forced**: those fixed by the stabiliser, and whose</span>
+<span id="L204"><a href="#L204"> 204</a> canonical neighbour is not a wall (a robot cannot step into a wall; it stays). -/</span>
+<span id="L205"><a href="#L205"> 205</a> def fixedDirs (sh : Dir → Shape) : Finset Dir :=</span>
+<span id="L206"><a href="#L206"> 206</a>   (Finset.univ : Finset Dir).filter fun d =&gt;</span>
+<span id="L207"><a href="#L207"> 207</a>     (stabShape sh).all (fun σ =&gt; σ d = d) &amp;&amp; (canonShape sh) d ≠ .wall</span>
+<span id="L208"><a href="#L208"> 208</a> </span>
+<span id="L209"><a href="#L209"> 209</a> /-- The world directions a robot with the shape `sh` can be **forced** to take: the forced</span>
+<span id="L210"><a href="#L210"> 210</a> canonical directions, read in the world through the canonical frame.  This is the set</span>
+<span id="L211"><a href="#L211"> 211</a> `det_world_dirs` of `search/grid2/lemmas.py`. -/</span>
+<span id="L212"><a href="#L212"> 212</a> def forcedDirs (sh : Dir → Shape) : Finset Dir :=</span>
+<span id="L213"><a href="#L213"> 213</a>   (Finset.univ : Finset Dir).filter fun w =&gt;</span>
+<span id="L214"><a href="#L214"> 214</a>     (Finset.univ : Finset Dir).filter (fun d =&gt; d ∈ fixedDirs sh &amp;&amp; frameShape sh d = w) |&gt;.Nonempty</span>
+<span id="L215"><a href="#L215"> 215</a> </span>
+<span id="L216"><a href="#L216"> 216</a> /-- The **orbit** of a canonical direction `d` for the shape `sh`: the world directions the</span>
+<span id="L217"><a href="#L217"> 217</a> scheduler can realise when the rule chooses `d`.  This is the set the report calls &quot;the orbit</span>
+<span id="L218"><a href="#L218"> 218</a> of the rule&#x27;s direction under the stabiliser of the view&quot;. -/</span>
+<span id="L219"><a href="#L219"> 219</a> def orbitDirs (sh : Dir → Shape) (d : Dir) : Finset Dir :=</span>
+<span id="L220"><a href="#L220"> 220</a>   (Finset.univ : Finset Dir).filter fun w =&gt; (framesShape sh).any fun σ =&gt; σ d = w</span>
+<span id="L221"><a href="#L221"> 221</a> </span>
+<span id="L222"><a href="#L222"> 222</a> /-- The wall directions of a shape. -/</span>
+<span id="L223"><a href="#L223"> 223</a> def shapeWalls (sh : Dir → Shape) : Finset Dir :=</span>
+<span id="L224"><a href="#L224"> 224</a>   (Finset.univ : Finset Dir).filter fun d =&gt; sh d = .wall</span>
+<span id="L225"><a href="#L225"> 225</a> </span>
+<span id="L226"><a href="#L226"> 226</a> /-- The directions of the other robot. -/</span>
+<span id="L227"><a href="#L227"> 227</a> def shapeOthers (sh : Dir → Shape) : Finset Dir :=</span>
+<span id="L228"><a href="#L228"> 228</a>   (Finset.univ : Finset Dir).filter fun d =&gt; sh d = .other</span>
+<span id="L229"><a href="#L229"> 229</a> </span>
+<span id="L230"><a href="#L230"> 230</a> /-- The number of walls of a shape. -/</span>
+<span id="L231"><a href="#L231"> 231</a> def nWalls (sh : Dir → Shape) : ℕ := (shapeWalls sh).card</span>
+<span id="L232"><a href="#L232"> 232</a> </span>
+<span id="L233"><a href="#L233"> 233</a> /-- The number of neighbours holding the other robot. -/</span>
+<span id="L234"><a href="#L234"> 234</a> def nOthers (sh : Dir → Shape) : ℕ := (shapeOthers sh).card</span>
+<span id="L235"><a href="#L235"> 235</a> </span>
+<span id="L236"><a href="#L236"> 236</a> /-- `all` over a `Finset`, as a Boolean test. -/</span>
+<span id="L237"><a href="#L237"> 237</a> def allFinset {α : Type} (s : Finset α) (p : α → Bool) : Bool :=</span>
+<span id="L238"><a href="#L238"> 238</a>   decide ((s.filter fun a =&gt; p a = false).card = 0)</span>
+<span id="L239"><a href="#L239"> 239</a> </span>
+<span id="L240"><a href="#L240"> 240</a> /-! ### The grid -/</span>
+<span id="L241"><a href="#L241"> 241</a> </span>
+<span id="L242"><a href="#L242"> 242</a> /-- The **wall directions** of a node `p` of the `m x n` grid: the directions whose neighbour</span>
+<span id="L243"><a href="#L243"> 243</a> does not exist. -/</span>
+<span id="L244"><a href="#L244"> 244</a> def nodeWalls (m n : ℕ) (p : Nat × Nat) : Finset Dir :=</span>
+<span id="L245"><a href="#L245"> 245</a>   (Finset.univ : Finset Dir).filter fun d =&gt; (nbrPos m n p d).isNone</span>
+<span id="L246"><a href="#L246"> 246</a> </span>
+<span id="L247"><a href="#L247"> 247</a> /-- The **shape** of the neighbourhood of a robot at `p`, the other robot being at `q`: the</span>
+<span id="L248"><a href="#L248"> 248</a> neighbour in the direction `d` is a wall if it does not exist, holds the other robot if it is</span>
+<span id="L249"><a href="#L249"> 249</a> `q`, and is empty otherwise.  (When `q = p` no neighbour holds the other robot: the two</span>
+<span id="L250"><a href="#L250"> 250</a> robots are in a tower.) -/</span>
+<span id="L251"><a href="#L251"> 251</a> def shapeAt (m n : ℕ) (p q : Nat × Nat) : Dir → Shape := fun d =&gt;</span>
+<span id="L252"><a href="#L252"> 252</a>   match nbrPos m n p d with</span>
+<span id="L253"><a href="#L253"> 253</a>   | none =&gt; .wall</span>
+<span id="L254"><a href="#L254"> 254</a>   | some q&#x27; =&gt; if q&#x27; = q then .other else .empty</span>
+<span id="L255"><a href="#L255"> 255</a> </span>
+<span id="L256"><a href="#L256"> 256</a> /-- The directions from `p` to `q`, when `q` is a neighbour of `p`. -/</span>
+<span id="L257"><a href="#L257"> 257</a> def adjDirs (m n : ℕ) (p q : Nat × Nat) : Finset Dir :=</span>
+<span id="L258"><a href="#L258"> 258</a>   (Finset.univ : Finset Dir).filter fun d =&gt; nbrPos m n p d = some q</span>
+<span id="L259"><a href="#L259"> 259</a> </span>
+<span id="L260"><a href="#L260"> 260</a> /-- The `L1` distance between two nodes. -/</span>
+<span id="L261"><a href="#L261"> 261</a> def distL1 (p q : Nat × Nat) : ℕ :=</span>
+<span id="L262"><a href="#L262"> 262</a>   (p.1 - q.1) + (q.1 - p.1) + (p.2 - q.2) + (q.2 - p.2)</span>
+<span id="L263"><a href="#L263"> 263</a> </span>
+<span id="L264"><a href="#L264"> 264</a> /-- The neighbour of `p` in the direction `d`, when it exists. -/</span>
+<span id="L265"><a href="#L265"> 265</a> lemma nbrPos_eq_some_iff (m n : ℕ) (p q : Nat × Nat) (d : Dir) (hp : p.1 &lt; m ∧ p.2 &lt; n) :</span>
+<span id="L266"><a href="#L266"> 266</a>     nbrPos m n p d = some q ↔</span>
+<span id="L267"><a href="#L267"> 267</a>       (d = 0 ∧ (p.1 - 1, p.2) = q ∧ p.1 ≠ 0) ∨</span>
+<span id="L268"><a href="#L268"> 268</a>       (d = 1 ∧ (p.1, p.2 + 1) = q ∧ p.2 + 1 &lt; n) ∨</span>
+<span id="L269"><a href="#L269"> 269</a>       (d = 2 ∧ (p.1 + 1, p.2) = q ∧ p.1 + 1 &lt; m) ∨</span>
+<span id="L270"><a href="#L270"> 270</a>       (d = 3 ∧ (p.1, p.2 - 1) = q ∧ p.2 ≠ 0) := by</span>
+<span id="L271"><a href="#L271"> 271</a>   fin_cases d</span>
+<span id="L272"><a href="#L272"> 272</a>   · by_cases h : p.1 = 0</span>
+<span id="L273"><a href="#L273"> 273</a>     · simp [nbrPos, h]</span>
+<span id="L274"><a href="#L274"> 274</a>     · by_cases h2 : p.1 - 1 &lt; m ∧ p.2 &lt; n</span>
+<span id="L275"><a href="#L275"> 275</a>       · simp [nbrPos, h, h2]</span>
+<span id="L276"><a href="#L276"> 276</a>       · simp [nbrPos, h, h2]</span>
+<span id="L277"><a href="#L277"> 277</a>         omega</span>
+<span id="L278"><a href="#L278"> 278</a>   · by_cases h : p.2 + 1 ≥ n</span>
+<span id="L279"><a href="#L279"> 279</a>     · simp [nbrPos, h]</span>
+<span id="L280"><a href="#L280"> 280</a>       omega</span>
+<span id="L281"><a href="#L281"> 281</a>     · by_cases h2 : p.2 + 1 &lt; n ∧ p.1 &lt; m</span>
+<span id="L282"><a href="#L282"> 282</a>       · simp [nbrPos, h, h2]</span>
+<span id="L283"><a href="#L283"> 283</a>       · simp [nbrPos, h, h2]</span>
+<span id="L284"><a href="#L284"> 284</a>         omega</span>
+<span id="L285"><a href="#L285"> 285</a>   · by_cases h : p.1 + 1 ≥ m</span>
+<span id="L286"><a href="#L286"> 286</a>     · simp [nbrPos, h]</span>
+<span id="L287"><a href="#L287"> 287</a>       omega</span>
+<span id="L288"><a href="#L288"> 288</a>     · by_cases h2 : p.1 + 1 &lt; m ∧ p.2 &lt; n</span>
+<span id="L289"><a href="#L289"> 289</a>       · simp [nbrPos, h, h2]</span>
+<span id="L290"><a href="#L290"> 290</a>       · simp [nbrPos, h, h2]</span>
+<span id="L291"><a href="#L291"> 291</a>         omega</span>
+<span id="L292"><a href="#L292"> 292</a>   · by_cases h : p.2 = 0</span>
+<span id="L293"><a href="#L293"> 293</a>     · simp [nbrPos, h]</span>
+<span id="L294"><a href="#L294"> 294</a>     · by_cases h2 : p.2 - 1 &lt; n ∧ p.1 &lt; m</span>
+<span id="L295"><a href="#L295"> 295</a>       · simp [nbrPos, h, h2]</span>
+<span id="L296"><a href="#L296"> 296</a>       · simp [nbrPos, h, h2]</span>
+<span id="L297"><a href="#L297"> 297</a>         omega</span>
+<span id="L298"><a href="#L298"> 298</a> </span>
+<span id="L299"><a href="#L299"> 299</a> /-- Two different directions lead to two different neighbours. -/</span>
+<span id="L300"><a href="#L300"> 300</a> lemma nbrPos_inj (m n : ℕ) (p : Nat × Nat) (d₁ d₂ : Dir) (x : Nat × Nat)</span>
+<span id="L301"><a href="#L301"> 301</a>     (hp : p.1 &lt; m ∧ p.2 &lt; n)</span>
+<span id="L302"><a href="#L302"> 302</a>     (h₁ : nbrPos m n p d₁ = some x) (h₂ : nbrPos m n p d₂ = some x) : d₁ = d₂ := by</span>
+<span id="L303"><a href="#L303"> 303</a>   rw [nbrPos_eq_some_iff m n p x d₁ hp] at h₁</span>
+<span id="L304"><a href="#L304"> 304</a>   rw [nbrPos_eq_some_iff m n p x d₂ hp] at h₂</span>
+<span id="L305"><a href="#L305"> 305</a>   rcases h₁ with h1 | h1 | h1 | h1 &lt;;&gt; rcases h₂ with h2 | h2 | h2 | h2 &lt;;&gt;</span>
+<span id="L306"><a href="#L306"> 306</a>     simp_all only [Prod.ext_iff] &lt;;&gt; omega</span>
+<span id="L307"><a href="#L307"> 307</a> </span>
+<span id="L308"><a href="#L308"> 308</a> /-! ### The walls of a node -/</span>
+<span id="L309"><a href="#L309"> 309</a> </span>
+<span id="L310"><a href="#L310"> 310</a> /-- The northern neighbour of `p` does not exist iff `p` is on the northern wall. -/</span>
+<span id="L311"><a href="#L311"> 311</a> lemma wall_north_iff (m n : ℕ) (p : Nat × Nat) (hp : p.1 &lt; m ∧ p.2 &lt; n) :</span>
+<span id="L312"><a href="#L312"> 312</a>     (nbrPos m n p 0).isNone ↔ p.1 = 0 := by</span>
+<span id="L313"><a href="#L313"> 313</a>   by_cases h : p.1 = 0</span>
+<span id="L314"><a href="#L314"> 314</a>   · simp [nbrPos, h]</span>
+<span id="L315"><a href="#L315"> 315</a>   · simp [nbrPos, h]</span>
+<span id="L316"><a href="#L316"> 316</a>     omega</span>
+<span id="L317"><a href="#L317"> 317</a> </span>
+<span id="L318"><a href="#L318"> 318</a> /-- The eastern neighbour of `p` does not exist iff `p` is on the eastern wall. -/</span>
+<span id="L319"><a href="#L319"> 319</a> lemma wall_east_iff (m n : ℕ) (p : Nat × Nat) (hp : p.1 &lt; m ∧ p.2 &lt; n) :</span>
+<span id="L320"><a href="#L320"> 320</a>     (nbrPos m n p 1).isNone ↔ p.2 + 1 ≥ n := by</span>
+<span id="L321"><a href="#L321"> 321</a>   by_cases h : p.2 + 1 ≥ n</span>
+<span id="L322"><a href="#L322"> 322</a>   · simp [nbrPos, h]</span>
+<span id="L323"><a href="#L323"> 323</a>   · simp [nbrPos, h]</span>
+<span id="L324"><a href="#L324"> 324</a>     omega</span>
+<span id="L325"><a href="#L325"> 325</a> </span>
+<span id="L326"><a href="#L326"> 326</a> /-- The southern neighbour of `p` does not exist iff `p` is on the southern wall. -/</span>
+<span id="L327"><a href="#L327"> 327</a> lemma wall_south_iff (m n : ℕ) (p : Nat × Nat) (hp : p.1 &lt; m ∧ p.2 &lt; n) :</span>
+<span id="L328"><a href="#L328"> 328</a>     (nbrPos m n p 2).isNone ↔ p.1 + 1 ≥ m := by</span>
+<span id="L329"><a href="#L329"> 329</a>   by_cases h : p.1 + 1 ≥ m</span>
+<span id="L330"><a href="#L330"> 330</a>   · simp [nbrPos, h]</span>
+<span id="L331"><a href="#L331"> 331</a>   · simp [nbrPos, h]</span>
+<span id="L332"><a href="#L332"> 332</a>     omega</span>
+<span id="L333"><a href="#L333"> 333</a> </span>
+<span id="L334"><a href="#L334"> 334</a> /-- The western neighbour of `p` does not exist iff `p` is on the western wall. -/</span>
+<span id="L335"><a href="#L335"> 335</a> lemma wall_west_iff (m n : ℕ) (p : Nat × Nat) (hp : p.1 &lt; m ∧ p.2 &lt; n) :</span>
+<span id="L336"><a href="#L336"> 336</a>     (nbrPos m n p 3).isNone ↔ p.2 = 0 := by</span>
+<span id="L337"><a href="#L337"> 337</a>   by_cases h : p.2 = 0</span>
+<span id="L338"><a href="#L338"> 338</a>   · simp [nbrPos, h]</span>
+<span id="L339"><a href="#L339"> 339</a>   · simp [nbrPos, h]</span>
+<span id="L340"><a href="#L340"> 340</a>     omega</span>
+<span id="L341"><a href="#L341"> 341</a> </span>
+<span id="L342"><a href="#L342"> 342</a> /-- The wall directions of a node are the directions whose neighbour does not exist. -/</span>
+<span id="L343"><a href="#L343"> 343</a> lemma nodeWalls_eq (m n : ℕ) (p : Nat × Nat) (hp : p.1 &lt; m ∧ p.2 &lt; n) (d : Dir) :</span>
+<span id="L344"><a href="#L344"> 344</a>     d ∈ nodeWalls m n p ↔ (nbrPos m n p d).isNone := by</span>
+<span id="L345"><a href="#L345"> 345</a>   simp [nodeWalls]</span>
+<span id="L346"><a href="#L346"> 346</a> </span>
+<span id="L347"><a href="#L347"> 347</a> /-- The node `p` is in the **interior** of the grid: none of its neighbours is a wall. -/</span>
+<span id="L348"><a href="#L348"> 348</a> def isInterior (m n : ℕ) (p : Nat × Nat) : Prop := nodeWalls m n p = ∅</span>
+<span id="L349"><a href="#L349"> 349</a> </span>
+<span id="L350"><a href="#L350"> 350</a> /-- The node `p` is on a **side** of the grid: exactly one of its neighbours is a wall. -/</span>
+<span id="L351"><a href="#L351"> 351</a> def isSide (m n : ℕ) (p : Nat × Nat) : Prop := (nodeWalls m n p).card = 1</span>
+<span id="L352"><a href="#L352"> 352</a> </span>
+<span id="L353"><a href="#L353"> 353</a> /-- The node `p` is at a **corner** of the grid: two of its neighbours are walls. -/</span>
+<span id="L354"><a href="#L354"> 354</a> def isCorner (m n : ℕ) (p : Nat × Nat) : Prop := (nodeWalls m n p).card = 2</span>
+<span id="L355"><a href="#L355"> 355</a> </span>
+<span id="L356"><a href="#L356"> 356</a> /-! ### The shape of a node -/</span>
+<span id="L357"><a href="#L357"> 357</a> </span>
+<span id="L358"><a href="#L358"> 358</a> /-- The walls of the shape of a node are the walls of the node. -/</span>
+<span id="L359"><a href="#L359"> 359</a> lemma shapeWalls_shapeAt (m n : ℕ) (p q : Nat × Nat) :</span>
+<span id="L360"><a href="#L360"> 360</a>     shapeWalls (shapeAt m n p q) = nodeWalls m n p := by</span>
+<span id="L361"><a href="#L361"> 361</a>   ext d</span>
+<span id="L362"><a href="#L362"> 362</a>   simp only [shapeWalls, nodeWalls, Finset.mem_filter, Finset.mem_univ, true_and]</span>
+<span id="L363"><a href="#L363"> 363</a>   cases hn : nbrPos m n p d with</span>
+<span id="L364"><a href="#L364"> 364</a>   | none =&gt; simp [shapeAt, hn]</span>
+<span id="L365"><a href="#L365"> 365</a>   | some q&#x27; =&gt; by_cases hq : q&#x27; = q &lt;;&gt; simp [shapeAt, hn, hq]</span>
+<span id="L366"><a href="#L366"> 366</a> </span>
+<span id="L367"><a href="#L367"> 367</a> /-- The neighbours holding the other robot are the neighbours of `p` that hold `q`. -/</span>
+<span id="L368"><a href="#L368"> 368</a> lemma shapeOthers_shapeAt (m n : ℕ) (p q : Nat × Nat) :</span>
+<span id="L369"><a href="#L369"> 369</a>     shapeOthers (shapeAt m n p q) = adjDirs m n p q := by</span>
+<span id="L370"><a href="#L370"> 370</a>   ext d</span>
+<span id="L371"><a href="#L371"> 371</a>   simp only [shapeOthers, adjDirs, Finset.mem_filter, Finset.mem_univ, true_and]</span>
+<span id="L372"><a href="#L372"> 372</a>   cases hn : nbrPos m n p d with</span>
+<span id="L373"><a href="#L373"> 373</a>   | none =&gt; simp [shapeAt, hn]</span>
+<span id="L374"><a href="#L374"> 374</a>   | some q&#x27; =&gt; by_cases hq : q&#x27; = q &lt;;&gt; simp [shapeAt, hn, hq]</span>
+<span id="L375"><a href="#L375"> 375</a> </span>
+<span id="L376"><a href="#L376"> 376</a> /-! ### Lemma 1: the local symmetry of the views -/</span>
+<span id="L377"><a href="#L377"> 377</a> </span>
+<span id="L378"><a href="#L378"> 378</a> /-- The direction of the other robot, when the robot sees it (that is, when the other robot is</span>
+<span id="L379"><a href="#L379"> 379</a> adjacent to it). -/</span>
+<span id="L380"><a href="#L380"> 380</a> def otherDirOf (sh : Dir → Shape) : Option Dir :=</span>
+<span id="L381"><a href="#L381"> 381</a>   if h : (shapeOthers sh).card = 1 then</span>
+<span id="L382"><a href="#L382"> 382</a>     some ((shapeOthers sh).min&#x27; (Finset.card_pos.mp (by omega)))</span>
+<span id="L383"><a href="#L383"> 383</a>   else none</span>
+<span id="L384"><a href="#L384"> 384</a> </span>
+<span id="L385"><a href="#L385"> 385</a> /-- The **expected** forced world directions of a robot with the shape `sh`: the</span>
+<span id="L386"><a href="#L386"> 386</a> classification of the report&#x27;s Lemma 1, written as a function of the shape.  A shape with no</span>
+<span id="L387"><a href="#L387"> 387</a> wall is the interior of the grid, a shape with one wall is a side, a shape with two walls is a</span>
+<span id="L388"><a href="#L388"> 388</a> corner; the &quot;other&quot; direction is the direction of the other robot, when it is adjacent. -/</span>
+<span id="L389"><a href="#L389"> 389</a> def expectedForced (sh : Dir → Shape) : Finset Dir :=</span>
+<span id="L390"><a href="#L390"> 390</a>   let W := shapeWalls sh</span>
+<span id="L391"><a href="#L391"> 391</a>   if h0 : W.card = 0 then</span>
+<span id="L392"><a href="#L392"> 392</a>     match otherDirOf sh with</span>
+<span id="L393"><a href="#L393"> 393</a>     | none =&gt; ∅</span>
+<span id="L394"><a href="#L394"> 394</a>     | some u =&gt; {u, opp u}</span>
+<span id="L395"><a href="#L395"> 395</a>   else if h1 : W.card = 1 then</span>
+<span id="L396"><a href="#L396"> 396</a>     let w := W.min&#x27; (Finset.card_pos.mp (by omega))</span>
+<span id="L397"><a href="#L397"> 397</a>     match otherDirOf sh with</span>
+<span id="L398"><a href="#L398"> 398</a>     | none =&gt; {opp w}</span>
+<span id="L399"><a href="#L399"> 399</a>     | some u =&gt; if u = rot 1 w ∨ u = rot 3 w then (Finset.univ : Finset Dir) \ {w} else {opp w}</span>
+<span id="L400"><a href="#L400"> 400</a>   else if h2 : W.card = 2 then</span>
+<span id="L401"><a href="#L401"> 401</a>     match otherDirOf sh with</span>
+<span id="L402"><a href="#L402"> 402</a>     | none =&gt; ∅</span>
+<span id="L403"><a href="#L403"> 403</a>     | some _ =&gt; (Finset.univ : Finset Dir) \ W</span>
+<span id="L404"><a href="#L404"> 404</a>   else ∅</span>
+<span id="L405"><a href="#L405"> 405</a> </span>
+<span id="L406"><a href="#L406"> 406</a> /-- The minimum of a singleton is its element. -/</span>
+<span id="L407"><a href="#L407"> 407</a> lemma min&#x27;_eq_of_eq_singleton {α : Type} [LinearOrder α] (s : Finset α) (H : s.Nonempty)</span>
+<span id="L408"><a href="#L408"> 408</a>     (a : α) (ha : s = {a}) : s.min&#x27; H = a := by</span>
+<span id="L409"><a href="#L409"> 409</a>   rw [Finset.min&#x27;_eq_iff, ha]</span>
+<span id="L410"><a href="#L410"> 410</a>   simp</span>
+<span id="L411"><a href="#L411"> 411</a> </span>
+<span id="L412"><a href="#L412"> 412</a> /-- **Lemma 1 (the report&#x27;s Lemma 1), machine-checked.**  For every shape that occurs with two</span>
+<span id="L413"><a href="#L413"> 413</a> robots (at most one neighbour holds the other robot, and at most two neighbours are walls), the</span>
+<span id="L414"><a href="#L414"> 414</a> world directions a robot can be *forced* to take -- those on which all the frames of the</span>
+<span id="L415"><a href="#L415"> 415</a> scheduler agree -- are those of the report&#x27;s list:</span>
+<span id="L416"><a href="#L416"> 416</a> </span>
+<span id="L417"><a href="#L417"> 417</a> * no wall seen, the other robot not adjacent: only &quot;stay&quot;;</span>
+<span id="L418"><a href="#L418"> 418</a> * no wall seen, the other robot adjacent in the direction `u`: &quot;stay&quot;, `u` and `-u`;</span>
+<span id="L419"><a href="#L419"> 419</a> * one wall seen, in the direction `w`, the other robot adjacent along the wall: every</span>
+<span id="L420"><a href="#L420"> 420</a>   direction that is not a wall;</span>
+<span id="L421"><a href="#L421"> 421</a> * one wall seen, in the direction `w`, otherwise: &quot;stay&quot; and `-w`;</span>
+<span id="L422"><a href="#L422"> 422</a> * two walls seen, the other robot adjacent: every direction that is not a wall;</span>
+<span id="L423"><a href="#L423"> 423</a> * two walls seen, otherwise: only &quot;stay&quot;.</span>
+<span id="L424"><a href="#L424"> 424</a> </span>
+<span id="L425"><a href="#L425"> 425</a> The check is a finite one, over the 39 shapes that occur; it does not depend on the number of</span>
+<span id="L426"><a href="#L426"> 426</a> colours (the referee&#x27;s correction E1: the stabiliser of a view depends only on the pattern of</span>
+<span id="L427"><a href="#L427"> 427</a> its neighbours). -/</span>
+<span id="L428"><a href="#L428"> 428</a> theorem forcedDirs_check : ∀ sh : Dir → Shape, (nOthers sh ≤ 1 ∧ nWalls sh ≤ 2) →</span>
+<span id="L429"><a href="#L429"> 429</a>     forcedDirs sh = expectedForced sh := by</span>
+<span id="L430"><a href="#L430"> 430</a>   set_option maxRecDepth 100000 in decide</span>
+<span id="L431"><a href="#L431"> 431</a> </span>
+<span id="L432"><a href="#L432"> 432</a> /-- **Lemma 1, interior case, the other robot not adjacent.**  A robot in the interior of the</span>
+<span id="L433"><a href="#L433"> 433</a> grid, whose other robot is not adjacent to it, can only be forced to stay: every move is</span>
+<span id="L434"><a href="#L434"> 434</a> decided by the scheduler. -/</span>
+<span id="L435"><a href="#L435"> 435</a> theorem lemma1_interior_alone (m n : ℕ) (p q : Nat × Nat) (hp : p.1 &lt; m ∧ p.2 &lt; n)</span>
+<span id="L436"><a href="#L436"> 436</a>     (hint : nodeWalls m n p = ∅) (hnone : adjDirs m n p q = ∅) :</span>
+<span id="L437"><a href="#L437"> 437</a>     forcedDirs (shapeAt m n p q) = ∅ := by</span>
+<span id="L438"><a href="#L438"> 438</a>   have hw : shapeWalls (shapeAt m n p q) = nodeWalls m n p := shapeWalls_shapeAt m n p q</span>
+<span id="L439"><a href="#L439"> 439</a>   have ho : shapeOthers (shapeAt m n p q) = adjDirs m n p q := shapeOthers_shapeAt m n p q</span>
+<span id="L440"><a href="#L440"> 440</a>   have hreal : nOthers (shapeAt m n p q) ≤ 1 ∧ nWalls (shapeAt m n p q) ≤ 2 := by</span>
+<span id="L441"><a href="#L441"> 441</a>     simp only [nOthers, nWalls]</span>
+<span id="L442"><a href="#L442"> 442</a>     rw [ho, hw, hnone, hint]</span>
+<span id="L443"><a href="#L443"> 443</a>     simp</span>
+<span id="L444"><a href="#L444"> 444</a>   rw [forcedDirs_check _ hreal]</span>
+<span id="L445"><a href="#L445"> 445</a>   simp [expectedForced, otherDirOf, hw, ho, hint, hnone, min&#x27;_eq_of_eq_singleton]</span>
+<span id="L446"><a href="#L446"> 446</a> </span>
+<span id="L447"><a href="#L447"> 447</a> /-- **Lemma 1, interior case, the other robot adjacent.**  A robot in the interior of the grid,</span>
+<span id="L448"><a href="#L448"> 448</a> whose other robot is adjacent to it in the direction `u`, can be forced to stay, to move to</span>
+<span id="L449"><a href="#L449"> 449</a> `u` or to move to `-u`; the two directions perpendicular to `u` are decided by the scheduler. -/</span>
+<span id="L450"><a href="#L450"> 450</a> theorem lemma1_interior_adjacent (m n : ℕ) (p q : Nat × Nat) (hp : p.1 &lt; m ∧ p.2 &lt; n)</span>
+<span id="L451"><a href="#L451"> 451</a>     (hint : nodeWalls m n p = ∅) (u : Dir) (hu : nbrPos m n p u = some q) :</span>
+<span id="L452"><a href="#L452"> 452</a>     forcedDirs (shapeAt m n p q) = {u, opp u} := by</span>
+<span id="L453"><a href="#L453"> 453</a>   have hw : shapeWalls (shapeAt m n p q) = nodeWalls m n p := shapeWalls_shapeAt m n p q</span>
+<span id="L454"><a href="#L454"> 454</a>   have ho : shapeOthers (shapeAt m n p q) = adjDirs m n p q := shapeOthers_shapeAt m n p q</span>
+<span id="L455"><a href="#L455"> 455</a>   have hsingle : adjDirs m n p q = {u} := by</span>
+<span id="L456"><a href="#L456"> 456</a>     ext d</span>
+<span id="L457"><a href="#L457"> 457</a>     simp only [adjDirs, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]</span>
+<span id="L458"><a href="#L458"> 458</a>     constructor</span>
+<span id="L459"><a href="#L459"> 459</a>     · intro hd</span>
+<span id="L460"><a href="#L460"> 460</a>       exact nbrPos_inj m n p d u q hp hd hu</span>
+<span id="L461"><a href="#L461"> 461</a>     · intro hd</span>
+<span id="L462"><a href="#L462"> 462</a>       subst hd</span>
+<span id="L463"><a href="#L463"> 463</a>       exact hu</span>
+<span id="L464"><a href="#L464"> 464</a>   have hreal : nOthers (shapeAt m n p q) ≤ 1 ∧ nWalls (shapeAt m n p q) ≤ 2 := by</span>
+<span id="L465"><a href="#L465"> 465</a>     simp only [nOthers, nWalls]</span>
+<span id="L466"><a href="#L466"> 466</a>     rw [ho, hw, hsingle, hint]</span>
+<span id="L467"><a href="#L467"> 467</a>     simp</span>
+<span id="L468"><a href="#L468"> 468</a>   rw [forcedDirs_check _ hreal]</span>
+<span id="L469"><a href="#L469"> 469</a>   simp [expectedForced, otherDirOf, hw, ho, hsingle, hint, min&#x27;_eq_of_eq_singleton]</span>
+<span id="L470"><a href="#L470"> 470</a> </span>
+<span id="L471"><a href="#L471"> 471</a> /-- **Lemma 1, side case, the other robot not adjacent along the wall.**  A robot on a side of</span>
+<span id="L472"><a href="#L472"> 472</a> the grid, whose other robot is not adjacent to it along the wall (that is: alone, in a tower,</span>
+<span id="L473"><a href="#L473"> 473</a> or with the other robot on the node just inside), can be forced to stay or to step inwards; the</span>
+<span id="L474"><a href="#L474"> 474</a> two directions along the wall are decided by the scheduler. -/</span>
+<span id="L475"><a href="#L475"> 475</a> theorem lemma1_side_alone (m n : ℕ) (p q : Nat × Nat) (hp : p.1 &lt; m ∧ p.2 &lt; n)</span>
+<span id="L476"><a href="#L476"> 476</a>     (w : Dir) (hw : nodeWalls m n p = {w}) (hnone : adjDirs m n p q = ∅) :</span>
+<span id="L477"><a href="#L477"> 477</a>     forcedDirs (shapeAt m n p q) = {opp w} := by</span>
+<span id="L478"><a href="#L478"> 478</a>   have hw&#x27; : shapeWalls (shapeAt m n p q) = {w} := by rw [shapeWalls_shapeAt]; exact hw</span>
+<span id="L479"><a href="#L479"> 479</a>   have ho : shapeOthers (shapeAt m n p q) = adjDirs m n p q := shapeOthers_shapeAt m n p q</span>
+<span id="L480"><a href="#L480"> 480</a>   have ho&#x27; : shapeOthers (shapeAt m n p q) = ∅ := by rw [ho]; exact hnone</span>
+<span id="L481"><a href="#L481"> 481</a>   have hreal : nOthers (shapeAt m n p q) ≤ 1 ∧ nWalls (shapeAt m n p q) ≤ 2 := by</span>
+<span id="L482"><a href="#L482"> 482</a>     simp only [nOthers, nWalls]</span>
+<span id="L483"><a href="#L483"> 483</a>     rw [ho&#x27;, hw&#x27;]</span>
+<span id="L484"><a href="#L484"> 484</a>     simp</span>
+<span id="L485"><a href="#L485"> 485</a>   rw [forcedDirs_check _ hreal]</span>
+<span id="L486"><a href="#L486"> 486</a>   simp [expectedForced, otherDirOf, hw&#x27;, ho&#x27;, min&#x27;_eq_of_eq_singleton]</span>
+<span id="L487"><a href="#L487"> 487</a> </span>
+<span id="L488"><a href="#L488"> 488</a> /-- **Lemma 1, side case, the other robot adjacent along the wall.**  A robot on a side of the</span>
+<span id="L489"><a href="#L489"> 489</a> grid, whose other robot is adjacent to it along the wall, can be forced to move in any</span>
+<span id="L490"><a href="#L490"> 490</a> direction that is not a wall: the view of such a robot is asymmetric, so the scheduler has no</span>
+<span id="L491"><a href="#L491"> 491</a> choice, but the rule may choose any direction. -/</span>
+<span id="L492"><a href="#L492"> 492</a> theorem lemma1_side_adjacent (m n : ℕ) (p q : Nat × Nat) (hp : p.1 &lt; m ∧ p.2 &lt; n)</span>
+<span id="L493"><a href="#L493"> 493</a>     (w : Dir) (hw : nodeWalls m n p = {w}) (u : Dir) (hu : nbrPos m n p u = some q) :</span>
+<span id="L494"><a href="#L494"> 494</a>     forcedDirs (shapeAt m n p q) =</span>
+<span id="L495"><a href="#L495"> 495</a>       (if u = rot 1 w ∨ u = rot 3 w then (Finset.univ : Finset Dir) \ {w} else {opp w}) := by</span>
+<span id="L496"><a href="#L496"> 496</a>   have hw&#x27; : shapeWalls (shapeAt m n p q) = {w} := by rw [shapeWalls_shapeAt]; exact hw</span>
+<span id="L497"><a href="#L497"> 497</a>   have ho : shapeOthers (shapeAt m n p q) = adjDirs m n p q := shapeOthers_shapeAt m n p q</span>
+<span id="L498"><a href="#L498"> 498</a>   have hsingle : adjDirs m n p q = {u} := by</span>
+<span id="L499"><a href="#L499"> 499</a>     ext d</span>
+<span id="L500"><a href="#L500"> 500</a>     simp only [adjDirs, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]</span>
+<span id="L501"><a href="#L501"> 501</a>     constructor</span>
+<span id="L502"><a href="#L502"> 502</a>     · intro hd</span>
+<span id="L503"><a href="#L503"> 503</a>       exact nbrPos_inj m n p d u q hp hd hu</span>
+<span id="L504"><a href="#L504"> 504</a>     · intro hd</span>
+<span id="L505"><a href="#L505"> 505</a>       subst hd</span>
+<span id="L506"><a href="#L506"> 506</a>       exact hu</span>
+<span id="L507"><a href="#L507"> 507</a>   have ho&#x27; : shapeOthers (shapeAt m n p q) = {u} := by rw [ho]; exact hsingle</span>
+<span id="L508"><a href="#L508"> 508</a>   have hreal : nOthers (shapeAt m n p q) ≤ 1 ∧ nWalls (shapeAt m n p q) ≤ 2 := by</span>
+<span id="L509"><a href="#L509"> 509</a>     simp only [nOthers, nWalls]</span>
+<span id="L510"><a href="#L510"> 510</a>     rw [ho&#x27;, hw&#x27;]</span>
+<span id="L511"><a href="#L511"> 511</a>     simp</span>
+<span id="L512"><a href="#L512"> 512</a>   rw [forcedDirs_check _ hreal]</span>
+<span id="L513"><a href="#L513"> 513</a>   simp [expectedForced, otherDirOf, hw&#x27;, ho&#x27;, min&#x27;_eq_of_eq_singleton]</span>
+<span id="L514"><a href="#L514"> 514</a> </span>
+<span id="L515"><a href="#L515"> 515</a> /-- **Lemma 1, corner case, the other robot not adjacent.**  A robot at a corner of the grid,</span>
+<span id="L516"><a href="#L516"> 516</a> whose other robot is not adjacent to it, can only be forced to stay. -/</span>
+<span id="L517"><a href="#L517"> 517</a> theorem lemma1_corner_alone (m n : ℕ) (p q : Nat × Nat) (hp : p.1 &lt; m ∧ p.2 &lt; n)</span>
+<span id="L518"><a href="#L518"> 518</a>     (w₁ w₂ : Dir) (hwne : w₁ ≠ w₂) (hw : nodeWalls m n p = {w₁, w₂})</span>
+<span id="L519"><a href="#L519"> 519</a>     (hnone : adjDirs m n p q = ∅) :</span>
+<span id="L520"><a href="#L520"> 520</a>     forcedDirs (shapeAt m n p q) = ∅ := by</span>
+<span id="L521"><a href="#L521"> 521</a>   have hw&#x27; : shapeWalls (shapeAt m n p q) = {w₁, w₂} := by rw [shapeWalls_shapeAt]; exact hw</span>
+<span id="L522"><a href="#L522"> 522</a>   have ho : shapeOthers (shapeAt m n p q) = adjDirs m n p q := shapeOthers_shapeAt m n p q</span>
+<span id="L523"><a href="#L523"> 523</a>   have ho&#x27; : shapeOthers (shapeAt m n p q) = ∅ := by rw [ho]; exact hnone</span>
+<span id="L524"><a href="#L524"> 524</a>   have hreal : nOthers (shapeAt m n p q) ≤ 1 ∧ nWalls (shapeAt m n p q) ≤ 2 := by</span>
+<span id="L525"><a href="#L525"> 525</a>     simp only [nOthers, nWalls]</span>
+<span id="L526"><a href="#L526"> 526</a>     rw [ho&#x27;, hw&#x27;]</span>
+<span id="L527"><a href="#L527"> 527</a>     simp [hwne]</span>
+<span id="L528"><a href="#L528"> 528</a>   rw [forcedDirs_check _ hreal]</span>
+<span id="L529"><a href="#L529"> 529</a>   simp [expectedForced, otherDirOf, hw&#x27;, ho&#x27;, hwne, min&#x27;_eq_of_eq_singleton]</span>
+<span id="L530"><a href="#L530"> 530</a> </span>
+<span id="L531"><a href="#L531"> 531</a> /-- **Lemma 1, corner case, the other robot adjacent.**  A robot at a corner of the grid, whose</span>
+<span id="L532"><a href="#L532"> 532</a> other robot is adjacent to it, can be forced to move in either of the two directions that are</span>
+<span id="L533"><a href="#L533"> 533</a> not walls. -/</span>
+<span id="L534"><a href="#L534"> 534</a> theorem lemma1_corner_adjacent (m n : ℕ) (p q : Nat × Nat) (hp : p.1 &lt; m ∧ p.2 &lt; n)</span>
+<span id="L535"><a href="#L535"> 535</a>     (w₁ w₂ : Dir) (hwne : w₁ ≠ w₂) (hw : nodeWalls m n p = {w₁, w₂})</span>
+<span id="L536"><a href="#L536"> 536</a>     (u : Dir) (hu : nbrPos m n p u = some q) :</span>
+<span id="L537"><a href="#L537"> 537</a>     forcedDirs (shapeAt m n p q) = (Finset.univ : Finset Dir) \ {w₁, w₂} := by</span>
+<span id="L538"><a href="#L538"> 538</a>   have hw&#x27; : shapeWalls (shapeAt m n p q) = {w₁, w₂} := by rw [shapeWalls_shapeAt]; exact hw</span>
+<span id="L539"><a href="#L539"> 539</a>   have ho : shapeOthers (shapeAt m n p q) = adjDirs m n p q := shapeOthers_shapeAt m n p q</span>
+<span id="L540"><a href="#L540"> 540</a>   have hsingle : adjDirs m n p q = {u} := by</span>
+<span id="L541"><a href="#L541"> 541</a>     ext d</span>
+<span id="L542"><a href="#L542"> 542</a>     simp only [adjDirs, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]</span>
+<span id="L543"><a href="#L543"> 543</a>     constructor</span>
+<span id="L544"><a href="#L544"> 544</a>     · intro hd</span>
+<span id="L545"><a href="#L545"> 545</a>       exact nbrPos_inj m n p d u q hp hd hu</span>
+<span id="L546"><a href="#L546"> 546</a>     · intro hd</span>
+<span id="L547"><a href="#L547"> 547</a>       subst hd</span>
+<span id="L548"><a href="#L548"> 548</a>       exact hu</span>
+<span id="L549"><a href="#L549"> 549</a>   have ho&#x27; : shapeOthers (shapeAt m n p q) = {u} := by rw [ho]; exact hsingle</span>
+<span id="L550"><a href="#L550"> 550</a>   have hreal : nOthers (shapeAt m n p q) ≤ 1 ∧ nWalls (shapeAt m n p q) ≤ 2 := by</span>
+<span id="L551"><a href="#L551"> 551</a>     simp only [nOthers, nWalls]</span>
+<span id="L552"><a href="#L552"> 552</a>     rw [ho&#x27;, hw&#x27;]</span>
+<span id="L553"><a href="#L553"> 553</a>     simp [hwne]</span>
+<span id="L554"><a href="#L554"> 554</a>   rw [forcedDirs_check _ hreal]</span>
+<span id="L555"><a href="#L555"> 555</a>   simp [expectedForced, otherDirOf, hw&#x27;, ho&#x27;, hwne, min&#x27;_eq_of_eq_singleton]</span>
+<span id="L556"><a href="#L556"> 556</a> </span>
+<span id="L557"><a href="#L557"> 557</a> /-! ### Lemma 1&#x27;: the orbits of the rule&#x27;s direction -/</span>
+<span id="L558"><a href="#L558"> 558</a> </span>
+<span id="L559"><a href="#L559"> 559</a> /-- **Lemma 1&#x27; (the orbits of a lone robot), machine-checked.**  Let `sh` be the shape of a</span>
+<span id="L560"><a href="#L560"> 560</a> robot that sees no other robot (the &quot;lone&quot; shapes).  If the rule chooses the canonical</span>
+<span id="L561"><a href="#L561"> 561</a> direction `d`, whose canonical neighbour is not a wall, then the world directions the</span>
+<span id="L562"><a href="#L562"> 562</a> scheduler can realise are:</span>
+<span id="L563"><a href="#L563"> 563</a> </span>
+<span id="L564"><a href="#L564"> 564</a> * no wall seen: all four directions;</span>
+<span id="L565"><a href="#L565"> 565</a> * one wall seen, in the direction `w`: either the inward direction `opp w`, or the two</span>
+<span id="L566"><a href="#L566"> 566</a>   directions along the wall;</span>
+<span id="L567"><a href="#L567"> 567</a> * two walls seen: the two directions that are not walls.</span>
+<span id="L568"><a href="#L568"> 568</a> </span>
+<span id="L569"><a href="#L569"> 569</a> This is the statement the report uses in its &quot;Consequences&quot; section, and it is what makes a</span>
+<span id="L570"><a href="#L570"> 570</a> `2 x 2` block a trap. -/</span>
+<span id="L571"><a href="#L571"> 571</a> theorem orbit_check : ∀ sh : Dir → Shape, (nOthers sh = 0 ∧ nWalls sh ≤ 2) → ∀ d : Dir,</span>
+<span id="L572"><a href="#L572"> 572</a>     (canonShape sh) d ≠ .wall →</span>
+<span id="L573"><a href="#L573"> 573</a>     ((shapeWalls sh).card = 0 ∧ orbitDirs sh d = (Finset.univ : Finset Dir)) ∨</span>
+<span id="L574"><a href="#L574"> 574</a>     ((shapeWalls sh).card = 1 ∧ ∃ w : Dir, shapeWalls sh = {w} ∧</span>
+<span id="L575"><a href="#L575"> 575</a>       (orbitDirs sh d = {opp w} ∨ orbitDirs sh d = {rot 1 w, rot 3 w})) ∨</span>
+<span id="L576"><a href="#L576"> 576</a>     ((shapeWalls sh).card = 2 ∧</span>
+<span id="L577"><a href="#L577"> 577</a>       orbitDirs sh d = (Finset.univ : Finset Dir) \ shapeWalls sh) := by</span>
+<span id="L578"><a href="#L578"> 578</a>   set_option maxRecDepth 100000 in decide</span>
+<span id="L579"><a href="#L579"> 579</a> </span>
+<span id="L580"><a href="#L580"> 580</a> /-! ### Lemma 3: a `2 x 2` block is a trap -/</span>
+<span id="L581"><a href="#L581"> 581</a> </span>
+<span id="L582"><a href="#L582"> 582</a> /-- The trap directions, as a `Finset`. -/</span>
+<span id="L583"><a href="#L583"> 583</a> def trapDirs (T : Dir → Bool) : Finset Dir :=</span>
+<span id="L584"><a href="#L584"> 584</a>   (Finset.univ : Finset Dir).filter fun d =&gt; T d = true</span>
+<span id="L585"><a href="#L585"> 585</a> </span>
+<span id="L586"><a href="#L586"> 586</a> /-- The trap directions of the indicator of a set. -/</span>
+<span id="L587"><a href="#L587"> 587</a> lemma trapDirs_of_decide (T : Finset Dir) : trapDirs (fun d =&gt; decide (d ∈ T)) = T := by</span>
+<span id="L588"><a href="#L588"> 588</a>   ext d</span>
+<span id="L589"><a href="#L589"> 589</a>   simp [trapDirs]</span>
+<span id="L590"><a href="#L590"> 590</a> </span>
+<span id="L591"><a href="#L591"> 591</a> /-- The **trap condition** at a node with the wall set `W` and the trap directions `T`: every</span>
+<span id="L592"><a href="#L592"> 592</a> direction the scheduler can realise leads into the trap.  A node that sees no wall may be sent</span>
+<span id="L593"><a href="#L593"> 593</a> in any direction, so the trap must contain one; a node that sees one wall, in the direction</span>
+<span id="L594"><a href="#L594"> 594</a> `w`, may be sent inwards or along the wall, so the trap must contain the inward direction and</span>
+<span id="L595"><a href="#L595"> 595</a> one of the two directions along the wall; a node that sees two walls may be sent in the two</span>
+<span id="L596"><a href="#L596"> 596</a> directions that are not walls, so the trap must contain one of them. -/</span>
+<span id="L597"><a href="#L597"> 597</a> def trapCond (W T : Finset Dir) : Prop :=</span>
+<span id="L598"><a href="#L598"> 598</a>   (W = ∅ ∧ T.Nonempty) ∨</span>
+<span id="L599"><a href="#L599"> 599</a>     (W.card = 1 ∧ ∀ w ∈ W, opp w ∈ T ∧ (T ∩ ({rot 1 w, rot 3 w} : Finset Dir)).Nonempty) ∨</span>
+<span id="L600"><a href="#L600"> 600</a>     (W.card = 2 ∧ ∃ d ∈ T, d ∉ W)</span>
+<span id="L601"><a href="#L601"> 601</a> </span>
+<span id="L602"><a href="#L602"> 602</a> /-- The trap condition is decidable. -/</span>
+<span id="L603"><a href="#L603"> 603</a> instance (W T : Finset Dir) : Decidable (trapCond W T) := by</span>
+<span id="L604"><a href="#L604"> 604</a>   unfold trapCond</span>
+<span id="L605"><a href="#L605"> 605</a>   infer_instance</span>
+<span id="L606"><a href="#L606"> 606</a> </span>
+<span id="L607"><a href="#L607"> 607</a> /-- The check that the trap `T` works for the lone shape `sh`: every direction the scheduler</span>
+<span id="L608"><a href="#L608"> 608</a> can realise leads into the trap. -/</span>
+<span id="L609"><a href="#L609"> 609</a> def orbitCheckOne (T : Dir → Bool) (sh : Dir → Shape) : Bool :=</span>
+<span id="L610"><a href="#L610"> 610</a>   allFinset (Finset.univ : Finset Dir) fun d =&gt;</span>
+<span id="L611"><a href="#L611"> 611</a>     (canonShape sh) d = .wall || decide (∃ w, T w = true ∧ w ∈ orbitDirs sh d)</span>
+<span id="L612"><a href="#L612"> 612</a> </span>
+<span id="L613"><a href="#L613"> 613</a> /-- The check for all the shapes. -/</span>
+<span id="L614"><a href="#L614"> 614</a> def trapCheckAll (T : Dir → Bool) : Bool :=</span>
+<span id="L615"><a href="#L615"> 615</a>   allFinset (Finset.univ : Finset (Dir → Shape)) fun sh =&gt;</span>
+<span id="L616"><a href="#L616"> 616</a>     if decide (nOthers sh = 0) &amp;&amp; decide (nWalls sh ≤ 2)</span>
+<span id="L617"><a href="#L617"> 617</a>     then if trapCond (shapeWalls sh) (trapDirs T) then orbitCheckOne T sh else true</span>
+<span id="L618"><a href="#L618"> 618</a>     else true</span>
+<span id="L619"><a href="#L619"> 619</a> </span>
+<span id="L620"><a href="#L620"> 620</a> /-- **Lemma 3 (the trap), machine-checked.**  For every set of trap directions `T` and every</span>
+<span id="L621"><a href="#L621"> 621</a> lone shape `sh` that satisfies the trap condition, every world direction the scheduler can</span>
+<span id="L622"><a href="#L622"> 622</a> realise lies in the trap. -/</span>
+<span id="L623"><a href="#L623"> 623</a> theorem trap_check : ∀ T : Dir → Bool, trapCheckAll T = true := by</span>
+<span id="L624"><a href="#L624"> 624</a>   set_option maxRecDepth 100000 in decide</span>
+<span id="L625"><a href="#L625"> 625</a> </span>
+<span id="L626"><a href="#L626"> 626</a> /-- `all` over a `Finset` is true: every element satisfies the predicate. -/</span>
+<span id="L627"><a href="#L627"> 627</a> lemma allFinset_true {α : Type} (s : Finset α) (p : α → Bool) (h : allFinset s p = true)</span>
+<span id="L628"><a href="#L628"> 628</a>     (a : α) (ha : a ∈ s) : p a = true := by</span>
+<span id="L629"><a href="#L629"> 629</a>   unfold allFinset at h</span>
+<span id="L630"><a href="#L630"> 630</a>   have hcard : (s.filter fun x =&gt; p x = false).card = 0 := of_decide_eq_true h</span>
+<span id="L631"><a href="#L631"> 631</a>   have hempty : s.filter fun x =&gt; p x = false = ∅ := Finset.card_eq_zero.mp hcard</span>
+<span id="L632"><a href="#L632"> 632</a>   by_cases hpa : p a = true</span>
+<span id="L633"><a href="#L633"> 633</a>   · exact hpa</span>
+<span id="L634"><a href="#L634"> 634</a>   · exfalso</span>
+<span id="L635"><a href="#L635"> 635</a>     have hmem : a ∈ s.filter fun x =&gt; p x = false := by</span>
+<span id="L636"><a href="#L636"> 636</a>       simp only [Finset.mem_filter]</span>
+<span id="L637"><a href="#L637"> 637</a>       exact ⟨ha, by cases hpa2 : p a &lt;;&gt; simp_all⟩</span>
+<span id="L638"><a href="#L638"> 638</a>     rw [hempty] at hmem</span>
+<span id="L639"><a href="#L639"> 639</a>     simp at hmem</span>
+<span id="L640"><a href="#L640"> 640</a> </span>
+<span id="L641"><a href="#L641"> 641</a> /-- The trap check, for one shape: the trap condition holds and every direction the scheduler</span>
+<span id="L642"><a href="#L642"> 642</a> can realise lies in the trap. -/</span>
+<span id="L643"><a href="#L643"> 643</a> lemma trap_check_one (T : Dir → Bool) (sh : Dir → Shape) (h : trapCheckAll T = true)</span>
+<span id="L644"><a href="#L644"> 644</a>     (hreal : nOthers sh = 0 ∧ nWalls sh ≤ 2)</span>
+<span id="L645"><a href="#L645"> 645</a>     (hc : trapCond (shapeWalls sh) (trapDirs T)) :</span>
+<span id="L646"><a href="#L646"> 646</a>     orbitCheckOne T sh = true := by</span>
+<span id="L647"><a href="#L647"> 647</a>   have h1 : (decide (nOthers sh = 0) &amp;&amp; decide (nWalls sh ≤ 2)) = true := by</span>
+<span id="L648"><a href="#L648"> 648</a>     simp [hreal.1, hreal.2]</span>
+<span id="L649"><a href="#L649"> 649</a>   have hsh := allFinset_true (Finset.univ : Finset (Dir → Shape))</span>
+<span id="L650"><a href="#L650"> 650</a>     (fun s =&gt; if decide (nOthers s = 0) &amp;&amp; decide (nWalls s ≤ 2)</span>
+<span id="L651"><a href="#L651"> 651</a>       then if trapCond (shapeWalls s) (trapDirs T) then orbitCheckOne T s else true</span>
+<span id="L652"><a href="#L652"> 652</a>       else true) h sh (Finset.mem_univ _)</span>
+<span id="L653"><a href="#L653"> 653</a>   rw [if_pos h1] at hsh</span>
+<span id="L654"><a href="#L654"> 654</a>   rw [if_pos hc] at hsh</span>
+<span id="L655"><a href="#L655"> 655</a>   exact hsh</span>
+<span id="L656"><a href="#L656"> 656</a> </span>
+<span id="L657"><a href="#L657"> 657</a> /-! ### The neighbours of a node -/</span>
+<span id="L658"><a href="#L658"> 658</a> </span>
+<span id="L659"><a href="#L659"> 659</a> /-- The northern neighbour of `p`, when it exists. -/</span>
+<span id="L660"><a href="#L660"> 660</a> lemma nbrPos_north (m n : ℕ) (p : Nat × Nat) (h0 : 0 &lt; p.1) (h1 : p.1 - 1 &lt; m) (h2 : p.2 &lt; n) :</span>
+<span id="L661"><a href="#L661"> 661</a>     nbrPos m n p 0 = some (p.1 - 1, p.2) := by</span>
+<span id="L662"><a href="#L662"> 662</a>   have h0&#x27; : p.1 ≠ 0 := by omega</span>
+<span id="L663"><a href="#L663"> 663</a>   simp [nbrPos, h0&#x27;, h1, h2]</span>
+<span id="L664"><a href="#L664"> 664</a> </span>
+<span id="L665"><a href="#L665"> 665</a> /-- The eastern neighbour of `p`, when it exists. -/</span>
+<span id="L666"><a href="#L666"> 666</a> lemma nbrPos_east (m n : ℕ) (p : Nat × Nat) (h1 : p.1 &lt; m) (h2 : p.2 + 1 &lt; n) :</span>
+<span id="L667"><a href="#L667"> 667</a>     nbrPos m n p 1 = some (p.1, p.2 + 1) := by</span>
+<span id="L668"><a href="#L668"> 668</a>   simp [nbrPos, h1, h2]</span>
+<span id="L669"><a href="#L669"> 669</a> </span>
+<span id="L670"><a href="#L670"> 670</a> /-- The southern neighbour of `p`, when it exists. -/</span>
+<span id="L671"><a href="#L671"> 671</a> lemma nbrPos_south (m n : ℕ) (p : Nat × Nat) (h1 : p.1 + 1 &lt; m) (h2 : p.2 &lt; n) :</span>
+<span id="L672"><a href="#L672"> 672</a>     nbrPos m n p 2 = some (p.1 + 1, p.2) := by</span>
+<span id="L673"><a href="#L673"> 673</a>   simp [nbrPos, h1, h2]</span>
+<span id="L674"><a href="#L674"> 674</a> </span>
+<span id="L675"><a href="#L675"> 675</a> /-- The western neighbour of `p`, when it exists. -/</span>
+<span id="L676"><a href="#L676"> 676</a> lemma nbrPos_west (m n : ℕ) (p : Nat × Nat) (h1 : p.1 &lt; m) (h2 : 0 &lt; p.2) (h3 : p.2 - 1 &lt; n) :</span>
+<span id="L677"><a href="#L677"> 677</a>     nbrPos m n p 3 = some (p.1, p.2 - 1) := by</span>
+<span id="L678"><a href="#L678"> 678</a>   have h2&#x27; : p.2 ≠ 0 := by omega</span>
+<span id="L679"><a href="#L679"> 679</a>   simp [nbrPos, h1, h2&#x27;, h3]</span>
+<span id="L680"><a href="#L680"> 680</a> </span>
+<span id="L681"><a href="#L681"> 681</a> /-! ### The `2 x 2` block -/</span>
+<span id="L682"><a href="#L682"> 682</a> </span>
+<span id="L683"><a href="#L683"> 683</a> /-- The `2 x 2` block of the grid with top-left corner `(r, c)`. -/</span>
+<span id="L684"><a href="#L684"> 684</a> def block (r c : ℕ) : Finset (Nat × Nat) :=</span>
+<span id="L685"><a href="#L685"> 685</a>   {(r, c), (r + 1, c), (r, c + 1), (r + 1, c + 1)}</span>
+<span id="L686"><a href="#L686"> 686</a> </span>
+<span id="L687"><a href="#L687"> 687</a> /-- The node `x` is one of the four nodes of the block with top-left corner `(r, c)`. -/</span>
+<span id="L688"><a href="#L688"> 688</a> lemma mem_block_iff (r c : ℕ) (x : Nat × Nat) :</span>
+<span id="L689"><a href="#L689"> 689</a>     x ∈ block r c ↔ x = (r, c) ∨ x = (r + 1, c) ∨ x = (r, c + 1) ∨ x = (r + 1, c + 1) := by</span>
+<span id="L690"><a href="#L690"> 690</a>   rw [block]</span>
+<span id="L691"><a href="#L691"> 691</a>   simp only [Finset.mem_insert, Finset.mem_singleton, Finset.mem_cons, or_false, true_and]</span>
+<span id="L692"><a href="#L692"> 692</a> </span>
+<span id="L693"><a href="#L693"> 693</a> /-- The two directions in which the block `r c` extends at the node `x`: one vertical and one</span>
+<span id="L694"><a href="#L694"> 694</a> horizontal.  They are the directions from `x` to the other nodes of the block. -/</span>
+<span id="L695"><a href="#L695"> 695</a> def blockDirs (r c : ℕ) (x : Nat × Nat) : Finset Dir :=</span>
+<span id="L696"><a href="#L696"> 696</a>   if x = (r, c) then {2, 1}</span>
+<span id="L697"><a href="#L697"> 697</a>   else if x = (r + 1, c) then {0, 1}</span>
+<span id="L698"><a href="#L698"> 698</a>   else if x = (r, c + 1) then {2, 3}</span>
+<span id="L699"><a href="#L699"> 699</a>   else {0, 3}</span>
+<span id="L700"><a href="#L700"> 700</a> </span>
+<span id="L701"><a href="#L701"> 701</a> /-- The two directions in which the block `r c` does **not** extend at the node `x`: the</span>
+<span id="L702"><a href="#L702"> 702</a> outward directions, which are the only ones in which the node can see a wall. -/</span>
+<span id="L703"><a href="#L703"> 703</a> def blockOut (r c : ℕ) (x : Nat × Nat) : Finset Dir :=</span>
+<span id="L704"><a href="#L704"> 704</a>   if x = (r, c) then {0, 3}</span>
+<span id="L705"><a href="#L705"> 705</a>   else if x = (r + 1, c) then {2, 3}</span>
+<span id="L706"><a href="#L706"> 706</a>   else if x = (r, c + 1) then {0, 1}</span>
+<span id="L707"><a href="#L707"> 707</a>   else {2, 1}</span>
+<span id="L708"><a href="#L708"> 708</a> </span>
+<span id="L709"><a href="#L709"> 709</a> /-- The outward directions of the block are the opposites of the directions in which it</span>
+<span id="L710"><a href="#L710"> 710</a> extends. -/</span>
+<span id="L711"><a href="#L711"> 711</a> lemma blockOut_eq (r c : ℕ) (x : Nat × Nat) :</span>
+<span id="L712"><a href="#L712"> 712</a>     blockOut r c x = {opp d | d ∈ blockDirs r c x} := by</span>
+<span id="L713"><a href="#L713"> 713</a>   ext d</span>
+<span id="L714"><a href="#L714"> 714</a>   by_cases h1 : x = (r, c)</span>
+<span id="L715"><a href="#L715"> 715</a>   · subst h1</span>
+<span id="L716"><a href="#L716"> 716</a>     fin_cases d &lt;;&gt; simp [blockOut, blockDirs, opp]</span>
+<span id="L717"><a href="#L717"> 717</a>   by_cases h2 : x = (r + 1, c)</span>
+<span id="L718"><a href="#L718"> 718</a>   · subst h2</span>
+<span id="L719"><a href="#L719"> 719</a>     fin_cases d &lt;;&gt; simp [blockOut, blockDirs, opp]</span>
+<span id="L720"><a href="#L720"> 720</a>   by_cases h3 : x = (r, c + 1)</span>
+<span id="L721"><a href="#L721"> 721</a>   · subst h3</span>
+<span id="L722"><a href="#L722"> 722</a>     fin_cases d &lt;;&gt; simp [blockOut, blockDirs, opp]</span>
+<span id="L723"><a href="#L723"> 723</a>   fin_cases d &lt;;&gt; simp [blockOut, blockDirs, opp, h1, h2, h3]</span>
+<span id="L724"><a href="#L724"> 724</a> </span>
+<span id="L725"><a href="#L725"> 725</a> /-- The block extends in exactly two directions. -/</span>
+<span id="L726"><a href="#L726"> 726</a> lemma blockDirs_card (r c : ℕ) (x : Nat × Nat) : (blockDirs r c x).card = 2 := by</span>
+<span id="L727"><a href="#L727"> 727</a>   by_cases h1 : x = (r, c)</span>
+<span id="L728"><a href="#L728"> 728</a>   · subst h1</span>
+<span id="L729"><a href="#L729"> 729</a>     simp [blockDirs]</span>
+<span id="L730"><a href="#L730"> 730</a>   by_cases h2 : x = (r + 1, c)</span>
+<span id="L731"><a href="#L731"> 731</a>   · subst h2</span>
+<span id="L732"><a href="#L732"> 732</a>     simp [blockDirs]</span>
+<span id="L733"><a href="#L733"> 733</a>   by_cases h3 : x = (r, c + 1)</span>
+<span id="L734"><a href="#L734"> 734</a>   · subst h3</span>
+<span id="L735"><a href="#L735"> 735</a>     simp [blockDirs]</span>
+<span id="L736"><a href="#L736"> 736</a>   simp [blockDirs, h1, h2, h3]</span>
+<span id="L737"><a href="#L737"> 737</a> </span>
+<span id="L738"><a href="#L738"> 738</a> /-- A direction is never its own opposite. -/</span>
+<span id="L739"><a href="#L739"> 739</a> lemma opp_ne (d : Dir) : opp d ≠ d := by</span>
+<span id="L740"><a href="#L740"> 740</a>   fin_cases d &lt;;&gt; decide</span>
+<span id="L741"><a href="#L741"> 741</a> </span>
+<span id="L742"><a href="#L742"> 742</a> /-- The outward directions of a node of the block are the complement of the directions in</span>
+<span id="L743"><a href="#L743"> 743</a> which it extends. -/</span>
+<span id="L744"><a href="#L744"> 744</a> lemma blockOut_compl (r c : ℕ) (x : Nat × Nat) :</span>
+<span id="L745"><a href="#L745"> 745</a>     (Finset.univ : Finset Dir) \ blockDirs r c x = blockOut r c x := by</span>
+<span id="L746"><a href="#L746"> 746</a>   by_cases h1 : x = (r, c) &lt;;&gt; by_cases h2 : x = (r + 1, c) &lt;;&gt; by_cases h3 : x = (r, c + 1) &lt;;&gt;</span>
+<span id="L747"><a href="#L747"> 747</a>     simp [blockDirs, blockOut, h1, h2, h3] &lt;;&gt; decide</span>
+<span id="L748"><a href="#L748"> 748</a> </span>
+<span id="L749"><a href="#L749"> 749</a> /-- The neighbour of a node of the block in a direction in which the block extends exists, and</span>
+<span id="L750"><a href="#L750"> 750</a> is another node of the block. -/</span>
+<span id="L751"><a href="#L751"> 751</a> lemma nbr_of_mem_blockDirs (m n : ℕ) (r c : ℕ) (hr : r + 1 &lt; m) (hc : c + 1 &lt; n)</span>
+<span id="L752"><a href="#L752"> 752</a>     (x : Nat × Nat) (hx : x ∈ block r c) (d : Dir) (hd : d ∈ blockDirs r c x) :</span>
+<span id="L753"><a href="#L753"> 753</a>     ∃ q, nbrPos m n x d = some q ∧ q ∈ block r c := by</span>
+<span id="L754"><a href="#L754"> 754</a>   rcases (mem_block_iff r c x).mp hx with hx | hx | hx | hx &lt;;&gt; subst hx</span>
+<span id="L755"><a href="#L755"> 755</a>   · -- the node (r, c): the block extends south and east</span>
+<span id="L756"><a href="#L756"> 756</a>     rw [blockDirs, if_pos rfl] at hd</span>
+<span id="L757"><a href="#L757"> 757</a>     simp only [Finset.mem_insert, Finset.mem_singleton] at hd</span>
+<span id="L758"><a href="#L758"> 758</a>     rcases hd with hd | hd</span>
+<span id="L759"><a href="#L759"> 759</a>     · subst hd</span>
+<span id="L760"><a href="#L760"> 760</a>       refine ⟨(r + 1, c), nbrPos_south m n (r, c) hr (by omega), ?_⟩</span>
+<span id="L761"><a href="#L761"> 761</a>       simp [block, Finset.mem_insert]</span>
+<span id="L762"><a href="#L762"> 762</a>     · subst hd</span>
+<span id="L763"><a href="#L763"> 763</a>       refine ⟨(r, c + 1), nbrPos_east m n (r, c) (by omega) hc, ?_⟩</span>
+<span id="L764"><a href="#L764"> 764</a>       simp [block, Finset.mem_insert]</span>
+<span id="L765"><a href="#L765"> 765</a>   · -- the node (r + 1, c): the block extends north and east</span>
+<span id="L766"><a href="#L766"> 766</a>     rw [blockDirs, if_neg (by simp), if_pos rfl] at hd</span>
+<span id="L767"><a href="#L767"> 767</a>     simp only [Finset.mem_insert, Finset.mem_singleton] at hd</span>
+<span id="L768"><a href="#L768"> 768</a>     rcases hd with hd | hd</span>
+<span id="L769"><a href="#L769"> 769</a>     · subst hd</span>
+<span id="L770"><a href="#L770"> 770</a>       refine ⟨(r, c), nbrPos_north m n (r + 1, c) (by omega) (by omega) (by omega), ?_⟩</span>
+<span id="L771"><a href="#L771"> 771</a>       simp [block, Finset.mem_insert]</span>
+<span id="L772"><a href="#L772"> 772</a>     · subst hd</span>
+<span id="L773"><a href="#L773"> 773</a>       refine ⟨(r + 1, c + 1), nbrPos_east m n (r + 1, c) hr hc, ?_⟩</span>
+<span id="L774"><a href="#L774"> 774</a>       simp [block, Finset.mem_insert]</span>
+<span id="L775"><a href="#L775"> 775</a>   · -- the node (r, c + 1): the block extends south and west</span>
+<span id="L776"><a href="#L776"> 776</a>     rw [blockDirs, if_neg (by simp), if_neg (by simp), if_pos rfl] at hd</span>
+<span id="L777"><a href="#L777"> 777</a>     simp only [Finset.mem_insert, Finset.mem_singleton] at hd</span>
+<span id="L778"><a href="#L778"> 778</a>     rcases hd with hd | hd</span>
+<span id="L779"><a href="#L779"> 779</a>     · subst hd</span>
+<span id="L780"><a href="#L780"> 780</a>       refine ⟨(r + 1, c + 1), nbrPos_south m n (r, c + 1) hr hc, ?_⟩</span>
+<span id="L781"><a href="#L781"> 781</a>       simp [block, Finset.mem_insert]</span>
+<span id="L782"><a href="#L782"> 782</a>     · subst hd</span>
+<span id="L783"><a href="#L783"> 783</a>       refine ⟨(r, c), nbrPos_west m n (r, c + 1) (by omega) (by omega) (by omega), ?_⟩</span>
+<span id="L784"><a href="#L784"> 784</a>       simp [block, Finset.mem_insert]</span>
+<span id="L785"><a href="#L785"> 785</a>   · -- the node (r + 1, c + 1): the block extends north and west</span>
+<span id="L786"><a href="#L786"> 786</a>     rw [blockDirs, if_neg (by simp), if_neg (by simp), if_neg (by simp)] at hd</span>
+<span id="L787"><a href="#L787"> 787</a>     simp only [Finset.mem_insert, Finset.mem_singleton] at hd</span>
+<span id="L788"><a href="#L788"> 788</a>     rcases hd with hd | hd</span>
+<span id="L789"><a href="#L789"> 789</a>     · subst hd</span>
+<span id="L790"><a href="#L790"> 790</a>       refine ⟨(r, c + 1), nbrPos_north m n (r + 1, c + 1) (by omega) (by omega) hc, ?_⟩</span>
+<span id="L791"><a href="#L791"> 791</a>       simp [block, Finset.mem_insert]</span>
+<span id="L792"><a href="#L792"> 792</a>     · subst hd</span>
+<span id="L793"><a href="#L793"> 793</a>       refine ⟨(r + 1, c), nbrPos_west m n (r + 1, c + 1) hr (by omega) (by omega), ?_⟩</span>
+<span id="L794"><a href="#L794"> 794</a>       simp [block, Finset.mem_insert]</span>
+<span id="L795"><a href="#L795"> 795</a> </span>
+<span id="L796"><a href="#L796"> 796</a> /-- The walls of a node of a `2 x 2` block are among the outward directions of the block. -/</span>
+<span id="L797"><a href="#L797"> 797</a> lemma nodeWalls_subset_blockOut (m n : ℕ) (r c : ℕ) (hr : r + 1 &lt; m) (hc : c + 1 &lt; n)</span>
+<span id="L798"><a href="#L798"> 798</a>     (x : Nat × Nat) (hx : x ∈ block r c) :</span>
+<span id="L799"><a href="#L799"> 799</a>     nodeWalls m n x ⊆ blockOut r c x := by</span>
+<span id="L800"><a href="#L800"> 800</a>   have hpx : x.1 &lt; m ∧ x.2 &lt; n := by</span>
+<span id="L801"><a href="#L801"> 801</a>     rcases (mem_block_iff r c x).mp hx with hx | hx | hx | hx &lt;;&gt; subst hx &lt;;&gt; omega</span>
+<span id="L802"><a href="#L802"> 802</a>   intro d hd</span>
+<span id="L803"><a href="#L803"> 803</a>   have hne : d ∉ blockDirs r c x := by</span>
+<span id="L804"><a href="#L804"> 804</a>     intro hdd</span>
+<span id="L805"><a href="#L805"> 805</a>     obtain ⟨q, hq, hqmem⟩ := nbr_of_mem_blockDirs m n r c hr hc x hx d hdd</span>
+<span id="L806"><a href="#L806"> 806</a>     rw [nodeWalls_eq m n x hpx d] at hd</span>
+<span id="L807"><a href="#L807"> 807</a>     rw [hq] at hd</span>
+<span id="L808"><a href="#L808"> 808</a>     simp at hd</span>
+<span id="L809"><a href="#L809"> 809</a>   rw [← blockOut_compl r c x]</span>
+<span id="L810"><a href="#L810"> 810</a>   simp</span>
+<span id="L811"><a href="#L811"> 811</a>   exact hne</span>
+<span id="L812"><a href="#L812"> 812</a> </span>
+<span id="L813"><a href="#L813"> 813</a> /-! ### The trap condition at a node of a block -/</span>
+<span id="L814"><a href="#L814"> 814</a> </span>
+<span id="L815"><a href="#L815"> 815</a> /-- The opposite of the opposite is the direction itself. -/</span>
+<span id="L816"><a href="#L816"> 816</a> lemma opp_involutive (d : Dir) : opp (opp d) = d := by</span>
+<span id="L817"><a href="#L817"> 817</a>   fin_cases d &lt;;&gt; decide</span>
+<span id="L818"><a href="#L818"> 818</a> </span>
+<span id="L819"><a href="#L819"> 819</a> /-- The shape of a **lone** robot with the wall set `W`: the neighbours that are walls, and</span>
+<span id="L820"><a href="#L820"> 820</a> empty nodes elsewhere. -/</span>
+<span id="L821"><a href="#L821"> 821</a> def loneShape (W : Finset Dir) : Dir → Shape := fun d =&gt; if d ∈ W then .wall else .empty</span>
+<span id="L822"><a href="#L822"> 822</a> </span>
+<span id="L823"><a href="#L823"> 823</a> /-- The trap directions of a node of a block are not outward directions. -/</span>
+<span id="L824"><a href="#L824"> 824</a> lemma blockDirs_not_mem_blockOut (r c : ℕ) (x : Nat × Nat) (d : Dir)</span>
+<span id="L825"><a href="#L825"> 825</a>     (hd : d ∈ blockDirs r c x) : d ∉ blockOut r c x := by</span>
+<span id="L826"><a href="#L826"> 826</a>   by_cases h1 : x = (r, c) &lt;;&gt; by_cases h2 : x = (r + 1, c) &lt;;&gt; by_cases h3 : x = (r, c + 1) &lt;;&gt;</span>
+<span id="L827"><a href="#L827"> 827</a>     fin_cases d &lt;;&gt; simp [blockOut, blockDirs, h1, h2, h3, opp] at hd ⊢</span>
+<span id="L828"><a href="#L828"> 828</a> </span>
+<span id="L829"><a href="#L829"> 829</a> /-- Two distinct outward directions of a block are perpendicular. -/</span>
+<span id="L830"><a href="#L830"> 830</a> lemma blockOut_perp (r c : ℕ) (x : Nat × Nat) (w c&#x27; : Dir)</span>
+<span id="L831"><a href="#L831"> 831</a>     (hw : w ∈ blockOut r c x) (hc&#x27; : c&#x27; ∈ blockOut r c x) (hne : w ≠ c&#x27;) :</span>
+<span id="L832"><a href="#L832"> 832</a>     opp c&#x27; ∈ ({rot 1 w, rot 3 w} : Finset Dir) := by</span>
+<span id="L833"><a href="#L833"> 833</a>   by_cases h1 : x = (r, c) &lt;;&gt; by_cases h2 : x = (r + 1, c) &lt;;&gt; by_cases h3 : x = (r, c + 1) &lt;;&gt;</span>
+<span id="L834"><a href="#L834"> 834</a>     simp [blockOut, h1, h2, h3] at hw hc&#x27; &lt;;&gt;</span>
+<span id="L835"><a href="#L835"> 835</a>     fin_cases w &lt;;&gt; fin_cases c&#x27; &lt;;&gt; simp [opp, rot] at * &lt;;&gt; omega</span>
+<span id="L836"><a href="#L836"> 836</a> </span>
+<span id="L837"><a href="#L837"> 837</a> /-- If `w` is an outward direction of the block at `x`, then `opp w` is one of the directions</span>
+<span id="L838"><a href="#L838"> 838</a> in which the block extends. -/</span>
+<span id="L839"><a href="#L839"> 839</a> lemma opp_mem_blockDirs_of_mem_blockOut (r c : ℕ) (x : Nat × Nat) (w : Dir)</span>
+<span id="L840"><a href="#L840"> 840</a>     (hw : w ∈ blockOut r c x) : opp w ∈ blockDirs r c x := by</span>
+<span id="L841"><a href="#L841"> 841</a>   by_cases h1 : x = (r, c) &lt;;&gt; by_cases h2 : x = (r + 1, c) &lt;;&gt; by_cases h3 : x = (r, c + 1) &lt;;&gt;</span>
+<span id="L842"><a href="#L842"> 842</a>     fin_cases w &lt;;&gt; simp [blockOut, blockDirs, h1, h2, h3, opp] at hw ⊢</span>
+<span id="L843"><a href="#L843"> 843</a> </span>
+<span id="L844"><a href="#L844"> 844</a> /-- The outward directions of a node of a block: there are exactly two of them. -/</span>
+<span id="L845"><a href="#L845"> 845</a> lemma blockOut_card (r c : ℕ) (x : Nat × Nat) : (blockOut r c x).card = 2 := by</span>
+<span id="L846"><a href="#L846"> 846</a>   by_cases h1 : x = (r, c) &lt;;&gt; by_cases h2 : x = (r + 1, c) &lt;;&gt; by_cases h3 : x = (r, c + 1) &lt;;&gt;</span>
+<span id="L847"><a href="#L847"> 847</a>     simp [blockOut, h1, h2, h3]</span>
+<span id="L848"><a href="#L848"> 848</a> </span>
+<span id="L849"><a href="#L849"> 849</a> /-- **Lemma 3 (the trap), geometric part.**  At every node of a `2 x 2` block, the trap</span>
+<span id="L850"><a href="#L850"> 850</a> condition holds: the trap directions of the node catch every direction the scheduler can</span>
+<span id="L851"><a href="#L851"> 851</a> realise. -/</span>
+<span id="L852"><a href="#L852"> 852</a> lemma block_trap_cond (m n : ℕ) (r c : ℕ) (hr : r + 1 &lt; m) (hc : c + 1 &lt; n)</span>
+<span id="L853"><a href="#L853"> 853</a>     (x : Nat × Nat) (hx : x ∈ block r c) :</span>
+<span id="L854"><a href="#L854"> 854</a>     trapCond (nodeWalls m n x) (blockDirs r c x) := by</span>
+<span id="L855"><a href="#L855"> 855</a>   have hsub : nodeWalls m n x ⊆ blockOut r c x :=</span>
+<span id="L856"><a href="#L856"> 856</a>     nodeWalls_subset_blockOut m n r c hr hc x hx</span>
+<span id="L857"><a href="#L857"> 857</a>   have hO : (blockOut r c x).card = 2 := blockOut_card r c x</span>
+<span id="L858"><a href="#L858"> 858</a>   by_cases h0 : nodeWalls m n x = ∅</span>
+<span id="L859"><a href="#L859"> 859</a>   · left</span>
+<span id="L860"><a href="#L860"> 860</a>     refine ⟨h0, ?_⟩</span>
+<span id="L861"><a href="#L861"> 861</a>     exact Finset.card_pos.mp (by rw [blockDirs_card]; omega)</span>
+<span id="L862"><a href="#L862"> 862</a>   by_cases h1 : (nodeWalls m n x).card = 1</span>
+<span id="L863"><a href="#L863"> 863</a>   · right; left</span>
+<span id="L864"><a href="#L864"> 864</a>     obtain ⟨w, hw⟩ := Finset.card_eq_one.mp h1</span>
+<span id="L865"><a href="#L865"> 865</a>     have hwO : w ∈ blockOut r c x := hsub (by rw [hw]; simp)</span>
+<span id="L866"><a href="#L866"> 866</a>     have hoppw : opp w ∈ blockDirs r c x := opp_mem_blockDirs_of_mem_blockOut r c x w hwO</span>
+<span id="L867"><a href="#L867"> 867</a>     have hex : ∃ c&#x27; ∈ blockOut r c x, c&#x27; ≠ w := by</span>
+<span id="L868"><a href="#L868"> 868</a>       by_contra hcon</span>
+<span id="L869"><a href="#L869"> 869</a>       push_neg at hcon</span>
+<span id="L870"><a href="#L870"> 870</a>       have heq : blockOut r c x = {w} := by</span>
+<span id="L871"><a href="#L871"> 871</a>         ext d</span>
+<span id="L872"><a href="#L872"> 872</a>         simp only [Finset.mem_insert, Finset.mem_singleton, Finset.mem_univ, true_and]</span>
+<span id="L873"><a href="#L873"> 873</a>         constructor</span>
+<span id="L874"><a href="#L874"> 874</a>         · intro hd</span>
+<span id="L875"><a href="#L875"> 875</a>           exact hcon d hd</span>
+<span id="L876"><a href="#L876"> 876</a>         · intro hd</span>
+<span id="L877"><a href="#L877"> 877</a>           rw [hd]</span>
+<span id="L878"><a href="#L878"> 878</a>           exact hwO</span>
+<span id="L879"><a href="#L879"> 879</a>       rw [heq] at hO</span>
+<span id="L880"><a href="#L880"> 880</a>       simp at hO</span>
+<span id="L881"><a href="#L881"> 881</a>     obtain ⟨c&#x27;, hc&#x27;, hne⟩ := hex</span>
+<span id="L882"><a href="#L882"> 882</a>     have hoppc&#x27; : opp c&#x27; ∈ blockDirs r c x := opp_mem_blockDirs_of_mem_blockOut r c x c&#x27; hc&#x27;</span>
+<span id="L883"><a href="#L883"> 883</a>     have hperp : opp c&#x27; ∈ ({rot 1 w, rot 3 w} : Finset Dir) :=</span>
+<span id="L884"><a href="#L884"> 884</a>       blockOut_perp r c x w c&#x27; hwO hc&#x27; hne.symm</span>
+<span id="L885"><a href="#L885"> 885</a>     refine ⟨h1, ?_⟩</span>
+<span id="L886"><a href="#L886"> 886</a>     intro v hv</span>
+<span id="L887"><a href="#L887"> 887</a>     rw [hw] at hv</span>
+<span id="L888"><a href="#L888"> 888</a>     simp only [Finset.mem_singleton, Finset.mem_insert] at hv</span>
+<span id="L889"><a href="#L889"> 889</a>     subst hv</span>
+<span id="L890"><a href="#L890"> 890</a>     exact ⟨hoppw, ⟨opp c&#x27;, by rw [Finset.mem_inter]; exact ⟨hoppc&#x27;, hperp⟩⟩⟩</span>
+<span id="L891"><a href="#L891"> 891</a>   · right; right</span>
+<span id="L892"><a href="#L892"> 892</a>     have hle : (nodeWalls m n x).card ≤ 2 := by</span>
+<span id="L893"><a href="#L893"> 893</a>       have hle&#x27; := Finset.card_le_card hsub</span>
+<span id="L894"><a href="#L894"> 894</a>       rw [hO] at hle&#x27;</span>
+<span id="L895"><a href="#L895"> 895</a>       exact hle&#x27;</span>
+<span id="L896"><a href="#L896"> 896</a>     have hcard0 : (nodeWalls m n x).card ≠ 0 := by</span>
+<span id="L897"><a href="#L897"> 897</a>       rw [Finset.card_ne_zero, Finset.nonempty_iff_ne_empty]</span>
+<span id="L898"><a href="#L898"> 898</a>       exact h0</span>
+<span id="L899"><a href="#L899"> 899</a>     have hcard2 : (nodeWalls m n x).card = 2 := by omega</span>
+<span id="L900"><a href="#L900"> 900</a>     have hWO : nodeWalls m n x = blockOut r c x :=</span>
+<span id="L901"><a href="#L901"> 901</a>       Finset.eq_of_subset_of_card_le hsub (by rw [hO]; exact hcard2.ge)</span>
+<span id="L902"><a href="#L902"> 902</a>     have hne : (blockDirs r c x).Nonempty := Finset.card_pos.mp (by rw [blockDirs_card]; omega)</span>
+<span id="L903"><a href="#L903"> 903</a>     obtain ⟨d, hd⟩ := hne</span>
+<span id="L904"><a href="#L904"> 904</a>     have hnd : d ∉ nodeWalls m n x := by</span>
+<span id="L905"><a href="#L905"> 905</a>       rw [hWO]</span>
+<span id="L906"><a href="#L906"> 906</a>       exact blockDirs_not_mem_blockOut r c x d hd</span>
+<span id="L907"><a href="#L907"> 907</a>     exact ⟨hcard2, ⟨d, hd, hnd⟩⟩</span>
+<span id="L908"><a href="#L908"> 908</a> </span>
+<span id="L909"><a href="#L909"> 909</a> /-- **Lemma 3 (the trap).**  At every node of a `2 x 2` block, and for the lone robot that</span>
+<span id="L910"><a href="#L910"> 910</a> stands there, the trap condition holds and every direction the scheduler can realise leads</span>
+<span id="L911"><a href="#L911"> 911</a> back into the block. -/</span>
+<span id="L912"><a href="#L912"> 912</a> lemma block_trap_check (m n : ℕ) (r c : ℕ) (hr : r + 1 &lt; m) (hc : c + 1 &lt; n)</span>
+<span id="L913"><a href="#L913"> 913</a>     (x : Nat × Nat) (hx : x ∈ block r c) :</span>
+<span id="L914"><a href="#L914"> 914</a>     trapCond (shapeWalls (loneShape (nodeWalls m n x))) (blockDirs r c x) ∧</span>
+<span id="L915"><a href="#L915"> 915</a>       orbitCheckOne (fun d =&gt; decide (d ∈ blockDirs r c x))</span>
+<span id="L916"><a href="#L916"> 916</a>         (loneShape (nodeWalls m n x)) = true := by</span>
+<span id="L917"><a href="#L917"> 917</a>   have hwalls : shapeWalls (loneShape (nodeWalls m n x)) = nodeWalls m n x := by</span>
+<span id="L918"><a href="#L918"> 918</a>     ext d</span>
+<span id="L919"><a href="#L919"> 919</a>     simp [loneShape, shapeWalls, nodeWalls_eq m n x (by</span>
+<span id="L920"><a href="#L920"> 920</a>       rcases (mem_block_iff r c x).mp hx with hx&#x27; | hx&#x27; | hx&#x27; | hx&#x27; &lt;;&gt; subst hx&#x27; &lt;;&gt; omega) d]</span>
+<span id="L921"><a href="#L921"> 921</a>   have hcond : trapCond (nodeWalls m n x) (blockDirs r c x) :=</span>
+<span id="L922"><a href="#L922"> 922</a>     block_trap_cond m n r c hr hc x hx</span>
+<span id="L923"><a href="#L923"> 923</a>   have hshape : nOthers (loneShape (nodeWalls m n x)) = 0 ∧</span>
+<span id="L924"><a href="#L924"> 924</a>       nWalls (loneShape (nodeWalls m n x)) ≤ 2 := by</span>
+<span id="L925"><a href="#L925"> 925</a>     have hno : shapeOthers (loneShape (nodeWalls m n x)) = ∅ := by</span>
+<span id="L926"><a href="#L926"> 926</a>       ext d</span>
+<span id="L927"><a href="#L927"> 927</a>       simp only [shapeOthers, Finset.mem_filter, Finset.mem_univ, true_and]</span>
+<span id="L928"><a href="#L928"> 928</a>       by_cases hd : d ∈ nodeWalls m n x</span>
+<span id="L929"><a href="#L929"> 929</a>       · simp [loneShape, hd]</span>
+<span id="L930"><a href="#L930"> 930</a>       · simp [loneShape, hd]</span>
+<span id="L931"><a href="#L931"> 931</a>     refine ⟨by simp [nOthers, hno], ?_⟩</span>
+<span id="L932"><a href="#L932"> 932</a>     simp only [nWalls, loneShape]</span>
+<span id="L933"><a href="#L933"> 933</a>     rw [hwalls]</span>
+<span id="L934"><a href="#L934"> 934</a>     have hle&#x27; := Finset.card_le_card (nodeWalls_subset_blockOut m n r c hr hc x hx)</span>
+<span id="L935"><a href="#L935"> 935</a>     rw [blockOut_card r c x] at hle&#x27;</span>
+<span id="L936"><a href="#L936"> 936</a>     exact hle&#x27;</span>
+<span id="L937"><a href="#L937"> 937</a>   refine ⟨by rw [hwalls]; exact hcond, ?_⟩</span>
+<span id="L938"><a href="#L938"> 938</a>   have hcond&#x27; : trapCond (shapeWalls (loneShape (nodeWalls m n x)))</span>
+<span id="L939"><a href="#L939"> 939</a>       (trapDirs (fun d =&gt; decide (d ∈ blockDirs r c x))) := by</span>
+<span id="L940"><a href="#L940"> 940</a>     rw [hwalls, trapDirs_of_decide]</span>
+<span id="L941"><a href="#L941"> 941</a>     exact hcond</span>
+<span id="L942"><a href="#L942"> 942</a>   exact trap_check_one (fun d =&gt; decide (d ∈ blockDirs r c x))</span>
+<span id="L943"><a href="#L943"> 943</a>     (loneShape (nodeWalls m n x)) (trap_check _) hshape hcond&#x27;</span>
+<span id="L944"><a href="#L944"> 944</a> </span>
+<span id="L945"><a href="#L945"> 945</a> /-! ## The algorithm -/</span>
+<span id="L946"><a href="#L946"> 946</a> </span>
+<span id="L947"><a href="#L947"> 947</a> variable {K : Type} [Fintype K] [DecidableEq K]</span>
+<span id="L948"><a href="#L948"> 948</a> </span>
+<span id="L949"><a href="#L949"> 949</a> /-- The content of a node, as a robot of the two-robot model sees it: a wall, an empty node, or</span>
+<span id="L950"><a href="#L950"> 950</a> a node holding the other robot, of some colour. -/</span>
+<span id="L951"><a href="#L951"> 951</a> inductive Cont (K : Type) where</span>
+<span id="L952"><a href="#L952"> 952</a>   /-- A wall: the node does not exist. -/</span>
+<span id="L953"><a href="#L953"> 953</a>   | wall</span>
+<span id="L954"><a href="#L954"> 954</a>   /-- An empty node. -/</span>
+<span id="L955"><a href="#L955"> 955</a>   | empty</span>
+<span id="L956"><a href="#L956"> 956</a>   /-- A node holding the other robot, of colour `c`. -/</span>
+<span id="L957"><a href="#L957"> 957</a>   | bot (c : K)</span>
+<span id="L958"><a href="#L958"> 958</a>   deriving DecidableEq, Repr</span>
+<span id="L959"><a href="#L959"> 959</a> </span>
+<span id="L960"><a href="#L960"> 960</a> /-- The shape of a content. -/</span>
+<span id="L961"><a href="#L961"> 961</a> def Cont.toShape {K : Type} : Cont K → Shape</span>
+<span id="L962"><a href="#L962"> 962</a>   | .wall =&gt; .wall</span>
+<span id="L963"><a href="#L963"> 963</a>   | .empty =&gt; .empty</span>
+<span id="L964"><a href="#L964"> 964</a>   | .bot _ =&gt; .other</span>
+<span id="L965"><a href="#L965"> 965</a> </span>
+<span id="L966"><a href="#L966"> 966</a> /-- The contents of the four neighbours of a robot, in the canonical frame: the shape of the</span>
+<span id="L967"><a href="#L967"> 967</a> neighbourhood, with the colour of the other robot. -/</span>
+<span id="L968"><a href="#L968"> 968</a> def canonNb (sh : Dir → Shape) (c : K) : Dir → Cont K := fun d =&gt; match sh d with</span>
+<span id="L969"><a href="#L969"> 969</a>   | .wall =&gt; .wall</span>
+<span id="L970"><a href="#L970"> 970</a>   | .empty =&gt; .empty</span>
+<span id="L971"><a href="#L971"> 971</a>   | .other =&gt; .bot c</span>
+<span id="L972"><a href="#L972"> 972</a> </span>
+<span id="L973"><a href="#L973"> 973</a> /-- The **view** of a robot: its own colour, the content of its own node, and the contents of</span>
+<span id="L974"><a href="#L974"> 974</a> its four neighbours, in the canonical frame. -/</span>
+<span id="L975"><a href="#L975"> 975</a> structure View (K : Type) where</span>
+<span id="L976"><a href="#L976"> 976</a>   /-- The colour of the robot. -/</span>
+<span id="L977"><a href="#L977"> 977</a>   own : K</span>
+<span id="L978"><a href="#L978"> 978</a>   /-- The content of the node of the robot. -/</span>
+<span id="L979"><a href="#L979"> 979</a>   self : Cont K</span>
+<span id="L980"><a href="#L980"> 980</a>   /-- The contents of the four neighbours, in the canonical frame. -/</span>
+<span id="L981"><a href="#L981"> 981</a>   nb : Dir → Cont K</span>
+<span id="L982"><a href="#L982"> 982</a>   deriving DecidableEq</span>
+<span id="L983"><a href="#L983"> 983</a> </span>
+<span id="L984"><a href="#L984"> 984</a> /-- A robot: a node and the colour of its light. -/</span>
+<span id="L985"><a href="#L985"> 985</a> structure Bot (K : Type) where</span>
+<span id="L986"><a href="#L986"> 986</a>   /-- The node of the robot. -/</span>
+<span id="L987"><a href="#L987"> 987</a>   pos : Nat × Nat</span>
+<span id="L988"><a href="#L988"> 988</a>   /-- The colour of the light of the robot. -/</span>
+<span id="L989"><a href="#L989"> 989</a>   col : K</span>
+<span id="L990"><a href="#L990"> 990</a>   deriving DecidableEq</span>
+<span id="L991"><a href="#L991"> 991</a> </span>
+<span id="L992"><a href="#L992"> 992</a> /-- A configuration of the two robots on the `m x n` grid.  Several robots may share a node</span>
+<span id="L993"><a href="#L993"> 993</a> (a tower). -/</span>
+<span id="L994"><a href="#L994"> 994</a> abbrev Config (m n : ℕ) (K : Type) : Type := Fin 2 → Bot K</span>
+<span id="L995"><a href="#L995"> 995</a> </span>
+<span id="L996"><a href="#L996"> 996</a> /-- The other robot. -/</span>
+<span id="L997"><a href="#L997"> 997</a> def other (i : Fin 2) : Fin 2 := 1 - i</span>
+<span id="L998"><a href="#L998"> 998</a> </span>
+<span id="L999"><a href="#L999"> 999</a> /-- The view of robot `i` in the configuration `c`: its own colour, the content of its node,</span>
+<span id="L1000"><a href="#L1000">1000</a> and the contents of its four neighbours, in the canonical frame. -/</span>
+<span id="L1001"><a href="#L1001">1001</a> def viewOf (m n : ℕ) (c : Config m n K) (i : Fin 2) : View K :=</span>
+<span id="L1002"><a href="#L1002">1002</a>   let p := (c i).pos</span>
+<span id="L1003"><a href="#L1003">1003</a>   let q := (c (other i)).pos</span>
+<span id="L1004"><a href="#L1004">1004</a>   { own := (c i).col</span>
+<span id="L1005"><a href="#L1005">1005</a>     self := if q = p then .bot (c (other i)).col else .empty</span>
+<span id="L1006"><a href="#L1006">1006</a>     nb := canonNb (shapeAt m n p q) (c (other i)).col }</span>
+<span id="L1007"><a href="#L1007">1007</a> </span>
+<span id="L1008"><a href="#L1008">1008</a> /-- An **algorithm** for two robots: the rule table, indexed by the canonical view.  It returns</span>
+<span id="L1009"><a href="#L1009">1009</a> the new colour of the robot and the direction it moves, in the canonical frame; a view with no</span>
+<span id="L1010"><a href="#L1010">1010</a> rule means that the robot keeps its colour and stays. -/</span>
+<span id="L1011"><a href="#L1011">1011</a> abbrev Algo (K : Type) := View K → Option (K × Dir)</span>
+<span id="L1012"><a href="#L1012">1012</a> </span>
+<span id="L1013"><a href="#L1013">1013</a> /-- The new robot: it takes the colour `col` and moves in the world direction `d`, if the</span>
+<span id="L1014"><a href="#L1014">1014</a> neighbour exists. -/</span>
+<span id="L1015"><a href="#L1015">1015</a> def moveBot (m n : ℕ) (b : Bot K) (col : K) (d : Option Dir) : Bot K :=</span>
+<span id="L1016"><a href="#L1016">1016</a>   match d with</span>
+<span id="L1017"><a href="#L1017">1017</a>   | none =&gt; { pos := b.pos, col := col }</span>
+<span id="L1018"><a href="#L1018">1018</a>   | some w =&gt; match nbrPos m n b.pos w with</span>
+<span id="L1019"><a href="#L1019">1019</a>     | some q =&gt; { pos := q, col := col }</span>
+<span id="L1020"><a href="#L1020">1020</a>     | none =&gt; { pos := b.pos, col := col }</span>
+<span id="L1021"><a href="#L1021">1021</a> </span>
+<span id="L1022"><a href="#L1022">1022</a> /-- The new robot `i` after one round, the scheduler having given it the frame `σ`. -/</span>
+<span id="L1023"><a href="#L1023">1023</a> def stepBot (m n : ℕ) (A : Algo K) (σ : Dir → Dir) (c : Config m n K) (i : Fin 2) : Bot K :=</span>
+<span id="L1024"><a href="#L1024">1024</a>   match A (viewOf m n c i) with</span>
+<span id="L1025"><a href="#L1025">1025</a>   | none =&gt; { pos := (c i).pos, col := (c i).col }</span>
+<span id="L1026"><a href="#L1026">1026</a>   | some (col, d) =&gt; moveBot m n (c i) col (some (σ d))</span>
+<span id="L1027"><a href="#L1027">1027</a> </span>
+<span id="L1028"><a href="#L1028">1028</a> /-- One FSYNC round: every robot looks, computes and moves.  The scheduler chooses, for every</span>
+<span id="L1029"><a href="#L1029">1029</a> robot, the frame that realises the canonical view of that robot. -/</span>
+<span id="L1030"><a href="#L1030">1030</a> def step (m n : ℕ) (A : Algo K) (σ : Fin 2 → (Dir → Dir)) (c : Config m n K) : Config m n K :=</span>
+<span id="L1031"><a href="#L1031">1031</a>   fun i =&gt; stepBot m n A (σ i) c i</span>
+<span id="L1032"><a href="#L1032">1032</a> </span>
+<span id="L1033"><a href="#L1033">1033</a> /-- An **execution**: in every round and for every robot, the scheduler picks a frame that</span>
+<span id="L1034"><a href="#L1034">1034</a> realises the canonical view of that robot.  This is the only power the scheduler has, in the</span>
+<span id="L1035"><a href="#L1035">1035</a> model of Nagahama, Ooshita and Inoue. -/</span>
+<span id="L1036"><a href="#L1036">1036</a> structure Execution (m n : ℕ) (A : Algo K) (c₀ : Config m n K) where</span>
+<span id="L1037"><a href="#L1037">1037</a>   /-- The configuration after `t` rounds. -/</span>
+<span id="L1038"><a href="#L1038">1038</a>   conf : ℕ → Config m n K</span>
+<span id="L1039"><a href="#L1039">1039</a>   /-- The initial configuration. -/</span>
+<span id="L1040"><a href="#L1040">1040</a>   start : conf 0 = c₀</span>
+<span id="L1041"><a href="#L1041">1041</a>   /-- In every round, every robot gets an admissible frame. -/</span>
+<span id="L1042"><a href="#L1042">1042</a>   step : ∀ t i, ∃ σ : Dir → Dir,</span>
+<span id="L1043"><a href="#L1043">1043</a>     σ ∈ framesShape (shapeAt m n (conf t i).pos (conf t (other i)).pos) ∧</span>
+<span id="L1044"><a href="#L1044">1044</a>       conf (t + 1) i = stepBot m n A σ (conf t) i</span>
+<span id="L1045"><a href="#L1045">1045</a> </span>
+<span id="L1046"><a href="#L1046">1046</a> /-! ## The adversary&#x27;s step -/</span>
+<span id="L1047"><a href="#L1047">1047</a> </span>
+<span id="L1048"><a href="#L1048">1048</a> </span>
+<span id="L1049"><a href="#L1049">1049</a> /-! ## The adversary&#x27;s step -/</span>
+<span id="L1050"><a href="#L1050">1050</a> </span>
+<span id="L1051"><a href="#L1051">1051</a> /-- The content of the orbit check: for every canonical direction whose canonical neighbour is</span>
+<span id="L1052"><a href="#L1052">1052</a> not a wall, the scheduler can realise a direction of the trap. -/</span>
+<span id="L1053"><a href="#L1053">1053</a> lemma orbitCheckOne_spec (T : Dir → Bool) (sh : Dir → Shape) (h : orbitCheckOne T sh = true)</span>
+<span id="L1054"><a href="#L1054">1054</a>     (d : Dir) (hd : (canonShape sh) d ≠ .wall) :</span>
+<span id="L1055"><a href="#L1055">1055</a>     ∃ w, T w = true ∧ w ∈ orbitDirs sh d := by</span>
+<span id="L1056"><a href="#L1056">1056</a>   unfold orbitCheckOne at h</span>
+<span id="L1057"><a href="#L1057">1057</a>   have hall := allFinset_true (Finset.univ : Finset Dir)</span>
+<span id="L1058"><a href="#L1058">1058</a>     (fun e =&gt; (canonShape sh) e = .wall || decide (∃ w, T w = true ∧ w ∈ orbitDirs sh e))</span>
+<span id="L1059"><a href="#L1059">1059</a>     h d (Finset.mem_univ _)</span>
+<span id="L1060"><a href="#L1060">1060</a>   simp only [Bool.or_eq_true] at hall</span>
+<span id="L1061"><a href="#L1061">1061</a>   rcases hall with hall | hall</span>
+<span id="L1062"><a href="#L1062">1062</a>   · exact absurd (of_decide_eq_true hall) hd</span>
+<span id="L1063"><a href="#L1063">1063</a>   · obtain ⟨w, hw1, hw2⟩ := of_decide_eq_true hall</span>
+<span id="L1064"><a href="#L1064">1064</a>     exact ⟨w, of_decide_eq_true hw1, hw2⟩</span>
+<span id="L1065"><a href="#L1065">1065</a> </span>
+<span id="L1066"><a href="#L1066">1066</a> /-- **The adversary&#x27;s step (the trap).**  Let `sh` be the shape of a **lone** robot standing</span>
+<span id="L1067"><a href="#L1067">1067</a> at the node `x` of a `2 x 2` block, and let the rule choose the canonical direction `d`, whose</span>
+<span id="L1068"><a href="#L1068">1068</a> canonical neighbour is not a wall.  Then the scheduler can choose a frame that realises the</span>
+<span id="L1069"><a href="#L1069">1069</a> canonical view of the robot and sends it to another node of the block.</span>
+<span id="L1070"><a href="#L1070">1070</a> </span>
+<span id="L1071"><a href="#L1071">1071</a> This is the step of the adversary of the report&#x27;s Section 4.1 that the trap of Lemma 3 buys:</span>
+<span id="L1072"><a href="#L1072">1072</a> a lone robot that stands in a `2 x 2` block can be kept in that block for ever.  (When the</span>
+<span id="L1073"><a href="#L1073">1073</a> rule points at a wall, the robot cannot move at all, and the conclusion is trivial.) -/</span>
+<span id="L1074"><a href="#L1074">1074</a> theorem adversary_frame_keeps_in_block (m n : ℕ) (r c : ℕ) (hr : r + 1 &lt; m) (hc : c + 1 &lt; n)</span>
+<span id="L1075"><a href="#L1075">1075</a>     (x : Nat × Nat) (hx : x ∈ block r c) (sh : Dir → Shape)</span>
+<span id="L1076"><a href="#L1076">1076</a>     (hsh : sh = loneShape (nodeWalls m n x)) (d : Dir) (hd : (canonShape sh) d ≠ .wall) :</span>
+<span id="L1077"><a href="#L1077">1077</a>     ∃ σ : Dir → Dir, σ ∈ framesShape sh ∧</span>
+<span id="L1078"><a href="#L1078">1078</a>       ∀ q, nbrPos m n x (σ d) = some q → q ∈ block r c := by</span>
+<span id="L1079"><a href="#L1079">1079</a>   have hcheck : orbitCheckOne (fun e =&gt; decide (e ∈ blockDirs r c x))</span>
+<span id="L1080"><a href="#L1080">1080</a>       (loneShape (nodeWalls m n x)) = true := (block_trap_check m n r c hr hc x hx).2</span>
+<span id="L1081"><a href="#L1081">1081</a>   obtain ⟨w, hwT, hwO⟩ := orbitCheckOne_spec (fun e =&gt; decide (e ∈ blockDirs r c x))</span>
+<span id="L1082"><a href="#L1082">1082</a>     (loneShape (nodeWalls m n x)) hcheck d (by rw [← hsh]; exact hd)</span>
+<span id="L1083"><a href="#L1083">1083</a>   have hwT&#x27; : w ∈ blockDirs r c x := by</span>
+<span id="L1084"><a href="#L1084">1084</a>     have := of_decide_eq_true hwT</span>
+<span id="L1085"><a href="#L1085">1085</a>     simpa using this</span>
+<span id="L1086"><a href="#L1086">1086</a>   have hwO&#x27; : w ∈ orbitDirs sh d := by</span>
+<span id="L1087"><a href="#L1087">1087</a>     rw [hsh]</span>
+<span id="L1088"><a href="#L1088">1088</a>     exact hwO</span>
+<span id="L1089"><a href="#L1089">1089</a>   obtain ⟨hO&#x27;, hσany⟩ := Finset.mem_filter.mp hwO&#x27;</span>
+<span id="L1090"><a href="#L1090">1090</a>   have hex : ∃ σ ∈ framesShape sh, σ d = w := by</span>
+<span id="L1091"><a href="#L1091">1091</a>     simp only [List.any_eq_true] at hσany</span>
+<span id="L1092"><a href="#L1092">1092</a>     obtain ⟨σ, hσ, hσd⟩ := hσany</span>
+<span id="L1093"><a href="#L1093">1093</a>     exact ⟨σ, hσ, of_decide_eq_true hσd⟩</span>
+<span id="L1094"><a href="#L1094">1094</a>   obtain ⟨σ, hσ, hσd⟩ := hex</span>
+<span id="L1095"><a href="#L1095">1095</a>   refine ⟨σ, hσ, ?_⟩</span>
+<span id="L1096"><a href="#L1096">1096</a>   intro q hq</span>
+<span id="L1097"><a href="#L1097">1097</a>   obtain ⟨q&#x27;, hq&#x27;, hqmem⟩ := nbr_of_mem_blockDirs m n r c hr hc x hx w hwT&#x27;</span>
+<span id="L1098"><a href="#L1098">1098</a>   have hqw : nbrPos m n x w = some q := by</span>
+<span id="L1099"><a href="#L1099">1099</a>     rw [← hσd]</span>
+<span id="L1100"><a href="#L1100">1100</a>     exact hq</span>
+<span id="L1101"><a href="#L1101">1101</a>   have : q&#x27; = q := Option.some.inj (hq&#x27;.symm.trans hqw)</span>
+<span id="L1102"><a href="#L1102">1102</a>   rw [← this]</span>
+<span id="L1103"><a href="#L1103">1103</a>   exact hqmem</span>
+<span id="L1104"><a href="#L1104">1104</a> </span>
+<span id="L1105"><a href="#L1105">1105</a> end MobilityMatters.Theorems.GridTwoRobots</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

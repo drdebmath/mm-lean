@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transport of Moore-agent executions along port-preserving graph isomorphisms · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<div><h1>Transport of Moore-agent executions along port-preserving graph isomorphisms</h1><p class="lede">The Lean file <a href="lean-source-MooreTransport.html"><code>MooreTransport.lean</code></a> (<a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/MooreTransport.lean">on GitHub</a>), with its module docstring and every documented theorem, definition and structure. The statements are the ones Lean checks; the links point to the report the file formalises and to the line of the source the declaration is on.</p><p class="muted"><a href="lean.html">All formalisations</a></p><section class="rl" id="side-by-side"><h2>Report and Lean, side by side</h2><p class="rl-intro">The main result of the file: on the right, the Lean statement that the kernel checked (the signature, without the proof); on the left, its docstring. No docstring of this file names a numbered statement of a report, so no statement of a report is set next to the Lean: nothing is matched by resemblance.</p><article class="rl-row" id="pair-first-halt-transport"><div class="rl-cols"><div><p class="rl-lab"><span class="k">Lean docstring</span></p><div class="rl-text"><p>If a run halts, its least halting time is preserved by node renaming.</p></div></div><div><p class="rl-lab"><span class="k">Lean</span><a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/MooreTransport.lean#L133" title="MobilityMatters/Theorems/MooreTransport.lean, line 133, on GitHub"><code>first_halt_transport</code></a></p><pre class="lean"><code><span class="kw">theorem</span> first_halt_transport (e : PortIso G H) (A : MooreAgent S) (v : Fin n)
+    (h : ∃ t, A.halt (A.st G v t) = true) :
+    Nat.find h = Nat.find (<span class="kw">show</span> ∃ t, A.halt (A.st H (e.nodes v) t) = true from
+      <span class="kw">by</span> <span class="kw">obtain</span> ⟨t, ht⟩ := h; <span class="kw">exact</span> ⟨t, (halt_transport e A v t).trans ht⟩)</code></pre></div></div><div class="rl-foot"><span class="st st-doc">Docstring only</span><span class="st st-main">Main result</span><span><a href="#decl-first-halt-transport">entry</a> · <a href="lean-source-MooreTransport.html#L133">line 133</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/MooreTransport.lean#L133">GitHub</a></span><span class="why">Not paired: the docstring names no numbered statement of a report.</span></div></article></section><details class="why"><summary><span class="q" aria-hidden="true">?</span>How to read the Lean on this page</summary><div class="whybox"><div><b>Why is there a space between a function and its argument?</b><code>PortGraph n</code> means “PortGraph applied to n”, which school mathematics writes PortGraph(n). Lean writes applying a function with a <b>space</b> and no brackets, because it is used all the time. Here <code>PortGraph</code> is applied to <code>n</code>: types and statements can take inputs too, so <code>PortGraph n</code> is a single thing, read “PortGraph of n”. Brackets are only for grouping, and applying a function comes before every other operation: <code>PortGraph n = …</code> means <code>(PortGraph n) = …</code>.</div><div><b>What does the colon in <code>(G : PortGraph n)</code> mean?</b>A colon means “has type”. <code>(G : PortGraph n)</code> reads “G is of type PortGraph n”. Every input and every expression in Lean has a type, and Lean checks that they fit together.</div><div><b>What does the dot in <code>e.nodes</code> mean?</b><code>e.nodes</code> is <b>dot notation</b>: Lean looks at the type of <code>e</code> and uses the definition called <code>nodes</code> that belongs to that type, with <code>e</code> as its input. So it reads “nodes of e”. It saves writing the full name.</div><div><b>Why do some names contain dots, like <code>G.port</code>?</b><code>G.port</code> is a <b>full name</b>: the name <code>port</code> inside the group (namespace) <code>G</code>. Libraries group related names this way, the way a file sits in a folder.</div><div><b>What does <code>fun x =&gt; …</code> mean?</b><code>fun x =&gt; x + 1</code> is the function that sends <code>x</code> to <code>x + 1</code>, without giving it a name. With several inputs, <code>fun a b =&gt; …</code> takes them in order.</div><div><b>What are the angle brackets <code>⟨ , ⟩</code>?</b><code>⟨a, b⟩</code> puts pieces together into one object whose type Lean already knows: a record from its fields, a proof of “A and B” from the two proofs, or a proof of “there is x such that P x” from an x and a proof of P x. After <code>obtain</code> or <code>rintro</code>, the same brackets take such an object apart and name its pieces.</div><div><b>Why <code>:=</code> and not <code>=</code>?</b><code>:=</code> <b>gives</b> a definition (or a proof): “is defined as”. <code>=</code> <b>states</b> that two things are equal, which may be true or false.</div></div></details><div class="prose"><p>The graph and execution are those of <code>Theorems.ExplorationKnownN</code>. An isomorphism here preserves the numerical ports, including the port seen on arrival. It therefore preserves every observation of the same deterministic agent. These are operational support lemmas, not a lower bound or a new graph-exploration model.</p></div><section id="decl-PortIso" class="decl"><header><h3><span class="badge">Structure</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/MooreTransport.lean#L23" title="MobilityMatters/Theorems/MooreTransport.lean, line 23, on GitHub"><code>PortIso</code></a> <span class="decl-meta muted">· <a href="lean-source-MooreTransport.html#L23">line 23</a></span></h3></header><div class="prose"><p>A node renaming which preserves degrees and both ends' port numbers.</p></div><pre class="lean"><code><span class="kw">structure</span> PortIso (G : PortGraph n) (H : PortGraph m)</code></pre></section><section id="decl-port-inverse" class="decl"><header><h3><span class="badge proved">Theorem</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/MooreTransport.lean#L32" title="MobilityMatters/Theorems/MooreTransport.lean, line 32, on GitHub"><code>port_inverse</code></a> <span class="decl-meta muted">· <a href="lean-source-MooreTransport.html#L32">line 32</a></span></h3></header><div class="prose"><p>The inverse renaming also preserves the complete port observation.</p></div><pre class="lean"><code><span class="kw">theorem</span> port_inverse (e : PortIso G H) (w : Fin m) (p : ℕ) :
+    G.port (e.nodes.symm w) p =
+      (H.port w p).map (<span class="kw">fun</span> vq =&gt; (e.nodes.symm vq.1, vq.2))</code></pre></section><section id="decl-PortIso-symm" class="decl"><header><h3><span class="badge">Definition</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/MooreTransport.lean#L43" title="MobilityMatters/Theorems/MooreTransport.lean, line 43, on GitHub"><code>PortIso.symm</code></a> <span class="decl-meta muted">· <a href="lean-source-MooreTransport.html#L43">line 43</a></span></h3></header><div class="prose"><p>The inverse port-preserving isomorphism.</p></div><pre class="lean"><code><span class="kw">def</span> PortIso.symm (e : PortIso G H) : PortIso H G</code></pre></section><section id="decl-adjacency-iff" class="decl"><header><h3><span class="badge proved">Theorem</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/MooreTransport.lean#L49" title="MobilityMatters/Theorems/MooreTransport.lean, line 49, on GitHub"><code>adjacency_iff</code></a> <span class="decl-meta muted">· <a href="lean-source-MooreTransport.html#L49">line 49</a></span></h3></header><div class="prose"><p>Port-preserving node renaming preserves and reflects adjacency.</p></div><pre class="lean"><code><span class="kw">theorem</span> adjacency_iff (e : PortIso G H) (v w : Fin n) :
+    G.Adjacent v w ↔ H.Adjacent (e.nodes v) (e.nodes w)</code></pre></section><section id="decl-step-transport" class="decl"><header><h3><span class="badge proved">Theorem</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/MooreTransport.lean#L60" title="MobilityMatters/Theorems/MooreTransport.lean, line 60, on GitHub"><code>step_transport</code></a> <span class="decl-meta muted">· <a href="lean-source-MooreTransport.html#L60">line 60</a></span></h3></header><div class="prose"><p>Renaming nodes commutes with one actual transition, including halt and invalid ports.</p></div><pre class="lean"><code><span class="kw">theorem</span> step_transport (e : PortIso G H) (A : MooreAgent S) (c : Fin n × S) :
+    A.step H (e.nodes c.1, c.2) =
+      (e.nodes (A.step G c).1, (A.step G c).2)</code></pre></section><section id="decl-run-transport" class="decl"><header><h3><span class="badge proved">Theorem</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/MooreTransport.lean#L73" title="MobilityMatters/Theorems/MooreTransport.lean, line 73, on GitHub"><code>run_transport</code></a> <span class="decl-meta muted">· <a href="lean-source-MooreTransport.html#L73">line 73</a></span></h3></header><div class="prose"><p>Every configuration of an operational run is transported by the isomorphism.</p></div><pre class="lean"><code><span class="kw">theorem</span> run_transport (e : PortIso G H) (A : MooreAgent S) (v : Fin n) (t : ℕ) :
+    A.run H (e.nodes v) t = (e.nodes (A.run G v t).1, (A.run G v t).2)</code></pre></section><section id="decl-position-transport" class="decl"><header><h3><span class="badge proved">Theorem</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/MooreTransport.lean#L83" title="MobilityMatters/Theorems/MooreTransport.lean, line 83, on GitHub"><code>position_transport</code></a> <span class="decl-meta muted">· <a href="lean-source-MooreTransport.html#L83">line 83</a></span></h3></header><div class="prose"><p>The visited node at each time is renamed by the isomorphism.</p></div><pre class="lean"><code><span class="kw">theorem</span> position_transport (e : PortIso G H) (A : MooreAgent S) (v : Fin n) (t : ℕ) :
+    A.pos H (e.nodes v) t = e.nodes (A.pos G v t)</code></pre></section><section id="decl-state-transport" class="decl"><header><h3><span class="badge proved">Theorem</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/MooreTransport.lean#L88" title="MobilityMatters/Theorems/MooreTransport.lean, line 88, on GitHub"><code>state_transport</code></a> <span class="decl-meta muted">· <a href="lean-source-MooreTransport.html#L88">line 88</a></span></h3></header><div class="prose"><p>Internal states are unchanged, because all port observations are unchanged.</p></div><pre class="lean"><code><span class="kw">theorem</span> state_transport (e : PortIso G H) (A : MooreAgent S) (v : Fin n) (t : ℕ) :
+    A.st H (e.nodes v) t = A.st G v t</code></pre></section><section id="decl-halt-transport" class="decl"><header><h3><span class="badge proved">Theorem</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/MooreTransport.lean#L93" title="MobilityMatters/Theorems/MooreTransport.lean, line 93, on GitHub"><code>halt_transport</code></a> <span class="decl-meta muted">· <a href="lean-source-MooreTransport.html#L93">line 93</a></span></h3></header><div class="prose"><p>The halting observation is preserved at every time.</p></div><pre class="lean"><code><span class="kw">theorem</span> halt_transport (e : PortIso G H) (A : MooreAgent S) (v : Fin n) (t : ℕ) :
+    A.halt (A.st H (e.nodes v) t) = A.halt (A.st G v t)</code></pre></section><section id="decl-explores-transport" class="decl"><header><h3><span class="badge proved">Theorem</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/MooreTransport.lean#L98" title="MobilityMatters/Theorems/MooreTransport.lean, line 98, on GitHub"><code>explores_transport</code></a> <span class="decl-meta muted">· <a href="lean-source-MooreTransport.html#L98">line 98</a></span></h3></header><div class="prose"><p>The same agent explores with stop precisely when it does on the renamed graph.</p></div><pre class="lean"><code><span class="kw">theorem</span> explores_transport (e : PortIso G H) (A : MooreAgent S) :
+    ExploresWithStop A G ↔ ExploresWithStop A H</code></pre></section><section id="decl-visited-prefix-image" class="decl"><header><h3><span class="badge proved">Theorem</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/MooreTransport.lean#L118" title="MobilityMatters/Theorems/MooreTransport.lean, line 118, on GitHub"><code>visited_prefix_image</code></a> <span class="decl-meta muted">· <a href="lean-source-MooreTransport.html#L118">line 118</a></span></h3></header><div class="prose"><p>The finite visited prefix on the renamed graph is the image of the original prefix.</p></div><pre class="lean"><code><span class="kw">theorem</span> visited_prefix_image (e : PortIso G H) (A : MooreAgent S) (v : Fin n) (T : ℕ) :
+    (Finset.range (T + 1)).image (A.pos H (e.nodes v)) =
+      ((Finset.range (T + 1)).image (A.pos G v)).image e.nodes</code></pre></section><section id="decl-visited-prefix-card" class="decl"><header><h3><span class="badge proved">Theorem</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/MooreTransport.lean#L127" title="MobilityMatters/Theorems/MooreTransport.lean, line 127, on GitHub"><code>visited_prefix_card</code></a> <span class="decl-meta muted">· <a href="lean-source-MooreTransport.html#L127">line 127</a></span></h3></header><div class="prose"><p>The number of distinct nodes visited through a fixed time is preserved.</p></div><pre class="lean"><code><span class="kw">theorem</span> visited_prefix_card (e : PortIso G H) (A : MooreAgent S) (v : Fin n) (T : ℕ) :
+    ((Finset.range (T + 1)).image (A.pos H (e.nodes v))).card =
+      ((Finset.range (T + 1)).image (A.pos G v)).card</code></pre></section><section id="decl-first-halt-transport" class="decl"><header><h3><span class="badge proved">Theorem</span> <a class="gh" href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Theorems/MooreTransport.lean#L133" title="MobilityMatters/Theorems/MooreTransport.lean, line 133, on GitHub"><code>first_halt_transport</code></a> <span class="decl-meta muted">· <a href="lean-source-MooreTransport.html#L133">line 133</a></span></h3></header><div class="prose"><p>If a run halts, its least halting time is preserved by node renaming.</p></div><pre class="lean"><code><span class="kw">theorem</span> first_halt_transport (e : PortIso G H) (A : MooreAgent S) (v : Fin n)
+    (h : ∃ t, A.halt (A.st G v t) = true) :
+    Nat.find h = Nat.find (<span class="kw">show</span> ∃ t, A.halt (A.st H (e.nodes v) t) = true from
+      <span class="kw">by</span> <span class="kw">obtain</span> ⟨t, ht⟩ := h; <span class="kw">exact</span> ⟨t, (halt_transport e A v t).trans ht⟩)</code></pre></section></div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-23</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

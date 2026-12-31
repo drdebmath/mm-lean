@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G7: real parameters in the search families (fix-queue lane, 11 Nov 2026) · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-formalisation">The formalisation: model and generator repairs</a><span aria-hidden="true">›</span><span>G7: real parameters in the search families (fix-queue lane, 11 Nov 2026)</span></nav>
+<header class="rep-head">
+<h1>G7: real parameters in the search families (fix-queue lane, 11 Nov 2026)</h1>
+<div class="row">
+<span class="badge ">Model repair, completed: real parameters in the search problems</span>
+<span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/g7-real-parameters.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">7 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#0-status">0. Status</a><a href="#1-design">1. Design</a><a href="#2-moving-target-search-done-11-nov-2026">2. Moving-target-search (done, 11 Nov 2026)</a><a href="#3-evacuation-done-11-nov-2026">3. Evacuation (done, 11 Nov 2026)</a><a href="#4-what-remains">4. What remains</a><a href="#5-moving-target-search-second-pass-11-nov-2026">5. Moving-target-search, second pass (11 Nov 2026)</a><a href="#6-linear-search-and-patrolling-11-nov-2026">6. Linear-search and patrolling (11 Nov 2026)</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Progress log; a session can be cut off, so this file is updated as the work goes.</p><section id="0-status"><header><h2>0. Status</h2></header><div class="prose"><ul><li><b>All four search families done</b> (moving-target-search and evacuation 11 Nov 2026; linear-search and patrolling, and the moving-target toward lower bounds, 11 Nov 2026, §§5–6). The audit's cause <code>real-parameter</code> has no unreviewed finding left.</li><li>Starting point (11 Nov 2026, <code>scripts/audit_dropped_bounds.py</code>): 281 findings, 100 of cause <code>real-parameter</code> (moving-target-search 47 findings in all, evacuation 43, linear-search 10, patrolling 17).</li></ul></div></section><section id="1-design"><header><h2>1. Design</h2></header><div class="prose"><ul><li><code>Framework.Model</code> gets one accessor, <code>realParam : RealParam → World → ℝ</code> (default the junk <code>0</code>), with <code>RealParam</code> = <code>targetSpeed</code> (<code>u</code>), <code>targetDist</code> (<code>d</code>), <code>robotSpeed</code> (<code>v</code>), <code>weight</code> (<code>w</code>). The generator reads a parameter only in the variants of the reviewed table <code>REAL_PARAM_VARIANTS</code> of <code>scripts/formalize.py</code>, whose models set it.</li><li>Two shapes in <code>Framework.lean</code>:<ul><li><code>RClaimAt M a c b D f</code>: one algorithm, an admitted instance in the domain <code>D</code>, and on every admitted instance of <code>D</code> it meets the goal and its real measure is at most <code>f w</code>. Outside <code>D</code> the survey's bound is <code>+∞</code> (for example <code>1 + 1/u</code> at <code>u = 0</code>) and nothing is asked.</li><li><code>RNeedsAt M p D f</code>: every algorithm that meets the goal on every admitted instance has, for every admitted instance <code>w₀</code> of <code>D</code> and every <code>ε &gt; 0</code>, an admitted instance <code>w</code> with the same parameters (<code>p w = p w₀</code>) whose real measure is at least <code>f w₀ - ε</code> (the supremum, for each value of the parameters the bound is written in).</li></ul></li><li>A real <code>O</code>-term <code>E + O(G)</code> is <code>∃ C : ℝ, RClaimAt … (fun w =&gt; E + C * max 1 (G w))</code>: the <code>max 1</code> keeps the reading an upper bound where <code>G</code> is small or negative (<code>log log M &lt; 0</code>).</li><li>Rows whose formula cannot be stated literally are kept <code>finite</code>, with the reason in the <code>not_stated</code> field of their <code>REAL_PARAM_VARIANTS</code> entry; the audit classifies them as "real-parameter (reviewed, not stated)".</li><li>A bound in the team <code>k</code> (evacuation) quantifies the prescribed team before the algorithm, <code>∀ k : ℕ, range → RClaimAt M (Bound.exact k) …</code>, as the reviewed rows of <code>SECTOR_TEAM_UPPER_TABLE</code>; in a lower bound the team is <code>M.team w</code>. The fault budget <code>f</code> is read at the model's budget (<code>fixed</code>, checked against <code>generate_models.SEARCH_FAULT_BUDGET</code>). An <code>O</code>-term in <code>k → ∞</code> is <code>C * G</code> (<code>o_plain</code>).</li></ul></div></section><section id="2-moving-target-search-done-11-nov-2026"><header><h2>2. Moving-target-search (done, 11 Nov 2026)</h2></header><div class="prose"><ul><li>Generator: 25 reviewed variants in <code>REAL_PARAM_VARIANTS</code> (parameters <code>u</code>, <code>d</code>, and <code>m</code> = <code>M.edges w</code>); the bases of the logarithms checked in the papers (Coleman 2022: base 2, stated; Coleman 2024: <code>log_2</code> written; Jawhar 2025/2026: not given, so only inside <code>O</code>).</li><li><b>25 result statements changed</b>, 27 new obligations (18 lower bounds, 9 optimalities).</li><li>Status changes (tracker <code>verify/survey/moving-target-search.md</code>, rows 1–71):<ul><li>PROVED (GENERATOR LOST THE BOUND) → <b>PROVED</b> (7): <code>Coleman2022Line_line_one_toward_none_0</code>, <code>Jawhar2026Linear_line_two_f2f_toward_none_0</code>, <code>Jawhar2025Linear_line_two_sr_toward_none_0</code> (waiting, <code>1+1/u</code> on <code>u &gt; 0</code>); <code>Coleman2022Line_line_one_toward_full_0</code>, <code>Jawhar2026Linear_line_two_f2f_toward_full_0</code> (turn at <code>d/(1+u)</code> or wait); <code>Coleman2022Line_line_one_away_full_0</code>, <code>Jawhar2026Linear_line_two_f2f_away_full_0</code> (turn at <code>d/(1-u)</code>).</li><li>PROVED (GENERATOR LOST THE BOUND) → <b>STATED ONLY</b> (18), old proofs kept as <code>Rows.&lt;name&gt;_weakened</code>: the away-speed (3), toward-speed (3), away-distance (4), away-none (2: <code>Coleman2024Linear_line_one_away_none_1</code>, <code>Jawhar2025Linear_line_two_sr_away_none_0</code>) and <code>m</code>-ray (6) results.</li><li>unchanged, reviewed not stated (2): <code>Coleman2022Line_line_one_away_none_0</code> (Theorem 16 as written gives ratio 1 at <code>M = 1</code>), <code>Jawhar2026Linear_line_two_f2f_away_none_0</code> (log base not given).</li><li>new <b>PROVED</b> (9): the 7 lower bounds <code>(3-u)/(1-u)</code> of the away variants (<code>away_lower</code>, <code>away_lower'</code>) and <code>optimal_time_line_one_away_full</code>, <code>optimal_time_line_two_f2f_away_full</code>.</li><li>new STATED ONLY (18).</li></ul></li><li>Counts: proved 9 → 25, restricted 27 → 2, vacuous 6, stated 2 → 38.</li><li>Audit: 281 → 238 findings; this family 47 → 4 (the 2 results above and the 2 lower bounds <code>\text{not } O(...)</code>, now classified "real-parameter (reviewed, not stated)").</li></ul></div></section><section id="3-evacuation-done-11-nov-2026"><header><h2>3. Evacuation (done, 11 Nov 2026)</h2></header><div class="prose"><ul><li><code>Assemble/Search.lean</code>: <code>realParam</code> = <code>searchParam</code> (the weight <code>w</code> of the heavy robot).</li><li>20 reviewed variants; ranges of <code>k</code> from the sources (Leonardos 2023 Thms 3, 5, 6: <code>n &gt; 1</code>; Georgiou 2023 Thms 1–3: <code>n ≥ 2</code>; Bagheri 2019 Thm 5.2: <code>k ≥ 8</code>; Czyzowicz 2014: <code>k ≥ 1</code>).</li><li>8 result statements changed, 1 optimality changed, 16 new rows.</li><li>Status changes (<code>verify/survey/evacuation-tracker.md</code>, <code>evacuation-disk.md</code>):<ul><li>PROVED (WEAKENED) → <b>STATED ONLY</b> (7), tour proofs kept as <code>_weakened</code>: <code>Czyzowicz2014Evacuating_disk_many_wireless_0</code>, <code>Leonardos2023Symmetric_disk_crash_f2f_0</code>, <code>Leonardos2023Symmetric_disk_byzantine_wireless_0</code>, <code>Leonardos2023Symmetric_disk_byzantine_f2f_0</code>, <code>Georgiou2023OptimalCircle_disk_search_crash_0</code>, <code>Georgiou2023OptimalCircle_disk_search_byzantine_0</code>, <code>Bagheri2019Triangles_triangle_many_wireless_1</code>.</li><li><b>PROVED → STATED ONLY</b> (1): <code>optimal_time_triangle_many_wireless</code> (its upper half <code>∀ k ≥ 8, 1 + √3/3</code> is now stated; the lower half is kept as <code>…_weakened</code>).</li><li>STATED ONLY, statement changed (1): <code>Georgiou2023WeightedLine_line_weighted_wireless_0</code>.</li><li>new STATED ONLY (16): 13 lower bounds, 3 optimalities.</li></ul></li><li>Counts: proved 33 → 32, restricted 20 → 13, vacuous 26, stated 33 → 57.</li><li>Not stated, with reasons (22 audit findings): <code>σ</code>, <code>α</code>, <code>x</code>, <code>y</code>, <code>a, b, c</code> (not parameters of the instance), the speed <code>v</code> (which robot of the speed vector is not reviewed), Behrouz 2025 (<code>G_e</code>, <code>H_e</code>, a max over <code>j</code>), Georgiou 2025 weighted disk (<code>d</code> defined by a system), the range <code>6.60258 to 6.82843</code>, and the prose lower bounds <code>matching</code>.</li></ul></div></section><section id="4-what-remains"><header><h2>4. What remains</h2></header><div class="prose"><ul><li><b>linear-search</b> (8 findings): <code>1 + 2m^m/(m-1)^{m-1}</code> on <code>m</code> rays needs the number of rays as a parameter (the Search model's <code>edges</code> is <code>0</code>; a <code>RealParam.rays</code> reading <code>w.rays</code>, which is a Framework change); <code>\min_{γ&gt;1}(…)</code> (Kao 1996) needs a minimum over a real variable; <code>ρ</code> (Czyzowicz 2019) is defined in the source; <code>9 (v ≥ 1/3)</code> needs the speed <code>v</code>.</li><li><b>patrolling</b> (4): <code>Σ v_i</code>, <code>CPT(G)</code>, <code>|E|</code> and <code>(f+1)</code> need the speed vector, the Chinese postman tour and the edges of the fence graph as parameters.</li><li><b>Proofs in reach:</b> the toward lower bounds of moving-target-search (Coleman 2022 Thms 3, 4; the same first-meeting argument as <code>away_lower</code>), and <code>1 + 1/u</code> with nothing known.</li></ul></div></section><section id="5-moving-target-search-second-pass-11-nov-2026"><header><h2>5. Moving-target-search, second pass (11 Nov 2026)</h2></header><div class="prose"><ul><li><code>first_meeting</code> (the closed-first-time argument, generic) and <code>toward_lower_piecewise</code> ([Coleman2022Line, Theorems 3, 4]): <b>5 rows STATED ONLY → PROVED</b>: <code>lb_Coleman2022Line_line_one_toward_full_0</code>, <code>lb_Jawhar2026Linear_line_two_f2f_toward_full_0</code>, <code>lb_Jawhar2026Linear_line_two_f2f_toward_speed_0</code>, <code>optimal_time_line_one_toward_full</code>, <code>optimal_time_line_two_f2f_toward_full</code>. Counts: proved 25 → 30, stated 38 → 33.</li><li>The <code>_weakened</code> results: none is cheap. Ranked: <code>Jawhar2026Linear_line_two_f2f_away_speed_0</code> (Algorithm 5, walk apart at <code>(3u+1)/(3+u)</code>, fetch; the algebra checked: ratio <code>1 + (1+s)²/((1-s)(s-u)) = (3+u)²/(1-u)²</code>; needs an adaptive strategy, its causality and a piecewise speed proof — medium); the sender/receiver rows (medium–high); the zigzags and guessing strategies (high). The lower bound <code>1 + 1/u</code> with nothing known needs an adversary over <code>d</code> (high).</li></ul></div></section><section id="6-linear-search-and-patrolling-11-nov-2026"><header><h2>6. Linear-search and patrolling (11 Nov 2026)</h2></header><div class="prose"><ul><li><code>Framework.RealParam</code>: new <code>rays</code>, <code>fenceLength</code>, <code>speedOf (i : ℕ)</code>; <code>Assemble/Search.lean</code> (<code>searchParam</code>) sets them; the hand-written <code>model_rays</code> of <code>Survey/LinearSearch.lean</code> sets <code>rays</code>.</li><li>Generator: Greek names (<code>γ</code>, <code>ρ</code>), <code>\min_{γ&gt;1}(E)</code> as <code>⨅ g : Set.Ioi 1, E</code>, reviewed <code>rewrite</code> (Kao's <code>1+γ+…+γ^{m-1}</code> = <code>(γ^m-1)/(γ-1)</code> for <code>γ &gt; 1</code>), reviewed <code>override</code> (the patrolled length <code>L ≤ Σ v_i</code> read as the idle time <code>≥ L/Σ v_i</code> on the circle of circumference <code>L</code>), and <code>p_override</code> (the lower bound fixes the whole speed vector).</li><li>linear-search (<code>verify/survey/linear-search.md</code>): 4 statements changed; status changes: <code>Czyzowicz2019FaultyLine_line_crash_0</code> and <code>Chrobak2015GroupSearch_two_speeds_0</code> PROVED (WEAKENED) → <b>STATED ONLY</b> (old proofs <code>_weakened</code>, the crash one in both the generated and the hand-written model); <code>BaezaYates1993Searching_rays_0</code>, <code>Kao1996Randomized_rays_randomized_0</code> STATED ONLY (statements changed); 6 new rows STATED ONLY. Counts: restricted 4 → 2, stated 7 → 15.</li><li>patrolling (<code>verify/survey/patrolling.md</code>): 1 new row STATED ONLY (<code>lb_Czyzowicz2011Patrolling_circle_0</code>). Not stated: Haeupler's <code>for large k</code>, <code>CPT(G)</code> and <code>|E|</code> (the graph instance has no edges), the prose cells. Counts: stated 8 → 9.</li><li>Audit: 217 → <b>209</b> findings; <code>real-parameter</code> unreviewed 12 → <b>0</b>; reviewed not stated 35.</li></ul></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/g7-real-parameters.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

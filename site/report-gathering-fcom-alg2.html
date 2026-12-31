@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gathering row 43 (two-fcom-rigid, ≤ 12 colours) at the event level; non-vacuity of row 45 · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-gathering">Gathering</a><span aria-hidden="true">›</span><span>Gathering row 43 (<code>two-fcom-rigid</code>, ≤ 12 colours) at the event level; non-vacuity of row 45</span></nav>
+<header class="rep-head">
+<h1>Gathering row 43 (<code>two-fcom-rigid</code>, ≤ 12 colours) at the event level; non-vacuity of row 45</h1>
+<div class="row">
+<span class="badge proved">Proved in Lean: six colours suffice with rigid moves</span>
+<span class="muted rep-links">survey: <a href="https://debasishpattanayak.com/mobility-matters/#/problem/gathering">gathering</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/gathering-fcom-alg2.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">6 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#0-choice-of-algorithm-11-nov-2026">0. Choice of algorithm (11 Nov 2026)</a><a href="#1-the-program-colours-fin-6-i-0-c-j-j-1-for-j-zmod-3-m-4-n-5">1. The program (colours <code>Fin 6</code>: <code>I = 0</code>, <code>C j = j + 1</code> for <code>j : ZMod 3</code>, <code>M = 4</code>, <code>N = 5</code>)</a><a href="#2-the-invariant-global-states-pos-col-ph-ph-idle-looked-cf-moving-y">2. The invariant (global states <code>pos, col, ph</code>; <code>ph ∈ {idle, looked σ cf, moving y}</code>)</a><a href="#3-lemma-list-lean-survey-gathering-fcomsixasync-lean">3. Lemma list (Lean, <code>Survey/Gathering/FcomSixAsync*.lean</code>)</a><a href="#4-progress-log">4. Progress log</a><a href="#5-result-11-nov-2026">5. Result (11 Nov 2026)</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Status: <b>done (11 Nov 2026)</b> — row 43 PROVED, row 45 PROVED (non-vacuity discharged); see §5.</p><section id="0-choice-of-algorithm-11-nov-2026"><header><h2>0. Choice of algorithm (11 Nov 2026)</h2></header><div class="prose"><p>The brief named Algorithm 2 of [Flocchini2016Constant] (12 colours) because, before the fix queue <code>proof/plane-fcom-keep-terminate.md</code>, an FCOM program could not <code>Keep</code>.  The generated model of <code>two-fcom-rigid</code> now routes <code>Keep</code> (<code>axes_two_fcom_rigid.keepLight = true</code>, <code>PlaneAlgo.keep</code>, <code>planePaths.write</code>).  So <b>NS-FCOM-6-color of [Masuzawa2026Disorientation] (Theorem 10, VD+FUD, rigid, full ASYNC, 6 colours)</b> is a program of the model as generated, and 6 ≤ 12 discharges row 43 exactly (<code>ClaimT … (Bound.atMost 12)</code>); the same theorem with the bound 6 is row 44 (reported to the main session, not booked here: the brief books rows 43 and 45 only).</p><p>Why this algorithm: its correctness argument is <b>finite</b>.  Before the first guarded move no robot moves (every rule then is <i>Stay</i>), so the distance is the initial <code>D</code>; the first guarded move is one of three geometric pairs (O/S, H/H, H/S), each finished in a bounded number of cycles. Algorithm 2 has an unbounded approach loop (repeated stale halvings), which needs a well-founded measure across asynchronous halvings: much larger.  The replays agree (<code>search/plane-async/ns_fcom6_replay.py</code>: 800 instances, progress events, 0 bad runs).</p></div></section><section id="1-the-program-colours-fin-6-i-0-c-j-j-1-for-j-zmod-3-m-4-n-5"><header><h2>1. The program (colours <code>Fin 6</code>: <code>I = 0</code>, <code>C j = j + 1</code> for <code>j : ZMod 3</code>, <code>M = 4</code>, <code>N = 5</code>)</h2></header><div class="prose"><p>Robot <code>x</code> sees the other robot at local distance <code>d</code> (= its own fixed scale <code>σ_x</code> times the global distance <code>D</code>) with colour <code>c</code>; <code>κ(d) = ⌊log₂ d⌋ mod 3</code> (<code>Int.log 2</code>, cast to <code>ZMod 3</code>).</p><div class="table-wrap"><table><thead><tr><th>seen</th><th>condition</th><th>light</th><th>destination</th></tr></thead><tbody><tr><td>any</td><td><code>d = 0</code></td><td>Keep</td><td>Stay</td></tr><tr><td><code>I</code></td><td></td><td><code>C κ(d)</code></td><td>Stay</td></tr><tr><td><code>C j</code></td><td><code>κ(d) - j = 0</code></td><td><code>M</code></td><td>Midpoint</td></tr><tr><td><code>C j</code></td><td><code>κ(d) - j = 1</code></td><td><code>M</code></td><td>Other</td></tr><tr><td><code>C j</code></td><td><code>κ(d) - j = 2</code></td><td><code>N</code></td><td>Stay</td></tr><tr><td><code>M</code></td><td></td><td>Keep</td><td>Stay</td></tr><tr><td><code>N</code></td><td></td><td><code>M</code></td><td>Other</td></tr></tbody></table></div><p>Initial light <code>I</code> (the model's <code>initLight</code>).  <code>κ(d/2) = κ(d) - 1</code> for <code>d &gt; 0</code>.</p></div></section><section id="2-the-invariant-global-states-pos-col-ph-ph-idle-looked-cf-moving-y"><header><h2>2. The invariant (global states <code>pos, col, ph</code>; <code>ph ∈ {idle, looked σ cf, moving y}</code>)</h2></header><div class="prose"><p>Fixed for the run: <code>u = start positions</code>, <code>D = dist u₀ u₁ &gt; 0</code> (else gathered at once), <code>σ_i</code> the fixed scale of robot <code>i</code>, <code>κ_i = κ(σ_i D)</code>, <code>Δ_i = κ_i - κ_{o(i)}</code> (so <code>Δ₀ + Δ₁ = 0</code>), <code>m = midpoint u₀ u₁</code>.  <code>GInv</code>: a snapshot of robot <code>i</code> records its own current position and colour, and the scale <code>σ_i</code>.  <code>Null i cf</code>: the destination of the outcome is the own position. <code>Quiet i g</code>: a <i>Look</i> of <code>i</code> in <code>g</code> gives a null outcome.</p><ul><li><b>G(p)</b> (absorbing): both at <code>p</code>; every looked snapshot null; every moving target <code>p</code>.</li><li><b>Pre</b> (no robot has moved): <code>pos = u</code>; <code>col i ∈ Allowed i = {I, C κ_i} ∪ {N | Δ_i = 2}</code>; <code>ph i</code> idle, moving <code>u i</code>, or looked at <code>u</code> with the other's colour in <code>Allowed (o i)</code>; a looked snapshot that saw a non-<code>I</code> colour ⇒ the other's current colour is not <code>I</code>. Steps: stays in Pre, or a <i>Compute</i> of <code>i</code> with a non-null outcome (first <code>M</code>) enters:<ul><li><code>Δ_i = 1</code> (saw <code>C κ_o</code>) or saw <code>N</code> (then <code>Δ_o = 2</code>, <code>Δ_i = 1</code>): <b>Chase(i, u o)</b>;</li><li><code>Δ_i = 0</code> (saw <code>C κ_o</code>): the other is <code>C κ_o</code>; its snapshot saw <code>I</code> (→ <b>HS(i)</b>) or <code>C κ_i</code> (→ <b>HH</b>), or it holds none (→ <b>HS(i)</b>).</li></ul></li><li><b>Chase(a, y)</b>: <code>b = o a</code> at <code>y</code>, <code>ph b</code> idle / null looked / moving <code>y</code>, <code>Quiet b</code>; <code>a</code> looked with outcome <code>(M, y)</code> (at its position, colour unchanged) or moving <code>y</code> with colour <code>M</code>.  Arrival of <code>a</code> → <b>G(y)</b>.</li><li><b>HH</b> (<code>κ₀ = κ₁</code>): each robot pending (looked, outcome <code>(M, m)</code>, at <code>u i</code>, colour <code>C κ_i</code>), or moving <code>m</code> with <code>M</code>, or at <code>m</code> with null phases.  Both at <code>m</code> → <b>G(m)</b>.</li><li><b>HS(r)</b> (<code>Δ_r = 0</code>, <code>s = o r</code>): <code>s</code> at <code>u s</code>, colour <code>C κ_s</code>, its snapshot (if any) null and keeping <code>C κ_s</code>; <code>r</code> moving <code>m</code> with <code>M</code>, or at <code>m</code>, colour <code>M</code> or <code>N</code>, every snapshot null. A <i>Look</i> of <code>s</code> that sees <code>N</code> → <b>Chase(s, m)</b>.</li></ul><p>Fairness: Pre ends (pick <code>i</code> with <code>Δ_i ≠ 2</code>; after the other's first <i>Compute</i> its colour is not <code>I</code>; the next fresh <i>Look</i> and <i>Compute</i> of <code>i</code> is non-null); Chase/HH/HS end by the next transitions of the designated robot (<code>exit</code>, <code>exit_phase</code> as in <code>HeribanTwoLightsAsyncRigid</code>).</p></div></section><section id="3-lemma-list-lean-survey-gathering-fcomsixasync-lean"><header><h2>3. Lemma list (Lean, <code>Survey/Gathering/FcomSixAsync*.lean</code>)</h2></header><div class="prose"><ol><li><code>kap_half</code>: <code>κ(x/2) = κ(x) - 1</code> for <code>x &gt; 0</code> (<code>Int.log</code>).</li><li>Views: <code>otherSeen_actual</code>, local distance <code>= scale * dist</code>, <code>native</code> outcome in global terms.</li><li><code>abs_run</code>: the event model is simulated by <code>gstep σ</code>.</li><li><code>GInv</code> preserved; <code>exit</code>, <code>exit_phase</code>.</li><li>Modes and their step lemmas: <code>G</code>, <code>Chase</code>, <code>HH</code>, <code>HS</code>, <code>Pre</code>; reach lemmas.</li><li><code>gathers</code>: every admitted fair run gathers; row theorems; non-vacuity of row 45.</li></ol></div></section><section id="4-progress-log"><header><h2>4. Progress log</h2></header><div class="prose"><ul><li>11 Nov 2026: inventory; algorithm chosen (§0); design and lemma list written.</li><li>11 Nov 2026: invariant checked on the exact replays (<code>search/plane-async/ns6_invariant.py</code>: every reachable state of 150 instances — 6 distances × 5 × 5 units — with ≤ 1 and ≤ 2 progress events per move, 30 658 and 49 364 states, is in Pre ∪ Chase ∪ HH ∪ HS ∪ G; a broken variant (seeing <code>M</code> → <code>N</code>) leaves the modes at once).</li><li>11 Nov 2026: <code>Survey/Gathering/FcomSixAsync.lean</code> compiles: the program (<code>program</code>, <code>program_admissible</code>), <code>kap_half</code>, <code>compute_eq</code> (outcome in global coordinates), <code>GS</code>/<code>gstep</code>, <code>abs_run</code> (the event model is simulated by <code>gstep</code>).</li><li>11 Nov 2026: <code>Survey/Gathering/FcomSixAsyncModes.lean</code> compiles: rule case lemmas (<code>gout_C</code>, …), <code>GInv</code>, fairness tools (<code>fair_look</code>, <code>fair_compute</code>, <code>exit</code>, <code>exit_look</code>, <code>exit_compute</code>, <code>exit_phase</code>), <code>AtNull</code>, <code>Quiet</code>, <code>G</code> (absorbing), <code>Chase</code> (<code>chase_step</code>, <code>chase_reach</code>).  Next: <code>FcomSixAsyncReach.lean</code> (HH, HS, Pre, <code>gathers</code>).</li><li>11 Nov 2026: <code>Survey/Gathering/FcomSixAsyncReach.lean</code> compiles, no <code>sorry</code>: <code>hh_step</code>, <code>hh_reach</code>, <code>hs_step</code>, <code>hs_look_N</code>, <code>hs_reach</code>, <code>pre_compute</code>, <code>pre_step</code>, <code>pre_reach</code> (stages: the other robot computes → robot <code>i</code> with <code>dl i ≠ 2</code> looks → it computes), <code>reach_G</code>, <b><code>gathers</code></b> (every fair event run from the designated start, fixed units, gathers).  Next: <code>FcomSixAsyncSolves.lean</code> (model, rows 43/45).</li></ul></div></section><section id="5-result-11-nov-2026"><header><h2>5. Result (11 Nov 2026)</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>item</th><th>Lean</th><th>file</th></tr></thead><tbody><tr><td>the program (6 colours, initial <code>I</code>, <code>Keep</code> on distance 0 / seen <code>M</code>)</td><td><code>FcomSixAsync.program</code>, <code>program_admissible</code></td><td><code>FcomSixAsync.lean</code></td></tr><tr><td>outcome in global coordinates; simulation of the event model</td><td><code>compute_eq</code>, <code>abs_run</code>, <code>gst_succ</code></td><td><code>FcomSixAsync.lean</code></td></tr><tr><td><code>κ(x/2) = κ(x) - 1</code></td><td><code>kap_half</code></td><td><code>FcomSixAsync.lean</code></td></tr><tr><td>fairness tools, <code>G</code>, <code>Chase</code></td><td><code>fair_look</code>, <code>fair_compute</code>, <code>exit_*</code>, <code>g_forever</code>, <code>chase_step</code>, <code>chase_reach</code></td><td><code>FcomSixAsyncModes.lean</code></td></tr><tr><td>HH, HS, Pre and their exits</td><td><code>hh_step</code>, <code>hh_reach</code>, <code>hs_step</code>, <code>hs_reach</code>, <code>pre_compute</code>, <code>pre_step</code>, <code>pre_reach</code></td><td><code>FcomSixAsyncReach.lean</code></td></tr><tr><td>every fair event run from the designated start gathers</td><td><code>FcomSixAsync.gathers</code></td><td><code>FcomSixAsyncReach.lean</code></td></tr><tr><td>the model: every admitted event run meets the goal</td><td><code>event_gathers</code>, <code>algorithm_solves</code></td><td><code>FcomSixAsyncSolves.lean</code></td></tr><tr><td><b>row 43</b> (≤ 12 colours)</td><td><code>obligation_Flocchini2016Constant_two_fcom_rigid_0_discharged</code></td><td><code>FcomSixAsyncSolves.lean</code></td></tr><tr><td>row 44 statement (≤ 6), <b>not booked</b> (brief: rows 43, 45 only)</td><td><code>obligation_Masuzawa2026Disorientation_two_fcom_rigid_1_discharged</code></td><td><code>FcomSixAsyncSolves.lean</code></td></tr><tr><td><b>row 45</b> non-vacuity</td><td><code>two_fcom_rigid_nonvacuousT</code>, <code>row45_with_nonvacuity</code></td><td><code>FcomSixAsyncSolves.lean</code></td></tr></tbody></table></div><p>All in namespace <code>MobilityMatters.Survey.Gathering.FcomSixAsync</code>.  <code>#print axioms</code> on the row theorems and on <code>gathers</code>: <code>propext, Classical.choice, Quot.sound</code>.  No <code>sorry</code>, no <code>native_decide</code>.</p><p>Build: <code>LEAN_NUM_THREADS=2 lake build MobilityMatters.Survey.Gathering.FcomSixAsyncSolves</code> (builds the three others), exit 0, against the assembler of commit de66277e (Keep/terminate).</p><p>Imports to add to <code>MobilityMatters.lean</code>: <code>MobilityMatters.Survey.Gathering.FcomSixAsync</code>, <code>…FcomSixAsyncModes</code>, <code>…FcomSixAsyncReach</code>, <code>…FcomSixAsyncSolves</code>.</p><p>What the proof uses of the model: the event semantics of <code>axes_two_fcom_rigid</code> (<code>EventAsync</code>), rigid targets (<code>planeMove .rigid</code>), the fixed unit (<code>PlaneUnit.Holds .fixed</code> → <code>RunOk s</code>), <code>keepLight = true</code> (<code>planePaths.write</code>), no crashes (budget 0), no termination (<code>terminate</code> off).  It does not constrain rotations or reflections, nor the progress events.</p><p>Caveats: the row is met by Masuzawa's algorithm, not by [Flocchini2016Constant] Algorithm 2 (the row's own source); the claim proved is the generated one (at most 12 colours), which the six colours meet.  Algorithm 2 itself is not ported.  If the assembler's <code>Keep</code> routing for <code>two-fcom-rigid</code> were removed, row 43 would need Algorithm 2 again (it never keeps its light).</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/gathering-fcom-alg2.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

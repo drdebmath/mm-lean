@@ -1,0 +1,454 @@
+{
+ "note": "The split of the geometric-search engine by assumption (13 Nov 2026, ownscratch/assumption-split-search/inventory.md). For each value the engine reads: the slot of `Compose.Parts` it fills, the survey's axis value id, the Lean value of the axes record, the module that holds its meaning, the meaning's name, and the survey's assumption pages (site/assumptions/a/<page>.html) it is the meaning of (the domain, exits and robots files are shared by the families that record the axis); the goal of each family (by goal value for evacuation and linear-search, which have a goal axis). Read by scripts/generate_models.py. Legacy engine retired 17 Nov 2026 (hub task 139): the old engine and its check files are in archive/legacy-engines-2026-11-17/; the keys `split_check`/`split_check_variants` that named them were removed, and `old` records the retired builders' names only.",
+ "core": "MobilityMatters.Assemble.Search.Core",
+ "assembler": {
+  "module": "MobilityMatters.Assemble.Search.Compose",
+  "assemble": "Assemble.Search.Compose.assemble",
+  "parts": "Assemble.Search.Compose.Parts",
+  "old": {
+   "assemble": "assemble",
+   "assemblePatrol": "assemblePatrol"
+  }
+ },
+ "parents": {
+  "communication": "MobilityMatters.Assemble.Search.Assumptions.Model.Communication",
+  "faults": "MobilityMatters.Assemble.Search.Assumptions.Model.Faults",
+  "speeds": "MobilityMatters.Assemble.Search.Assumptions.Model.Speeds",
+  "algorithm": "MobilityMatters.Assemble.Search.Assumptions.Model.Algorithm",
+  "domain": "MobilityMatters.Assemble.Search.Assumptions.Family.Domain",
+  "exits": "MobilityMatters.Assemble.Search.Assumptions.Family.Exits",
+  "robots": "MobilityMatters.Assemble.Search.Assumptions.Family.Robots",
+  "movement": "MobilityMatters.Assemble.Search.Assumptions.Family.Patrolling.Movement",
+  "goal": "MobilityMatters.Assemble.Search.Assumptions.Goal"
+ },
+ "slots": [
+  "communication",
+  "faults",
+  "speeds",
+  "algorithm",
+  "domain",
+  "exits",
+  "robots",
+  "movement"
+ ],
+ "values": [
+  {
+   "slot": "communication",
+   "value": "f2f",
+   "lean": ".f2f",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Model.Communication.F2f",
+   "meaning": "Assemble.Search.Assumptions.Model.Communication.F2f.meaning",
+   "pages": [
+    "search-in-geometric-domains--communication--f2f"
+   ]
+  },
+  {
+   "slot": "communication",
+   "value": "sr",
+   "lean": ".sr",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Model.Communication.Sr",
+   "meaning": "Assemble.Search.Assumptions.Model.Communication.Sr.meaning",
+   "pages": [
+    "search-in-geometric-domains--communication--sr"
+   ]
+  },
+  {
+   "slot": "communication",
+   "value": "wireless",
+   "lean": ".wireless",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Model.Communication.Wireless",
+   "meaning": "Assemble.Search.Assumptions.Model.Communication.Wireless.meaning",
+   "pages": [
+    "search-in-geometric-domains--communication--wireless"
+   ]
+  },
+  {
+   "slot": "faults",
+   "value": "none",
+   "lean": ".none",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Model.Faults.None",
+   "meaning": "Assemble.Search.Assumptions.Model.Faults.None.meaning",
+   "pages": [
+    "search-in-geometric-domains--faults--none"
+   ]
+  },
+  {
+   "slot": "faults",
+   "value": "crash",
+   "lean": ".crash",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Model.Faults.Crash",
+   "meaning": "Assemble.Search.Assumptions.Model.Faults.Crash.meaning",
+   "pages": [
+    "search-in-geometric-domains--faults--crash"
+   ]
+  },
+  {
+   "slot": "faults",
+   "value": "byzantine",
+   "lean": ".byzantine",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Model.Faults.Byzantine",
+   "meaning": "Assemble.Search.Assumptions.Model.Faults.Byzantine.meaning",
+   "pages": [
+    "search-in-geometric-domains--faults--byzantine"
+   ]
+  },
+  {
+   "slot": "speeds",
+   "value": "equal",
+   "lean": ".equal",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Model.Speeds.Equal",
+   "meaning": "Assemble.Search.Assumptions.Model.Speeds.Equal.meaning",
+   "pages": [
+    "search-in-geometric-domains--speeds--equal"
+   ]
+  },
+  {
+   "slot": "speeds",
+   "value": "distinct",
+   "lean": ".distinct",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Model.Speeds.Distinct",
+   "meaning": "Assemble.Search.Assumptions.Model.Speeds.Distinct.meaning",
+   "pages": [
+    "search-in-geometric-domains--speeds--distinct"
+   ]
+  },
+  {
+   "slot": "algorithm",
+   "value": "deterministic",
+   "lean": ".deterministic",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Model.Algorithm.Deterministic",
+   "meaning": "Assemble.Search.Assumptions.Model.Algorithm.Deterministic.meaning",
+   "pages": [
+    "search-in-geometric-domains--algorithm--deterministic"
+   ]
+  },
+  {
+   "slot": "algorithm",
+   "value": "randomized",
+   "lean": ".randomized",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Model.Algorithm.Randomized",
+   "meaning": "Assemble.Search.Assumptions.Model.Algorithm.Randomized.meaning",
+   "pages": [
+    "search-in-geometric-domains--algorithm--randomized"
+   ]
+  },
+  {
+   "slot": "domain",
+   "value": "any",
+   "lean": ".any",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Domain.Any",
+   "meaning": "Assemble.Search.Assumptions.Family.Domain.Any.meaning",
+   "pages": [
+    "evacuation--domain--any"
+   ]
+  },
+  {
+   "slot": "domain",
+   "value": "disk",
+   "lean": ".disk",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Domain.Disk",
+   "meaning": "Assemble.Search.Assumptions.Family.Domain.Disk.meaning",
+   "pages": [
+    "evacuation--domain--disk"
+   ]
+  },
+  {
+   "slot": "domain",
+   "value": "triangle",
+   "lean": ".triangle",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Domain.Triangle",
+   "meaning": "Assemble.Search.Assumptions.Family.Domain.Triangle.meaning",
+   "pages": [
+    "evacuation--domain--triangle"
+   ]
+  },
+  {
+   "slot": "domain",
+   "value": "square",
+   "lean": ".square",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Domain.Square",
+   "meaning": "Assemble.Search.Assumptions.Family.Domain.Square.meaning",
+   "pages": [
+    "evacuation--domain--square"
+   ]
+  },
+  {
+   "slot": "domain",
+   "value": "line",
+   "lean": ".line",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Domain.Line",
+   "meaning": "Assemble.Search.Assumptions.Family.Domain.Line.meaning",
+   "pages": [
+    "evacuation--domain--line",
+    "linear-search--domain--line"
+   ]
+  },
+  {
+   "slot": "domain",
+   "value": "rays",
+   "lean": ".rays",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Domain.Rays",
+   "meaning": "Assemble.Search.Assumptions.Family.Domain.Rays.meaning",
+   "pages": [
+    "evacuation--domain--rays",
+    "linear-search--domain--rays"
+   ]
+  },
+  {
+   "slot": "domain",
+   "value": "segment",
+   "lean": ".segment",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Domain.Segment",
+   "meaning": "Assemble.Search.Assumptions.Family.Domain.Segment.meaning",
+   "pages": [
+    "patrolling--domain--segment"
+   ]
+  },
+  {
+   "slot": "domain",
+   "value": "circle",
+   "lean": ".circle",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Domain.Circle",
+   "meaning": "Assemble.Search.Assumptions.Family.Domain.Circle.meaning",
+   "pages": [
+    "patrolling--domain--circle"
+   ]
+  },
+  {
+   "slot": "domain",
+   "value": "graph",
+   "lean": ".graph",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Domain.Graph",
+   "meaning": "Assemble.Search.Assumptions.Family.Domain.Graph.meaning",
+   "pages": [
+    "patrolling--domain--graph"
+   ]
+  },
+  {
+   "slot": "domain",
+   "value": "triangle-boundary",
+   "lean": ".triangleBoundary",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Domain.TriangleBoundary",
+   "meaning": "Assemble.Search.Assumptions.Family.Domain.TriangleBoundary.meaning",
+   "pages": [
+    "evacuation--domain--triangle-boundary"
+   ]
+  },
+  {
+   "slot": "domain",
+   "value": "square-boundary",
+   "lean": ".squareBoundary",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Domain.SquareBoundary",
+   "meaning": "Assemble.Search.Assumptions.Family.Domain.SquareBoundary.meaning",
+   "pages": [
+    "evacuation--domain--square-boundary"
+   ]
+  },
+  {
+   "slot": "exits",
+   "value": "one",
+   "lean": ".one",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Exits.One",
+   "meaning": "Assemble.Search.Assumptions.Family.Exits.One.meaning",
+   "pages": [
+    "evacuation--exits--one",
+    "chauffeuring--exits--one"
+   ]
+  },
+  {
+   "slot": "exits",
+   "value": "two",
+   "lean": ".two",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Exits.Two",
+   "meaning": "Assemble.Search.Assumptions.Family.Exits.Two.meaning",
+   "pages": [
+    "evacuation--exits--two",
+    "chauffeuring--exits--two"
+   ]
+  },
+  {
+   "slot": "exits",
+   "value": "any",
+   "lean": ".any",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Exits.Any",
+   "meaning": "Assemble.Search.Assumptions.Family.Exits.Any.meaning",
+   "pages": [
+    "chauffeuring--exits--any"
+   ]
+  },
+  {
+   "slot": "robots",
+   "value": "any",
+   "lean": ".any",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Robots.Any",
+   "meaning": "Assemble.Search.Assumptions.Family.Robots.Any.meaning",
+   "pages": [
+    "evacuation--robots--any",
+    "linear-search--robots--any"
+   ]
+  },
+  {
+   "slot": "robots",
+   "value": "one",
+   "lean": ".one",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Robots.One",
+   "meaning": "Assemble.Search.Assumptions.Family.Robots.One.meaning",
+   "pages": [
+    "linear-search--robots--one"
+   ]
+  },
+  {
+   "slot": "robots",
+   "value": "two",
+   "lean": ".two",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Robots.Two",
+   "meaning": "Assemble.Search.Assumptions.Family.Robots.Two.meaning",
+   "pages": [
+    "evacuation--robots--two",
+    "linear-search--robots--two"
+   ]
+  },
+  {
+   "slot": "robots",
+   "value": "three",
+   "lean": ".three",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Robots.Three",
+   "meaning": "Assemble.Search.Assumptions.Family.Robots.Three.meaning",
+   "pages": [
+    "evacuation--robots--three"
+   ]
+  },
+  {
+   "slot": "movement",
+   "value": "one-way",
+   "lean": ".oneWay",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Patrolling.Movement.OneWay",
+   "meaning": "Assemble.Search.Assumptions.Family.Patrolling.Movement.OneWay.meaning",
+   "pages": [
+    "patrolling--movement--one-way"
+   ]
+  },
+  {
+   "slot": "movement",
+   "value": "two-way",
+   "lean": ".twoWay",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Patrolling.Movement.TwoWay",
+   "meaning": "Assemble.Search.Assumptions.Family.Patrolling.Movement.TwoWay.meaning",
+   "pages": [
+    "patrolling--movement--two-way"
+   ]
+  }
+ ],
+ "goals": [
+  {
+   "family": "evacuation",
+   "goal": "all",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Evacuation.Goal.All",
+   "meaning": "Assemble.Search.Assumptions.Family.Evacuation.Goal.All.meaning",
+   "pages": [
+    "evacuation--goal--all"
+   ]
+  },
+  {
+   "family": "evacuation",
+   "goal": "queen",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Evacuation.Goal.Queen",
+   "meaning": "Assemble.Search.Assumptions.Family.Evacuation.Goal.Queen.meaning",
+   "pages": [
+    "evacuation--goal--queen"
+   ]
+  },
+  {
+   "family": "evacuation",
+   "goal": "fetch",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Evacuation.Goal.Fetch",
+   "meaning": "Assemble.Search.Assumptions.Family.Evacuation.Goal.Fetch.meaning",
+   "pages": [
+    "evacuation--goal--fetch"
+   ]
+  },
+  {
+   "family": "evacuation",
+   "goal": "weighted",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Evacuation.Goal.Weighted",
+   "meaning": "Assemble.Search.Assumptions.Family.Evacuation.Goal.Weighted.meaning",
+   "pages": [
+    "evacuation--goal--weighted"
+   ]
+  },
+  {
+   "family": "evacuation",
+   "goal": "search",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Evacuation.Goal.Search",
+   "meaning": "Assemble.Search.Assumptions.Family.Evacuation.Goal.Search.meaning",
+   "pages": [
+    "evacuation--goal--search"
+   ]
+  },
+  {
+   "family": "linear-search",
+   "goal": "search",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.LinearSearch.Goal.Search",
+   "meaning": "Assemble.Search.Assumptions.Family.LinearSearch.Goal.Search.meaning",
+   "pages": [
+    "linear-search--goal--search"
+   ]
+  },
+  {
+   "family": "linear-search",
+   "goal": "evacuation",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.LinearSearch.Goal.Evacuation",
+   "meaning": "Assemble.Search.Assumptions.Family.LinearSearch.Goal.Evacuation.meaning",
+   "pages": [
+    "linear-search--goal--evacuation"
+   ]
+  },
+  {
+   "family": "patrolling",
+   "goal": null,
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Patrolling.Goal",
+   "meaning": "Assemble.Search.Assumptions.Family.Patrolling.Goal.meaning",
+   "pages": []
+  },
+  {
+   "family": "chauffeuring",
+   "goal": null,
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Chauffeuring.Goal",
+   "meaning": "Assemble.Search.Assumptions.Family.Chauffeuring.Goal.meaning",
+   "pages": []
+  },
+  {
+   "family": "evacuation",
+   "goal": "certified-search",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.Evacuation.Goal.CertifiedSearch",
+   "meaning": "Assemble.Search.Assumptions.Family.Evacuation.Goal.CertifiedSearch.meaningAt",
+   "params": [
+    "domain",
+    "budget",
+    "true"
+   ],
+   "pages": []
+  },
+  {
+   "family": "linear-search",
+   "goal": "certified-search",
+   "module": "MobilityMatters.Assemble.Search.Assumptions.Family.LinearSearch.Goal.CertifiedSearch",
+   "meaning": "Assemble.Search.Assumptions.Family.LinearSearch.Goal.CertifiedSearch.meaningAt",
+   "params": [
+    "domain",
+    "budget",
+    "true"
+   ],
+   "pages": []
+  }
+ ],
+ "families": [
+  "evacuation",
+  "linear-search",
+  "patrolling",
+  "chauffeuring"
+ ],
+ "not_converted": {
+  "moving-target-search": "its own engine (Assemble/MovingTarget.lean, a separate axes record and semantics): decoupled from the old engine (it imports the core and the communication axis), not split"
+ }
+}

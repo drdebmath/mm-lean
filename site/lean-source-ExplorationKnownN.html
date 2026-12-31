@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: ExplorationKnownN.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-ExplorationKnownN.html">Formalization</a> · <code>MobilityMatters/Theorems/ExplorationKnownN.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import Mathlib.Data.Nat.Log</span>
+<span id="L4"><a href="#L4">   4</a> public import Mathlib.Data.Nat.Find</span>
+<span id="L5"><a href="#L5">   5</a> public import Mathlib.Data.Finset.Basic</span>
+<span id="L6"><a href="#L6">   6</a> public import Mathlib.Data.Fintype.Card</span>
+<span id="L7"><a href="#L7">   7</a> public import Mathlib.Data.ZMod.Basic</span>
+<span id="L8"><a href="#L8">   8</a> </span>
+<span id="L9"><a href="#L9">   9</a> @[expose] public section</span>
+<span id="L10"><a href="#L10">  10</a> </span>
+<span id="L11"><a href="#L11">  11</a> set_option linter.style.haveILetI false</span>
+<span id="L12"><a href="#L12">  12</a> </span>
+<span id="L13"><a href="#L13">  13</a> /-!</span>
+<span id="L14"><a href="#L14">  14</a> # Exploration with stop when the number of nodes is known: `n` states are necessary</span>
+<span id="L15"><a href="#L15">  15</a> </span>
+<span id="L16"><a href="#L16">  16</a> This file formalises the main results of `proof/exploration-known-n.md` (the report &quot;Is</span>
+<span id="L17"><a href="#L17">  17</a> Omega(log n) memory necessary for exploration with stop when n is known?&quot;, which answers the</span>
+<span id="L18"><a href="#L18">  18</a> question left open in the survey&#x27;s variant `known-n` of the problem *Exploration*).</span>
+<span id="L19"><a href="#L19">  19</a> </span>
+<span id="L20"><a href="#L20">  20</a> The report&#x27;s verdict is:</span>
+<span id="L21"><a href="#L21">  21</a> </span>
+<span id="L22"><a href="#L22">  22</a> &gt; **Yes.** The lower bound is Theta(log n) bits, and in fact at least n states.</span>
+<span id="L23"><a href="#L23">  23</a> </span>
+<span id="L24"><a href="#L24">  24</a> Two facts give this. The first is a counting argument: *stopping alone forces the agent to</span>
+<span id="L25"><a href="#L25">  25</a> count*. The second is a trap argument: *traps work at every fixed size n*. This file</span>
+<span id="L26"><a href="#L26">  26</a> formalises the first fact in full, together with the matching upper bound on cycles.</span>
+<span id="L27"><a href="#L27">  27</a> </span>
+<span id="L28"><a href="#L28">  28</a> ## Linkage (audit task 327)</span>
+<span id="L29"><a href="#L29">  29</a> </span>
+<span id="L30"><a href="#L30">  30</a> Class (c): a result in its own model, with no bridge from it to the generated model. It is the</span>
+<span id="L31"><a href="#L31">  31</a> foundation of the exploration family (`PortGraph`, `MooreAgent`,</span>
+<span id="L32"><a href="#L32">  32</a> `ExploresWithStop`, `theorem1`, `bits_lower_bound`, `clockwiseAgent`, `orientedCycle_explored`).</span>
+<span id="L33"><a href="#L33">  33</a> Its users in the variant `exploration/known-n` are `cycle_needs_n_states` (by `theorem1`) and</span>
+<span id="L34"><a href="#L34">  34</a> `cycle_needs_log_bits` (by `bits_lower_bound`) in `Variants/Exploration/KnownN.lean`, and</span>
+<span id="L35"><a href="#L35">  35</a> `known_n_needs_log_bits` in `Survey/Exploration/Proofs.lean`. All three are stated over this</span>
+<span id="L36"><a href="#L36">  36</a> file&#x27;s `MooreAgent`, not over the generated model. The generated declaration</span>
+<span id="L37"><a href="#L37">  37</a> `Claims.exploration.open_known_n_exploration_0` (catalogue record</span>
+<span id="L38"><a href="#L38">  38</a> `exploration/known-n/open/content-26086b0b1d49728af154298fb4be6bba05609fec9f630413b967748e98efce34`) is proved over `model_known_n` by</span>
+<span id="L39"><a href="#L39">  39</a> `KnownMemoryBridge.known_n_needsOmega_bits`, which does not use this file. The file is also</span>
+<span id="L40"><a href="#L40">  40</a> imported by</span>
+<span id="L41"><a href="#L41">  41</a> `Variants/Exploration/{Model,Stop,PathSweep}.lean`, `Survey/Exploration/Proofs.lean`,</span>
+<span id="L42"><a href="#L42">  42</a> `Survey/CollaborativeExploration/Proofs.lean`, `Theorems/MooreTransport.lean`,</span>
+<span id="L43"><a href="#L43">  43</a> `Theorems/TreesKnownN.lean` and `Theorems/IncreasingDFSStack.lean`.</span>
+<span id="L44"><a href="#L44">  44</a> </span>
+<span id="L45"><a href="#L45">  45</a> ## The model (Section 1 of the report)</span>
+<span id="L46"><a href="#L46">  46</a> </span>
+<span id="L47"><a href="#L47">  47</a> * **Graph.** A connected, undirected, anonymous, port-labelled graph. The nodes are `Fin n`;</span>
+<span id="L48"><a href="#L48">  48</a>   the node `v` has `deg v` ports, numbered `0, …, deg v - 1`. There is no consistency</span>
+<span id="L49"><a href="#L49">  49</a>   between the two ends of an edge beyond the pairing of the ports: the port `p` at `v`</span>
+<span id="L50"><a href="#L50">  50</a>   leads to the node `w` and to the port `q` at `w`, and the port `q` at `w` leads back to</span>
+<span id="L51"><a href="#L51">  51</a>   the node `v` and to the port `p` at `v` (the involution property). This is `PortGraph`.</span>
+<span id="L52"><a href="#L52">  52</a> * **Agent.** One deterministic Moore automaton `A = (S, s0, lambda, delta, H)`: a finite set</span>
+<span id="L53"><a href="#L53">  53</a>   `S` of states, an initial state, an exit-port output `lambda`, a transition `delta` on the</span>
+<span id="L54"><a href="#L54">  54</a>   input (entry port, degree), and a set `H` of halting states. The agent stops when it enters</span>
+<span id="L55"><a href="#L55">  55</a>   a state of `H`. This is `MooreAgent`; the run is `MooreAgent.run`. The set `H` is stored</span>
+<span id="L56"><a href="#L56">  56</a>   as a Boolean predicate (`A.halt s = true` is the statement `A.IsHalt s`).</span>
+<span id="L57"><a href="#L57">  57</a> * **Exploration with stop.** From *every* start node the run reaches a halting state, and</span>
+<span id="L58"><a href="#L58">  58</a>   every node is visited at or before the halting time. This is `ExploresWithStop`.</span>
+<span id="L59"><a href="#L59">  59</a> * **Memory.** `ceil (log2 |S|)` bits, the size of the state set.</span>
+<span id="L60"><a href="#L60">  60</a> </span>
+<span id="L61"><a href="#L61">  61</a> ## What is proved here</span>
+<span id="L62"><a href="#L62">  62</a> </span>
+<span id="L63"><a href="#L63">  63</a> * `theorem1`: for `n ≥ 3`, an agent that explores with stop the oriented `n`-cycle has at</span>
+<span id="L64"><a href="#L64">  64</a>   least `n` states. This is Theorem 1 of the report.</span>
+<span id="L65"><a href="#L65">  65</a> * `bits_lower_bound`: the same, in bits: `Nat.clog 2 n ≤ b` whenever the state set has at</span>
+<span id="L66"><a href="#L66">  66</a>   most `2 ^ b` elements.</span>
+<span id="L67"><a href="#L67">  67</a> * `clockwiseAgent`, `orientedCycle_explored`: the matching upper bound of Section 4.1 of the</span>
+<span id="L68"><a href="#L68">  68</a>   report (&quot;Matching upper bound on cycles&quot;): an agent with exactly `n` states explores with</span>
+<span id="L69"><a href="#L69">  69</a>   stop the oriented `n`-cycle. Together with `theorem1` this is tight: the oriented `n`-cycle</span>
+<span id="L70"><a href="#L70">  70</a>   is explored with stop by an agent with `n` states, and by no agent with fewer.</span>
+<span id="L71"><a href="#L71">  71</a> </span>
+<span id="L72"><a href="#L72">  72</a> ## What is not proved here</span>
+<span id="L73"><a href="#L73">  73</a> </span>
+<span id="L74"><a href="#L74">  74</a> * The report&#x27;s Theorem 2 (traps padded to exactly `n` nodes) is **not** formalised. It</span>
+<span id="L75"><a href="#L75">  75</a>   builds a trap of maximum degree `d ≥ 3` and at most `2 (d - 1) K + 2` nodes, using the</span>
+<span id="L76"><a href="#L76">  76</a>   Cayley graph of the free product of `d` copies of `Z/2` and a quotient by a normal</span>
+<span id="L77"><a href="#L77">  77</a>   subgroup; that construction is a substantial piece of group theory and is out of reach</span>
+<span id="L78"><a href="#L78">  78</a>   here. The counting argument of `theorem1` also needs the halting state, so it does not</span>
+<span id="L79"><a href="#L79">  79</a>   apply to perpetual exploration. What the report&#x27;s Theorem 2 adds to `theorem1` is the</span>
+<span id="L80"><a href="#L80">  80</a>   statement that *perpetual* exploration of `n`-node graphs with `n` known also needs</span>
+<span id="L81"><a href="#L81">  81</a>   `Omega (log n)` bits; the formalisation below leaves that open.</span>
+<span id="L82"><a href="#L82">  82</a> * The report&#x27;s upper bound `O(log n)` bits for exploration of *arbitrary* graphs, by</span>
+<span id="L83"><a href="#L83">  83</a>   Reingold&#x27;s universal exploration sequences, is not formalised (this is a lower bound</span>
+<span id="L84"><a href="#L84">  84</a>   paper).</span>
+<span id="L85"><a href="#L85">  85</a> -/</span>
+<span id="L86"><a href="#L86">  86</a> </span>
+<span id="L87"><a href="#L87">  87</a> namespace MobilityMatters.Theorems.ExplorationKnownN</span>
+<span id="L88"><a href="#L88">  88</a> </span>
+<span id="L89"><a href="#L89">  89</a> universe u</span>
+<span id="L90"><a href="#L90">  90</a> </span>
+<span id="L91"><a href="#L91">  91</a> variable {n : ℕ} {S : Type}</span>
+<span id="L92"><a href="#L92">  92</a> </span>
+<span id="L93"><a href="#L93">  93</a> /-! ## Port-labelled graphs -/</span>
+<span id="L94"><a href="#L94">  94</a> </span>
+<span id="L95"><a href="#L95">  95</a> /-- A port-labelled graph on `n` nodes (Section 1 of the report).</span>
+<span id="L96"><a href="#L96">  96</a> </span>
+<span id="L97"><a href="#L97">  97</a> The nodes are `Fin n`. The node `v` has `deg v` ports, numbered `0, …, deg v - 1`; the map</span>
+<span id="L98"><a href="#L98">  98</a> `port` sends a node and a port number to the neighbour reached through that port, together</span>
+<span id="L99"><a href="#L99">  99</a> with the number of the port at that neighbour by which one comes back. The field `inv` is the</span>
+<span id="L100"><a href="#L100"> 100</a> involutive property of the report: the port `p` at `v` leads to `(w, q)` and the port `q` at</span>
+<span id="L101"><a href="#L101"> 101</a> `w` leads back to `(v, p)`. Port numbers are local to a node: there is no consistency</span>
+<span id="L102"><a href="#L102"> 102</a> between the two ends of an edge beyond this pairing. -/</span>
+<span id="L103"><a href="#L103"> 103</a> structure PortGraph (n : ℕ) where</span>
+<span id="L104"><a href="#L104"> 104</a>   /-- the degree of each node -/</span>
+<span id="L105"><a href="#L105"> 105</a>   deg : Fin n → ℕ</span>
+<span id="L106"><a href="#L106"> 106</a>   /-- the neighbour reached through each port, and the port at that neighbour -/</span>
+<span id="L107"><a href="#L107"> 107</a>   port : Fin n → ℕ → Option (Fin n × ℕ)</span>
+<span id="L108"><a href="#L108"> 108</a>   /-- exactly the ports `0, …, deg v - 1` exist at `v` -/</span>
+<span id="L109"><a href="#L109"> 109</a>   exists_port : ∀ v p, (port v p).isSome ↔ p &lt; deg v</span>
+<span id="L110"><a href="#L110"> 110</a>   /-- the involution property of the ports at the two ends of an edge -/</span>
+<span id="L111"><a href="#L111"> 111</a>   inv : ∀ v p w q, port v p = some (w, q) → port w q = some (v, p)</span>
+<span id="L112"><a href="#L112"> 112</a> </span>
+<span id="L113"><a href="#L113"> 113</a> /-- Two nodes are adjacent when some port of the first leads to the second. -/</span>
+<span id="L114"><a href="#L114"> 114</a> def PortGraph.Adjacent (G : PortGraph n) (v w : Fin n) : Prop :=</span>
+<span id="L115"><a href="#L115"> 115</a>   ∃ p q, G.port v p = some (w, q)</span>
+<span id="L116"><a href="#L116"> 116</a> </span>
+<span id="L117"><a href="#L117"> 117</a> /-! ## The agent -/</span>
+<span id="L118"><a href="#L118"> 118</a> </span>
+<span id="L119"><a href="#L119"> 119</a> /-- A deterministic Moore agent (Section 1 of the report): `A = (S, s0, lambda, delta, H)`.</span>
+<span id="L120"><a href="#L120"> 120</a> </span>
+<span id="L121"><a href="#L121"> 121</a> * `init` is the initial state `s0`;</span>
+<span id="L122"><a href="#L122"> 122</a> * `lambda` is the output: the exit port, as a function of the state (the Moore model);</span>
+<span id="L123"><a href="#L123"> 123</a> * `delta` is the transition: it reads the entry port and the degree of the node entered;</span>
+<span id="L124"><a href="#L124"> 124</a> * `halt` is the set `H` of halting states: the agent stops when it enters one of them.</span>
+<span id="L125"><a href="#L125"> 125</a> </span>
+<span id="L126"><a href="#L126"> 126</a> The agent is deterministic and has no randomness, no pebbles and no labels: it only sees the</span>
+<span id="L127"><a href="#L127"> 127</a> entry port and the degree of the node it has just entered. -/</span>
+<span id="L128"><a href="#L128"> 128</a> structure MooreAgent (S : Type) where</span>
+<span id="L129"><a href="#L129"> 129</a>   /-- the initial state -/</span>
+<span id="L130"><a href="#L130"> 130</a>   init : S</span>
+<span id="L131"><a href="#L131"> 131</a>   /-- the exit port, as a function of the state -/</span>
+<span id="L132"><a href="#L132"> 132</a>   lambda : S → ℕ</span>
+<span id="L133"><a href="#L133"> 133</a>   /-- the transition on the input (entry port, degree) -/</span>
+<span id="L134"><a href="#L134"> 134</a>   delta : S → ℕ → ℕ → S</span>
+<span id="L135"><a href="#L135"> 135</a>   /-- the halting states: the agent stops when it enters a state `s` with</span>
+<span id="L136"><a href="#L136"> 136</a>   `halt s = true`; the set `H` of the report is `{s | halt s = true}` -/</span>
+<span id="L137"><a href="#L137"> 137</a>   halt : S → Bool</span>
+<span id="L138"><a href="#L138"> 138</a> </span>
+<span id="L139"><a href="#L139"> 139</a> /-- The agent is in a halting state at `s`: the set `H` of the report is `{s | halt s}`. -/</span>
+<span id="L140"><a href="#L140"> 140</a> def MooreAgent.IsHalt (A : MooreAgent S) (s : S) : Prop := A.halt s = true</span>
+<span id="L141"><a href="#L141"> 141</a> </span>
+<span id="L142"><a href="#L142"> 142</a> /-- A Boolean value that is not `true` is `false`. -/</span>
+<span id="L143"><a href="#L143"> 143</a> lemma bool_ne_true_eq_false {b : Bool} (h : b ≠ true) : b = false := by</span>
+<span id="L144"><a href="#L144"> 144</a>   cases b &lt;;&gt; simp_all</span>
+<span id="L145"><a href="#L145"> 145</a> </span>
+<span id="L146"><a href="#L146"> 146</a> /-- One step of the agent. If the state is a halting state the agent stops where it is.</span>
+<span id="L147"><a href="#L147"> 147</a> Otherwise it leaves the current node by the port `lambda s` and reads the input (entry port,</span>
+<span id="L148"><a href="#L148"> 148</a> degree) at the node it reaches. If the current node has no such port the agent is not well</span>
+<span id="L149"><a href="#L149"> 149</a> formed there; it then cannot move and stays put. This keeps the definitions total: an agent</span>
+<span id="L150"><a href="#L150"> 150</a> that gets stuck never explores anything, so it does not affect the statements below. -/</span>
+<span id="L151"><a href="#L151"> 151</a> def MooreAgent.step (A : MooreAgent S) (G : PortGraph n) (c : Fin n × S) : Fin n × S :=</span>
+<span id="L152"><a href="#L152"> 152</a>   if A.halt c.2 then c</span>
+<span id="L153"><a href="#L153"> 153</a>   else</span>
+<span id="L154"><a href="#L154"> 154</a>     match G.port c.1 (A.lambda c.2) with</span>
+<span id="L155"><a href="#L155"> 155</a>     | none =&gt; c</span>
+<span id="L156"><a href="#L156"> 156</a>     | some (w, q) =&gt; (w, A.delta c.2 q (G.deg w))</span>
+<span id="L157"><a href="#L157"> 157</a> </span>
+<span id="L158"><a href="#L158"> 158</a> /-- The run of the agent on `G` from the start node `v₀`: the node and the state of the agent</span>
+<span id="L159"><a href="#L159"> 159</a> at each time. -/</span>
+<span id="L160"><a href="#L160"> 160</a> def MooreAgent.run (A : MooreAgent S) (G : PortGraph n) (v₀ : Fin n) : ℕ → Fin n × S</span>
+<span id="L161"><a href="#L161"> 161</a>   | 0 =&gt; (v₀, A.init)</span>
+<span id="L162"><a href="#L162"> 162</a>   | t + 1 =&gt; A.step G (A.run G v₀ t)</span>
+<span id="L163"><a href="#L163"> 163</a> </span>
+<span id="L164"><a href="#L164"> 164</a> /-- The node the agent occupies at time `t`. -/</span>
+<span id="L165"><a href="#L165"> 165</a> def MooreAgent.pos (A : MooreAgent S) (G : PortGraph n) (v₀ : Fin n) (t : ℕ) : Fin n :=</span>
+<span id="L166"><a href="#L166"> 166</a>   (A.run G v₀ t).1</span>
+<span id="L167"><a href="#L167"> 167</a> </span>
+<span id="L168"><a href="#L168"> 168</a> /-- The state of the agent at time `t`. -/</span>
+<span id="L169"><a href="#L169"> 169</a> def MooreAgent.st (A : MooreAgent S) (G : PortGraph n) (v₀ : Fin n) (t : ℕ) : S :=</span>
+<span id="L170"><a href="#L170"> 170</a>   (A.run G v₀ t).2</span>
+<span id="L171"><a href="#L171"> 171</a> </span>
+<span id="L172"><a href="#L172"> 172</a> /-- Once the agent is in a halting state it never moves again. -/</span>
+<span id="L173"><a href="#L173"> 173</a> lemma MooreAgent.run_stable (A : MooreAgent S) (G : PortGraph n) (v₀ : Fin n) {t : ℕ}</span>
+<span id="L174"><a href="#L174"> 174</a>     (h : A.halt (A.run G v₀ t).2 = true) : ∀ k, A.run G v₀ (t + k) = A.run G v₀ t := by</span>
+<span id="L175"><a href="#L175"> 175</a>   intro k</span>
+<span id="L176"><a href="#L176"> 176</a>   induction k with</span>
+<span id="L177"><a href="#L177"> 177</a>   | zero =&gt; rfl</span>
+<span id="L178"><a href="#L178"> 178</a>   | succ k ih =&gt;</span>
+<span id="L179"><a href="#L179"> 179</a>     have hstep : A.step G (A.run G v₀ (t + k)) = A.run G v₀ t := by</span>
+<span id="L180"><a href="#L180"> 180</a>       rw [ih]</span>
+<span id="L181"><a href="#L181"> 181</a>       have h&#x27; : A.halt (A.run G v₀ t).2 = true := h</span>
+<span id="L182"><a href="#L182"> 182</a>       simp [MooreAgent.step, h&#x27;]</span>
+<span id="L183"><a href="#L183"> 183</a>     have hrun : A.run G v₀ (t + (k + 1)) = A.step G (A.run G v₀ (t + k)) := by</span>
+<span id="L184"><a href="#L184"> 184</a>       rw [show t + (k + 1) = (t + k) + 1 by omega]</span>
+<span id="L185"><a href="#L185"> 185</a>       rfl</span>
+<span id="L186"><a href="#L186"> 186</a>     rw [hrun, hstep]</span>
+<span id="L187"><a href="#L187"> 187</a> </span>
+<span id="L188"><a href="#L188"> 188</a> /-- If the agent is not in a halting state and its exit port does not exist at the node it</span>
+<span id="L189"><a href="#L189"> 189</a> occupies, it cannot move and stays there for ever. -/</span>
+<span id="L190"><a href="#L190"> 190</a> lemma MooreAgent.run_stuck (A : MooreAgent S) (G : PortGraph n) (v₀ : Fin n) {t : ℕ}</span>
+<span id="L191"><a href="#L191"> 191</a>     (hnh : ¬ A.IsHalt (A.run G v₀ t).2)</span>
+<span id="L192"><a href="#L192"> 192</a>     (hport : G.port (A.run G v₀ t).1 (A.lambda (A.run G v₀ t).2) = none) :</span>
+<span id="L193"><a href="#L193"> 193</a>     ∀ k, A.run G v₀ (t + k) = A.run G v₀ t := by</span>
+<span id="L194"><a href="#L194"> 194</a>   intro k</span>
+<span id="L195"><a href="#L195"> 195</a>   have hfalse : A.halt (A.run G v₀ t).2 = false := bool_ne_true_eq_false hnh</span>
+<span id="L196"><a href="#L196"> 196</a>   induction k with</span>
+<span id="L197"><a href="#L197"> 197</a>   | zero =&gt; rfl</span>
+<span id="L198"><a href="#L198"> 198</a>   | succ k ih =&gt;</span>
+<span id="L199"><a href="#L199"> 199</a>     have hstep : A.step G (A.run G v₀ (t + k)) = A.run G v₀ t := by</span>
+<span id="L200"><a href="#L200"> 200</a>       rw [ih]</span>
+<span id="L201"><a href="#L201"> 201</a>       simp [MooreAgent.step, hfalse, hport]</span>
+<span id="L202"><a href="#L202"> 202</a>     have hrun : A.run G v₀ (t + (k + 1)) = A.step G (A.run G v₀ (t + k)) := by</span>
+<span id="L203"><a href="#L203"> 203</a>       rw [show t + (k + 1) = (t + k) + 1 by omega]</span>
+<span id="L204"><a href="#L204"> 204</a>       rfl</span>
+<span id="L205"><a href="#L205"> 205</a>     rw [hrun, hstep]</span>
+<span id="L206"><a href="#L206"> 206</a> </span>
+<span id="L207"><a href="#L207"> 207</a> /-- One step of the agent, when it is not in a halting state and its exit port exists. -/</span>
+<span id="L208"><a href="#L208"> 208</a> lemma MooreAgent.step_of (A : MooreAgent S) (G : PortGraph n) (c : Fin n × S) (w : Fin n) (q : ℕ)</span>
+<span id="L209"><a href="#L209"> 209</a>     (hnot : A.halt c.2 = false) (hport : G.port c.1 (A.lambda c.2) = some (w, q)) :</span>
+<span id="L210"><a href="#L210"> 210</a>     A.step G c = (w, A.delta c.2 q (G.deg w)) := by</span>
+<span id="L211"><a href="#L211"> 211</a>   simp [MooreAgent.step, hnot, hport]</span>
+<span id="L212"><a href="#L212"> 212</a> </span>
+<span id="L213"><a href="#L213"> 213</a> /-- **Exploration with stop** (Section 1 of the report): from every start node the run reaches</span>
+<span id="L214"><a href="#L214"> 214</a> a halting state, and every node of the graph is visited at or before the halting time. -/</span>
+<span id="L215"><a href="#L215"> 215</a> def ExploresWithStop (A : MooreAgent S) (G : PortGraph n) : Prop :=</span>
+<span id="L216"><a href="#L216"> 216</a>   ∀ v : Fin n, ∃ h : ℕ, A.halt (A.st G v h) = true ∧</span>
+<span id="L217"><a href="#L217"> 217</a>     ∀ w : Fin n, ∃ t ≤ h, A.pos G v t = w</span>
+<span id="L218"><a href="#L218"> 218</a> </span>
+<span id="L219"><a href="#L219"> 219</a> /-! ## The oriented `n`-cycle -/</span>
+<span id="L220"><a href="#L220"> 220</a> </span>
+<span id="L221"><a href="#L221"> 221</a> /-- The successor of the node `i` in the cycle `0, 1, …, n - 1, 0, …`, as a number. -/</span>
+<span id="L222"><a href="#L222"> 222</a> def finSuccVal (n : ℕ) (i : ℕ) : ℕ := if i + 1 &lt; n then i + 1 else 0</span>
+<span id="L223"><a href="#L223"> 223</a> </span>
+<span id="L224"><a href="#L224"> 224</a> /-- The predecessor of the node `i` in the cycle `0, 1, …, n - 1, 0, …`, as a number. -/</span>
+<span id="L225"><a href="#L225"> 225</a> def finPredVal (n : ℕ) (i : ℕ) : ℕ := if i = 0 then n - 1 else i - 1</span>
+<span id="L226"><a href="#L226"> 226</a> </span>
+<span id="L227"><a href="#L227"> 227</a> /-- The successor of `v` in the cycle `0, 1, …, n - 1, 0, …`. -/</span>
+<span id="L228"><a href="#L228"> 228</a> def finSucc (n : ℕ) (v : Fin n) : Fin n :=</span>
+<span id="L229"><a href="#L229"> 229</a>   ⟨finSuccVal n v.val, by</span>
+<span id="L230"><a href="#L230"> 230</a>     have hv := v.isLt</span>
+<span id="L231"><a href="#L231"> 231</a>     unfold finSuccVal</span>
+<span id="L232"><a href="#L232"> 232</a>     split_ifs</span>
+<span id="L233"><a href="#L233"> 233</a>     · omega</span>
+<span id="L234"><a href="#L234"> 234</a>     · omega⟩</span>
+<span id="L235"><a href="#L235"> 235</a> </span>
+<span id="L236"><a href="#L236"> 236</a> /-- The predecessor of `v` in the cycle `0, 1, …, n - 1, 0, …`. -/</span>
+<span id="L237"><a href="#L237"> 237</a> def finPred (n : ℕ) (v : Fin n) : Fin n :=</span>
+<span id="L238"><a href="#L238"> 238</a>   ⟨finPredVal n v.val, by</span>
+<span id="L239"><a href="#L239"> 239</a>     have hv := v.isLt</span>
+<span id="L240"><a href="#L240"> 240</a>     unfold finPredVal</span>
+<span id="L241"><a href="#L241"> 241</a>     split_ifs</span>
+<span id="L242"><a href="#L242"> 242</a>     · omega</span>
+<span id="L243"><a href="#L243"> 243</a>     · omega⟩</span>
+<span id="L244"><a href="#L244"> 244</a> </span>
+<span id="L245"><a href="#L245"> 245</a> lemma finSuccVal_predVal (n : ℕ) (i : ℕ) (hi : i &lt; n) : finSuccVal n (finPredVal n i) = i := by</span>
+<span id="L246"><a href="#L246"> 246</a>   unfold finSuccVal finPredVal</span>
+<span id="L247"><a href="#L247"> 247</a>   by_cases h0 : i = 0</span>
+<span id="L248"><a href="#L248"> 248</a>   · simp only [h0, ite_true]</span>
+<span id="L249"><a href="#L249"> 249</a>     by_cases h1 : n - 1 + 1 &lt; n</span>
+<span id="L250"><a href="#L250"> 250</a>     · simp only [h1, ite_true]</span>
+<span id="L251"><a href="#L251"> 251</a>       omega</span>
+<span id="L252"><a href="#L252"> 252</a>     · simp only [h1, ite_false]</span>
+<span id="L253"><a href="#L253"> 253</a>   · simp only [h0, ite_false]</span>
+<span id="L254"><a href="#L254"> 254</a>     by_cases h1 : i - 1 + 1 &lt; n</span>
+<span id="L255"><a href="#L255"> 255</a>     · simp only [h1, ite_true]</span>
+<span id="L256"><a href="#L256"> 256</a>       omega</span>
+<span id="L257"><a href="#L257"> 257</a>     · simp only [h1, ite_false]</span>
+<span id="L258"><a href="#L258"> 258</a>       omega</span>
+<span id="L259"><a href="#L259"> 259</a> </span>
+<span id="L260"><a href="#L260"> 260</a> lemma finPredVal_succVal (n : ℕ) (i : ℕ) (hi : i &lt; n) : finPredVal n (finSuccVal n i) = i := by</span>
+<span id="L261"><a href="#L261"> 261</a>   unfold finSuccVal finPredVal</span>
+<span id="L262"><a href="#L262"> 262</a>   by_cases h0 : i + 1 &lt; n</span>
+<span id="L263"><a href="#L263"> 263</a>   · simp only [h0, ite_true]</span>
+<span id="L264"><a href="#L264"> 264</a>     by_cases h1 : i + 1 = 0</span>
+<span id="L265"><a href="#L265"> 265</a>     · simp only [h1, ite_true]</span>
+<span id="L266"><a href="#L266"> 266</a>       omega</span>
+<span id="L267"><a href="#L267"> 267</a>     · simp only [h1, ite_false]</span>
+<span id="L268"><a href="#L268"> 268</a>       omega</span>
+<span id="L269"><a href="#L269"> 269</a>   · simp only [h0, ite_false]</span>
+<span id="L270"><a href="#L270"> 270</a>     simp only [ite_true]</span>
+<span id="L271"><a href="#L271"> 271</a>     omega</span>
+<span id="L272"><a href="#L272"> 272</a> </span>
+<span id="L273"><a href="#L273"> 273</a> lemma finSucc_finPred (n : ℕ) (v : Fin n) : finSucc n (finPred n v) = v := by</span>
+<span id="L274"><a href="#L274"> 274</a>   apply Fin.ext</span>
+<span id="L275"><a href="#L275"> 275</a>   simp only [finSucc, finPred, Fin.val_mk]</span>
+<span id="L276"><a href="#L276"> 276</a>   exact finSuccVal_predVal n v.val v.isLt</span>
+<span id="L277"><a href="#L277"> 277</a> </span>
+<span id="L278"><a href="#L278"> 278</a> lemma finPred_finSucc (n : ℕ) (v : Fin n) : finPred n (finSucc n v) = v := by</span>
+<span id="L279"><a href="#L279"> 279</a>   apply Fin.ext</span>
+<span id="L280"><a href="#L280"> 280</a>   simp only [finSucc, finPred, Fin.val_mk]</span>
+<span id="L281"><a href="#L281"> 281</a>   exact finPredVal_succVal n v.val v.isLt</span>
+<span id="L282"><a href="#L282"> 282</a> </span>
+<span id="L283"><a href="#L283"> 283</a> lemma finSucc_ne_self (n : ℕ) (hn : 2 ≤ n) (v : Fin n) : finSucc n v ≠ v := by</span>
+<span id="L284"><a href="#L284"> 284</a>   have hv : v.val &lt; n := v.isLt</span>
+<span id="L285"><a href="#L285"> 285</a>   intro hc</span>
+<span id="L286"><a href="#L286"> 286</a>   have h1 := congrArg Fin.val hc</span>
+<span id="L287"><a href="#L287"> 287</a>   simp only [finSucc, Fin.val_mk] at h1</span>
+<span id="L288"><a href="#L288"> 288</a>   unfold finSuccVal at h1</span>
+<span id="L289"><a href="#L289"> 289</a>   by_cases h0 : v.val + 1 &lt; n</span>
+<span id="L290"><a href="#L290"> 290</a>   · simp only [h0, ite_true] at h1</span>
+<span id="L291"><a href="#L291"> 291</a>     omega</span>
+<span id="L292"><a href="#L292"> 292</a>   · simp only [h0, ite_false] at h1</span>
+<span id="L293"><a href="#L293"> 293</a>     omega</span>
+<span id="L294"><a href="#L294"> 294</a> </span>
+<span id="L295"><a href="#L295"> 295</a> lemma finPred_ne_self (n : ℕ) (hn : 2 ≤ n) (v : Fin n) : finPred n v ≠ v := by</span>
+<span id="L296"><a href="#L296"> 296</a>   have hv : v.val &lt; n := v.isLt</span>
+<span id="L297"><a href="#L297"> 297</a>   intro hc</span>
+<span id="L298"><a href="#L298"> 298</a>   have h1 := congrArg Fin.val hc</span>
+<span id="L299"><a href="#L299"> 299</a>   simp only [finPred, Fin.val_mk] at h1</span>
+<span id="L300"><a href="#L300"> 300</a>   unfold finPredVal at h1</span>
+<span id="L301"><a href="#L301"> 301</a>   by_cases h0 : v.val = 0</span>
+<span id="L302"><a href="#L302"> 302</a>   · simp only [h0, ite_true] at h1</span>
+<span id="L303"><a href="#L303"> 303</a>     omega</span>
+<span id="L304"><a href="#L304"> 304</a>   · simp only [h0, ite_false] at h1</span>
+<span id="L305"><a href="#L305"> 305</a>     omega</span>
+<span id="L306"><a href="#L306"> 306</a> </span>
+<span id="L307"><a href="#L307"> 307</a> /-- The port map of the oriented `n`-cycle: at every node the port `0` leads clockwise and</span>
+<span id="L308"><a href="#L308"> 308</a> the port `1` leads counter-clockwise. The port at the far end of the edge is `1 - p`, so a</span>
+<span id="L309"><a href="#L309"> 309</a> node is entered by port `1` exactly when the agent left the previous node by port `0`, and</span>
+<span id="L310"><a href="#L310"> 310</a> the other way round. -/</span>
+<span id="L311"><a href="#L311"> 311</a> def orientedCyclePort (n : ℕ) (v : Fin n) (p : ℕ) : Option (Fin n × ℕ) :=</span>
+<span id="L312"><a href="#L312"> 312</a>   if p = 0 then some (finSucc n v, 1) else if p = 1 then some (finPred n v, 0) else none</span>
+<span id="L313"><a href="#L313"> 313</a> </span>
+<span id="L314"><a href="#L314"> 314</a> /-- The ports of the oriented cycle are `0` and `1`. -/</span>
+<span id="L315"><a href="#L315"> 315</a> lemma orientedCyclePort_isSome (n : ℕ) {v : Fin n} {p : ℕ} :</span>
+<span id="L316"><a href="#L316"> 316</a>     (orientedCyclePort n v p).isSome ↔ p &lt; 2 := by</span>
+<span id="L317"><a href="#L317"> 317</a>   by_cases h0 : p = 0</span>
+<span id="L318"><a href="#L318"> 318</a>   · simp [orientedCyclePort, h0]</span>
+<span id="L319"><a href="#L319"> 319</a>   · by_cases h1 : p = 1</span>
+<span id="L320"><a href="#L320"> 320</a>     · simp [orientedCyclePort, h1]</span>
+<span id="L321"><a href="#L321"> 321</a>     · simp [orientedCyclePort, h0, h1]</span>
+<span id="L322"><a href="#L322"> 322</a>       omega</span>
+<span id="L323"><a href="#L323"> 323</a> </span>
+<span id="L324"><a href="#L324"> 324</a> /-- The involution property of the port map of the oriented cycle. -/</span>
+<span id="L325"><a href="#L325"> 325</a> lemma orientedCyclePort_inv (n : ℕ) (v : Fin n) (p : ℕ) (w : Fin n) (q : ℕ)</span>
+<span id="L326"><a href="#L326"> 326</a>     (h : orientedCyclePort n v p = some (w, q)) :</span>
+<span id="L327"><a href="#L327"> 327</a>     orientedCyclePort n w q = some (v, p) := by</span>
+<span id="L328"><a href="#L328"> 328</a>   by_cases h0 : p = 0</span>
+<span id="L329"><a href="#L329"> 329</a>   · have h&#x27; : orientedCyclePort n v p = some (finSucc n v, 1) := by</span>
+<span id="L330"><a href="#L330"> 330</a>       simp [orientedCyclePort, h0]</span>
+<span id="L331"><a href="#L331"> 331</a>     have h&#x27;&#x27; : (finSucc n v, 1) = (w, q) := Option.some.inj (h&#x27;.symm.trans h)</span>
+<span id="L332"><a href="#L332"> 332</a>     injection h&#x27;&#x27; with h1 h2</span>
+<span id="L333"><a href="#L333"> 333</a>     subst w</span>
+<span id="L334"><a href="#L334"> 334</a>     subst q</span>
+<span id="L335"><a href="#L335"> 335</a>     have h3 : orientedCyclePort n (finSucc n v) 1 = some (finPred n (finSucc n v), 0) := by</span>
+<span id="L336"><a href="#L336"> 336</a>       simp [orientedCyclePort]</span>
+<span id="L337"><a href="#L337"> 337</a>     rw [h3]</span>
+<span id="L338"><a href="#L338"> 338</a>     rw [finPred_finSucc]</span>
+<span id="L339"><a href="#L339"> 339</a>     simp [h0]</span>
+<span id="L340"><a href="#L340"> 340</a>   · have hp2 : p &lt; 2 := by</span>
+<span id="L341"><a href="#L341"> 341</a>       have h2 : (orientedCyclePort n v p).isSome := by rw [h]; simp</span>
+<span id="L342"><a href="#L342"> 342</a>       exact (orientedCyclePort_isSome n).mp h2</span>
+<span id="L343"><a href="#L343"> 343</a>     have h1 : p = 1 := by omega</span>
+<span id="L344"><a href="#L344"> 344</a>     have h&#x27; : orientedCyclePort n v p = some (finPred n v, 0) := by</span>
+<span id="L345"><a href="#L345"> 345</a>       simp [orientedCyclePort, h1]</span>
+<span id="L346"><a href="#L346"> 346</a>     have h&#x27;&#x27; : (finPred n v, 0) = (w, q) := Option.some.inj (h&#x27;.symm.trans h)</span>
+<span id="L347"><a href="#L347"> 347</a>     injection h&#x27;&#x27; with h2 h3</span>
+<span id="L348"><a href="#L348"> 348</a>     subst w</span>
+<span id="L349"><a href="#L349"> 349</a>     subst q</span>
+<span id="L350"><a href="#L350"> 350</a>     have h4 : orientedCyclePort n (finPred n v) 0 = some (finSucc n (finPred n v), 1) := by</span>
+<span id="L351"><a href="#L351"> 351</a>       simp [orientedCyclePort]</span>
+<span id="L352"><a href="#L352"> 352</a>     rw [h4]</span>
+<span id="L353"><a href="#L353"> 353</a>     rw [finSucc_finPred]</span>
+<span id="L354"><a href="#L354"> 354</a>     simp [h1]</span>
+<span id="L355"><a href="#L355"> 355</a> </span>
+<span id="L356"><a href="#L356"> 356</a> /-- **The oriented `n`-cycle** (Section 4.1 of the report). -/</span>
+<span id="L357"><a href="#L357"> 357</a> def orientedCycle (n : ℕ) : PortGraph n where</span>
+<span id="L358"><a href="#L358"> 358</a>   deg := fun _ =&gt; 2</span>
+<span id="L359"><a href="#L359"> 359</a>   port := orientedCyclePort n</span>
+<span id="L360"><a href="#L360"> 360</a>   exists_port := by</span>
+<span id="L361"><a href="#L361"> 361</a>     intro v p</span>
+<span id="L362"><a href="#L362"> 362</a>     show (orientedCyclePort n v p).isSome ↔ p &lt; 2</span>
+<span id="L363"><a href="#L363"> 363</a>     exact orientedCyclePort_isSome n</span>
+<span id="L364"><a href="#L364"> 364</a>   inv := by</span>
+<span id="L365"><a href="#L365"> 365</a>     intro v p w q h</span>
+<span id="L366"><a href="#L366"> 366</a>     show orientedCyclePort n w q = some (v, p)</span>
+<span id="L367"><a href="#L367"> 367</a>     exact orientedCyclePort_inv n v p w q h</span>
+<span id="L368"><a href="#L368"> 368</a> </span>
+<span id="L369"><a href="#L369"> 369</a> /-- In the oriented `n`-cycle, if the port `p` at `v` exists, it leads to a node of degree</span>
+<span id="L370"><a href="#L370"> 370</a> `2` whose entry port is `1 - p`. -/</span>
+<span id="L371"><a href="#L371"> 371</a> lemma orientedCycle_port_exists (n : ℕ) {v : Fin n} {p : ℕ}</span>
+<span id="L372"><a href="#L372"> 372</a>     (hex : ∃ w q, (orientedCycle n).port v p = some (w, q)) :</span>
+<span id="L373"><a href="#L373"> 373</a>     ∃ w q, (orientedCycle n).port v p = some (w, q) ∧ q = 1 - p ∧ (orientedCycle n).deg w = 2 := by</span>
+<span id="L374"><a href="#L374"> 374</a>   rcases hex with ⟨w, q, h⟩</span>
+<span id="L375"><a href="#L375"> 375</a>   have h&#x27; : orientedCyclePort n v p = some (w, q) := h</span>
+<span id="L376"><a href="#L376"> 376</a>   have hp2 : p &lt; 2 := by</span>
+<span id="L377"><a href="#L377"> 377</a>     have h2 : (orientedCyclePort n v p).isSome := by rw [h&#x27;]; simp</span>
+<span id="L378"><a href="#L378"> 378</a>     exact (orientedCyclePort_isSome n).mp h2</span>
+<span id="L379"><a href="#L379"> 379</a>   by_cases h0 : p = 0</span>
+<span id="L380"><a href="#L380"> 380</a>   · have hport : orientedCyclePort n v p = some (finSucc n v, 1) := by</span>
+<span id="L381"><a href="#L381"> 381</a>       simp [orientedCyclePort, h0]</span>
+<span id="L382"><a href="#L382"> 382</a>     have h&#x27;&#x27; : (finSucc n v, 1) = (w, q) := Option.some.inj (hport.symm.trans h&#x27;)</span>
+<span id="L383"><a href="#L383"> 383</a>     injection h&#x27;&#x27; with h1 h2</span>
+<span id="L384"><a href="#L384"> 384</a>     subst w</span>
+<span id="L385"><a href="#L385"> 385</a>     subst q</span>
+<span id="L386"><a href="#L386"> 386</a>     exact ⟨finSucc n v, 1, hport, by omega, rfl⟩</span>
+<span id="L387"><a href="#L387"> 387</a>   · have h1 : p = 1 := by omega</span>
+<span id="L388"><a href="#L388"> 388</a>     have hport : orientedCyclePort n v p = some (finPred n v, 0) := by</span>
+<span id="L389"><a href="#L389"> 389</a>       simp [orientedCyclePort, h1]</span>
+<span id="L390"><a href="#L390"> 390</a>     have h&#x27;&#x27; : (finPred n v, 0) = (w, q) := Option.some.inj (hport.symm.trans h&#x27;)</span>
+<span id="L391"><a href="#L391"> 391</a>     injection h&#x27;&#x27; with h2 h3</span>
+<span id="L392"><a href="#L392"> 392</a>     subst w</span>
+<span id="L393"><a href="#L393"> 393</a>     subst q</span>
+<span id="L394"><a href="#L394"> 394</a>     exact ⟨finPred n v, 0, hport, by omega, rfl⟩</span>
+<span id="L395"><a href="#L395"> 395</a> </span>
+<span id="L396"><a href="#L396"> 396</a> /-- The transition function of the agent on the oriented `n`-cycle: after leaving by the port</span>
+<span id="L397"><a href="#L397"> 397</a> `lambda s` the agent enters the next node by the port `1 - lambda s`, in a node of degree</span>
+<span id="L398"><a href="#L398"> 398</a> `2`, so its next state is `A.delta s (1 - A.lambda s) 2`. -/</span>
+<span id="L399"><a href="#L399"> 399</a> def cycleNext (A : MooreAgent S) : S → S := fun s =&gt; A.delta s (1 - A.lambda s) 2</span>
+<span id="L400"><a href="#L400"> 400</a> </span>
+<span id="L401"><a href="#L401"> 401</a> /-- The sequence of states of the agent on the oriented `n`-cycle, starting in the state `s₀`:</span>
+<span id="L402"><a href="#L402"> 402</a> after `t` moves the agent is in the state `cycleNext A` applied `t` times to `s₀`. -/</span>
+<span id="L403"><a href="#L403"> 403</a> def cycleStates (A : MooreAgent S) (s₀ : S) : ℕ → S</span>
+<span id="L404"><a href="#L404"> 404</a>   | 0 =&gt; s₀</span>
+<span id="L405"><a href="#L405"> 405</a>   | t + 1 =&gt; cycleNext A (cycleStates A s₀ t)</span>
+<span id="L406"><a href="#L406"> 406</a> </span>
+<span id="L407"><a href="#L407"> 407</a> lemma cycleStates_zero (A : MooreAgent S) (s₀ : S) : cycleStates A s₀ 0 = s₀ := rfl</span>
+<span id="L408"><a href="#L408"> 408</a> </span>
+<span id="L409"><a href="#L409"> 409</a> lemma cycleStates_succ (A : MooreAgent S) (s₀ : S) (t : ℕ) :</span>
+<span id="L410"><a href="#L410"> 410</a>     cycleStates A s₀ (t + 1) = cycleNext A (cycleStates A s₀ t) := rfl</span>
+<span id="L411"><a href="#L411"> 411</a> </span>
+<span id="L412"><a href="#L412"> 412</a> /-- After `a + m` moves the agent is in the state it reaches after `m` moves from the state</span>
+<span id="L413"><a href="#L413"> 413</a> it had reached after `a` moves. -/</span>
+<span id="L414"><a href="#L414"> 414</a> lemma cycleStates_add (A : MooreAgent S) (s₀ : S) (a m : ℕ) :</span>
+<span id="L415"><a href="#L415"> 415</a>     cycleStates A s₀ (a + m) = cycleStates A (cycleStates A s₀ a) m := by</span>
+<span id="L416"><a href="#L416"> 416</a>   induction m with</span>
+<span id="L417"><a href="#L417"> 417</a>   | zero =&gt; rfl</span>
+<span id="L418"><a href="#L418"> 418</a>   | succ m ih =&gt;</span>
+<span id="L419"><a href="#L419"> 419</a>     have h1 : a + (m + 1) = (a + m) + 1 := by omega</span>
+<span id="L420"><a href="#L420"> 420</a>     rw [h1, cycleStates_succ, ih]</span>
+<span id="L421"><a href="#L421"> 421</a>     rfl</span>
+<span id="L422"><a href="#L422"> 422</a> </span>
+<span id="L423"><a href="#L423"> 423</a> /-- If the sequence of states repeats, it repeats with the same period later on. -/</span>
+<span id="L424"><a href="#L424"> 424</a> lemma cycleStates_iterate (A : MooreAgent S) (s₀ : S) (a b m : ℕ)</span>
+<span id="L425"><a href="#L425"> 425</a>     (h : cycleStates A s₀ a = cycleStates A s₀ b) :</span>
+<span id="L426"><a href="#L426"> 426</a>     cycleStates A s₀ (a + m) = cycleStates A s₀ (b + m) := by</span>
+<span id="L427"><a href="#L427"> 427</a>   rw [cycleStates_add, cycleStates_add]</span>
+<span id="L428"><a href="#L428"> 428</a>   exact congrArg (fun x =&gt; cycleStates A x m) h</span>
+<span id="L429"><a href="#L429"> 429</a> </span>
+<span id="L430"><a href="#L430"> 430</a> /-- **Theorem 1** (Section 4.1 of the report): if an agent with state type `S` explores with</span>
+<span id="L431"><a href="#L431"> 431</a> stop the oriented `n`-cycle, then `n ≤ Fintype.card S`.</span>
+<span id="L432"><a href="#L432"> 432</a> </span>
+<span id="L433"><a href="#L433"> 433</a> This is the counting argument of the report. On the oriented cycle the input the agent reads</span>
+<span id="L434"><a href="#L434"> 434</a> after a move depends only on the port it just used, so the sequence of states is the same for</span>
+<span id="L435"><a href="#L435"> 435</a> every start node; the states up to the halting time are distinct, and the agent visits at</span>
+<span id="L436"><a href="#L436"> 436</a> most one node per state. Hence the agent needs at least `n` states, that is at least</span>
+<span id="L437"><a href="#L437"> 437</a> `ceil (log2 n)` bits of memory, even though it may know `n` and the whole port labelling.</span>
+<span id="L438"><a href="#L438"> 438</a> </span>
+<span id="L439"><a href="#L439"> 439</a> The hypothesis `3 ≤ n` is kept because the report states its Theorem 1 for `n ≥ 3`; the</span>
+<span id="L440"><a href="#L440"> 440</a> proof does not use it, and the counting argument holds for every `n`. -/</span>
+<span id="L441"><a href="#L441"> 441</a> theorem theorem1 {n : ℕ} (hn : 3 ≤ n) {S : Type} [Fintype S] (A : MooreAgent S)</span>
+<span id="L442"><a href="#L442"> 442</a>     (hex : ExploresWithStop A (orientedCycle n)) : n ≤ Fintype.card S := by</span>
+<span id="L443"><a href="#L443"> 443</a>   -- **Fact 1.** While the agent is not in a halting state it moves.</span>
+<span id="L444"><a href="#L444"> 444</a>   have hmove : ∀ v t, ¬ A.IsHalt (A.run (orientedCycle n) v t).2 →</span>
+<span id="L445"><a href="#L445"> 445</a>       ∃ w q, (orientedCycle n).port (A.run (orientedCycle n) v t).1</span>
+<span id="L446"><a href="#L446"> 446</a>         (A.lambda (A.run (orientedCycle n) v t).2) = some (w, q) := by</span>
+<span id="L447"><a href="#L447"> 447</a>     intro v t hnh</span>
+<span id="L448"><a href="#L448"> 448</a>     by_contra hcon</span>
+<span id="L449"><a href="#L449"> 449</a>     have hnone : (orientedCycle n).port (A.run (orientedCycle n) v t).1</span>
+<span id="L450"><a href="#L450"> 450</a>         (A.lambda (A.run (orientedCycle n) v t).2) = none := by</span>
+<span id="L451"><a href="#L451"> 451</a>       cases h : (orientedCycle n).port (A.run (orientedCycle n) v t).1</span>
+<span id="L452"><a href="#L452"> 452</a>           (A.lambda (A.run (orientedCycle n) v t).2) with</span>
+<span id="L453"><a href="#L453"> 453</a>       | none =&gt; rfl</span>
+<span id="L454"><a href="#L454"> 454</a>       | some wq =&gt; exact (hcon ⟨wq.1, wq.2, h⟩).elim</span>
+<span id="L455"><a href="#L455"> 455</a>     have hconst : ∀ m, t ≤ m → A.run (orientedCycle n) v m = A.run (orientedCycle n) v t := by</span>
+<span id="L456"><a href="#L456"> 456</a>       intro m hm</span>
+<span id="L457"><a href="#L457"> 457</a>       have hs := MooreAgent.run_stuck A (orientedCycle n) v hnh hnone (m - t)</span>
+<span id="L458"><a href="#L458"> 458</a>       rwa [Nat.add_sub_of_le hm] at hs</span>
+<span id="L459"><a href="#L459"> 459</a>     obtain ⟨h, hh⟩ := hex v</span>
+<span id="L460"><a href="#L460"> 460</a>     have hhalt : A.IsHalt (A.run (orientedCycle n) v h).2 := hh.1</span>
+<span id="L461"><a href="#L461"> 461</a>     by_cases hht : t ≤ h</span>
+<span id="L462"><a href="#L462"> 462</a>     · have e := hconst h hht</span>
+<span id="L463"><a href="#L463"> 463</a>       exact (hnh (by rw [← e]; exact hhalt)).elim</span>
+<span id="L464"><a href="#L464"> 464</a>     · have hle : h ≤ t := by omega</span>
+<span id="L465"><a href="#L465"> 465</a>       have hs := MooreAgent.run_stable A (orientedCycle n) v hhalt (t - h)</span>
+<span id="L466"><a href="#L466"> 466</a>       have e : A.run (orientedCycle n) v t = A.run (orientedCycle n) v h := by</span>
+<span id="L467"><a href="#L467"> 467</a>         rwa [Nat.add_sub_of_le hle] at hs</span>
+<span id="L468"><a href="#L468"> 468</a>       exact (hnh (by rw [e]; exact hhalt)).elim</span>
+<span id="L469"><a href="#L469"> 469</a>   -- The first time the agent is in a halting state, from the start node `v₀`.</span>
+<span id="L470"><a href="#L470"> 470</a>   set v₀ : Fin n := ⟨0, by omega⟩ with hv₀</span>
+<span id="L471"><a href="#L471"> 471</a>   have hexv0 : ∃ t, A.halt (A.run (orientedCycle n) v₀ t).2 = true := by</span>
+<span id="L472"><a href="#L472"> 472</a>     obtain ⟨h, hh⟩ := hex v₀</span>
+<span id="L473"><a href="#L473"> 473</a>     exact ⟨h, hh.1⟩</span>
+<span id="L474"><a href="#L474"> 474</a>   haveI : DecidablePred fun t =&gt; A.halt (A.run (orientedCycle n) v₀ t).2 = true :=</span>
+<span id="L475"><a href="#L475"> 475</a>     fun t =&gt; inferInstance</span>
+<span id="L476"><a href="#L476"> 476</a>   set h := Nat.find hexv0 with hh</span>
+<span id="L477"><a href="#L477"> 477</a>   have hspec : A.halt (A.run (orientedCycle n) v₀ h).2 = true := Nat.find_spec hexv0</span>
+<span id="L478"><a href="#L478"> 478</a>   have hmin&#x27; : ∀ t &lt; h, ¬ A.halt (A.run (orientedCycle n) v₀ t).2 = true := by</span>
+<span id="L479"><a href="#L479"> 479</a>     intro t ht hcon</span>
+<span id="L480"><a href="#L480"> 480</a>     exact (Nat.find_min hexv0 ht) hcon</span>
+<span id="L481"><a href="#L481"> 481</a>   -- **Fact 2.** Up to the first halting time, the states of the run are the states of the</span>
+<span id="L482"><a href="#L482"> 482</a>   -- cycle sequence `cycleStates`.</span>
+<span id="L483"><a href="#L483"> 483</a>   have hstates : ∀ t ≤ h, (A.run (orientedCycle n) v₀ t).2 = cycleStates A A.init t := by</span>
+<span id="L484"><a href="#L484"> 484</a>     intro t</span>
+<span id="L485"><a href="#L485"> 485</a>     induction t with</span>
+<span id="L486"><a href="#L486"> 486</a>     | zero =&gt;</span>
+<span id="L487"><a href="#L487"> 487</a>       intro ht</span>
+<span id="L488"><a href="#L488"> 488</a>       simp [MooreAgent.run]</span>
+<span id="L489"><a href="#L489"> 489</a>       exact cycleStates_zero A A.init</span>
+<span id="L490"><a href="#L490"> 490</a>     | succ t ih =&gt;</span>
+<span id="L491"><a href="#L491"> 491</a>       intro ht</span>
+<span id="L492"><a href="#L492"> 492</a>       have hnh : ¬ A.IsHalt (A.run (orientedCycle n) v₀ t).2 := by</span>
+<span id="L493"><a href="#L493"> 493</a>         intro hcon</span>
+<span id="L494"><a href="#L494"> 494</a>         exact (hmin&#x27; t (by omega)) hcon</span>
+<span id="L495"><a href="#L495"> 495</a>       obtain ⟨w, q, hport⟩ := hmove v₀ t hnh</span>
+<span id="L496"><a href="#L496"> 496</a>       obtain ⟨w&#x27;, q&#x27;, hport&#x27;, hq, hdeg⟩ := orientedCycle_port_exists n ⟨w, q, hport⟩</span>
+<span id="L497"><a href="#L497"> 497</a>       have hstep : A.step (orientedCycle n) (A.run (orientedCycle n) v₀ t) =</span>
+<span id="L498"><a href="#L498"> 498</a>           (w&#x27;, A.delta (A.run (orientedCycle n) v₀ t).2</span>
+<span id="L499"><a href="#L499"> 499</a>             (1 - A.lambda (A.run (orientedCycle n) v₀ t).2) 2) := by</span>
+<span id="L500"><a href="#L500"> 500</a>         have hfalse : A.halt (A.run (orientedCycle n) v₀ t).2 = false :=</span>
+<span id="L501"><a href="#L501"> 501</a>           bool_ne_true_eq_false hnh</span>
+<span id="L502"><a href="#L502"> 502</a>         simp [MooreAgent.step, hfalse, hport&#x27;, hq, hdeg]</span>
+<span id="L503"><a href="#L503"> 503</a>       have hrun : A.run (orientedCycle n) v₀ (t + 1)</span>
+<span id="L504"><a href="#L504"> 504</a>           = A.step (orientedCycle n) (A.run (orientedCycle n) v₀ t) := rfl</span>
+<span id="L505"><a href="#L505"> 505</a>       rw [hrun, hstep]</span>
+<span id="L506"><a href="#L506"> 506</a>       have ih&#x27; : A.lambda (A.run (orientedCycle n) v₀ t).2</span>
+<span id="L507"><a href="#L507"> 507</a>           = A.lambda (cycleStates A A.init t) := by rw [ih (by omega)]</span>
+<span id="L508"><a href="#L508"> 508</a>       rw [ih&#x27;, ih (by omega)]</span>
+<span id="L509"><a href="#L509"> 509</a>       exact (cycleStates_succ A A.init t).symm</span>
+<span id="L510"><a href="#L510"> 510</a>   -- **Fact 3.** The states `cycleStates A A.init 0, …, cycleStates A A.init h` are distinct.</span>
+<span id="L511"><a href="#L511"> 511</a>   have hdistinct : ∀ i j, i &lt; j → j ≤ h → cycleStates A A.init i ≠ cycleStates A A.init j := by</span>
+<span id="L512"><a href="#L512"> 512</a>     intro i j hij hj hEq</span>
+<span id="L513"><a href="#L513"> 513</a>     have hper : ∀ k, j ≤ k → cycleStates A A.init (k - (j - i)) = cycleStates A A.init k := by</span>
+<span id="L514"><a href="#L514"> 514</a>       intro k hk</span>
+<span id="L515"><a href="#L515"> 515</a>       have h1 := cycleStates_iterate A A.init i j (k - j) hEq</span>
+<span id="L516"><a href="#L516"> 516</a>       rw [show j + (k - j) = k by omega] at h1</span>
+<span id="L517"><a href="#L517"> 517</a>       rwa [show i + (k - j) = k - (j - i) by omega] at h1</span>
+<span id="L518"><a href="#L518"> 518</a>     have hle : h - (j - i) ≤ h := by omega</span>
+<span id="L519"><a href="#L519"> 519</a>     have hhalt&#x27; : A.halt (A.run (orientedCycle n) v₀ (h - (j - i))).2 = true := by</span>
+<span id="L520"><a href="#L520"> 520</a>       have heq : (A.run (orientedCycle n) v₀ (h - (j - i))).2</span>
+<span id="L521"><a href="#L521"> 521</a>           = (A.run (orientedCycle n) v₀ h).2 := by</span>
+<span id="L522"><a href="#L522"> 522</a>         rw [hstates (h - (j - i)) hle]</span>
+<span id="L523"><a href="#L523"> 523</a>         rw [hper h (by omega)]</span>
+<span id="L524"><a href="#L524"> 524</a>         rw [hstates h le_rfl]</span>
+<span id="L525"><a href="#L525"> 525</a>       rw [heq]</span>
+<span id="L526"><a href="#L526"> 526</a>       exact hspec</span>
+<span id="L527"><a href="#L527"> 527</a>     exact absurd hhalt&#x27; (hmin&#x27; (h - (j - i)) (by omega))</span>
+<span id="L528"><a href="#L528"> 528</a>   have hinj : Function.Injective (fun t : Fin (h + 1) =&gt; cycleStates A A.init t) := by</span>
+<span id="L529"><a href="#L529"> 529</a>     intro a b hab</span>
+<span id="L530"><a href="#L530"> 530</a>     by_cases hlt : a.val &lt; b.val</span>
+<span id="L531"><a href="#L531"> 531</a>     · exact False.elim (absurd hab (hdistinct a.val b.val hlt (by omega)))</span>
+<span id="L532"><a href="#L532"> 532</a>     · by_cases hgt : b.val &lt; a.val</span>
+<span id="L533"><a href="#L533"> 533</a>       · exact False.elim (absurd hab (hdistinct b.val a.val hgt (by omega)).symm)</span>
+<span id="L534"><a href="#L534"> 534</a>       · exact Fin.ext (by omega)</span>
+<span id="L535"><a href="#L535"> 535</a>   have hcard : h + 1 ≤ Fintype.card S := by</span>
+<span id="L536"><a href="#L536"> 536</a>     have h := Fintype.card_le_of_injective (fun t : Fin (h + 1) =&gt; cycleStates A A.init t) hinj</span>
+<span id="L537"><a href="#L537"> 537</a>     rw [Fintype.card_fin] at h</span>
+<span id="L538"><a href="#L538"> 538</a>     exact h</span>
+<span id="L539"><a href="#L539"> 539</a>   -- The agent visits at most `h + 1` nodes, and it must visit all `n` of them.</span>
+<span id="L540"><a href="#L540"> 540</a>   obtain ⟨hvis, hvis_halt, hall⟩ := hex v₀</span>
+<span id="L541"><a href="#L541"> 541</a>   have hstable : ∀ t, h ≤ t → A.run (orientedCycle n) v₀ t = A.run (orientedCycle n) v₀ h := by</span>
+<span id="L542"><a href="#L542"> 542</a>     intro t ht</span>
+<span id="L543"><a href="#L543"> 543</a>     have hs := MooreAgent.run_stable A (orientedCycle n) v₀ hspec (t - h)</span>
+<span id="L544"><a href="#L544"> 544</a>     rwa [Nat.add_sub_of_le ht] at hs</span>
+<span id="L545"><a href="#L545"> 545</a>   set P : Finset (Fin n) := (Finset.range (h + 1)).image (A.pos (orientedCycle n) v₀) with hP</span>
+<span id="L546"><a href="#L546"> 546</a>   have hmem : ∀ w : Fin n, w ∈ P := by</span>
+<span id="L547"><a href="#L547"> 547</a>     intro w</span>
+<span id="L548"><a href="#L548"> 548</a>     obtain ⟨t, ht, hpos⟩ := hall w</span>
+<span id="L549"><a href="#L549"> 549</a>     by_cases hle : t ≤ h</span>
+<span id="L550"><a href="#L550"> 550</a>     · refine Finset.mem_image.mpr ⟨t, Finset.mem_range.mpr (by omega), ?_⟩</span>
+<span id="L551"><a href="#L551"> 551</a>       exact hpos</span>
+<span id="L552"><a href="#L552"> 552</a>     · have e : A.run (orientedCycle n) v₀ t = A.run (orientedCycle n) v₀ h := hstable t (by omega)</span>
+<span id="L553"><a href="#L553"> 553</a>       have e&#x27; : (A.run (orientedCycle n) v₀ t).1 = (A.run (orientedCycle n) v₀ h).1 :=</span>
+<span id="L554"><a href="#L554"> 554</a>         congrArg Prod.fst e</span>
+<span id="L555"><a href="#L555"> 555</a>       refine Finset.mem_image.mpr ⟨h, Finset.mem_range.mpr (by omega), ?_⟩</span>
+<span id="L556"><a href="#L556"> 556</a>       show (A.run (orientedCycle n) v₀ h).1 = w</span>
+<span id="L557"><a href="#L557"> 557</a>       rw [← e&#x27;]</span>
+<span id="L558"><a href="#L558"> 558</a>       exact hpos</span>
+<span id="L559"><a href="#L559"> 559</a>   have hcardP : P.card ≤ h + 1 := by</span>
+<span id="L560"><a href="#L560"> 560</a>     have h := Finset.card_image_le (s := Finset.range (h + 1)) (f := A.pos (orientedCycle n) v₀)</span>
+<span id="L561"><a href="#L561"> 561</a>     rw [Finset.card_range] at h</span>
+<span id="L562"><a href="#L562"> 562</a>     exact h</span>
+<span id="L563"><a href="#L563"> 563</a>   have hcardV : (Finset.univ : Finset (Fin n)).card ≤ P.card :=</span>
+<span id="L564"><a href="#L564"> 564</a>     Finset.card_le_card (fun w _ =&gt; hmem w)</span>
+<span id="L565"><a href="#L565"> 565</a>   have huniv : (Finset.univ : Finset (Fin n)).card = n := Fintype.card_fin n</span>
+<span id="L566"><a href="#L566"> 566</a>   omega</span>
+<span id="L567"><a href="#L567"> 567</a> </span>
+<span id="L568"><a href="#L568"> 568</a> /-- **The lower bound in bits.** If the state set of the agent has at most `2 ^ b` elements,</span>
+<span id="L569"><a href="#L569"> 569</a> then exploring the oriented `n`-cycle with stop needs at least `Nat.clog 2 n` bits of</span>
+<span id="L570"><a href="#L570"> 570</a> memory: the agent needs at least `n` states (Theorem 1) and `n` states need</span>
+<span id="L571"><a href="#L571"> 571</a> `Nat.clog 2 n` bits. -/</span>
+<span id="L572"><a href="#L572"> 572</a> theorem bits_lower_bound {n b : ℕ} {S : Type} [Fintype S] (A : MooreAgent S) (hn : 3 ≤ n)</span>
+<span id="L573"><a href="#L573"> 573</a>     (hb : Fintype.card S ≤ 2 ^ b) (hex : ExploresWithStop A (orientedCycle n)) :</span>
+<span id="L574"><a href="#L574"> 574</a>     Nat.clog 2 n ≤ b := by</span>
+<span id="L575"><a href="#L575"> 575</a>   have h1 : n ≤ Fintype.card S := theorem1 hn A hex</span>
+<span id="L576"><a href="#L576"> 576</a>   have h2 : n ≤ 2 ^ b := le_trans h1 hb</span>
+<span id="L577"><a href="#L577"> 577</a>   exact (Nat.clog_le_iff_le_pow (b := 2) (by omega) (x := n) (y := b)).mpr h2</span>
+<span id="L578"><a href="#L578"> 578</a> </span>
+<span id="L579"><a href="#L579"> 579</a> /-! ## The matching upper bound on cycles (Section 4.1 of the report) -/</span>
+<span id="L580"><a href="#L580"> 580</a> </span>
+<span id="L581"><a href="#L581"> 581</a> /-- The `t`-th successor of `v` in the cycle `0, 1, …, n - 1, 0, …`. -/</span>
+<span id="L582"><a href="#L582"> 582</a> def finSuccN (n : ℕ) : ℕ → Fin n → Fin n</span>
+<span id="L583"><a href="#L583"> 583</a>   | 0, v =&gt; v</span>
+<span id="L584"><a href="#L584"> 584</a>   | t + 1, v =&gt; finSucc n (finSuccN n t v)</span>
+<span id="L585"><a href="#L585"> 585</a> </span>
+<span id="L586"><a href="#L586"> 586</a> /-- The natural map from the nodes of the cycle to `ZMod n`. -/</span>
+<span id="L587"><a href="#L587"> 587</a> def finZMod (n : ℕ) (v : Fin n) : ZMod n := (v.val : ZMod n)</span>
+<span id="L588"><a href="#L588"> 588</a> </span>
+<span id="L589"><a href="#L589"> 589</a> /-- The image of a node of the cycle in `ZMod n` is its number. -/</span>
+<span id="L590"><a href="#L590"> 590</a> lemma finZMod_val (n : ℕ) (v : Fin n) : (finZMod n v).val = v.val := by</span>
+<span id="L591"><a href="#L591"> 591</a>   simp [finZMod, Nat.mod_eq_of_lt v.isLt]</span>
+<span id="L592"><a href="#L592"> 592</a> </span>
+<span id="L593"><a href="#L593"> 593</a> /-- Two nodes of the cycle with the same image in `ZMod n` are the same node. -/</span>
+<span id="L594"><a href="#L594"> 594</a> lemma finZMod_injective (n : ℕ) (_hn : 1 ≤ n) : Function.Injective (finZMod n) := by</span>
+<span id="L595"><a href="#L595"> 595</a>   intro a b hab</span>
+<span id="L596"><a href="#L596"> 596</a>   have hv : (finZMod n a).val = (finZMod n b).val := congrArg ZMod.val hab</span>
+<span id="L597"><a href="#L597"> 597</a>   have hv&#x27; : a.val = b.val := by</span>
+<span id="L598"><a href="#L598"> 598</a>     rw [finZMod_val, finZMod_val] at hv</span>
+<span id="L599"><a href="#L599"> 599</a>     exact hv</span>
+<span id="L600"><a href="#L600"> 600</a>   exact Fin.ext hv&#x27;</span>
+<span id="L601"><a href="#L601"> 601</a> </span>
+<span id="L602"><a href="#L602"> 602</a> /-- Two numbers below `n` with the same image in `ZMod n` are equal. -/</span>
+<span id="L603"><a href="#L603"> 603</a> lemma finZMod_nat_injective (n : ℕ) (_hn : 1 ≤ n) {t t&#x27; : ℕ} (ht : t &lt; n) (ht&#x27; : t&#x27; &lt; n)</span>
+<span id="L604"><a href="#L604"> 604</a>     (h : (t : ZMod n) = (t&#x27; : ZMod n)) : t = t&#x27; := by</span>
+<span id="L605"><a href="#L605"> 605</a>   have hv : ((t : ℕ) : ZMod n).val = ((t&#x27; : ℕ) : ZMod n).val := congrArg ZMod.val h</span>
+<span id="L606"><a href="#L606"> 606</a>   simpa [Nat.mod_eq_of_lt ht, Nat.mod_eq_of_lt ht&#x27;] using hv</span>
+<span id="L607"><a href="#L607"> 607</a> </span>
+<span id="L608"><a href="#L608"> 608</a> /-- The successor of `v` in the cycle is the successor of `v` in `ZMod n`. -/</span>
+<span id="L609"><a href="#L609"> 609</a> lemma finZMod_succ (n : ℕ) (v : Fin n) :</span>
+<span id="L610"><a href="#L610"> 610</a>     finZMod n (finSucc n v) = finZMod n v + 1 := by</span>
+<span id="L611"><a href="#L611"> 611</a>   have hv := v.isLt</span>
+<span id="L612"><a href="#L612"> 612</a>   by_cases h : v.val + 1 &lt; n</span>
+<span id="L613"><a href="#L613"> 613</a>   · have h1 : (finSucc n v).val = v.val + 1 := by simp [finSucc, finSuccVal, h]</span>
+<span id="L614"><a href="#L614"> 614</a>     simp only [finZMod]</span>
+<span id="L615"><a href="#L615"> 615</a>     rw [h1]</span>
+<span id="L616"><a href="#L616"> 616</a>     simp [Nat.cast_add, Nat.cast_one]</span>
+<span id="L617"><a href="#L617"> 617</a>   · have hn1 : v.val + 1 = n := by omega</span>
+<span id="L618"><a href="#L618"> 618</a>     have h5 : (v.val : ZMod n) + 1 = ((v.val + 1 : ℕ) : ZMod n) := by</span>
+<span id="L619"><a href="#L619"> 619</a>       simp [Nat.cast_add, Nat.cast_one]</span>
+<span id="L620"><a href="#L620"> 620</a>     have h4 : ((v.val + 1 : ℕ) : ZMod n) = 0 := by</span>
+<span id="L621"><a href="#L621"> 621</a>       rw [hn1]</span>
+<span id="L622"><a href="#L622"> 622</a>       exact (ZMod.val_eq_zero (n : ℕ)).mp (by simp)</span>
+<span id="L623"><a href="#L623"> 623</a>     simp only [finZMod]</span>
+<span id="L624"><a href="#L624"> 624</a>     rw [h5, h4]</span>
+<span id="L625"><a href="#L625"> 625</a>     have h1 : (finSucc n v).val = 0 := by simp [finSucc, finSuccVal, h]</span>
+<span id="L626"><a href="#L626"> 626</a>     rw [h1]</span>
+<span id="L627"><a href="#L627"> 627</a>     simp</span>
+<span id="L628"><a href="#L628"> 628</a> </span>
+<span id="L629"><a href="#L629"> 629</a> /-- The `t`-th successor of `v` in the cycle is the `t`-th successor of `v` in `ZMod n`. -/</span>
+<span id="L630"><a href="#L630"> 630</a> lemma finZMod_succN (n : ℕ) (t : ℕ) (v : Fin n) :</span>
+<span id="L631"><a href="#L631"> 631</a>     finZMod n (finSuccN n t v) = finZMod n v + t := by</span>
+<span id="L632"><a href="#L632"> 632</a>   induction t with</span>
+<span id="L633"><a href="#L633"> 633</a>   | zero =&gt; simp [finSuccN]</span>
+<span id="L634"><a href="#L634"> 634</a>   | succ t ih =&gt;</span>
+<span id="L635"><a href="#L635"> 635</a>     have h1 : finSuccN n (t + 1) v = finSucc n (finSuccN n t v) := rfl</span>
+<span id="L636"><a href="#L636"> 636</a>     rw [h1, finZMod_succ, ih]</span>
+<span id="L637"><a href="#L637"> 637</a>     simp [Nat.cast_succ, add_assoc]</span>
+<span id="L638"><a href="#L638"> 638</a> </span>
+<span id="L639"><a href="#L639"> 639</a> /-- The `t`-th successors of `v`, for `t &lt; n`, are distinct nodes. -/</span>
+<span id="L640"><a href="#L640"> 640</a> lemma finSuccN_injective (n : ℕ) (hn : 1 ≤ n) (v : Fin n) (t t&#x27; : ℕ) (ht : t &lt; n) (ht&#x27; : t&#x27; &lt; n)</span>
+<span id="L641"><a href="#L641"> 641</a>     (h : finSuccN n t v = finSuccN n t&#x27; v) : t = t&#x27; := by</span>
+<span id="L642"><a href="#L642"> 642</a>   have hz : finZMod n (finSuccN n t v) = finZMod n (finSuccN n t&#x27; v) := by rw [h]</span>
+<span id="L643"><a href="#L643"> 643</a>   rw [finZMod_succN, finZMod_succN] at hz</span>
+<span id="L644"><a href="#L644"> 644</a>   have hz&#x27; : ((t : ℕ) : ZMod n) = ((t&#x27; : ℕ) : ZMod n) := add_left_cancel hz</span>
+<span id="L645"><a href="#L645"> 645</a>   exact finZMod_nat_injective n hn ht ht&#x27; hz&#x27;</span>
+<span id="L646"><a href="#L646"> 646</a> </span>
+<span id="L647"><a href="#L647"> 647</a> /-- The agent that walks clockwise around the oriented `n`-cycle, counting its moves: it</span>
+<span id="L648"><a href="#L648"> 648</a> leaves every node by the port `0` (which leads clockwise) and halts after `n - 1` moves,</span>
+<span id="L649"><a href="#L649"> 649</a> having visited all `n` nodes. It has exactly `n` states. -/</span>
+<span id="L650"><a href="#L650"> 650</a> def clockwiseAgent (n : ℕ) (hn : 1 ≤ n) : MooreAgent (Fin n) where</span>
+<span id="L651"><a href="#L651"> 651</a>   init := ⟨0, by omega⟩</span>
+<span id="L652"><a href="#L652"> 652</a>   lambda := fun _ =&gt; 0</span>
+<span id="L653"><a href="#L653"> 653</a>   delta := fun s p d =&gt;</span>
+<span id="L654"><a href="#L654"> 654</a>     if p = 1 ∧ d = 2 then</span>
+<span id="L655"><a href="#L655"> 655</a>       ⟨(s.val + 1) % n, Nat.mod_lt _ (by</span>
+<span id="L656"><a href="#L656"> 656</a>         have h1 : s.val &lt; n := s.isLt</span>
+<span id="L657"><a href="#L657"> 657</a>         have h2 : 0 ≤ s.val := Nat.zero_le _</span>
+<span id="L658"><a href="#L658"> 658</a>         omega)⟩</span>
+<span id="L659"><a href="#L659"> 659</a>     else s</span>
+<span id="L660"><a href="#L660"> 660</a>   halt := fun s =&gt; s.val == n - 1</span>
+<span id="L661"><a href="#L661"> 661</a> </span>
+<span id="L662"><a href="#L662"> 662</a> /-- The run of the clockwise agent on the oriented `n`-cycle: after `t` moves (for</span>
+<span id="L663"><a href="#L663"> 663</a> `t ≤ n - 1`) the agent is at the `t`-th successor of the start node and its state is `t`. -/</span>
+<span id="L664"><a href="#L664"> 664</a> lemma clockwiseAgent_run (n : ℕ) (hn : 1 ≤ n) (v₀ : Fin n) (t : ℕ) (ht : t ≤ n - 1) :</span>
+<span id="L665"><a href="#L665"> 665</a>     (clockwiseAgent n hn).run (orientedCycle n) v₀ t = (finSuccN n t v₀, ⟨t, by omega⟩) := by</span>
+<span id="L666"><a href="#L666"> 666</a>   induction t with</span>
+<span id="L667"><a href="#L667"> 667</a>   | zero =&gt;</span>
+<span id="L668"><a href="#L668"> 668</a>     simp [MooreAgent.run, finSuccN, clockwiseAgent]</span>
+<span id="L669"><a href="#L669"> 669</a>   | succ t ih =&gt;</span>
+<span id="L670"><a href="#L670"> 670</a>     have hle : t ≤ n - 2 := by omega</span>
+<span id="L671"><a href="#L671"> 671</a>     have hnot : (clockwiseAgent n hn).halt ⟨t, by omega⟩ = false := by</span>
+<span id="L672"><a href="#L672"> 672</a>       simp [clockwiseAgent]</span>
+<span id="L673"><a href="#L673"> 673</a>       omega</span>
+<span id="L674"><a href="#L674"> 674</a>     have hstep : (clockwiseAgent n hn).step (orientedCycle n)</span>
+<span id="L675"><a href="#L675"> 675</a>         (finSuccN n t v₀, ⟨t, by omega⟩) = (finSucc n (finSuccN n t v₀), ⟨t + 1, by omega⟩) := by</span>
+<span id="L676"><a href="#L676"> 676</a>       have hlam : (clockwiseAgent n hn).lambda ⟨t, by omega⟩ = 0 := rfl</span>
+<span id="L677"><a href="#L677"> 677</a>       have hport : (orientedCycle n).port (finSuccN n t v₀) 0</span>
+<span id="L678"><a href="#L678"> 678</a>           = some (finSucc n (finSuccN n t v₀), 1) := by</span>
+<span id="L679"><a href="#L679"> 679</a>         show orientedCyclePort n (finSuccN n t v₀) 0 = some (finSucc n (finSuccN n t v₀), 1)</span>
+<span id="L680"><a href="#L680"> 680</a>         simp [orientedCyclePort]</span>
+<span id="L681"><a href="#L681"> 681</a>       have hlt : t + 1 &lt; n := by omega</span>
+<span id="L682"><a href="#L682"> 682</a>       have hdelta : (clockwiseAgent n hn).delta (finSuccN n t v₀, ⟨t, by omega⟩).2 1 2</span>
+<span id="L683"><a href="#L683"> 683</a>           = ⟨t + 1, by omega⟩ := by</span>
+<span id="L684"><a href="#L684"> 684</a>         show (clockwiseAgent n hn).delta ⟨t, by omega⟩ 1 2 = ⟨t + 1, by omega⟩</span>
+<span id="L685"><a href="#L685"> 685</a>         simp only [clockwiseAgent]</span>
+<span id="L686"><a href="#L686"> 686</a>         split_ifs with h</span>
+<span id="L687"><a href="#L687"> 687</a>         · apply Fin.ext</span>
+<span id="L688"><a href="#L688"> 688</a>           simp [Nat.mod_eq_of_lt hlt]</span>
+<span id="L689"><a href="#L689"> 689</a>         · simp at h</span>
+<span id="L690"><a href="#L690"> 690</a>       rw [MooreAgent.step_of _ _ _ _ _ hnot hport]</span>
+<span id="L691"><a href="#L691"> 691</a>       show (finSucc n (finSuccN n t v₀), (clockwiseAgent n hn).delta ⟨t, by omega⟩ 1 2)</span>
+<span id="L692"><a href="#L692"> 692</a>         = (finSucc n (finSuccN n t v₀), ⟨t + 1, by omega⟩)</span>
+<span id="L693"><a href="#L693"> 693</a>       rw [hdelta]</span>
+<span id="L694"><a href="#L694"> 694</a>     have hrun : (clockwiseAgent n hn).run (orientedCycle n) v₀ (t + 1)</span>
+<span id="L695"><a href="#L695"> 695</a>         = (clockwiseAgent n hn).step (orientedCycle n)</span>
+<span id="L696"><a href="#L696"> 696</a>             ((clockwiseAgent n hn).run (orientedCycle n) v₀ t) :=</span>
+<span id="L697"><a href="#L697"> 697</a>       rfl</span>
+<span id="L698"><a href="#L698"> 698</a>     rw [hrun]</span>
+<span id="L699"><a href="#L699"> 699</a>     rw [ih (by omega)]</span>
+<span id="L700"><a href="#L700"> 700</a>     rw [hstep]</span>
+<span id="L701"><a href="#L701"> 701</a>     rfl</span>
+<span id="L702"><a href="#L702"> 702</a> </span>
+<span id="L703"><a href="#L703"> 703</a> /-- **The matching upper bound.** The clockwise agent, which has exactly `n` states, explores</span>
+<span id="L704"><a href="#L704"> 704</a> with stop the oriented `n`-cycle. Together with `theorem1` this is tight: the oriented</span>
+<span id="L705"><a href="#L705"> 705</a> `n`-cycle is explored with stop by an agent with `n` states, and by no agent with fewer. -/</span>
+<span id="L706"><a href="#L706"> 706</a> theorem orientedCycle_explored (n : ℕ) (hn : 3 ≤ n) :</span>
+<span id="L707"><a href="#L707"> 707</a>     ExploresWithStop (clockwiseAgent n (by omega)) (orientedCycle n) := by</span>
+<span id="L708"><a href="#L708"> 708</a>   intro v₀</span>
+<span id="L709"><a href="#L709"> 709</a>   refine ⟨n - 1, ?_, ?_⟩</span>
+<span id="L710"><a href="#L710"> 710</a>   · have hrun := clockwiseAgent_run n (by omega) v₀ (n - 1) (by omega)</span>
+<span id="L711"><a href="#L711"> 711</a>     show (clockwiseAgent n (by omega)).halt</span>
+<span id="L712"><a href="#L712"> 712</a>         ((clockwiseAgent n (by omega)).run (orientedCycle n) v₀ (n - 1)).2 = true</span>
+<span id="L713"><a href="#L713"> 713</a>     rw [hrun]</span>
+<span id="L714"><a href="#L714"> 714</a>     simp [clockwiseAgent]</span>
+<span id="L715"><a href="#L715"> 715</a>   · -- the agent visits all `n` nodes</span>
+<span id="L716"><a href="#L716"> 716</a>     have hinj : Function.Injective (fun t : Fin n =&gt; finSuccN n t v₀) := by</span>
+<span id="L717"><a href="#L717"> 717</a>       intro t t&#x27; h</span>
+<span id="L718"><a href="#L718"> 718</a>       apply Fin.ext</span>
+<span id="L719"><a href="#L719"> 719</a>       exact finSuccN_injective n (by omega) v₀ t.val t&#x27;.val (by omega) (by omega) h</span>
+<span id="L720"><a href="#L720"> 720</a>     have hsurj : Function.Surjective (fun t : Fin n =&gt; finSuccN n t v₀) :=</span>
+<span id="L721"><a href="#L721"> 721</a>       (Finite.injective_iff_surjective_of_equiv (Equiv.refl (Fin n))).mp hinj</span>
+<span id="L722"><a href="#L722"> 722</a>     intro w</span>
+<span id="L723"><a href="#L723"> 723</a>     obtain ⟨t, ht⟩ := hsurj w</span>
+<span id="L724"><a href="#L724"> 724</a>     refine ⟨t.val, ?_, ?_⟩</span>
+<span id="L725"><a href="#L725"> 725</a>     · have hmem := t.isLt</span>
+<span id="L726"><a href="#L726"> 726</a>       omega</span>
+<span id="L727"><a href="#L727"> 727</a>     · have hrun := clockwiseAgent_run n (by omega) v₀ t.val (by omega)</span>
+<span id="L728"><a href="#L728"> 728</a>       show ((clockwiseAgent n (by omega)).run (orientedCycle n) v₀ t.val).1 = w</span>
+<span id="L729"><a href="#L729"> 729</a>       rw [hrun]</span>
+<span id="L730"><a href="#L730"> 730</a>       show finSuccN n t.val v₀ = w</span>
+<span id="L731"><a href="#L731"> 731</a>       exact ht</span>
+<span id="L732"><a href="#L732"> 732</a> </span>
+<span id="L733"><a href="#L733"> 733</a> end MobilityMatters.Theorems.ExplorationKnownN</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-23</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: ObligationsRing.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-ObligationsRing.html">Formalization</a> · <code>MobilityMatters/Formalization/ObligationsRing.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Formalization.TeamFromInstance</span>
+<span id="L4"><a href="#L4">   4</a> public import MobilityMatters.Formalization.Proved</span>
+<span id="L5"><a href="#L5">   5</a> public import MobilityMatters.Theorems.RingObliviousHand</span>
+<span id="L6"><a href="#L6">   6</a> public import MobilityMatters.Theorems.RingCrash</span>
+<span id="L7"><a href="#L7">   7</a> public import MobilityMatters.Theorems.RingCrashTerminating</span>
+<span id="L8"><a href="#L8">   8</a> public import MobilityMatters.Formalization.Claims.ExplorationLuminous.RingAsyncPerpetual</span>
+<span id="L9"><a href="#L9">   9</a> public import MobilityMatters.Formalization.Claims.ExplorationLuminous.RingFsyncPerpetual</span>
+<span id="L10"><a href="#L10">  10</a> public import MobilityMatters.Formalization.Claims.ExplorationLuminous.RingFsyncPerpetualCrash</span>
+<span id="L11"><a href="#L11">  11</a> public import MobilityMatters.Formalization.Claims.ExplorationLuminous.RingFsyncStop</span>
+<span id="L12"><a href="#L12">  12</a> public import MobilityMatters.Formalization.Claims.ObliviousExploration.RingExclusivePerpetual</span>
+<span id="L13"><a href="#L13">  13</a> </span>
+<span id="L14"><a href="#L14">  14</a> @[expose] public section</span>
+<span id="L15"><a href="#L15">  15</a> </span>
+<span id="L16"><a href="#L16">  16</a> /-!</span>
+<span id="L17"><a href="#L17">  17</a> # The obligations of the survey&#x27;s family `exploration-luminous`: the rings</span>
+<span id="L18"><a href="#L18">  18</a> </span>
+<span id="L19"><a href="#L19">  19</a> `MobilityMatters.Formalization.Claims` states, for every variant of the survey&#x27;s problem</span>
+<span id="L20"><a href="#L20">  20</a> *Exploration by luminous robots*, the results, the lower bounds, the optimality claims and the</span>
+<span id="L21"><a href="#L21">  21</a> open questions as propositions over a model of the family, each under the assumptions of its own</span>
+<span id="L22"><a href="#L22">  22</a> variant.  This file discharges some of them: the ones that the theorems of the library settle,</span>
+<span id="L23"><a href="#L23">  23</a> for the ring variants that those theorems model.</span>
+<span id="L24"><a href="#L24">  24</a> </span>
+<span id="L25"><a href="#L25">  25</a> The theorems of the library that are used here are three:</span>
+<span id="L26"><a href="#L26">  26</a> </span>
+<span id="L27"><a href="#L27">  27</a> * `MobilityMatters.Theorems.RingOblivious.Hand.no_perpetual_exploration`: three **oblivious** robots</span>
+<span id="L28"><a href="#L28">  28</a>   (no lights) cannot explore a ring perpetually under SSYNC, on any ring of at least ten nodes;</span>
+<span id="L29"><a href="#L29">  29</a> * `MobilityMatters.Theorems.RingCrash.no_perpetual_exploration`: `f + 2` **oblivious** robots</span>
+<span id="L30"><a href="#L30">  30</a>   cannot explore a ring perpetually under FSYNC when up to `f` of them may crash, on any ring of</span>
+<span id="L31"><a href="#L31">  31</a>   at least `10 (f + 2)` nodes;</span>
+<span id="L32"><a href="#L32">  32</a> * `MobilityMatters.Theorems.RingCrashTerminating.not_solves`: `f + 2` robots with lights cannot</span>
+<span id="L33"><a href="#L33">  33</a>   solve crash-tolerant **terminating** exploration, whatever the number of colours and the</span>
+<span id="L34"><a href="#L34">  34</a>   visibility, on all the large rings.</span>
+<span id="L35"><a href="#L35">  35</a> </span>
+<span id="L36"><a href="#L36">  36</a> ## The models</span>
+<span id="L37"><a href="#L37">  37</a> </span>
+<span id="L38"><a href="#L38">  38</a> Five models are used, one per variant of the family that the theorems model: four of them are</span>
+<span id="L39"><a href="#L39">  39</a> defined here, and the fifth is the model `Proved.crashModel` of</span>
+<span id="L40"><a href="#L40">  40</a> `MobilityMatters.Formalization.Proved`, which is reused.  Each of them carries the **assumptions</span>
+<span id="L41"><a href="#L41">  41</a> of its variant**, so that an obligation of one variant can never be used for another.</span>
+<span id="L42"><a href="#L42">  42</a> </span>
+<span id="L43"><a href="#L43">  43</a> | model | variant of the survey | the goal of the model |</span>
+<span id="L44"><a href="#L44">  44</a> |---|---|---|</span>
+<span id="L45"><a href="#L45">  45</a> | `obliviousAsyncPerpetualModel` | &quot;Rings, ASYNC, perpetual, φ = 1&quot; | perpetual exploration, by the oblivious algorithms |</span>
+<span id="L46"><a href="#L46">  46</a> | `fsyncPerpetualModel` | &quot;Rings, FSYNC, perpetual, φ = 1&quot; | perpetual exploration, by two oblivious robots |</span>
+<span id="L47"><a href="#L47">  47</a> | `Proved.crashModel` | &quot;Rings, FSYNC, perpetual, up to `f` crashes&quot; | perpetual exploration, by `f + 2` oblivious robots, with up to `f` crashes |</span>
+<span id="L48"><a href="#L48">  48</a> | `terminatingModel` | &quot;Rings, FSYNC, terminating, φ = 1&quot; | terminating exploration, by two robots with lights, without faults |</span>
+<span id="L49"><a href="#L49">  49</a> | `crashTerminatingModel` | &quot;Rings, FSYNC, terminating, up to `f` crashes&quot; | terminating exploration, by `f + 2` robots with lights, with up to `f` crashes |</span>
+<span id="L50"><a href="#L50">  50</a> </span>
+<span id="L51"><a href="#L51">  51</a> The models of the first three variants are the models of the library: `RingOblivious.lean` (the</span>
+<span id="L52"><a href="#L52">  52</a> oblivious robots, with an adversary that chooses the activated robots and their orientations in</span>
+<span id="L53"><a href="#L53">  53</a> every round) and `RingCrash.lean` (the same robots, FSYNC, with crashes).  The models of the two</span>
+<span id="L54"><a href="#L54">  54</a> terminating variants are the model of `RingCrashTerminating.lean`: `k` robots with lights of `c`</span>
+<span id="L55"><a href="#L55">  55</a> colours on an anonymous, unoriented ring of `n` nodes, with visibility `φ = 1`, the algorithm</span>
+<span id="L56"><a href="#L56">  56</a> choosing the initial pattern, and at most `f` of the robots crashing.</span>
+<span id="L57"><a href="#L57">  57</a> </span>
+<span id="L58"><a href="#L58">  58</a> ## The shapes that the Framework does not have</span>
+<span id="L59"><a href="#L59">  59</a> </span>
+<span id="L60"><a href="#L60">  60</a> Two of the theorems of the library are stated in a reading that the Framework&#x27;s shapes do not</span>
+<span id="L61"><a href="#L61">  61</a> have, so three shapes are added here:</span>
+<span id="L62"><a href="#L62">  62</a> </span>
+<span id="L63"><a href="#L63">  63</a> * `FailsOnLargeRings`: for every algorithm and every threshold `n₀`, there is an instance of size</span>
+<span id="L64"><a href="#L64">  64</a>   at least `n₀` in which the algorithm fails.  This is the shape of</span>
+<span id="L65"><a href="#L65">  65</a>   `RingCrashTerminating.not_solves`, and it is **weaker** than the Framework&#x27;s `Needs`, which asks</span>
+<span id="L66"><a href="#L66">  66</a>   the algorithm to fail in *every* instance.</span>
+<span id="L67"><a href="#L67">  67</a> * `NeedsOnLargeRings`: the survey&#x27;s lower bound in that reading.</span>
+<span id="L68"><a href="#L68">  68</a> * `ColourComplexityAtLeast`: the lower-bound half of the Framework&#x27;s `ColourComplexityIs`, that</span>
+<span id="L69"><a href="#L69">  69</a>   is, the shape in which the lower-bound half of the survey&#x27;s open question *with `f + 2` robots,</span>
+<span id="L70"><a href="#L70">  70</a>   how many colours are necessary?* is stated.</span>
+<span id="L71"><a href="#L71">  71</a> </span>
+<span id="L72"><a href="#L72">  72</a> ## The proof, in outline</span>
+<span id="L73"><a href="#L73">  73</a> </span>
+<span id="L74"><a href="#L74">  74</a> 1. **The oblivious ring, under SSYNC.**  Three oblivious robots cannot explore a ring</span>
+<span id="L75"><a href="#L75">  75</a>    perpetually (`RingOblivious.Hand.no_perpetual_exploration`); the goal of the model</span>
+<span id="L76"><a href="#L76">  76</a>    `obliviousAsyncPerpetualModel` is therefore never met, in any instance. The ASYNC-labelled</span>
+<span id="L77"><a href="#L77">  77</a>    proposition is discharged only in this SSYNC model (`oblivious_async_perpetual_answered`);</span>
+<span id="L78"><a href="#L78">  78</a>    this is not a formal source-level ASYNC transfer or a result about luminous algorithms.</span>
+<span id="L79"><a href="#L79">  79</a> 2. **The oblivious ring, under FSYNC.**  Two oblivious robots (that is, one colour) cannot</span>
+<span id="L80"><a href="#L80">  80</a>    explore a ring of at least twenty nodes perpetually (`RingCrash.no_perpetual_exploration` with</span>
+<span id="L81"><a href="#L81">  81</a>    `f = 0`); this is the survey&#x27;s lower bound &quot;at least two colours&quot; for the variant</span>
+<span id="L82"><a href="#L82">  82</a>    &quot;Rings, FSYNC, perpetual, φ = 1&quot; (`lb_colours_ring_fsync_perpetual_vacuous`).</span>
+<span id="L83"><a href="#L83">  83</a> 3. **The crash-tolerant ring.**  The model `Proved.crashModel` is the model of the variant</span>
+<span id="L84"><a href="#L84">  84</a>    &quot;Rings, FSYNC, perpetual, up to `f` crashes&quot;; the colour complexity of that variant is at least</span>
+<span id="L85"><a href="#L85">  85</a>    two (`crash_colour_complexity_at_least_two_vacuous`), and the survey&#x27;s claim that *one* colour suffices</span>
+<span id="L86"><a href="#L86">  86</a>    is refuted in it (`one_colour_does_not_suffice`).</span>
+<span id="L87"><a href="#L87">  87</a> 4. **The terminating ring.**  Two robots cannot solve terminating exploration on all the large</span>
+<span id="L88"><a href="#L88">  88</a>    rings (`RingCrashTerminating.not_solves` with `f = 0`); this is the survey&#x27;s lower bound &quot;at</span>
+<span id="L89"><a href="#L89">  89</a>    least three agents&quot; for the variant &quot;Rings, FSYNC, terminating, φ = 1&quot;</span>
+<span id="L90"><a href="#L90">  90</a>    (`lb_agents_ring_fsync_stop_vacuous`), and it also gives the lower bound &quot;at least two colours&quot;</span>
+<span id="L91"><a href="#L91">  91</a>    (`lb_colours_ring_fsync_stop_vacuous`).  With one crash allowed, three robots do not suffice either</span>
+<span id="L92"><a href="#L92">  92</a>    (`crash_terminating_answered`), which is the answer of the report</span>
+<span id="L93"><a href="#L93">  93</a>    `proof/crash-terminating.md` to the question left open at the end of [Ooshita2024Crash].</span>
+<span id="L94"><a href="#L94">  94</a> </span>
+<span id="L95"><a href="#L95">  95</a> ## The deviations from the survey&#x27;s assumptions, and what is discharged</span>
+<span id="L96"><a href="#L96">  96</a> </span>
+<span id="L97"><a href="#L97">  97</a> * The model `obliviousAsyncPerpetualModel` is the variant &quot;Rings, ASYNC, perpetual, φ = 1&quot;</span>
+<span id="L98"><a href="#L98">  98</a>   **restricted to the oblivious algorithms** — the algorithms with no lights.  This is the</span>
+<span id="L99"><a href="#L99">  99</a>   setting of the oblivious part of the survey&#x27;s open question. The restricted algorithm class</span>
+<span id="L100"><a href="#L100"> 100</a>   does not cover luminous algorithms, and the execution type is SSYNC despite the ASYNC label.</span>
+<span id="L101"><a href="#L101"> 101</a>   No inclusion into a native ASYNC execution model is proved here.</span>
+<span id="L102"><a href="#L102"> 102</a> * The model `fsyncPerpetualModel` is the variant &quot;Rings, FSYNC, perpetual, φ = 1&quot; restricted to</span>
+<span id="L103"><a href="#L103"> 103</a>   **two robots** (the team of the survey&#x27;s result for that variant) and to the **oblivious**</span>
+<span id="L104"><a href="#L104"> 104</a>   algorithms.  The ring is required to have at least `20` nodes, the bound of the library&#x27;s</span>
+<span id="L105"><a href="#L105"> 105</a>   theorem.</span>
+<span id="L106"><a href="#L106"> 106</a> * The model `terminatingModel` is the variant &quot;Rings, FSYNC, terminating, φ = 1&quot; restricted to</span>
+<span id="L107"><a href="#L107"> 107</a>   **two robots**: the library&#x27;s theorem covers two robots without faults, and three robots only</span>
+<span id="L108"><a href="#L108"> 108</a>   with faults.  The survey&#x27;s open question for that variant (the starts of three robots with</span>
+<span id="L109"><a href="#L109"> 109</a>   `c ≥ 3` colours from which terminating exploration is solvable) is **not stated** in this</span>
+<span id="L110"><a href="#L110"> 110</a>   model and reads OPEN, NOT STATED (hub task 250).  The theorem</span>
+<span id="L111"><a href="#L111"> 111</a>   `open_ring_fsync_stop_answered_in_the_two_robot_sub_family` is the former generated statement</span>
+<span id="L112"><a href="#L112"> 112</a>   written out, about two robots with at most two colours, and says nothing about that question;</span>
+<span id="L113"><a href="#L113"> 113</a>   the crash-tolerant model does not discharge it either (its goal is *stronger* than the</span>
+<span id="L114"><a href="#L114"> 114</a>   survey&#x27;s).</span>
+<span id="L115"><a href="#L115"> 115</a> * The survey&#x27;s data has **no** variant with faults and a terminating goal: the crash-tolerant</span>
+<span id="L116"><a href="#L116"> 116</a>   terminating task is the question that [Ooshita2024Crash] leaves open and that the report</span>
+<span id="L117"><a href="#L117"> 117</a>   `proof/crash-terminating.md` answers.  The model `crashTerminatingModel` therefore carries the</span>
+<span id="L118"><a href="#L118"> 118</a>   assumptions of the survey&#x27;s variant &quot;Rings, FSYNC, terminating, φ = 1&quot; with the `faults` axis</span>
+<span id="L119"><a href="#L119"> 119</a>   set to `crash`, and **no generated obligation has these assumptions**: the theorems over that</span>
+<span id="L120"><a href="#L120"> 120</a>   model are stated in the shapes of the Framework, and they answer the question of</span>
+<span id="L121"><a href="#L121"> 121</a>   [Ooshita2024Crash], which is not a question of the survey.</span>
+<span id="L122"><a href="#L122"> 122</a> * The lower bounds of the terminating variants are discharged in the reading of</span>
+<span id="L123"><a href="#L123"> 123</a>   `NeedsOnLargeRings`, which is the reading of the library&#x27;s theorem.  The Framework&#x27;s `Needs`</span>
+<span id="L124"><a href="#L124"> 124</a>   is stronger — it asks the algorithm to fail in *every* instance, the small rings included.</span>
+<span id="L125"><a href="#L125"> 125</a>   Since the audit of 24 Oct the generated lower bounds of the luminous family are the uniform</span>
+<span id="L126"><a href="#L126"> 126</a>   `QuestionOn` (no algorithm with fewer robots, or colours, meets the goal in every instance it</span>
+<span id="L127"><a href="#L127"> 127</a>   admits), which the library&#x27;s theorem does give: `lb_agents_ring_fsync_stop_uniform_vacuous`.</span>
+<span id="L128"><a href="#L128"> 128</a> * The library&#x27;s theorems assume that the algorithm does **not** know `n` (the algorithm is the</span>
+<span id="L129"><a href="#L129"> 129</a>   same on every ring) and that it starts from a **fixed pattern** on the line; the report</span>
+<span id="L130"><a href="#L130"> 130</a>   `proof/crash-terminating.md` (§1) records that both are the model of [Ooshita2022Ring] and</span>
+<span id="L131"><a href="#L131"> 131</a>   [Ooshita2024Crash].</span>
+<span id="L132"><a href="#L132"> 132</a> </span>
+<span id="L133"><a href="#L133"> 133</a> What is discharged, exactly:</span>
+<span id="L134"><a href="#L134"> 134</a> </span>
+<span id="L135"><a href="#L135"> 135</a> | survey obligation | Lean declaration | status |</span>
+<span id="L136"><a href="#L136"> 136</a> |---|---|---|</span>
+<span id="L137"><a href="#L137"> 137</a> | `Claims.exploration_luminous.open_ring_async_perpetual_exploration_luminous_0` (*can three oblivious robots explore a ring perpetually under SSYNC or ASYNC, or are two colours necessary?*) | `oblivious_async_perpetual_answered` | **proved only in the historical SSYNC model**; no native ASYNC bridge or luminous-algorithm result |</span>
+<span id="L138"><a href="#L138"> 138</a> | `Claims.exploration_luminous.obligation_lb_Ooshita2022Ring_ring_async_perpetual_0` (at least 3 agents; uniform `QuestionOn` since 24 Oct) | `lb_agents_ring_async_perpetual_vacuous` | **proved, vacuously** (the goal is never met in any instance; the model fixes the team at three) |</span>
+<span id="L139"><a href="#L139"> 139</a> | `Claims.exploration_luminous.obligation_lb_Ooshita2022Ring_ring_fsync_perpetual_1` (at least 2 colours, for two robots; uniform `QuestionOn` since 24 Oct) | `lb_colours_ring_fsync_perpetual_vacuous` | **proved, vacuously** (one colour does not suffice on the rings of at least 20 nodes; no algorithm of the model meets the goal) |</span>
+<span id="L140"><a href="#L140"> 140</a> | `Claims.exploration_luminous.obligation_lb_Ooshita2022Ring_ring_fsync_perpetual_0` (at least 2 agents; uniform `QuestionOn` since 24 Oct) | `lb_agents_ring_fsync_perpetual_vacuous` | **proved, vacuously** (the model fixes the team at two) |</span>
+<span id="L141"><a href="#L141"> 141</a> | `Claims.exploration_luminous.open_ring_fsync_perpetual_crash_exploration_luminous_0` (*with `f + 2` robots under FSYNC, how many colours are necessary?*) | `crash_colour_complexity_at_least_two_vacuous` | **partly**: the lower bound &quot;at least two&quot; is proved here in this file&#x27;s model; since 12 Nov 2026 the generated question is stated for exactly three robots, and `Survey/ExplorationLuminous/RingCrashBridge.lean` (`crash_open_bounds`) proves `2 ≤ c ≤ 5` in the generated model; the exact value is open |</span>
+<span id="L142"><a href="#L142"> 142</a> | `Claims.exploration_luminous.obligation_Ooshita2025Colors_ring_fsync_perpetual_crash_1` (one colour suffices) | `one_colour_does_not_suffice` | **proved, in the negative**, in the model with `f + 2` robots; the survey&#x27;s claim is about `6f + 3` robots and is **not** refuted (it is PROVED in the generated model since 12 Nov 2026, `RingCrashColors`) |</span>
+<span id="L143"><a href="#L143"> 143</a> | `Claims.exploration_luminous.obligation_lb_Ooshita2022Ring_ring_fsync_stop_0` (at least 3 agents; uniform `QuestionOn` since 24 Oct) | `lb_agents_ring_fsync_stop_uniform_vacuous` (and `lb_agents_ring_fsync_stop_vacuous`, in the reading of `NeedsOnLargeRings`) | **proved, vacuously** (the model fixes the team at two and no algorithm of it meets the goal on all the large rings) |</span>
+<span id="L144"><a href="#L144"> 144</a> | `Claims.exploration_luminous.obligation_lb_Datta2013Local_ring_fsync_stop_1` (at least 2 colours, for at most four robots; since 22 Nov 2026 over the programs with a towerless designated start and rings of at least eight nodes, hub task 250) | `lb_colours_ring_fsync_stop_vacuous` | **not discharged here**: the bound of [Datta2013Local] is about three or four oblivious robots, and the model has two; the reading of `NeedsOnLargeRings` is proved for two robots only. The generated row is proved over the generated model in `Survey/ExplorationLuminous/RingFsyncStopTowerless.lean` |</span>
+<span id="L145"><a href="#L145"> 145</a> | the survey&#x27;s open question of &quot;Rings, FSYNC, terminating, φ = 1&quot; (generated as `open_ring_fsync_stop_exploration_luminous_0` until 22 Nov 2026; not stated since, hub task 250) | `open_ring_fsync_stop_answered_in_the_two_robot_sub_family` (over the former statement, written out) | **not a result for the survey&#x27;s question**: the model is restricted to two robots, so it cannot state the question (the starts of three robots with `c ≥ 3` colours, start by start); the row reads `OPEN, NOT STATED` |</span>
+<span id="L146"><a href="#L146"> 146</a> | `Claims.oblivious_exploration.obligation_Blin2010Exclusive_ring_exclusive_perpetual_0` | `myopic_blin_claim_negated` (legacy alias `blin_claim_refuted`) | **STATED ONLY** as a source result: the local myopic negation is not a full-visibility protocol counterexample |</span>
+<span id="L147"><a href="#L147"> 147</a> | the results of the variants (the algorithms that exist: two robots with two colours, three robots with two colours, `f + 2` robots with `3f + 2` colours, …) | — | **not discharged**: the library has no such algorithm |</span>
+<span id="L148"><a href="#L148"> 148</a> | the optimality claims (`AgentComplexityIs`, `ColourComplexityIs`) | — | **not discharged**: their upper halves are the results above; only their lower halves are proved here |</span>
+<span id="L149"><a href="#L149"> 149</a> | the variant &quot;Rings, oblivious, FSYNC, terminating, φ = 1&quot; and the grid and torus variants | — | **not discharged**: the library&#x27;s ring theorems are about the models above |</span>
+<span id="L150"><a href="#L150"> 150</a> -/</span>
+<span id="L151"><a href="#L151"> 151</a> </span>
+<span id="L152"><a href="#L152"> 152</a> namespace MobilityMatters.Formalization.ObligationsRing</span>
+<span id="L153"><a href="#L153"> 153</a> </span>
+<span id="L154"><a href="#L154"> 154</a> open MobilityMatters.Formalization</span>
+<span id="L155"><a href="#L155"> 155</a> </span>
+<span id="L156"><a href="#L156"> 156</a> /-! ## The shapes that the Framework does not have -/</span>
+<span id="L157"><a href="#L157"> 157</a> </span>
+<span id="L158"><a href="#L158"> 158</a> /-- **No algorithm meets the goal on all the large instances.**  For every algorithm of the model</span>
+<span id="L159"><a href="#L159"> 159</a> and every threshold `n₀`, there is an instance of size at least `n₀` in which the algorithm fails</span>
+<span id="L160"><a href="#L160"> 160</a> to meet the goal.</span>
+<span id="L161"><a href="#L161"> 161</a> </span>
+<span id="L162"><a href="#L162"> 162</a> This is the shape in which the theorem `MobilityMatters.Theorems.RingCrashTerminating.not_solves`</span>
+<span id="L163"><a href="#L163"> 163</a> is stated: no algorithm solves crash-tolerant terminating exploration *on all the large rings*,</span>
+<span id="L164"><a href="#L164"> 164</a> that is, for every threshold there is a ring on which it fails.  The Framework&#x27;s `Needs` is</span>
+<span id="L165"><a href="#L165"> 165</a> stronger: it asks the algorithm to fail in *every* instance, the small rings included. -/</span>
+<span id="L166"><a href="#L166"> 166</a> def FailsOnLargeRings (M : Model) : Prop :=</span>
+<span id="L167"><a href="#L167"> 167</a>   ∀ alg : M.Algo, ∀ n₀ : ℕ, ∃ w : M.World, M.admits alg w ∧ M.size w ≥ n₀ ∧ ¬ M.Solves alg w</span>
+<span id="L168"><a href="#L168"> 168</a> </span>
+<span id="L169"><a href="#L169"> 169</a> /-- **The survey&#x27;s lower bound, in the reading of `FailsOnLargeRings`.**  No algorithm that uses</span>
+<span id="L170"><a href="#L170"> 170</a> at most `a` agents, at most `c` colours and less than `b` of the measure `μ` meets the goal on</span>
+<span id="L171"><a href="#L171"> 171</a> the large instances: for every such algorithm, and for every threshold `n₀`, there is an instance</span>
+<span id="L172"><a href="#L172"> 172</a> of size at least `n₀` in which the algorithm fails.</span>
+<span id="L173"><a href="#L173"> 173</a> </span>
+<span id="L174"><a href="#L174"> 174</a> The measure `μ` is read on the algorithm alone: the measures the survey&#x27;s bounds are written in</span>
+<span id="L175"><a href="#L175"> 175</a> (the number of agents, the number of colours) do not depend on the instance. -/</span>
+<span id="L176"><a href="#L176"> 176</a> def NeedsOnLargeRings (M : Model) (a c : Bound M.World) (μ : M.Algo → ℕ) (b : ℕ) : Prop :=</span>
+<span id="L177"><a href="#L177"> 177</a>   ∀ alg : M.Algo,</span>
+<span id="L178"><a href="#L178"> 178</a>     Bound.holds a (fun _ =&gt; M.agents alg) → Bound.holds c (fun _ =&gt; M.colours alg) → μ alg &lt; b →</span>
+<span id="L179"><a href="#L179"> 179</a>     ∀ n₀ : ℕ, ∃ w : M.World, M.admits alg w ∧ M.size w ≥ n₀ ∧ ¬ M.Solves alg w</span>
+<span id="L180"><a href="#L180"> 180</a> </span>
+<span id="L181"><a href="#L181"> 181</a> /-- **The colour complexity of a family is at least `c`.**  No algorithm that meets the goal in</span>
+<span id="L182"><a href="#L182"> 182</a> every instance uses fewer than `c` colours.</span>
+<span id="L183"><a href="#L183"> 183</a> </span>
+<span id="L184"><a href="#L184"> 184</a> This is the lower-bound half of the Framework&#x27;s `ColourComplexityIs`, and the shape in which the</span>
+<span id="L185"><a href="#L185"> 185</a> lower-bound half of the survey&#x27;s open question *with `f + 2` robots under FSYNC, how many colours</span>
+<span id="L186"><a href="#L186"> 186</a> are necessary for crash-tolerant perpetual ring exploration?* is stated. -/</span>
+<span id="L187"><a href="#L187"> 187</a> def ColourComplexityAtLeast (M : Model) (c : ℕ) : Prop :=</span>
+<span id="L188"><a href="#L188"> 188</a>   ∀ alg : M.Algo, (∀ w : M.World, M.admits alg w → M.Solves alg w) → c ≤ M.colours alg</span>
+<span id="L189"><a href="#L189"> 189</a> </span>
+<span id="L190"><a href="#L190"> 190</a> /-! ## The variant &quot;Rings, ASYNC, perpetual, φ = 1&quot;: the oblivious robots</span>
+<span id="L191"><a href="#L191"> 191</a> </span>
+<span id="L192"><a href="#L192"> 192</a> The model is the one of `MobilityMatters.Theorems.RingOblivious`: a ring of `n ≥ 10` nodes, three</span>
+<span id="L193"><a href="#L193"> 193</a> robots with **no lights** (they are oblivious, they have no memory and no sense of direction), and</span>
+<span id="L194"><a href="#L194"> 194</a> the adversary choosing, in every round, which robots move and how each of them is turned.  The</span>
+<span id="L195"><a href="#L195"> 195</a> goal is perpetual exploration: every node is occupied infinitely often.</span>
+<span id="L196"><a href="#L196"> 196</a> </span>
+<span id="L197"><a href="#L197"> 197</a> The variant is restricted to the oblivious algorithms, which is the setting of the survey&#x27;s own</span>
+<span id="L198"><a href="#L198"> 198</a> open question for it. -/</span>
+<span id="L199"><a href="#L199"> 199</a> </span>
+<span id="L200"><a href="#L200"> 200</a> /-- **The model of the luminous ring family for the variant &quot;Rings, ASYNC, perpetual, φ = 1&quot;,</span>
+<span id="L201"><a href="#L201"> 201</a> restricted to the oblivious algorithms.**  A ring of `n ≥ 10` nodes with three robots that have</span>
+<span id="L202"><a href="#L202"> 202</a> no lights; the adversary chooses the activated robots and their orientations in every round; the</span>
+<span id="L203"><a href="#L203"> 203</a> goal is perpetual exploration.</span>
+<span id="L204"><a href="#L204"> 204</a> </span>
+<span id="L205"><a href="#L205"> 205</a> The assumption labels are the survey&#x27;s for this variant, but do not change the SSYNC execution</span>
+<span id="L206"><a href="#L206"> 206</a> semantics or the restriction to oblivious robots. The measures fix three robots, one colour,</span>
+<span id="L207"><a href="#L207"> 207</a> no memory, and no bound on the time.</span>
+<span id="L208"><a href="#L208"> 208</a> </span>
+<span id="L209"><a href="#L209"> 209</a> **Why this model, and not the generated one.**  The generated model of this variant is</span>
+<span id="L210"><a href="#L210"> 210</a> `MobilityMatters.Survey.ExplorationLuminous.Models.model_ring_async_perpetual`; it is the model</span>
+<span id="L211"><a href="#L211"> 211</a> of the variant with the axes the survey records, and its team and its colours range over the</span>
+<span id="L212"><a href="#L212"> 212</a> programs of the assembler.  It lacks the axis value **`memory = oblivious`** for this variant:</span>
+<span id="L213"><a href="#L213"> 213</a> the variant records `memory = lights`, and the survey&#x27;s question is about the *oblivious*</span>
+<span id="L214"><a href="#L214"> 214</a> robots (`c = 1`), the value the survey records in the variants `ring-oblivious-fsync-stop` and</span>
+<span id="L215"><a href="#L215"> 215</a> `ring-oblivious-async-stop` and nowhere else.  The model above restricts the algorithms to the</span>
+<span id="L216"><a href="#L216"> 216</a> oblivious ones, which is the setting of the question, and the theorems of the library</span>
+<span id="L217"><a href="#L217"> 217</a> (`RingOblivious.Hand.no_perpetual_exploration`) are stated over exactly these executions. -/</span>
+<span id="L218"><a href="#L218"> 218</a> def obliviousAsyncPerpetualModel : Model where</span>
+<span id="L219"><a href="#L219"> 219</a>   assumptions := Claims.exploration_luminous.assumptions_ring_async_perpetual</span>
+<span id="L220"><a href="#L220"> 220</a>   World := Σ n : {m : ℕ // 10 ≤ m}, MobilityMatters.Theorems.RingOblivious.Config n.1</span>
+<span id="L221"><a href="#L221"> 221</a>   Algo := MobilityMatters.Theorems.RingOblivious.Algo</span>
+<span id="L222"><a href="#L222"> 222</a>   goal A w := ∀ e : MobilityMatters.Theorems.RingOblivious.Execution A w.2,</span>
+<span id="L223"><a href="#L223"> 223</a>     MobilityMatters.Theorems.RingOblivious.ExploresPerpetually e</span>
+<span id="L224"><a href="#L224"> 224</a>   Solves A w := ∀ e : MobilityMatters.Theorems.RingOblivious.Execution A w.2,</span>
+<span id="L225"><a href="#L225"> 225</a>     MobilityMatters.Theorems.RingOblivious.ExploresPerpetually e</span>
+<span id="L226"><a href="#L226"> 226</a>   team _ := 3</span>
+<span id="L227"><a href="#L227"> 227</a>   size w := w.1.1</span>
+<span id="L228"><a href="#L228"> 228</a>   edges w := w.1.1</span>
+<span id="L229"><a href="#L229"> 229</a>   degree _ := 2</span>
+<span id="L230"><a href="#L230"> 230</a>   agents _ := 3</span>
+<span id="L231"><a href="#L231"> 231</a>   colours _ := 1</span>
+<span id="L232"><a href="#L232"> 232</a>   bits _ _ := 0</span>
+<span id="L233"><a href="#L233"> 233</a>   time _ _ := 0</span>
+<span id="L234"><a href="#L234"> 234</a> </span>
+<span id="L235"><a href="#L235"> 235</a> /-- **The assumptions of the model `obliviousAsyncPerpetualModel`**: the survey&#x27;s, for the</span>
+<span id="L236"><a href="#L236"> 236</a> variant &quot;Rings, ASYNC, perpetual, φ = 1&quot;. -/</span>
+<span id="L237"><a href="#L237"> 237</a> theorem obliviousAsyncPerpetualModel_assumptions :</span>
+<span id="L238"><a href="#L238"> 238</a>     obliviousAsyncPerpetualModel.assumptions =</span>
+<span id="L239"><a href="#L239"> 239</a>       [(&quot;direction&quot;, &quot;undirected&quot;), (&quot;dynamics&quot;, &quot;static&quot;), (&quot;faults&quot;, &quot;none&quot;), (&quot;goal&quot;, &quot;perpetual&quot;),</span>
+<span id="L240"><a href="#L240"> 240</a>        (&quot;memory&quot;, &quot;lights&quot;), (&quot;network&quot;, &quot;ring&quot;), (&quot;scheduler&quot;, &quot;async&quot;)] := by</span>
+<span id="L241"><a href="#L241"> 241</a>   rfl</span>
+<span id="L242"><a href="#L242"> 242</a> </span>
+<span id="L243"><a href="#L243"> 243</a> /-- **No oblivious algorithm explores a ring perpetually**, in the model</span>
+<span id="L244"><a href="#L244"> 244</a> `obliviousAsyncPerpetualModel`: on every ring of at least ten nodes, and for every starting</span>
+<span id="L245"><a href="#L245"> 245</a> configuration, the adversary has a fair execution that never visits some node.</span>
+<span id="L246"><a href="#L246"> 246</a> </span>
+<span id="L247"><a href="#L247"> 247</a> This delegates to `Proved.no_myopic_three_algorithm_solves`, the model-level corollary of the</span>
+<span id="L248"><a href="#L248"> 248</a> canonical hand theorem. The two models have definitionally identical algorithm, world and</span>
+<span id="L249"><a href="#L249"> 249</a> `Solves` types; their assumption labels and other metadata are not identified by this reuse. -/</span>
+<span id="L250"><a href="#L250"> 250</a> theorem no_oblivious_algorithm_explores :</span>
+<span id="L251"><a href="#L251"> 251</a>     ∀ alg : obliviousAsyncPerpetualModel.Algo, ∀ w : obliviousAsyncPerpetualModel.World,</span>
+<span id="L252"><a href="#L252"> 252</a>       ¬ obliviousAsyncPerpetualModel.Solves alg w := by</span>
+<span id="L253"><a href="#L253"> 253</a>   intro alg w</span>
+<span id="L254"><a href="#L254"> 254</a>   exact Proved.no_myopic_three_algorithm_solves alg w</span>
+<span id="L255"><a href="#L255"> 255</a> </span>
+<span id="L256"><a href="#L256"> 256</a> /-- **The ASYNC-labelled open-question proposition, discharged in the historical SSYNC model.**</span>
+<span id="L257"><a href="#L257"> 257</a> </span>
+<span id="L258"><a href="#L258"> 258</a> The question is *can three oblivious robots (`c = 1`) with `φ = 1` explore a ring perpetually</span>
+<span id="L259"><a href="#L259"> 259</a> under SSYNC or ASYNC, or are two colours necessary?*; it is stated in the `Question` shape of</span>
+<span id="L260"><a href="#L260"> 260</a> the Framework, that is, as the statement that **no** algorithm with at most three agents and at</span>
+<span id="L261"><a href="#L261"> 261</a> most two colours meets the goal in every instance.</span>
+<span id="L262"><a href="#L262"> 262</a> </span>
+<span id="L263"><a href="#L263"> 263</a> In this restricted model, three oblivious robots cannot explore a ring perpetually. The</span>
+<span id="L264"><a href="#L264"> 264</a> underlying result is `RingOblivious.Hand.no_perpetual_exploration`; the proposition as</span>
+<span id="L265"><a href="#L265"> 265</a> instantiated here does not cover non-oblivious algorithms or a native ASYNC semantics.</span>
+<span id="L266"><a href="#L266"> 266</a> </span>
+<span id="L267"><a href="#L267"> 267</a> **Scope.** This discharge is only in `obliviousAsyncPerpetualModel`, whose execution type is</span>
+<span id="L268"><a href="#L268"> 268</a> SSYNC despite its historical ASYNC assumption labels. It does not formalize an inclusion into</span>
+<span id="L269"><a href="#L269"> 269</a> an ASYNC execution model or establish the full survey claim. The model restricts algorithms to</span>
+<span id="L270"><a href="#L270"> 270</a> oblivious robots and rings to at least ten nodes. -/</span>
+<span id="L271"><a href="#L271"> 271</a> theorem oblivious_async_perpetual_answered :</span>
+<span id="L272"><a href="#L272"> 272</a>     Claims.exploration_luminous.open_ring_async_perpetual_exploration_luminous_0</span>
+<span id="L273"><a href="#L273"> 273</a>       obliviousAsyncPerpetualModel rfl := by</span>
+<span id="L274"><a href="#L274"> 274</a>   intro h</span>
+<span id="L275"><a href="#L275"> 275</a>   obtain ⟨A, _, _, _, _, _, hsol⟩ := h</span>
+<span id="L276"><a href="#L276"> 276</a>   obtain ⟨w, hw, hnot⟩ : ∃ w : obliviousAsyncPerpetualModel.World,</span>
+<span id="L277"><a href="#L277"> 277</a>       obliviousAsyncPerpetualModel.size w ≥ 0 ∧ ¬ obliviousAsyncPerpetualModel.Solves A w :=</span>
+<span id="L278"><a href="#L278"> 278</a>     ⟨⟨⟨10, by decide⟩, fun _ =&gt; 0⟩, ⟨by simp, no_oblivious_algorithm_explores A _⟩⟩</span>
+<span id="L279"><a href="#L279"> 279</a>   exact hnot (hsol w trivial)</span>
+<span id="L280"><a href="#L280"> 280</a> </span>
+<span id="L281"><a href="#L281"> 281</a> /-- **The survey&#x27;s lower bound on the number of agents, for the variant &quot;Rings, ASYNC,</span>
+<span id="L282"><a href="#L282"> 282</a> perpetual, φ = 1&quot;: at least three — discharged VACUOUSLY.**</span>
+<span id="L283"><a href="#L283"> 283</a> </span>
+<span id="L284"><a href="#L284"> 284</a> The obligation is the uniform one since the audit of 24 Oct (`QuestionOn`): no algorithm that</span>
+<span id="L285"><a href="#L285"> 285</a> uses at most two agents meets the goal in every instance it admits.</span>
+<span id="L286"><a href="#L286"> 286</a> </span>
+<span id="L287"><a href="#L287"> 287</a> **The discharge is vacuous**, and the theorem is named `_vacuous` for that reason.  The model</span>
+<span id="L288"><a href="#L288"> 288</a> `obliviousAsyncPerpetualModel` fixes the team at three robots, so the case of a smaller team is</span>
+<span id="L289"><a href="#L289"> 289</a> empty in it, and no algorithm of the model meets the goal in any instance at all.  The *content*</span>
+<span id="L290"><a href="#L290"> 290</a> of the bound is not empty — it is the theorem of the library</span>
+<span id="L291"><a href="#L291"> 291</a> (`RingOblivious.Hand.no_perpetual_exploration`), that three oblivious robots cannot explore a ring</span>
+<span id="L292"><a href="#L292"> 292</a> perpetually, which is `no_oblivious_algorithm_explores` above — but the *bound* is not</span>
+<span id="L293"><a href="#L293"> 293</a> discharged in a model in which a smaller team exists, so the row of the obligation in</span>
+<span id="L294"><a href="#L294"> 294</a> `verify/survey/exploration-luminous.md` reads `PROVED (VACUOUS)`. -/</span>
+<span id="L295"><a href="#L295"> 295</a> theorem lb_agents_ring_async_perpetual_vacuous :</span>
+<span id="L296"><a href="#L296"> 296</a>     Claims.exploration_luminous.obligation_lb_Ooshita2022Ring_ring_async_perpetual_0</span>
+<span id="L297"><a href="#L297"> 297</a>       obliviousAsyncPerpetualModel rfl :=</span>
+<span id="L298"><a href="#L298"> 298</a>   QuestionOn.of_never_solves no_oblivious_algorithm_explores</span>
+<span id="L299"><a href="#L299"> 299</a> </span>
+<span id="L300"><a href="#L300"> 300</a> /-! ## The variant &quot;Rings, FSYNC, perpetual, φ = 1&quot;: two robots, one colour</span>
+<span id="L301"><a href="#L301"> 301</a> </span>
+<span id="L302"><a href="#L302"> 302</a> The model is the one of `MobilityMatters.Theorems.RingCrash`, with `f = 0`: a ring of `n ≥ 20`</span>
+<span id="L303"><a href="#L303"> 303</a> nodes, two robots with **no lights**, FSYNC, and no crashes (the crash set is empty, since at most</span>
+<span id="L304"><a href="#L304"> 304</a> zero robot may crash).  The goal is perpetual exploration. -/</span>
+<span id="L305"><a href="#L305"> 305</a> </span>
+<span id="L306"><a href="#L306"> 306</a> /-- **The model of the luminous ring family for the variant &quot;Rings, FSYNC, perpetual, φ = 1&quot;,</span>
+<span id="L307"><a href="#L307"> 307</a> restricted to two oblivious robots.**  A ring of `n ≥ 20` nodes with two robots that have no</span>
+<span id="L308"><a href="#L308"> 308</a> lights; FSYNC; the adversary chooses the orientation of each robot in every round; the goal is</span>
+<span id="L309"><a href="#L309"> 309</a> perpetual exploration.</span>
+<span id="L310"><a href="#L310"> 310</a> </span>
+<span id="L311"><a href="#L311"> 311</a> The assumptions are the survey&#x27;s, for this variant.  The team is two robots, the team of the</span>
+<span id="L312"><a href="#L312"> 312</a> survey&#x27;s result for this variant; the robots have no lights, that is, they use a single colour.</span>
+<span id="L313"><a href="#L313"> 313</a> </span>
+<span id="L314"><a href="#L314"> 314</a> **Why this model, and not the generated one.**  The generated model of this variant is</span>
+<span id="L315"><a href="#L315"> 315</a> `MobilityMatters.Survey.ExplorationLuminous.Models.model_ring_fsync_perpetual`; it lacks the</span>
+<span id="L316"><a href="#L316"> 316</a> axis value **`memory = oblivious`** for this variant (the variant records `memory = lights`, and</span>
+<span id="L317"><a href="#L317"> 317</a> the theorem of the library is about the oblivious robots, with a single colour), and its</span>
+<span id="L318"><a href="#L318"> 318</a> executions are the ones of the Look-Compute-Move engine of `Common/Round.lean`, not the ones of</span>
+<span id="L319"><a href="#L319"> 319</a> `MobilityMatters.Theorems.RingCrash` on which `RingCrash.no_perpetual_exploration` is stated.</span>
+<span id="L320"><a href="#L320"> 320</a> The model above is the one of the library, read as a model of the variant. -/</span>
+<span id="L321"><a href="#L321"> 321</a> def fsyncPerpetualModel : Model where</span>
+<span id="L322"><a href="#L322"> 322</a>   assumptions := Claims.exploration_luminous.assumptions_ring_fsync_perpetual</span>
+<span id="L323"><a href="#L323"> 323</a>   World := Σ n : {m : ℕ // 20 ≤ m}, MobilityMatters.Theorems.RingCrash.Config n.1 0</span>
+<span id="L324"><a href="#L324"> 324</a>   Algo := MobilityMatters.Theorems.RingOblivious.Algo</span>
+<span id="L325"><a href="#L325"> 325</a>   goal A w := ∀ C : Finset (Fin 2), C.card ≤ 0 →</span>
+<span id="L326"><a href="#L326"> 326</a>     ∀ e : MobilityMatters.Theorems.RingCrash.Execution A C w.2,</span>
+<span id="L327"><a href="#L327"> 327</a>       MobilityMatters.Theorems.RingCrash.ExploresPerpetually e</span>
+<span id="L328"><a href="#L328"> 328</a>   Solves A w := ∀ C : Finset (Fin 2), C.card ≤ 0 →</span>
+<span id="L329"><a href="#L329"> 329</a>     ∀ e : MobilityMatters.Theorems.RingCrash.Execution A C w.2,</span>
+<span id="L330"><a href="#L330"> 330</a>       MobilityMatters.Theorems.RingCrash.ExploresPerpetually e</span>
+<span id="L331"><a href="#L331"> 331</a>   team _ := 2</span>
+<span id="L332"><a href="#L332"> 332</a>   size w := w.1.1</span>
+<span id="L333"><a href="#L333"> 333</a>   edges w := w.1.1</span>
+<span id="L334"><a href="#L334"> 334</a>   degree _ := 2</span>
+<span id="L335"><a href="#L335"> 335</a>   agents _ := 2</span>
+<span id="L336"><a href="#L336"> 336</a>   colours _ := 1</span>
+<span id="L337"><a href="#L337"> 337</a>   bits _ _ := 0</span>
+<span id="L338"><a href="#L338"> 338</a>   time _ _ := 0</span>
+<span id="L339"><a href="#L339"> 339</a> </span>
+<span id="L340"><a href="#L340"> 340</a> /-- **The assumptions of the model `fsyncPerpetualModel`**: the survey&#x27;s, for the variant</span>
+<span id="L341"><a href="#L341"> 341</a> &quot;Rings, FSYNC, perpetual, φ = 1&quot;. -/</span>
+<span id="L342"><a href="#L342"> 342</a> theorem fsyncPerpetualModel_assumptions :</span>
+<span id="L343"><a href="#L343"> 343</a>     fsyncPerpetualModel.assumptions =</span>
+<span id="L344"><a href="#L344"> 344</a>       [(&quot;direction&quot;, &quot;undirected&quot;), (&quot;dynamics&quot;, &quot;static&quot;), (&quot;faults&quot;, &quot;none&quot;), (&quot;goal&quot;, &quot;perpetual&quot;),</span>
+<span id="L345"><a href="#L345"> 345</a>        (&quot;memory&quot;, &quot;lights&quot;), (&quot;network&quot;, &quot;ring&quot;), (&quot;scheduler&quot;, &quot;fsync&quot;)] := by</span>
+<span id="L346"><a href="#L346"> 346</a>   rfl</span>
+<span id="L347"><a href="#L347"> 347</a> </span>
+<span id="L348"><a href="#L348"> 348</a> /-- **No algorithm of two oblivious robots explores a ring perpetually**, in the model</span>
+<span id="L349"><a href="#L349"> 349</a> `fsyncPerpetualModel`: on every ring of at least twenty nodes, and for every starting</span>
+<span id="L350"><a href="#L350"> 350</a> configuration, the adversary has an FSYNC execution that never visits some node.</span>
+<span id="L351"><a href="#L351"> 351</a> </span>
+<span id="L352"><a href="#L352"> 352</a> This is the theorem of the library (`RingCrash.no_perpetual_exploration`) with `f = 0`. -/</span>
+<span id="L353"><a href="#L353"> 353</a> theorem no_fsync_perpetual_algorithm_solves (alg : fsyncPerpetualModel.Algo)</span>
+<span id="L354"><a href="#L354"> 354</a>     (w : fsyncPerpetualModel.World) : ¬ fsyncPerpetualModel.Solves alg w := by</span>
+<span id="L355"><a href="#L355"> 355</a>   intro hsol</span>
+<span id="L356"><a href="#L356"> 356</a>   obtain ⟨⟨n, hn⟩, c₀⟩ := w</span>
+<span id="L357"><a href="#L357"> 357</a>   obtain ⟨C, hC, e, hnot⟩ :=</span>
+<span id="L358"><a href="#L358"> 358</a>     MobilityMatters.Theorems.RingCrash.no_perpetual_exploration 0 hn alg c₀</span>
+<span id="L359"><a href="#L359"> 359</a>   exact hnot (hsol C hC e)</span>
+<span id="L360"><a href="#L360"> 360</a> </span>
+<span id="L361"><a href="#L361"> 361</a> /-- **The survey&#x27;s lower bound on the number of colours, for the variant &quot;Rings, FSYNC,</span>
+<span id="L362"><a href="#L362"> 362</a> perpetual, φ = 1&quot;: at least two — discharged VACUOUSLY.**</span>
+<span id="L363"><a href="#L363"> 363</a> </span>
+<span id="L364"><a href="#L364"> 364</a> The obligation is the uniform one since the audit of 24 Oct (`QuestionOn`): no algorithm with</span>
+<span id="L365"><a href="#L365"> 365</a> two robots and at most one colour meets the goal in every instance it admits.</span>
+<span id="L366"><a href="#L366"> 366</a> </span>
+<span id="L367"><a href="#L367"> 367</a> **The discharge is vacuous**, and the theorem is named `_vacuous` for that reason: the</span>
+<span id="L368"><a href="#L368"> 368</a> algorithms of the model use a single colour, and *no* algorithm of the model meets the goal in</span>
+<span id="L369"><a href="#L369"> 369</a> any instance, so the bound holds for a reason that has nothing to do with the colours.</span>
+<span id="L370"><a href="#L370"> 370</a> </span>
+<span id="L371"><a href="#L371"> 371</a> In the terms of the survey: **with two robots, one colour does not suffice** for perpetual</span>
+<span id="L372"><a href="#L372"> 372</a> exploration of a ring under FSYNC; the bound of [Ooshita2022Ring] (Lemma 6).  That is the</span>
+<span id="L373"><a href="#L373"> 373</a> *content* of the theorem `no_fsync_perpetual_algorithm_solves` above, which is not vacuous: it</span>
+<span id="L374"><a href="#L374"> 374</a> is the impossibility of the library, read in the model.  The rings of the model have at least</span>
+<span id="L375"><a href="#L375"> 375</a> twenty nodes, the bound of the library&#x27;s theorem. -/</span>
+<span id="L376"><a href="#L376"> 376</a> theorem lb_colours_ring_fsync_perpetual_vacuous :</span>
+<span id="L377"><a href="#L377"> 377</a>     Claims.exploration_luminous.obligation_lb_Ooshita2022Ring_ring_fsync_perpetual_1</span>
+<span id="L378"><a href="#L378"> 378</a>       fsyncPerpetualModel rfl :=</span>
+<span id="L379"><a href="#L379"> 379</a>   QuestionOn.of_never_solves no_fsync_perpetual_algorithm_solves</span>
+<span id="L380"><a href="#L380"> 380</a> </span>
+<span id="L381"><a href="#L381"> 381</a> /-- **The survey&#x27;s lower bound on the number of agents, for the variant &quot;Rings, FSYNC,</span>
+<span id="L382"><a href="#L382"> 382</a> perpetual, φ = 1&quot;: at least two.**</span>
+<span id="L383"><a href="#L383"> 383</a> </span>
+<span id="L384"><a href="#L384"> 384</a> The obligation is the uniform one since the audit of 24 Oct (`QuestionOn`): no algorithm that</span>
+<span id="L385"><a href="#L385"> 385</a> uses at most one agent meets the goal in every instance it admits.</span>
+<span id="L386"><a href="#L386"> 386</a> </span>
+<span id="L387"><a href="#L387"> 387</a> **The discharge is vacuous**, and the theorem is named `_vacuous` for that reason: the model</span>
+<span id="L388"><a href="#L388"> 388</a> fixes the team at two robots, so the case of a single robot is empty in it, and no algorithm of</span>
+<span id="L389"><a href="#L389"> 389</a> the model meets the goal in any instance.  The content is the theorem</span>
+<span id="L390"><a href="#L390"> 390</a> `no_fsync_perpetual_algorithm_solves` above. -/</span>
+<span id="L391"><a href="#L391"> 391</a> theorem lb_agents_ring_fsync_perpetual_vacuous :</span>
+<span id="L392"><a href="#L392"> 392</a>     Claims.exploration_luminous.obligation_lb_Ooshita2022Ring_ring_fsync_perpetual_0</span>
+<span id="L393"><a href="#L393"> 393</a>       fsyncPerpetualModel rfl :=</span>
+<span id="L394"><a href="#L394"> 394</a>   QuestionOn.of_never_solves no_fsync_perpetual_algorithm_solves</span>
+<span id="L395"><a href="#L395"> 395</a> </span>
+<span id="L396"><a href="#L396"> 396</a> /-! ## The variant &quot;Rings, FSYNC, perpetual, up to `f` crashes&quot;</span>
+<span id="L397"><a href="#L397"> 397</a> </span>
+<span id="L398"><a href="#L398"> 398</a> The model is `MobilityMatters.Formalization.Proved.crashModel`: a ring of `n ≥ 10 (f + 2)` nodes,</span>
+<span id="L399"><a href="#L399"> 399</a> `f + 2` robots with **no lights**, of which up to `f` may crash (they stay where they are and are</span>
+<span id="L400"><a href="#L400"> 400</a> seen like any robot), FSYNC, and the adversary choosing the orientations.  The goal is perpetual</span>
+<span id="L401"><a href="#L401"> 401</a> exploration, in the presence of the crashes. -/</span>
+<span id="L402"><a href="#L402"> 402</a> </span>
+<span id="L403"><a href="#L403"> 403</a> /-- **The colour complexity of the crash-tolerant perpetual ring family is at least two —</span>
+<span id="L404"><a href="#L404"> 404</a> discharged VACUOUSLY.**</span>
+<span id="L405"><a href="#L405"> 405</a> </span>
+<span id="L406"><a href="#L406"> 406</a> This is the lower-bound half of the survey&#x27;s open question of the variant &quot;Rings, FSYNC,</span>
+<span id="L407"><a href="#L407"> 407</a> perpetual, up to `f` crashes&quot; (*with `f + 2` robots under FSYNC, how many colours are necessary</span>
+<span id="L408"><a href="#L408"> 408</a> for crash-tolerant perpetual ring exploration?*; the best algorithm uses `3f + 2` colours</span>
+<span id="L409"><a href="#L409"> 409</a> [Ooshita2024Crash]).</span>
+<span id="L410"><a href="#L410"> 410</a> </span>
+<span id="L411"><a href="#L411"> 411</a> The statement is that no algorithm that meets the goal in every instance uses fewer than two</span>
+<span id="L412"><a href="#L412"> 412</a> colours; it is proved because no algorithm meets the goal in every instance at all (the theorem of</span>
+<span id="L413"><a href="#L413"> 413</a> the library, `RingCrash.no_perpetual_exploration`).</span>
+<span id="L414"><a href="#L414"> 414</a> </span>
+<span id="L415"><a href="#L415"> 415</a> **The discharge is vacuous**, and the theorem is named `_vacuous` for that reason: the model</span>
+<span id="L416"><a href="#L416"> 416</a> `crashModel f` has one colour only, and no algorithm of it meets the goal in any instance, so</span>
+<span id="L417"><a href="#L417"> 417</a> the bound holds for a reason that has nothing to do with the colours.  The non-vacuous form of</span>
+<span id="L418"><a href="#L418"> 418</a> the same fact — no</span>
+<span id="L419"><a href="#L419"> 419</a> algorithm with at most `f + 2` agents and at most one colour meets the goal, in any instance — is</span>
+<span id="L420"><a href="#L420"> 420</a> `MobilityMatters.Formalization.Proved.crash_tolerant_ring_needs_two_colours`.</span>
+<span id="L421"><a href="#L421"> 421</a> </span>
+<span id="L422"><a href="#L422"> 422</a> The upper half of the question, that the colour complexity *is* some `c`, is **not** discharged:</span>
+<span id="L423"><a href="#L423"> 423</a> the library has no algorithm for the goal. -/</span>
+<span id="L424"><a href="#L424"> 424</a> theorem crash_colour_complexity_at_least_two_vacuous (f : ℕ) :</span>
+<span id="L425"><a href="#L425"> 425</a>     ColourComplexityAtLeast (MobilityMatters.Formalization.Proved.crashModel f) 2 := by</span>
+<span id="L426"><a href="#L426"> 426</a>   intro alg hsol</span>
+<span id="L427"><a href="#L427"> 427</a>   have hw : Σ n : {m : ℕ // 10 * (f + 2) ≤ m},</span>
+<span id="L428"><a href="#L428"> 428</a>       MobilityMatters.Theorems.RingCrash.Config n.1 f :=</span>
+<span id="L429"><a href="#L429"> 429</a>     ⟨⟨10 * (f + 2), by omega⟩, fun _ =&gt; 0⟩</span>
+<span id="L430"><a href="#L430"> 430</a>   obtain ⟨⟨n, hn⟩, c₀⟩ := hw</span>
+<span id="L431"><a href="#L431"> 431</a>   obtain ⟨C, hC, e, hnot⟩ :=</span>
+<span id="L432"><a href="#L432"> 432</a>     MobilityMatters.Theorems.RingCrash.no_perpetual_exploration f hn alg c₀</span>
+<span id="L433"><a href="#L433"> 433</a>   have hf : False := hnot (hsol ⟨⟨n, hn⟩, c₀⟩ trivial C hC e)</span>
+<span id="L434"><a href="#L434"> 434</a>   exact hf.elim</span>
+<span id="L435"><a href="#L435"> 435</a> </span>
+<span id="L436"><a href="#L436"> 436</a> /-- **With `f + 2` robots, one colour does not suffice for crash-tolerant perpetual ring</span>
+<span id="L437"><a href="#L437"> 437</a> exploration.**</span>
+<span id="L438"><a href="#L438"> 438</a> </span>
+<span id="L439"><a href="#L439"> 439</a> This refutes the survey&#x27;s claim `Claims.exploration_luminous.obligation_Ooshita2025Colors_ring_fsync_perpetual_crash_1`</span>
+<span id="L440"><a href="#L440"> 440</a> (*one colour suffices*), **in the model with `f + 2` robots**.</span>
+<span id="L441"><a href="#L441"> 441</a> </span>
+<span id="L442"><a href="#L442"> 442</a> **Fidelity.**  The survey&#x27;s claim is about `6f + 3` robots, not `f + 2`; the claim is therefore</span>
+<span id="L443"><a href="#L443"> 443</a> **not** refuted, and the trade-off it records (fewer colours cost more robots) is confirmed: with</span>
+<span id="L444"><a href="#L444"> 444</a> only `f + 2` robots, one colour does not suffice. -/</span>
+<span id="L445"><a href="#L445"> 445</a> theorem one_colour_does_not_suffice (f : ℕ) :</span>
+<span id="L446"><a href="#L446"> 446</a>     ¬ Claims.exploration_luminous.obligation_Ooshita2025Colors_ring_fsync_perpetual_crash_1</span>
+<span id="L447"><a href="#L447"> 447</a>       (MobilityMatters.Formalization.Proved.crashModel f) rfl := by</span>
+<span id="L448"><a href="#L448"> 448</a>   intro h</span>
+<span id="L449"><a href="#L449"> 449</a>   obtain ⟨A, _, _, _, _, _, hsol⟩ := h</span>
+<span id="L450"><a href="#L450"> 450</a>   have hw : Σ n : {m : ℕ // 10 * (f + 2) ≤ m},</span>
+<span id="L451"><a href="#L451"> 451</a>       MobilityMatters.Theorems.RingCrash.Config n.1 f :=</span>
+<span id="L452"><a href="#L452"> 452</a>     ⟨⟨10 * (f + 2), by omega⟩, fun _ =&gt; 0⟩</span>
+<span id="L453"><a href="#L453"> 453</a>   obtain ⟨⟨n, hn⟩, c₀⟩ := hw</span>
+<span id="L454"><a href="#L454"> 454</a>   obtain ⟨C, hC, e, hnot⟩ :=</span>
+<span id="L455"><a href="#L455"> 455</a>     MobilityMatters.Theorems.RingCrash.no_perpetual_exploration f hn A c₀</span>
+<span id="L456"><a href="#L456"> 456</a>   exact hnot (hsol ⟨⟨n, hn⟩, c₀⟩ trivial C hC e)</span>
+<span id="L457"><a href="#L457"> 457</a> </span>
+<span id="L458"><a href="#L458"> 458</a> /-! ## Historical myopic negation with the exclusive-perpetual variant&#x27;s labels</span>
+<span id="L459"><a href="#L459"> 459</a> </span>
+<span id="L460"><a href="#L460"> 460</a> `Proved.ringModel` is not the full-visibility source model. See the 24 October refutation</span>
+<span id="L461"><a href="#L461"> 461</a> audit: neither this negation nor the Bérard-shaped one is a source refutation. -/</span>
+<span id="L462"><a href="#L462"> 462</a> </span>
+<span id="L463"><a href="#L463"> 463</a> /-- Negation of the Blin-shaped generated proposition **only in `Proved.ringModel`**.</span>
+<span id="L464"><a href="#L464"> 464</a> This is a corollary of the shared myopic impossibility, not an algorithm-specific collision</span>
+<span id="L465"><a href="#L465"> 465</a> execution for the published full-visibility protocol, nor a refutation of its corrected version. -/</span>
+<span id="L466"><a href="#L466"> 466</a> theorem myopic_blin_claim_negated :</span>
+<span id="L467"><a href="#L467"> 467</a>     ¬ Claims.oblivious_exploration.obligation_Blin2010Exclusive_ring_exclusive_perpetual_0</span>
+<span id="L468"><a href="#L468"> 468</a>       MobilityMatters.Formalization.Proved.ringModel rfl := by</span>
+<span id="L469"><a href="#L469"> 469</a>   intro h</span>
+<span id="L470"><a href="#L470"> 470</a>   obtain ⟨A, C, ⟨w₀, ⟨-, hT⟩, -⟩, -, -, -, hsol⟩ := h</span>
+<span id="L471"><a href="#L471"> 471</a>   exact Proved.no_myopic_three_algorithm_solves A ⟨⟨10, by decide⟩, fun _ =&gt; 0⟩</span>
+<span id="L472"><a href="#L472"> 472</a>     (hsol _ ⟨⟨trivial, hT⟩, by decide⟩)</span>
+<span id="L473"><a href="#L473"> 473</a> </span>
+<span id="L474"><a href="#L474"> 474</a> /-- Compatibility alias for `myopic_blin_claim_negated`. The historical name must not be</span>
+<span id="L475"><a href="#L475"> 475</a> read as a refutation of the full-visibility source result; no independent credit is assigned. -/</span>
+<span id="L476"><a href="#L476"> 476</a> alias blin_claim_refuted := myopic_blin_claim_negated</span>
+<span id="L477"><a href="#L477"> 477</a> </span>
+<span id="L478"><a href="#L478"> 478</a> /-! ## The terminating variants</span>
+<span id="L479"><a href="#L479"> 479</a> </span>
+<span id="L480"><a href="#L480"> 480</a> The model of `MobilityMatters.Theorems.RingCrashTerminating`: `k` robots with lights of `c`</span>
+<span id="L481"><a href="#L481"> 481</a> colours on an anonymous, unoriented ring of `n` nodes, with visibility `φ = 1` and strong</span>
+<span id="L482"><a href="#L482"> 482</a> multiplicity detection; the algorithm chooses the initial pattern (a fixed configuration on the</span>
+<span id="L483"><a href="#L483"> 483</a> line, placed on the ring); at most `f` of the robots crash, they stay visible and look like</span>
+<span id="L484"><a href="#L484"> 484</a> correct robots.</span>
+<span id="L485"><a href="#L485"> 485</a> </span>
+<span id="L486"><a href="#L486"> 486</a> **Terminating exploration** means that every node is visited and that from some time on no</span>
+<span id="L487"><a href="#L487"> 487</a> correct robot moves or changes colour.  The goal of the model below is the survey&#x27;s: every</span>
+<span id="L488"><a href="#L488"> 488</a> fault-free execution terminates, and every execution in which at most `f` robots crash visits</span>
+<span id="L489"><a href="#L489"> 489</a> every node. -/</span>
+<span id="L490"><a href="#L490"> 490</a> </span>
+<span id="L491"><a href="#L491"> 491</a> /-- **An algorithm for the terminating exploration of a ring.**  A team of `k` robots with lights</span>
+<span id="L492"><a href="#L492"> 492</a> of `c` colours, the algorithm itself, and the initial pattern — the algorithm chooses the initial</span>
+<span id="L493"><a href="#L493"> 493</a> configuration, as the survey&#x27;s algorithms do.</span>
+<span id="L494"><a href="#L494"> 494</a> </span>
+<span id="L495"><a href="#L495"> 495</a> The colours are a type `Fin c`: the measure `colours` of the model is the number `c` of them. -/</span>
+<span id="L496"><a href="#L496"> 496</a> structure TerminatingAlgo (k : ℕ) where</span>
+<span id="L497"><a href="#L497"> 497</a>   /-- The number of colours of the lights. -/</span>
+<span id="L498"><a href="#L498"> 498</a>   colours : ℕ</span>
+<span id="L499"><a href="#L499"> 499</a>   /-- The algorithm: from the robot&#x27;s own colour and its view, a new colour and a move. -/</span>
+<span id="L500"><a href="#L500"> 500</a>   algo : MobilityMatters.Theorems.RingCrashTerminating.Algo (Fin colours)</span>
+<span id="L501"><a href="#L501"> 501</a>   /-- The initial pattern on the line, placed on the ring. -/</span>
+<span id="L502"><a href="#L502"> 502</a>   pattern : MobilityMatters.Theorems.RingCrashTerminating.Config ℤ (Fin colours) k</span>
+<span id="L503"><a href="#L503"> 503</a> </span>
+<span id="L504"><a href="#L504"> 504</a> /-- **The model of the luminous ring family for the variant &quot;Rings, FSYNC, terminating, φ = 1&quot;,</span>
+<span id="L505"><a href="#L505"> 505</a> restricted to two robots.**</span>
+<span id="L506"><a href="#L506"> 506</a> </span>
+<span id="L507"><a href="#L507"> 507</a> A ring of `n` nodes with two robots with lights, of any number of colours, with visibility</span>
+<span id="L508"><a href="#L508"> 508</a> `φ = 1`; the algorithm chooses the initial pattern; there are no faults.  The goal is terminating</span>
+<span id="L509"><a href="#L509"> 509</a> exploration: every fault-free execution terminates and visits every node.</span>
+<span id="L510"><a href="#L510"> 510</a> </span>
+<span id="L511"><a href="#L511"> 511</a> The instance of the model is the size of the ring; the degenerate ring of zero nodes is</span>
+<span id="L512"><a href="#L512"> 512</a> harmless, the theorems being about the large rings.</span>
+<span id="L513"><a href="#L513"> 513</a> </span>
+<span id="L514"><a href="#L514"> 514</a> The assumptions are the survey&#x27;s, for this variant.</span>
+<span id="L515"><a href="#L515"> 515</a> </span>
+<span id="L516"><a href="#L516"> 516</a> **Why this model, and not the generated one.**  The generated model of this variant is</span>
+<span id="L517"><a href="#L517"> 517</a> `MobilityMatters.Survey.ExplorationLuminous.Models.model_ring_fsync_stop`; it lacks two things</span>
+<span id="L518"><a href="#L518"> 518</a> the model above has: the **initial pattern** — in the generated model the program places its</span>
+<span id="L519"><a href="#L519"> 519</a> robots itself (`GraphRobotProgram.initPos`), while the survey&#x27;s algorithms of the *terminating*</span>
+<span id="L520"><a href="#L520"> 520</a> variants choose the pattern and the theorems of the library are stated over the algorithms that</span>
+<span id="L521"><a href="#L521"> 521</a> choose it — and the **executions** of `MobilityMatters.Theorems.RingCrashTerminating`, on which</span>
+<span id="L522"><a href="#L522"> 522</a> `RingCrashTerminating.not_solves` is stated.  The axis values are the survey&#x27;s, and they are the</span>
+<span id="L523"><a href="#L523"> 523</a> ones of the variant; the model above is the one of the library, read as a model of the variant. -/</span>
+<span id="L524"><a href="#L524"> 524</a> def terminatingModel : Model where</span>
+<span id="L525"><a href="#L525"> 525</a>   assumptions := Claims.exploration_luminous.assumptions_ring_fsync_stop</span>
+<span id="L526"><a href="#L526"> 526</a>   World := ℕ</span>
+<span id="L527"><a href="#L527"> 527</a>   Algo := TerminatingAlgo 2</span>
+<span id="L528"><a href="#L528"> 528</a>   goal A w := MobilityMatters.Theorems.RingCrashTerminating.Solves A.algo 1 0 w A.pattern</span>
+<span id="L529"><a href="#L529"> 529</a>   Solves A w := MobilityMatters.Theorems.RingCrashTerminating.Solves A.algo 1 0 w A.pattern</span>
+<span id="L530"><a href="#L530"> 530</a>   team _ := 2</span>
+<span id="L531"><a href="#L531"> 531</a>   size w := w</span>
+<span id="L532"><a href="#L532"> 532</a>   edges w := w</span>
+<span id="L533"><a href="#L533"> 533</a>   degree _ := 2</span>
+<span id="L534"><a href="#L534"> 534</a>   agents _ := 2</span>
+<span id="L535"><a href="#L535"> 535</a>   colours A := A.colours</span>
+<span id="L536"><a href="#L536"> 536</a>   bits _ _ := 0</span>
+<span id="L537"><a href="#L537"> 537</a>   time _ _ := 0</span>
+<span id="L538"><a href="#L538"> 538</a> </span>
+<span id="L539"><a href="#L539"> 539</a> /-- **The assumptions of the model `terminatingModel`**: the survey&#x27;s, for the variant</span>
+<span id="L540"><a href="#L540"> 540</a> &quot;Rings, FSYNC, terminating, φ = 1&quot;. -/</span>
+<span id="L541"><a href="#L541"> 541</a> theorem terminatingModel_assumptions :</span>
+<span id="L542"><a href="#L542"> 542</a>     terminatingModel.assumptions =</span>
+<span id="L543"><a href="#L543"> 543</a>       [(&quot;direction&quot;, &quot;undirected&quot;), (&quot;dynamics&quot;, &quot;static&quot;), (&quot;faults&quot;, &quot;none&quot;), (&quot;goal&quot;, &quot;terminating&quot;),</span>
+<span id="L544"><a href="#L544"> 544</a>        (&quot;memory&quot;, &quot;lights&quot;), (&quot;network&quot;, &quot;ring&quot;), (&quot;scheduler&quot;, &quot;fsync&quot;)] := by</span>
+<span id="L545"><a href="#L545"> 545</a>   rfl</span>
+<span id="L546"><a href="#L546"> 546</a> </span>
+<span id="L547"><a href="#L547"> 547</a> /-- **No algorithm with two robots solves terminating exploration on all the large rings**, in the</span>
+<span id="L548"><a href="#L548"> 548</a> model `terminatingModel`.</span>
+<span id="L549"><a href="#L549"> 549</a> </span>
+<span id="L550"><a href="#L550"> 550</a> This is the theorem of the library (`RingCrashTerminating.not_solves`) with `f = 0`, that is, the</span>
+<span id="L551"><a href="#L551"> 551</a> case of no fault at all: whatever the number of colours, the algorithm fails on arbitrarily large</span>
+<span id="L552"><a href="#L552"> 552</a> rings. -/</span>
+<span id="L553"><a href="#L553"> 553</a> theorem terminating_fails_on_large_rings : FailsOnLargeRings terminatingModel := by</span>
+<span id="L554"><a href="#L554"> 554</a>   intro alg n₀</span>
+<span id="L555"><a href="#L555"> 555</a>   by_contra hcon</span>
+<span id="L556"><a href="#L556"> 556</a>   have h1 : ∀ n : ℕ, n₀ ≤ n → terminatingModel.Solves alg n := by</span>
+<span id="L557"><a href="#L557"> 557</a>     intro n hn</span>
+<span id="L558"><a href="#L558"> 558</a>     by_contra hn&#x27;</span>
+<span id="L559"><a href="#L559"> 559</a>     exact hcon ⟨n, trivial, hn, hn&#x27;⟩</span>
+<span id="L560"><a href="#L560"> 560</a>   exact (MobilityMatters.Theorems.RingCrashTerminating.not_solves 0 1 alg.algo alg.pattern) ⟨n₀, h1⟩</span>
+<span id="L561"><a href="#L561"> 561</a> </span>
+<span id="L562"><a href="#L562"> 562</a> /-- **The survey&#x27;s lower bound on the number of agents, for the variant &quot;Rings, FSYNC,</span>
+<span id="L563"><a href="#L563"> 563</a> terminating, φ = 1&quot;: at least three — discharged VACUOUSLY.**</span>
+<span id="L564"><a href="#L564"> 564</a> </span>
+<span id="L565"><a href="#L565"> 565</a> The bound is proved in the reading of `NeedsOnLargeRings`: no two-robot algorithm solves</span>
+<span id="L566"><a href="#L566"> 566</a> terminating exploration on all the large rings, whatever the number of colours.</span>
+<span id="L567"><a href="#L567"> 567</a> </span>
+<span id="L568"><a href="#L568"> 568</a> **The discharge is vacuous**, and the theorem is named `_vacuous` for that reason: the model</span>
+<span id="L569"><a href="#L569"> 569</a> `terminatingModel` fixes the team at two robots, so the case of a smaller team is empty in it,</span>
+<span id="L570"><a href="#L570"> 570</a> and no algorithm of the model solves the goal on any ring.</span>
+<span id="L571"><a href="#L571"> 571</a> </span>
+<span id="L572"><a href="#L572"> 572</a> **Fidelity.**  Until the audit of 24 Oct the generated obligation</span>
+<span id="L573"><a href="#L573"> 573</a> `Claims.exploration_luminous.obligation_lb_Ooshita2022Ring_ring_fsync_stop_0` had the shape of</span>
+<span id="L574"><a href="#L574"> 574</a> the Framework&#x27;s `Needs`, which asks the algorithm to fail in *every* instance, the small rings</span>
+<span id="L575"><a href="#L575"> 575</a> included, and the library&#x27;s theorem says only that it fails on arbitrarily large rings.  It is</span>
+<span id="L576"><a href="#L576"> 576</a> now the uniform `QuestionOn`, discharged (vacuously) below by</span>
+<span id="L577"><a href="#L577"> 577</a> `lb_agents_ring_fsync_stop_uniform_vacuous`.  The precondition of the survey&#x27;s bound (*two</span>
+<span id="L578"><a href="#L578"> 578</a> robots, any number of colours*, [Ooshita2022Ring], Theorem 8) is the one of the theorem. -/</span>
+<span id="L579"><a href="#L579"> 579</a> theorem lb_agents_ring_fsync_stop_vacuous :</span>
+<span id="L580"><a href="#L580"> 580</a>     NeedsOnLargeRings terminatingModel (Bound.atMost (fun _ =&gt; 3)) Bound.finite</span>
+<span id="L581"><a href="#L581"> 581</a>       (fun alg =&gt; (terminatingModel).agents alg) 3 := by</span>
+<span id="L582"><a href="#L582"> 582</a>   intro alg hag hcol hlt n₀</span>
+<span id="L583"><a href="#L583"> 583</a>   obtain ⟨w, hw, hnot⟩ := terminating_fails_on_large_rings alg n₀</span>
+<span id="L584"><a href="#L584"> 584</a>   exact ⟨w, hw, hnot⟩</span>
+<span id="L585"><a href="#L585"> 585</a> </span>
+<span id="L586"><a href="#L586"> 586</a> /-- **The survey&#x27;s lower bound on the number of agents, for the variant &quot;Rings, FSYNC,</span>
+<span id="L587"><a href="#L587"> 587</a> terminating, φ = 1&quot;: at least three — the generated obligation, discharged VACUOUSLY.**</span>
+<span id="L588"><a href="#L588"> 588</a> </span>
+<span id="L589"><a href="#L589"> 589</a> Since the audit of 24 Oct the generated obligation is the uniform one (`QuestionOn`): no</span>
+<span id="L590"><a href="#L590"> 590</a> algorithm with at most two robots meets the goal in every ring it admits.  That is what the</span>
+<span id="L591"><a href="#L591"> 591</a> library&#x27;s theorem says (`terminating_fails_on_large_rings`: every two-robot algorithm, whatever</span>
+<span id="L592"><a href="#L592"> 592</a> its colours, fails on some ring).</span>
+<span id="L593"><a href="#L593"> 593</a> </span>
+<span id="L594"><a href="#L594"> 594</a> **The discharge is vacuous**, and the theorem is named `_vacuous` for that reason: the model</span>
+<span id="L595"><a href="#L595"> 595</a> `terminatingModel` fixes the team at two robots and no algorithm of it is shown to meet the goal</span>
+<span id="L596"><a href="#L596"> 596</a> in an instance, so the smaller values exist but the model is not shown to be non-degenerate. -/</span>
+<span id="L597"><a href="#L597"> 597</a> theorem lb_agents_ring_fsync_stop_uniform_vacuous :</span>
+<span id="L598"><a href="#L598"> 598</a>     Claims.exploration_luminous.obligation_lb_Ooshita2022Ring_ring_fsync_stop_0</span>
+<span id="L599"><a href="#L599"> 599</a>       terminatingModel rfl := by</span>
+<span id="L600"><a href="#L600"> 600</a>   rintro ⟨alg, -, -, -, -, -, hall⟩</span>
+<span id="L601"><a href="#L601"> 601</a>   obtain ⟨w, -, -, hnot⟩ := terminating_fails_on_large_rings alg 0</span>
+<span id="L602"><a href="#L602"> 602</a>   exact hnot (hall w trivial trivial)</span>
+<span id="L603"><a href="#L603"> 603</a> </span>
+<span id="L604"><a href="#L604"> 604</a> /-- **The survey&#x27;s lower bound on the number of colours, for the variant &quot;Rings, FSYNC,</span>
+<span id="L605"><a href="#L605"> 605</a> terminating, φ = 1&quot;: at least two — discharged VACUOUSLY.**</span>
+<span id="L606"><a href="#L606"> 606</a> </span>
+<span id="L607"><a href="#L607"> 607</a> The bound is proved in the reading of `NeedsOnLargeRings`: no algorithm with at most two colours</span>
+<span id="L608"><a href="#L608"> 608</a> — in particular, no algorithm with a single colour — solves terminating exploration on all the</span>
+<span id="L609"><a href="#L609"> 609</a> large rings.</span>
+<span id="L610"><a href="#L610"> 610</a> </span>
+<span id="L611"><a href="#L611"> 611</a> **The discharge is vacuous**, and the theorem is named `_vacuous` for that reason: no algorithm</span>
+<span id="L612"><a href="#L612"> 612</a> of the model solves the goal on any ring, so the bound holds for a reason that has nothing to do</span>
+<span id="L613"><a href="#L613"> 613</a> with the colours.</span>
+<span id="L614"><a href="#L614"> 614</a> </span>
+<span id="L615"><a href="#L615"> 615</a> **Fidelity.**  The generated obligation</span>
+<span id="L616"><a href="#L616"> 616</a> `Claims.exploration_luminous.obligation_lb_Datta2013Local_ring_fsync_stop_1` is **not** discharged</span>
+<span id="L617"><a href="#L617"> 617</a> here: since the audit of 24 Oct it is the uniform bound for the team of its precondition (three or</span>
+<span id="L618"><a href="#L618"> 618</a> four oblivious robots; at most four in the obligation), and the model has two robots.  (Since</span>
+<span id="L619"><a href="#L619"> 619</a> 22 Nov 2026 the row is stated over towerless starts and proved over the generated model,</span>
+<span id="L620"><a href="#L620"> 620</a> `Survey/ExplorationLuminous/RingFsyncStopTowerless.lean`.) -/</span>
+<span id="L621"><a href="#L621"> 621</a> theorem lb_colours_ring_fsync_stop_vacuous :</span>
+<span id="L622"><a href="#L622"> 622</a>     NeedsOnLargeRings terminatingModel (Bound.atMost (fun _ =&gt; 3)) (Bound.atMost (fun _ =&gt; 2))</span>
+<span id="L623"><a href="#L623"> 623</a>       (fun alg =&gt; (terminatingModel).colours alg) 2 := by</span>
+<span id="L624"><a href="#L624"> 624</a>   intro alg hag hcol hlt n₀</span>
+<span id="L625"><a href="#L625"> 625</a>   obtain ⟨w, hw, hnot⟩ := terminating_fails_on_large_rings alg n₀</span>
+<span id="L626"><a href="#L626"> 626</a>   exact ⟨w, hw, hnot⟩</span>
+<span id="L627"><a href="#L627"> 627</a> </span>
+<span id="L628"><a href="#L628"> 628</a> /-- **No two-robot algorithm of `terminatingModel` (at most two colours) solves terminating</span>
+<span id="L629"><a href="#L629"> 629</a> exploration on every ring.**</span>
+<span id="L630"><a href="#L630"> 630</a> </span>
+<span id="L631"><a href="#L631"> 631</a> What the theorem proves: the `Question` shape of the Framework,</span>
+<span id="L632"><a href="#L632"> 632</a> `Question terminatingModel (atMost 3) (atMost 2) finite finite`, holds, that is, **no** algorithm</span>
+<span id="L633"><a href="#L633"> 633</a> of `terminatingModel` with at most three robots and at most two colours meets the goal on every</span>
+<span id="L634"><a href="#L634"> 634</a> instance (every ring size).  Since every algorithm of `terminatingModel` has exactly two robots,</span>
+<span id="L635"><a href="#L635"> 635</a> this is the fault-free case `f = 0` of `RingCrashTerminating.not_solves`</span>
+<span id="L636"><a href="#L636"> 636</a> (`terminating_fails_on_large_rings`) and nothing more.</span>
+<span id="L637"><a href="#L637"> 637</a> </span>
+<span id="L638"><a href="#L638"> 638</a> **Relation to the survey.**  The statement is the former generated</span>
+<span id="L639"><a href="#L639"> 639</a> `open_ring_fsync_stop_exploration_luminous_0`, written out here; that declaration is no longer</span>
+<span id="L640"><a href="#L640"> 640</a> generated (hub task 250, 22 Nov 2026).  The survey&#x27;s question of the variant &quot;Rings, FSYNC,</span>
+<span id="L641"><a href="#L641"> 641</a> terminating, φ = 1&quot; is: *Characterise the initial configurations of three robots with c ≥ 3</span>
+<span id="L642"><a href="#L642"> 642</a> colours from which terminating exploration of a ring is solvable under FSYNC with φ = 1*</span>
+<span id="L643"><a href="#L643"> 643</a> (`data/problems/exploration/exploration-luminous.json`).  It asks for solvability start by start,</span>
+<span id="L644"><a href="#L644"> 644</a> for three robots with at least three colours; this theorem is about two robots and at most two</span>
+<span id="L645"><a href="#L645"> 645</a> colours and says nothing about that question.  The question is OPEN, NOT STATED in</span>
+<span id="L646"><a href="#L646"> 646</a> `verify/survey/exploration-luminous.md`; the necessity direction of a characterisation (separated</span>
+<span id="L647"><a href="#L647"> 647</a> starts, `n ≥ 9`) is `Theorems.RingStarts.not_solvable_separated`, in that file&#x27;s own model. -/</span>
+<span id="L648"><a href="#L648"> 648</a> theorem open_ring_fsync_stop_answered_in_the_two_robot_sub_family :</span>
+<span id="L649"><a href="#L649"> 649</a>     Question terminatingModel (Bound.atMost (fun _ =&gt; 3)) (Bound.atMost (fun _ =&gt; 2))</span>
+<span id="L650"><a href="#L650"> 650</a>       Bound.finite Bound.finite := by</span>
+<span id="L651"><a href="#L651"> 651</a>   intro h</span>
+<span id="L652"><a href="#L652"> 652</a>   obtain ⟨A, _, _, _, _, _, hsol⟩ := h</span>
+<span id="L653"><a href="#L653"> 653</a>   obtain ⟨w, _, _, hnot⟩ := terminating_fails_on_large_rings A 0</span>
+<span id="L654"><a href="#L654"> 654</a>   exact hnot (hsol w trivial)</span>
+<span id="L655"><a href="#L655"> 655</a> </span>
+<span id="L656"><a href="#L656"> 656</a> /-! ## The crash-tolerant terminating exploration of a ring -/</span>
+<span id="L657"><a href="#L657"> 657</a> </span>
+<span id="L658"><a href="#L658"> 658</a> /-- **The model of the crash-tolerant terminating exploration of a ring.**  A ring of `n` nodes</span>
+<span id="L659"><a href="#L659"> 659</a> with `f + 2` robots with lights, of any number of colours, with visibility `φ = 1`; the algorithm</span>
+<span id="L660"><a href="#L660"> 660</a> chooses the initial pattern; at most `f` of the robots crash.  The goal is crash-tolerant</span>
+<span id="L661"><a href="#L661"> 661</a> terminating exploration: every fault-free execution terminates, and every execution in which at</span>
+<span id="L662"><a href="#L662"> 662</a> most `f` robots crash visits every node.</span>
+<span id="L663"><a href="#L663"> 663</a> </span>
+<span id="L664"><a href="#L664"> 664</a> The instance of the model is the size of the ring; the degenerate ring of zero nodes is</span>
+<span id="L665"><a href="#L665"> 665</a> harmless, the theorems being about the large rings.</span>
+<span id="L666"><a href="#L666"> 666</a> </span>
+<span id="L667"><a href="#L667"> 667</a> **Fidelity.**  The survey&#x27;s data has **no** variant with faults and a terminating goal: this</span>
+<span id="L668"><a href="#L668"> 668</a> task is the question left open at the end of [Ooshita2024Crash] (*what is the minimum number of</span>
+<span id="L669"><a href="#L669"> 669</a> robots and colours to achieve terminating exploration?*) and answered in the report</span>
+<span id="L670"><a href="#L670"> 670</a> `proof/crash-terminating.md`.  The assumptions of the model are therefore the survey&#x27;s, for the</span>
+<span id="L671"><a href="#L671"> 671</a> variant &quot;Rings, FSYNC, terminating, φ = 1&quot;, with the `faults` axis set to `crash`; **no</span>
+<span id="L672"><a href="#L672"> 672</a> generated obligation of `Claims` has these assumptions**, and the theorems over this model are</span>
+<span id="L673"><a href="#L673"> 673</a> stated in the shapes of the Framework.</span>
+<span id="L674"><a href="#L674"> 674</a> </span>
+<span id="L675"><a href="#L675"> 675</a> **Why this model, and not the generated one.**  The axis value the generated models lack is</span>
+<span id="L676"><a href="#L676"> 676</a> exactly this one: **no variant of the survey has `faults = crash` together with the goal</span>
+<span id="L677"><a href="#L677"> 677</a> `terminating`**, so no `MobilityMatters/Survey/ExplorationLuminous/Models.lean` has a model of</span>
+<span id="L678"><a href="#L678"> 678</a> it.  (The generated model of the variant &quot;Rings, FSYNC, perpetual, up to `f` crashes&quot; is</span>
+<span id="L679"><a href="#L679"> 679</a> `model_ring_fsync_perpetual_crash`, and its goal is the *perpetual* one.)  The model above adds</span>
+<span id="L680"><a href="#L680"> 680</a> the crash set and the initial pattern, as the question of [Ooshita2024Crash] needs them. -/</span>
+<span id="L681"><a href="#L681"> 681</a> def crashTerminatingModel (f : ℕ) : Model where</span>
+<span id="L682"><a href="#L682"> 682</a>   assumptions := (Claims.exploration_luminous.assumptions_ring_fsync_stop.map fun p =&gt;</span>
+<span id="L683"><a href="#L683"> 683</a>     if p.1 = &quot;faults&quot; then (&quot;faults&quot;, &quot;crash&quot;) else p)</span>
+<span id="L684"><a href="#L684"> 684</a>   World := ℕ</span>
+<span id="L685"><a href="#L685"> 685</a>   Algo := TerminatingAlgo (f + 2)</span>
+<span id="L686"><a href="#L686"> 686</a>   goal A w := MobilityMatters.Theorems.RingCrashTerminating.Solves A.algo 1 f w A.pattern</span>
+<span id="L687"><a href="#L687"> 687</a>   Solves A w := MobilityMatters.Theorems.RingCrashTerminating.Solves A.algo 1 f w A.pattern</span>
+<span id="L688"><a href="#L688"> 688</a>   team _ := f + 2</span>
+<span id="L689"><a href="#L689"> 689</a>   size w := w</span>
+<span id="L690"><a href="#L690"> 690</a>   edges w := w</span>
+<span id="L691"><a href="#L691"> 691</a>   degree _ := 2</span>
+<span id="L692"><a href="#L692"> 692</a>   agents _ := f + 2</span>
+<span id="L693"><a href="#L693"> 693</a>   colours A := A.colours</span>
+<span id="L694"><a href="#L694"> 694</a>   bits _ _ := 0</span>
+<span id="L695"><a href="#L695"> 695</a>   time _ _ := 0</span>
+<span id="L696"><a href="#L696"> 696</a> </span>
+<span id="L697"><a href="#L697"> 697</a> /-- **The assumptions of the model `crashTerminatingModel`**: the survey&#x27;s, for the variant</span>
+<span id="L698"><a href="#L698"> 698</a> &quot;Rings, FSYNC, terminating, φ = 1&quot;, with the `faults` axis set to `crash`.  This is the variant</span>
+<span id="L699"><a href="#L699"> 699</a> &quot;Rings, FSYNC, terminating, up to `f` crashes&quot;, which the survey&#x27;s data does not record: it is</span>
+<span id="L700"><a href="#L700"> 700</a> the question left open at the end of [Ooshita2024Crash]. -/</span>
+<span id="L701"><a href="#L701"> 701</a> theorem crashTerminatingModel_assumptions (f : ℕ) :</span>
+<span id="L702"><a href="#L702"> 702</a>     (crashTerminatingModel f).assumptions =</span>
+<span id="L703"><a href="#L703"> 703</a>       [(&quot;direction&quot;, &quot;undirected&quot;), (&quot;dynamics&quot;, &quot;static&quot;), (&quot;faults&quot;, &quot;crash&quot;), (&quot;goal&quot;, &quot;terminating&quot;),</span>
+<span id="L704"><a href="#L704"> 704</a>        (&quot;memory&quot;, &quot;lights&quot;), (&quot;network&quot;, &quot;ring&quot;), (&quot;scheduler&quot;, &quot;fsync&quot;)] := by</span>
+<span id="L705"><a href="#L705"> 705</a>   rfl</span>
+<span id="L706"><a href="#L706"> 706</a> </span>
+<span id="L707"><a href="#L707"> 707</a> /-- **`f + 2` robots do not solve crash-tolerant terminating exploration of a ring**, in the</span>
+<span id="L708"><a href="#L708"> 708</a> model `crashTerminatingModel`: for every algorithm, and for every threshold `n₀`, there is a</span>
+<span id="L709"><a href="#L709"> 709</a> ring of at least `n₀` nodes on which the algorithm fails, whatever the number of colours and</span>
+<span id="L710"><a href="#L710"> 710</a> whatever the initial pattern.</span>
+<span id="L711"><a href="#L711"> 711</a> </span>
+<span id="L712"><a href="#L712"> 712</a> This is the theorem of the library (`RingCrashTerminating.not_solves`), the main theorem of the</span>
+<span id="L713"><a href="#L713"> 713</a> report `proof/crash-terminating.md` (Theorem A): the additional robot of [Ooshita2024Crash] is</span>
+<span id="L714"><a href="#L714"> 714</a> necessary, for every `f`. -/</span>
+<span id="L715"><a href="#L715"> 715</a> theorem crash_terminating_fails_on_large_rings (f : ℕ) :</span>
+<span id="L716"><a href="#L716"> 716</a>     FailsOnLargeRings (crashTerminatingModel f) := by</span>
+<span id="L717"><a href="#L717"> 717</a>   intro alg n₀</span>
+<span id="L718"><a href="#L718"> 718</a>   by_contra hcon</span>
+<span id="L719"><a href="#L719"> 719</a>   have h1 : ∀ n : ℕ, n₀ ≤ n → (crashTerminatingModel f).Solves alg n := by</span>
+<span id="L720"><a href="#L720"> 720</a>     intro n hn</span>
+<span id="L721"><a href="#L721"> 721</a>     by_contra hn&#x27;</span>
+<span id="L722"><a href="#L722"> 722</a>     exact hcon ⟨n, trivial, hn, hn&#x27;⟩</span>
+<span id="L723"><a href="#L723"> 723</a>   exact (MobilityMatters.Theorems.RingCrashTerminating.not_solves f 1 alg.algo alg.pattern) ⟨n₀, h1⟩</span>
+<span id="L724"><a href="#L724"> 724</a> </span>
+<span id="L725"><a href="#L725"> 725</a> /-- **Three robots with two colours do not solve crash-tolerant terminating exploration of a</span>
+<span id="L726"><a href="#L726"> 726</a> ring**, in the model `crashTerminatingModel 1`.</span>
+<span id="L727"><a href="#L727"> 727</a> </span>
+<span id="L728"><a href="#L728"> 728</a> The statement is the `Question` shape of the Framework, that is, the negation of the survey&#x27;s</span>
+<span id="L729"><a href="#L729"> 729</a> claim that some algorithm with at most three agents and at most two colours meets the goal in</span>
+<span id="L730"><a href="#L730"> 730</a> every instance.</span>
+<span id="L731"><a href="#L731"> 731</a> </span>
+<span id="L732"><a href="#L732"> 732</a> **Fidelity.**  The goal of the model is **stronger** than the survey&#x27;s goal of the variant</span>
+<span id="L733"><a href="#L733"> 733</a> &quot;Rings, FSYNC, terminating, φ = 1&quot;, which records no fault: the exploration must also survive a</span>
+<span id="L734"><a href="#L734"> 734</a> crash.  The theorem therefore does not by itself refute the survey&#x27;s fault-free claim; it</span>
+<span id="L735"><a href="#L735"> 735</a> refutes its crash-tolerant reading, which is the question of [Ooshita2024Crash] and the answer</span>
+<span id="L736"><a href="#L736"> 736</a> of the report `proof/crash-terminating.md`.  The number of robots of the model is `f + 2 = 3`,</span>
+<span id="L737"><a href="#L737"> 737</a> the team of the survey&#x27;s claim. -/</span>
+<span id="L738"><a href="#L738"> 738</a> theorem crash_terminating_answered :</span>
+<span id="L739"><a href="#L739"> 739</a>     Question (crashTerminatingModel 1) (Bound.atMost (fun _ =&gt; 3)) (Bound.atMost (fun _ =&gt; 2))</span>
+<span id="L740"><a href="#L740"> 740</a>       Bound.finite Bound.finite := by</span>
+<span id="L741"><a href="#L741"> 741</a>   intro h</span>
+<span id="L742"><a href="#L742"> 742</a>   obtain ⟨A, _, _, _, _, _, hsol⟩ := h</span>
+<span id="L743"><a href="#L743"> 743</a>   obtain ⟨w, _, _, hnot⟩ := crash_terminating_fails_on_large_rings 1 A 0</span>
+<span id="L744"><a href="#L744"> 744</a>   exact hnot (hsol w trivial)</span>
+<span id="L745"><a href="#L745"> 745</a> </span>
+<span id="L746"><a href="#L746"> 746</a> end MobilityMatters.Formalization.ObligationsRing</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

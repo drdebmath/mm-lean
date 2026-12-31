@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Findings on [Navarra2025Oblivious] — 12 Nov 2026 · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-gathering-oblivious-graphs">Gathering by oblivious robots on graphs</a><span aria-hidden="true">›</span><span>Findings on [Navarra2025Oblivious] — 12 Nov 2026</span></nav>
+<header class="rep-head">
+<h1>Findings on [Navarra2025Oblivious] — 12 Nov 2026</h1>
+<div class="row">
+<span class="badge ">Note to the authors</span>
+<span class="muted rep-links">survey: <a href="https://debasishpattanayak.com/mobility-matters/#/problem/gathering-oblivious-graphs">gathering-oblivious-graphs</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/navarra2025-findings.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">4 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#1-a-missing-unsolvable-start-k-4-on-the-5-ring-theorem-iii-3-theorem-v-1">1. A missing unsolvable start: <code>k = 4</code> on the 5-ring (Theorem III.3, Theorem V.1)</a><a href="#2-lemma-v-1-the-statement-holds-one-step-of-the-proof-does-not">2. Lemma V.1: the statement holds, one step of the proof does not</a><a href="#3-the-time-bound-n-3-epochs-theorem-v-1">3. The time bound <code>n − 3</code> epochs (Theorem V.1)</a><a href="#literature-check-12-nov-2026-coordinator">Literature check, 12 Nov 2026 (coordinator)</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p><b>For the authors of "Oblivious robots gathering on rings under round robin" (Navarra, Piselli; arXiv v2).</b>  While machine-checking Theorem V.1 in Lean 4 with Mathlib, we found one missing unsolvable start, one false step in the proof of Lemma V.1, and a time bound that fails on the 6-ring under one reading of "epochs".  Theorem V.1 itself — GATHERRING gathers every start outside the (amended) set UC in <code>O(n)</code> epochs — is now proved in Lean for every ring, with standard axioms only.  Lean files: <code>MobilityMatters/Survey/GatheringObliviousGraphs/RingRR*.lean</code>. Simulations: <code>search/gathering-ring-rr/</code>.  GATHERRING is read from Tables I–III as in <code>RingRRRule.grMove</code> (Lean) and <code>gring.py</code> (an independent Python implementation of the same reading).  <b>Not read:</b> the follow-up arXiv:2511.08222, which may already address these points.</p><section id="1-a-missing-unsolvable-start-k-4-on-the-5-ring-theorem-iii-3-theorem-v-1"><header><h2>1. A missing unsolvable start: <code>k = 4</code> on the 5-ring (Theorem III.3, Theorem V.1)</h2></header><div class="prose"><p>Start: 5-ring, robots <code>r0, r1</code> on <code>v0</code>, <code>r2</code> on <code>v1</code>, <code>r3</code> on <code>v3</code> (occupied <code>{v0, v1, v3}</code>, a tower next to another occupied node).  Theorem III.3 calls this shape unsolvable only for <code>k ≥ 5</code>.  Under the order <code>r0, r2, r1, r3</code> GATHERRING swaps the two nodes of the pair forever (<code>proof/navarra2025-five-ring-k4.md</code>, the 8-round cycle).  <b>No rule</b> gathers it: <code>RingRRFive.no_rule_gathers_five_four</code> (a kernel-checked decision tree over the rule's answers, 352 nodes); <code>RingRRFive.five_four_admitted_unsolved</code>, <code>RingRRFive.fiveRingException_start</code>. <b>Correction:</b> in Theorem III.3 read <code>k ≥ 4</code>.  With it, Theorem V.1 holds on the 5-ring: <code>RingRRSmall.five_pair</code> (one robot on each node of the pair: the pair merges into <code>p</code>) and <code>RingRRSmall.five_four</code> (four single robots).</p></div></section><section id="2-lemma-v-1-the-statement-holds-one-step-of-the-proof-does-not"><header><h2>2. Lemma V.1: the statement holds, one step of the proof does not</h2></header><div class="prose"><p>The statement ("from <code>C</code> in <code>T1</code>, in less than <code>n</code> epochs, a configuration in <code>T2</code>, <code>T4</code> or <code>T5</code>") holds in simulation with room to spare: longest stay in <code>T1</code> over every start of the class, every order and every adversary choice is at most 1 epoch at <code>(n, k) = (6, 3), (6, 4), (7, 4), (8, 4), (8, 5)</code>; 2 at <code>(9, 4), (9, 5), (10, 4)</code>; 2.5 at <code>(11, 4)</code>; 2.6 at <code>(11, 5)</code>; 3 at <code>(12, 4)</code> (<code>t1stay.py</code>).  The proof's step "the biggest hole is enlarged" in each epoch of <code>T1</code> (and "at the end of the first epoch … one unique biggest hole") is <b>false</b>:</p><p>11-ring, 8 robots <code>a</code> on 2; <code>b1, b2</code> on 3; <code>c</code> on 6; <code>d1, d2</code> on 7; <code>e1, e2</code> on 10.  Holes <code>{0,1}</code>, <code>{4,5}</code>, <code>{8,9}</code> (three biggest, size 2).  Order <code>d1, c, d2, b1, a, e1, e2, b2</code>: rounds 1–5 swap robots inside the islands (each end steps away from its own biggest hole onto the other end); round 6, <code>e1</code> between two biggest holes steps into <code>{8,9}</code> (adversary's choice); round 7, <code>e2</code> steps to node 0 and node 10 empties; round 8, <code>b2</code> <code>3 → 2</code>.  Every configuration is in <code>T1</code>; the biggest hole is still of size 2 after the epoch (<code>proof/gatherring-lemma-v1.md</code> §S5; replayed by <code>v1_window.py example</code>).  Smallest: no such epoch for <code>n ≤ 10</code>.</p><p>What is true, and proved in Lean (<code>RingRRV1.lean</code>): <b>Theorem A</b> (<code>thmA</code>, <code>grow_window</code>): an epoch that stays in case (iii) or in case (i) with one biggest hole grows the biggest hole; <b>Proposition C</b> (<code>into_window</code>): from case (i) with several biggest holes, a robot steps into one within an epoch; <b>landing</b> (<code>land_step</code>, <code>inv_of_land</code>): a step out of <code>T1</code> (outside two holes of size 1) always keeps two holes, so it reaches <code>T4</code> or <code>T5</code>, never <code>o2</code>/<code>o3</code>; <b>exit bound</b> (<code>t1_exit</code>, <code>v1Hyp</code>): <code>T1</code> (outside two holes of size 1) is left within <code>k(6n + 4)</code> rounds, by a potential (size of the biggest hole; uniqueness; number of nodes of biggest holes) that never grows and drops every two epochs.  This is <code>O(n)</code> epochs, not "less than <code>n</code>".</p></div></section><section id="3-the-time-bound-n-3-epochs-theorem-v-1"><header><h2>3. The time bound <code>n − 3</code> epochs (Theorem V.1)</h2></header><div class="prose"><p>Proved in Lean: at most <code>7n + 14</code> epochs (<code>k(7n + 12) + 2</code> rounds; <code>RingRRClass.time_le</code>; rows <code>RingRRClass.obligation_Navarra2025Oblivious_ring_rr_0</code>, <code>…_distinct_0</code>), and <code>Ω(n)</code> for every rule (<code>RingRRDistance.time_ge</code>).  Exhaustive simulation (worst over starts, orders and adversary choices; <code>worst.py</code>):</p><div class="table-wrap"><table><thead><tr><th><code>n</code></th><th><code>k</code></th><th>worst rounds</th><th><code>(n − 3)·k</code></th><th></th></tr></thead><tbody><tr><td>6</td><td>5 (one robot per node, one empty node)</td><td>18</td><td>15</td><td><b>exceeds</b></td></tr><tr><td>6</td><td>6 (full ring)</td><td>22</td><td>18</td><td><b>exceeds</b></td></tr><tr><td>6</td><td>3, 4</td><td>7, 12</td><td>9, 12</td><td></td></tr><tr><td>7</td><td>4, 5, 6, 7</td><td>13, 19, 24, 28</td><td>16, 20, 24, 28</td><td>equal at <code>k = 6, 7</code></td></tr><tr><td>8</td><td>5, 6, 7</td><td>22, 29, 35</td><td>25, 30, 35</td><td>equal at <code>k = 7</code></td></tr><tr><td>9</td><td>6, 7</td><td>33, 41</td><td>36, 42</td><td></td></tr><tr><td>10</td><td>6, 7</td><td>35, 46</td><td>42, 49</td><td></td></tr></tbody></table></div><p>Also <code>n = 5</code>, <code>k ≤ 6</code>: within <code>2k</code>.  The 6-ring run with <code>k = 5</code>, start <code>0, 1, 2, 3, 4</code>, order <code>0, 2, 4, 1, 3</code>: rounds 0–2 nobody moves (ends, and the node farthest from the hole, by the 6-ring rule of <code>m2</code>); round 3 robot 1 steps <code>1 → 2</code> away from the hole; then <code>T1</code> (rounds 4–6), <code>T4</code> (7–11), <code>T5</code>–<code>T7</code> (12–16); gathered on node 1 at round 18, inside the fourth epoch.</p><p>So: <b>for <code>n ≥ 7</code>, <code>n − 3</code> looks right and tight</b> (reached exactly at <code>(7, 6)</code>, <code>(7, 7)</code>, <code>(8, 7)</code>) <b>but unproved</b>; <b>on the 6-ring it is wrong by one epoch</b> if "in at most <code>n − 3</code> epochs" means within <code>(n − 3)k</code> rounds (both excesses go through the 6-ring special case of move <code>m2</code>).  Counting only the epochs completed before gathering (Lean's <code>epochTime</code>), the two 6-ring runs take 3 epochs and the bound holds.  These are simulation results, not Lean proofs.</p></div></section><section id="literature-check-12-nov-2026-coordinator"><header><h2>Literature check, 12 Nov 2026 (coordinator)</h2></header><div class="prose"><p>arXiv:2511.08222 (Cicerone, Di Fonso, Di Stefano, Navarra, 11 Nov 2025, "Gathering in Vertex- and Edge-Transitive Graphs without Multiplicity Detection under Round Robin") was checked from its abstract page: it treats infinite grids and hypercubes under round robin, not rings, and its abstract mentions no correction of the ring paper. Only the abstract page was read, not the full text; no erratum for the ring results was found.</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/navarra2025-findings.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

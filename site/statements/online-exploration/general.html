@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbitrary weighted graphs · Online exploration of weighted graphs: statements side by side · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.pl-head{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:0 0 6px}
+.pl-variant{margin:38px 0 0}
+.pl-variant>h2{margin:0 0 4px;font-size:1.25rem}
+.pl-asm{display:flex;flex-wrap:wrap;gap:4px 6px;margin:0 0 14px}
+.pl-asm span{font:12px/1.5 var(--mono);padding:1px 7px;border:1px solid var(--line);background:var(--bg-sunken);border-radius:var(--radius-sm)}
+.pl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;border-radius:var(--radius)}
+.pl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:860px){.pl-cols{grid-template-columns:minmax(0,1fr)}}
+.pl-cols>div{padding:12px 16px;min-width:0}
+.pl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.pl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.pl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.pl-lab .k{color:var(--accent)}
+.pl-text{margin:0;font-size:.95rem;line-height:1.55;overflow-wrap:anywhere}
+.pl-text .ref{font-family:var(--mono);font-size:.82rem}
+.pl-cols pre{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;overflow-x:auto;background:var(--bg-code);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.pl-cols pre code{white-space:inherit}
+.pl-more{margin:4px 0 0}
+.pl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.pl-foot{overflow-wrap:anywhere;min-width:0}
+.pl-foot>*{min-width:0}
+.pl-row,.pl-cols{min-width:0;max-width:100%}
+.pl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.pl-note code{font-size:.78rem}
+.pl-none{font-size:.9rem;color:var(--muted);margin:0}
+.pl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg)}
+.pl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.pl-foot .st-proved{color:var(--tight)}
+.pl-foot .st-restricted{color:var(--near)}
+.pl-foot .st-refuted{color:var(--open)}
+.pl-foot .st-vacuous,.pl-foot .st-stated,.pl-foot .st-none{color:var(--muted)}
+.pl-foot a{font-family:var(--mono);font-size:.78rem}
+.pl-filter{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:18px 0 0}
+.pl-filter input{font:inherit;font-size:.9rem;padding:5px 8px;border:1px solid var(--line-strong);background:var(--bg-elev);color:var(--fg);border-radius:var(--radius-sm);width:min(100%,320px)}
+.pl-filter button{font:inherit;font-size:.82rem;padding:4px 10px;border:1px solid var(--line-strong);background:transparent;color:var(--fg);border-radius:999px;cursor:pointer}
+.pl-filter button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.pl-toc{columns:2 260px;margin:10px 0 0;padding:0;list-style:none;font-size:.9rem}
+.pl-toc li{margin:2px 0;break-inside:avoid}
+.pl-fams{width:100%;border-collapse:collapse;margin-top:18px}
+.pl-fams th,.pl-fams td{text-align:left;padding:7px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.pl-empty{margin:18px 0 0;color:var(--muted)}
+.pl-sum{margin:0;font-size:.88rem}
+.pl-vars{list-style:none;margin:18px 0 0;padding:0}
+.pl-v{padding:12px 0 10px;border-bottom:1px solid var(--line);min-width:0}
+.pl-v-head{display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:space-between;align-items:baseline;margin:0 0 6px}
+.pl-v-head a{font-weight:600;overflow-wrap:anywhere;min-width:0}
+.pl-v-n{font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.pl-v .pl-asm{margin:0}
+.pl-pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:30px 0 12px}
+.pl-pn a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);background:var(--bg-elev);text-decoration:none;overflow-wrap:anywhere;min-width:0;border-radius:var(--radius)}
+.pl-pn a.next{text-align:right}
+.pl-pn-l{font:var(--label);color:var(--muted)}
+@media (max-width:560px){.pl-pn{grid-template-columns:minmax(0,1fr)}.pl-pn>span:empty{display:none}}
+.pl-fams th.n,.pl-fams td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="../../index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../../index.html">Home</a>
+      <a href="../../results/index.html">Results</a>
+      <a href="../../open-problems.html">Open Problems</a>
+      <a href="../../false-results.html">Refutations</a>
+      <a href="../../reports.html">Reports</a>
+      <a href="../../lean.html">Lean</a>
+      <a href="../../assumptions/index.html">Assumptions</a>
+      <div class="nav-more has-active"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="../../progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="../../graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="../../explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="../../statements/index.html" class="active" aria-current="page">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="../../lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="../../verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="../../library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="../../search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="../../index.html">Home</a><span aria-hidden="true">›</span><a href="../index.html">Statements</a><span aria-hidden="true">›</span><a href="../online-exploration.html">Online exploration of weighted graphs</a><span aria-hidden="true">›</span><span>Arbitrary weighted graphs</span></nav>
+<header><div class="eyebrow">Online exploration of weighted graphs · variant 5 of 7</div><h1>Arbitrary weighted graphs</h1>
+<p class="lede">The 9 entries of the survey for this variant, in the survey's words on the left and as a Lean
+statement on the right. Under each: its status in the ledger and the theorems of the library that use it.</p></header>
+<div class="pl-filter"><input type="search" id="pl-q" placeholder="Filter: a paper, a word, a name" aria-label="Filter the entries"><button type="button" data-st="all" aria-pressed="true">All</button><button type="button" data-st="proved" aria-pressed="false">Proved in Lean 5</button><button type="button" data-st="none" aria-pressed="false">Not stated in Lean 4</button></div><p class="pl-empty" id="pl-empty" hidden>No entry matches the filter.</p>
+<section class="pl-variant" id="v-General"><div class="pl-asm" aria-label="Assumptions"><span>direction = undirected</span><span>dynamics = static</span><span>node-ids = labelled</span></div><article class="pl-row" data-status="proved" id="obligation_Baligacs2026Constant_general_0"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Result</span><a href="https://arxiv.org/abs/2612.00170"><span class="ref" title="Constant-competitive online graph exploration">[Baligács, Coester, Zbysiński 2026]</span></a></p><p class="pl-text">- agents, memory -, time $O(1)$.  Theorem 1 (preprint): deterministic algorithm $\mathrm{Traverse}_{\alpha,\delta}$ modifies Blocking by maintaining, at each power-of-two scale $W$, pairwise disjoint clusters of explored nodes of diameter at most $2\alpha W$ organised into cluster paths; a boundary edge of weight $W$ is eligible only if it is not $\delta$-dominated and its explored endpoint lies outside all scale-$W$ clusters or in an endpoint cluster. For any constants $\alpha \ge 64$ and $\delta \ge 5\alpha + 3$, the cost is at most $(2\delta+2)\cdot 56\cdot\mathrm{OPT}$ on power-of-two weights (Observations 2 and 5, Lemmas 3, 4, 6 and 8, Theorem 9), losing at most a factor 2 to contract zero-weight components and round positive weights up to powers of two. Needs no knowledge of $n$ and allows weight-0 edges. Resolves the open question of Kalyanasundaram and Pruhs [Kalyanasundaram1994Constructing].</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><pre class="pl-code"><code><span class="kw">def</span> <span class="def">obligation_Baligacs2026Constant_general_0</span> (M : Model) : <span class="kw">Prop</span> :=
+  ClaimT M (Bound.finite) (Bound.finite) (Bound.finite) (Bound.bigO (<span class="kw">fun</span> w =&gt; <span class="num">1</span>))</code></pre><p class="pl-note">Read on the admitted instances (<code>ClaimT</code>, defect queue item 30):</p><details class="pl-more"><summary>How it is formalised</summary><p class="pl-note">a <code>Claim</code> would read the memory and time bounds on every world of the model.</p></details></div></div><div class="pl-foot"><span class="st st-proved">Proved in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/OnlineExploration/General.lean#L43">obligation_Baligacs2026Constant_general_0</a></div></article><article class="pl-row" data-status="proved" id="obligation_Baligacs2026Sublogarithmic_general_1"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Result</span><a href="https://arxiv.org/abs/2611.14827"><span class="ref" title="Sublogarithmic Online Graph Exploration">[Baligács 2026]</span></a></p><p class="pl-text">- agents, memory -, time $O(\log n/\log\log n)$.  Theorem 2, proved as Theorem 9: Adaptive-hDFS runs Threshold-hDFS$_b$ with $b = \max\{2, \sqrt{\log N}\}$ for a guess $N$ of $n$, and restarts with the guess $N^2$ once more than $N$ nodes are known, so $n$ need not be known. Threshold-hDFS$_b$ modifies the hierarchical depth-first search of Megow, Mehlhorn and Schweitzer (2012, as reported): the thresholds are powers of $b$, the agent explores the component of edges of weight at most $W$ by a depth-first search between components of lighter edges, and inside an explored component it follows a tour of a minimum spanning tree for the original weights, so $b$ may grow with $n$. It is $O(b + \log n/\log b)$-competitive (Theorem 4), and this is tight for the algorithm (Remark 8). Edges of weight 0 are allowed. Found independently of [Klimm2026Sublogarithmic] and posted on the same day; neither cites the other. No leading constant is stated.</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><pre class="pl-code"><code><span class="kw">def</span> <span class="def">obligation_Baligacs2026Sublogarithmic_general_1</span> (M : Model) : <span class="kw">Prop</span> :=
+  ∃ (alg : M.Algo) (C : ℝ), <span class="num">0</span> &lt; C ∧
+      MeetsOn M (M.admits alg) .finite .finite .finite alg ∧
+      ∀ w, M.admits alg w → M.timeBounded alg w ∧
+        <span class="kw">let</span> n : ℝ := ↑(max <span class="num">3</span> (M.size w))
+        (M.time alg w : ℝ) ≤ C * (Real.log n / Real.log (Real.log n)) + C</code></pre><p class="pl-note">A review (GN2), Baligacs2026Sublogarithmic Theorem 2, PDF p.</p><details class="pl-more"><summary>How it is formalised</summary><p class="pl-note">3. The upper bound compares the model's time measure to the real function ln n / ln ln n. For n &lt; 3 the bound uses its value at 3, giving a finite bound on these instances too. The algorithm must solve every admitted instance with bounded time.</p></details></div></div><div class="pl-foot"><span class="st st-proved">Proved in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/OnlineExploration/General.lean#L51">obligation_Baligacs2026Sublogarithmic_general_1</a></div></article><article class="pl-row" data-status="proved" id="obligation_Klimm2026Sublogarithmic_general_2"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Result</span><a href="https://arxiv.org/abs/2611.14755"><span class="ref" title="A Sublogarithmic Competitive Algorithm for Online Graph Exploration">[Klimm 2026]</span></a></p><p class="pl-text">- agents, memory -, time $(2+o(1))\,\ln n/\ln\ln n$.  Conditions the survey records for this result: positive weights (Section 2).  Theorem 7 for known $n$, with base $\max\{2, \ln n/(\ln\ln n)^2\}$; without knowing $n$, restarts with growing guesses give $(4+o(1))\ln n/\ln\ln n$ (Theorem 11(b)), and a randomly shifted schedule gives $(2+o(1))\ln n/\ln\ln n$ in expectation against an oblivious adversary (Theorems 9 and 11(a)). The algorithm hDFS$^*_b$ rests on the same idea as [Baligacs2026Sublogarithmic]: weight classes with base $b$ define the hierarchy of hierarchical depth-first search, but inside a fully visited component the agent follows a depth-first tour of a minimum spanning tree for the original weights, so only crossings between components pay for rounding. For every base the algorithm is $\Omega(\log n/\log\log n)$-competitive, and the constant 2 is attained for the chosen base (Theorem 10). If all weights lie in a known range $[1, 2^{\sigma}]$ (their $k$), base $\sigma/\log_2\sigma$ gives $O(\sigma/\log\sigma)$ without knowing $n$ (Theorem 8), against $O(\sigma)$ for power-of-two hierarchical depth-first search. Found independently of [Baligacs2026Sublogarithmic] and posted on the same day; neither cites the other. Klimm states the leading constants and adds the randomized and weight-range versions.</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><pre class="pl-code"><code><span class="kw">def</span> <span class="def">obligation_Klimm2026Sublogarithmic_general_2</span> (M : Model) : <span class="kw">Prop</span> :=
+  ∃ (alg : M.Algo) (C : ℝ), <span class="num">0</span> &lt; C ∧
+      MeetsOn M (M.admits alg) .finite .finite .finite alg ∧
+      ∀ w, M.admits alg w → M.timeBounded alg w ∧
+        <span class="kw">let</span> n : ℝ := ↑(max <span class="num">3</span> (M.size w))
+        (M.time alg w : ℝ) ≤ C * (Real.log n / Real.log (Real.log n)) + C</code></pre><p class="pl-note">A review (GN3), Klimm2026Sublogarithmic Theorems 7 and 11(b), PDF p.</p><details class="pl-more"><summary>How it is formalised</summary><p class="pl-note">2, Table 1. The upper bound compares the model's time measure to the real function ln n / ln ln n. For n &lt; 3 the bound uses its value at 3, giving a finite bound on these instances too. The algorithm must solve every admitted instance with bounded time. The leading constant 2 and o(1) term for known n are outside this order claim. The deterministic unknown-n result has the same order.</p></details></div></div><div class="pl-foot"><span class="st st-proved">Proved in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/OnlineExploration/General.lean#L65">obligation_Klimm2026Sublogarithmic_general_2</a></div></article><article class="pl-row" data-status="proved" id="obligation_Baligacs2026Exploration_general_3"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Result</span><a href="https://doi.org/10.1016/j.jcss.2025.103725"><span class="ref" title="Exploration of graphs with excluded minors">[Baligács, Disser, Heinrich et al. 2026]</span></a></p><p class="pl-text">- agents, memory -, time $O(\log n)$.  Current best until 2026. Theorem 2 (Corollary 13c): Blocking with parameter $\log n$. The same ratio as the nearest-neighbour rule of Rosenkrantz, Stearns and Lewis (1977) and hierarchical depth-first search of Megow, Mehlhorn and Schweitzer (2012), as reported; neither paper is in the bibliography.</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><pre class="pl-code"><code><span class="kw">def</span> <span class="def">obligation_Baligacs2026Exploration_general_3</span> (M : Model) : <span class="kw">Prop</span> :=
+  ClaimT M (Bound.finite) (Bound.finite) (Bound.finite) (Bound.bigO (<span class="kw">fun</span> w =&gt; Nat.log2 (M.size w)))</code></pre><p class="pl-note">Read on the admitted instances (<code>ClaimT</code>, defect queue item 30):</p><details class="pl-more"><summary>How it is formalised</summary><p class="pl-note">a <code>Claim</code> would read the memory and time bounds on every world of the model.</p></details></div></div><div class="pl-foot"><span class="st st-proved">Proved in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/OnlineExploration/General.lean#L75">obligation_Baligacs2026Exploration_general_3</a></div></article><article class="pl-row" data-status="none" id="General-78"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Lower bound</span><a href="https://arxiv.org/abs/2607.15113"><span class="ref" title="A lower bound of 4 for online graph exploration">[Baligács 2026]</span></a></p><p class="pl-text">on the measure <code>time</code>: at least 4.  Bottleneck: online graph revelation.  Theorem 1, improving $10/3$ of Birx, Disser, Hopp and Karousatou (2021), as reported. Depth-first search that ignores the weights is 4-competitive on the construction, so its analysis is tight. Additive constants do not change the ratio of the problem (Observation 3).</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><p class="pl-note">The precondition: deterministic algorithms; the adversary builds the graph as the agent explores it.</p><details class="pl-more"><summary>Why it is not stated</summary><p class="pl-note">The precondition: holds on subcubic planar graphs (Theorem 1). The precondition: holds even if the agent is told $n$, if it learns only the identifiers and weights of the edges at a node and not the identifiers of the neighbours, and if the weights satisfy the triangle inequality: none of these changes the competitive ratio (Proposition 2, Corollary 5). Not stated: <code>NeedsTime</code> constrains natural time on every instance. Baligacs2026Lower Theorem 1 (PDF p. 2) bounds the supremum of the real competitive ratio for deterministic algorithms with subcubic planar witnesses. See tasks 301 and 152.</p></details></div></div><div class="pl-foot"><span class="st st-none">Not stated in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/OnlineExploration/General.lean#L78">source</a></div></article><article class="pl-row" data-status="proved" id="obligation_optimal_time_general_upper"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Optimality</span></p><p class="pl-text">the measure <code>time</code> is tight.  Both constant: at least 4 [Baligacs2026Lower] against $O(1)$ [Baligacs2026Constant], both preprints. With the smallest parameters it allows, the proof of [Baligacs2026Constant] gives at most $72\,576$ (our arithmetic). The peer-reviewed bounds are $10/3$ [Birx2021Improved] against $O(\log n)$ [Baligacs2026Exploration]. The exact constant is open.</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><pre class="pl-code"><code><span class="kw">def</span> <span class="def">obligation_optimal_time_general_upper</span> (M : Model) : <span class="kw">Prop</span> :=
+  ClaimT M (Bound.finite) (Bound.finite) (Bound.finite) (Bound.bigO (<span class="kw">fun</span> w =&gt; <span class="num">1</span>))</code></pre><p class="pl-note">Read on the admitted instances (<code>ClaimT</code>, defect queue item 30):</p><details class="pl-more"><summary>How it is formalised</summary><p class="pl-note">a <code>Claim</code> would read the memory and time bounds on every world of the model. <b>One half only</b> (repair 6, <code>TightnessLedger.json</code>): the upper half of the tightness is stated, under the name <code>obligation_optimal_time_general_upper</code>; the lower half is NOT STATED: the lower bound <code>obligation_lb_Baligacs2026Lower_general_0</code> on the measure is withdrawn by review. The survey's "tight" is therefore not a proposition of this file.</p></details></div></div><div class="pl-foot"><span class="st st-proved">Proved in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/OnlineExploration/General.lean#L92">obligation_optimal_time_general_upper</a></div></article><article class="pl-row" data-status="none" id="General-95"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Open question</span></p><p class="pl-text">Narrow the gap between the deterministic lower bound 4 [Baligacs2026Lower] and the constant competitive ratio of [Baligacs2026Constant] (preprint), where the proof gives $(2\delta+2)\cdot 56\cdot\mathrm{OPT}$ times at most 2 for weight rounding with $\alpha \ge 64$ and $\delta \ge 5\alpha + 3$.</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><p class="pl-note">Not stated: the exact constant needs a deterministic general-graph model of the competitive ratio (task 152).</p><details class="pl-more"><summary>Why it is not stated</summary><p class="pl-note">This question was emitted as a <code>True</code> placeholder.</p></details></div></div><div class="pl-foot"><span class="st st-none">Not stated in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/OnlineExploration/General.lean#L95">source</a></div></article><article class="pl-row" data-status="none" id="General-100"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Open question</span></p><p class="pl-text">Does randomization lower the competitive ratio on general graphs? It does on cycles [Baligacs2026Randomization]. On general graphs the random shift of [Klimm2026Sublogarithmic] improved only the leading constant of its $O(\log n/\log\log n)$ algorithm when $n$ is unknown, from 4 to 2.</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><p class="pl-note">Not stated: There are no general-graph deterministic and randomized models to compare.</p><details class="pl-more"><summary>Why it is not stated</summary><p class="pl-note">This question was emitted as a <code>True</code> placeholder.</p></details></div></div><div class="pl-foot"><span class="st st-none">Not stated in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/OnlineExploration/General.lean#L100">source</a></div></article><article class="pl-row" data-status="none" id="General-104"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Open question</span></p><p class="pl-text">Can the $O(\sigma/\log\sigma)$ bound for weights in $[1, 2^{\sigma}]$ be obtained without knowing $\sigma$ [Klimm2026Sublogarithmic]?</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><p class="pl-note">Not stated: There is no model of general-graph exploration with an unknown weight-range parameter.</p><details class="pl-more"><summary>Why it is not stated</summary><p class="pl-note">This question was emitted as a <code>True</code> placeholder.</p></details></div></div><div class="pl-foot"><span class="st st-none">Not stated in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/OnlineExploration/General.lean#L104">source</a></div></article></section>
+<nav class="pl-pn" aria-label="Variants of the family"><a class="prev" href="estimates-complete.html"><span class="pl-pn-l">← Previous variant</span><span>Complete graphs, uniform weight estimates</span></a><a class="next" href="minor-free.html"><span class="pl-pn-l">Next variant →</span><span>Graphs excluding a fixed minor</span></a></nav>
+<p class="muted"><a href="../online-exploration.html">All 7 variants of online exploration of weighted graphs</a></p>
+<script>
+(function(){
+  var q=document.getElementById('pl-q'), btns=[].slice.call(document.querySelectorAll('[data-st]')), on='all';
+  function apply(){
+    var t=(q&&q.value||'').toLowerCase();
+    document.querySelectorAll('.pl-row').forEach(function(r){
+      var ok=(on==='all'||r.dataset.status===on)&&(!t||r.textContent.toLowerCase().indexOf(t)>=0);
+      r.hidden=!ok;
+    });
+    document.querySelectorAll('.pl-variant').forEach(function(v){
+      v.hidden=!v.querySelector('.pl-row:not([hidden])');
+    });
+    var e=document.getElementById('pl-empty');
+    if(e) e.hidden=!!document.querySelector('.pl-row:not([hidden])');
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    on=b.dataset.st; btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');}); apply();});});
+  if(q) q.addEventListener('input',apply);
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="../../results/index.html">Results</a></li><li><a href="../../open-problems.html">Open Problems</a></li><li><a href="../../reports.html">Reports</a></li><li><a href="../../status.html#results">Where the work stands</a></li><li><a href="../../progress.html">Progress</a></li><li><a href="../../false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="../../lean.html">Formalisations</a></li><li><a href="../../lean-intro.html">Lean intro</a></li><li><a href="../../verification.html">Verification</a></li><li><a href="../../library.html">Library</a></li><li><a href="../../graph/index.html">Dependency graph</a></li><li><a href="../../statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="../../assumptions/index.html">Assumptions</a></li><li><a href="../../examples/index.html">Worked examples</a></li><li><a href="../../status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="../../cite.html">How to cite</a></li><li><a href="../../acknowledgements.html">Acknowledgements</a></li><li><a href="../../cite.html#licence">Licence</a></li><li><a href="../../changes.html">What changed</a></li><li><a href="../../search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="../../cite.html">How to cite</a></span>
+    <span>Built 2026-12-31</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

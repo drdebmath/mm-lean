@@ -1,0 +1,292 @@
+{
+ "title": "Where Property 4 fails: the node 011",
+ "claim": "Property 4 of Flocchini, Huang and Luccio (2008): every node x in C_i with i > 1 has a small neighbour y in C_i that has a small neighbour z in C_{i−1}.",
+ "basis": "Lean theorems property4_fails (the node 0…011, every dimension d ≥ 2) and property4_of_three_le (the y and z shown for C_3 are the ones its proof builds), and the article's section \"The example: the node 0…011\", drawn in the 3-cube. The frames check a property of binary strings. They do not show agents or contamination: the paper's cleaning algorithms are not formalised, and the effect on its Theorem 7 has not been checked.",
+ "space": {
+  "nodes": [
+   {
+    "id": "000",
+    "x": -2.4,
+    "y": 1.4
+   },
+   {
+    "id": "001",
+    "x": 2.4,
+    "y": 1.4
+   },
+   {
+    "id": "010",
+    "x": -2.4,
+    "y": -1.4
+   },
+   {
+    "id": "011",
+    "x": 2.4,
+    "y": -1.4
+   },
+   {
+    "id": "100",
+    "x": -4.8,
+    "y": 2.9
+   },
+   {
+    "id": "101",
+    "x": 4.8,
+    "y": 2.9
+   },
+   {
+    "id": "110",
+    "x": -4.8,
+    "y": -2.9
+   },
+   {
+    "id": "111",
+    "x": 4.8,
+    "y": -2.9
+   }
+  ],
+  "edges": [
+   [
+    "000",
+    "001"
+   ],
+   [
+    "000",
+    "010"
+   ],
+   [
+    "000",
+    "100"
+   ],
+   [
+    "001",
+    "011"
+   ],
+   [
+    "001",
+    "101"
+   ],
+   [
+    "010",
+    "011"
+   ],
+   [
+    "010",
+    "110"
+   ],
+   [
+    "011",
+    "111"
+   ],
+   [
+    "100",
+    "101"
+   ],
+   [
+    "100",
+    "110"
+   ],
+   [
+    "101",
+    "111"
+   ],
+   [
+    "110",
+    "111"
+   ]
+  ],
+  "guides": [
+   {
+    "text": [
+     -1.2,
+     0.74,
+     "000 C0"
+    ]
+   },
+   {
+    "text": [
+     1.2,
+     0.74,
+     "001 C1"
+    ]
+   },
+   {
+    "text": [
+     -1.2,
+     -0.30000000000000004,
+     "010 C2"
+    ]
+   },
+   {
+    "text": [
+     1.2,
+     -0.30000000000000004,
+     "011 C2"
+    ]
+   },
+   {
+    "text": [
+     -4.8,
+     3.74,
+     "100 C3"
+    ]
+   },
+   {
+    "text": [
+     4.8,
+     3.74,
+     "101 C3"
+    ]
+   },
+   {
+    "text": [
+     -4.8,
+     -3.5,
+     "110 C3"
+    ]
+   },
+   {
+    "text": [
+     4.8,
+     -3.5,
+     "111 C3"
+    ]
+   }
+  ],
+  "bounds": [
+   -5.9,
+   -3.9,
+   5.9,
+   3.9
+  ]
+ },
+ "legend": [
+  {
+   "mark": "target",
+   "label": "x (thick ring)"
+  },
+  {
+   "mark": "guarded",
+   "label": "y: small neighbour of x in the same class"
+  },
+  {
+   "mark": "good",
+   "label": "z in C_{i−1}: the property holds"
+  },
+  {
+   "mark": "bad",
+   "label": "small neighbour of y in the wrong class"
+  },
+  {
+   "mark": "visited",
+   "label": "small neighbours of x"
+  }
+ ],
+ "frames": [
+  {
+   "caption": "The 3-cube H_3, drawn as two nested rectangles. A node is in class C_i when its most significant 1 is at position i, counted from the right; each label gives the node and its class.",
+   "nodes": {}
+  },
+  {
+   "caption": "Property 4 is applied to x = 011, a node of C_2 (so i = 2 > 1).",
+   "nodes": {
+    "011": "target"
+   }
+  },
+  {
+   "caption": "The small neighbours of x (flip position 1 or 2) are 010 in C_2 and 001 in C_1. The neighbour 111 is a big neighbour and does not count.",
+   "nodes": {
+    "011": "target",
+    "010": "visited",
+    "001": "visited"
+   },
+   "edges": {
+    "010-011": "used",
+    "001-011": "used"
+   }
+  },
+  {
+   "caption": "The property asks for a small neighbour y of x in C_2. The only one is y = 010.",
+   "nodes": {
+    "011": "target",
+    "010": "guarded"
+   },
+   "edges": {
+    "010-011": "used"
+   }
+  },
+  {
+   "caption": "The small neighbours of y = 010 are 011 in C_2, which is x itself, and 000 in C_0.",
+   "nodes": {
+    "011": "target",
+    "010": "guarded",
+    "000": "bad"
+   },
+   "edges": {
+    "010-011": "bad",
+    "000-010": "bad"
+   },
+   "fail": "The property needs a small neighbour z of y in C_1. The only node of C_1 is 001, and it is not a neighbour of 010. So Property 4 fails at x = 0…011; the same two lowest bits give the failure in every hypercube of dimension at least 2."
+  },
+  {
+   "caption": "For contrast, the other node of C_2, x = 010 in C_2: take y = 011 in C_2, a small neighbour of x, and z = 001 in C_1, a small neighbour of y. The property holds here.",
+   "nodes": {
+    "010": "target",
+    "011": "guarded",
+    "001": "good"
+   },
+   "edges": {
+    "010-011": "used",
+    "001-011": "good"
+   }
+  },
+  {
+   "caption": "A node of C_3, x = 100 in C_3: take y = 110 in C_3, a small neighbour of x, and z = 010 in C_2, a small neighbour of y. The property holds here.",
+   "nodes": {
+    "100": "target",
+    "110": "guarded",
+    "010": "good"
+   },
+   "edges": {
+    "100-110": "used",
+    "010-110": "good"
+   }
+  },
+  {
+   "caption": "Likewise for x = 101 in C_3: take y = 111 in C_3, a small neighbour of x, and z = 011 in C_2, a small neighbour of y. The property holds here.",
+   "nodes": {
+    "101": "target",
+    "111": "guarded",
+    "011": "good"
+   },
+   "edges": {
+    "101-111": "used",
+    "011-111": "good"
+   }
+  },
+  {
+   "caption": "Likewise for x = 110 in C_3: take y = 111 in C_3, a small neighbour of x, and z = 011 in C_2, a small neighbour of y. The property holds here.",
+   "nodes": {
+    "110": "target",
+    "111": "guarded",
+    "011": "good"
+   },
+   "edges": {
+    "110-111": "used",
+    "011-111": "good"
+   }
+  },
+  {
+   "caption": "Likewise for x = 111 in C_3: take y = 110 in C_3, a small neighbour of x, and z = 010 in C_2, a small neighbour of y. The property holds here.",
+   "nodes": {
+    "111": "target",
+    "110": "guarded",
+    "010": "good"
+   },
+   "edges": {
+    "110-111": "used",
+    "010-110": "good"
+   }
+  }
+ ]
+}

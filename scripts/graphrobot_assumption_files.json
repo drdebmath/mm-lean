@@ -1,0 +1,420 @@
+{
+ "note": "The split of the graph-robot engine by assumption (13 Nov 2026, ownscratch/assumption-split/design.md). For each value the engine reads: the slot of the topology's Parts it fills, the Lean value of the axes record (goal: family:value; start and frameConsistency: the generator's value), the module that holds its meaning, the meaning's name, and the survey's assumption pages (site/assumptions/a/<page>.html) it is the meaning of. Read by scripts/generate_models.py.",
+ "core": "MobilityMatters.Assemble.GraphRobots.Core",
+ "parents": {
+  "scheduler": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Scheduler",
+  "memory": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Memory",
+  "visibility": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Visibility",
+  "chirality": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Chirality",
+  "goal": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Goal",
+  "faults": "MobilityMatters.Assemble.GraphRobots.Assumptions.Model.Faults",
+  "exclusivity": "MobilityMatters.Assemble.GraphRobots.Assumptions.Engine.Exclusivity",
+  "multiplicity": "MobilityMatters.Assemble.GraphRobots.Assumptions.Engine.Multiplicity",
+  "start": "MobilityMatters.Assemble.GraphRobots.Assumptions.Engine.Start",
+  "frameConsistency": "MobilityMatters.Assemble.GraphRobots.Assumptions.Engine.FrameConsistency"
+ },
+ "topologies": {
+  "exploration-luminous:.ring": {
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Model.Topology.Ring",
+   "assemble": "Assemble.GraphRobots.Assumptions.Model.Topology.Ring.assemble",
+   "survey": [
+    "exploration-luminous--network--ring",
+    "mobile-agents-on-graphs--topology--ring"
+   ],
+   "slots": [
+    "scheduler",
+    "memory",
+    "visibility",
+    "chirality",
+    "exclusivity",
+    "faults",
+    "crashes",
+    "start",
+    "goal"
+   ],
+   "split_check_parts": "ringParts",
+   "split_check_assemble": "assemble_eq_ring"
+  },
+  "exploration-luminous:.triangular": {
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Model.Topology.Triangular",
+   "assemble": "Assemble.GraphRobots.Assumptions.Model.Topology.Triangular.assemble",
+   "survey": [
+    "exploration-luminous--network--triangular"
+   ],
+   "slots": [
+    "scheduler",
+    "memory",
+    "visibility",
+    "chirality",
+    "exclusivity",
+    "faults",
+    "crashes",
+    "start",
+    "frameConsistency",
+    "goal"
+   ],
+   "split_check_parts": "triParts",
+   "split_check_assemble": "assemble_eq_triangular"
+  },
+  "oblivious-exploration:.ring": {
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Model.Topology.RingWholeView",
+   "assemble": "Assemble.GraphRobots.Assumptions.Model.Topology.RingWholeView.assemble",
+   "survey": [
+    "mobile-agents-on-graphs--topology--ring"
+   ],
+   "slots": [
+    "scheduler",
+    "chirality",
+    "exclusivity",
+    "faults",
+    "crashes",
+    "start",
+    "multiplicity",
+    "goal"
+   ],
+   "split_check_parts": "wholeViewParts",
+   "split_check_assemble": "assemble_eq_ringWholeView"
+  },
+  "oblivious-exploration:.grid": {
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Model.Topology.GridWholeView",
+   "assemble": "Assemble.GraphRobots.Assumptions.Model.Topology.GridWholeView.assemble",
+   "survey": [
+    "mobile-agents-on-graphs--topology--grid"
+   ],
+   "slots": [
+    "scheduler",
+    "memory",
+    "chirality",
+    "exclusivity",
+    "faults",
+    "crashes",
+    "start",
+    "goal"
+   ],
+   "split_check_parts": "gridWholeViewParts",
+   "split_check_assemble": "assemble_eq_gridWholeView",
+   "split_check_old": "Assemble.ObliviousGridFull.assemble",
+   "note": "the papers' whole view of [Devismes2012Grid] (stage 3, 13 Nov 2026): the visibility is not read"
+  },
+  "exploration-luminous:.grid": {
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Model.Topology.GridEgo",
+   "assemble": "Assemble.GraphRobots.Assumptions.Model.Topology.GridEgo.assemble",
+   "survey": [
+    "exploration-luminous--network--grid"
+   ],
+   "slots": [
+    "scheduler",
+    "memory",
+    "visibility",
+    "chirality",
+    "exclusivity",
+    "faults",
+    "crashes",
+    "start",
+    "goal"
+   ],
+   "split_check_parts": "gridEgoParts",
+   "split_check_assemble": "assemble_eq_gridEgo",
+   "split_check_old": "Assemble.GridEgo.assemble",
+   "extra_args": "perRobotLights",
+   "note": "the egocentric grid (stage 3, 13 Nov 2026; was Assemble/GridEgo.lean, now the reference): the extra argument is the generator's reviewed GRID_EGO_VARIANTS boolean, not an assumption"
+  }
+ },
+ "values": [
+  {
+   "slot": "scheduler",
+   "lean": ".async",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Scheduler.Async",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Scheduler.Async.meaning",
+   "survey": [
+    "exploration-luminous--scheduler--async",
+    "oblivious-exploration--scheduler--async"
+   ]
+  },
+  {
+   "slot": "scheduler",
+   "lean": ".ssync",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Scheduler.SSync",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Scheduler.SSync.meaning",
+   "survey": [
+    "exploration-luminous--scheduler--ssync",
+    "oblivious-exploration--scheduler--ssync"
+   ]
+  },
+  {
+   "slot": "scheduler",
+   "lean": ".fsync",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Scheduler.FSync",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Scheduler.FSync.meaning",
+   "survey": [
+    "exploration-luminous--scheduler--fsync",
+    "oblivious-exploration--scheduler--fsync"
+   ]
+  },
+  {
+   "slot": "scheduler",
+   "lean": ".sequential",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Scheduler.Sequential",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Scheduler.Sequential.meaning",
+   "survey": []
+  },
+  {
+   "slot": "memory",
+   "lean": ".none",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Memory.Oblivious",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Memory.Oblivious.meaning",
+   "survey": [
+    "exploration-luminous--memory--oblivious"
+   ]
+  },
+  {
+   "slot": "memory",
+   "lean": ".own",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Memory.FSta",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Memory.FSta.meaning",
+   "survey": [
+    "exploration-luminous--memory--fsta"
+   ]
+  },
+  {
+   "slot": "memory",
+   "lean": ".others",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Memory.FCom",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Memory.FCom.meaning",
+   "survey": [
+    "exploration-luminous--memory--fcom"
+   ]
+  },
+  {
+   "slot": "memory",
+   "lean": ".both",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Memory.Lights",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Memory.Lights.meaning",
+   "survey": [
+    "exploration-luminous--memory--lights"
+   ]
+  },
+  {
+   "slot": "visibility",
+   "lean": ".phi1",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Visibility.Phi1",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Visibility.Phi1.meaning",
+   "survey": [
+    "exploration-luminous--visibility--phi-1"
+   ]
+  },
+  {
+   "slot": "visibility",
+   "lean": ".phi2",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Visibility.Phi2",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Visibility.Phi2.meaning",
+   "survey": [
+    "exploration-luminous--visibility--phi-2"
+   ]
+  },
+  {
+   "slot": "visibility",
+   "lean": ".phi3",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Visibility.Phi3",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Visibility.Phi3.meaning",
+   "survey": [
+    "exploration-luminous--visibility--phi-3"
+   ]
+  },
+  {
+   "slot": "chirality",
+   "lean": ".none",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Chirality.None",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Chirality.None.meaning",
+   "survey": [
+    "exploration-luminous--chirality--none"
+   ]
+  },
+  {
+   "slot": "chirality",
+   "lean": ".common",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Chirality.Common",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Chirality.Common.meaning",
+   "survey": [
+    "exploration-luminous--chirality--common"
+   ]
+  },
+  {
+   "slot": "exclusivity",
+   "lean": ".towers",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Engine.Exclusivity.Towers",
+   "meaning": "Assemble.GraphRobots.Assumptions.Engine.Exclusivity.Towers.meaning",
+   "survey": []
+  },
+  {
+   "slot": "exclusivity",
+   "lean": ".exclusive",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Engine.Exclusivity.Exclusive",
+   "meaning": "Assemble.GraphRobots.Assumptions.Engine.Exclusivity.Exclusive.meaning",
+   "survey": []
+  },
+  {
+   "slot": "faults",
+   "lean": ".none",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Model.Faults.None",
+   "meaning": "Assemble.GraphRobots.Assumptions.Model.Faults.None.meaning",
+   "survey": [
+    "mobile-agents-on-graphs--faults--none"
+   ]
+  },
+  {
+   "slot": "faults",
+   "lean": ".crash",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Model.Faults.Crash",
+   "meaning": "Assemble.GraphRobots.Assumptions.Model.Faults.Crash.meaning",
+   "survey": [
+    "mobile-agents-on-graphs--faults--crash"
+   ]
+  },
+  {
+   "slot": "faults",
+   "lean": ".weakByzantine",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Model.Faults.WeakByzantine",
+   "meaning": "Assemble.GraphRobots.Assumptions.Model.Faults.WeakByzantine.meaning",
+   "survey": [
+    "mobile-agents-on-graphs--faults--weak-byzantine"
+   ]
+  },
+  {
+   "slot": "faults",
+   "lean": ".strongByzantine",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Model.Faults.StrongByzantine",
+   "meaning": "Assemble.GraphRobots.Assumptions.Model.Faults.StrongByzantine.meaning",
+   "survey": [
+    "mobile-agents-on-graphs--faults--strong-byzantine"
+   ]
+  },
+  {
+   "slot": "start",
+   "lean": "designated",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Engine.Start.Designated",
+   "meaning": "Assemble.GraphRobots.Assumptions.Engine.Start.Designated.meaning",
+   "survey": []
+  },
+  {
+   "slot": "start",
+   "lean": "towerFree",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Engine.Start.TowerFree",
+   "meaning": "Assemble.GraphRobots.Assumptions.Engine.Start.TowerFree.meaning",
+   "survey": []
+  },
+  {
+   "slot": "start",
+   "lean": "arbitrary",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Engine.Start.Arbitrary",
+   "meaning": "Assemble.GraphRobots.Assumptions.Engine.Start.Arbitrary.meaning",
+   "survey": []
+  },
+  {
+   "slot": "multiplicity",
+   "lean": ".none",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Engine.Multiplicity.None",
+   "meaning": "Assemble.GraphRobots.Assumptions.Engine.Multiplicity.None.meaning",
+   "survey": []
+  },
+  {
+   "slot": "multiplicity",
+   "lean": ".weak",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Engine.Multiplicity.Weak",
+   "meaning": "Assemble.GraphRobots.Assumptions.Engine.Multiplicity.Weak.meaning",
+   "survey": []
+  },
+  {
+   "slot": "multiplicity",
+   "lean": ".strong",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Engine.Multiplicity.Strong",
+   "meaning": "Assemble.GraphRobots.Assumptions.Engine.Multiplicity.Strong.meaning",
+   "survey": []
+  },
+  {
+   "slot": "frameConsistency",
+   "lean": "perRound",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Engine.FrameConsistency.PerRound",
+   "meaning": "Assemble.GraphRobots.Assumptions.Engine.FrameConsistency.PerRound.meaning",
+   "survey": []
+  },
+  {
+   "slot": "frameConsistency",
+   "lean": "perRobot",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Engine.FrameConsistency.PerRobot",
+   "meaning": "Assemble.GraphRobots.Assumptions.Engine.FrameConsistency.PerRobot.meaning",
+   "survey": []
+  },
+  {
+   "slot": "goal",
+   "lean": "exploration-luminous:.terminating",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Goal.ExplorationLuminous.Terminating",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Goal.ExplorationLuminous.Terminating.meaning",
+   "survey": [
+    "exploration-luminous--goal--terminating"
+   ]
+  },
+  {
+   "slot": "goal",
+   "lean": "exploration-luminous:.perpetual",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Goal.ExplorationLuminous.Perpetual",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Goal.ExplorationLuminous.Perpetual.meaning",
+   "survey": [
+    "exploration-luminous--goal--perpetual"
+   ]
+  },
+  {
+   "slot": "goal",
+   "lean": "exploration-luminous:.both",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Goal.ExplorationLuminous.Both",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Goal.ExplorationLuminous.Both.meaning",
+   "survey": [
+    "exploration-luminous--goal--both"
+   ]
+  },
+  {
+   "slot": "goal",
+   "lean": "oblivious-exploration:.terminating",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Goal.ObliviousExploration.Terminating",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Goal.ObliviousExploration.Terminating.meaning",
+   "survey": [
+    "oblivious-exploration--goal--terminating"
+   ]
+  },
+  {
+   "slot": "goal",
+   "lean": "oblivious-exploration:.exclusivePerpetual",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Goal.ObliviousExploration.ExclusivePerpetual",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Goal.ObliviousExploration.ExclusivePerpetual.meaning",
+   "survey": [
+    "oblivious-exploration--goal--exclusive-perpetual"
+   ]
+  },
+  {
+   "slot": "goal",
+   "lean": "oblivious-exploration:.both",
+   "module": "MobilityMatters.Assemble.GraphRobots.Assumptions.Family.Goal.ObliviousExploration.Both",
+   "meaning": "Assemble.GraphRobots.Assumptions.Family.Goal.ObliviousExploration.Both.meaning",
+   "survey": [
+    "oblivious-exploration--goal--both"
+   ]
+  }
+ ],
+ "not_read": {
+  "direction": "built into the topology: the graph is undirected (mobile-agents-on-graphs--direction--undirected)",
+  "dynamics": "built into the topology: the graph is static (mobile-agents-on-graphs--dynamics--static)",
+  "algorithm": "built into the core: the Look-Compute-Move program is deterministic (mobile-agents-on-graphs--algorithm--deterministic)",
+  "ids": "built into the topology: the robots are anonymous (mobile-agents-on-graphs--ids--anonymous)",
+  "body": "built into the topology: point robots",
+  "opacity": "built into the topology: transparent robots",
+  "movement": "plane axis; not read on a graph",
+  "frames": "plane axis; not read on a graph",
+  "planeVisibility": "plane axis; not read on a graph",
+  "memory on the papers' ring": "the oblivious-exploration ring model does not read the memory (oblivious robots, no light)",
+  "visibility on the papers' ring": "the oblivious-exploration ring model does not read the visibility (whole view)",
+  "multiplicity on the phi-hop ring and triangular grid": "built into the topology's view (strong detection)",
+  "visibility on the papers' grid": "the oblivious-exploration grid model does not read the visibility (whole view, range a + b)",
+  "multiplicity on the papers' grid": "built into the topology's view (strong detection)",
+  "multiplicity on the egocentric grid": "built into the topology's view (the multiset of colours on each visible node: strong detection)"
+ }
+}

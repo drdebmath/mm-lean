@@ -1,0 +1,315 @@
+{
+  "schema": "reviewed-proof-frontier-v1",
+  "scope": "Two source-audited candidate groups only; remaining unaudited work has no proof-difficulty rank.",
+  "certification": "Task decomposition and prerequisites only. Ready for planning is not ready for proof or certification.",
+  "evidence_files": {
+    "docs/ring-exclusive-contract-2026-10-26.md": "ad735a7011b14f14d569978655ece0eac01bce4bd9f53bc6ef4940be7f134101",
+    "docs/two-colour-gathering-contract-2026-10-26.md": "25f9592b08d70b88655b35d3d258d5b5d747d12bfe3a0fac252d7a0dfe413e49",
+    "data/reviewed-source-contracts-2026-10-26.json": "1dec5569ea716e137be72e22f942963b8134a433b13459e31618049d46a73c0d",
+    "docs/ring-periodic-bridge-2026-10-26.md": "486ca67059a9297f3b83fe4720c9ea4f0cdce590a5740c6521bb507cd40551e9",
+    "scratch/lane-ring-domain/conservative-review-refresh.json": "ea29986246f8e3ecef0962579702fae559c940a60dca9d466e2790561b64bf47"
+  },
+  "tasks": [
+    {
+      "id": "frontier/ring-negative-statement",
+      "title": "State the scoped ring impossibilities",
+      "kind": "statement-model-repair",
+      "status": "READY_FOR_REPAIR_PLANNING",
+      "source_ids": [
+        "oblivious-exploration/ring-exclusive-perpetual/lower_bound/Blin2010Exclusive#94735c85ca8d1141b7f6ebb9d510f649deab51a7e3a2ec08cedb16cba8aeb42e",
+        "oblivious-exploration/ring-exclusive-perpetual/lower_bound/Blin2010Exclusive#342f7c896165ba7b59b494964e506d2d305c36841385f8cb57ae6f5bbaebce4e",
+        "oblivious-exploration/ring-exclusive-perpetual/lower_bound/Ilcinkas2019Exploration"
+      ],
+      "details": {
+        "effort_band": "bounded-statement-repair",
+        "deliverable": "Indexed team/size/start classes; separate small-team lower bound from uniform impossibility and heterogeneous source subcases. Preserve the forall fixed n,k source quantifiers, rather than only failure at one size.",
+        "certification": "NONE: reviewed work decomposition, not a proved result",
+        "draft_status": "Exact periodic source/native obstruction and generated export checked; new terminating divisibility exports checked for ASYNC/SSYNC. Other ring cases remain separate. Certification comes only from exact fresh source-result evidence.",
+        "draft_report": "docs/ring-periodic-bridge-2026-10-26.md"
+      }
+    },
+    {
+      "id": "frontier/ring-count-gap-bridge",
+      "title": "Prove symmetry of the native periodic count view",
+      "kind": "native-proof-adapter",
+      "status": "PENDING",
+      "source_ids": [
+        "oblivious-exploration/ring-exclusive-perpetual/lower_bound/Ilcinkas2019Exploration"
+      ],
+      "details": {
+        "effort_band": "new-multi-lemma-proof",
+        "deliverable": "Reuse the actual native count formula, then prove occupied-node translation and reflection preserve the full relative view. A separate gap-word encoding is unnecessary for this direct native proof.",
+        "certification": "NONE: reviewed work decomposition, not a proved result",
+        "draft_status": "Exact periodic source/native obstruction and generated export checked; new terminating divisibility exports checked for ASYNC/SSYNC. Other ring cases remain separate. Certification comes only from exact fresh source-result evidence.",
+        "draft_report": "docs/ring-periodic-bridge-2026-10-26.md",
+        "draft_files": [
+          "MobilityMatters/Survey/ObliviousExploration/PeriodicGeometry.lean",
+          "MobilityMatters/Survey/ObliviousExploration/PeriodicControl.lean",
+          "MobilityMatters/Survey/ObliviousExploration/PeriodicSafety.lean",
+          "MobilityMatters/Survey/ObliviousExploration/ExclusiveContracts.lean",
+          "MobilityMatters/Survey/ObliviousExploration/PeriodicBridge.lean"
+        ]
+      }
+    },
+    {
+      "id": "frontier/ring-evenly-spaced-coverage",
+      "title": "Construct the admitted evenly spaced failing run",
+      "kind": "native-proof",
+      "status": "PENDING",
+      "source_ids": [
+        "oblivious-exploration/ring-exclusive-perpetual/lower_bound/Ilcinkas2019Exploration"
+      ],
+      "details": {
+        "effort_band": "new-multi-lemma-proof",
+        "deliverable": "Positive k, n>=3, k divides n and k<n/2; explicit fair FSYNC run, exclusive safety and failed per-robot recurrence.",
+        "certification": "NONE: reviewed work decomposition, not a proved result",
+        "draft_status": "Exact periodic source/native obstruction and generated export checked; new terminating divisibility exports checked for ASYNC/SSYNC. Other ring cases remain separate. Certification comes only from exact fresh source-result evidence.",
+        "draft_report": "docs/ring-periodic-bridge-2026-10-26.md",
+        "draft_files": [
+          "MobilityMatters/Survey/ObliviousExploration/PeriodicGeometry.lean",
+          "MobilityMatters/Survey/ObliviousExploration/PeriodicControl.lean",
+          "MobilityMatters/Survey/ObliviousExploration/PeriodicSafety.lean",
+          "MobilityMatters/Survey/ObliviousExploration/ExclusiveContracts.lean",
+          "MobilityMatters/Survey/ObliviousExploration/PeriodicBridge.lean"
+        ]
+      }
+    },
+    {
+      "id": "frontier/ring-evenly-spaced-memory",
+      "title": "Cover the recorded memory-enabled strengthening",
+      "kind": "source-proof-extension",
+      "status": "PENDING",
+      "source_ids": [
+        "oblivious-exploration/ring-exclusive-perpetual/lower_bound/Ilcinkas2019Exploration"
+      ],
+      "details": {
+        "effort_band": "new-multi-lemma-proof",
+        "deliverable": "Equal initial states and equal views preserve symmetry under the recorded memory class; oblivious-only evidence is not completion of this strengthening.",
+        "certification": "NONE: reviewed work decomposition, not a proved result",
+        "draft_status": "Exact periodic source/native obstruction and generated export checked; new terminating divisibility exports checked for ASYNC/SSYNC. Other ring cases remain separate. Certification comes only from exact fresh source-result evidence.",
+        "draft_report": "docs/ring-periodic-bridge-2026-10-26.md",
+        "draft_files": [
+          "MobilityMatters/Survey/ObliviousExploration/PeriodicGeometry.lean",
+          "MobilityMatters/Survey/ObliviousExploration/PeriodicControl.lean",
+          "MobilityMatters/Survey/ObliviousExploration/PeriodicSafety.lean",
+          "MobilityMatters/Survey/ObliviousExploration/ExclusiveContracts.lean",
+          "MobilityMatters/Survey/ObliviousExploration/PeriodicBridge.lean"
+        ]
+      }
+    },
+    {
+      "id": "frontier/ring-evenly-spaced-export",
+      "title": "Export the exact source-scoped ring impossibility",
+      "kind": "survey-export",
+      "status": "PENDING",
+      "source_ids": [
+        "oblivious-exploration/ring-exclusive-perpetual/lower_bound/Ilcinkas2019Exploration"
+      ],
+      "details": {
+        "effort_band": "bounded-adapter-after-prerequisites",
+        "deliverable": "Direction-correct source/native contract and the presently unsupported source record; lower-bound and unconditional-impossibility evidence remain distinct.",
+        "certification": "NONE: reviewed work decomposition, not a proved result",
+        "draft_status": "Exact periodic source/native obstruction and generated export checked; new terminating divisibility exports checked for ASYNC/SSYNC. Other ring cases remain separate. Certification comes only from exact fresh source-result evidence.",
+        "draft_report": "docs/ring-periodic-bridge-2026-10-26.md",
+        "draft_files": [
+          "MobilityMatters/Survey/ObliviousExploration/PeriodicGeometry.lean",
+          "MobilityMatters/Survey/ObliviousExploration/PeriodicControl.lean",
+          "MobilityMatters/Survey/ObliviousExploration/PeriodicSafety.lean",
+          "MobilityMatters/Survey/ObliviousExploration/ExclusiveContracts.lean",
+          "MobilityMatters/Survey/ObliviousExploration/PeriodicBridge.lean"
+        ]
+      }
+    },
+    {
+      "id": "frontier/two-colour-program",
+      "title": "Implement the source two-colour gathering program",
+      "kind": "native-program",
+      "status": "READY_FOR_REPAIR_PLANNING",
+      "source_ids": [
+        "gathering/lights-ssync/result/Terai2023Gathering",
+        "gathering/lights-ssync/optimality/colours"
+      ],
+      "details": {
+        "effort_band": "substantial-algorithm",
+        "deliverable": "Uniform A initialization, non-rigid unknown-delta behavior, set-of-colours observations, source reduction and Algorithm 1; no three-colour substitution.",
+        "certification": "NONE: reviewed work decomposition, not a proved result"
+      }
+    },
+    {
+      "id": "frontier/two-colour-onLDS-reduction",
+      "title": "Prove the arbitrary-start onLDS reduction",
+      "kind": "native-proof",
+      "status": "PENDING",
+      "source_ids": [
+        "gathering/lights-ssync/result/Terai2023Gathering",
+        "gathering/lights-ssync/optimality/colours"
+      ],
+      "details": {
+        "effort_band": "substantial-algorithm",
+        "deliverable": "Lemma 8 progress under fair SSYNC: reduce an arbitrary start to onLDS or gather, with native movement and view correspondence.",
+        "certification": "NONE: reviewed work decomposition, not a proved result"
+      }
+    },
+    {
+      "id": "frontier/two-colour-phase-progress",
+      "title": "Prove the two-colour phase invariants and gathering",
+      "kind": "native-proof",
+      "status": "PENDING",
+      "source_ids": [
+        "gathering/lights-ssync/result/Terai2023Gathering",
+        "gathering/lights-ssync/optimality/colours"
+      ],
+      "details": {
+        "effort_band": "substantial-algorithm",
+        "deliverable": "Algorithm 1 / Lemmas 9-14: every allowed non-rigid fair SSYNC run gathers and remains gathered; no uniform time deadline inferred.",
+        "certification": "NONE: reviewed work decomposition, not a proved result"
+      }
+    },
+    {
+      "id": "frontier/two-colour-survey-export",
+      "title": "Export two-colour gathering and matching optimality",
+      "kind": "survey-export",
+      "status": "PENDING",
+      "source_ids": [
+        "gathering/lights-ssync/result/Terai2023Gathering",
+        "gathering/lights-ssync/optimality/colours"
+      ],
+      "details": {
+        "effort_band": "bounded-adapter-after-prerequisites",
+        "deliverable": "Compose source phases, instantiate the exact native contract, and combine the solver with the existing one-colour lower bound.",
+        "certification": "NONE: reviewed work decomposition, not a proved result"
+      }
+    },
+    {
+      "id": "frontier/no-chirality-question",
+      "title": "Repair the no-chirality gathering question",
+      "kind": "question-statement-repair",
+      "status": "READY_FOR_REPAIR_PLANNING",
+      "source_ids": [
+        "gathering/lights-ssync/open/content-d9c7209cf0fe53b1465254745d859a7c80a26a151f439fa45d2665bb187f41a0"
+      ],
+      "details": {
+        "effort_band": "source-question-repair",
+        "deliverable": "Replace generated True; specify intended resource quantifiers and a dedicated no-chirality model rather than inherited chirality.",
+        "certification": "NONE: reviewed work decomposition, not a proved result"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "audit/source/oblivious-exploration/ring-exclusive-perpetual/lower_bound/Blin2010Exclusive#94735c85ca8d1141b7f6ebb9d510f649deab51a7e3a2ec08cedb16cba8aeb42e",
+      "to": "frontier/ring-negative-statement",
+      "kind": "reviewed-prerequisite"
+    },
+    {
+      "from": "audit/source/oblivious-exploration/ring-exclusive-perpetual/lower_bound/Blin2010Exclusive#342f7c896165ba7b59b494964e506d2d305c36841385f8cb57ae6f5bbaebce4e",
+      "to": "frontier/ring-negative-statement",
+      "kind": "reviewed-prerequisite"
+    },
+    {
+      "from": "audit/source/oblivious-exploration/ring-exclusive-perpetual/lower_bound/Ilcinkas2019Exploration",
+      "to": "frontier/ring-negative-statement",
+      "kind": "reviewed-prerequisite"
+    },
+    {
+      "from": "audit/source/gathering/lights-ssync/result/Terai2023Gathering",
+      "to": "frontier/two-colour-program",
+      "kind": "reviewed-prerequisite"
+    },
+    {
+      "from": "audit/source/gathering/lights-ssync/optimality/colours",
+      "to": "frontier/two-colour-program",
+      "kind": "reviewed-prerequisite"
+    },
+    {
+      "from": "audit/source/gathering/lights-ssync/open/content-d9c7209cf0fe53b1465254745d859a7c80a26a151f439fa45d2665bb187f41a0",
+      "to": "frontier/no-chirality-question",
+      "kind": "reviewed-prerequisite"
+    },
+    {
+      "from": "frontier/ring-negative-statement",
+      "to": "frontier/ring-count-gap-bridge",
+      "kind": "reviewed-prerequisite"
+    },
+    {
+      "from": "frontier/ring-count-gap-bridge",
+      "to": "frontier/ring-evenly-spaced-coverage",
+      "kind": "reviewed-prerequisite"
+    },
+    {
+      "from": "frontier/ring-evenly-spaced-coverage",
+      "to": "frontier/ring-evenly-spaced-memory",
+      "kind": "reviewed-prerequisite"
+    },
+    {
+      "from": "frontier/ring-evenly-spaced-coverage",
+      "to": "frontier/ring-evenly-spaced-export",
+      "kind": "reviewed-prerequisite"
+    },
+    {
+      "from": "frontier/ring-evenly-spaced-memory",
+      "to": "frontier/ring-evenly-spaced-export",
+      "kind": "reviewed-prerequisite"
+    },
+    {
+      "from": "frontier/ring-negative-statement",
+      "to": "frontier/ring-evenly-spaced-export",
+      "kind": "reviewed-prerequisite"
+    },
+    {
+      "from": "frontier/two-colour-program",
+      "to": "frontier/two-colour-onLDS-reduction",
+      "kind": "reviewed-prerequisite"
+    },
+    {
+      "from": "frontier/two-colour-program",
+      "to": "frontier/two-colour-phase-progress",
+      "kind": "reviewed-prerequisite"
+    },
+    {
+      "from": "frontier/two-colour-onLDS-reduction",
+      "to": "frontier/two-colour-survey-export",
+      "kind": "reviewed-prerequisite"
+    },
+    {
+      "from": "frontier/two-colour-phase-progress",
+      "to": "frontier/two-colour-survey-export",
+      "kind": "reviewed-prerequisite"
+    },
+    {
+      "from": "prereq/claim-scope-api",
+      "to": "frontier/ring-evenly-spaced-export",
+      "kind": "reviewed-prerequisite"
+    },
+    {
+      "from": "prereq/claim-scope-api",
+      "to": "frontier/two-colour-survey-export",
+      "kind": "reviewed-prerequisite"
+    },
+    {
+      "from": "prereq/claim-scope-api",
+      "to": "frontier/no-chirality-question",
+      "kind": "reviewed-prerequisite"
+    }
+  ],
+  "candidate_order": [
+    {
+      "task_id": "frontier/ring-negative-statement",
+      "reason": "Repair exact propositions before assigning proof work."
+    },
+    {
+      "task_id": "frontier/ring-evenly-spaced-export",
+      "reason": "Periodic obstruction source/native endpoint is verified; its generated-claim migration is the smallest remaining export step. Other ring lower bounds need separate proofs."
+    },
+    {
+      "task_id": "frontier/two-colour-survey-export",
+      "reason": "Requires the complete two-colour algorithm and two substantial progress proofs."
+    }
+  ],
+  "notes": [
+    {
+      "date": "2026-11-18",
+      "note": "Pin of data/reviewed-source-contracts-2026-10-26.json moved from 72e46ca8faba2539a243d84bac30735752f9df978e603ae929d8ee4d0a4ba0f4 (pre-3-Nov) to 1dec5569ea716e137be72e22f942963b8134a433b13459e31618049d46a73c0d only to record the retirement of its 32 normalized reviews (and the 46 contract reviews): evidence retired by hub task 139 (18 Nov 2026); re-audit under the composed engines. No task status changed; the registry reports tasks with retired source audits as BLOCKED_ON_AUDIT."
+    }
+  ]
+}

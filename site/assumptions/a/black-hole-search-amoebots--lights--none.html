@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>no light · Lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.page-head{display:grid;gap:10px;padding-block:18px 26px;border-bottom:1px solid var(--line)}
+.doc-section{padding-block:26px;border-bottom:1px solid var(--line)}
+.doc-section>header{display:grid;gap:4px}
+.step{font-family:var(--mono);font-size:.8rem;color:var(--accent)}
+.lvl{font-family:var(--mono);font-size:.85rem;white-space:nowrap}
+.plist{font-size:.9rem}
+table.sym td:first-child{white-space:nowrap;width:1%}
+tr.current td{background:var(--accent-soft)}
+.idx-axis{display:grid;gap:8px;padding-block:14px;border-top:1px solid var(--line)}
+.idx-axis:first-of-type{border-top:0}
+dl.gloss{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0}
+dl.gloss dt{font-weight:600}
+dl.gloss dd{margin:0}
+.row .badge{white-space:normal;text-transform:none;letter-spacing:0;font-weight:500;font-size:.8rem}
+details>summary{color:var(--accent);font-size:.92rem}
+@media (max-width:640px){dl.gloss{grid-template-columns:minmax(0,1fr)}}
+
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="../../index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../../index.html">Home</a>
+      <a href="../../results/index.html">Results</a>
+      <a href="../../open-problems.html">Open Problems</a>
+      <a href="../../false-results.html">Refutations</a>
+      <a href="../../reports.html">Reports</a>
+      <a href="../../lean.html">Lean</a>
+      <a href="../../assumptions/index.html" class="active" aria-current="page">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="../../progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="../../graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="../../explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="../../statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="../../lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="../../verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="../../library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="../../search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">›</span><a href="../index.html">Index of assumptions</a><span aria-hidden="true">›</span><span>Black hole search by particles</span><span aria-hidden="true">›</span><span>Lights</span></nav>
+<header class="page-head"><div class="eyebrow">Assumption · level 0 of the axis <i>Lights</i></div><h1>no light</h1><p class="lede">Particles show no colour. A particle sees, for every node within two hops, only whether it is empty, occupied by a contracted or by an expanded particle, or a boundary node. Equivalent to a light with one colour.</p><p class="muted">No worked example yet: the Lean project has no representative for this assumption.</p></header>
+<section class="doc-section"><header><div class="step">1 · Basics</div><h2>Mobility Matters</h2></header><div class="prose"><p>Mobility Matters is a living survey of open problems in distributed computing by mobile entities: agents moving on graphs, robots in the plane, robots searching geometric domains, and programmable matter. The settings of each problem form a directed acyclic graph: a setting is a set of assumptions (timing, faults, communication, symmetry breaking, knowledge, and so on), the setting that assumes nothing comes first, and each edge leads to a setting that assumes more, so that algorithms carry over to stronger settings and lower bounds to weaker ones. For every setting the survey records the proven lower bounds and what forces them, the paper that introduced the setting, the current best result, the gap between them, and the open questions, each checked against the cited papers. Every assumption comes with its origin and formal definition, every problem with a plain-language first look, and essays connect the problems across models. The survey is maintained as a website and regenerated as a book from the same data.</p><p>The problem space is a <b>directed acyclic graph</b>. Independent assumptions, one per axis (the graph or domain, the scheduler, what the entities see, remember and share, the faults), come together to define a problem, and each particular setting appears as a leaf of the graph: a problem solved under one set of assumptions. Results move along the edges: an algorithm for weaker assumptions works under stronger ones, and a lower bound for stronger assumptions holds under weaker ones. Assumption sets also change over time: later work minimises the set a result needs, a stronger assumption subsumes weaker ones, and some assumptions become irrelevant in the presence of better ones. Every setting records the proven lower bounds and what forces them, the paper that introduced it, the current best result, and the gap between them.</p></div></section>
+<section class="doc-section"><header><div class="step">2 · The model</div><h2>Programmable matter</h2></header><div class="prose"><p>Many tiny particles with constant memory occupy nodes of the triangular lattice, move by expanding and contracting, and must self-organise into a shape or elect a leader.</p><p>In the <b>amoebot model</b> [Derakhshandeh2014Amoebot] each particle occupies one node of the infinite triangular lattice (contracted) or two adjacent nodes (expanded). A particle moves by expanding into an empty neighbouring node and contracting into one of its two nodes. Particles are anonymous, have constant memory, and communicate only with neighbours; in the founding announcement each particle is a finite-state machine that reads and writes one flag per incident edge, and a pair of neighbours may combine an expansion and a contraction into a <i>handover</i> [Derakhshandeh2014Amoebot]. In the circuit extension, particles also share reconfigurable circuits on which a beep reaches every particle of the circuit in the next round [Feldmann2022Coordinating]. An adversarial scheduler activates particles; time is measured in <b>asynchronous rounds</b>: intervals of time in which every particle is activated at least once (the epochs of the other models; they need not be the shortest such intervals, and a bound holds for every division of the execution into consecutive rounds). The canonical amoebot model separates the core model from families of assumption variants, including concurrency [Daymude2023Canonical].</p><p><b>How the axes work.</b> As in the other models, level 0 assumes nothing and higher levels are stronger assumptions.</p></div><p class="muted">From the survey's page on the model: <a href="https://debasishpattanayak.com/mobility-matters/#/model/programmable-matter">Programmable matter</a>.</p></section>
+<section class="doc-section"><header><div class="step">2a · The problem</div><h2>Black hole search by particles</h2></header><div class="prose"><p>A convex <b>area</b> of the triangular lattice has $N$ nodes. One of them is the <b>black hole</b>: a particle that moves onto it is destroyed and leaves no trace. The area is enclosed by <b>boundary</b> nodes, which particles see and cannot occupy. $n$ <b>contracted</b> particles start inside the area in a connected <b>configuration</b>, all with the same <b>colour</b>; they know neither the area nor the position of the black hole. <b>Exact location</b>: from some time on, at least one particle survives, no particle moves or changes colour, and the surviving particles have identified the node that is the black hole. <b>Proximity</b>: the same, except that every surviving particle $p$ computes a <b>candidate set</b>, a smallest set of nodes that $p$ sees and that are neighbours of surviving particles, and the black hole belongs to the candidate set of every surviving particle. Measured: the number $n$ of particles, the number of colours, and the time in <b>rounds</b>.</p><h3>A first look</h3><p>Picture a dark room with one open trapdoor in the floor. A few scouts must find the trapdoor so that a later team can avoid it, and a scout that steps on it is gone without a sound. The floor is a piece of the <b>triangular lattice</b>: the graph whose <b>nodes</b> are the corners of a tiling of the plane by equal triangles; each node is joined by an edge to six others, its <b>neighbours</b>. The piece is a convex <b>area</b> with $N$ nodes, enclosed by <b>boundary</b> nodes that nobody can enter. A <b>particle</b> occupies one node. It moves in two actions: an <b>expansion</b> into an empty neighbour, after which it occupies both nodes, and a contraction into the new node; a particle on one node is <b>contracted</b>. A scheduler decides when each particle acts; one turn of a particle is an <b>activation</b>. The particles are <b>silent</b> (they send no messages) and <b>oblivious</b> (they keep no memory between activations): at each activation a particle sees the nodes up to two edges away and decides from that view alone. Each particle shows a <b>colour</b> that the others see and that it cannot see itself. All particles share <b>chirality</b>: they agree on which way is clockwise. One node of the area is the <b>black hole</b>; a particle that moves onto it is destroyed and leaves no trace. The <b>configuration</b> is the set of nodes the particles occupy. The basic version: three particles with two colours must stop, with at least one of them alive, and every survivor must name a <b>candidate set</b>, a few nodes next to the survivors, one of which is the black hole. Time is counted in <b>rounds</b>: a round is an interval in which every particle is activated at least once.</p></div><p class="muted">This axis belongs to this problem only. <a href="https://debasishpattanayak.com/mobility-matters/#/problem/black-hole-search-amoebots">The problem in the survey</a>.</p></section>
+<section class="doc-section"><header><div class="step">3 · The axis</div><h2>Lights</h2></header><div class="prose"><p>FCOM is the model of robots in the plane with a light that only the other robots see, introduced by Flocchini, Santoro, Viglietta and Yamashita [Flocchini2016Constant]. Di Luna, Navarra and Piselli adapt it to SILBOT, reading the light as the capability of programmable matter to change its physical colour: the particles stay silent, "but still an implicit [communication] is given by the taken color (and movements)" [DiLuna2026Proximity].</p></div><div class="table-wrap"><table><thead><tr><th>Level</th><th>Assumption</th><th>Definition</th></tr></thead><tbody><tr class="current"><td class="lvl">0</td><td><a href="black-hole-search-amoebots--lights--none.html">no light</a></td><td>Particles show no colour. A particle sees, for every node within two hops, only whether it is empty, occupied by a contracted or by an expanded particle, or a boundary node. Equivalent to a light with one colour.</td></tr><tr><td class="lvl">1</td><td><a href="black-hole-search-amoebots--lights--external.html">a light the others see (FCOM)</a></td><td>Each particle has a light with a constant number of colours. The particles that have it within their 2-hop view see its colour; the particle itself does not, and it keeps no other state. A particle may change its colour and expand in the same activation, and no particle sees it between the two actions.</td></tr></tbody></table></div></section>
+<section class="doc-section"><header><div class="step">4 · Reading Lean</div><h2>How the formal definition is written</h2></header><div class="prose"><p><b>Lean</b> is a programming language in which definitions and proofs are checked by the computer. No Lean definition carries the tag of this assumption yet (<code>-- atlas: black-hole-search-amoebots/lights/none</code>), so this page shows none; the Lean on this page, if any, is about its axis. A definition reads</p><pre><code>/-- explanation -/
+def Name (inputs) : Prop :=
+  statement</code></pre><p>The text between <code>/--</code> and <code>-/</code> explains the definition in words. <code>Name</code> is the name used in Lean. The <i>inputs</i> are the objects the assumption talks about (a graph, the positions of the agents, a schedule). <code>Prop</code> says that the definition is a statement, true or false for each choice of inputs: a situation either satisfies the assumption or it does not. The <i>statement</i> after <code>:=</code> is the assumption itself. These are the symbols that occur in the code on this page:</p></div></section>
+<section class="doc-section"><header><div class="step">7 · Problems</div><h2>Problems with a setting that makes this assumption</h2></header><div class="prose"><p>Each tag is a catalogued setting of the problem. Settings that state the assumption are highlighted; the others make it because it is the level-0 value of the axis, which a setting assumes whenever it states nothing on the axis. Each problem's own Lean specification (what the entities must achieve) is shown on request.</p></div><p class="muted">No catalogued setting makes this assumption yet.</p></section>
+<section class="doc-section"><header><div class="step">8 · Terms</div><h2>Terms used on this page</h2></header><p class="muted">Definitions from the glossaries of the survey's problems.</p><dl class="gloss"><dt>anonymous</dt><dd>nodes have no names an agent can read and no storage on which it can leave marks <span class="muted">(glossary of Dispersion)</span></dd><dt>asynchronous</dt><dd>every move of an agent takes a finite but unpredictable time, chosen by the adversary <span class="muted">(glossary of Black hole search)</span></dd><dt>boundary</dt><dd>the nodes that enclose the area; a particle sees them and cannot occupy them <span class="muted">(glossary of Black hole search by particles)</span></dd><dt>colour</dt><dd>the value $\psi(v)$ from a palette of $c$ colours held by node $v$; it persists between visits <span class="muted">(glossary of Exploration of recolourable graphs)</span></dd><dt>contracted</dt><dd>occupying a single node <span class="muted">(glossary of Black hole search by particles)</span></dd><dt>contraction</dt><dd>the action in which a particle that occupies two nodes withdraws into one of them <span class="muted">(glossary of Alignment)</span></dd><dt>edge</dt><dd>an element of $E$, joining two nodes (which are then neighbours); an agent crosses one edge in one round <span class="muted">(glossary of BFS tree by agents)</span></dd><dt>expanded</dt><dd>occupying two neighbouring nodes, between an expansion and the following contraction <span class="muted">(glossary of Coating)</span></dd><dt>expansion</dt><dd>the action in which a particle that occupies one node extends into an empty neighbouring node and then occupies both <span class="muted">(glossary of Alignment)</span></dd><dt>handover</dt><dd>a joint action of two neighbours in which an expanded particle contracts and the other particle expands into the node it vacates <span class="muted">(glossary of Coating)</span></dd><dt>light</dt><dd>a register of each robot that shows one of $c$ colours, visible to the robot itself and to every robot that sees its node, and kept between cycles <span class="muted">(glossary of Exploration by luminous robots)</span></dd><dt>memory</dt><dd>the bits an agent keeps between rounds, counted per agent <span class="muted">(glossary of Leader election by agents)</span></dd><dt>node</dt><dd>an element of $V$; nodes are anonymous <span class="muted">(glossary of BFS tree by agents)</span></dd><dt>particle</dt><dd>an anonymous computing unit of constant size that occupies one node of the triangular lattice, or two neighbouring nodes while it moves <span class="muted">(glossary of Alignment)</span></dd><dt>round</dt><dd>a synchronous step in which every agent first talks with the agents on its node and then moves along at most one edge <span class="muted">(glossary of BFS tree by agents)</span></dd><dt>scheduler</dt><dd>the adversary that decides when each robot runs its cycle <span class="muted">(glossary of Gathering by oblivious robots on graphs)</span></dd><dt>silent</dt><dd>sending no messages: a particle learns only what it sees <span class="muted">(glossary of Black hole search by particles)</span></dd><dt>triangular lattice</dt><dd>the infinite graph $G_\Delta$ whose nodes are the corners of a tiling of the plane by equilateral triangles; every node has six neighbours <span class="muted">(glossary of Alignment)</span></dd></dl></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="../../results/index.html">Results</a></li><li><a href="../../open-problems.html">Open Problems</a></li><li><a href="../../reports.html">Reports</a></li><li><a href="../../status.html#results">Where the work stands</a></li><li><a href="../../progress.html">Progress</a></li><li><a href="../../false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="../../lean.html">Formalisations</a></li><li><a href="../../lean-intro.html">Lean intro</a></li><li><a href="../../verification.html">Verification</a></li><li><a href="../../library.html">Library</a></li><li><a href="../../graph/index.html">Dependency graph</a></li><li><a href="../../statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="../../assumptions/index.html">Assumptions</a></li><li><a href="../../examples/index.html">Worked examples</a></li><li><a href="../../status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="../../cite.html">How to cite</a></li><li><a href="../../acknowledgements.html">Acknowledgements</a></li><li><a href="../../cite.html#licence">Licence</a></li><li><a href="../../changes.html">What changed</a></li><li><a href="../../search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="../../cite.html">How to cite</a></span>
+    <span>Built 2026-12-31</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

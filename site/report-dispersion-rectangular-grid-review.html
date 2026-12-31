@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referee report: proof/dispersion-rectangular-grid.md · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="report-dispersion-rectangular-grid.html">Dispersion on rectangular oriented grids: rooted dispersion in $O(\sqrt k + k/W)$ rounds</a><span aria-hidden="true">›</span><span>Referee report</span></nav>
+<header class="rep-head">
+<h1>Referee report: <code>proof/dispersion-rectangular-grid.md</code></h1>
+<p class="ref-callout"><span class="ref-k">Referee report on</span><a href="report-dispersion-rectangular-grid.html">Dispersion on rectangular oriented grids: rooted dispersion in $O(\sqrt k + k/W)$ rounds</a><span class="badge partial">Partly solved</span></p>
+<div class="row"><span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/dispersion-rectangular-grid-review.md">source</a></span></div>
+<details class="contents" open><summary>Contents <span class="n">9 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#overall-verdict">Overall verdict</a><a href="#1-the-model">1. The model</a><a href="#2-lemma-1">2. Lemma 1</a><a href="#3-lemma-2">3. Lemma 2</a><a href="#4-theorem-3">4. Theorem 3</a><a href="#5-corollary-and-proposition-4">5. Corollary and Proposition 4</a><a href="#6-computer-checks">6. Computer checks</a><a href="#7-literature">7. Literature</a><a href="#8-requested-changes-none-affects-the-results">8. Requested changes (none affects the results)</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Report under review: <i>Dispersion on rectangular oriented grids: rooted dispersion in $O(\sqrt k + k/W)$ rounds</i>, with code <code>search/grid-dispersion/rooted_sim.py</code>. Referee scripts: <code>search/grid-dispersion/review/ma_ccm.py</code> (independent, agent-level CCM simulation of MA), <code>search/grid-dispersion/review/lemma2_check.py</code> (Lemma 2 and the ball-count formula), log <code>search/grid-dispersion/review/sample.log</code>.</p><section id="overall-verdict"><header><h2>Overall verdict</h2></header><div class="prose"><p><b>Accept, with minor corrections.</b> Theorem 3 (rooted dispersion in at most $9r^*(v,k)$ rounds, with explicit termination and $O(\log k)$ bits), Lemma 1, Lemma 2 (including the corner bound) and Proposition 4 are correct. The report scopes the result correctly: it settles the <b>rooted</b> special case only, and the open question of Kumar et al. (from <i>any</i> initial configuration, their §2.3 and §6) stays open. I found no mathematical error. The corrections below are about wording, one bookkeeping point that the timing bound needs, and how far the author's code can be reproduced.</p><div class="table-wrap"><table><thead><tr><th>claim</th><th>verdict</th></tr></thead><tbody><tr><td>§1 model vs. Kumar et al. §2</td><td>correct (one wording point, M1)</td></tr><tr><td>Lemma 1 (lower bound $r^*$ on every instance)</td><td>correct</td></tr><tr><td>Lemma 2 ($r^*=\Theta(\sqrt k+k/W)$, corner bound)</td><td>correct; checked exhaustively up to $12\times40$</td></tr><tr><td>Theorem 3: correctness</td><td>correct</td></tr><tr><td>Theorem 3: time $\le 9r^*$</td><td>correct and tight (equality at $k=2$); needs the bookkeeping in T1</td></tr><tr><td>Theorem 3: termination, memory</td><td>correct</td></tr><tr><td>Corollary</td><td>correct, but its last sentence overstates (C1)</td></tr><tr><td>Proposition 4 (Hall)</td><td>correct</td></tr><tr><td>SRC conditional remark</td><td>plausible and correctly labelled as conditional</td></tr><tr><td>§5 computer checks</td><td>reproduced for squares; the thin-grid run is not in the script (S1)</td></tr><tr><td>Literature verdict</td><td>agree (moderate–high confidence)</td></tr></tbody></table></div></div></section><section id="1-the-model"><header><h2>1. The model</h2></header><div class="prose"><p>I checked the model against arXiv 2610.16935v1, §2 (local PDF <code>Kumar2026Grid.pdf</code>): - an oriented square grid with ports 1–4 = N/E/S/W, labelled consistently; - $k\le n$ agents with unique identifiers of $O(\log k)$ bits and $O(\log k)$ bits of persistent memory; - synchronous CCM rounds, and in Communicate an agent reads the states of all agents on its node; - any number of agents may share a node or an edge, and there is no edge-crossing detection; - the task (§2.3): from any $C_0$, reach a configuration with at most one agent per node, and every agent stops.</p><p>The report transposes this model to a $W\times H$ rectangle faithfully. The paper itself gives the boundary as a missing port (§3.2, §5), which is what the report uses.</p><ul><li><b>M1 (wording).</b> The report says agents "know neither … $k$". That is true of the paper's model. MA, however, assumes that the start is rooted, and its agents learn $k$ at round 0. The report says so in §0 and §6. It would help to state in §1 that MA is an algorithm for the class of rooted starts only. Run from a non-rooted start, it is not correct: separate groups would each compute their own "$k$" and could choose the same targets.</li></ul></div></section><section id="2-lemma-1"><header><h2>2. Lemma 1</h2></header><div class="prose"><p>The proof is correct. An agent moves at most one edge per round, so after $t$ rounds every agent lies in $B(v,t)\cap G$. A dispersed configuration needs $k$ distinct nodes, hence $t\ge r^*(v,k)$. The bound counts rounds until the agents are dispersed, so it also bounds the rounds until they terminate.</p></div></section><section id="3-lemma-2"><header><h2>3. Lemma 2</h2></header><div class="prose"><p><b>Lower bound.</b> - $|B(v,t)\cap G|\le 2t^2+2t+1$ gives $t\ge\sqrt{(k-\frac12)/2}-\frac12\ge\sqrt{k/2}-1$. - Each of the $W$ lines along the long axis meets the ball in at most $2t+1$ nodes, which gives $t\ge(k/W-1)/2$.</p><p><b>Corner.</b> - $(t+1)(t+2)/2\ge k$ gives $t\ge\sqrt{2k+\frac14}-\frac32&gt;\sqrt{2k}-2$. - $W(t+1)\ge k$, with $t$ an integer, gives $t\ge\lceil k/W\rceil-1$.</p><p>Both agree with the paper's §6.</p><p><b>Upper bound.</b> I checked the quadrant argument line by line: - $a\ge(X+1)/2$ and $b\ge(Y+1)/2$, so $A\ge W/2$ and $AB\ge WH/4$; - $f(t)=A(t+1)-A(A-1)/2$ on $[A-1,B-1]$, and $f(t)\ge A(t+1)/2$ there; - the three cases for $t_0$ when $k\le WH/8$, and the diameter case when $k&gt;WH/8$ (since $X+Y-2&lt;2H&lt;16k/W$).</p><p>The stated upper bound $\lceil\sqrt{2k}\rceil+\lceil16k/W\rceil$ is weaker than the $t_0$ in the proof, which is harmless.</p><p><b>Computer check</b> (<code>lemma2_check.py</code>, 17 s). It covers every grid with $W\le12$ and $H\le40$, in both orientations, every root and every $k\le WH$: 28 359 500 triples. - There are no violations of the lower bound, the upper bound or the corner bound. - The largest $r^*/\text{upper}$ is 0.222, so the constants are loose.</p><p>Minor: at $k=1$, $r^*=0$ while $\sqrt k+k/W\ge1$, so "$\Theta$" should be read for $k\ge2$.</p></div></section><section id="4-theorem-3"><header><h2>4. Theorem 3</h2></header><div class="prose"><p><b>The ball-size formula.</b> $G$ seen from $v$ is the box $[-d_W,d_E]\times[-d_S,d_N]$. That box is convex and axis-parallel, so $|B(v,t)\cap G|$ is the number of lattice points of the diamond inside the box. Nothing "wraps around a corner region": a diamond that pokes past two walls near a corner is cut by both inequalities independently, and the count is still exact. A team that walks without hitting the wall records $c_D=r_i$. Every point of $B(v,r_i)$ has $|a|,|b|\le r_i$, so replacing $d_D$ by $\min(d_D,r_i)$ does not change the count for any $t\le r_i$. Hence $N_i$ and every $|B(v,t)\cap G|$ with $t\le r_i$ are exact, and so is $t^*$. <code>lemma2_check.py</code> compares this column formula, with power-of-two caps, against brute force on a fifth of all roots of all grids up to $12\times40$, for every $t$. All counts agree.</p><p><b>The teams return in time.</b> In phase $i$ a team walks out $\min(d_D,r_i)$ steps and back, in at most $2r_i$ rounds. Phase $i$ occupies rounds $P_i..P_i+2r_i-1$ with $P_i=2(2^i-1)$. At round $P_{i+1}$ every agent is on $v$ and reads the four $c_D$ (each team is nonempty when $k\ge4$, since teams are the classes of $\rho\bmod4$).</p><p><b>Distinct targets.</b> - The list $B(v,t^*)\cap G$ in the order (distance, $a$, $b$) has at least $k$ entries. - Every agent computes the same list, from the same $c_D$ and $k$. - The ranks are distinct, so the targets are distinct nodes of $G$.</p><p><b>Walks stay in $G$.</b> An East/West-then-North/South walk from $v$ to a node of a box is monotone in each coordinate, so it never leaves the box. Agents may share nodes and edges in transit (§2.2 of the paper).</p><p>My agent-level simulation enforces this: every move goes through a port that exists, or the run aborts.</p><p><b>Time.</b> For $k\ge4$, $I$ is the least $i$ with $2^i\ge r^*$, so $2^I&lt;2r^*$. The total is $2^{I+2}-2+r^*&lt;9r^*-2$.</p><p>For $k\le3$: - $k=2$: $T\le8+1=9=9r^*$, which is attained at every interior root; - $k=3$ with $r^*=2$: $v$ has degree 1, so the grid is a path and $v$ is one of its ends, and $T\le8$.</p><p><b>T1 (bookkeeping, needed for the factor 9 when $k\le3$).</b> The bound $8r_i$ for a sequential phase holds only if the group starts the next direction, or makes the decision, in the very round after it is back on $v$. My first implementation recorded the return one round late, in the round after arrival. That cost one idle round, and the $k=2$ instance on $3\times3$ from the centre then took $T=10&gt;9r^*$. MA as described is fine: the agent knows on its last back-step that it will be on $v$ after the move. The report should state this ("a direction is closed on the back-step that reaches $v$") because the bound is tight there. For $k\ge4$ the timing is fixed by the round counter, and the issue does not arise.</p><p><b>Termination.</b> An agent enters its terminal state on the round of its last move, or at once if its target is $v$, and never moves again. All agents have terminated by round $T$, so termination is explicit.</p><p><b>Memory.</b> Each agent stores: - its identifier; - $k$ and its rank $\rho$, both at most $k$; - the round counter, at most $9r^*\le9(k-1)$; - $i$ and $r_i&lt;2r^*$; - the step counter; - the four $c_D\le r_i$; - the target offset, at most $t^*$.</p><p>All of these are $O(\log k)$ bits. The decision ($N_i$, $t^*$, the $\rho$-th offset) can be computed by nested loops with counters bounded by $O(k^2)$, so it needs $O(\log k)$ bits of working space. In my simulation every stored integer is at most $9k+2$ in every instance (this is asserted).</p></div></section><section id="5-corollary-and-proposition-4"><header><h2>5. Corollary and Proposition 4</h2></header><div class="prose"><p><b>Corollary.</b> The bound is correct.</p><ul><li><b>C1 (overstatement).</b> The last sentence says "This is the bound 'that depends on $W$ and $H$' asked for". The <i>bound</i> is the right one. The question in Kumar et al. §6 and in the survey is about an algorithm for <i>any</i> initial configuration. Suggested wording: "this settles the rooted (in particular corner) instance of the question; the general question remains open (§7)." §0 already says this correctly.</li></ul><p><b>Proposition 4.</b> Correct. - Hall's condition holds, because any agent's position $p$ has $|B(p,R(k))\cap G|\ge k\ge|S|$. - Moving the agents simultaneously along shortest paths is allowed in this model. - The lower bound comes from Lemma 1 at the maximising root.</p><p>So the full-information worst case is exactly $R(k)$.</p><p><b>SRC remark.</b> I read SRC §3.2 and §3.7. A sweep covers a $\gamma\times\gamma$ square with $\gamma=2\lceil\sqrt m\rceil\le2\lceil\sqrt k\rceil$. If $W\ge2\lceil\sqrt k\rceil$, then the square reflected at a hit corner always fits in the rectangle, and the "terminating whole-grid sweep" case, which needs a clip on both axes from a corner, cannot fire. The remark is therefore consistent with SRC's text, and it is correctly labelled as conditional on SRC's unchecked proofs.</p></div></section><section id="6-computer-checks"><header><h2>6. Computer checks</h2></header><div class="prose"><p><b>Author's code.</b> <code>rooted_sim.py</code> reproduces its summary. With MAXS=6 it reports 5 278 instances, max ratio 9.000 overall and 7.889 for $k\ge4$. The claimed count of 86 779 instances for MAXS=10 equals $\sum_{W\le H\le10}(WH)^2$, as it should. Two problems:</p><ul><li><b>S1 (reproducibility).</b> §5 reports a thin-grid run ($W\in\{1,2,3,5\}$, $H=30$, three roots) that the script does not contain. The <code>main</code> function only loops over $W\le H\le$ MAXS. Add that run to the script, or drop the sentence.</li><li><b>S2 (coverage).</b> The script always puts the short axis on the x-axis, which is the axis MA walks first. The transposed orientation is never exercised. The docstring also says that each agent "sees only the states of agents on its node", but the code simulates per team, as §5 admits. Both are harmless for correctness, but the docstring should match §5.</li></ul><p><b>Referee's independent simulation</b> (<code>review/ma_ccm.py</code>). Each agent is its own state machine <code>step(state, co-located states, ports)</code>. The engine applies the moves and rejects any move through a missing port. Each instance gets random distinct identifiers in $[1,k^2+1]$. $r^*$ is computed by brute force from the grid, independently of the agents' formula. Every instance is run in both orientations ($W\times H$ and $H\times W$).</p><ul><li><b>Exhaustive:</b> every $W\le H\le6$, every root, every $k$: 10 556 instances, all dispersed, all terminated, no illegal move, $r^*\le T\le9r^*$. The largest ratio is 9.000, at $k=2$ on $3\times3$ from the centre. For $k\ge4$ it is 7.889, the same as the author's.</li><li><b>Up to $12\times40$:</b> every $W\le12$, with $H\in\{W,12,25,40\}$ and both orientations.<ul><li>At <b>every root</b>: $k\in\{1,\dots,8,\lfloor n/8\rfloor\}$ and every sampled $k\le n/8$.</li><li>At the four corners, the centre and two edge midpoints: also $k\in\{\lfloor n/3\rfloor,\lceil n/2\rceil,n-1,n\}$.</li><li>Result: 121 082 instances, all correct. The largest ratio for $k\ge4$ is 8.697, on the path $1\times40$ from $(0,5)$ with $k=39$.</li></ul></li></ul><p>The budget did not allow all large $k$ at all roots in the agent-level model: a first, broader run was stopped. Lemma 2's check above does cover all roots and all $k$ for the arithmetic part.</p></div></section><section id="7-literature"><header><h2>7. Literature</h2></header><div class="prose"><p>I checked: - arXiv 2610.16935 §2, §3.2, §3.7, §5 and §6; - Kshemkalyani–Molla–Sharma (arXiv 1812.05352), §5.4: "Suppose the values of $x$ and $y$ are known to robots"; Theorem 5.8 gives $O(\min(k,\max(x,y)))$, which confirms the report's table row; - web searches in extended and standard mode, for rooted, rectangular and grid dispersion with local communication, 2025–2026.</p><p>I found no paper that states rooted dispersion on rectangles in $O(\sqrt k+k/W)$, and no forward citation of SRC. Its ingredients are standard: co-located agents count and rank themselves, and doubling is a standard technique. The $O(\sqrt k)$ global-communication algorithm for square grids in Kshemkalyani et al. likewise relies on knowledge that a group can gather. The report's own judgement ("elementary, folklore ingredients; claimed as settling the rooted case, not as a new technique") is therefore the right framing.</p><p><b>Verdict:</b> I agree. Confidence that it is unpublished: moderate–high.</p><p><b>Not accessed:</b> Google Scholar, and the full text of arXiv 2503.16216 (not needed: its $O(k)$ bound is implied by the general-graph result, and the report uses it only as context).</p></div></section><section id="8-requested-changes-none-affects-the-results"><header><h2>8. Requested changes (none affects the results)</h2></header><div class="prose"><ol><li><b>T1:</b> state that a sequential direction is closed on the back-step that reaches $v$, so a phase for $k\le3$ costs exactly $\sum_D 2\min(d_D,r_i)\le8r_i$ rounds. The bound $9r^*$ is tight at $k=2$.</li><li><b>C1:</b> in the Corollary, replace "This is the bound … asked for" by the rooted-case wording suggested in §5 above.</li><li><b>M1:</b> in §1, say that MA is designed for rooted starts and is not correct from other starts.</li><li><b>S1/S2:</b> add the thin-grid run to <code>rooted_sim.py</code>, or drop it from §5, and fix the docstring. Optionally test the transposed orientation too.</li><li>Lemma 2: note that $\Theta$ is meant for $k\ge2$.</li></ol><p><b>CPU used by the referee:</b> about 14 minutes on one core, which is slightly over the 10-minute guideline because of the stopped broad run.</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="report-dispersion-rectangular-grid.html">← the report</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/dispersion-rectangular-grid-review.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

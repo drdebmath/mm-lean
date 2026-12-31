@@ -1,0 +1,154 @@
+BlackHoleAxes.appearance: {'.initial': 7, '.eventual': 2}
+BlackHoleAxes.direction: {'.undirected': 9}
+BlackHoleAxes.dynamics: {'.static': 9}
+BlackHoleAxes.faults: {'.none': 9}
+BlackHoleAxes.knowledge: {'.map': 3, '.none': 4, '.sod': 2}
+BlackHoleAxes.marking: {'.whiteboards': 4, '.none': 3, '.tokens': 2}
+BlackHoleAxes.timing: {'.async': 6, '.sync': 3}
+BlackHoleAxes.topology: {'.arbitrary': 7, '.ring': 2}
+BroadcastAxes.communication: {'.local_': 7}
+BroadcastAxes.direction: {'.undirected': 7}
+BroadcastAxes.dynamics: {'.oneInterval': 6, '.static': 1}
+BroadcastAxes.ids: {'.unique': 7}
+BroadcastAxes.initial: {'.dispersed': 7}
+BroadcastAxes.timing: {'.sync': 7}
+BroadcastAxes.topology: {'.arbitrary': 2, '.bipartite': 1, '.complete': 1, '.grid': 1, '.hypercube': 1, '.ring': 1}
+CFAxes.coverage: {'.each': 7, '.team': 3}
+CFAxes.direction: {'.undirected': 10}
+CFAxes.dynamics: {'.static': 10}
+CFAxes.help: {'.none': 8, '.pebbles': 2}
+CFAxes.knowledge: {'.none': 3, '.map': 2, '.exactN': 3, '.boundN': 2}
+CFAxes.nodeIds: {'.anonymous': 6, '.labelled': 4}
+CFAxes.start: {'.simultaneous': 5, '.delay': 5}
+CFAxes.team: {'.two': 6, '.any': 4}
+CFAxes.timing: {'.sync': 10}
+CFAxes.topology: {'.arbitrary': 7, '.tree': 2, '.bipartite': 1}
+CFAxes.vision: {'.radius2': 2, '.none': 4, '.presence': 3, '.radius1': 1}
+DecideAxes.certificate: {'.none': 5}
+DecideAxes.communication: {'.local_': 5}
+DecideAxes.direction: {'.undirected': 5}
+DecideAxes.dynamics: {'.static': 5}
+DecideAxes.ids: {'.unique': 5}
+DecideAxes.knowledge: {'.none': 3, '.map': 1, '.size': 1}
+DecideAxes.nodeMemory: {'.none': 5}
+DecideAxes.team: {'.unknown': 1, '.known': 1, '.single': 3}
+DecideAxes.timing: {'.sync': 5}
+EDAxes.budgets: {'.individual': 2, '.uniform': 3}
+EDAxes.direction: {'.undirected': 5}
+EDAxes.dynamics: {'.static': 5}
+EDAxes.graph: {'.arbitrary': 2, '.path': 2, '.planar': 1}
+GatherAxes.direction: {'.undirected': 9}
+GatherAxes.dynamics: {'.static': 9}
+GatherAxes.faults: {'.none': 9}
+GatherAxes.initial: {'.dispersed': 3, '.arbitrary': 6}
+GatherAxes.multiplicity: {'.strong': 1, '.none': 8}
+GatherAxes.network: {'.complete': 2, '.hypercube': 1, '.ring': 6}
+GatherAxes.order: {'.arbitrary': 3, '.roundRobin': 6}
+GatherAxes.scheduler: {'.fsync': 1, '.sequential': 7, '.ssync': 1}
+GraphAgentAxes.advice: {'.none': 72, '.ports': 1}
+GraphAgentAxes.algorithm: {'.deterministic': 73}
+GraphAgentAxes.appearance: {'.initial': 73}
+GraphAgentAxes.communication: {'.local': 32, '.global': 7, '.none': 33, '.hHop': 1}
+GraphAgentAxes.connectivity: {'.free': 73}
+GraphAgentAxes.count: {'.kLeN': 33, '.any': 40}
+GraphAgentAxes.crashes: {'0': 64, '1': 9}
+GraphAgentAxes.direction: {'.undirected': 70, '.directed': 3}
+GraphAgentAxes.dynamics: {'.static': 65, '.oneInterval': 8}
+GraphAgentAxes.faults: {'.none': 54, '.weakByzantine': 4, '.crash': 3, '.strongByzantine': 12}
+GraphAgentAxes.faultsConsistent: {'by decide': 73}
+GraphAgentAxes.graphSize: {'.countable': 61, '.finite': 9, '.locallyFinite': 3}
+GraphAgentAxes.help: {'.none': 73}
+GraphAgentAxes.ids: {'.unique': 52, '.anonymous': 20, '.homonymous': 1}
+GraphAgentAxes.initial: {'.dispersed': 8, '.rooted': 12, '.arbitrary': 53}
+GraphAgentAxes.knowledge: {'.none': 71, '.unknown': 1, '.boundN': 1}
+GraphAgentAxes.labelSpace: {'.powTeam 2': 13, '.team': 2, '.any': 11}
+GraphAgentAxes.markers: {'.none': 73}
+GraphAgentAxes.marking: {'.none': 73}
+GraphAgentAxes.nodeIds: {'.anonymous': 63, '.labelled': 10}
+GraphAgentAxes.nodeMemory: {'.none': 73}
+GraphAgentAxes.orientation: {'.unoriented': 70, '.oriented': 3}
+GraphAgentAxes.start: {'.delay': 70, '.simultaneous': 3}
+GraphAgentAxes.team: {'.any': 69, '.kEqN': 2, '.large': 2}
+GraphAgentAxes.termination: {'.return_': 61, '.stop': 8, '.perpetual': 4}
+GraphAgentAxes.timing: {'.sync': 59, '.async': 14}
+GraphAgentAxes.topology: {'.arbitrary': 47, '.tree': 13, '.grid': 5, '.ring': 7, '.bipartite': 1}
+GraphRobotAxes.algorithm: {'.deterministic': 37}
+GraphRobotAxes.body: {'.point': 37}
+GraphRobotAxes.chirality: {'.common': 11, '.none': 26}
+GraphRobotAxes.crashes: {'0': 34, '1': 3}
+GraphRobotAxes.direction: {'.undirected': 37}
+GraphRobotAxes.dynamics: {'.static': 37}
+GraphRobotAxes.exclusivity: {'.towers': 36, '.exclusive': 1}
+GraphRobotAxes.faults: {'.none': 34, '.crash': 3}
+GraphRobotAxes.faultsConsistent: {'by decide': 37}
+GraphRobotAxes.frameConsistency: {'.perRobot': 1}
+GraphRobotAxes.frames: {'.none': 36, '.chirality': 1}
+GraphRobotAxes.goal: {'.perpetual': 19, '.terminating': 17, '.exclusivePerpetual': 1}
+GraphRobotAxes.ids: {'.anonymous': 37}
+GraphRobotAxes.memory: {'.both': 30, '.none': 7}
+GraphRobotAxes.movement: {'.nonRigid': 37}
+GraphRobotAxes.multiplicity: {'.strong': 36, '.none': 1}
+GraphRobotAxes.opacity: {'.transparent': 37}
+GraphRobotAxes.planeVisibility: {'.unlimited': 37}
+GraphRobotAxes.scheduler: {'.async': 19, '.fsync': 17, '.ssync': 1}
+GraphRobotAxes.start: {'.designated': 31, '.towerFree': 5, '.arbitrary': 1}
+GraphRobotAxes.topology: {'.grid': 16, '.ring': 15, '.torus': 4, '.triangular': 2}
+GraphRobotAxes.visibility: {'.phi1': 23, '.phi2': 13, '.phi3': 1}
+MTAxes.communication: {'.f2f': 19, '.sr': 9}
+MTAxes.direction: {'.away': 17, '.toward': 11}
+MTAxes.domain: {'.line': 22, '.rays': 6}
+MTAxes.faults: {'.none': 28}
+MTAxes.knowledge: {'.distance': 8, '.full': 4, '.none': 8, '.speed': 8}
+MTAxes.randomness: {'.deterministic': 28}
+MTAxes.robots: {'.one': 8, '.two': 20}
+MTAxes.speeds: {'.equal': 28}
+MatterAxes.activation: {'.eventDriven': 1}
+MatterAxes.algorithm: {'.randomized': 8, '.deterministic': 23}
+MatterAxes.connectivity: {'.connected': 27, '.mayDisconnect': 2, '.free': 2}
+MatterAxes.faultBudget: {'0': 31}
+MatterAxes.faultsConsistent: {'by decide': 31}
+MatterAxes.mechanism: {'.rotation': 30, '.sliding': 1}
+MatterAxes.memory: {'.constant': 19, '.oblivious': 12}
+MatterAxes.movement: {'.moving': 22, '.stationary': 9}
+MatterAxes.orientation: {'.none': 20, '.chirality': 8, '.full': 2, '.direction': 1}
+MatterAxes.scheduler: {'.sequential': 9, '.weak': 13, '.strong': 9}
+MatterAxes.shape: {'.holes': 22, '.simplyConnected': 7, '.any': 2}
+MatterAxes.space: {'.twoD': 5, '.threeD': 26}
+PlaneAxes.algorithm: {'.deterministic': 55, '.randomized': 9}
+PlaneAxes.body: {'.point': 58, '.fat': 6}
+PlaneAxes.connectedGatheringStart: {'true': 4}
+PlaneAxes.crashAllButOne: {'true': 2}
+PlaneAxes.faultBudget: {'0': 57, '1': 7}
+PlaneAxes.faults: {'.none': 57, '.byzantine': 3, '.crash': 4}
+PlaneAxes.frames: {'.none': 39, '.chirality': 8, '.oneAxis': 8, '.compass': 9}
+PlaneAxes.ids: {'.anonymous': 63, '.homonymous 1': 1}
+PlaneAxes.keepLight: {'true': 1}
+PlaneAxes.memory: {'.oblivious': 34, '.fcom': 5, '.fsta': 5, '.lights': 20}
+PlaneAxes.movement: {'.nonRigid 1': 42, '.rigid': 22}
+PlaneAxes.multiplicity: {'.strong': 7, '.weak': 5, '.none': 52}
+PlaneAxes.opacity: {'.transparent': 45, '.opaque': 19}
+PlaneAxes.recorded: {'["opacity"]': 1, '["body"]': 6}
+PlaneAxes.scheduler: {'.async': 31, '.fsync': 8, '.ssync': 23, '.sequential': 2}
+PlaneAxes.terminate: {'true': 3}
+PlaneAxes.unit: {'.known': 9, '.fixed': 3}
+PlaneAxes.unrecorded: {'["multiplicity"]': 4, '["frames", "multiplicity"]': 1}
+PlaneAxes.visibility: {'.unlimited': 56, '.limited 1': 8}
+SearchAxes.communication: {'.f2f': 26, '.wireless': 29, '.sr': 2}
+SearchAxes.domain: {'.any': 3, '.disk': 23, '.line': 15, '.rays': 3, '.squareBoundary': 1, '.square': 2, '.triangleBoundary': 2, '.triangle': 4, '.circle': 2, '.graph': 1, '.segment': 1}
+SearchAxes.exits: {'.any': 1, '.one': 53, '.two': 3}
+SearchAxes.faults: {'.byzantine': 8, '.crash': 6, '.none': 43}
+SearchAxes.faultsBudget: {'1': 14, '0': 43}
+SearchAxes.faultsConsistent: {'by decide': 57}
+SearchAxes.goal: {'.all': 38, '.queen': 5, '.search': 8, '.weighted': 3, '.fetch': 2, '.evacuation': 1}
+SearchAxes.movement: {'.oneWay': 54, '.twoWay': 3}
+SearchAxes.randomness: {'.deterministic': 55, '.randomized': 2}
+SearchAxes.robots: {'.any': 25, '.two': 23, '.three': 5, '.one': 4}
+SearchAxes.speeds: {'.distinct': 14, '.equal': 43}
+SearchAxes.written: {'["communication", "faults"]': 1, '["faults"]': 2, '["communication"]': 3, '["emergence"]': 7, '["movement"]': 1}
+UDAxes.direction: {'.undirected': 2, '.directed': 1}
+UDAxes.dynamics: {'.oneInterval': 2, '.static': 1}
+UDAxes.faults: {'.none': 3}
+UDAxes.goal: {'.almost': 1, '.exact': 2}
+UDAxes.initial: {'.dispersed': 3}
+UDAxes.timing: {'.sync': 2, '.async': 1}
+UDAxes.topology: {'.ring': 3}

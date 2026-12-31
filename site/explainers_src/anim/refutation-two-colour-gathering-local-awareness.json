@@ -1,0 +1,527 @@
+{
+ "title": "Three robots that never gather",
+ "claim": "Algorithm 1 of Terai, Wada and Katayama gathers any number of robots with two full-light colours under a fair SSYNC scheduler with non-rigid moves (Theorem 5).",
+ "basis": "the execution of the article's section \"The execution\" (its table, rounds 0 to 6), recomputed from the Lean definitions ruleCore, globalRule and globalStep with the start, the schedule σ and the travel fractions τ of TwoColourCounterexample.lean (δ = 1), and checked against cfg, rule_c3_1, step_odd, step_even and never_gathered. The theorems σ_isSSync and not_gathers cover the whole infinite execution; the animation shows its first seven rounds.",
+ "space": {
+  "bounds": [
+   -0.3,
+   -0.95,
+   6.3,
+   0.45
+  ],
+  "guides": [
+   {
+    "line": [
+     0,
+     0,
+     6,
+     0
+    ],
+    "dash": true
+   },
+   {
+    "line": [
+     0,
+     0.07,
+     0,
+     0.17
+    ]
+   },
+   {
+    "text": [
+     0,
+     0.36,
+     "0"
+    ]
+   },
+   {
+    "line": [
+     1,
+     0.07,
+     1,
+     0.17
+    ]
+   },
+   {
+    "text": [
+     1,
+     0.36,
+     "1"
+    ]
+   },
+   {
+    "line": [
+     2,
+     0.07,
+     2,
+     0.17
+    ]
+   },
+   {
+    "text": [
+     2,
+     0.36,
+     "2"
+    ]
+   },
+   {
+    "line": [
+     3,
+     0.07,
+     3,
+     0.17
+    ]
+   },
+   {
+    "text": [
+     3,
+     0.36,
+     "3"
+    ]
+   },
+   {
+    "line": [
+     4,
+     0.07,
+     4,
+     0.17
+    ]
+   },
+   {
+    "text": [
+     4,
+     0.36,
+     "4"
+    ]
+   },
+   {
+    "line": [
+     5,
+     0.07,
+     5,
+     0.17
+    ]
+   },
+   {
+    "text": [
+     5,
+     0.36,
+     "5"
+    ]
+   },
+   {
+    "line": [
+     6,
+     0.07,
+     6,
+     0.17
+    ]
+   },
+   {
+    "text": [
+     6,
+     0.36,
+     "6"
+    ]
+   },
+   {
+    "text": [
+     3,
+     -0.78,
+     "two robots on one point are drawn one above the other"
+    ]
+   }
+  ]
+ },
+ "legend": [
+  {
+   "colour": "c1",
+   "label": "light A"
+  },
+  {
+   "colour": "c2",
+   "label": "light B"
+  }
+ ],
+ "frames": [
+  {
+   "caption": "Start: three robots r0, r1 and r2 on one line, at 0, 1 and 6, all lights A. The minimum length of a move is δ = 1.",
+   "robots": [
+    {
+     "id": "r0",
+     "at": [
+      0.0,
+      0
+     ],
+     "colour": "c1",
+     "label": "r0",
+     "state": "idle"
+    },
+    {
+     "id": "r1",
+     "at": [
+      1.0,
+      0
+     ],
+     "colour": "c1",
+     "label": "r1",
+     "state": "idle"
+    },
+    {
+     "id": "r2",
+     "at": [
+      6.0,
+      0
+     ],
+     "colour": "c1",
+     "label": "r2",
+     "state": "idle"
+    }
+   ],
+   "guides": [
+    {
+     "line": [
+      0.0,
+      0,
+      6.0,
+      0
+     ],
+     "colour": "#555"
+    }
+   ]
+  },
+  {
+   "caption": "Round 0: the scheduler activates r1 alone. It sees three A positions and is not at an end of the segment, so it walks to the nearest end, 0, and reaches it.",
+   "robots": [
+    {
+     "id": "r0",
+     "at": [
+      0.0,
+      0
+     ],
+     "colour": "c1",
+     "label": "r0",
+     "state": "idle"
+    },
+    {
+     "id": "r1",
+     "at": [
+      0.0,
+      -0.44
+     ],
+     "colour": "c1",
+     "label": "r1",
+     "state": "active"
+    },
+    {
+     "id": "r2",
+     "at": [
+      6.0,
+      0
+     ],
+     "colour": "c1",
+     "label": "r2",
+     "state": "idle"
+    }
+   ],
+   "guides": [
+    {
+     "line": [
+      0.0,
+      0,
+      6.0,
+      0
+     ],
+     "colour": "#555"
+    }
+   ]
+  },
+  {
+   "caption": "Round 1: all three robots are activated. Each sees A at 0 and at 6 only, turns B and heads for the midpoint 3. The scheduler stops each of them after one third of the way, a distance of 1 = δ: r0 and r1 stop together at 1, r2 at 5.",
+   "robots": [
+    {
+     "id": "r0",
+     "at": [
+      1.0,
+      0
+     ],
+     "colour": "c2",
+     "label": "r0",
+     "state": "active"
+    },
+    {
+     "id": "r1",
+     "at": [
+      1.0,
+      -0.44
+     ],
+     "colour": "c2",
+     "label": "r1",
+     "state": "active"
+    },
+    {
+     "id": "r2",
+     "at": [
+      5.0,
+      0
+     ],
+     "colour": "c2",
+     "label": "r2",
+     "state": "active"
+    }
+   ],
+   "guides": [
+    {
+     "line": [
+      1.0,
+      0,
+      5.0,
+      0
+     ],
+     "colour": "#555"
+    },
+    {
+     "text": [
+      3,
+      -0.2,
+      "midpoint 3 (not reached)"
+     ]
+    }
+   ]
+  },
+  {
+   "caption": "Round 2: r0 and r2 are activated. Each sees only B and stands at an end of the segment, so it turns A and stays. r1 is not activated: it keeps B at 1, on the same point as r0.",
+   "robots": [
+    {
+     "id": "r0",
+     "at": [
+      1.0,
+      0
+     ],
+     "colour": "c1",
+     "label": "r0",
+     "state": "active"
+    },
+    {
+     "id": "r1",
+     "at": [
+      1.0,
+      -0.44
+     ],
+     "colour": "c2",
+     "label": "r1",
+     "state": "idle"
+    },
+    {
+     "id": "r2",
+     "at": [
+      5.0,
+      0
+     ],
+     "colour": "c1",
+     "label": "r2",
+     "state": "active"
+    }
+   ],
+   "guides": [
+    {
+     "line": [
+      1.0,
+      0,
+      5.0,
+      0
+     ],
+     "colour": "#555"
+    }
+   ]
+  },
+  {
+   "caption": "Round 3: r1 and r2 are activated. r1 does not see the light of r0, which is on its own point, so it sees a single A position, at 5, and moves there. r2 sees A and B together at 1; the B position is not the midpoint, so r2 stays.",
+   "robots": [
+    {
+     "id": "r0",
+     "at": [
+      1.0,
+      0
+     ],
+     "colour": "c1",
+     "label": "r0",
+     "state": "idle"
+    },
+    {
+     "id": "r1",
+     "at": [
+      5.0,
+      -0.44
+     ],
+     "colour": "c2",
+     "label": "r1",
+     "state": "active"
+    },
+    {
+     "id": "r2",
+     "at": [
+      5.0,
+      0
+     ],
+     "colour": "c1",
+     "label": "r2",
+     "state": "active"
+    }
+   ],
+   "guides": [
+    {
+     "line": [
+      1.0,
+      0,
+      5.0,
+      0
+     ],
+     "colour": "#555"
+    }
+   ],
+   "fail": "Lemma 12 (b) of the paper expects this B robot to go to the midpoint 3, after which the A robots would leave the ends. Under local-unawareness r1 sees one A position, not two, and runs to the far end instead; the A robots never see a lone B at the midpoint."
+  },
+  {
+   "caption": "Round 4: r0 and r1 are activated; this is round 3 mirrored. r1 does not see the light of r2, sees a single A position, at 1, and moves back there. r0 sees A and B together at 5 and stays.",
+   "robots": [
+    {
+     "id": "r0",
+     "at": [
+      1.0,
+      0
+     ],
+     "colour": "c1",
+     "label": "r0",
+     "state": "active"
+    },
+    {
+     "id": "r1",
+     "at": [
+      1.0,
+      -0.44
+     ],
+     "colour": "c2",
+     "label": "r1",
+     "state": "active"
+    },
+    {
+     "id": "r2",
+     "at": [
+      5.0,
+      0
+     ],
+     "colour": "c1",
+     "label": "r2",
+     "state": "idle"
+    }
+   ],
+   "guides": [
+    {
+     "line": [
+      1.0,
+      0,
+      5.0,
+      0
+     ],
+     "colour": "#555"
+    }
+   ],
+   "fail": "This is again the configuration reached after round 2, and rounds 3 and 4 repeat from here for ever. Every robot is activated infinitely often, yet r0 (at 1) and r2 (at 5) are never on the same point: the robots never gather."
+  },
+  {
+   "caption": "Round 5: r1 and r2 are activated, exactly as in round 3. r1 sees a single A position, at 5, and moves there; r2 stays.",
+   "robots": [
+    {
+     "id": "r0",
+     "at": [
+      1.0,
+      0
+     ],
+     "colour": "c1",
+     "label": "r0",
+     "state": "idle"
+    },
+    {
+     "id": "r1",
+     "at": [
+      5.0,
+      -0.44
+     ],
+     "colour": "c2",
+     "label": "r1",
+     "state": "active"
+    },
+    {
+     "id": "r2",
+     "at": [
+      5.0,
+      0
+     ],
+     "colour": "c1",
+     "label": "r2",
+     "state": "active"
+    }
+   ],
+   "guides": [
+    {
+     "line": [
+      1.0,
+      0,
+      5.0,
+      0
+     ],
+     "colour": "#555"
+    }
+   ],
+   "fail": "The configuration reached after round 3 again: the execution only repeats rounds 3 and 4."
+  },
+  {
+   "caption": "Round 6: r0 and r1 are activated, exactly as in round 4. r1 moves back to 1; r0 stays.",
+   "robots": [
+    {
+     "id": "r0",
+     "at": [
+      1.0,
+      0
+     ],
+     "colour": "c1",
+     "label": "r0",
+     "state": "active"
+    },
+    {
+     "id": "r1",
+     "at": [
+      1.0,
+      -0.44
+     ],
+     "colour": "c2",
+     "label": "r1",
+     "state": "active"
+    },
+    {
+     "id": "r2",
+     "at": [
+      5.0,
+      0
+     ],
+     "colour": "c1",
+     "label": "r2",
+     "state": "idle"
+    }
+   ],
+   "guides": [
+    {
+     "line": [
+      1.0,
+      0,
+      5.0,
+      0
+     ],
+     "colour": "#555"
+    }
+   ],
+   "fail": "This is again the configuration reached after round 2, and rounds 3 and 4 repeat from here for ever. Every robot is activated infinitely often, yet r0 (at 1) and r2 (at 5) are never on the same point: the robots never gather."
+  }
+ ]
+}

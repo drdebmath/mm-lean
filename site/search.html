@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><span>Search</span></nav>
+<header><h1>Search</h1>
+<p class="lede">Search the pages, the survey's entries and the Lean declarations of this site.
+Every word you type must occur; a part of a word or of a Lean name is enough.</p></header>
+<form class="srch" role="search" onsubmit="return false">
+<input id="q" type="search" placeholder="for example: gathering ring, crash, two colours, GridTwoRobots"
+ autocomplete="off" autofocus aria-label="Search the site">
+</form>
+<div class="srch-kinds" id="kinds" role="group" aria-label="Kind of result"></div>
+<p class="muted" id="status" aria-live="polite">Loading the index…</p>
+<ol class="srch-res" id="res"></ol>
+<noscript><p>The search needs JavaScript. The <a href="reports.html">reports</a>, the
+<a href="results/index.html">results</a> and the <a href="lean.html">Lean files</a> each have a list.</p></noscript>
+<style>
+.srch input{width:100%;font:inherit;font-size:1.1rem;padding:.7rem .9rem;border:1px solid var(--line,#bbb);
+ border-radius:var(--radius-sm);background:var(--bg-raised,transparent);color:inherit}
+.srch-kinds{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0}
+.srch-kinds button{font:inherit;font-size:.85rem;padding:.25rem .7rem;border:1px solid var(--line,#bbb);
+ border-radius:999px;background:none;color:inherit;cursor:pointer}
+.srch-kinds button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.srch-res{list-style:none;padding:0;margin:1rem 0}
+.srch-res li{padding:.7rem 0;border-top:1px solid var(--line)}
+.srch-res a{font-weight:600;overflow-wrap:anywhere}
+.srch-res .k{font:500 .72rem/1.4 var(--mono,monospace);color:var(--accent,inherit);display:block}
+.srch-res p{margin:.2rem 0 0;overflow-wrap:anywhere}
+.srch-res mark{background:var(--near-soft,#fe9);color:inherit;padding:0 .1em}
+</style>
+<script>
+(function(){
+var q=document.getElementById('q'),res=document.getElementById('res'),status=document.getElementById('status'),
+    kinds=document.getElementById('kinds'),idx=null,low=null,kind='';
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mark(s,words){var out=esc(s);words.forEach(function(w){if(w.length<2)return;
+  out=out.replace(new RegExp('('+esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![^<]*>)','ig'),'<mark>$1</mark>')});return out}
+function run(){
+  if(!idx)return;
+  var words=q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  history.replaceState(null,'',words.length?'?q='+encodeURIComponent(q.value):location.pathname);
+  if(!words.length){res.innerHTML='';status.textContent=idx.length+' entries in the index.';return}
+  var hits=[],count={};
+  for(var i=0;i<idx.length;i++){
+    var e=idx[i],t=low[i],score=0,ok=true;
+    for(var j=0;j<words.length;j++){var w=words[j],a=t[0].indexOf(w);
+      if(a>=0)score+=(a===0?12:8)+(t[0].length<60?2:0);
+      else if(t[1].indexOf(w)>=0)score+=2; else{ok=false;break}}
+    if(!ok)continue;
+    if(e[0]==='Page'||e[0]==='Results'||e[0]==='Report')score+=3;
+    count[e[0]]=(count[e[0]]||0)+1;
+    if(!kind||e[0]===kind)hits.push([score,i]);
+  }
+  hits.sort(function(a,b){return b[0]-a[0]||a[1]-b[1]});
+  var names=Object.keys(count).sort(function(a,b){return count[b]-count[a]}),total=0;
+  names.forEach(function(k){total+=count[k]});
+  kinds.innerHTML=(names.length>1?['']:[]).concat(names).map(function(k){
+    return '<button type="button" data-k="'+esc(k)+'" aria-pressed="'+(k===kind)+'">'+(k?esc(k)+' '+count[k]:'All '+total)+'</button>'}).join('');
+  var shown=hits.slice(0,80);
+  res.innerHTML=shown.map(function(h){var e=idx[h[1]];
+    return '<li><span class="k">'+esc(e[0])+'</span><a href="'+esc(e[2])+'">'+mark(e[1],words)+'</a>'+(e[3]?'<p class="muted">'+mark(e[3],words)+'</p>':'')+'</li>'}).join('');
+  status.textContent=hits.length?(hits.length+' result'+(hits.length===1?'':'s')+(hits.length>80?', the first 80 shown':'')+'.'):'Nothing found. Try fewer or shorter words.';
+}
+kinds.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;kind=b.dataset.k;run()});
+var timer;q.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(function(){kind='';run()},90)});
+var m=/[?&]q=([^&]*)/.exec(location.search);if(m)q.value=decodeURIComponent(m[1].replace(/\+/g,' '));
+fetch('search-index.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  idx=d;low=d.map(function(e){return [e[1].toLowerCase(),(e[3]+' '+e[2]).toLowerCase()]});run()
+}).catch(function(){status.textContent='The search index could not be loaded.'});
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-31</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

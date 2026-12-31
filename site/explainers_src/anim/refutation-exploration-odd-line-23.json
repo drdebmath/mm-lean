@@ -1,0 +1,435 @@
+{
+ "title": "Exploration-odd with the literal line 23, on a ring of 11 nodes",
+ "claim": "The algorithm Exploration-odd, as printed, lets four oblivious robots explore every ring of odd size n > 7 and stop, under SSYNC.",
+ "basis": "The table of the article's section \"The example: two robots meet\" (n = 11, start 1, 3, 5, 7; the scheduler activates the robots on 1 and 3, then the robot on 5). Every move is computed from the transcription of the rule table that the Lean definitions rule, symInstr (with lit = true) and phase3 of RingOddFourAsync record, and agrees with the referee's independent transcription. There is no Lean theorem about this execution.",
+ "space": {
+  "nodes": [
+   {
+    "id": "v0",
+    "x": 0.0,
+    "y": -1.0
+   },
+   {
+    "id": "v1",
+    "x": 0.5406,
+    "y": -0.8413
+   },
+   {
+    "id": "v2",
+    "x": 0.9096,
+    "y": -0.4154
+   },
+   {
+    "id": "v3",
+    "x": 0.9898,
+    "y": 0.1423
+   },
+   {
+    "id": "v4",
+    "x": 0.7557,
+    "y": 0.6549
+   },
+   {
+    "id": "v5",
+    "x": 0.2817,
+    "y": 0.9595
+   },
+   {
+    "id": "v6",
+    "x": -0.2817,
+    "y": 0.9595
+   },
+   {
+    "id": "v7",
+    "x": -0.7557,
+    "y": 0.6549
+   },
+   {
+    "id": "v8",
+    "x": -0.9898,
+    "y": 0.1423
+   },
+   {
+    "id": "v9",
+    "x": -0.9096,
+    "y": -0.4154
+   },
+   {
+    "id": "v10",
+    "x": -0.5406,
+    "y": -0.8413
+   }
+  ],
+  "edges": [
+   [
+    "v0",
+    "v1"
+   ],
+   [
+    "v1",
+    "v2"
+   ],
+   [
+    "v2",
+    "v3"
+   ],
+   [
+    "v3",
+    "v4"
+   ],
+   [
+    "v4",
+    "v5"
+   ],
+   [
+    "v5",
+    "v6"
+   ],
+   [
+    "v6",
+    "v7"
+   ],
+   [
+    "v7",
+    "v8"
+   ],
+   [
+    "v8",
+    "v9"
+   ],
+   [
+    "v9",
+    "v10"
+   ],
+   [
+    "v10",
+    "v0"
+   ]
+  ],
+  "guides": [
+   {
+    "text": [
+     0.0,
+     -1.29,
+     "0"
+    ]
+   },
+   {
+    "text": [
+     0.7191,
+     -1.0789,
+     "1"
+    ]
+   },
+   {
+    "text": [
+     1.2098,
+     -0.5125,
+     "2"
+    ]
+   },
+   {
+    "text": [
+     1.3165,
+     0.2293,
+     "3"
+    ]
+   },
+   {
+    "text": [
+     1.0051,
+     0.911,
+     "4"
+    ]
+   },
+   {
+    "text": [
+     0.3747,
+     1.3161,
+     "5"
+    ]
+   },
+   {
+    "text": [
+     -0.3747,
+     1.3161,
+     "6"
+    ]
+   },
+   {
+    "text": [
+     -1.0051,
+     0.911,
+     "7"
+    ]
+   },
+   {
+    "text": [
+     -1.3165,
+     0.2293,
+     "8"
+    ]
+   },
+   {
+    "text": [
+     -1.2098,
+     -0.5125,
+     "9"
+    ]
+   },
+   {
+    "text": [
+     -0.7191,
+     -1.0789,
+     "10"
+    ]
+   }
+  ],
+  "bounds": [
+   -1.4,
+   -1.4,
+   1.4,
+   1.4
+  ]
+ },
+ "legend": [
+  {
+   "colour": "none",
+   "label": "robot (no lights)"
+  },
+  {
+   "mark": "visited",
+   "label": "visited node"
+  },
+  {
+   "mark": "bad",
+   "label": "node never visited"
+  }
+ ],
+ "frames": [
+  {
+   "caption": "Start: robots on nodes 1, 3, 5 and 7 of a ring of 11 nodes, no tower. The configuration is symmetric about node 4: the twins on 3 and 5 are across a hole of length 2, the twins on 7 and 1 across the long hole.",
+   "robots": [
+    {
+     "id": "r1",
+     "at": "v1",
+     "colour": "none",
+     "state": "idle"
+    },
+    {
+     "id": "r2",
+     "at": "v3",
+     "colour": "none",
+     "state": "idle"
+    },
+    {
+     "id": "r3",
+     "at": "v5",
+     "colour": "none",
+     "state": "idle"
+    },
+    {
+     "id": "r4",
+     "at": "v7",
+     "colour": "none",
+     "state": "idle"
+    }
+   ],
+   "nodes": {
+    "v1": "visited",
+    "v3": "visited",
+    "v5": "visited",
+    "v7": "visited"
+   }
+  },
+  {
+   "caption": "First step. Read literally, line 23 tells all four robots to move away from their twins. The scheduler activates only the robots on 1 and 3: both see node 2 as their target.",
+   "robots": [
+    {
+     "id": "r1",
+     "at": "v1",
+     "colour": "none",
+     "state": "active"
+    },
+    {
+     "id": "r2",
+     "at": "v3",
+     "colour": "none",
+     "state": "active"
+    },
+    {
+     "id": "r3",
+     "at": "v5",
+     "colour": "none",
+     "state": "idle"
+    },
+    {
+     "id": "r4",
+     "at": "v7",
+     "colour": "none",
+     "state": "idle"
+    }
+   ],
+   "nodes": {
+    "v1": "visited",
+    "v3": "visited",
+    "v5": "visited",
+    "v7": "visited",
+    "v2": "target"
+   }
+  },
+  {
+   "caption": "The robot on 1 moved away from its twin on 7, and the robot on 3 away from its twin on 5: both are now on node 2. A tower has formed after one step.",
+   "robots": [
+    {
+     "id": "r1",
+     "at": "v2",
+     "colour": "none",
+     "state": "idle"
+    },
+    {
+     "id": "r2",
+     "at": "v2",
+     "colour": "none",
+     "state": "idle"
+    },
+    {
+     "id": "r3",
+     "at": "v5",
+     "colour": "none",
+     "state": "idle"
+    },
+    {
+     "id": "r4",
+     "at": "v7",
+     "colour": "none",
+     "state": "idle"
+    }
+   ],
+   "nodes": {
+    "v1": "visited",
+    "v2": "visited",
+    "v3": "visited",
+    "v5": "visited",
+    "v7": "visited"
+   }
+  },
+  {
+   "caption": "Second step. There is a tower, so Phase 3 applies: the robot on 5 is isolated and must move away from the tower. The scheduler activates it; no other robot has a move.",
+   "robots": [
+    {
+     "id": "r1",
+     "at": "v2",
+     "colour": "none",
+     "state": "idle"
+    },
+    {
+     "id": "r2",
+     "at": "v2",
+     "colour": "none",
+     "state": "idle"
+    },
+    {
+     "id": "r3",
+     "at": "v5",
+     "colour": "none",
+     "state": "active"
+    },
+    {
+     "id": "r4",
+     "at": "v7",
+     "colour": "none",
+     "state": "idle"
+    }
+   ],
+   "nodes": {
+    "v1": "visited",
+    "v2": "visited",
+    "v3": "visited",
+    "v5": "visited",
+    "v7": "visited",
+    "v6": "target"
+   }
+  },
+  {
+   "caption": "The robot from 5 is now on 6, next to the robot on 7.",
+   "robots": [
+    {
+     "id": "r1",
+     "at": "v2",
+     "colour": "none",
+     "state": "idle"
+    },
+    {
+     "id": "r2",
+     "at": "v2",
+     "colour": "none",
+     "state": "idle"
+    },
+    {
+     "id": "r3",
+     "at": "v6",
+     "colour": "none",
+     "state": "idle"
+    },
+    {
+     "id": "r4",
+     "at": "v7",
+     "colour": "none",
+     "state": "idle"
+    }
+   ],
+   "nodes": {
+    "v1": "visited",
+    "v2": "visited",
+    "v3": "visited",
+    "v5": "visited",
+    "v6": "visited",
+    "v7": "visited"
+   }
+  },
+  {
+   "caption": "The two single robots are adjacent, so neither is isolated, and the rule has no move for any robot in this configuration. Whoever the scheduler activates from now on, nothing changes.",
+   "robots": [
+    {
+     "id": "r1",
+     "at": "v2",
+     "colour": "none",
+     "state": "active"
+    },
+    {
+     "id": "r2",
+     "at": "v2",
+     "colour": "none",
+     "state": "active"
+    },
+    {
+     "id": "r3",
+     "at": "v6",
+     "colour": "none",
+     "state": "active"
+    },
+    {
+     "id": "r4",
+     "at": "v7",
+     "colour": "none",
+     "state": "active"
+    }
+   ],
+   "nodes": {
+    "v1": "visited",
+    "v2": "visited",
+    "v3": "visited",
+    "v5": "visited",
+    "v6": "visited",
+    "v7": "visited",
+    "v0": "bad",
+    "v4": "bad",
+    "v8": "bad",
+    "v9": "bad",
+    "v10": "bad"
+   },
+   "fail": "The robots have stopped for ever with a tower on node 2 and robots on 6 and 7, but only nodes 1, 2, 3, 5, 6 and 7 were visited: nodes 0, 4, 8, 9 and 10 never are. With the reading the paper's proofs assume, the robots on 3 and 5 would have stayed in the first step and no tower would have formed there."
+  }
+ ]
+}

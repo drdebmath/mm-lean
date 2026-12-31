@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: LinialPathColouring.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-LinialPathColouring.html">Formalization</a> · <code>MobilityMatters/Theorems/LinialPathColouring.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Assemble.GraphAgents.NodeLabelledView</span>
+<span id="L4"><a href="#L4">   4</a> public import Mathlib.Analysis.SpecialFunctions.Log.Base</span>
+<span id="L5"><a href="#L5">   5</a> public import Mathlib.Data.Fintype.Powerset</span>
+<span id="L6"><a href="#L6">   6</a> public import Mathlib.Data.Fin.Tuple.Basic</span>
+<span id="L7"><a href="#L7">   7</a> public import Mathlib.Order.Fin.Basic</span>
+<span id="L8"><a href="#L8">   8</a> public import Mathlib.Order.Iterate</span>
+<span id="L9"><a href="#L9">   9</a> </span>
+<span id="L10"><a href="#L10">  10</a> @[expose] public section</span>
+<span id="L11"><a href="#L11">  11</a> </span>
+<span id="L12"><a href="#L12">  12</a> /-!</span>
+<span id="L13"><a href="#L13">  13</a> # Linial&#x27;s lower bound: 3-colouring a labelled path takes about `log* n / 2` rounds (task #6888)</span>
+<span id="L14"><a href="#L14">  14</a> </span>
+<span id="L15"><a href="#L15">  15</a> Shared mathematics on the LOCAL model, without agents and without a survey row.</span>
+<span id="L16"><a href="#L16">  16</a> </span>
+<span id="L17"><a href="#L17">  17</a> **Windows.** A `t`-round rule on a path is a function of the `2t + 1` labels within distance `t`.</span>
+<span id="L18"><a href="#L18">  18</a> A rule for windows of length `k + 2` with colour set `C` gives one for windows of length `k + 1` with</span>
+<span id="L19"><a href="#L19">  19</a> colour set `Finset C` (the colours that can still follow); a rule for windows of length `1` is</span>
+<span id="L20"><a href="#L20">  20</a> injective on the labels. Only increasing sequences are used, so all windows consist of distinct labels.</span>
+<span id="L21"><a href="#L21">  21</a> </span>
+<span id="L22"><a href="#L22">  22</a> **Ends of the path.** The view of radius `t` (`view`) is `none` beyond an end of the path, and every</span>
+<span id="L23"><a href="#L23">  23</a> visible node also shows whether it has a left and a right neighbour. The rule therefore knows the</span>
+<span id="L24"><a href="#L24">  24</a> orientation and the degrees of the visible nodes, which is at least what `t` rounds of the LOCAL</span>
+<span id="L25"><a href="#L25">  25</a> model give (labels only, or no orientation, is a special case). It may depend on `n`, `t` and `I`.</span>
+<span id="L26"><a href="#L26">  26</a> [Miller2025Fast] (p. 7) lets the first `i` rounds depend on the `(i - 1)`-neighbourhood; here `i`</span>
+<span id="L27"><a href="#L27">  27</a> rounds may depend on radius `i`, so the lower bound covers that convention as well.</span>
+<span id="L28"><a href="#L28">  28</a> </span>
+<span id="L29"><a href="#L29">  29</a> **log\*.** `paperLogStar` is the function of [Miller2025Fast], p. 3, with the real `log₂`. The engine&#x27;s</span>
+<span id="L30"><a href="#L30">  30</a> `logStar` uses the rounded-down `Nat.log 2` and can be smaller by one (`n = 3`: 1 against 2). Both bounds are</span>
+<span id="L31"><a href="#L31">  31</a> given; the constant of Proposition 2.2 is the paper&#x27;s.</span>
+<span id="L32"><a href="#L32">  32</a> </span>
+<span id="L33"><a href="#L33">  33</a> ## Table (source → Lean name → status)</span>
+<span id="L34"><a href="#L34">  34</a> </span>
+<span id="L35"><a href="#L35">  35</a> | Source | Lean name | Status, hypotheses |</span>
+<span id="L36"><a href="#L36">  36</a> |---|---|---|</span>
+<span id="L37"><a href="#L37">  37</a> | [Miller2025Fast] p. 3, log* | `paperLogStar`, `paperLogStar_of_le_one`, `paperLogStar_of_one_lt` | DEFINED / PROVED |</span>
+<span id="L38"><a href="#L38">  38</a> | Linial&#x27;s step, as in the simplified proof that [Miller2025Fast] p. 7 cites (its ref. [27]; not itself consulted) | `card_le_of_increasing` | PROVED; `hF`: the two windows of every increasing sequence of `k + 2` labels of `I` get different colours |</span>
+<span id="L39"><a href="#L39">  39</a> | Window form of [Miller2025Fast] Prop. 2.2, p. 7 | `linial_windows`, `linial_windows_paperLogStar` | PROVED; `hF`: the same for every sequence of `2t + 2` distinct labels of `I` |</span>
+<span id="L40"><a href="#L40">  40</a> | [Miller2025Fast] Prop. 2.2, p. 7, for `t`-round rules | `exists_bad_path`, `exists_bad_path_logStar` | PROVED; `hI`: `I` has `n` labels; `ht`: `2t + 2 &lt; log* n` (engine&#x27;s log*: `2t + 1 &lt; logStar n`) |</span>
+<span id="L41"><a href="#L41">  41</a> | [Miller2025Fast] Prop. 2.2, p. 7, with a running time per node | `proposition_2_2` | PROVED; `hn`: `n ≥ 1`; `hI`: `I` has `n` labels; `hA`: `A` properly 3-colours every path labelled from `I`. An algorithm is a `PathAlgorithm`: the colour of a node is fixed by its view of radius its running time |</span>
+<span id="L42"><a href="#L42">  42</a> | Prop. 2.2 is not vacuous | `exists_proper_algorithm` | PROVED |</span>
+<span id="L43"><a href="#L43">  43</a> | LOCAL-model message passing (rounds, messages, states) | — | NOT FORMALISED: replaced by views, as the paper does on p. 7 |</span>
+<span id="L44"><a href="#L44">  44</a> -/</span>
+<span id="L45"><a href="#L45">  45</a> </span>
+<span id="L46"><a href="#L46">  46</a> namespace MobilityMatters.Theorems.LinialPathColouring</span>
+<span id="L47"><a href="#L47">  47</a> </span>
+<span id="L48"><a href="#L48">  48</a> open MobilityMatters.Assemble.GraphAgents.NodeLabelledView</span>
+<span id="L49"><a href="#L49">  49</a> </span>
+<span id="L50"><a href="#L50">  50</a> /-! ## Towers and log* -/</span>
+<span id="L51"><a href="#L51">  51</a> </span>
+<span id="L52"><a href="#L52">  52</a> /-- The tower of twos: `1, 2, 4, 16, 65536, …`. -/</span>
+<span id="L53"><a href="#L53">  53</a> def tower (k : ℕ) : ℕ := (fun m =&gt; 2 ^ m)^[k] 1</span>
+<span id="L54"><a href="#L54">  54</a> </span>
+<span id="L55"><a href="#L55">  55</a> theorem tower_succ (k : ℕ) : tower (k + 1) = 2 ^ tower k := by</span>
+<span id="L56"><a href="#L56">  56</a>   simp only [tower, Function.iterate_succ_apply&#x27;]</span>
+<span id="L57"><a href="#L57">  57</a> </span>
+<span id="L58"><a href="#L58">  58</a> /-- `k + 4 ≤ tower (k + 2)`. -/</span>
+<span id="L59"><a href="#L59">  59</a> theorem add_four_le_tower (k : ℕ) : k + 4 ≤ tower (k + 2) := by</span>
+<span id="L60"><a href="#L60">  60</a>   induction k with</span>
+<span id="L61"><a href="#L61">  61</a>   | zero =&gt; simp [tower]</span>
+<span id="L62"><a href="#L62">  62</a>   | succ k ih =&gt;</span>
+<span id="L63"><a href="#L63">  63</a>     have h := Nat.lt_two_pow_self (n := tower (k + 2))</span>
+<span id="L64"><a href="#L64">  64</a>     rw [show k + 1 + 2 = (k + 2) + 1 from rfl, tower_succ]</span>
+<span id="L65"><a href="#L65">  65</a>     omega</span>
+<span id="L66"><a href="#L66">  66</a> </span>
+<span id="L67"><a href="#L67">  67</a> /-- `k` exponentials on top of three colours stay below the tower of height `k + 2`. -/</span>
+<span id="L68"><a href="#L68">  68</a> theorem iterate_three_lt_tower (k : ℕ) : (fun m =&gt; 2 ^ m)^[k] 3 &lt; tower (k + 2) := by</span>
+<span id="L69"><a href="#L69">  69</a>   have hE : StrictMono (fun m : ℕ =&gt; 2 ^ m) := fun a b h =&gt; Nat.pow_lt_pow_right (by norm_num) h</span>
+<span id="L70"><a href="#L70">  70</a>   have h := hE.iterate k (show 3 &lt; 4 by norm_num)</span>
+<span id="L71"><a href="#L71">  71</a>   simpa [tower, Function.iterate_add_apply] using h</span>
+<span id="L72"><a href="#L72">  72</a> </span>
+<span id="L73"><a href="#L73">  73</a> /-- The engine&#x27;s `logStar` (rounded-down logarithms) below a tower. -/</span>
+<span id="L74"><a href="#L74">  74</a> theorem logStar_le_of_lt_tower (k : ℕ) : ∀ n : ℕ, n &lt; tower (k + 1) → logStar n ≤ k := by</span>
+<span id="L75"><a href="#L75">  75</a>   induction k with</span>
+<span id="L76"><a href="#L76">  76</a>   | zero =&gt;</span>
+<span id="L77"><a href="#L77">  77</a>     intro n hn</span>
+<span id="L78"><a href="#L78">  78</a>     have : n &lt; 2 := by simpa [tower] using hn</span>
+<span id="L79"><a href="#L79">  79</a>     rw [logStar_of_le_one (by omega)]</span>
+<span id="L80"><a href="#L80">  80</a>   | succ k ih =&gt;</span>
+<span id="L81"><a href="#L81">  81</a>     intro n hn</span>
+<span id="L82"><a href="#L82">  82</a>     by_cases h1 : n ≤ 1</span>
+<span id="L83"><a href="#L83">  83</a>     · rw [logStar_of_le_one h1]; omega</span>
+<span id="L84"><a href="#L84">  84</a>     · rw [logStar_of_one_lt (by omega)]</span>
+<span id="L85"><a href="#L85">  85</a>       rw [tower_succ] at hn</span>
+<span id="L86"><a href="#L86">  86</a>       exact Nat.succ_le_succ (ih _ (Nat.log_lt_of_lt_pow (by omega) hn))</span>
+<span id="L87"><a href="#L87">  87</a> </span>
+<span id="L88"><a href="#L88">  88</a> /-- **log\*** of [Miller2025Fast], p. 3: how often the real `log₂` is applied until the value is at</span>
+<span id="L89"><a href="#L89">  89</a> most `1`. The recursion of the paper is `paperLogStar_of_le_one` and `paperLogStar_of_one_lt`. -/</span>
+<span id="L90"><a href="#L90">  90</a> noncomputable def paperLogStar (x : ℝ) : ℕ := sInf {k | (Real.logb 2)^[k] x ≤ 1}</span>
+<span id="L91"><a href="#L91">  91</a> </span>
+<span id="L92"><a href="#L92">  92</a> theorem exists_iterate_le_one (k : ℕ) :</span>
+<span id="L93"><a href="#L93">  93</a>     ∀ x : ℝ, x ≤ tower k → ∃ j ≤ k, (Real.logb 2)^[j] x ≤ 1 := by</span>
+<span id="L94"><a href="#L94">  94</a>   induction k with</span>
+<span id="L95"><a href="#L95">  95</a>   | zero =&gt; exact fun x hx =&gt; ⟨0, le_rfl, by simpa [tower] using hx⟩</span>
+<span id="L96"><a href="#L96">  96</a>   | succ k ih =&gt;</span>
+<span id="L97"><a href="#L97">  97</a>     intro x hx</span>
+<span id="L98"><a href="#L98">  98</a>     by_cases h1 : x ≤ 1</span>
+<span id="L99"><a href="#L99">  99</a>     · exact ⟨0, Nat.zero_le _, by simpa using h1⟩</span>
+<span id="L100"><a href="#L100"> 100</a>     · have hlog : Real.logb 2 x ≤ tower k := by</span>
+<span id="L101"><a href="#L101"> 101</a>         rw [Real.logb_le_iff_le_rpow (by norm_num) (by linarith), Real.rpow_natCast]</span>
+<span id="L102"><a href="#L102"> 102</a>         rw [tower_succ] at hx</span>
+<span id="L103"><a href="#L103"> 103</a>         exact_mod_cast hx</span>
+<span id="L104"><a href="#L104"> 104</a>       obtain ⟨j, hj, h⟩ := ih _ hlog</span>
+<span id="L105"><a href="#L105"> 105</a>       exact ⟨j + 1, by omega, by rwa [Function.iterate_succ_apply]⟩</span>
+<span id="L106"><a href="#L106"> 106</a> </span>
+<span id="L107"><a href="#L107"> 107</a> /-- `log* x ≤ k` for `x` at most the tower of height `k`. -/</span>
+<span id="L108"><a href="#L108"> 108</a> theorem paperLogStar_le_of_le_tower {k : ℕ} {x : ℝ} (hx : x ≤ tower k) : paperLogStar x ≤ k := by</span>
+<span id="L109"><a href="#L109"> 109</a>   obtain ⟨j, hj, h⟩ := exists_iterate_le_one k x hx</span>
+<span id="L110"><a href="#L110"> 110</a>   exact (Nat.sInf_le h).trans hj</span>
+<span id="L111"><a href="#L111"> 111</a> </span>
+<span id="L112"><a href="#L112"> 112</a> theorem paperLogStar_of_le_one {x : ℝ} (hx : x ≤ 1) : paperLogStar x = 0 :=</span>
+<span id="L113"><a href="#L113"> 113</a>   Nat.sInf_eq_zero.2 (Or.inl (by simpa using hx))</span>
+<span id="L114"><a href="#L114"> 114</a> </span>
+<span id="L115"><a href="#L115"> 115</a> theorem paperLogStar_of_one_lt {x : ℝ} (hx : 1 &lt; x) :</span>
+<span id="L116"><a href="#L116"> 116</a>     paperLogStar x = 1 + paperLogStar (Real.logb 2 x) := by</span>
+<span id="L117"><a href="#L117"> 117</a>   have hne : ∀ y : ℝ, {k | (Real.logb 2)^[k] y ≤ 1}.Nonempty := by</span>
+<span id="L118"><a href="#L118"> 118</a>     intro y</span>
+<span id="L119"><a href="#L119"> 119</a>     obtain ⟨m, hm⟩ := exists_nat_ge y</span>
+<span id="L120"><a href="#L120"> 120</a>     have h4 := add_four_le_tower m</span>
+<span id="L121"><a href="#L121"> 121</a>     have h5 : (m : ℝ) ≤ tower (m + 2) := by exact_mod_cast (by omega : m ≤ tower (m + 2))</span>
+<span id="L122"><a href="#L122"> 122</a>     obtain ⟨j, -, h⟩ := exists_iterate_le_one (m + 2) y (hm.trans h5)</span>
+<span id="L123"><a href="#L123"> 123</a>     exact ⟨j, h⟩</span>
+<span id="L124"><a href="#L124"> 124</a>   apply le_antisymm</span>
+<span id="L125"><a href="#L125"> 125</a>   · have h : (Real.logb 2)^[paperLogStar (Real.logb 2 x)] (Real.logb 2 x) ≤ 1 :=</span>
+<span id="L126"><a href="#L126"> 126</a>       Nat.sInf_mem (hne (Real.logb 2 x))</span>
+<span id="L127"><a href="#L127"> 127</a>     rw [add_comm]</span>
+<span id="L128"><a href="#L128"> 128</a>     exact Nat.sInf_le (by simpa only [Set.mem_ofPred_eq, Function.iterate_succ_apply] using h)</span>
+<span id="L129"><a href="#L129"> 129</a>   · have h : (Real.logb 2)^[paperLogStar x] x ≤ 1 := Nat.sInf_mem (hne x)</span>
+<span id="L130"><a href="#L130"> 130</a>     rcases Nat.eq_zero_or_eq_succ_pred (paperLogStar x) with h0 | hj</span>
+<span id="L131"><a href="#L131"> 131</a>     · rw [h0] at h</span>
+<span id="L132"><a href="#L132"> 132</a>       exact absurd h (by simpa using hx)</span>
+<span id="L133"><a href="#L133"> 133</a>     · rw [hj, Function.iterate_succ_apply] at h</span>
+<span id="L134"><a href="#L134"> 134</a>       have := Nat.sInf_le (s := {k | (Real.logb 2)^[k] (Real.logb 2 x) ≤ 1}) h</span>
+<span id="L135"><a href="#L135"> 135</a>       change paperLogStar (Real.logb 2 x) ≤ _ at this</span>
+<span id="L136"><a href="#L136"> 136</a>       omega</span>
+<span id="L137"><a href="#L137"> 137</a> </span>
+<span id="L138"><a href="#L138"> 138</a> /-! ## Rules on windows -/</span>
+<span id="L139"><a href="#L139"> 139</a> </span>
+<span id="L140"><a href="#L140"> 140</a> section Windows</span>
+<span id="L141"><a href="#L141"> 141</a> </span>
+<span id="L142"><a href="#L142"> 142</a> variable {α : Type*} [LinearOrder α]</span>
+<span id="L143"><a href="#L143"> 143</a> </span>
+<span id="L144"><a href="#L144"> 144</a> /-- A strictly increasing sequence stays so when a larger last element is added. -/</span>
+<span id="L145"><a href="#L145"> 145</a> theorem strictMono_snoc {k : ℕ} {s : Fin (k + 1) → α} (hs : StrictMono s) {y : α}</span>
+<span id="L146"><a href="#L146"> 146</a>     (hy : s (Fin.last k) &lt; y) : StrictMono (Fin.snoc s y : Fin (k + 2) → α) := by</span>
+<span id="L147"><a href="#L147"> 147</a>   rw [Fin.strictMono_iff_lt_succ]</span>
+<span id="L148"><a href="#L148"> 148</a>   intro i</span>
+<span id="L149"><a href="#L149"> 149</a>   induction i using Fin.lastCases with</span>
+<span id="L150"><a href="#L150"> 150</a>   | last =&gt; rw [Fin.succ_last, Fin.snoc_last, Fin.snoc_castSucc]; exact hy</span>
+<span id="L151"><a href="#L151"> 151</a>   | cast i =&gt;</span>
+<span id="L152"><a href="#L152"> 152</a>     rw [Fin.snoc_castSucc, Fin.succ_castSucc, Fin.snoc_castSucc]</span>
+<span id="L153"><a href="#L153"> 153</a>     exact hs (Fin.castSucc_lt_succ)</span>
+<span id="L154"><a href="#L154"> 154</a> </span>
+<span id="L155"><a href="#L155"> 155</a> /-- **Linial&#x27;s elimination.** If a rule on windows of `k + 1` labels gives different colours to the</span>
+<span id="L156"><a href="#L156"> 156</a> two windows of every increasing sequence of `k + 2` labels of `I`, then `I` has at most</span>
+<span id="L157"><a href="#L157"> 157</a> `2^(2^(…^|C|))` labels, with `k` exponentials. -/</span>
+<span id="L158"><a href="#L158"> 158</a> theorem card_le_of_increasing (I : Finset α) (k : ℕ) :</span>
+<span id="L159"><a href="#L159"> 159</a>     ∀ (C : Type) [Fintype C] (F : (Fin (k + 1) → α) → C),</span>
+<span id="L160"><a href="#L160"> 160</a>       (∀ s : Fin (k + 2) → α, StrictMono s → (∀ i, s i ∈ I) →</span>
+<span id="L161"><a href="#L161"> 161</a>         F (fun i =&gt; s i.castSucc) ≠ F (fun i =&gt; s i.succ)) →</span>
+<span id="L162"><a href="#L162"> 162</a>       I.card ≤ (fun m =&gt; 2 ^ m)^[k] (Fintype.card C) := by</span>
+<span id="L163"><a href="#L163"> 163</a>   classical</span>
+<span id="L164"><a href="#L164"> 164</a>   induction k with</span>
+<span id="L165"><a href="#L165"> 165</a>   | zero =&gt;</span>
+<span id="L166"><a href="#L166"> 166</a>     intro C _ F hF</span>
+<span id="L167"><a href="#L167"> 167</a>     have key : ∀ x ∈ I, ∀ y ∈ I, x &lt; y → F (fun _ =&gt; x) ≠ F (fun _ =&gt; y) := by</span>
+<span id="L168"><a href="#L168"> 168</a>       intro x hx y hy hxy</span>
+<span id="L169"><a href="#L169"> 169</a>       have h := hF ![x, y] (by</span>
+<span id="L170"><a href="#L170"> 170</a>         rw [Fin.strictMono_iff_lt_succ]; intro i; fin_cases i; simpa using hxy) (by</span>
+<span id="L171"><a href="#L171"> 171</a>         intro i; fin_cases i &lt;;&gt; simp [hx, hy])</span>
+<span id="L172"><a href="#L172"> 172</a>       have e1 : (fun i : Fin 1 =&gt; ![x, y] i.castSucc) = fun _ =&gt; x := by</span>
+<span id="L173"><a href="#L173"> 173</a>         funext i; fin_cases i; rfl</span>
+<span id="L174"><a href="#L174"> 174</a>       have e2 : (fun i : Fin 1 =&gt; ![x, y] i.succ) = fun _ =&gt; y := by</span>
+<span id="L175"><a href="#L175"> 175</a>         funext i; fin_cases i; rfl</span>
+<span id="L176"><a href="#L176"> 176</a>       rwa [e1, e2] at h</span>
+<span id="L177"><a href="#L177"> 177</a>     refine Finset.card_le_card_of_injOn (t := Finset.univ) (fun x =&gt; F fun _ =&gt; x)</span>
+<span id="L178"><a href="#L178"> 178</a>       (fun _ _ =&gt; Finset.mem_coe.2 (Finset.mem_univ _)) ?_</span>
+<span id="L179"><a href="#L179"> 179</a>     intro x hx y hy hxy</span>
+<span id="L180"><a href="#L180"> 180</a>     rcases lt_trichotomy x y with h | h | h</span>
+<span id="L181"><a href="#L181"> 181</a>     · exact absurd hxy (key x hx y hy h)</span>
+<span id="L182"><a href="#L182"> 182</a>     · exact h</span>
+<span id="L183"><a href="#L183"> 183</a>     · exact absurd hxy.symm (key y hy x hx h)</span>
+<span id="L184"><a href="#L184"> 184</a>   | succ k ih =&gt;</span>
+<span id="L185"><a href="#L185"> 185</a>     intro C _ F hF</span>
+<span id="L186"><a href="#L186"> 186</a>     let G : (Fin (k + 1) → α) → Finset C := fun w =&gt;</span>
+<span id="L187"><a href="#L187"> 187</a>       Finset.univ.filter fun c =&gt;</span>
+<span id="L188"><a href="#L188"> 188</a>         ∃ y ∈ I, w (Fin.last k) &lt; y ∧ F (Fin.snoc w y : Fin (k + 2) → α) = c</span>
+<span id="L189"><a href="#L189"> 189</a>     have h := ih (Finset C) G (by</span>
+<span id="L190"><a href="#L190"> 190</a>       intro s hs hI heq</span>
+<span id="L191"><a href="#L191"> 191</a>       have h1 : F s ∈ G (fun i =&gt; s i.castSucc) := by</span>
+<span id="L192"><a href="#L192"> 192</a>         refine Finset.mem_filter.2 ⟨Finset.mem_univ _, s (Fin.last _), hI _,</span>
+<span id="L193"><a href="#L193"> 193</a>           hs (Fin.castSucc_lt_last _), congrArg F ?_⟩</span>
+<span id="L194"><a href="#L194"> 194</a>         exact Fin.snoc_init_self (α := fun _ =&gt; α) s</span>
+<span id="L195"><a href="#L195"> 195</a>       rw [heq] at h1</span>
+<span id="L196"><a href="#L196"> 196</a>       obtain ⟨-, y, hy, hlt, hc⟩ := Finset.mem_filter.1 h1</span>
+<span id="L197"><a href="#L197"> 197</a>       have hlt&#x27; : s (Fin.last _) &lt; y := by simpa using hlt</span>
+<span id="L198"><a href="#L198"> 198</a>       refine hF (Fin.snoc s y : Fin (k + 3) → α) (strictMono_snoc hs hlt&#x27;) ?_ ?_</span>
+<span id="L199"><a href="#L199"> 199</a>       · intro i</span>
+<span id="L200"><a href="#L200"> 200</a>         induction i using Fin.lastCases with</span>
+<span id="L201"><a href="#L201"> 201</a>         | last =&gt; rw [Fin.snoc_last]; exact hy</span>
+<span id="L202"><a href="#L202"> 202</a>         | cast i =&gt; rw [Fin.snoc_castSucc]; exact hI i</span>
+<span id="L203"><a href="#L203"> 203</a>       · have e1 : (fun i : Fin (k + 2) =&gt; (Fin.snoc s y : Fin (k + 3) → α) i.castSucc) = s := by</span>
+<span id="L204"><a href="#L204"> 204</a>           funext i; rw [Fin.snoc_castSucc]</span>
+<span id="L205"><a href="#L205"> 205</a>         have e2 : (fun i : Fin (k + 2) =&gt; (Fin.snoc s y : Fin (k + 3) → α) i.succ)</span>
+<span id="L206"><a href="#L206"> 206</a>             = (Fin.snoc (fun i : Fin (k + 1) =&gt; s i.succ) y : Fin (k + 2) → α) := by</span>
+<span id="L207"><a href="#L207"> 207</a>           funext i</span>
+<span id="L208"><a href="#L208"> 208</a>           induction i using Fin.lastCases with</span>
+<span id="L209"><a href="#L209"> 209</a>           | last =&gt; rw [Fin.succ_last, Fin.snoc_last, Fin.snoc_last]</span>
+<span id="L210"><a href="#L210"> 210</a>           | cast i =&gt; rw [Fin.succ_castSucc, Fin.snoc_castSucc, Fin.snoc_castSucc]</span>
+<span id="L211"><a href="#L211"> 211</a>         rw [e1, e2, hc])</span>
+<span id="L212"><a href="#L212"> 212</a>     rwa [Fintype.card_finset] at h</span>
+<span id="L213"><a href="#L213"> 213</a> </span>
+<span id="L214"><a href="#L214"> 214</a> /-- Three colours, windows of `2t + 1` labels, increasing sequences only: fewer labels than the</span>
+<span id="L215"><a href="#L215"> 215</a> tower of height `2t + 2`. -/</span>
+<span id="L216"><a href="#L216"> 216</a> theorem card_lt_tower (I : Finset α) (t : ℕ) (F : (Fin (2 * t + 1) → α) → Fin 3)</span>
+<span id="L217"><a href="#L217"> 217</a>     (hF : ∀ s : Fin (2 * t + 2) → α, StrictMono s → (∀ i, s i ∈ I) →</span>
+<span id="L218"><a href="#L218"> 218</a>       F (fun i =&gt; s i.castSucc) ≠ F (fun i =&gt; s i.succ)) :</span>
+<span id="L219"><a href="#L219"> 219</a>     I.card &lt; tower (2 * t + 2) := by</span>
+<span id="L220"><a href="#L220"> 220</a>   have h := card_le_of_increasing I (2 * t) (Fin 3) F hF</span>
+<span id="L221"><a href="#L221"> 221</a>   rw [Fintype.card_fin] at h</span>
+<span id="L222"><a href="#L222"> 222</a>   exact h.trans_lt (iterate_three_lt_tower _)</span>
+<span id="L223"><a href="#L223"> 223</a> </span>
+<span id="L224"><a href="#L224"> 224</a> /-- **Linial&#x27;s lower bound over windows.** If a rule on windows of `2t + 1` labels gives different</span>
+<span id="L225"><a href="#L225"> 225</a> colours, out of three, to the two windows of every sequence of `2t + 2` distinct labels of `I`,</span>
+<span id="L226"><a href="#L226"> 226</a> then `log* |I| ≤ 2t + 1`, for the engine&#x27;s `logStar`. -/</span>
+<span id="L227"><a href="#L227"> 227</a> theorem linial_windows (I : Finset α) (t : ℕ) (F : (Fin (2 * t + 1) → α) → Fin 3)</span>
+<span id="L228"><a href="#L228"> 228</a>     (hF : ∀ s : Fin (2 * t + 2) → α, Function.Injective s → (∀ i, s i ∈ I) →</span>
+<span id="L229"><a href="#L229"> 229</a>       F (fun i =&gt; s i.castSucc) ≠ F (fun i =&gt; s i.succ)) :</span>
+<span id="L230"><a href="#L230"> 230</a>     logStar I.card ≤ 2 * t + 1 :=</span>
+<span id="L231"><a href="#L231"> 231</a>   logStar_le_of_lt_tower _ _ (card_lt_tower I t F fun s hs =&gt; hF s hs.injective)</span>
+<span id="L232"><a href="#L232"> 232</a> </span>
+<span id="L233"><a href="#L233"> 233</a> /-- `linial_windows` for the log* of [Miller2025Fast]: `log* |I| ≤ 2t + 2`. -/</span>
+<span id="L234"><a href="#L234"> 234</a> theorem linial_windows_paperLogStar (I : Finset α) (t : ℕ) (F : (Fin (2 * t + 1) → α) → Fin 3)</span>
+<span id="L235"><a href="#L235"> 235</a>     (hF : ∀ s : Fin (2 * t + 2) → α, Function.Injective s → (∀ i, s i ∈ I) →</span>
+<span id="L236"><a href="#L236"> 236</a>       F (fun i =&gt; s i.castSucc) ≠ F (fun i =&gt; s i.succ)) :</span>
+<span id="L237"><a href="#L237"> 237</a>     paperLogStar I.card ≤ 2 * t + 2 :=</span>
+<span id="L238"><a href="#L238"> 238</a>   paperLogStar_le_of_le_tower</span>
+<span id="L239"><a href="#L239"> 239</a>     (by exact_mod_cast (card_lt_tower I t F fun s hs =&gt; hF s hs.injective).le)</span>
+<span id="L240"><a href="#L240"> 240</a> </span>
+<span id="L241"><a href="#L241"> 241</a> end Windows</span>
+<span id="L242"><a href="#L242"> 242</a> </span>
+<span id="L243"><a href="#L243"> 243</a> /-! ## Labelled paths and views -/</span>
+<span id="L244"><a href="#L244"> 244</a> </span>
+<span id="L245"><a href="#L245"> 245</a> section Paths</span>
+<span id="L246"><a href="#L246"> 246</a> </span>
+<span id="L247"><a href="#L247"> 247</a> variable {α : Type*} {n : ℕ}</span>
+<span id="L248"><a href="#L248"> 248</a> </span>
+<span id="L249"><a href="#L249"> 249</a> /-- The path with node labels `ℓ` (node `i` is adjacent to node `i + 1`) is labelled injectively</span>
+<span id="L250"><a href="#L250"> 250</a> from `I`. -/</span>
+<span id="L251"><a href="#L251"> 251</a> def LabelledFrom (I : Finset α) (ℓ : Fin n → α) : Prop := Function.Injective ℓ ∧ ∀ v, ℓ v ∈ I</span>
+<span id="L252"><a href="#L252"> 252</a> </span>
+<span id="L253"><a href="#L253"> 253</a> /-- Adjacent nodes of the path have different colours. -/</span>
+<span id="L254"><a href="#L254"> 254</a> def ProperOnPath {C : Type*} (col : Fin n → C) : Prop :=</span>
+<span id="L255"><a href="#L255"> 255</a>   ∀ u v : Fin n, (u : ℕ) + 1 = v → col u ≠ col v</span>
+<span id="L256"><a href="#L256"> 256</a> </span>
+<span id="L257"><a href="#L257"> 257</a> /-- What is seen at position `i`: `none` outside the path; at a node, its label and whether it has</span>
+<span id="L258"><a href="#L258"> 258</a> a left and a right neighbour. -/</span>
+<span id="L259"><a href="#L259"> 259</a> def nodeInfo (ℓ : Fin n → α) (i : ℤ) : Option (α × Bool × Bool) :=</span>
+<span id="L260"><a href="#L260"> 260</a>   if h : 0 ≤ i ∧ i &lt; n then</span>
+<span id="L261"><a href="#L261"> 261</a>     some (ℓ ⟨i.toNat, by omega⟩, decide (0 &lt; i), decide (i + 1 &lt; n))</span>
+<span id="L262"><a href="#L262"> 262</a>   else none</span>
+<span id="L263"><a href="#L263"> 263</a> </span>
+<span id="L264"><a href="#L264"> 264</a> /-- The view of radius `t` of node `v`: at offset `d`, `|d| ≤ t`, the node `v + d`; `none` beyond</span>
+<span id="L265"><a href="#L265"> 265</a> an end of the path and outside the radius. -/</span>
+<span id="L266"><a href="#L266"> 266</a> def view (t : ℕ) (ℓ : Fin n → α) (v : Fin n) : ℤ → Option (α × Bool × Bool) :=</span>
+<span id="L267"><a href="#L267"> 267</a>   fun d =&gt; if -(t : ℤ) ≤ d ∧ d ≤ t then nodeInfo ℓ (v + d) else none</span>
+<span id="L268"><a href="#L268"> 268</a> </span>
+<span id="L269"><a href="#L269"> 269</a> /-- The view of radius `t` with labels `w` when no end of the path is visible. -/</span>
+<span id="L270"><a href="#L270"> 270</a> def interiorView (t : ℕ) (w : Fin (2 * t + 1) → α) : ℤ → Option (α × Bool × Bool) :=</span>
+<span id="L271"><a href="#L271"> 271</a>   fun d =&gt; if h : -(t : ℤ) ≤ d ∧ d ≤ t then some (w ⟨(d + t).toNat, by omega⟩, true, true) else none</span>
+<span id="L272"><a href="#L272"> 272</a> </span>
+<span id="L273"><a href="#L273"> 273</a> /-- A node at distance more than `t` from both ends has the interior view of its window. -/</span>
+<span id="L274"><a href="#L274"> 274</a> theorem view_eq_interiorView {t : ℕ} {ℓ : Fin n → α} {w : Fin (2 * t + 1) → α} {p : ℕ}</span>
+<span id="L275"><a href="#L275"> 275</a>     (hp : t + 1 ≤ p) (hpn : p + t + 1 &lt; n)</span>
+<span id="L276"><a href="#L276"> 276</a>     (hw : ∀ i : Fin (2 * t + 1), ℓ ⟨p - t + i, by omega⟩ = w i) :</span>
+<span id="L277"><a href="#L277"> 277</a>     view t ℓ ⟨p, by omega⟩ = interiorView t w := by</span>
+<span id="L278"><a href="#L278"> 278</a>   funext d</span>
+<span id="L279"><a href="#L279"> 279</a>   unfold view interiorView nodeInfo</span>
+<span id="L280"><a href="#L280"> 280</a>   by_cases h : -(t : ℤ) ≤ d ∧ d ≤ t</span>
+<span id="L281"><a href="#L281"> 281</a>   · have h&#x27; : 0 ≤ (p : ℤ) + d ∧ (p : ℤ) + d &lt; n := by omega</span>
+<span id="L282"><a href="#L282"> 282</a>     rw [ite_eq_left h, dite_eq_left h, dite_eq_left h&#x27;, ← hw]</span>
+<span id="L283"><a href="#L283"> 283</a>     have e : ((p : ℤ) + d).toNat = p - t + (d + t).toNat := by omega</span>
+<span id="L284"><a href="#L284"> 284</a>     have e1 : 0 &lt; (p : ℤ) + d := by omega</span>
+<span id="L285"><a href="#L285"> 285</a>     have e2 : (p : ℤ) + d + 1 &lt; n := by omega</span>
+<span id="L286"><a href="#L286"> 286</a>     simp only [e, e1, e2, decide_true]</span>
+<span id="L287"><a href="#L287"> 287</a>   · rw [ite_eq_right h, dite_eq_right h]</span>
+<span id="L288"><a href="#L288"> 288</a> </span>
+<span id="L289"><a href="#L289"> 289</a> /-- A larger radius shows at least as much. -/</span>
+<span id="L290"><a href="#L290"> 290</a> theorem view_eq_of_le {r t : ℕ} (hrt : r ≤ t) {ℓ ℓ&#x27; : Fin n → α} {v v&#x27; : Fin n}</span>
+<span id="L291"><a href="#L291"> 291</a>     (h : view t ℓ v = view t ℓ&#x27; v&#x27;) : view r ℓ v = view r ℓ&#x27; v&#x27; := by</span>
+<span id="L292"><a href="#L292"> 292</a>   funext d</span>
+<span id="L293"><a href="#L293"> 293</a>   have hd := congrFun h d</span>
+<span id="L294"><a href="#L294"> 294</a>   unfold view at hd ⊢</span>
+<span id="L295"><a href="#L295"> 295</a>   by_cases hr : -(r : ℤ) ≤ d ∧ d ≤ r</span>
+<span id="L296"><a href="#L296"> 296</a>   · rw [ite_eq_left (by omega), ite_eq_left (by omega)] at hd</span>
+<span id="L297"><a href="#L297"> 297</a>     rw [ite_eq_left hr, ite_eq_left hr, hd]</span>
+<span id="L298"><a href="#L298"> 298</a>   · rw [ite_eq_right hr, ite_eq_right hr]</span>
+<span id="L299"><a href="#L299"> 299</a> </span>
+<span id="L300"><a href="#L300"> 300</a> /-- If `m + 2 ≤ n`, then `m` distinct labels of `I` can be placed at the nodes `1, …, m` of a path on</span>
+<span id="L301"><a href="#L301"> 301</a> `n = |I|` nodes labelled from `I`. -/</span>
+<span id="L302"><a href="#L302"> 302</a> theorem exists_path_through [DecidableEq α] {I : Finset α} (hI : I.card = n) {m : ℕ} (hm : m + 2 ≤ n)</span>
+<span id="L303"><a href="#L303"> 303</a>     {s : Fin m → α} (hs : Function.Injective s) (hsI : ∀ i, s i ∈ I) :</span>
+<span id="L304"><a href="#L304"> 304</a>     ∃ ℓ : Fin n → α, LabelledFrom I ℓ ∧ ∀ i : Fin m, ℓ ⟨1 + i, by omega⟩ = s i := by</span>
+<span id="L305"><a href="#L305"> 305</a>   let e : Fin m → Fin n := fun i =&gt; ⟨1 + i, by omega⟩</span>
+<span id="L306"><a href="#L306"> 306</a>   have he : Function.Injective e := by</span>
+<span id="L307"><a href="#L307"> 307</a>     intro i j h</span>
+<span id="L308"><a href="#L308"> 308</a>     have := congrArg Fin.val h</span>
+<span id="L309"><a href="#L309"> 309</a>     simp only [e] at this</span>
+<span id="L310"><a href="#L310"> 310</a>     exact Fin.ext (by omega)</span>
+<span id="L311"><a href="#L311"> 311</a>   by_cases hm0 : m = 0</span>
+<span id="L312"><a href="#L312"> 312</a>   · subst hm0</span>
+<span id="L313"><a href="#L313"> 313</a>     obtain ⟨g⟩ : Nonempty (Fin n ≃ I) := ⟨(Fintype.equivFinOfCardEq (by simpa using hI)).symm⟩</span>
+<span id="L314"><a href="#L314"> 314</a>     exact ⟨fun v =&gt; g v, ⟨Subtype.val_injective.comp g.injective, fun v =&gt; (g v).2⟩,</span>
+<span id="L315"><a href="#L315"> 315</a>       fun i =&gt; i.elim0⟩</span>
+<span id="L316"><a href="#L316"> 316</a>   · have : Nonempty (Fin m) := ⟨⟨0, by omega⟩⟩</span>
+<span id="L317"><a href="#L317"> 317</a>     have hinv : ∀ i, s (Function.invFun e (e i)) = s i := fun i =&gt; by</span>
+<span id="L318"><a href="#L318"> 318</a>       rw [Function.leftInverse_invFun he i]</span>
+<span id="L319"><a href="#L319"> 319</a>     obtain ⟨g, hg⟩ := Finset.exists_equiv_extend_of_card_eq (α := Fin n) (t := I)</span>
+<span id="L320"><a href="#L320"> 320</a>       (by simpa using hI.symm) (s := Finset.univ.image e) (f := fun v =&gt; s (Function.invFun e v))</span>
+<span id="L321"><a href="#L321"> 321</a>       (by</span>
+<span id="L322"><a href="#L322"> 322</a>         intro x hx</span>
+<span id="L323"><a href="#L323"> 323</a>         obtain ⟨v, -, rfl⟩ := Finset.mem_image.1 hx</span>
+<span id="L324"><a href="#L324"> 324</a>         exact hsI _)</span>
+<span id="L325"><a href="#L325"> 325</a>       (by</span>
+<span id="L326"><a href="#L326"> 326</a>         intro u hu v hv huv</span>
+<span id="L327"><a href="#L327"> 327</a>         obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hu)</span>
+<span id="L328"><a href="#L328"> 328</a>         obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 hv)</span>
+<span id="L329"><a href="#L329"> 329</a>         have h : s i = s j := by simpa only [hinv] using huv</span>
+<span id="L330"><a href="#L330"> 330</a>         rw [hs h])</span>
+<span id="L331"><a href="#L331"> 331</a>     refine ⟨fun v =&gt; g v, ⟨Subtype.val_injective.comp g.injective, fun v =&gt; (g v).2⟩, fun i =&gt; ?_⟩</span>
+<span id="L332"><a href="#L332"> 332</a>     exact (hg (e i) (Finset.mem_image_of_mem _ (Finset.mem_univ i))).trans (hinv i)</span>
+<span id="L333"><a href="#L333"> 333</a> </span>
+<span id="L334"><a href="#L334"> 334</a> /-- A `t`-round rule that properly 3-colours every path on `n = |I|` nodes labelled from `I` forces</span>
+<span id="L335"><a href="#L335"> 335</a> `n` to be below the tower of height `2t + 2`. -/</span>
+<span id="L336"><a href="#L336"> 336</a> theorem lt_tower_of_proper [LinearOrder α] {I : Finset α} (hI : I.card = n) (t : ℕ)</span>
+<span id="L337"><a href="#L337"> 337</a>     (F : (ℤ → Option (α × Bool × Bool)) → Fin 3)</span>
+<span id="L338"><a href="#L338"> 338</a>     (hF : ∀ ℓ : Fin n → α, LabelledFrom I ℓ → ProperOnPath fun v =&gt; F (view t ℓ v)) :</span>
+<span id="L339"><a href="#L339"> 339</a>     n &lt; tower (2 * t + 2) := by</span>
+<span id="L340"><a href="#L340"> 340</a>   by_cases hn : 2 * t + 4 ≤ n</span>
+<span id="L341"><a href="#L341"> 341</a>   · rw [← hI]</span>
+<span id="L342"><a href="#L342"> 342</a>     refine card_lt_tower I t (fun w =&gt; F (interiorView t w)) fun s hs hsI =&gt; ?_</span>
+<span id="L343"><a href="#L343"> 343</a>     obtain ⟨ℓ, hℓ, hs&#x27;⟩ := exists_path_through hI (m := 2 * t + 2) hn hs.injective hsI</span>
+<span id="L344"><a href="#L344"> 344</a>     have h := hF ℓ hℓ ⟨t + 1, by omega⟩ ⟨t + 2, by omega⟩ rfl</span>
+<span id="L345"><a href="#L345"> 345</a>     have h1 : view t ℓ ⟨t + 1, by omega⟩ = interiorView t fun i =&gt; s i.castSucc := by</span>
+<span id="L346"><a href="#L346"> 346</a>       refine view_eq_interiorView le_rfl (by omega) fun i =&gt; ?_</span>
+<span id="L347"><a href="#L347"> 347</a>       rw [← hs&#x27; i.castSucc]</span>
+<span id="L348"><a href="#L348"> 348</a>       congr 1</span>
+<span id="L349"><a href="#L349"> 349</a>       exact Fin.ext (by simp)</span>
+<span id="L350"><a href="#L350"> 350</a>     have h2 : view t ℓ ⟨t + 2, by omega⟩ = interiorView t fun i =&gt; s i.succ := by</span>
+<span id="L351"><a href="#L351"> 351</a>       refine view_eq_interiorView (by omega) (by omega) fun i =&gt; ?_</span>
+<span id="L352"><a href="#L352"> 352</a>       rw [← hs&#x27; i.succ]</span>
+<span id="L353"><a href="#L353"> 353</a>       congr 1</span>
+<span id="L354"><a href="#L354"> 354</a>       exact Fin.ext (by simp only [Fin.val_succ]; omega)</span>
+<span id="L355"><a href="#L355"> 355</a>     simpa only [h1, h2] using h</span>
+<span id="L356"><a href="#L356"> 356</a>   · have := add_four_le_tower (2 * t)</span>
+<span id="L357"><a href="#L357"> 357</a>     omega</span>
+<span id="L358"><a href="#L358"> 358</a> </span>
+<span id="L359"><a href="#L359"> 359</a> /-- **Proposition 2.2 of [Miller2025Fast] for `t`-round rules.** Let `I` be a set of `n` labels and</span>
+<span id="L360"><a href="#L360"> 360</a> `2t + 2 &lt; log* n`. For every rule on views of radius `t` there is a path on `n` nodes, labelled</span>
+<span id="L361"><a href="#L361"> 361</a> injectively from `I`, with two adjacent nodes of the same colour. -/</span>
+<span id="L362"><a href="#L362"> 362</a> theorem exists_bad_path [LinearOrder α] {I : Finset α} (hI : I.card = n) {t : ℕ}</span>
+<span id="L363"><a href="#L363"> 363</a>     (ht : 2 * t + 2 &lt; paperLogStar n) (F : (ℤ → Option (α × Bool × Bool)) → Fin 3) :</span>
+<span id="L364"><a href="#L364"> 364</a>     ∃ ℓ : Fin n → α, LabelledFrom I ℓ ∧</span>
+<span id="L365"><a href="#L365"> 365</a>       ∃ u v : Fin n, (u : ℕ) + 1 = v ∧ F (view t ℓ u) = F (view t ℓ v) := by</span>
+<span id="L366"><a href="#L366"> 366</a>   by_contra hcon</span>
+<span id="L367"><a href="#L367"> 367</a>   push Not at hcon</span>
+<span id="L368"><a href="#L368"> 368</a>   have h := lt_tower_of_proper hI t F fun ℓ hℓ u v huv =&gt; hcon ℓ hℓ u v huv</span>
+<span id="L369"><a href="#L369"> 369</a>   have h&#x27; : paperLogStar n ≤ 2 * t + 2 := paperLogStar_le_of_le_tower (by exact_mod_cast h.le)</span>
+<span id="L370"><a href="#L370"> 370</a>   omega</span>
+<span id="L371"><a href="#L371"> 371</a> </span>
+<span id="L372"><a href="#L372"> 372</a> /-- `exists_bad_path` for the engine&#x27;s `logStar`: it applies when `2t + 1 &lt; logStar n`. -/</span>
+<span id="L373"><a href="#L373"> 373</a> theorem exists_bad_path_logStar [LinearOrder α] {I : Finset α} (hI : I.card = n) {t : ℕ}</span>
+<span id="L374"><a href="#L374"> 374</a>     (ht : 2 * t + 1 &lt; logStar n) (F : (ℤ → Option (α × Bool × Bool)) → Fin 3) :</span>
+<span id="L375"><a href="#L375"> 375</a>     ∃ ℓ : Fin n → α, LabelledFrom I ℓ ∧</span>
+<span id="L376"><a href="#L376"> 376</a>       ∃ u v : Fin n, (u : ℕ) + 1 = v ∧ F (view t ℓ u) = F (view t ℓ v) := by</span>
+<span id="L377"><a href="#L377"> 377</a>   by_contra hcon</span>
+<span id="L378"><a href="#L378"> 378</a>   push Not at hcon</span>
+<span id="L379"><a href="#L379"> 379</a>   have h := lt_tower_of_proper hI t F fun ℓ hℓ u v huv =&gt; hcon ℓ hℓ u v huv</span>
+<span id="L380"><a href="#L380"> 380</a>   have h&#x27; := logStar_le_of_lt_tower _ _ h</span>
+<span id="L381"><a href="#L381"> 381</a>   omega</span>
+<span id="L382"><a href="#L382"> 382</a> </span>
+<span id="L383"><a href="#L383"> 383</a> /-- A deterministic colouring algorithm for the paths on `n` nodes labelled from `I`, given by the</span>
+<span id="L384"><a href="#L384"> 384</a> colour and the running time of every node of every such path. The colour of a node is determined</span>
+<span id="L385"><a href="#L385"> 385</a> by its view of radius its running time. Nodes may stop at different times. -/</span>
+<span id="L386"><a href="#L386"> 386</a> structure PathAlgorithm (I : Finset α) (n : ℕ) (C : Type*) where</span>
+<span id="L387"><a href="#L387"> 387</a>   /-- The colour that node `v` of the path `ℓ` adopts. -/</span>
+<span id="L388"><a href="#L388"> 388</a>   colour : (Fin n → α) → Fin n → C</span>
+<span id="L389"><a href="#L389"> 389</a>   /-- The number of rounds after which node `v` of the path `ℓ` has its colour. -/</span>
+<span id="L390"><a href="#L390"> 390</a>   time : (Fin n → α) → Fin n → ℕ</span>
+<span id="L391"><a href="#L391"> 391</a>   /-- Nodes that see the same up to the running time adopt the same colour. -/</span>
+<span id="L392"><a href="#L392"> 392</a>   colour_eq_of_view : ∀ ℓ ℓ&#x27; : Fin n → α, LabelledFrom I ℓ → LabelledFrom I ℓ&#x27; → ∀ v v&#x27; : Fin n,</span>
+<span id="L393"><a href="#L393"> 393</a>     view (time ℓ v) ℓ v = view (time ℓ v) ℓ&#x27; v&#x27; → colour ℓ v = colour ℓ&#x27; v&#x27;</span>
+<span id="L394"><a href="#L394"> 394</a> </span>
+<span id="L395"><a href="#L395"> 395</a> /-- The algorithm properly colours every path on `n` nodes labelled injectively from `I`. -/</span>
+<span id="L396"><a href="#L396"> 396</a> def PathAlgorithm.Proper {I : Finset α} {C : Type*} (A : PathAlgorithm I n C) : Prop :=</span>
+<span id="L397"><a href="#L397"> 397</a>   ∀ ℓ, LabelledFrom I ℓ → ProperOnPath (A.colour ℓ)</span>
+<span id="L398"><a href="#L398"> 398</a> </span>
+<span id="L399"><a href="#L399"> 399</a> /-- **[Miller2025Fast], Proposition 2.2 (p. 7), Linial&#x27;s lower bound.** For every positive `n`, every</span>
+<span id="L400"><a href="#L400"> 400</a> set `I` of `n` labels and every deterministic algorithm that 3-colours every path on `n` nodes with</span>
+<span id="L401"><a href="#L401"> 401</a> distinct labels from `I`, there are such a path and a node of it at which the algorithm takes</span>
+<span id="L402"><a href="#L402"> 402</a> at least `log*(n) / 2 - 1` rounds. -/</span>
+<span id="L403"><a href="#L403"> 403</a> theorem proposition_2_2 [LinearOrder α] (hn : 0 &lt; n) {I : Finset α} (hI : I.card = n)</span>
+<span id="L404"><a href="#L404"> 404</a>     (A : PathAlgorithm I n (Fin 3)) (hA : A.Proper) :</span>
+<span id="L405"><a href="#L405"> 405</a>     ∃ ℓ : Fin n → α, LabelledFrom I ℓ ∧</span>
+<span id="L406"><a href="#L406"> 406</a>       ∃ v : Fin n, (1 / 2 : ℝ) * paperLogStar n - 1 ≤ A.time ℓ v := by</span>
+<span id="L407"><a href="#L407"> 407</a>   by_contra hcon</span>
+<span id="L408"><a href="#L408"> 408</a>   push Not at hcon</span>
+<span id="L409"><a href="#L409"> 409</a>   have hlt : ∀ ℓ, LabelledFrom I ℓ → ∀ v, 2 * A.time ℓ v + 2 &lt; paperLogStar n := by</span>
+<span id="L410"><a href="#L410"> 410</a>     intro ℓ hℓ v</span>
+<span id="L411"><a href="#L411"> 411</a>     have h := hcon ℓ hℓ v</span>
+<span id="L412"><a href="#L412"> 412</a>     have h&#x27; : 2 * (A.time ℓ v : ℝ) + 2 &lt; paperLogStar n := by linarith</span>
+<span id="L413"><a href="#L413"> 413</a>     exact_mod_cast h&#x27;</span>
+<span id="L414"><a href="#L414"> 414</a>   obtain ⟨g⟩ : Nonempty (Fin n ≃ I) := ⟨(Fintype.equivFinOfCardEq (by simpa using hI)).symm⟩</span>
+<span id="L415"><a href="#L415"> 415</a>   have h0 := hlt (fun v =&gt; g v)</span>
+<span id="L416"><a href="#L416"> 416</a>     ⟨Subtype.val_injective.comp g.injective, fun v =&gt; (g v).2⟩ ⟨0, hn⟩</span>
+<span id="L417"><a href="#L417"> 417</a>   obtain ⟨t, ht, hmax⟩ : ∃ t, 2 * t + 2 &lt; paperLogStar n ∧</span>
+<span id="L418"><a href="#L418"> 418</a>       ∀ ℓ, LabelledFrom I ℓ → ∀ v, A.time ℓ v ≤ t :=</span>
+<span id="L419"><a href="#L419"> 419</a>     ⟨(paperLogStar n - 3) / 2, by omega, fun ℓ hℓ v =&gt; by have := hlt ℓ hℓ v; omega⟩</span>
+<span id="L420"><a href="#L420"> 420</a>   classical</span>
+<span id="L421"><a href="#L421"> 421</a>   let F : (ℤ → Option (α × Bool × Bool)) → Fin 3 := fun V =&gt;</span>
+<span id="L422"><a href="#L422"> 422</a>     if h : ∃ q : (Fin n → α) × Fin n, LabelledFrom I q.1 ∧ view t q.1 q.2 = V then</span>
+<span id="L423"><a href="#L423"> 423</a>       A.colour h.choose.1 h.choose.2 else 0</span>
+<span id="L424"><a href="#L424"> 424</a>   have hFA : ∀ ℓ, LabelledFrom I ℓ → ∀ v, F (view t ℓ v) = A.colour ℓ v := by</span>
+<span id="L425"><a href="#L425"> 425</a>     intro ℓ hℓ v</span>
+<span id="L426"><a href="#L426"> 426</a>     have h : ∃ q : (Fin n → α) × Fin n, LabelledFrom I q.1 ∧ view t q.1 q.2 = view t ℓ v :=</span>
+<span id="L427"><a href="#L427"> 427</a>       ⟨(ℓ, v), hℓ, rfl⟩</span>
+<span id="L428"><a href="#L428"> 428</a>     simp only [F, dite_eq_left h]</span>
+<span id="L429"><a href="#L429"> 429</a>     exact A.colour_eq_of_view _ _ h.choose_spec.1 hℓ _ _</span>
+<span id="L430"><a href="#L430"> 430</a>       (view_eq_of_le (hmax _ h.choose_spec.1 _) h.choose_spec.2)</span>
+<span id="L431"><a href="#L431"> 431</a>   obtain ⟨ℓ, hℓ, u, v, huv, h⟩ := exists_bad_path hI ht F</span>
+<span id="L432"><a href="#L432"> 432</a>   rw [hFA ℓ hℓ, hFA ℓ hℓ] at h</span>
+<span id="L433"><a href="#L433"> 433</a>   exact hA ℓ hℓ u v huv h</span>
+<span id="L434"><a href="#L434"> 434</a> </span>
+<span id="L435"><a href="#L435"> 435</a> /-- The hypotheses of `proposition_2_2` can be met: in `n` rounds a node sees the whole path, and</span>
+<span id="L436"><a href="#L436"> 436</a> the parity of its position is a proper colour. -/</span>
+<span id="L437"><a href="#L437"> 437</a> theorem exists_proper_algorithm (I : Finset α) (n : ℕ) :</span>
+<span id="L438"><a href="#L438"> 438</a>     ∃ A : PathAlgorithm I n (Fin 3), A.Proper ∧ ∀ ℓ v, A.time ℓ v = n := by</span>
+<span id="L439"><a href="#L439"> 439</a>   have key : ∀ (ℓ ℓ&#x27; : Fin n → α) (v v&#x27; : Fin n), view n ℓ v = view n ℓ&#x27; v&#x27; → (v : ℕ) ≤ v&#x27; := by</span>
+<span id="L440"><a href="#L440"> 440</a>     intro ℓ ℓ&#x27; v v&#x27; h</span>
+<span id="L441"><a href="#L441"> 441</a>     have hd := congrFun h (-(v : ℤ))</span>
+<span id="L442"><a href="#L442"> 442</a>     unfold view nodeInfo at hd</span>
+<span id="L443"><a href="#L443"> 443</a>     by_contra hlt</span>
+<span id="L444"><a href="#L444"> 444</a>     rw [ite_eq_left (by omega), ite_eq_left (by omega), dite_eq_left (by omega), dite_eq_right (by omega)] at hd</span>
+<span id="L445"><a href="#L445"> 445</a>     exact absurd hd (by simp)</span>
+<span id="L446"><a href="#L446"> 446</a>   refine ⟨⟨fun _ v =&gt; ⟨(v : ℕ) % 2, by omega⟩, fun _ _ =&gt; n, ?_⟩, ?_, fun _ _ =&gt; rfl⟩</span>
+<span id="L447"><a href="#L447"> 447</a>   · intro ℓ ℓ&#x27; _ _ v v&#x27; h</span>
+<span id="L448"><a href="#L448"> 448</a>     have : (v : ℕ) = v&#x27; := le_antisymm (key _ _ _ _ h) (key _ _ _ _ h.symm)</span>
+<span id="L449"><a href="#L449"> 449</a>     simp only [this]</span>
+<span id="L450"><a href="#L450"> 450</a>   · intro ℓ _ u v huv h</span>
+<span id="L451"><a href="#L451"> 451</a>     have := congrArg Fin.val h</span>
+<span id="L452"><a href="#L452"> 452</a>     simp only at this</span>
+<span id="L453"><a href="#L453"> 453</a>     omega</span>
+<span id="L454"><a href="#L454"> 454</a> </span>
+<span id="L455"><a href="#L455"> 455</a> end Paths</span>
+<span id="L456"><a href="#L456"> 456</a> </span>
+<span id="L457"><a href="#L457"> 457</a> end MobilityMatters.Theorems.LinialPathColouring</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-24</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

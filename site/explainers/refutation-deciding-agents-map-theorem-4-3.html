@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A map is not enough: a lone agent and Theorem 4.3 · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>.explainer figure,.explainer pre,.explainer table{max-width:none}.explainer figure{margin:1.4rem 0;padding:12px 14px;border:1px solid var(--line);background:var(--bg-elev);border-radius:var(--radius)}.explainer figure pre{margin:0;overflow-x:auto}.explainer figcaption{margin:0 0 .5rem;font-family:var(--mono)}.explainer pre{overflow-x:auto}.explainer table{display:block;overflow-x:auto}.explainer section>header>h2{margin-top:1.6em}.explainer>section:first-child>header>h2{margin-top:0}.explainer figcaption{overflow-wrap:anywhere}.ex-source{margin:0 0 1.8rem;padding:12px 16px;border:1px solid var(--line);background:var(--bg-elev);max-width:72ch;font-size:.92rem;border-radius:var(--radius)}.ex-source-title{font:var(--label);color:var(--muted);margin:0 0 6px}.ex-source dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0}.ex-source dt{color:var(--muted);font-weight:500}.ex-source dd{margin:0;overflow-wrap:anywhere}.ex-source .ex-kind{font:var(--label);color:var(--open)}.ex-source s{text-decoration-color:var(--open)}.ex-source a code{color:var(--accent)}@media (max-width:520px){.ex-source dl{grid-template-columns:minmax(0,1fr);gap:0}.ex-source dd{margin-bottom:6px}}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="../index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../results/index.html">Results</a>
+      <a href="../open-problems.html">Open Problems</a>
+      <a href="../false-results.html">Refutations</a>
+      <a href="../reports.html">Reports</a>
+      <a href="../lean.html">Lean</a>
+      <a href="../assumptions/index.html">Assumptions</a>
+      <div class="nav-more has-active"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="../progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="../graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="../explainers/index.html" class="active" aria-current="page">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="../statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="../lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="../verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="../library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="../search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span aria-hidden="true">›</span><a href="index.html">Proof explainers</a><span aria-hidden="true">›</span><span>A map is not enough: a lone agent and Theorem 4.3</span></nav><header><h1>A map is not enough: a lone agent and Theorem 4.3</h1><p class="lede">Can a single mobile agent decide every decidable question about its configuration if it is handed a map of the graph? A published theorem says yes. On an eight-node graph the answer is no: every node looks the same to the agent, yet a simple question has different answers at two nodes. Lean proves this for every program the agent could run. This page shows the graph, states exactly what is proved, and says which versions of the paper were checked.</p></header><aside class="ex-source" aria-label="Source and status"><div class="ex-source-title">Source and status</div><dl><dt>Status</dt><dd><span class="ex-kind">Statement false</span></dd><dt>Claim</dt><dd>Fraigniaud et al. (2017), Theorem 4.3: <s><span class="fm"><var>MAD</var><sub>1</sub></span> with a map equals <span class="fm"><var>Δ</var><sub>1</sub></span></s></dd><dt>Paper</dt><dd><a href="https://arxiv.org/abs/1011.2719">arXiv:1011.2719</a></dd><dt>Listed on</dt><dd><a href="../false-results.html#refutations">Results found false</a></dd><dt>Lean source</dt><dd><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/DecidingAgents/Proofs.lean"><code>Proofs.lean</code></a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/DecidingAgents/RestatedProofsSingle.lean"><code>RestatedProofsSingle.lean</code></a></dd></dl></aside><div class="refanim" id="animation" data-src="anim/refutation-deciding-agents-map-theorem-4-3.json"></div><noscript><p>The animation of the counterexample needs JavaScript; the article below describes the same execution step by step.</p></noscript><script src="../refanim.js" defer></script><div class="prose explainer"><section id="the-claim-and-its-source"><header><h2>The claim and its source</h2></header><div class="prose"><p>Pierre Fraigniaud and Andrzej Pelc, <i>Decidability classes for mobile agents computing</i>, Journal of Parallel and Distributed Computing 109:117–128, 2017 (DOI 10.1016/j.jpdc.2017.04.003; LATIN 2012; arXiv:1011.2719). The model, in the arXiv version (v1, 2010, the only arXiv version):</p><ul><li><b>Graph.</b> A connected anonymous graph with port numbers: the edges at a node of degree δ carry the local labels 0, …, δ − 1. Nodes have no names.</li><li><b>Agent.</b> One deterministic agent, in synchronous rounds. At a node it sees the degree and the port by which it entered.</li><li><b>Decision problem</b> (Definition 2.1, page 3). A set Π of configurations that is decidable by an ordinary algorithm and <i>closed under automorphisms that preserve port numbers</i>: if such an automorphism carries one start to another, both are in Π or neither is. $\Delta_1$ is the class of all such problems for one agent.</li><li><b>The map.</b> $\mathrm{MAD}_1^{\text{map}}$ is the class of problems a lone agent decides when it is given an isomorphic copy of the graph (with ports), but not its own position on it.</li></ul><p>Theorem 4.3 (page 14) states a chain of strict inclusions that ends with an equality, $\mathrm{MAD}_1^{\text{map}}$ = $\Delta_1$. The proof of the equality is one sentence: given the map, the agent "can compute its starting position s ∈ V(G) (up to automorphism) on the map, and thus it can compute the whole initial configuration".</p><p>That sentence is where the argument breaks. What the agent can learn by walking is its start <i>up to view</i>: the set of nodes from which every walk produces the same sequence of degrees and entry ports. Two nodes can have the same view without any port-preserving automorphism carrying one to the other.</p></div></section><section id="the-example-an-eight-cycle-with-chords"><header><h2>The example: an eight-cycle with chords</h2></header><div class="prose"><p>Take the cycle on nodes 0, …, 7. Port 0 at node v leads to v + 1, port 1 leads to v − 1 (mod 8). Add four chords, all with port 2 at both ends: 0–2, 1–4, 3–6, 5–7.</p><pre><code>        0 ---- 1 ---- 2 ---- 3
+        |      .      .      |       cycle edges: port 0 one way, port 1 the other
+        7 ---- 6 ---- 5 ---- 4       chords (port 2 at both ends):
+                                       0-2   1-4   3-6   5-7</code></pre><p>Every node has degree 3. Leaving by port 0 always enters by port 1, leaving by port 1 always enters by port 0, and a chord always enters by port 2. So whatever the agent does, it sees exactly the same sequence of observations from every start node. The graph is simple: no loops, no parallel edges.</p><p>Now ask the question <i>"does port 2 at my start lead to the node two port-0 steps ahead?"</i>:</p><div class="table-wrap"><table><thead><tr><th>start v</th><th>two port-0 steps reach</th><th>port 2 reaches</th><th>answer</th></tr></thead><tbody><tr><td>0</td><td>2</td><td>2</td><td>yes</td></tr><tr><td>1</td><td>3</td><td>4</td><td>no</td></tr><tr><td>2</td><td>4</td><td>0</td><td>no</td></tr><tr><td>3</td><td>5</td><td>6</td><td>no</td></tr><tr><td>4</td><td>6</td><td>1</td><td>no</td></tr><tr><td>5</td><td>7</td><td>7</td><td>yes</td></tr><tr><td>6</td><td>0</td><td>3</td><td>no</td></tr><tr><td>7</td><td>1</td><td>5</td><td>no</td></tr></tbody></table></div><p>The question is plainly decidable, and it is preserved by every port-preserving isomorphism, so it is a problem of $\Delta_1$. But an agent started at 0 and an agent started at 1 receive the same map and see the same thing in every round, so they make the same decision, and one of them is wrong. Consequently no port-preserving automorphism maps 0 to 1, although the two nodes have the same view.</p></div></section><section id="what-is-proved-in-lean"><header><h2>What is proved in Lean</h2></header><div class="prose"><p>The graph:</p></div></section><figure><figcaption><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/DecidingAgents/Proofs.lean">MobilityMatters/Survey/DecidingAgents/Proofs.lean</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/DecidingAgents/Proofs.lean#L642">mapCheckG · line 642</a> · <a href="../graph/index.html#find=MobilityMatters.Survey.DecidingAgents.Proofs.mapCheckG">graph</a></figcaption><pre><code>@[reducible] <span class="kw">def</span> <span class="def">mapCheckG</span> : PGraph <span class="kw">where</span></code></pre><details><summary>Read the proof</summary><pre><code>
+  n := <span class="num">8</span>
+  deg _ := <span class="num">3</span>
+  nbr v p := <span class="kw">if</span> p = <span class="num">0</span> <span class="kw">then</span> v + <span class="num">1</span> <span class="kw">else</span> <span class="kw">if</span> p = <span class="num">1</span> <span class="kw">then</span> v - <span class="num">1</span>
+    <span class="kw">else</span> ![<span class="num">2</span>, <span class="num">4</span>, <span class="num">0</span>, <span class="num">6</span>, <span class="num">1</span>, <span class="num">7</span>, <span class="num">3</span>, <span class="num">5</span>] v
+  back _ p := <span class="kw">if</span> p = <span class="num">0</span> <span class="kw">then</span> <span class="num">1</span> <span class="kw">else</span> <span class="kw">if</span> p = <span class="num">1</span> <span class="kw">then</span> <span class="num">0</span> <span class="kw">else</span> <span class="num">2</span></code></pre></details></figure><p>The question, packaged as a problem (the proof that it is invariant under port-preserving isomorphisms is part of the definition):</p><figure><figcaption><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/DecidingAgents/Proofs.lean">MobilityMatters/Survey/DecidingAgents/Proofs.lean</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/DecidingAgents/Proofs.lean#L718">rootChordProblem · line 718</a> · <a href="../graph/index.html#find=MobilityMatters.Survey.DecidingAgents.Proofs.rootChordProblem">graph</a></figcaption><pre><code><span class="kw">def</span> <span class="def">rootChordProblem</span> : Problem</code></pre><details><summary>Read the proof</summary><pre><code>:= ⟨RootPortChord, <span class="kw">fun</span> c c' ⟨iso⟩ =&gt; rootPortChord_iso c c' iso⟩</code></pre></details></figure><p>The heart of the argument: for every program and every knowledge given to the agent, the runs from start 0 and from start 1 have the same state, the same entry port and the same decision in every round.</p><figure><figcaption><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/DecidingAgents/Proofs.lean">MobilityMatters/Survey/DecidingAgents/Proofs.lean</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/DecidingAgents/Proofs.lean#L740">mapCheck_simulation · line 740</a> · <a href="../graph/index.html#find=MobilityMatters.Survey.DecidingAgents.Proofs.mapCheck_simulation">graph</a></figcaption><pre><code><span class="cm">/-- Identical knowledge and input give identical complete observations and decisions,
+although the agents may occupy different nodes. -/</span>
+<span class="kw">theorem</span> <span class="def">mapCheck_simulation</span> (prog : Program) (K : Know) : ∀ t,
+    (run prog K (mapCheckCfg <span class="num">0</span>) (<span class="kw">fun</span> _ =&gt; <span class="num">0</span>) t <span class="num">0</span>).st =
+      (run prog K (mapCheckCfg <span class="num">1</span>) (<span class="kw">fun</span> _ =&gt; <span class="num">0</span>) t <span class="num">0</span>).st ∧
+    (run prog K (mapCheckCfg <span class="num">0</span>) (<span class="kw">fun</span> _ =&gt; <span class="num">0</span>) t <span class="num">0</span>).entry =
+      (run prog K (mapCheckCfg <span class="num">1</span>) (<span class="kw">fun</span> _ =&gt; <span class="num">0</span>) t <span class="num">0</span>).entry ∧
+    (run prog K (mapCheckCfg <span class="num">0</span>) (<span class="kw">fun</span> _ =&gt; <span class="num">0</span>) t <span class="num">0</span>).dec =
+      (run prog K (mapCheckCfg <span class="num">1</span>) (<span class="kw">fun</span> _ =&gt; <span class="num">0</span>) t <span class="num">0</span>).dec</code></pre><details><summary>Read the proof</summary><pre><code>:= <span class="kw">by</span>
+  <span class="kw">intro</span> t
+  <span class="kw">induction</span> t <span class="kw">with</span>
+  | zero =&gt; <span class="kw">exact</span> ⟨<span class="kw">rfl</span>, <span class="kw">rfl</span>, <span class="kw">rfl</span>⟩
+  | succ t ih =&gt;
+    <span class="kw">obtain</span> ⟨hst, hent, hdec⟩ := ih
+    <span class="kw">set</span> a := run prog K (mapCheckCfg <span class="num">0</span>) (<span class="kw">fun</span> _ =&gt; <span class="num">0</span>) t <span class="num">0</span> <span class="kw">with</span> ha
+    <span class="kw">set</span> b := run prog K (mapCheckCfg <span class="num">1</span>) (<span class="kw">fun</span> _ =&gt; <span class="num">0</span>) t <span class="num">0</span> <span class="kw">with</span> hb
+    <span class="kw">have</span> hA : run prog K (mapCheckCfg <span class="num">0</span>) (<span class="kw">fun</span> _ =&gt; <span class="num">0</span>) (t + <span class="num">1</span>) <span class="num">0</span> =
+        moveAgent mapCheckG a (prog.step a.st (viewOf (mapCheckCfg <span class="num">0</span>) _ <span class="num">0</span>)).<span class="num">1</span>
+          (prog.step a.st (viewOf (mapCheckCfg <span class="num">0</span>) _ <span class="num">0</span>)).<span class="num">2</span>.<span class="num">1</span>
+          (prog.step a.st (viewOf (mapCheckCfg <span class="num">0</span>) _ <span class="num">0</span>)).<span class="num">2</span>.<span class="num">2</span> := <span class="kw">rfl</span>
+    <span class="kw">have</span> hB : run prog K (mapCheckCfg <span class="num">1</span>) (<span class="kw">fun</span> _ =&gt; <span class="num">0</span>) (t + <span class="num">1</span>) <span class="num">0</span> =
+        moveAgent mapCheckG b (prog.step b.st (viewOf (mapCheckCfg <span class="num">1</span>) _ <span class="num">0</span>)).<span class="num">1</span>
+          (prog.step b.st (viewOf (mapCheckCfg <span class="num">1</span>) _ <span class="num">0</span>)).<span class="num">2</span>.<span class="num">1</span>
+          (prog.step b.st (viewOf (mapCheckCfg <span class="num">1</span>) _ <span class="num">0</span>)).<span class="num">2</span>.<span class="num">2</span> := <span class="kw">rfl</span>
+    <span class="kw">rw</span> [view_single _ <span class="kw">rfl</span>, ← ha, hst, hent] <span class="kw">at</span> hA
+    <span class="kw">rw</span> [view_single _ <span class="kw">rfl</span>, ← hb] <span class="kw">at</span> hB
+    <span class="kw">rw</span> [hA, hB]
+    generalize prog.step b.st ⟨<span class="num">3</span>, b.entry, <span class="num">0</span>⟩ = r
+    <span class="kw">obtain</span> ⟨st, mv, out⟩ := r
+    <span class="kw">rcases</span> mv <span class="kw">with</span> _ | p
+    · <span class="kw">rw</span> [moveAgent_none, moveAgent_none]
+      <span class="kw">exact</span> ⟨<span class="kw">rfl</span>, <span class="kw">rfl</span>, <span class="kw">by</span> <span class="kw">rw</span> [hdec]⟩
+    · <span class="kw">by_cases</span> hp : p &lt; <span class="num">3</span>
+      · <span class="kw">rw</span> [moveAgent_some_lt _ _ _ _ _ hp, moveAgent_some_lt _ _ _ _ _ hp]
+        <span class="kw">exact</span> ⟨<span class="kw">rfl</span>, <span class="kw">rfl</span>, <span class="kw">by</span> <span class="kw">rw</span> [hdec]⟩
+      · <span class="kw">rw</span> [moveAgent_some_ge _ _ _ _ _ hp, moveAgent_some_ge _ _ _ _ _ hp]
+        <span class="kw">exact</span> ⟨<span class="kw">rfl</span>, <span class="kw">rfl</span>, <span class="kw">by</span> <span class="kw">rw</span> [hdec]⟩</code></pre></details></figure><p>Programs here are arbitrary deterministic functions with unbounded state, a superset of the paper's Turing machines, so the impossibility is at least as strong as the paper's setting requires. In the generated model of the survey's variant, the agent's knowledge is the map alone, with no start node; a separate lemma (<code>knowOf_single_map</code>) checks that the knowledge depends on the graph only.</p><p>Finally, the survey's row "a lone agent with a map decides every problem" is generated as a Lean statement over the model of the variant, restricted to simple graphs. The library proves its negation:</p><figure><figcaption><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/DecidingAgents/RestatedProofsSingle.lean">MobilityMatters/Survey/DecidingAgents/RestatedProofsSingle.lean</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/DecidingAgents/RestatedProofsSingle.lean#L233">refuted_obligation_Fraigniaud2017Decidability_single_map_0 · line 233</a> · <a href="../graph/index.html#find=MobilityMatters.Survey.DecidingAgents.RestatedProofsSingle.refuted_obligation_Fraigniaud2017Decidability_single_map_0">graph</a></figcaption><pre><code><span class="cm">/-- **REFUTED (SOURCE ERROR, arXiv v1 Thm 4.3 "MAD1^map = Δ1")**: no algorithm decides every
+problem on every simple instance of `model_single_map`. -/</span>
+<span class="kw">theorem</span> <span class="def">refuted_obligation_Fraigniaud2017Decidability_single_map_0</span> :
+    ¬ Claims.deciding_agents.obligation_Fraigniaud2017Decidability_single_map_0
+      model_single_map <span class="kw">rfl</span></code></pre><details><summary>Read the proof</summary><pre><code>:= <span class="kw">by</span>
+  <span class="kw">rintro</span> ⟨alg, C, -, -, -, -, hall⟩
+  <span class="kw">exact</span> lone_map_fails alg <span class="kw">fun</span> w hw hs =&gt; hall w ⟨⟨hw, <span class="kw">trivial</span>⟩, hs⟩</code></pre></details></figure><p>The project's tracker records the row (<code>obligation_Fraigniaud2017Decidability_single_map_0</code>, variant <code>single-map</code>) as <b>NEGATION PROVED — REFUTED: SOURCE ERROR, arXiv v1 Thm 4.3</b>, accepted on 20 November 2026. The restriction to simple graphs follows a ruling of 18 November 2026; it only makes the refutation stronger, since the witness is simple. The class of instances is inhabited (a problem of the class is solved in the model), so the negation is not an artefact of an empty model.</p><p>A second witness, the six-node prism in which every port class is a perfect matching, was found and checked by a brute-force computation; it is not formalised.</p><section id="the-repair"><header><h2>The repair</h2></header><div class="prose"><p>The rest of Theorem 4.3 is not affected: the strict inclusions $\mathrm{MAD}_1^{\text{quotient}}$ ⊂ $\mathrm{MAD}_1^{\text{\#nodes}}$ ⊂ $\mathrm{MAD}_1^{\text{map}}$ stand, and the tracker records them as standing. The one-sentence argument does prove a weaker statement, sketched here by hand and not formalised: with the map, the agent can compute the graph and the set of nodes that share its view, so it decides every problem of $\Delta_1$ whose answer is the same on all starts with the same view. The example shows that this condition cannot be dropped.</p></div></section><section id="what-this-does-not-say"><header><h2>What this does not say</h2></header><div class="prose"><ul><li><b>Versions.</b> The finding is checked against arXiv v1 (2010). The journal version (JPDC 2017) and the LATIN 2012 version were not seen; the theorem may have been corrected there. The tracker notes that the journal version is to be checked before the survey is corrected.</li><li>It does not touch the paper's main results on verification and MAV-completeness, nor the other rows of the family, several of which are proved in the library (for example that a lone agent cannot decide whether the graph is a path).</li><li>The survey entry has not been changed. A correction to what the survey says about a published theorem is the survey authors' decision.</li></ul></div></section><section id="further-reading"><header><h2>Further reading</h2></header><div class="prose"><p>The row is listed on the site's page of [false results](../false-results.html), with the other refuted survey rows.</p></div></section></div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="../results/index.html">Results</a></li><li><a href="../open-problems.html">Open Problems</a></li><li><a href="../reports.html">Reports</a></li><li><a href="../status.html#results">Where the work stands</a></li><li><a href="../progress.html">Progress</a></li><li><a href="../false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="../lean.html">Formalisations</a></li><li><a href="../lean-intro.html">Lean intro</a></li><li><a href="../verification.html">Verification</a></li><li><a href="../library.html">Library</a></li><li><a href="../graph/index.html">Dependency graph</a></li><li><a href="../statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="../assumptions/index.html">Assumptions</a></li><li><a href="../examples/index.html">Worked examples</a></li><li><a href="../status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="../cite.html">How to cite</a></li><li><a href="../acknowledgements.html">Acknowledgements</a></li><li><a href="../cite.html#licence">Licence</a></li><li><a href="../changes.html">What changed</a></li><li><a href="../search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="../cite.html">How to cite</a></span>
+    <span>Built 2026-12-31</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

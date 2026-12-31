@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referee report: proof/grid-ssync-async-separation.md · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="report-grid-ssync-async-separation.html">Grid, visibility 1, exclusive perpetual exploration: SSYNC is as weak as ASYNC</a><span aria-hidden="true">›</span><span>Referee report</span></nav>
+<header class="rep-head">
+<h1>Referee report: <code>proof/grid-ssync-async-separation.md</code></h1>
+<p class="ref-callout"><span class="ref-k">Referee report on</span><a href="report-grid-ssync-async-separation.html">Grid, visibility 1, exclusive perpetual exploration: SSYNC is as weak as ASYNC</a><span class="badge partial">Partly solved</span></p>
+<div class="row"><span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/grid-ssync-async-separation-review.md">source</a></span></div>
+<details class="contents" open><summary>Contents <span class="n">8 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#verdicts">Verdicts</a><a href="#1-the-model-task-a">1. The model (task a)</a><a href="#2-theorem-1-task-b">2. Theorem 1 (task b)</a><a href="#3-independent-computer-checks-task-c">3. Independent computer checks (task c)</a><a href="#4-claim-1-against-the-paper-task-d">4. Claim (1) against the paper (task d)</a><a href="#5-claim-3-theorem-3-at-varphi-2">5. Claim (3): Theorem 3 at $\varphi = 2$</a><a href="#6-literature-task-e">6. Literature (task e)</a><a href="#7-required-and-suggested-changes">7. Required and suggested changes</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Referee for the report and for <code>search/grid-sync-sep/check.py</code>. Referee scripts: <code>search/grid-sync-sep/review/</code> (<code>geom.py</code>, <code>reach.py</code>, <code>structured.py</code>; about 15 CPU-seconds in total, one core).</p><section id="verdicts"><header><h2>Verdicts</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>Claim</th><th>Verdict</th><th>Confidence</th></tr></thead><tbody><tr><td>(1) The proof of Bramas et al.'s Thm 2 (TCS 1082 (2026) 116072) uses only sequential full-cycle schedules, so it covers SSYNC; the published proof has gaps</td><td><b>Correct.</b> One more gap should be named (G1 below).</td><td>high</td></tr><tr><td>(2) Theorem 1: PGE with $\varphi = 1$ and exclusive robots is impossible under SSYNC (sequential round-robin), for any $n$ and any colours, with or without chirality; also terminating exploration</td><td><b>Correct.</b> The invariant step checks in every case. Minor corrections only (C1–C4).</td><td>high</td></tr><tr><td>(3) Thm 3 ($\varphi = 2$, three oblivious robots) also uses only SSYNC-legal schedules</td><td><b>Agreed, at medium confidence.</b> The description of the schedules it uses is slightly wrong (C5).</td><td>medium</td></tr></tbody></table></div><p>No error invalidates a claim.</p></div></section><section id="1-the-model-task-a"><header><h2>1. The model (task a)</h2></header><div class="prose"><p>Checked against the TCS author copy, Section 2, and the HAL version of SSS 2024.</p><ul><li><b>View at $\varphi = 1$.</b> The robot sees "the subgraph induced by the nodes within distance $\Phi$". That is the 4-neighbourhood, and a missing node is a wall. An isolated robot that sees no wall therefore has a view (its own colour and four empty nodes) that is invariant under the four rotations.</li><li><b>Frames.</b> The set of indistinguishable transformations always contains the four rotations, and the robots are self-inconsistent ("different transformations may be applied at different rounds"). The global move is $f^{-1}(T(f(V)))$, and the impossibility results explicitly allow algorithms that are not well-defined. So, at every activation, the adversary can send an isolated wall-free robot in any of the four directions, even with chirality.<ul><li>The paper's "set of rules" convention ($T(f(V)) = (f(d), c)$) would force a robot with a symmetric view to stay idle.</li><li>Theorem 1 covers both readings, because its adversary also handles <i>Idle</i>.</li></ul></li><li><b>Exclusivity.</b><ul><li>In the paper, an algorithm that puts two robots on one node is "not well-defined", and "exclusive" refers to swaps. The impossibility proofs do not assume the no-swap condition. The paper's Lemma 2 makes tower-freedom a requirement.</li><li>The report's wording (no towers; swaps not used) matches this.</li><li>Under single-robot rounds no swap can occur, and the configuration at the Look is the configuration at the Move. So "ordered onto an occupied node" is exactly a tower.</li></ul></li><li><b>Walls.</b> A robot next to a wall is not isolated in the symmetric sense. Theorem 1 handles this correctly: the outward rule is applied only to isolated, wall-free robots. The entering robot $r$ lies in $Q_{d+1} \subseteq Q_{D-1}$, and every node of $Q_{D+2}$ has 4 neighbours, so $r$ is wall-free. Robots that see walls are never controlled, and are never needed.</li><li><b>Init.</b> The paper requires $Init(G)$ to be non-empty for every grid with at least $n$ lines and columns, and correctness on all of them. The proof needs only one grid and any $C_0$, because the pigeonhole works for every configuration. Correct.</li></ul><p><b>C1 (Remark 1, "where each assumption is used").</b> Self-inconsistency is essential and should be listed. - With a fixed private frame per robot, an isolated robot that has colours (or memory) could keep walking along its own "North". - The list attributes the ambiguity only to "no common North". Remark 3 mentions self-inconsistency, but only in connection with memory. - <i>Fix:</i> add "<i>self-inconsistent frames</i>: the adversary chooses the rotation anew at each Look".</p></div></section><section id="2-theorem-1-task-b"><header><h2>2. Theorem 1 (task b)</h2></header><div class="prose"><p>I re-derived each step.</p><ul><li><b>Grid.</b> The side is $(2D+5)(n+3)$, cut into $(n+3)^2$ blocks.<ul><li>The $(n+1)^2 &gt; n$ interior blocks avoid row and column 0 and $S-1$.</li><li>$Q_{D+2}$ around the centre of a block is exactly the block, so all its nodes have 4 neighbours.</li><li>An empty block puts every robot outside $Q_{D+2} \supseteq Q_D$.</li><li>Verified for $n \le 12$ (<code>geom.py</code>). Walls never interfere.</li></ul></li><li><b>Base case.</b> $P(0)$ is trivial. At time 0, $Q_d$ is empty for every $d \le D$.</li><li><b>First crossing.</b> One robot moves at most one edge per round, so the count in $Q_d$ changes by at most 1. The first round in which the count reaches $n-j$ has $n-j-1$ robots in $Q_d$ before the move. By (a), the mover $r$ comes from ring $d+1$.</li><li><b>Corners.</b> A corner of ring $d+1$ has no neighbour in $Q_d$, so robots never enter at a corner. This is consistent with (b), and checked.</li><li><b>$w$ empty.</b> This is tower-freedom.</li><li><b>$r$ is not isolated.</b><ul><li>If $r$ were isolated, it would be wall-free (see above), and the adversary would have sent it strictly outward or let it stay. Neither is the inward move to $w$.</li><li>Robots whose view is not isolated are not controlled by the adversary, and the argument does not need to control them.</li></ul></li><li><b>The helper $s$.</b> $s$ is on a neighbour of $r$ other than $w$. By (b), that neighbour is not in $Q_d$, and it lies in $Q_{d+2}$. I checked the stronger form (b′): every non-$w$ neighbour of a ring-$(d+1)$ node lies in $Q_{d+2} \setminus Q_d$.</li><li><b>Count.</b> Just before the move, $Q_{d+2} = Q_{D-2j}$ holds at least $(n-j-1) + 2$ robots, which contradicts $P(j)$. The range is right: $d = 2n - 2j - 2 \ge 0$ for $j \le n-1$, and $P(n)$ gives $Q_0 = \{u\}$ never occupied.</li><li><b>Fairness.</b> Round-robin activates each robot infinitely often.</li><li><b>Every execution of this schedule is SSYNC-legal</b> (singleton activations, full cycles).</li><li><b>Any $n$ and any grid size.</b> The square of radius $2n$ fits because the grid is chosen large enough. Only one grid is needed.</li><li><b>Terminating exploration.</b> Node $u$ is never visited. Correct.</li><li><b>Memory and colours.</b> Neither is used. The adversary's choice depends only on the output direction, which can be any function of the robot's internal state. Correct.</li></ul><p><b>C2 (minor, Theorem 1).</b> "If some robot is ever ordered onto an occupied node … assume this never happens": this is a correct use of tower-freedom, because that execution is a legal execution of the algorithm. It would help to say explicitly that the frames of non-isolated robots are fixed arbitrarily (deterministically), so the execution is well-defined. The text has "Otherwise $f$ is arbitrary", but only for isolated robots that stay idle.</p><p><b>C3 (observation, not an error).</b> The radius $D = 2n$ is far from tight. - The exhaustive check (below) shows that for $n = 2$, starting outside $Q_1$ already keeps $u$ unvisited. For $n = 3$ the same holds starting outside $Q_2$, within the window. - The loss seems to be one robot per ring, not one per two rings. - Nothing in the report depends on this.</p><p><b>C4 (Section 1 and the Corollary).</b> Nagahama et al. differ from Bramas et al. not only by towers: they also use multiplicity in views, fixed corner starts, and "solves from some $C_0$". The report's remark "towers are what defeat Theorem 1" is still right: Theorem 1 works from every start, and the only step that breaks is "$w$ is empty".</p></div></section><section id="3-independent-computer-checks-task-c"><header><h2>3. Independent computer checks (task c)</h2></header><div class="prose"><ul><li><b><code>geom.py</code>.</b><ul><li>Facts (a), (b), (b′) and (c), and "corners have no inner neighbour", for all nodes with $L_\infty \le 60$.</li><li>The grid-size construction for $n \le 12$.</li><li>All pass.</li></ul></li><li><b><code>reach.py</code>: an exhaustive check against all algorithms at once.</b><ul><li><b>Setup.</b><ul><li>Positions only. In a single-robot round, the active robot may stay or move to <i>any</i> empty neighbour. An isolated robot may only stay or move strictly outward.</li><li>This over-approximates every rule table, every number of colours, every frame choice for non-isolated robots, and every activation order (not only round-robin). Moves out of the window $|x|, |y| \le W$ are dropped, which is the only under-approximation.</li><li>Starts: <i>all</i> exclusive configurations with every robot outside $Q_R$.</li></ul></li><li><b>Results.</b><ul><li>$n=1$ ($W=6$): $u$ is unreachable for every $R \ge 0$.</li><li>$n=2$ ($W=9$): $u$ is reachable only for $R=0$, and unreachable for $R \ge 1$.</li><li>$n=3$ ($W=7$): $u$ is unreachable for $R = 2, \dots, 6$.</li><li>With $R = 2n$, the invariant $P(j)$ holds in every reachable configuration.</li></ul></li><li><b>Controls.</b> If isolated robots may move inward, $u$ becomes reachable for $n=1$ and $n=2$, so the check is not vacuous.</li></ul></li><li><b><code>structured.py</code>.</b><ul><li><b>Setup.</b><ul><li>The report's concrete adversary, on the proof's finite grid <i>with walls</i>, with the robots packed against the empty block.</li><li>The frames of non-isolated robots are chosen by an ally that prefers the direction closest to $u$. This is the worst case for the proof.</li><li>Tables: "push forward" (<code>follow</code>), "caterpillar" (a perpendicular slide that changes colour), a colour "relay", and two seeded random tables.</li><li>$n = 2..5$, with 1 or 3 colours.</li></ul></li><li><b>Results.</b><ul><li>$P(j)$ was never violated.</li><li>The deepest $L_\infty$ distance reached was $\ge D$ in all 40 runs.</li><li>Two random 3-colour tables stopped on a collision, i.e. they are not exclusive.</li></ul></li></ul></li><li><b>On <code>check.py</code>.</b><ul><li>Part 1 is correct.</li><li>Part 2's frame bookkeeping is consistent: local index $j$ corresponds to global $j + k$, and moves are mapped the same way.</li><li>Part 2 is vacuous: rerun, it reports "deepest penetration … 0.00 of D", which means no run entered $Q_D$. The report says so honestly.</li><li><i>Suggestion:</i> cite <code>review/reach.py</code> instead, or add an exhaustive check of this kind.</li></ul></li></ul></div></section><section id="4-claim-1-against-the-paper-task-d"><header><h2>4. Claim (1) against the paper (task d)</h2></header><div class="prose"><p><b>What the TCS 2026 proof of Theorem 2 says.</b> - "The scheduler selects robots one by one in a round-robin fashion and activates each robot three times so that it performs a full cycle before the next robot is activated." - Lemma 2 activates only $r$.</p><p>Both are SSYNC executions, so the report's reading is correct. The paper never states an SSYNC result: its title, contribution and Table 1 say "asynchronous".</p><p>The two gaps named in the report are real: 1. The adversary is "not towards the inside of the fence", where the fence is given by Lemma 1. 2. Lemma 1's proof ("some robots are not crossing and are left behind") is informal.</p><p><b>G1 (gap to add to the report's Remark 3).</b> Lemma 1 is <i>existential</i>: "There is an execution of A, a grid $G$, a fence $F$ … such that $S$ single-handed crosses $F$." - Theorem 2 needs it for the <i>specific</i> round-robin execution that its adversary produces. The statement as written does not give this. - The proof sketch supports the stronger form "in every execution that achieves PGE on a large grid", but the stated form does not. - A second mismatch: Theorem 2's proof considers "the first time at which all the robots are inside $F$", while Lemma 1 provides only a subset $S$ that crosses single-handedly. - Theorem 1's single target $u$ with nested squares, and the invariant $P(j)$, repairs all three points at once. The report should name the quantifier mismatch explicitly.</p><p><b>Correctness of the paper's own isolation step.</b> I checked it. A robot on the inner layer of a width-2 fence has at most one neighbour inside the inner square, and that neighbour is the empty destination. Any robot beside it must therefore be on the fence or outside it, which single-handedness excludes. So the published idea is sound; only its packaging has gaps.</p></div></section><section id="5-claim-3-theorem-3-at-varphi-2"><header><h2>5. Claim (3): Theorem 3 at $\varphi = 2$</h2></header><div class="prose"><p>The proof says "unless otherwise mentioned … when a robot is activated by the scheduler, it atomically executes a full LCM cycle". Pending moves appear only as hypotheses ("no robot has a pending move") in Lemmas 3–4, which hold trivially between SSYNC rounds.</p><p><b>C5 (Section 0 and the Corollary).</b> The report says the proof uses only "full-cycle activations of single robots, and rounds that activate all robots". That is not quite accurate: - Lemmas 3 and 4 use the synchronous scheduler $Sync^9$, which is FSYNC. - Lemma 4 derives "they cannot move toward each other" from an all-robot round. - Claim 3 executes $R_1$ "directly on $C_0$ together with the already scheduled rule". That is a <i>two-robot</i> simultaneous activation. - Claim 1 and Claim 2 re-route the schedule with single activations and frame alternation.</p><p>All of these are SSYNC-legal (activations of subsets, full cycles), so the conclusion stands. - <i>Fix:</i> say "activations of subsets of robots (one, two, or all), each performing a full cycle". - I did not re-verify the figure-based case analysis (Figs. 3–5), so medium confidence is appropriate.</p><p><b>Positive cells of Table 1</b> ($[12]$, A1, A2, A3) are ASYNC algorithms. Every SSYNC execution is an ASYNC schedule in the paper's phase model (all Looks, then all Computes, then all Moves), so the algorithms are also correct under SSYNC. A minor wording point: the "one open cell" (2 robots, 2 colours, $\varphi = 2$, chirality) is not a row of their Table 1. Say "the one open case adjacent to Table 1".</p></div></section><section id="6-literature-task-e"><header><h2>6. Literature (task e)</h2></header><div class="prose"><ul><li>An extended web search (SSYNC / semi-synchronous, exclusive, myopic, perpetual grid exploration, $\varphi = 1$) found:<ul><li>Bramas et al. ICDCN 2021 / TCS 2023 (FSYNC);</li><li>Rauch et al. NETYS 2021 (FSYNC, no chirality);</li><li>SSS 2024 / TCS 2026 (ASYNC);</li><li>Nagahama et al. (terminating, towers; its Theorem 1 is an SSYNC proof for 2 robots);</li><li>the infinite-grid papers (FSYNC).</li></ul></li><li>None states the SSYNC impossibility for exclusive PGE at $\varphi = 1$.</li><li>Nagahama et al. note that Bramas et al.'s lower bounds also hold for terminating exploration. That supports the report's terminating remark, but it does not concern SSYNC.</li><li>I agree with the report's verdict: the result is implicit in Bramas et al.'s scheduler, and stated here for the first time (moderately high confidence).</li><li><b>Caution for later text.</b> An ASYNC impossibility does <i>not</i> in general transfer to SSYNC, because SSYNC is the stronger model. The transfer here rests on the specific schedule. The report states this correctly.</li><li><b>Not accessed:</b> the publisher PDF of TCS 2026 (I used the author copy, cached as text), Google Scholar.</li></ul></div></section><section id="7-required-and-suggested-changes"><header><h2>7. Required and suggested changes</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>Id</th><th>Location</th><th>Change</th></tr></thead><tbody><tr><td>G1</td><td>§4 Remark 3; §0</td><td>Add: Lemma 1 is existential in the execution, while Thm 2 needs it for the adversary's execution; also "all robots" versus subset $S$.</td></tr><tr><td>C1</td><td>§4 Remark 1</td><td>List self-inconsistent frames as an assumption that is used.</td></tr><tr><td>C2</td><td>§4 adversary</td><td>State that the frames of non-isolated robots are fixed deterministically (any choice).</td></tr><tr><td>C3</td><td>§4 (optional)</td><td>Note that the radius $2n$ is loose (empirically $\approx n-1$).</td></tr><tr><td>C4</td><td>§2 table, Nagahama row</td><td>Mention the other model differences; keep "towers" as the step that breaks.</td></tr><tr><td>C5</td><td>§0, Corollary</td><td>Thm 3 uses one-, two- and all-robot activations, all SSYNC-legal.</td></tr><tr><td>—</td><td>§5</td><td>Part 2 of <code>check.py</code> is vacuous; point to an exhaustive check such as <code>review/reach.py</code>.</td></tr></tbody></table></div><p>The report may keep "Theorem 1: high confidence" and "Thm 3: medium".</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="report-grid-ssync-async-separation.html">← the report</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/grid-ssync-async-separation-review.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

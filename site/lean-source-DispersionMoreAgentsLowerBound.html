@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: DispersionMoreAgentsLowerBound.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-DispersionMoreAgentsLowerBound.html">Formalization</a> · <code>MobilityMatters/Theorems/DispersionMoreAgentsLowerBound.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import Mathlib.Algebra.BigOperators.Group.Finset.Basic</span>
+<span id="L4"><a href="#L4">   4</a> public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise</span>
+<span id="L5"><a href="#L5">   5</a> public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma</span>
+<span id="L6"><a href="#L6">   6</a> public import Mathlib.Algebra.Order.BigOperators.Group.Finset</span>
+<span id="L7"><a href="#L7">   7</a> public import Mathlib.Algebra.Order.Floor.Semiring</span>
+<span id="L8"><a href="#L8">   8</a> public import Mathlib.Data.Finset.Basic</span>
+<span id="L9"><a href="#L9">   9</a> public import Mathlib.Data.Fintype.Card</span>
+<span id="L10"><a href="#L10">  10</a> public import Mathlib.Data.Rat.Floor</span>
+<span id="L11"><a href="#L11">  11</a> </span>
+<span id="L12"><a href="#L12">  12</a> @[expose] public section</span>
+<span id="L13"><a href="#L13">  13</a> </span>
+<span id="L14"><a href="#L14">  14</a> /-!</span>
+<span id="L15"><a href="#L15">  15</a> # Theorem A of `proof/dispersion-more-agents.md`: the lower bound for rooted dispersion when</span>
+<span id="L16"><a href="#L16">  16</a> # there are more agents than nodes</span>
+<span id="L17"><a href="#L17">  17</a> </span>
+<span id="L18"><a href="#L18">  18</a> This file formalises **Theorem A** of the report `proof/dispersion-more-agents.md` (*Dispersion</span>
+<span id="L19"><a href="#L19">  19</a> with more agents than nodes, rooted: is `O(k)` time possible?*), the lower bound of its</span>
+<span id="L20"><a href="#L20">  20</a> Section 4.1:</span>
+<span id="L21"><a href="#L21">  21</a> </span>
+<span id="L22"><a href="#L22">  22</a> &gt; **Theorem A.** Let `n ≥ 2` and `k ≥ n - 1`. On the path `v₀ v₁ ⋯ v_{n-1}` with all `k` agents</span>
+<span id="L23"><a href="#L23">  23</a> &gt; at `v₀`, every execution of every algorithm that reaches a configuration with at most</span>
+<span id="L24"><a href="#L24">  24</a> &gt; `⌈k/n⌉` agents per node needs at least `⌈k/⌈k/n⌉⌉ - 1 ≥ ⌈n/2⌉ - 1` rounds.</span>
+<span id="L25"><a href="#L25">  25</a> </span>
+<span id="L26"><a href="#L26">  26</a> The referee report `proof/dispersion-more-agents-review.md` (§2, *Theorem A*) confirms the</span>
+<span id="L27"><a href="#L27">  27</a> argument: &quot;Step 1 is right. With all agents at the end `v₀`, after `t` rounds every agent is</span>
+<span id="L28"><a href="#L28">  28</a> at some `v_j` with `j ≤ t`. So at most `t + 1` nodes are occupied. This holds whatever the</span>
+<span id="L29"><a href="#L29">  29</a> agents can do, including global communication.&quot;  The referee also re-derives Steps 2–4:</span>
+<span id="L30"><a href="#L30">  30</a> &quot;`k/c ≥ kn/(k+n-1) ≥ n/2` exactly when `k ≥ n-1`, so `⌈k/c⌉ ≥ ⌈n/2⌉`&quot;.  The arithmetic of the</span>
+<span id="L31"><a href="#L31">  31</a> report is therefore correct, and it is proved here as stated (`ceil_capacity_le`).</span>
+<span id="L32"><a href="#L32">  32</a> </span>
+<span id="L33"><a href="#L33">  33</a> ## Linkage (audit task 327)</span>
+<span id="L34"><a href="#L34">  34</a> </span>
+<span id="L35"><a href="#L35">  35</a> Class (c): a result in its own model (the path, strategies that are arbitrary functions of the</span>
+<span id="L36"><a href="#L36">  36</a> history), not a proof of a generated row. Work-registry id</span>
+<span id="L37"><a href="#L37">  37</a> `dispersion-rooted-path-balanced-time-obstruction`, canonical theorem `theoremA`. Its users:</span>
+<span id="L38"><a href="#L38">  38</a> `ObligationsDispersion.More.more_agents_needsOmega` (by `theoremA_rounds`) and</span>
+<span id="L39"><a href="#L39">  39</a> `more_agents_needs_half` (by `theoremA_half`) in `Formalization/ObligationsDispersion.lean`,</span>
+<span id="L40"><a href="#L40">  40</a> restated under the same names in `Survey/Dispersion/Proofs.lean`. They are stated over</span>
+<span id="L41"><a href="#L41">  41</a> `moreAgentsModel k`, the model of the report, and prove no generated declaration: the survey</span>
+<span id="L42"><a href="#L42">  42</a> records no time lower bound for `dispersion/more-agents` with `k &gt; n` (catalogue record</span>
+<span id="L43"><a href="#L43">  43</a> `dispersion/more-agents/optimality/time` has no generated declaration), so there is no row to</span>
+<span id="L44"><a href="#L44">  44</a> bridge to; the rows of that variant stay STATED ONLY.</span>
+<span id="L45"><a href="#L45">  45</a> </span>
+<span id="L46"><a href="#L46">  46</a> ## The model</span>
+<span id="L47"><a href="#L47">  47</a> </span>
+<span id="L48"><a href="#L48">  48</a> Theorem A is a statement about *any* model, so this file models the **strongest possible</span>
+<span id="L49"><a href="#L49">  49</a> agents**, as the brief asks: the `k` agents are on the path with `n` nodes, and in each</span>
+<span id="L50"><a href="#L50">  50</a> synchronous round every agent either stays at its node or moves to an adjacent node, the</span>
+<span id="L51"><a href="#L51">  51</a> choice being made by an **arbitrary function of the whole history**.  Such a function may use</span>
+<span id="L52"><a href="#L52">  52</a> randomness, identifiers, unlimited memory, knowledge of `n` and `k`, and global</span>
+<span id="L53"><a href="#L53">  53</a> communication; the lower bound therefore holds for every model of the report, and a fortiori</span>
+<span id="L54"><a href="#L54">  54</a> for the survey&#x27;s variant `more-agents` of the family `dispersion` (anonymous, randomized,</span>
+<span id="L55"><a href="#L55">  55</a> local communication, synchronous rounds, `k` arbitrary).</span>
+<span id="L56"><a href="#L56">  56</a> </span>
+<span id="L57"><a href="#L57">  57</a> * the path: the nodes are `0, 1, …, n - 1`, and two nodes are adjacent when they differ by</span>
+<span id="L58"><a href="#L58">  58</a>   one (`Node`, `Adjacent`);</span>
+<span id="L59"><a href="#L59">  59</a> * a **configuration** gives, for every agent, the node it is on (`Cfg`); several agents may</span>
+<span id="L60"><a href="#L60">  60</a>   share a node;</span>
+<span id="L61"><a href="#L61">  61</a> * the **history** of a run up to the round `t` is the family of the configurations of the</span>
+<span id="L62"><a href="#L62">  62</a>   rounds `0, …, t` (`History`); it is all the information the agents may use in that round;</span>
+<span id="L63"><a href="#L63">  63</a> * a **strategy** is an arbitrary function of the whole history that decides, for every</span>
+<span id="L64"><a href="#L64">  64</a>   agent, the node it moves to (`Strategy`, `run`);</span>
+<span id="L65"><a href="#L65">  65</a> * a strategy is **legal** when, in every round, every agent stays at its node or moves to an</span>
+<span id="L66"><a href="#L66">  66</a>   adjacent node (`Legal`); this is the only restriction of the model;</span>
+<span id="L67"><a href="#L67">  67</a> * the **goal** is that, at some time `T`, every node holds at most `q = ⌈k/n⌉` agents</span>
+<span id="L68"><a href="#L68">  68</a>   (`Load`, `Balanced`, `capacity`).</span>
+<span id="L69"><a href="#L69">  69</a> </span>
+<span id="L70"><a href="#L70">  70</a> The path has `n ≥ 2` nodes, so the model is used with an instance `NeZero n`; this is what</span>
+<span id="L71"><a href="#L71">  71</a> makes the root `v₀` a node of the path.</span>
+<span id="L72"><a href="#L72">  72</a> </span>
+<span id="L73"><a href="#L73">  73</a> The file does not implement an axis value of the survey (the path is not one of the</span>
+<span id="L74"><a href="#L74">  74</a> topologies of the family `dispersion`, and the model is deliberately stronger than the</span>
+<span id="L75"><a href="#L75">  75</a> variant `more-agents`), so it carries no `-- atlas:` tag.</span>
+<span id="L76"><a href="#L76">  76</a> </span>
+<span id="L77"><a href="#L77">  77</a> ## The proof, in outline</span>
+<span id="L78"><a href="#L78">  78</a> </span>
+<span id="L79"><a href="#L79">  79</a> 1. **Speed one.** After `t` rounds every agent is at a node of index at most `t`</span>
+<span id="L80"><a href="#L80">  80</a>    (`run_speed_one`), because it starts at `0` and moves at most one step per round.</span>
+<span id="L81"><a href="#L81">  81</a> 2. **Few occupied nodes.** Hence at most `t + 1` nodes are occupied (`occupied_card_le`).</span>
+<span id="L82"><a href="#L82">  82</a> 3. **The pigeonhole.** A configuration in which every node holds at most `q` agents has at</span>
+<span id="L83"><a href="#L83">  83</a>    least `⌈k/q⌉` occupied nodes (`balanced_occupied_card`).</span>
+<span id="L84"><a href="#L84">  84</a> 4. **Theorem A.** Therefore `⌈k/⌈k/n⌉⌉ ≤ T + 1` (`theoremA`), that is, `T ≥ ⌈k/⌈k/n⌉⌉ - 1`</span>
+<span id="L85"><a href="#L85">  85</a>    rounds (`theoremA_rounds`).</span>
+<span id="L86"><a href="#L86">  86</a> 5. **The arithmetic.** For `k ≥ n - 1` one has `⌈k/⌈k/n⌉⌉ ≥ ⌈n/2⌉` (`ceil_capacity_le`),</span>
+<span id="L87"><a href="#L87">  87</a>    which is the report&#x27;s Steps 3 and 4; hence `T ≥ ⌈n/2⌉ - 1` (`theoremA_half`).</span>
+<span id="L88"><a href="#L88">  88</a> 6. **The bound is not vacuous.** The **spread strategy** (`spread`) sends the agents to the</span>
+<span id="L89"><a href="#L89">  89</a>    nodes `0, 1, …` in groups of `q`: the agent `i` goes to the node `⌊i/q⌋`.  It is legal</span>
+<span id="L90"><a href="#L90">  90</a>    (`spread_legal`), and at the time `T = ⌈k/q⌉ - 1` every node holds at most `q` agents</span>
+<span id="L91"><a href="#L91">  91</a>    (`spread_goal`, `spread_tight`): the bound of Theorem A is attained, so it is exact.</span>
+<span id="L92"><a href="#L92">  92</a> 7. **No algorithm does better.** The contrapositive, `not_goal_early`: before the bound, no</span>
+<span id="L93"><a href="#L93">  93</a>    legal strategy reaches the goal.  The concrete instance `n = 3`, `k = 5` is spelled out</span>
+<span id="L94"><a href="#L94">  94</a>    (`capacity_three_five`, `bound_three_five`, `spread_tight_three_five`,</span>
+<span id="L95"><a href="#L95">  95</a>    `not_reachable_at_one`): the capacity is `2`, the bound is `2` rounds, the spread strategy</span>
+<span id="L96"><a href="#L96">  96</a>    reaches the goal at round `2`, and no strategy reaches it at round `1`.</span>
+<span id="L97"><a href="#L97">  97</a> </span>
+<span id="L98"><a href="#L98">  98</a> ## Correspondence</span>
+<span id="L99"><a href="#L99">  99</a> </span>
+<span id="L100"><a href="#L100"> 100</a> | human proof (report `proof/dispersion-more-agents.md`) | Lean declaration | status |</span>
+<span id="L101"><a href="#L101"> 101</a> |---|---|---|</span>
+<span id="L102"><a href="#L102"> 102</a> | §4.1, the model: the path `v₀ … v_{n-1}` rooted at the end | `Node`, `Adjacent`, `startCfg` | proved |</span>
+<span id="L103"><a href="#L103"> 103</a> | §4.1, the model: synchronous rounds, an arbitrary function of the whole history | `History`, `Strategy`, `run`, `Legal` | proved |</span>
+<span id="L104"><a href="#L104"> 104</a> | §1, the goal: at most `⌈k/n⌉` agents on every node | `Load`, `Balanced`, `capacity` | proved |</span>
+<span id="L105"><a href="#L105"> 105</a> | §4.1, Step 1: after `t` rounds every agent is at a node of index at most `t` | `run_speed_one` | proved |</span>
+<span id="L106"><a href="#L106"> 106</a> | §4.1, Step 1: so at most `t + 1` nodes are occupied | `occupied_card_le` | proved |</span>
+<span id="L107"><a href="#L107"> 107</a> | §4.1, Step 2: a goal configuration occupies at least `⌈k/⌈k/n⌉⌉` nodes | `balanced_occupied_card` | proved |</span>
+<span id="L108"><a href="#L108"> 108</a> | §4.1, Step 2: hence `t ≥ ⌈k/⌈k/n⌉⌉ - 1` | `theoremA`, `theoremA_rounds` | proved |</span>
+<span id="L109"><a href="#L109"> 109</a> | §4.1, Step 3: `⌈k/n⌉ ≤ (k+n-1)/n` | `ceil_mul_le`, `capacity_mul_le`, `knm1`, `knm1_eq` | proved |</span>
+<span id="L110"><a href="#L110"> 110</a> | §4.1, Step 3: `k/⌈k/n⌉ ≥ kn/(k+n-1)` | `div_capacity_le` | proved |</span>
+<span id="L111"><a href="#L111"> 111</a> | §4.1, Step 4: `kn/(k+n-1) ≥ n/2` iff `k ≥ n-1` | `half_le` | proved |</span>
+<span id="L112"><a href="#L112"> 112</a> | §4.1: `⌈k/⌈k/n⌉⌉ ≥ ⌈n/2⌉` for `k ≥ n-1` | `ceil_capacity_le`, `theoremA_half` | proved |</span>
+<span id="L113"><a href="#L113"> 113</a> | §4.1: the argument uses nothing about the agents, so it holds for every model | the model of this file is the strongest one | proved |</span>
+<span id="L114"><a href="#L114"> 114</a> | §1: the lower bound holds for the weaker goal (at most `⌈k/n⌉` per node) | `Balanced` is exactly that weaker goal | proved |</span>
+<span id="L115"><a href="#L115"> 115</a> | §4.1: the bound is attained (the bound is not vacuous) | `spread`, `spread_legal`, `spread_pos`, `spread_goal`, `spread_tight`, `target_le_spreadTime`, `filter_div_card_le` | proved |</span>
+<span id="L116"><a href="#L116"> 116</a> | §4.1: no algorithm can do better than the bound | `not_goal_early` | proved |</span>
+<span id="L117"><a href="#L117"> 117</a> | §4.1, the concrete instance `n = 3`, `k = 5` | `capacity_three_five`, `bound_three_five`, `spread_tight_three_five`, `not_reachable_at_one` | proved |</span>
+<span id="L118"><a href="#L118"> 118</a> | §4.2–§4.4: the upper bounds `O(n)` and `O(k)` of Theorems B and C | — | not formalised |</span>
+<span id="L119"><a href="#L119"> 119</a> -/</span>
+<span id="L120"><a href="#L120"> 120</a> </span>
+<span id="L121"><a href="#L121"> 121</a> namespace MobilityMatters.Theorems.DispersionMoreAgentsLowerBound</span>
+<span id="L122"><a href="#L122"> 122</a> </span>
+<span id="L123"><a href="#L123"> 123</a> /-! ## The model -/</span>
+<span id="L124"><a href="#L124"> 124</a> </span>
+<span id="L125"><a href="#L125"> 125</a> variable {n k : ℕ}</span>
+<span id="L126"><a href="#L126"> 126</a> </span>
+<span id="L127"><a href="#L127"> 127</a> /-- The nodes of the **path** with `n` nodes.  The report&#x27;s path is `v₀ v₁ ⋯ v_{n-1}`, rooted</span>
+<span id="L128"><a href="#L128"> 128</a> at the end `v₀` (report §4.1). -/</span>
+<span id="L129"><a href="#L129"> 129</a> abbrev Node (n : ℕ) := Fin n</span>
+<span id="L130"><a href="#L130"> 130</a> </span>
+<span id="L131"><a href="#L131"> 131</a> /-- Two nodes of the path are **adjacent** when they differ by one.  The path is undirected,</span>
+<span id="L132"><a href="#L132"> 132</a> so the relation is symmetric. -/</span>
+<span id="L133"><a href="#L133"> 133</a> def Adjacent (n : ℕ) (i j : Node n) : Prop := j.val = i.val + 1 ∨ i.val = j.val + 1</span>
+<span id="L134"><a href="#L134"> 134</a> </span>
+<span id="L135"><a href="#L135"> 135</a> /-- A **configuration**: the node of every one of the `k` agents.  Several agents may share</span>
+<span id="L136"><a href="#L136"> 136</a> a node. -/</span>
+<span id="L137"><a href="#L137"> 137</a> abbrev Cfg (n k : ℕ) := Fin k → Node n</span>
+<span id="L138"><a href="#L138"> 138</a> </span>
+<span id="L139"><a href="#L139"> 139</a> /-- The **history** of a run up to and including the round `t`: the configurations of the</span>
+<span id="L140"><a href="#L140"> 140</a> rounds `0, …, t`.  This is all the information the agents may use in the round `t`. -/</span>
+<span id="L141"><a href="#L141"> 141</a> abbrev History (n k : ℕ) (t : ℕ) := Fin (t + 1) → Cfg n k</span>
+<span id="L142"><a href="#L142"> 142</a> </span>
+<span id="L143"><a href="#L143"> 143</a> /-- A **strategy**: in the round `t`, an arbitrary function of the whole history that decides</span>
+<span id="L144"><a href="#L144"> 144</a> at which node every agent is in the round `t + 1`.</span>
+<span id="L145"><a href="#L145"> 145</a> </span>
+<span id="L146"><a href="#L146"> 146</a> The function is arbitrary, and that is what makes the agents as strong as possible: it may</span>
+<span id="L147"><a href="#L147"> 147</a> use randomness, identifiers, unlimited memory, knowledge of `n` and `k`, and global</span>
+<span id="L148"><a href="#L148"> 148</a> communication.  The lower bound of Theorem A holds for every such function, hence for every</span>
+<span id="L149"><a href="#L149"> 149</a> model of the report. -/</span>
+<span id="L150"><a href="#L150"> 150</a> def Strategy (n k : ℕ) := ∀ t, History n k t → Cfg n k</span>
+<span id="L151"><a href="#L151"> 151</a> </span>
+<span id="L152"><a href="#L152"> 152</a> /-- The number of agents at the node `x` of the configuration `c`. -/</span>
+<span id="L153"><a href="#L153"> 153</a> def Load (c : Cfg n k) (x : Node n) : ℕ := (Finset.univ.filter fun i =&gt; c i = x).card</span>
+<span id="L154"><a href="#L154"> 154</a> </span>
+<span id="L155"><a href="#L155"> 155</a> /-- The configuration `c` is **`q`-balanced** when every node holds at most `q` agents.  The</span>
+<span id="L156"><a href="#L156"> 156</a> goal of the report is the `⌈k/n⌉`-balanced configuration (report §1). -/</span>
+<span id="L157"><a href="#L157"> 157</a> def Balanced (q : ℕ) (c : Cfg n k) : Prop := ∀ x, Load c x ≤ q</span>
+<span id="L158"><a href="#L158"> 158</a> </span>
+<span id="L159"><a href="#L159"> 159</a> /-- The capacity of the goal of the report: `q = ⌈k/n⌉` (report §1). -/</span>
+<span id="L160"><a href="#L160"> 160</a> def capacity (n k : ℕ) : ℕ := Nat.ceil ((k : ℚ) / n)</span>
+<span id="L161"><a href="#L161"> 161</a> </span>
+<span id="L162"><a href="#L162"> 162</a> /-- The denominator `k + n - 1` of the report&#x27;s Step 3, as a rational number. -/</span>
+<span id="L163"><a href="#L163"> 163</a> def knm1 (k n : ℕ) : ℚ := ((k + n - 1 : ℕ) : ℚ)</span>
+<span id="L164"><a href="#L164"> 164</a> </span>
+<span id="L165"><a href="#L165"> 165</a> /-- The denominator `k + n - 1` of the report&#x27;s Step 3, as a rational number, is `k + n - 1`. -/</span>
+<span id="L166"><a href="#L166"> 166</a> lemma knm1_eq (k n : ℕ) (h : 1 ≤ k + n) : knm1 k n = (k : ℚ) + (n : ℚ) - 1 := by</span>
+<span id="L167"><a href="#L167"> 167</a>   simp only [knm1]</span>
+<span id="L168"><a href="#L168"> 168</a>   rw [Nat.cast_sub h]</span>
+<span id="L169"><a href="#L169"> 169</a>   push_cast</span>
+<span id="L170"><a href="#L170"> 170</a>   ring</span>
+<span id="L171"><a href="#L171"> 171</a> </span>
+<span id="L172"><a href="#L172"> 172</a> /-- A strategy is **legal** when, in every round, every agent either stays at its node or</span>
+<span id="L173"><a href="#L173"> 173</a> moves to an adjacent node.  This is the only restriction of the model, and it holds for</span>
+<span id="L174"><a href="#L174"> 174</a> every algorithm of every model of the report. -/</span>
+<span id="L175"><a href="#L175"> 175</a> def Legal (strat : Strategy n k) : Prop :=</span>
+<span id="L176"><a href="#L176"> 176</a>   ∀ t h i, strat t h i = h (Fin.last t) i ∨ Adjacent n (h (Fin.last t) i) (strat t h i)</span>
+<span id="L177"><a href="#L177"> 177</a> </span>
+<span id="L178"><a href="#L178"> 178</a> section Model</span>
+<span id="L179"><a href="#L179"> 179</a> </span>
+<span id="L180"><a href="#L180"> 180</a> variable [NeZero n]</span>
+<span id="L181"><a href="#L181"> 181</a> </span>
+<span id="L182"><a href="#L182"> 182</a> /-- The initial configuration of the report: **all** `k` agents start at the root `v₀`. -/</span>
+<span id="L183"><a href="#L183"> 183</a> def startCfg (k : ℕ) : Cfg n k := fun _ =&gt; 0</span>
+<span id="L184"><a href="#L184"> 184</a> </span>
+<span id="L185"><a href="#L185"> 185</a> /-- Extending a history by one round: the configuration of the new round is the last entry</span>
+<span id="L186"><a href="#L186"> 186</a> of the extended history. -/</span>
+<span id="L187"><a href="#L187"> 187</a> def extend {t : ℕ} (h : History n k t) (c : Cfg n k) : History n k (t + 1) :=</span>
+<span id="L188"><a href="#L188"> 188</a>   Fin.lastCases c h</span>
+<span id="L189"><a href="#L189"> 189</a> </span>
+<span id="L190"><a href="#L190"> 190</a> /-- The run of a strategy: the history of the run at the round `t`.  The configuration of</span>
+<span id="L191"><a href="#L191"> 191</a> the round `t` is the last entry of that history. -/</span>
+<span id="L192"><a href="#L192"> 192</a> def run (strat : Strategy n k) : (t : ℕ) → History n k t</span>
+<span id="L193"><a href="#L193"> 193</a>   | 0 =&gt; fun _ =&gt; startCfg k</span>
+<span id="L194"><a href="#L194"> 194</a>   | t + 1 =&gt; extend (run strat t) (strat t (run strat t))</span>
+<span id="L195"><a href="#L195"> 195</a> </span>
+<span id="L196"><a href="#L196"> 196</a> /-- The new configuration of the round `t + 1` is what the strategy decides in the round</span>
+<span id="L197"><a href="#L197"> 197</a> `t`. -/</span>
+<span id="L198"><a href="#L198"> 198</a> lemma run_succ_last (strat : Strategy n k) (t : ℕ) :</span>
+<span id="L199"><a href="#L199"> 199</a>     run strat (t + 1) (Fin.last (t + 1)) = strat t (run strat t) := by</span>
+<span id="L200"><a href="#L200"> 200</a>   simp only [run, extend]</span>
+<span id="L201"><a href="#L201"> 201</a>   exact Fin.lastCases_last</span>
+<span id="L202"><a href="#L202"> 202</a> </span>
+<span id="L203"><a href="#L203"> 203</a> /-- **Step 1 (speed one).** After `t` rounds, every agent is at a node of index at most `t`.</span>
+<span id="L204"><a href="#L204"> 204</a> </span>
+<span id="L205"><a href="#L205"> 205</a> This is Step 1 of the proof of Theorem A: the agent starts at the root `v₀` and, being</span>
+<span id="L206"><a href="#L206"> 206</a> legal, moves at most one step per round. -/</span>
+<span id="L207"><a href="#L207"> 207</a> lemma run_speed_one (strat : Strategy n k) (hlegal : Legal strat) :</span>
+<span id="L208"><a href="#L208"> 208</a>     ∀ t (i : Fin k), (run strat t (Fin.last t) i).val ≤ t := by</span>
+<span id="L209"><a href="#L209"> 209</a>   intro t</span>
+<span id="L210"><a href="#L210"> 210</a>   induction t with</span>
+<span id="L211"><a href="#L211"> 211</a>   | zero =&gt;</span>
+<span id="L212"><a href="#L212"> 212</a>     intro i</span>
+<span id="L213"><a href="#L213"> 213</a>     simp [run, startCfg]</span>
+<span id="L214"><a href="#L214"> 214</a>   | succ t ih =&gt;</span>
+<span id="L215"><a href="#L215"> 215</a>     intro i</span>
+<span id="L216"><a href="#L216"> 216</a>     rw [run_succ_last]</span>
+<span id="L217"><a href="#L217"> 217</a>     rcases hlegal t (run strat t) i with hstay | hadj</span>
+<span id="L218"><a href="#L218"> 218</a>     · rw [hstay]</span>
+<span id="L219"><a href="#L219"> 219</a>       have hx := ih i</span>
+<span id="L220"><a href="#L220"> 220</a>       omega</span>
+<span id="L221"><a href="#L221"> 221</a>     · rcases hadj with hadj | hadj</span>
+<span id="L222"><a href="#L222"> 222</a>       · have hx := ih i</span>
+<span id="L223"><a href="#L223"> 223</a>         omega</span>
+<span id="L224"><a href="#L224"> 224</a>       · have hx := ih i</span>
+<span id="L225"><a href="#L225"> 225</a>         omega</span>
+<span id="L226"><a href="#L226"> 226</a> </span>
+<span id="L227"><a href="#L227"> 227</a> /-- The nodes that hold at least one agent. -/</span>
+<span id="L228"><a href="#L228"> 228</a> def occupied (c : Cfg n k) : Finset (Node n) :=</span>
+<span id="L229"><a href="#L229"> 229</a>   Finset.univ.filter fun x =&gt; ∃ i, c i = x</span>
+<span id="L230"><a href="#L230"> 230</a> </span>
+<span id="L231"><a href="#L231"> 231</a> /-- **Step 1 (few occupied nodes).** After `t` rounds, at most `t + 1` nodes are occupied.</span>
+<span id="L232"><a href="#L232"> 232</a> </span>
+<span id="L233"><a href="#L233"> 233</a> Indeed every occupied node is the node of some agent, and by `run_speed_one` such a node has</span>
+<span id="L234"><a href="#L234"> 234</a> index at most `t`. -/</span>
+<span id="L235"><a href="#L235"> 235</a> lemma occupied_card_le (strat : Strategy n k) (hlegal : Legal strat) (t : ℕ) :</span>
+<span id="L236"><a href="#L236"> 236</a>     (occupied (run strat t (Fin.last t))).card ≤ t + 1 := by</span>
+<span id="L237"><a href="#L237"> 237</a>   have hsub : (occupied (run strat t (Fin.last t)))</span>
+<span id="L238"><a href="#L238"> 238</a>       ⊆ (Finset.univ.filter fun x : Node n =&gt; x.val ≤ t) := by</span>
+<span id="L239"><a href="#L239"> 239</a>     intro x hx</span>
+<span id="L240"><a href="#L240"> 240</a>     simp only [occupied, Finset.mem_filter, Finset.mem_univ, true_and] at hx ⊢</span>
+<span id="L241"><a href="#L241"> 241</a>     obtain ⟨i, hi⟩ := hx</span>
+<span id="L242"><a href="#L242"> 242</a>     have hx := run_speed_one strat hlegal t i</span>
+<span id="L243"><a href="#L243"> 243</a>     have hval : (run strat t (Fin.last t) i).val = x.val := congrArg Fin.val hi</span>
+<span id="L244"><a href="#L244"> 244</a>     omega</span>
+<span id="L245"><a href="#L245"> 245</a>   have hcard : ((Finset.univ : Finset (Node n)).filter fun x =&gt; x.val ≤ t).card</span>
+<span id="L246"><a href="#L246"> 246</a>       ≤ (Finset.univ : Finset (Fin (t + 1))).card :=</span>
+<span id="L247"><a href="#L247"> 247</a>     Finset.card_le_card_of_injOn</span>
+<span id="L248"><a href="#L248"> 248</a>       (fun x : Node n =&gt; ⟨min x.val t, by omega⟩) (fun _ _ =&gt; Finset.mem_univ _) (by</span>
+<span id="L249"><a href="#L249"> 249</a>         intro x hx y hy hxy</span>
+<span id="L250"><a href="#L250"> 250</a>         have hxv : x.val ≤ t := (Finset.mem_filter.mp hx).2</span>
+<span id="L251"><a href="#L251"> 251</a>         have hyv : y.val ≤ t := (Finset.mem_filter.mp hy).2</span>
+<span id="L252"><a href="#L252"> 252</a>         have hxmin : min x.val t = x.val := Nat.min_eq_left hxv</span>
+<span id="L253"><a href="#L253"> 253</a>         have hymin : min y.val t = y.val := Nat.min_eq_left hyv</span>
+<span id="L254"><a href="#L254"> 254</a>         have hval : min x.val t = min y.val t := by</span>
+<span id="L255"><a href="#L255"> 255</a>           have h := congrArg Fin.val hxy</span>
+<span id="L256"><a href="#L256"> 256</a>           simpa only [Fin.val_mk] using h</span>
+<span id="L257"><a href="#L257"> 257</a>         rw [hxmin, hymin] at hval</span>
+<span id="L258"><a href="#L258"> 258</a>         exact Fin.ext hval)</span>
+<span id="L259"><a href="#L259"> 259</a>   calc (occupied (run strat t (Fin.last t))).card</span>
+<span id="L260"><a href="#L260"> 260</a>       ≤ ((Finset.univ : Finset (Node n)).filter fun x =&gt; x.val ≤ t).card := Finset.card_le_card hsub</span>
+<span id="L261"><a href="#L261"> 261</a>     _ ≤ (Finset.univ : Finset (Fin (t + 1))).card := hcard</span>
+<span id="L262"><a href="#L262"> 262</a>     _ = t + 1 := by simp</span>
+<span id="L263"><a href="#L263"> 263</a> </span>
+<span id="L264"><a href="#L264"> 264</a> end Model</span>
+<span id="L265"><a href="#L265"> 265</a> </span>
+<span id="L266"><a href="#L266"> 266</a> /-! ## The pigeonhole -/</span>
+<span id="L267"><a href="#L267"> 267</a> </span>
+<span id="L268"><a href="#L268"> 268</a> /-- **Step 2 (the pigeonhole).** A configuration in which every node holds at most `q` agents</span>
+<span id="L269"><a href="#L269"> 269</a> holds its `k` agents on at least `⌈k/q⌉` nodes.</span>
+<span id="L270"><a href="#L270"> 270</a> </span>
+<span id="L271"><a href="#L271"> 271</a> Indeed, the `k` agents are spread over the occupied nodes, and each of them holds at most</span>
+<span id="L272"><a href="#L272"> 272</a> `q` agents. -/</span>
+<span id="L273"><a href="#L273"> 273</a> lemma balanced_occupied_card (q : ℕ) (hq : 0 &lt; q) (c : Cfg n k) (hbal : Balanced q c) :</span>
+<span id="L274"><a href="#L274"> 274</a>     Nat.ceil ((k : ℚ) / q) ≤ (occupied c).card := by</span>
+<span id="L275"><a href="#L275"> 275</a>   have hsum : k = ∑ x : Node n, Load c x := by</span>
+<span id="L276"><a href="#L276"> 276</a>     calc k = ∑ i : Fin k, 1 := by simp</span>
+<span id="L277"><a href="#L277"> 277</a>       _ = ∑ i : Fin k, ∑ x : Node n, (if c i = x then (1 : ℕ) else 0) := by</span>
+<span id="L278"><a href="#L278"> 278</a>         apply Finset.sum_congr rfl</span>
+<span id="L279"><a href="#L279"> 279</a>         intro i _</span>
+<span id="L280"><a href="#L280"> 280</a>         have h1 : ∑ x : Node n, (if c i = x then (1 : ℕ) else 0) = 1 := by</span>
+<span id="L281"><a href="#L281"> 281</a>           simp only [eq_comm]</span>
+<span id="L282"><a href="#L282"> 282</a>           rw [Finset.sum_ite_eq&#x27;]</span>
+<span id="L283"><a href="#L283"> 283</a>           simp</span>
+<span id="L284"><a href="#L284"> 284</a>         rw [h1]</span>
+<span id="L285"><a href="#L285"> 285</a>       _ = ∑ x : Node n, ∑ i : Fin k, (if c i = x then (1 : ℕ) else 0) := by rw [Finset.sum_comm]</span>
+<span id="L286"><a href="#L286"> 286</a>       _ = ∑ x : Node n, Load c x := by</span>
+<span id="L287"><a href="#L287"> 287</a>         apply Finset.sum_congr rfl</span>
+<span id="L288"><a href="#L288"> 288</a>         intro x _</span>
+<span id="L289"><a href="#L289"> 289</a>         rw [Load, Finset.card_eq_sum_ones]</span>
+<span id="L290"><a href="#L290"> 290</a>         exact (Finset.sum_filter (s := (Finset.univ : Finset (Fin k)))</span>
+<span id="L291"><a href="#L291"> 291</a>           (fun i =&gt; c i = x) (fun _ =&gt; (1 : ℕ))).symm</span>
+<span id="L292"><a href="#L292"> 292</a>   have hle : ∑ x : Node n, Load c x ≤ (occupied c).card * q := by</span>
+<span id="L293"><a href="#L293"> 293</a>     have h1 : ∑ x : Node n, Load c x = ∑ x ∈ occupied c, Load c x := by</span>
+<span id="L294"><a href="#L294"> 294</a>       exact (Finset.sum_subset (Finset.filter_subset _ _) (by</span>
+<span id="L295"><a href="#L295"> 295</a>         intro x hx hnot</span>
+<span id="L296"><a href="#L296"> 296</a>         rw [Load, Finset.card_eq_zero]</span>
+<span id="L297"><a href="#L297"> 297</a>         ext i</span>
+<span id="L298"><a href="#L298"> 298</a>         constructor</span>
+<span id="L299"><a href="#L299"> 299</a>         · intro h</span>
+<span id="L300"><a href="#L300"> 300</a>           have hi : c i = x := (Finset.mem_filter.mp h).2</span>
+<span id="L301"><a href="#L301"> 301</a>           exact absurd (hnot (Finset.mem_filter.mpr ⟨Finset.mem_univ x, ⟨i, hi⟩⟩)) (by simp)</span>
+<span id="L302"><a href="#L302"> 302</a>         · intro h</span>
+<span id="L303"><a href="#L303"> 303</a>           exact absurd h (by simp))).symm</span>
+<span id="L304"><a href="#L304"> 304</a>     have h2 : ∑ x ∈ occupied c, Load c x ≤ ∑ x ∈ occupied c, q :=</span>
+<span id="L305"><a href="#L305"> 305</a>       Finset.sum_le_sum fun x _ =&gt; hbal x</span>
+<span id="L306"><a href="#L306"> 306</a>     have h3 : ∑ x ∈ occupied c, q = (occupied c).card * q := by</span>
+<span id="L307"><a href="#L307"> 307</a>       rw [Finset.sum_const, Nat.nsmul_eq_mul]</span>
+<span id="L308"><a href="#L308"> 308</a>     calc ∑ x : Node n, Load c x = ∑ x ∈ occupied c, Load c x := h1</span>
+<span id="L309"><a href="#L309"> 309</a>       _ ≤ ∑ x ∈ occupied c, q := h2</span>
+<span id="L310"><a href="#L310"> 310</a>       _ = (occupied c).card * q := h3</span>
+<span id="L311"><a href="#L311"> 311</a>   have hdiv : (k : ℚ) / (q : ℚ) ≤ ((occupied c).card : ℚ) := by</span>
+<span id="L312"><a href="#L312"> 312</a>     have h1 : (k : ℚ) ≤ ((occupied c).card : ℚ) * (q : ℚ) := by</span>
+<span id="L313"><a href="#L313"> 313</a>       have h2 : k ≤ (occupied c).card * q := by omega</span>
+<span id="L314"><a href="#L314"> 314</a>       exact_mod_cast h2</span>
+<span id="L315"><a href="#L315"> 315</a>     rw [div_le_iff₀ (by exact_mod_cast hq)]</span>
+<span id="L316"><a href="#L316"> 316</a>     simpa using h1</span>
+<span id="L317"><a href="#L317"> 317</a>   exact Nat.ceil_le.mpr hdiv</span>
+<span id="L318"><a href="#L318"> 318</a> </span>
+<span id="L319"><a href="#L319"> 319</a> /-! ## Theorem A -/</span>
+<span id="L320"><a href="#L320"> 320</a> </span>
+<span id="L321"><a href="#L321"> 321</a> /-- **Theorem A.** On the path with `n` nodes, with all `k` agents at the root, every</span>
+<span id="L322"><a href="#L322"> 322</a> execution that reaches a configuration with at most `⌈k/n⌉` agents on every node needs at</span>
+<span id="L323"><a href="#L323"> 323</a> least `⌈k/⌈k/n⌉⌉ - 1` rounds.</span>
+<span id="L324"><a href="#L324"> 324</a> </span>
+<span id="L325"><a href="#L325"> 325</a> The statement is in the form `⌈k/⌈k/n⌉⌉ ≤ T + 1`, where `T` is the round at which the goal</span>
+<span id="L326"><a href="#L326"> 326</a> is reached; `theoremA_rounds` is the same statement in the form of the report. -/</span>
+<span id="L327"><a href="#L327"> 327</a> theorem theoremA {n k : ℕ} [NeZero n] (hn : 2 ≤ n) (hk : 1 ≤ k) (strat : Strategy n k)</span>
+<span id="L328"><a href="#L328"> 328</a>     (hlegal : Legal strat) (T : ℕ)</span>
+<span id="L329"><a href="#L329"> 329</a>     (hgoal : Balanced (capacity n k) (run strat T (Fin.last T))) :</span>
+<span id="L330"><a href="#L330"> 330</a>     Nat.ceil ((k : ℚ) / capacity n k) ≤ T + 1 := by</span>
+<span id="L331"><a href="#L331"> 331</a>   have hq : 0 &lt; capacity n k := by</span>
+<span id="L332"><a href="#L332"> 332</a>     rw [capacity]</span>
+<span id="L333"><a href="#L333"> 333</a>     refine Nat.one_le_ceil_iff.mpr ?_</span>
+<span id="L334"><a href="#L334"> 334</a>     positivity</span>
+<span id="L335"><a href="#L335"> 335</a>   calc Nat.ceil ((k : ℚ) / capacity n k)</span>
+<span id="L336"><a href="#L336"> 336</a>       ≤ (occupied (run strat T (Fin.last T))).card :=</span>
+<span id="L337"><a href="#L337"> 337</a>         balanced_occupied_card (capacity n k) hq _ hgoal</span>
+<span id="L338"><a href="#L338"> 338</a>     _ ≤ T + 1 := occupied_card_le strat hlegal T</span>
+<span id="L339"><a href="#L339"> 339</a> </span>
+<span id="L340"><a href="#L340"> 340</a> /-- **Theorem A, in the form of the report.** Every execution that reaches a configuration</span>
+<span id="L341"><a href="#L341"> 341</a> with at most `⌈k/n⌉` agents on every node needs at least `⌈k/⌈k/n⌉⌉ - 1` rounds. -/</span>
+<span id="L342"><a href="#L342"> 342</a> theorem theoremA_rounds {n k : ℕ} [NeZero n] (hn : 2 ≤ n) (hk : 1 ≤ k)</span>
+<span id="L343"><a href="#L343"> 343</a>     (strat : Strategy n k) (hlegal : Legal strat) (T : ℕ)</span>
+<span id="L344"><a href="#L344"> 344</a>     (hgoal : Balanced (capacity n k) (run strat T (Fin.last T))) :</span>
+<span id="L345"><a href="#L345"> 345</a>     Nat.ceil ((k : ℚ) / capacity n k) - 1 ≤ T := by</span>
+<span id="L346"><a href="#L346"> 346</a>   have h1 := theoremA hn hk strat hlegal T hgoal</span>
+<span id="L347"><a href="#L347"> 347</a>   omega</span>
+<span id="L348"><a href="#L348"> 348</a> </span>
+<span id="L349"><a href="#L349"> 349</a> /-- **No algorithm does better.** If `T` is before the bound of Theorem A, then no legal</span>
+<span id="L350"><a href="#L350"> 350</a> strategy reaches the goal at the round `T`.</span>
+<span id="L351"><a href="#L351"> 351</a> </span>
+<span id="L352"><a href="#L352"> 352</a> This is the contrapositive of `theoremA_rounds`, spelled out: the lower bound is a statement</span>
+<span id="L353"><a href="#L353"> 353</a> about *every* algorithm of *every* model, since the model of this file is the strongest</span>
+<span id="L354"><a href="#L354"> 354</a> one. -/</span>
+<span id="L355"><a href="#L355"> 355</a> theorem not_goal_early {n k : ℕ} [NeZero n] (hn : 2 ≤ n) (hk : 1 ≤ k)</span>
+<span id="L356"><a href="#L356"> 356</a>     (strat : Strategy n k) (hlegal : Legal strat) (T : ℕ)</span>
+<span id="L357"><a href="#L357"> 357</a>     (hbound : T &lt; Nat.ceil ((k : ℚ) / capacity n k) - 1) :</span>
+<span id="L358"><a href="#L358"> 358</a>     ¬ Balanced (capacity n k) (run strat T (Fin.last T)) := by</span>
+<span id="L359"><a href="#L359"> 359</a>   intro hgoal</span>
+<span id="L360"><a href="#L360"> 360</a>   have h1 := theoremA_rounds hn hk strat hlegal T hgoal</span>
+<span id="L361"><a href="#L361"> 361</a>   omega</span>
+<span id="L362"><a href="#L362"> 362</a> </span>
+<span id="L363"><a href="#L363"> 363</a> /-! ## The arithmetic of the report (Steps 3 and 4) -/</span>
+<span id="L364"><a href="#L364"> 364</a> </span>
+<span id="L365"><a href="#L365"> 365</a> /-- **Step 3.** `⌈k/n⌉ · n ≤ k + n - 1`, that is, `⌈k/n⌉ ≤ (k + n - 1) / n`.</span>
+<span id="L366"><a href="#L366"> 366</a> </span>
+<span id="L367"><a href="#L367"> 367</a> This is the first half of Step 3 of the report: &quot;Since `⌈k/n⌉ ≤ (k+n-1)/n`, we get</span>
+<span id="L368"><a href="#L368"> 368</a> `k/⌈k/n⌉ ≥ kn/(k+n-1)`&quot;. -/</span>
+<span id="L369"><a href="#L369"> 369</a> lemma ceil_mul_le {n k : ℕ} (hn : 0 &lt; n) (hk : 1 ≤ k) :</span>
+<span id="L370"><a href="#L370"> 370</a>     capacity n k * n ≤ k + n - 1 := by</span>
+<span id="L371"><a href="#L371"> 371</a>   have hc0 : 0 &lt; capacity n k := by</span>
+<span id="L372"><a href="#L372"> 372</a>     rw [capacity]</span>
+<span id="L373"><a href="#L373"> 373</a>     refine Nat.one_le_ceil_iff.mpr ?_</span>
+<span id="L374"><a href="#L374"> 374</a>     positivity</span>
+<span id="L375"><a href="#L375"> 375</a>   have hceil : Nat.ceil ((k : ℚ) / n) ≠ 0 := Nat.ne_of_gt hc0</span>
+<span id="L376"><a href="#L376"> 376</a>   obtain ⟨hlo, _hhi⟩ := (Nat.ceil_eq_iff hceil).mp rfl</span>
+<span id="L377"><a href="#L377"> 377</a>   -- `hlo : ((capacity n k - 1 : ℕ) : ℚ) &lt; (k : ℚ) / n`</span>
+<span id="L378"><a href="#L378"> 378</a>   have hmul : (capacity n k - 1) * n &lt; k := by</span>
+<span id="L379"><a href="#L379"> 379</a>     have h1 : ((capacity n k - 1 : ℕ) : ℚ) * (n : ℚ) &lt; (k : ℚ) := by</span>
+<span id="L380"><a href="#L380"> 380</a>       exact (lt_div_iff₀ (c := (n : ℚ)) (by exact_mod_cast hn)).mp hlo</span>
+<span id="L381"><a href="#L381"> 381</a>     exact_mod_cast h1</span>
+<span id="L382"><a href="#L382"> 382</a>   have hstep : capacity n k - 1 + 1 = capacity n k := Nat.sub_add_cancel (by omega)</span>
+<span id="L383"><a href="#L383"> 383</a>   calc capacity n k * n = (capacity n k - 1 + 1) * n := by rw [hstep]</span>
+<span id="L384"><a href="#L384"> 384</a>     _ = (capacity n k - 1) * n + n := Nat.succ_mul _ _</span>
+<span id="L385"><a href="#L385"> 385</a>     _ ≤ (k - 1) + n := by omega</span>
+<span id="L386"><a href="#L386"> 386</a>     _ = k + n - 1 := by omega</span>
+<span id="L387"><a href="#L387"> 387</a> </span>
+<span id="L388"><a href="#L388"> 388</a> /-- **Step 3.** `⌈k/n⌉ ≤ (k + n - 1) / n`, as an inequality of rationals. -/</span>
+<span id="L389"><a href="#L389"> 389</a> lemma capacity_mul_le {n k : ℕ} (hn : 0 &lt; n) (hk : 1 ≤ k) :</span>
+<span id="L390"><a href="#L390"> 390</a>     (capacity n k : ℚ) * n ≤ knm1 k n := by</span>
+<span id="L391"><a href="#L391"> 391</a>   have h1 := ceil_mul_le hn hk</span>
+<span id="L392"><a href="#L392"> 392</a>   simp only [knm1]</span>
+<span id="L393"><a href="#L393"> 393</a>   exact_mod_cast h1</span>
+<span id="L394"><a href="#L394"> 394</a> </span>
+<span id="L395"><a href="#L395"> 395</a> /-- **Step 3.** `k / ⌈k/n⌉ ≥ kn/(k+n-1)`. -/</span>
+<span id="L396"><a href="#L396"> 396</a> lemma div_capacity_le {n k : ℕ} (hn : 0 &lt; n) (hk : 1 ≤ k) :</span>
+<span id="L397"><a href="#L397"> 397</a>     (k : ℚ) / capacity n k ≥ (k : ℚ) * n / knm1 k n := by</span>
+<span id="L398"><a href="#L398"> 398</a>   have hden : 0 &lt; knm1 k n := by</span>
+<span id="L399"><a href="#L399"> 399</a>     simp only [knm1]</span>
+<span id="L400"><a href="#L400"> 400</a>     exact_mod_cast (by omega : 1 ≤ k + n - 1)</span>
+<span id="L401"><a href="#L401"> 401</a>   have hcap : 0 &lt; (capacity n k : ℚ) := by</span>
+<span id="L402"><a href="#L402"> 402</a>     have h1 : 1 ≤ capacity n k := by</span>
+<span id="L403"><a href="#L403"> 403</a>       rw [capacity]</span>
+<span id="L404"><a href="#L404"> 404</a>       exact Nat.one_le_ceil_iff.mpr (by positivity)</span>
+<span id="L405"><a href="#L405"> 405</a>     exact_mod_cast h1</span>
+<span id="L406"><a href="#L406"> 406</a>   have hmul := capacity_mul_le hn hk</span>
+<span id="L407"><a href="#L407"> 407</a>   rw [ge_iff_le, div_le_div_iff₀ (b := knm1 k n) (d := capacity n k) hden hcap]</span>
+<span id="L408"><a href="#L408"> 408</a>   have hk0 : (0 : ℚ) ≤ k := by exact_mod_cast (Nat.zero_le k)</span>
+<span id="L409"><a href="#L409"> 409</a>   have h2 := mul_le_mul_of_nonneg_left hmul hk0</span>
+<span id="L410"><a href="#L410"> 410</a>   calc (k : ℚ) * n * capacity n k = (k : ℚ) * ((capacity n k : ℚ) * n) := by ring</span>
+<span id="L411"><a href="#L411"> 411</a>     _ ≤ (k : ℚ) * knm1 k n := h2</span>
+<span id="L412"><a href="#L412"> 412</a> </span>
+<span id="L413"><a href="#L413"> 413</a> /-- **Step 4.** `kn/(k+n-1) ≥ n/2` holds exactly when `k ≥ n-1`. -/</span>
+<span id="L414"><a href="#L414"> 414</a> lemma half_le {n k : ℕ} (hn : 0 &lt; n) (hk : 1 ≤ k) (hkn : n - 1 ≤ k) :</span>
+<span id="L415"><a href="#L415"> 415</a>     (k : ℚ) * n / knm1 k n ≥ (n : ℚ) / 2 := by</span>
+<span id="L416"><a href="#L416"> 416</a>   have hden : 0 &lt; knm1 k n := by</span>
+<span id="L417"><a href="#L417"> 417</a>     simp only [knm1]</span>
+<span id="L418"><a href="#L418"> 418</a>     exact_mod_cast (by omega : 1 ≤ k + n - 1)</span>
+<span id="L419"><a href="#L419"> 419</a>   have hk1 : (n : ℚ) ≤ (k : ℚ) + 1 := by</span>
+<span id="L420"><a href="#L420"> 420</a>     have h2 : n ≤ k + 1 := by omega</span>
+<span id="L421"><a href="#L421"> 421</a>     exact_mod_cast h2</span>
+<span id="L422"><a href="#L422"> 422</a>   rw [ge_iff_le, div_le_div_iff₀ (b := 2) (d := knm1 k n) (by norm_num) hden]</span>
+<span id="L423"><a href="#L423"> 423</a>   rw [knm1_eq k n (by omega)]</span>
+<span id="L424"><a href="#L424"> 424</a>   nlinarith</span>
+<span id="L425"><a href="#L425"> 425</a> </span>
+<span id="L426"><a href="#L426"> 426</a> /-- **Steps 3 and 4.** For `k ≥ n - 1`, `⌈k/⌈k/n⌉⌉ ≥ ⌈n/2⌉`.</span>
+<span id="L427"><a href="#L427"> 427</a> </span>
+<span id="L428"><a href="#L428"> 428</a> This is the arithmetic of the report, §4.1, Steps 3 and 4. -/</span>
+<span id="L429"><a href="#L429"> 429</a> lemma ceil_capacity_le {n k : ℕ} (hn : 0 &lt; n) (hk : 1 ≤ k) (hkn : n - 1 ≤ k) :</span>
+<span id="L430"><a href="#L430"> 430</a>     Nat.ceil ((n : ℚ) / 2) ≤ Nat.ceil ((k : ℚ) / capacity n k) := by</span>
+<span id="L431"><a href="#L431"> 431</a>   refine Nat.ceil_mono ?_</span>
+<span id="L432"><a href="#L432"> 432</a>   calc (k : ℚ) / capacity n k ≥ (k : ℚ) * n / knm1 k n := div_capacity_le hn hk</span>
+<span id="L433"><a href="#L433"> 433</a>     _ ≥ (n : ℚ) / 2 := half_le hn hk hkn</span>
+<span id="L434"><a href="#L434"> 434</a> </span>
+<span id="L435"><a href="#L435"> 435</a> /-- **Theorem A, the `⌈n/2⌉` form.** On the path with `n` nodes, with `k ≥ n - 1` agents at</span>
+<span id="L436"><a href="#L436"> 436</a> the root, every execution that reaches a configuration with at most `⌈k/n⌉` agents on every</span>
+<span id="L437"><a href="#L437"> 437</a> node needs at least `⌈n/2⌉ - 1` rounds. -/</span>
+<span id="L438"><a href="#L438"> 438</a> theorem theoremA_half {n k : ℕ} [NeZero n] (hn : 2 ≤ n) (hk : 1 ≤ k) (hkn : n - 1 ≤ k)</span>
+<span id="L439"><a href="#L439"> 439</a>     (strat : Strategy n k) (hlegal : Legal strat) (T : ℕ)</span>
+<span id="L440"><a href="#L440"> 440</a>     (hgoal : Balanced (capacity n k) (run strat T (Fin.last T))) :</span>
+<span id="L441"><a href="#L441"> 441</a>     Nat.ceil ((n : ℚ) / 2) - 1 ≤ T := by</span>
+<span id="L442"><a href="#L442"> 442</a>   have h1 := theoremA hn hk strat hlegal T hgoal</span>
+<span id="L443"><a href="#L443"> 443</a>   have h2 := ceil_capacity_le (by omega) hk hkn</span>
+<span id="L444"><a href="#L444"> 444</a>   omega</span>
+<span id="L445"><a href="#L445"> 445</a> </span>
+<span id="L446"><a href="#L446"> 446</a> /-! ## The bound is attained: the spread strategy -/</span>
+<span id="L447"><a href="#L447"> 447</a> </span>
+<span id="L448"><a href="#L448"> 448</a> /-- The node that the agent `i` is heading for: the agents are split into groups of `q`, and</span>
+<span id="L449"><a href="#L449"> 449</a> the agent `i` belongs to the group `⌊i/q⌋`. -/</span>
+<span id="L450"><a href="#L450"> 450</a> def target (q : ℕ) (i : Fin k) : ℕ := i.val / q</span>
+<span id="L451"><a href="#L451"> 451</a> </span>
+<span id="L452"><a href="#L452"> 452</a> /-- One step of the **spread strategy**: the agent at the node `x` moves one step to the</span>
+<span id="L453"><a href="#L453"> 453</a> right, that is, towards the larger indices, if it has not yet reached its target `tg`;</span>
+<span id="L454"><a href="#L454"> 454</a> otherwise it stays at its node. -/</span>
+<span id="L455"><a href="#L455"> 455</a> def stepTo (n : ℕ) (tg : ℕ) (x : Fin n) : Fin n :=</span>
+<span id="L456"><a href="#L456"> 456</a>   dite (x.val + 1 ≤ tg ∧ x.val + 1 &lt; n) (fun _ =&gt; ⟨x.val + 1, by omega⟩) (fun _ =&gt; x)</span>
+<span id="L457"><a href="#L457"> 457</a> </span>
+<span id="L458"><a href="#L458"> 458</a> /-- The **spread strategy**: in every round, every agent moves one step to the right until it</span>
+<span id="L459"><a href="#L459"> 459</a> has reached its target node, and then it stays there.</span>
+<span id="L460"><a href="#L460"> 460</a> </span>
+<span id="L461"><a href="#L461"> 461</a> The agents are thus spread over the nodes `0, 1, …` in groups of `q`, and the goal of the</span>
+<span id="L462"><a href="#L462"> 462</a> report is reached as soon as every agent has arrived. -/</span>
+<span id="L463"><a href="#L463"> 463</a> def spread (n k : ℕ) (q : ℕ) : Strategy n k :=</span>
+<span id="L464"><a href="#L464"> 464</a>   fun t h i =&gt; stepTo n (target q i) (h (Fin.last t) i)</span>
+<span id="L465"><a href="#L465"> 465</a> </span>
+<span id="L466"><a href="#L466"> 466</a> /-- One step of the spread strategy that has not yet reached its target: the agent moves one</span>
+<span id="L467"><a href="#L467"> 467</a> step to the right. -/</span>
+<span id="L468"><a href="#L468"> 468</a> lemma stepTo_eq_step (n : ℕ) (tg : ℕ) (x : Fin n)</span>
+<span id="L469"><a href="#L469"> 469</a>     (h : x.val + 1 ≤ tg ∧ x.val + 1 &lt; n) : stepTo n tg x = ⟨x.val + 1, by omega⟩ := by</span>
+<span id="L470"><a href="#L470"> 470</a>   rw [stepTo, dite_eq_left h]</span>
+<span id="L471"><a href="#L471"> 471</a> </span>
+<span id="L472"><a href="#L472"> 472</a> /-- One step of the spread strategy that has already reached its target: the agent stays. -/</span>
+<span id="L473"><a href="#L473"> 473</a> lemma stepTo_eq_self (n : ℕ) (tg : ℕ) (x : Fin n)</span>
+<span id="L474"><a href="#L474"> 474</a>     (h : ¬ (x.val + 1 ≤ tg ∧ x.val + 1 &lt; n)) : stepTo n tg x = x := by</span>
+<span id="L475"><a href="#L475"> 475</a>   rw [stepTo, dite_eq_right h]</span>
+<span id="L476"><a href="#L476"> 476</a> </span>
+<span id="L477"><a href="#L477"> 477</a> /-- One step of the spread strategy either leaves the agent where it is, or moves it to the</span>
+<span id="L478"><a href="#L478"> 478</a> next node. -/</span>
+<span id="L479"><a href="#L479"> 479</a> lemma stepTo_stay_or_adjacent (n : ℕ) (tg : ℕ) (x : Fin n) :</span>
+<span id="L480"><a href="#L480"> 480</a>     stepTo n tg x = x ∨ Adjacent n x (stepTo n tg x) := by</span>
+<span id="L481"><a href="#L481"> 481</a>   by_cases h : x.val + 1 ≤ tg ∧ x.val + 1 &lt; n</span>
+<span id="L482"><a href="#L482"> 482</a>   · refine Or.inr (Or.inl ?_)</span>
+<span id="L483"><a href="#L483"> 483</a>     rw [stepTo_eq_step n tg x h]</span>
+<span id="L484"><a href="#L484"> 484</a>   · refine Or.inl ?_</span>
+<span id="L485"><a href="#L485"> 485</a>     rw [stepTo_eq_self n tg x h]</span>
+<span id="L486"><a href="#L486"> 486</a> </span>
+<span id="L487"><a href="#L487"> 487</a> /-- The value of the node reached by one step of the spread strategy. -/</span>
+<span id="L488"><a href="#L488"> 488</a> lemma stepTo_val (n : ℕ) (tg : ℕ) (x : Fin n) :</span>
+<span id="L489"><a href="#L489"> 489</a>     (stepTo n tg x).val = if x.val + 1 ≤ tg ∧ x.val + 1 &lt; n then x.val + 1 else x.val := by</span>
+<span id="L490"><a href="#L490"> 490</a>   by_cases h : x.val + 1 ≤ tg ∧ x.val + 1 &lt; n</span>
+<span id="L491"><a href="#L491"> 491</a>   · rw [stepTo_eq_step n tg x h]</span>
+<span id="L492"><a href="#L492"> 492</a>     simp [h]</span>
+<span id="L493"><a href="#L493"> 493</a>   · rw [stepTo_eq_self n tg x h]</span>
+<span id="L494"><a href="#L494"> 494</a>     simp [h]</span>
+<span id="L495"><a href="#L495"> 495</a> </span>
+<span id="L496"><a href="#L496"> 496</a> /-- **The spread strategy is legal.** -/</span>
+<span id="L497"><a href="#L497"> 497</a> lemma spread_legal (n k q : ℕ) : Legal (spread n k q) := by</span>
+<span id="L498"><a href="#L498"> 498</a>   intro t h i</span>
+<span id="L499"><a href="#L499"> 499</a>   exact stepTo_stay_or_adjacent n (target q i) (h (Fin.last t) i)</span>
+<span id="L500"><a href="#L500"> 500</a> </span>
+<span id="L501"><a href="#L501"> 501</a> /-- **The spread strategy reaches its targets.** After `t` rounds the agent `i` is at the</span>
+<span id="L502"><a href="#L502"> 502</a> node `min t ⌊i/q⌋`, that is, at its target as soon as the target is at distance at most</span>
+<span id="L503"><a href="#L503"> 503</a> `t`. -/</span>
+<span id="L504"><a href="#L504"> 504</a> lemma spread_pos {n k q : ℕ} [NeZero n] (htarget : ∀ i : Fin k, target q i &lt; n) :</span>
+<span id="L505"><a href="#L505"> 505</a>     ∀ t (i : Fin k), (run (spread n k q) t (Fin.last t) i).val = min t (target q i) := by</span>
+<span id="L506"><a href="#L506"> 506</a>   intro t</span>
+<span id="L507"><a href="#L507"> 507</a>   induction t with</span>
+<span id="L508"><a href="#L508"> 508</a>   | zero =&gt;</span>
+<span id="L509"><a href="#L509"> 509</a>     intro i</span>
+<span id="L510"><a href="#L510"> 510</a>     simp [run, startCfg, target]</span>
+<span id="L511"><a href="#L511"> 511</a>   | succ t ih =&gt;</span>
+<span id="L512"><a href="#L512"> 512</a>     intro i</span>
+<span id="L513"><a href="#L513"> 513</a>     rw [run_succ_last]</span>
+<span id="L514"><a href="#L514"> 514</a>     simp only [spread]</span>
+<span id="L515"><a href="#L515"> 515</a>     have hpos := ih i</span>
+<span id="L516"><a href="#L516"> 516</a>     have hval := stepTo_val n (target q i) (run (spread n k q) t (Fin.last t) i)</span>
+<span id="L517"><a href="#L517"> 517</a>     rw [hval, hpos]</span>
+<span id="L518"><a href="#L518"> 518</a>     by_cases hlt : t &lt; target q i</span>
+<span id="L519"><a href="#L519"> 519</a>     · -- the agent takes one step to the right</span>
+<span id="L520"><a href="#L520"> 520</a>       have hmin : min t (target q i) = t := Nat.min_eq_left (le_of_lt hlt)</span>
+<span id="L521"><a href="#L521"> 521</a>       have hcond : t + 1 ≤ target q i ∧ t + 1 &lt; n := by</span>
+<span id="L522"><a href="#L522"> 522</a>         constructor</span>
+<span id="L523"><a href="#L523"> 523</a>         · omega</span>
+<span id="L524"><a href="#L524"> 524</a>         · have h2 := htarget i</span>
+<span id="L525"><a href="#L525"> 525</a>           omega</span>
+<span id="L526"><a href="#L526"> 526</a>       simp only [hmin, ite_eq_left hcond]</span>
+<span id="L527"><a href="#L527"> 527</a>       have hmin2 : min (t + 1) (target q i) = t + 1 := Nat.min_eq_left (by omega)</span>
+<span id="L528"><a href="#L528"> 528</a>       rw [hmin2]</span>
+<span id="L529"><a href="#L529"> 529</a>     · -- the agent has arrived, and stays</span>
+<span id="L530"><a href="#L530"> 530</a>       have hmin : min t (target q i) = target q i := Nat.min_eq_right (le_of_not_gt hlt)</span>
+<span id="L531"><a href="#L531"> 531</a>       have hcond : ¬ (target q i + 1 ≤ target q i ∧ target q i + 1 &lt; n) := by</span>
+<span id="L532"><a href="#L532"> 532</a>         omega</span>
+<span id="L533"><a href="#L533"> 533</a>       simp only [hmin, ite_eq_right hcond]</span>
+<span id="L534"><a href="#L534"> 534</a>       have hmin2 : min (t + 1) (target q i) = target q i := Nat.min_eq_right (by omega)</span>
+<span id="L535"><a href="#L535"> 535</a>       rw [hmin2]</span>
+<span id="L536"><a href="#L536"> 536</a> </span>
+<span id="L537"><a href="#L537"> 537</a> /-- The time at which the spread strategy has finished: `T = ⌈k/q⌉ - 1`. -/</span>
+<span id="L538"><a href="#L538"> 538</a> def spreadTime (k q : ℕ) : ℕ := Nat.ceil ((k : ℚ) / q) - 1</span>
+<span id="L539"><a href="#L539"> 539</a> </span>
+<span id="L540"><a href="#L540"> 540</a> /-- **The targets are within reach.** The target of the agent `i`, namely `⌊i/q⌋`, is at</span>
+<span id="L541"><a href="#L541"> 541</a> distance at most `⌈k/q⌉ - 1` from the root, which is the time the spread strategy needs. -/</span>
+<span id="L542"><a href="#L542"> 542</a> lemma target_le_spreadTime {k q : ℕ} (hq : 0 &lt; q) (hk : 1 ≤ k) (i : Fin k) :</span>
+<span id="L543"><a href="#L543"> 543</a>     target q i ≤ spreadTime k q := by</span>
+<span id="L544"><a href="#L544"> 544</a>   have hceil : (k : ℚ) ≤ (Nat.ceil ((k : ℚ) / (q : ℚ)) : ℚ) * (q : ℚ) := by</span>
+<span id="L545"><a href="#L545"> 545</a>     have h2 := Nat.le_ceil ((k : ℚ) / (q : ℚ))</span>
+<span id="L546"><a href="#L546"> 546</a>     rw [div_le_iff₀ (by exact_mod_cast hq)] at h2</span>
+<span id="L547"><a href="#L547"> 547</a>     exact h2</span>
+<span id="L548"><a href="#L548"> 548</a>   have hlt : (k - 1 : ℕ) / q &lt; Nat.ceil ((k : ℚ) / q) := by</span>
+<span id="L549"><a href="#L549"> 549</a>     rw [Nat.div_lt_iff_lt_mul (by exact_mod_cast hq)]</span>
+<span id="L550"><a href="#L550"> 550</a>     have h2 : (k : ℕ) ≤ Nat.ceil ((k : ℚ) / q) * q := by exact_mod_cast hceil</span>
+<span id="L551"><a href="#L551"> 551</a>     omega</span>
+<span id="L552"><a href="#L552"> 552</a>   have h2 : (k - 1 : ℕ) / q + 1 ≤ Nat.ceil ((k : ℚ) / q) := by omega</span>
+<span id="L553"><a href="#L553"> 553</a>   have h3 : target q i ≤ (k - 1 : ℕ) / q := by</span>
+<span id="L554"><a href="#L554"> 554</a>     unfold target</span>
+<span id="L555"><a href="#L555"> 555</a>     exact Nat.div_le_div_right (c := q) (by omega)</span>
+<span id="L556"><a href="#L556"> 556</a>   unfold spreadTime</span>
+<span id="L557"><a href="#L557"> 557</a>   omega</span>
+<span id="L558"><a href="#L558"> 558</a> </span>
+<span id="L559"><a href="#L559"> 559</a> /-- At most `q` agents have the same value of `⌊i/q⌋`, for `i` running over `0, …, k - 1`. -/</span>
+<span id="L560"><a href="#L560"> 560</a> lemma filter_div_card_le (q : ℕ) (hq : 0 &lt; q) (k : ℕ) (j : ℕ) :</span>
+<span id="L561"><a href="#L561"> 561</a>     ((Finset.univ : Finset (Fin k)).filter fun i =&gt; i.val / q = j).card ≤ q := by</span>
+<span id="L562"><a href="#L562"> 562</a>   have hcard : ((Finset.univ : Finset (Fin k)).filter fun i =&gt; i.val / q = j).card</span>
+<span id="L563"><a href="#L563"> 563</a>       ≤ (Finset.univ : Finset (Fin q)).card := by</span>
+<span id="L564"><a href="#L564"> 564</a>     refine Finset.card_le_card_of_injOn</span>
+<span id="L565"><a href="#L565"> 565</a>       (fun i : Fin k =&gt; ⟨i.val % q, Nat.mod_lt _ hq⟩) (fun _ _ =&gt; Finset.mem_univ _) ?_</span>
+<span id="L566"><a href="#L566"> 566</a>     intro i hi j&#x27; hj&#x27; heq</span>
+<span id="L567"><a href="#L567"> 567</a>     have h1 : i.val % q = j&#x27;.val % q := congrArg Fin.val heq</span>
+<span id="L568"><a href="#L568"> 568</a>     have h2 : i.val / q = j&#x27;.val / q := by</span>
+<span id="L569"><a href="#L569"> 569</a>       rw [(Finset.mem_filter.mp hi).2, (Finset.mem_filter.mp hj&#x27;).2]</span>
+<span id="L570"><a href="#L570"> 570</a>     have h3 := Nat.div_add_mod i.val q</span>
+<span id="L571"><a href="#L571"> 571</a>     have h4 := Nat.div_add_mod j&#x27;.val q</span>
+<span id="L572"><a href="#L572"> 572</a>     rw [← h2, ← h1] at h4</span>
+<span id="L573"><a href="#L573"> 573</a>     have hval : i.val = j&#x27;.val := by omega</span>
+<span id="L574"><a href="#L574"> 574</a>     exact Fin.ext hval</span>
+<span id="L575"><a href="#L575"> 575</a>   simpa using hcard</span>
+<span id="L576"><a href="#L576"> 576</a> </span>
+<span id="L577"><a href="#L577"> 577</a> /-- **The spread strategy meets the goal.** At the time `⌈k/q⌉ - 1` every node holds at most</span>
+<span id="L578"><a href="#L578"> 578</a> `q` agents. -/</span>
+<span id="L579"><a href="#L579"> 579</a> theorem spread_goal {n k : ℕ} [NeZero n] (hk : 1 ≤ k) (q : ℕ) (hq : 0 &lt; q)</span>
+<span id="L580"><a href="#L580"> 580</a>     (hT : spreadTime k q &lt; n) :</span>
+<span id="L581"><a href="#L581"> 581</a>     Balanced q (run (spread n k q) (spreadTime k q) (Fin.last (spreadTime k q))) := by</span>
+<span id="L582"><a href="#L582"> 582</a>   have htarget : ∀ i : Fin k, target q i &lt; n := by</span>
+<span id="L583"><a href="#L583"> 583</a>     intro i</span>
+<span id="L584"><a href="#L584"> 584</a>     have h1 := target_le_spreadTime hq hk i</span>
+<span id="L585"><a href="#L585"> 585</a>     exact lt_of_le_of_lt h1 hT</span>
+<span id="L586"><a href="#L586"> 586</a>   have hpos : ∀ i : Fin k,</span>
+<span id="L587"><a href="#L587"> 587</a>       (run (spread n k q) (spreadTime k q) (Fin.last (spreadTime k q)) i).val = target q i := by</span>
+<span id="L588"><a href="#L588"> 588</a>     intro i</span>
+<span id="L589"><a href="#L589"> 589</a>     have h1 := spread_pos htarget (spreadTime k q) i</span>
+<span id="L590"><a href="#L590"> 590</a>     have h2 : target q i ≤ spreadTime k q := target_le_spreadTime hq hk i</span>
+<span id="L591"><a href="#L591"> 591</a>     rw [h1, Nat.min_eq_right h2]</span>
+<span id="L592"><a href="#L592"> 592</a>   have hcfg : run (spread n k q) (spreadTime k q) (Fin.last (spreadTime k q))</span>
+<span id="L593"><a href="#L593"> 593</a>       = fun i =&gt; ⟨target q i, by exact htarget i⟩ := by</span>
+<span id="L594"><a href="#L594"> 594</a>     funext i</span>
+<span id="L595"><a href="#L595"> 595</a>     apply Fin.ext</span>
+<span id="L596"><a href="#L596"> 596</a>     exact hpos i</span>
+<span id="L597"><a href="#L597"> 597</a>   intro j</span>
+<span id="L598"><a href="#L598"> 598</a>   rw [Load, hcfg]</span>
+<span id="L599"><a href="#L599"> 599</a>   have hfilter : (Finset.univ.filter fun i : Fin k =&gt; (⟨target q i, by exact htarget i⟩ : Fin n) = j)</span>
+<span id="L600"><a href="#L600"> 600</a>       = (Finset.univ.filter fun i : Fin k =&gt; i.val / q = j.val) := by</span>
+<span id="L601"><a href="#L601"> 601</a>     apply Finset.filter_congr</span>
+<span id="L602"><a href="#L602"> 602</a>     intro i _</span>
+<span id="L603"><a href="#L603"> 603</a>     constructor</span>
+<span id="L604"><a href="#L604"> 604</a>     · intro h</span>
+<span id="L605"><a href="#L605"> 605</a>       exact congrArg Fin.val h</span>
+<span id="L606"><a href="#L606"> 606</a>     · intro h</span>
+<span id="L607"><a href="#L607"> 607</a>       apply Fin.ext</span>
+<span id="L608"><a href="#L608"> 608</a>       exact h</span>
+<span id="L609"><a href="#L609"> 609</a>   rw [hfilter]</span>
+<span id="L610"><a href="#L610"> 610</a>   exact filter_div_card_le q hq k j.val</span>
+<span id="L611"><a href="#L611"> 611</a> </span>
+<span id="L612"><a href="#L612"> 612</a> /-- **The bound of Theorem A is attained.** With `q = ⌈k/n⌉`, the spread strategy reaches</span>
+<span id="L613"><a href="#L613"> 613</a> the goal at the time `⌈k/q⌉ - 1`, which is exactly the lower bound of Theorem A.  So the</span>
+<span id="L614"><a href="#L614"> 614</a> lower bound is not vacuous, and it is exact. -/</span>
+<span id="L615"><a href="#L615"> 615</a> theorem spread_tight {n k : ℕ} [NeZero n] (hn : 2 ≤ n) (hk : 1 ≤ k) :</span>
+<span id="L616"><a href="#L616"> 616</a>     Balanced (capacity n k)</span>
+<span id="L617"><a href="#L617"> 617</a>       (run (spread n k (capacity n k)) (spreadTime k (capacity n k))</span>
+<span id="L618"><a href="#L618"> 618</a>         (Fin.last (spreadTime k (capacity n k)))) := by</span>
+<span id="L619"><a href="#L619"> 619</a>   have hq : 0 &lt; capacity n k := by</span>
+<span id="L620"><a href="#L620"> 620</a>     rw [capacity]</span>
+<span id="L621"><a href="#L621"> 621</a>     refine Nat.one_le_ceil_iff.mpr ?_</span>
+<span id="L622"><a href="#L622"> 622</a>     positivity</span>
+<span id="L623"><a href="#L623"> 623</a>   have hT : spreadTime k (capacity n k) &lt; n := by</span>
+<span id="L624"><a href="#L624"> 624</a>     have h1 : (k : ℚ) ≤ (capacity n k : ℚ) * (n : ℚ) := by</span>
+<span id="L625"><a href="#L625"> 625</a>       have h2 : (k : ℚ) / n ≤ (capacity n k : ℚ) := Nat.le_ceil ((k : ℚ) / n)</span>
+<span id="L626"><a href="#L626"> 626</a>       have h3 : (0 : ℚ) &lt; n := by positivity</span>
+<span id="L627"><a href="#L627"> 627</a>       rw [div_le_iff₀ h3] at h2</span>
+<span id="L628"><a href="#L628"> 628</a>       exact h2</span>
+<span id="L629"><a href="#L629"> 629</a>     have h2 : Nat.ceil ((k : ℚ) / capacity n k) ≤ n := by</span>
+<span id="L630"><a href="#L630"> 630</a>       rw [Nat.ceil_le]</span>
+<span id="L631"><a href="#L631"> 631</a>       have h3 : (0 : ℚ) &lt; capacity n k := by exact_mod_cast hq</span>
+<span id="L632"><a href="#L632"> 632</a>       rw [div_le_iff₀ h3]</span>
+<span id="L633"><a href="#L633"> 633</a>       have h1n : k ≤ capacity n k * n := by exact_mod_cast h1</span>
+<span id="L634"><a href="#L634"> 634</a>       have h4 : (k : ℚ) ≤ (n : ℚ) * (capacity n k : ℚ) := by</span>
+<span id="L635"><a href="#L635"> 635</a>         exact_mod_cast (show k ≤ n * capacity n k by rw [Nat.mul_comm]; exact h1n)</span>
+<span id="L636"><a href="#L636"> 636</a>       exact h4</span>
+<span id="L637"><a href="#L637"> 637</a>     unfold spreadTime</span>
+<span id="L638"><a href="#L638"> 638</a>     omega</span>
+<span id="L639"><a href="#L639"> 639</a>   exact spread_goal hk (capacity n k) hq hT</span>
+<span id="L640"><a href="#L640"> 640</a> </span>
+<span id="L641"><a href="#L641"> 641</a> /-- **The bound is attained, in a concrete instance.** On the path with three nodes and five</span>
+<span id="L642"><a href="#L642"> 642</a> agents, the capacity is `⌈5/3⌉ = 2` and the bound of Theorem A is `⌈5/2⌉ - 1 = 2` rounds: the</span>
+<span id="L643"><a href="#L643"> 643</a> spread strategy reaches the goal (at most two agents on every node) at round `2`. -/</span>
+<span id="L644"><a href="#L644"> 644</a> theorem spread_tight_three_five :</span>
+<span id="L645"><a href="#L645"> 645</a>     Balanced (capacity 3 5)</span>
+<span id="L646"><a href="#L646"> 646</a>       (run (spread 3 5 (capacity 3 5)) (spreadTime 5 (capacity 3 5))</span>
+<span id="L647"><a href="#L647"> 647</a>         (Fin.last (spreadTime 5 (capacity 3 5)))) :=</span>
+<span id="L648"><a href="#L648"> 648</a>   spread_tight (by norm_num) (by norm_num)</span>
+<span id="L649"><a href="#L649"> 649</a> </span>
+<span id="L650"><a href="#L650"> 650</a> /-- **The capacity, in a concrete instance.** `⌈5/3⌉ = 2`. -/</span>
+<span id="L651"><a href="#L651"> 651</a> theorem capacity_three_five : capacity 3 5 = 2 := by</span>
+<span id="L652"><a href="#L652"> 652</a>   rw [capacity]</span>
+<span id="L653"><a href="#L653"> 653</a>   refine (Nat.ceil_eq_iff (by norm_num)).mpr ⟨?_, ?_⟩</span>
+<span id="L654"><a href="#L654"> 654</a>   · norm_num</span>
+<span id="L655"><a href="#L655"> 655</a>   · norm_num</span>
+<span id="L656"><a href="#L656"> 656</a> </span>
+<span id="L657"><a href="#L657"> 657</a> /-- **The bound, in a concrete instance.** On the path with three nodes and five agents, the</span>
+<span id="L658"><a href="#L658"> 658</a> lower bound of Theorem A is `⌈5/⌈5/3⌉⌉ - 1 = 2` rounds. -/</span>
+<span id="L659"><a href="#L659"> 659</a> theorem bound_three_five : Nat.ceil (((5 : ℕ) : ℚ) / capacity 3 5) - 1 = 2 := by</span>
+<span id="L660"><a href="#L660"> 660</a>   have h : Nat.ceil (((5 : ℕ) : ℚ) / (2 : ℕ)) = 3 := by</span>
+<span id="L661"><a href="#L661"> 661</a>     refine (Nat.ceil_eq_iff (by norm_num)).mpr ⟨?_, ?_⟩</span>
+<span id="L662"><a href="#L662"> 662</a>     · norm_num</span>
+<span id="L663"><a href="#L663"> 663</a>     · norm_num</span>
+<span id="L664"><a href="#L664"> 664</a>   rw [capacity_three_five, h]</span>
+<span id="L665"><a href="#L665"> 665</a> </span>
+<span id="L666"><a href="#L666"> 666</a> /-- **The lower bound, in a concrete instance.** On the path with three nodes and five</span>
+<span id="L667"><a href="#L667"> 667</a> agents, the goal (at most `⌈5/3⌉ = 2` agents on every node) cannot be reached at round `1`,</span>
+<span id="L668"><a href="#L668"> 668</a> which is before the bound `⌈5/2⌉ - 1 = 2` of Theorem A. -/</span>
+<span id="L669"><a href="#L669"> 669</a> theorem not_reachable_at_one {strat : Strategy 3 5} (hlegal : Legal strat) :</span>
+<span id="L670"><a href="#L670"> 670</a>     ¬ Balanced (capacity 3 5) (run strat 1 (Fin.last 1)) :=</span>
+<span id="L671"><a href="#L671"> 671</a>   not_goal_early (by norm_num) (by norm_num) strat hlegal 1 (by</span>
+<span id="L672"><a href="#L672"> 672</a>     rw [bound_three_five]</span>
+<span id="L673"><a href="#L673"> 673</a>     norm_num)</span>
+<span id="L674"><a href="#L674"> 674</a> </span>
+<span id="L675"><a href="#L675"> 675</a> end MobilityMatters.Theorems.DispersionMoreAgentsLowerBound</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

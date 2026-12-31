@@ -1,0 +1,99 @@
+{
+  "_comment": "Curated entries of site/false-results.html (build_false_results.py). Each entry must cite where the finding is recorded (report) and, when one exists, the Lean file that checks it. Rows of the survey trackers are read from verify/survey/ by the builder and are not repeated here.",
+  "paper_errors": [
+    {
+      "source": "Terai, Wada, Katayama 2023 (gathering with two full-light colours)",
+      "claim": "Algorithm 1 gathers the robots (SSYNC, non-rigid, set-view).",
+      "finding": "Read without local awareness, it does not gather: an exact three-robot fair SSYNC execution from an injective onLDS start never gathers. The gap is Lemma 12 (b): an inactive B robot at an endpoint is invisible to the A robot at the same point. Read with local awareness, the algorithm gathers (repair formalised).",
+      "evidence": "Lean (the execution, every round from the rule table)",
+      "lean": "MobilityMatters/Variants/Gathering/TwoColourCounterexample.lean",
+      "report": "docs/two-colour-counterexample-2026-10-28.md",
+      "explainer": "explainers/refutation-two-colour-gathering-local-awareness.html"
+    },
+    {
+      "source": "Di Luna et al. (mutual visibility, Shrink)",
+      "claim": "Shrink applies unchanged in non-rigid SSYNC when delta is unknown (conjecture).",
+      "finding": "False: an explicit legal non-rigid SSYNC execution of Shrink with four robots puts two robots on one point; two rounds later all four have terminated, two of them on one point. Refereed: collision confirmed.",
+      "evidence": "Lean (the explicit counterexample)",
+      "lean": "MobilityMatters/Theorems/MutualVisibilityShrink.lean",
+      "report": "proof/mutual-visibility-nonrigid.md",
+      "explainer": "explainers/refutation-shrink-non-rigid-collision.html"
+    },
+    {
+      "source": "Devismes, Petit, Tixeuil (RR-6838 / TCS 2013), four probabilistic robots on a ring",
+      "claim": "The four probabilistic robots terminate with probability 1 (SSYNC).",
+      "finding": "False for n = 4L+3 >= 11: from the start with holes (L-1, L, L, L) a fair sequential scheduler keeps the robots in a trap forever, for every outcome of the coins (rule 4(c); the paper's Lemma 7, case 4(c), is false for it). Repaired by letting only the two robots between longest holes move. Journal version not checked.",
+      "evidence": "Lean (the trap); refereed report",
+      "lean": "MobilityMatters/Theorems/RingProbabilisticTime.lean",
+      "report": "proof/ring-probabilistic-time.md",
+      "explainer": "explainers/refutation-four-probabilistic-robots-trap.html"
+    },
+    {
+      "source": "Lamani, Potop-Butucaru, Tixeuil 2010, Exploration-odd",
+      "claim": "Correct under SSYNC for odd n > 7.",
+      "finding": "Read literally, line 23 of Phase 1 (arXiv appendix) makes two towers and stops early for every odd n <= 21. With the correction implied by the proof of its Lemma 8 the algorithm is correct under SSYNC for 9 <= n <= 21.",
+      "evidence": "Model checked (no Lean)",
+      "lean": "",
+      "report": "proof/ring-odd-four-async.md",
+      "explainer": "explainers/refutation-exploration-odd-line-23.html"
+    },
+    {
+      "source": "Ooshita et al. 2022 (luminous ring exploration)",
+      "claim": "Theorem 7.",
+      "finding": "False as stated: the tower {G, W} is solvable, and Algorithm 1 never moves there.",
+      "evidence": "Lean (theorem7_fails)",
+      "lean": "MobilityMatters/Papers/Ooshita2022Ring.lean",
+      "report": "verify/papers.md",
+      "explainer": "explainers/refutation-ooshita-theorem-7.html"
+    },
+    {
+      "source": "Flocchini et al. 2008 (decontamination of hypercubes)",
+      "claim": "Property 4.",
+      "finding": "False at i = 2 as stated: x = 0...011 is in C2, its only small neighbour in C2 is 0...010, whose only small neighbour is in C0.",
+      "evidence": "Lean (property4_fails)",
+      "lean": "MobilityMatters/Variants/Decontamination/Hypercube.lean",
+      "report": "verify/papers.md",
+      "explainer": "explainers/refutation-hypercube-decontamination-property-4.html"
+    },
+    {
+      "source": "Darwich et al. (torus exploration, FSYNC, phi = 2, no chirality)",
+      "claim": "Five oblivious robots are necessary (conjecture).",
+      "finding": "False: four oblivious robots explore perpetually (a 12-rule algorithm), so four is exact. Refereed: correct, conjecture refuted. In Lean: every torus with both sides at least 9 (TorusQ4Every.q4_solves); the 9 x 9 torus is also checked in the kernel, and the survey's open question is answered over the generated model.",
+      "evidence": "Lean (every torus with sides >= 9); refereed report",
+      "lean": "MobilityMatters/Theorems/TorusFourObliviousPhi2.lean",
+      "report": "proof/torus-four-oblivious-phi2.md",
+      "explainer": "explainers/refutation-torus-four-oblivious-robots.html"
+    },
+    {
+      "source": "Nagahama, Ooshita, Inoue 2022, Table 1 (citing Theorem 3 of Bramas et al. 2023)",
+      "claim": "Terminating grid exploration with common chirality, FSYNC, visibility 1: two robots need three colours.",
+      "finding": "Two colours suffice on every grid (m >= 2, n >= 3 or m >= 3, n = 2), from one constant corner formation. The cited Theorem 3 is about exclusive perpetual exploration and has a gap.",
+      "evidence": "Lean (the generated rows are NEGATION PROVED, listed above)",
+      "lean": "MobilityMatters/Survey/ExplorationLuminous/GridTwoColourFixedRows.lean",
+      "report": "proof/grid-two-colour-literature.md",
+      "explainer": "explainers/grid-two-colours-theorem3.html"
+    }
+  ],
+  "own_withdrawn": [
+    {
+      "claim": "Seven survey claims refuted (progress page, before 24 Oct 2026).",
+      "finding": "Wrong count and wrong labels: none of the six named NEGATION PROVED entries established a faithfully bridged negation of its survey obligation (several used a different model, or a generated question that is just True). All six labels were withdrawn; no Lean proof changed.",
+      "report": "docs/refutation-audit-2026-10-24.md"
+    },
+    {
+      "claim": "Theorem F of the report on four robots, two colours, one crash (crash-terminating ring exploration).",
+      "finding": "False. Superseded: four robots with two colours suffice for f = 1 (refereed, independent simulator).",
+      "report": "proof/crash-terminating-colours-f1.md"
+    },
+    {
+      "claim": "Rendezvous of two robots with external lights, rigid ASYNC: exactly 3 colours.",
+      "finding": "Withdrawn by the referee: FSVY16 Algorithm 5 needs a halt that FCOM robots lack. The 3-6 colour gap stays open.",
+      "report": "proof/rendezvous-fcom-colours.md"
+    },
+    {
+      "claim": "Torus, three robots (two-colour reports): the Klein four-group acts transitively on the four directions.",
+      "finding": "False; recorded in the Lean file of the torus result.",
+      "report": "proof/torus-two-colours-status.md"
+    }
+  ]
+}

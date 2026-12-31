@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repair of the triangle lower bound, Lemma 3.3 · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-evacuation">Evacuation</a><span aria-hidden="true">›</span><span>Repair of the triangle lower bound, Lemma 3.3</span></nav>
+<header class="rep-head">
+<h1>Repair of the triangle lower bound, Lemma 3.3</h1>
+<div class="row">
+<span class="badge proved">Repair of a published lemma, since checked in Lean</span>
+<span class="muted rep-links">survey: <a href="https://debasishpattanayak.com/mobility-matters/#/problem/evacuation">evacuation</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/triangle-lemma33-repair.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">8 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#0-verdict">0. Verdict</a><a href="#1-model-statement-and-role-in-theorem-3-2">1. Model, statement, and role in Theorem 3.2</a><a href="#2-literature">2. Literature</a><a href="#3-method-causal-comparison-and-elementary-geometry">3. Method: causal comparison and elementary geometry</a><a href="#4-result-and-full-proof">4. Result and full proof</a><a href="#5-exact-lean-interface-and-dependency-order">5. Exact Lean interface and dependency order</a><a href="#6-checks-and-caveats">6. Checks and caveats</a><a href="#7-what-remains-open-for-this-task-and-for-w7">7. What remains open for this task and for W7</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<section id="0-verdict"><header><h2>0. Verdict</h2></header><div class="prose"><p><b>Lemma 3.3 is true with the hypotheses inherited from Theorem 3.2.</b> The false local delay assertion identified in <code>triangle-two-f2f-lower-port.md</code> is unnecessary. A correct replacement uses the global evacuation bound to force coverage of <code>BC</code> before <code>1 + y</code>, obtains a common point of two closed traces on <code>BF</code>, and charges the distance of a useful information-transfer point from the <b>line</b> <code>AB</code>. It does not assume that either robot explores a contiguous boundary interval, that a closest unvisited point exists, or that every boundary point precedes <code>A</code> in the discovery order.</p><p>The proof below covers both orders <code>C,F,E</code> and <code>F,C,E</code>, including arbitrary detours and revisits. The conclusion remains exactly</p><div class="math">\[
+L=1+4y=1+2/\sqrt3.
+\]</div><p>Confidence: high in this mathematical repair, following the case and causal checks below; <b>not Lean-verified</b>. This report does not discharge W7: the other cases of Theorem 3.2, notably Lemma 3.2, remain separate obligations in the existing port. No Lean file was changed and no build was run.</p></div></section><section id="1-model-statement-and-role-in-theorem-3-2"><header><h2>1. Model, statement, and role in Theorem 3.2</h2></header><div class="prose"><p>There are two deterministic robots of speed at most one, starting at the centroid <code>O</code> of a unit equilateral triangle. An exit is an arbitrary boundary point. Robots learn its location by visiting it or receiving information face to face. Evacuation time is the time by which both robots have reached that exit. All trajectories and all counterfactual exit placements belong to the same algorithm. A bound for one selected trajectory prefix is insufficient.</p><p>Use the following coordinates and constants throughout this report:</p><div class="math">\[
+\begin{gathered}
+B=(0,0),\quad C=(1,0),\quad A=(1/2,\sqrt3/2),\quad O=(1/2,y),\\
+D=(1/4,\sqrt3/4),\quad E=(3/4,\sqrt3/4),\quad F=(1/2,0),\\
+y=\sqrt3/6,\qquad h=3y,\qquad x_0=2y,\\
+L=1+4y,\quad U=1/2+4y,\quad \tau=1+y.
+\end{gathered}
+\]</div><p><code>D,E,F</code> are the midpoints of <code>AB,AC,BC</code>. Write <code>|PQ|</code> for Euclidean distance.</p><p>Here is the precise embedded form of Lemma 3.3. Choose an exit run <code>I_A</code> in which the last of the six marked points <code>{A,B,C,D,E,F}</code> to be discovered is <code>A</code>. Ties can be ordered arbitrarily. Let <code>t_P</code> be the first discovery time of a marked point, and suppose:</p><ul><li><code>t_B,t_C,t_D,t_F ≤ t_E ≤ t_A</code>;</li><li>robot <code>R1</code> is at <code>C,F,E</code> at their respective first discovery times, and <code>R2</code> is at <code>B,D</code> at theirs;</li><li><code>1+y ≤ t_E &lt; U</code>.</li></ul><p>Then the algorithm's worst-case evacuation time is at least <code>L</code>. The words “visits” in the lemma concern these assigned discoveries by time <code>t_E</code>, not arbitrary visits after evacuation. The proof does not require that the other robot never revisits an assigned point.</p><p>Theorem 3.2 assumes a global worst-case bound <code>T&lt;L</code>. Its fifth-discovery argument yields <code>1+y ≤ t_5&lt;U</code>. In Case 3, the fifth point is a midpoint <code>E</code> and the sixth is a vertex <code>A</code>. The branch in which <code>R1</code> discovers <code>C,F,E</code> and <code>R2</code> discovers <code>B,D</code> is precisely Lemma 3.3. Proving that these hypotheses contradict <code>T&lt;L</code> therefore supplies exactly the conclusion used by the theorem, with no weakened constant or stronger initial-trajectory assumption.</p><p>For the formal interface, use</p><pre><code>V : FaceToFaceLower.VertexRuns {p : E // TriangleExit p} 2
+V.v = (fun p =&gt; p.val)
+V.c = triangleCentroid</code></pre><p>and the <b>same</b> <code>V.T</code> for every exit. Its <code>speed</code>, <code>start</code>, <code>causal</code>, and <code>reach</code> fields suffice. In particular, the proof uses only distance estimates for arbitrary robot positions; it does not require adding a field that keeps trajectories inside the triangle.</p></div></section><section id="2-literature"><header><h2>2. Literature</h2></header><div class="prose"><p>The local PDFs were read with <code>pdftotext</code>, including the relevant proofs and related-work sections. Online searches checked arXiv, DBLP, Google Scholar, Semantic Scholar, the journal record, and possible corrections/forward references through 6 November 2026.</p><div class="table-wrap"><table><thead><tr><th>Source</th><th>Model and result</th><th>Relevance to this repair</th></tr></thead><tbody><tr><td>Chuangpishit–Mehrabi–Narayanan–Opatrny, [OPODIS 2017 paper](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.OPODIS.2017.11), local <code>Chuangpishit2020Triangles.opodis2017.pdf</code></td><td>Two face-to-face robots, centroid start, arbitrary boundary exit; lower bound <code>L</code>.</td><td>Its Lemma 6 has the older, shorter argument for this branch. It does not justify the required exclusion of an information transfer after both relevant discoveries.</td></tr><tr><td>Same authors, [arXiv:1812.10162](https://arxiv.org/abs/1812.10162), local <code>Chuangpishit2020Triangles.pdf</code>, §§2, 3.1, pp. 7–10</td><td>Theorem 3.2 and Lemma 3.3 in the numbering used by W7.</td><td>Exact source of the disputed assertion. The extended proof adds the interior-meeting case. This report replaces that proof, retaining the lemma's conclusion.</td></tr><tr><td>Same authors, [Computational Geometry 89 (2020), 101624](https://doi.org/10.1016/j.comgeo.2020.101624)</td><td>Journal version of the face-to-face triangle/square results.</td><td>The journal uses consecutive numbering: the target is Lemma 6 under Theorem 3. The accessible text retains the coverage/meeting argument; the numbering difference is not a different result.</td></tr><tr><td>Bagheri–Narayanan–Opatrny, [arXiv:1908.07315](https://arxiv.org/abs/1908.07315), local <code>Bagheri2019Triangles.pdf</code>, §3.3, especially Lemma 3.12</td><td>Centroid start; communication range <code>r</code>; lower bound <code>L-r</code>, specialising to face-to-face at <code>r=0</code>.</td><td>Direct follow-up. Its proof uses a related claim about coverage of <code>BF</code>, followed by contiguous-coverage and infinitesimal-point reasoning. It is not an independent justification of the steps repaired here. No positive-range claim is proved in this report.</td></tr><tr><td>Georgiou–Jang, [arXiv:2209.08544](https://arxiv.org/abs/2209.08544), local file named <code>Georgiou2026Triangle.pdf</code>, abstract and §2</td><td>Two <b>wireless</b> robots, general non-obtuse triangles, starts on the perimeter.</td><td>Cites the face-to-face work but changes both communication and starts. It does not resolve this lemma. The local filename does not determine the paper's date: the inspected PDF is the 2022 preprint.</td></tr></tbody></table></div><p>No separate published repair was located. That is a limited search verdict, not a novelty claim. Google Scholar and the Semantic Scholar search page were inaccessible through the web tool; the Semantic Scholar link from arXiv returned HTTP 429. Consequently a complete forward-citation audit was not possible. The source and the directly relevant follow-up were accessible locally. The proof below is independent of the disputed coverage inferences in both papers.</p></div></section><section id="3-method-causal-comparison-and-elementary-geometry"><header><h2>3. Method: causal comparison and elementary geometry</h2></header><div class="prose"><h3>3.1 A reference run and counterfactual discoveries</h3><p>Use <code>I_A</code> as the reference run. For an arbitrary boundary point <code>p</code>, write <code>F_p</code> for its first discovery <b>in its own exit run</b>, namely <code>V.F p</code>. For the six marked points, <code>F_P=t_P</code>: <code>earlier_discovery_on_last_run</code> justifies their first visits in <code>I_A</code>, since <code>F_P≤F_A</code>. This avoids assuming identical behaviour on different inputs after an exit has been found.</p><p>The existing <code>two_unvisited_lower</code> gives</p><div class="math">\[
+\min(F_p,F_q)+|pq|\le T. \tag{1}
+\]</div><p>If <code>I_A</code> has visited neither <code>A</code> nor <code>p</code> through time <code>s≥0</code>, then <code>F_A&gt;s</code> and <code>F_p&gt;s</code>. For otherwise agreement through the earlier discovery (<code>V.agree</code>) transfers an own-run discovery of <code>p</code> to <code>I_A</code>. Thus (1) gives <code>s+|Ap|≤T</code>. This is the precise run-to-run form of Observation 3.1 needed below.</p><p>For <code>p∈BC</code>, <code>|Ap|≥h</code>, and</p><div class="math">\[
+L-|Ap|\le\tau\le t_E\le F_A.
+\]</div><p>Under <code>T&lt;L</code>, equation (1) and agreement imply that <code>p</code> is visited in <code>I_A</code> <b>strictly before</b> <code>L-|Ap|</code>, in particular before <code>τ</code>. Indeed, if <code>F_p≥L-|Ap|</code>, both own-run discoveries would be at least that time, contradicting (1). This is where the global hypothesis forces coverage. It does not assert coverage of <code>BC</code> at <code>t_D</code>.</p><p>For causal comparisons we repeatedly use the following consequence of the existing <code>divergence_before_visit</code>. If a robot reaches <code>P</code> in the reference run at time <code>t</code>, and</p><div class="math">\[
+t&lt;F_A+|AP|,\qquad t&lt;F_q+|qP|,
+\]</div><p>then its paths in runs <code>I_A</code> and <code>I_q</code> agree throughout <code>[0,t]</code>. A divergence at any earlier time would violate one of these inequalities. Whenever we subsequently use a visit to the exit after <code>t</code>, an earlier visit is separately excluded by its own-run first-discovery time and the speed bound. No “remain at the exit forever” assumption is needed.</p><h3>3.2 Geometry used in the proof</h3><p>Parametrise the relevant sides by</p><div class="math">\[
+p(x)=(x,0)\quad(0\le x\le1/2),\qquad q(u)=uA\quad(0\le u\le1),
+\]</div><p>and put</p><div class="math">\[
+r(x)=|Op(x)|=\sqrt{(1/2-x)^2+y^2},\qquad
+d(M)=|hM_0-M_1/2|.
+\]</div><p>Here <code>d(M)</code> is distance to the complete line <code>AB</code>, not to a selected contact point or necessarily to the segment. The following inequalities hold, even when <code>M</code> is outside the triangle:</p><div class="math">\[
+\begin{aligned}
+r(x)&amp;\ge y,&amp; r(x)+x&amp;\le y+1/2,&amp; r(x)+x/2&amp;\le x_0, \tag{2}\\
+|p(x)q(u)|&amp;\ge u-x/2, &amp;|p(x)q(u)|&amp;\ge h/2\quad(u\ge1/2), \tag{3}\\
+|q(u)M|&amp;\ge d(M),&amp;&amp; |CM|+d(M)\ge h. \tag{4}
+\end{aligned}
+\]</div><p>The middle bound in (2) follows by the path <code>O–F–p(x)</code>. For the last one, convexity of distance gives</p><p><code>r(x) ≤ (1-2x)|OB|+2x|OF| = x_0(1-x)</code>;</p><p>since <code>x_0&gt;1/2</code>, this is at most <code>x_0-x/2</code>. The first bound in (3) is projection onto the unit vector <code>BA</code>; the second uses the height <code>hu</code> of <code>q(u)</code> above <code>BC</code>. Equations (4) follow by projection onto the unit normal <code>(h,-1/2)</code> to <code>AB</code>.</p><p>Other distances used below are</p><div class="math">\[
+|BD|=|CE|=|CF|=|FE|=|AE|=1/2,\quad |CD|=|BE|=h.
+\]</div><p>Every point on <code>AB</code> is at distance at least <code>y</code> from <code>O</code>, at least <code>h</code> from <code>C</code>, and at least <code>h/2</code> from <code>E</code>. Every point on <code>BC</code> is at distance at least <code>h/2</code> from <code>D</code>; every point on <code>CE</code> is at distance at least <code>h/2</code> from <code>F</code> and at least <code>1/2</code> from <code>D</code>.</p></div></section><section id="4-result-and-full-proof"><header><h2>4. Result and full proof</h2></header><div class="prose"><p>Assume throughout this section that a solver has a common deadline <code>T&lt;L</code> and the hypotheses of §1. We obtain a contradiction.</p><h3>4.1 First reduce to <code>B</code> before <code>D</code></h3><p>If <code>R2</code> discovers <code>D</code> before <code>B</code>, then <code>t_B≥y+1/2</code>. At the reference visit of <code>R1</code> to <code>E</code>, the two possible causal cones for runs <code>I_A,I_B</code> are excluded:</p><div class="math">\[
+F_A+|AE|\ge t_E+1/2&gt;t_E,\qquad
+t_B+|BE|\ge1/2+4y&gt;t_E.
+\]</div><p>Consequently <code>R1</code> also reaches <code>E</code> at <code>t_E</code> in <code>I_B</code>. It cannot have visited <code>B</code> earlier in that run, since then the speed bound and the own-run first discovery <code>t_B</code> would imply <code>t_E≥t_B+h</code>. Hence it must still reach <code>B</code> afterwards, and</p><div class="math">\[
+T\ge t_E+h\ge1+y+h=L,
+\]</div><p>a contradiction. We may therefore assume <code>t_B&lt;t_D</code>. In particular,</p><div class="math">\[
+t_D\ge x_0+1/2. \tag{5}
+\]</div><h3>4.2 The order <code>C,F,E</code>: a fixed witness replaces the limiting argument</h3><p>Suppose <code>t_C&lt;t_F</code>. Set</p><div class="math">\[
+P=C+\tfrac13(A-C)=(5/6,\sqrt3/6),\qquad
+s=L-|AP|=1/3+4y.
+\]</div><p>Then <code>|OP|=|CP|=1/3</code>, <code>|AP|=2/3</code>, and <code>P∈CE</code>. Also</p><div class="math">\[
+t_E\ge |OC|+|CF|+|FE|=1+2y&gt;s.
+\]</div><p>Thus <code>A</code> is unvisited through <code>s</code>. We show that neither robot can visit <code>P</code> by <code>s</code>.</p><p>For <code>R1</code>:</p><ul><li>A visit to <code>P</code> before <code>C</code> would give <code>t_E≥1/3+1/3+1/2+1/2=5/3&gt;U</code>.</li><li>A visit between <code>C</code> and <code>F</code> would give <code>t_E≥2y+1/3+h/2+1/2&gt;U</code>.</li><li>A visit after <code>F</code> would occur no earlier than <code>2y+1/2+h/2&gt;s</code>.</li></ul><p>For <code>R2</code>:</p><ul><li>A visit before <code>B</code> would give <code>t_E≥|OP|+|PB|+|BD|≥y+h+1/2=U</code>.</li><li>A visit between <code>B</code> and <code>D</code> would give <code>t_E≥x_0+h+1/2&gt;U</code>.</li><li>A visit after <code>D</code> would occur no earlier than <code>x_0+1/2+|DP|≥1+2y&gt;s</code>.</li></ul><p>All comparisons are strict where required: <code>5/3&gt;U</code> is equivalent to <code>sqrt(3)&lt;7/4</code>; the last comparisons use <code>y&lt;1/3</code>. These cases include visits after <code>E</code>, since <code>t_E&gt;s</code>.</p><p>Both <code>A</code> and <code>P</code> are therefore unvisited through <code>s</code> in <code>I_A</code>. Section 3.1 gives <code>T≥s+|AP|=L</code>, a contradiction. No infimum or unvisited endpoint is needed for this order.</p><h3>4.3 The order <code>F,C,E</code>: force early base coverage</h3><p>It remains to consider <code>t_F&lt;t_C</code>. Then</p><div class="math">\[
+t_C\ge y+1/2. \tag{6}
+\]</div><p>Compare runs <code>I_A,I_C</code> on <code>R2</code> through its reference visit to <code>D</code>. The <code>A</code> cone cannot reach that visit, since <code>F_A+|AD|≥t_E+1/2&gt;t_D</code>. The <code>C</code> cone cannot reach it either, since</p><div class="math">\[
+t_C+|CD|\ge y+1/2+h=U&gt;t_D.
+\]</div><p>The paths agree through <code>t_D</code>. In <code>I_C</code>, a visit to <code>C</code> before <code>D</code> would itself force <code>t_D≥t_C+h</code>, also impossible. Hence <code>R2</code> must still go from <code>D</code> to <code>C</code>, giving</p><div class="math">\[
+t_D+h\le T&lt;L,\qquad t_D&lt;\tau. \tag{7}
+\]</div><p>By §3.1 the whole segment <code>BC</code> is covered before <code>τ</code>. Consider only <code>BF</code>. A visit by <code>R1</code> to a point of <code>BF</code> at or after <code>t_C</code> would take until at least</p><p><code>t_C+1/2 ≥ τ</code>.</p><p>A visit by <code>R2</code> to any base point at or after <code>t_D</code> would take until at least</p><p><code>t_D+h/2 ≥ x_0+1/2+h/2 &gt; τ</code>.</p><p>Thus <code>BF</code> is covered by the union of the following two <b>closed</b> sets:</p><div class="math">\[
+K_1=BF\cap R1([0,t_C]),\qquad K_2=BF\cap R2([0,t_D]).
+\]</div><p>They are compact by the speed-bound continuity. <code>F∈K_1</code> and <code>B∈K_2</code>; connectedness of the segment <code>BF</code> implies <code>K_1∩K_2≠∅</code>. Choose</p><div class="math">\[
+p=p(x)\in K_1\cap K_2,\qquad0\le x\le1/2.
+\]</div><p>In particular, for actual visit times <code>s_p≤t_C</code> and <code>s'_p≤t_D</code>,</p><div class="math">\[
+R1(s_p)=R2(s'_p)=p,\qquad t_C\ge r(x)+1-x. \tag{8}
+\]</div><p>This shared point is the needed replacement for a contiguous partition of <code>BC</code>. No claim is made about which other base points occur between these visits.</p><h3>4.4 A useful common information point after <code>D</code></h3><p>In <code>I_C</code>, let <code>v≤T</code> be a time at which <code>R2</code> reaches <code>C</code>. Apply <code>Cone.agree_or_cone</code> to <code>R2</code> in <code>I_A,I_C</code> through <code>v</code>.</p><p>The paths cannot agree throughout: then the reference <code>R2</code> would visit both <code>A</code> and <code>C</code> by <code>T</code>, after its visit to <code>D</code>. A visit to <code>C</code> before <code>D</code> is already excluded above, and <code>A</code> cannot precede <code>D</code> because <code>F_A≥t_E≥t_D</code>. Either order of visits to <code>A,C</code> after <code>D</code> costs at least <code>3/2</code>; (5) would give <code>T≥x_0+2&gt;L</code>.</p><p>Therefore there is a time <code>m≤v</code> and a common position <code>M</code> through which both paths agree, with a discovery cone reaching <code>M</code>. The <code>A</code> cone is impossible: together with the remaining path in <code>I_C</code> it would give</p><p><code>T ≥ F_A+|AM|+|MC| ≥ t_E+1 ≥ 2+y &gt; L</code>.</p><p>The <code>C</code> cone supplies</p><div class="math">\[
+b=|CM|,\qquad t_C+b\le m,\qquad m+b\le T. \tag{9}
+\]</div><p>Also <code>m&gt;t_D</code>: otherwise the reference continuation from <code>M</code> to <code>D</code> would give <code>t_D≥t_C+|CM|+|MD|≥t_C+h</code>, contrary to §4.3. Put <code>d=d(M)</code>. From (4) and (9),</p><div class="math">\[
+b+d\ge h,\qquad t_C+2b\le T. \tag{10}
+\]</div><p><code>M</code> need not be an actual meeting of the two <b>reference</b> trajectories. It is a common position at the onset of possible causal divergence on <code>R2</code>, justified by the already proved cone lemma. This is sufficient for every path-length estimate that follows.</p><h3>4.5 Maximum progress on <code>AB</code> and a path-length charge</h3><p>The reference <code>R2</code> cannot have visited <code>A</code> by <code>m</code>: such a visit followed by its common position <code>M</code> and the remaining distance to <code>C</code> would give <code>T≥F_A+1&gt;L</code>.</p><p>Among all its visits to <code>AB</code> through time <code>m</code>, choose one with maximum coordinate <code>u</code>, so the point is <code>q=q(u)</code>. This maximum exists by compactness of the time/segment incidence set. The visit to <code>D</code> gives</p><div class="math">\[
+1/2\le u&lt;1. \tag{11}
+\]</div><p>Let <code>s_q≤m</code> be a visit attaining this maximum. Then <code>R2</code> has not visited any <code>q(w)</code> with <code>w&gt;u</code> by <code>m</code>. We claim</p><div class="math">\[
+m\ge r(x)+x+u+d. \tag{12}
+\]</div><p>Here is the complete ordering check, using a chosen visit <code>s'_p≤t_D</code> from §4.3:</p><div class="table-wrap"><table><thead><tr><th>Order</th><th>Disjoint path portions giving a lower bound for <code>m</code></th><th>Why it implies (12)</th></tr></thead><tbody><tr><td><code>s_q≤t_B</code></td><td><code>O–q–B–D–M</code>: at least <code>y+u+1/2+d</code></td><td><code>r(x)+x≤y+1/2</code>.</td></tr><tr><td><code>s'_p≤t_B≤s_q</code></td><td><code>O–p–B–q–M</code>: at least <code>r(x)+x+u+d</code></td><td>Direct.</td></tr><tr><td><code>t_B≤s'_p≤s_q</code></td><td><code>O–B–p–q–M</code>: at least <code>x_0+x+|pq|+d</code></td><td><code>|pq|≥u-x/2</code> and <code>r(x)+x/2≤x_0</code>.</td></tr><tr><td><code>t_B≤s_q≤s'_p</code></td><td><code>O–B–q–p–D–M</code>: at least <code>x_0+u+h/2+d</code></td><td>Discard <code>|pD|≥0</code>; <code>x_0+h/2≥y+1/2≥r(x)+x</code>.</td></tr></tbody></table></div><p>Non-strict orderings cover ties; distinct-point ties cannot occur on one unit-speed trajectory. In the last row the final charge <code>d</code> is on <code>D–M</code>, not on <code>p–M</code>. Thus no distance-to-line charge is assigned to a point off <code>AB</code>.</p><p>Combining (8), (12), and <code>r(x)≥y</code> gives</p><div class="math">\[
+m+t_C\ge1+2y+u+d. \tag{13}
+\]</div><p>This replaces the paper's unproved lower bounds for <code>t_B,t_C</code> derived from contiguous boundary segments. It includes boundary exploration performed by <code>R2</code> after <code>B</code>, and includes maximum progress on <code>AB</code> performed before <code>D</code>.</p><h3>4.6 Produce two genuinely unvisited points at the required time</h3><p>Equations (9), (10), and (13) imply two useful estimates:</p><div class="math">\[
+t_C&gt;u+y, \tag{14}
+\]</div><p>because <code>T+t_C≥1+2y+u+(b+d)≥1+5y+u</code> and <code>T&lt;L</code>; and</p><div class="math">\[
+\begin{aligned}
+m+d+1-u
+&amp;\ge2+2y+2d-t_C\\
+&amp;\ge2+2y+2(d+b)-T\\
+&amp;\ge2L-T&gt;L. \tag{15}
+\end{aligned}
+\]</div><p>Set <code>δ_0=1/2-3y/2&gt;0</code>, and choose an ordinary positive real number</p><div class="math">\[
+0&lt;\varepsilon&lt;\min\{1-u,\ L-T,\ \delta_0\}.
+\]</div><p>Let</p><div class="math">\[
+Q=q(u+\varepsilon),\qquad s=L-|AQ|=4y+u+\varepsilon.
+\]</div><p>Then <code>Q</code> is an actual boundary point strictly beyond all the reference <code>R2</code>'s visits on <code>AB</code> through <code>m</code>. Equation (15) and <code>ε&lt;L-T</code> give <code>m+d&gt;s</code>. Both <code>Q</code> and <code>A</code> are unvisited by <code>R2</code> through <code>m</code>, and their distance from <code>M</code> is at least <code>d</code>. Therefore neither is visited by <code>R2</code> through <code>s</code>.</p><p>For <code>R1</code>, first note that it cannot visit <b>any</b> point <code>Z∈AB</code> through <code>t_E</code>. A visit before <code>C</code> gives</p><p><code>t_E ≥ |OZ|+|ZC|+|CE| ≥ y+h+1/2=U</code>.</p><p>A visit between <code>C</code> and <code>E</code> gives</p><p><code>t_E ≥ t_C+|CZ|+|ZE| ≥ (y+1/2)+h+h/2&gt;U</code>.</p><p>After <code>E</code>, its earliest possible visit to <code>Q</code> is at least</p><div class="math">\[
+t_E+|EQ|\ge t_C+1/2+h/2
+&gt;u+1/2+5y/2
+&gt;u+4y+\varepsilon=s, \tag{16}
+\]</div><p>where the last inequality is exactly <code>ε&lt;δ_0</code>. Its earliest possible visit to <code>A</code> is at least <code>t_C+1&gt;u+y+1&gt;s</code>, since <code>ε&lt;δ_0&lt;1-3y</code>.</p><p>Thus <b>both <code>A</code> and <code>Q</code> are unvisited by both robots through <code>s</code> in the reference run</b>. Section 3.1 now gives</p><div class="math">\[
+T\ge s+|AQ|=L,
+\]</div><p>the final contradiction.</p><p>This proves Lemma 3.3. In particular, the argument does not apply Observation 3.1 to a point on <code>DA</code> merely because <code>A</code> was the last marked point: it proves that <code>A</code> is still unvisited at the specific later time <code>s</code>. That additional check is essential.</p><h3>4.7 Consequence for Theorem 3.2</h3><p>The lemma's statement needs no change once its inherited discovery-order and time-range hypotheses are made explicit. The invalid intermediate claim should be replaced by §§4.3–4.6, and the “similar argument” for <code>C,F,E</code> can be replaced by §4.2.</p><p>The proof gives the same <code>L≤T</code> in precisely the branch in which Theorem 3.2 invokes Lemma 3.3. Hence this repair causes <b>no weakening</b> of that theorem's bound. It does not rely on Lemma 3.2, so that lemma's unresolved infimum/trajectory issue is not imported into this branch. The other branches still require their own complete reconstruction before W7 can be marked proved.</p></div></section><section id="5-exact-lean-interface-and-dependency-order"><header><h2>5. Exact Lean interface and dependency order</h2></header><div class="prose"><p>All names below are <b>proposed</b>, except the explicitly identified existing lemmas. Signatures describe the obligations to implement, not declarations already checked by Lean. Work in namespace <code>MobilityMatters.Survey.EvacuationRows.TriangleTwoLower</code>, with the same opens as the existing file and <code>E := EuclideanSpace ℝ (Fin 2)</code>.</p><h3>5.1 Coordinate and setup declarations</h3><p>The report's relabelling must be explicit:</p><pre><code>abbrev Boundary33 := {p : E // TriangleExit p}
+noncomputable def l33A : E := triangleC
+def l33B : E := triangleA
+def l33C : E := triangleB
+noncomputable def l33D : E := !₂[1/4, Real.sqrt 3/4]
+noncomputable def l33E : E := paperF
+noncomputable def l33F : E := !₂[1/2, 0]
+noncomputable def y33 : ℝ := Real.sqrt 3/6
+noncomputable def h33 : ℝ := 3*y33
+noncomputable def L33 : ℝ := 1+4*y33
+noncomputable def U33 : ℝ := 1/2+4*y33
+noncomputable def tau33 : ℝ := 1+y33
+noncomputable def base33 (x : ℝ) : E := !₂[x, 0]
+noncomputable def side33 (u : ℝ) : E := u • l33A
+noncomputable def ce33 (z : ℝ) : E := (1-z) • l33C + z • l33A
+noncomputable def radius33 (x : ℝ) : ℝ := dist triangleCentroid (base33 x)
+noncomputable def lineDistance33 (M : E) : ℝ := |h33*M 0 - M 1/2|</code></pre><p>In the existing file <code>paperF=(3/4,sqrt(3)/4)</code>, so it equals <b>this report's <code>E</code></b>, not this report's <code>F</code>. That is a relabelling of the triangle; do not use <code>paperF</code> as the base midpoint in this proof. Provide <code>Boundary33</code> constants <code>a33,b33,c33,d33,e33,f33</code> with these values, using proved boundary membership.</p><p>Use the following setup, with <code>0,1 : Fin 2</code> representing <code>R1,R2</code>:</p><pre><code>def Hit33 (V : VertexRuns Boundary33 2) (i : Fin 2) (p : Boundary33) : Prop :=
+  V.run a33 i (V.F p) = p.val
+
+structure MidpointVertex33 (V : VertexRuns Boundary33 2) : Prop where
+  exits : V.v = (fun p =&gt; p.val)
+  centroid : V.c = triangleCentroid
+  b_le : V.F b33 ≤ V.F e33
+  c_le : V.F c33 ≤ V.F e33
+  d_le : V.F d33 ≤ V.F e33
+  f_le : V.F f33 ≤ V.F e33
+  e_le : V.F e33 ≤ V.F a33
+  e_lower : 1+y33 ≤ V.F e33
+  e_upper : V.F e33 &lt; U33
+  hitE : Hit33 V 0 e33
+
+structure Case33 (V : VertexRuns Boundary33 2) : Prop extends MidpointVertex33 V where
+  hitB : Hit33 V 1 b33
+  hitD : Hit33 V 1 d33
+  hitC : Hit33 V 0 c33
+  hitF : Hit33 V 0 f33</code></pre><p>Every time denoted <code>t_P</code> below is literally <code>V.F p33</code>; every reference position is literally <code>V.run a33 i t</code>. The order assertions are allowed to be non-strict except when distinct points on the same robot force strictness.</p><h3>5.2 Lemmas to implement, in dependency order</h3><ol><li><b><code>lemma33_geometry</code></b> (split into small lemmas in code). Prove all coordinate identities and inequalities in §3.2, <code>L33=1+2/Real.sqrt 3</code>, <code>0&lt;1/2-3*y33/2</code>, and boundary membership of <code>base33 x</code> for <code>x∈[0,1]</code>, <code>side33 u</code> for <code>u∈[0,1]</code>, and <code>ce33 z</code> for <code>z∈[0,1]</code>. Essential quantified signatures are: ``<code> x ∈ Set.Icc (0:ℝ) (1/2) → y33 ≤ radius33 x ∧ radius33 x+x ≤ y33+1/2 ∧ radius33 x+x/2 ≤ 2*y33 ∀ x u, u-x/2 ≤ dist (base33 x) (side33 u) ∀ M u, lineDistance33 M ≤ dist (side33 u) M ∀ M, h33 ≤ dist l33C M + lineDistance33 M </code>`<code> Include the fixed witness </code>ce33 (1/3)<code>: its distances to </code>O,C,A<code> are </code>1/3,1/3,2/3<code>. Use </code>dist_pt<code>, </code>sqrt3_sq<code>, </code>le_dist_of_sq`, projection, and convexity; no numerical minimisation is needed.</li><li><b><code>unvisited_reference_to_own</code></b>, generic over the existing <code>VertexRuns</code>: ``<code> (V : VertexRuns ι k) (a p : ι) {s : ℝ} (hs : 0 ≤ s) (ha : s ≤ V.F a) (hp : ∀ i t, 0 ≤ t → t ≤ s → V.run a i t ≠ V.v p) : s ≤ V.F p </code>`<code> Use </code>V.F_spec<code> and </code>V.agree<code>. Then **</code>two_unvisited_on_reference<code>** has the conclusion </code>`<code> s + dist (V.v a) (V.v p) ≤ V.T </code>`<code> under </code>hs<code> and the analogous non-visitation hypotheses for both </code>a,p<code> in reference run </code>a<code>. Derive </code>s≤V.F a<code> from </code>V.F_spec<code>, apply this transfer, then existing </code>two_unvisited_lower`.</li><li><b><code>agree_through_visit_of_cone_gaps</code></b>, a direct corollary of existing <code>divergence_before_visit</code>: with that lemma's speed/start/first-discovery/causal data, <code>γa i t=P</code>, <code>0≤t</code>, <code>t&lt;Fa+dist va P</code>, and <code>t&lt;Fb+dist vb P</code>, conclude ``<code> ∀ s, 0 ≤ s → s ≤ t → γa i s = γb i s </code>``</li><li><b><code>lemma33_B_before_D</code></b>: ``<code> (V : VertexRuns Boundary33 2) (H : Case33 V) (hT : V.T &lt; L33) : V.F b33 &lt; V.F d33 </code>`<code> This is §4.1; check the earlier-exit-visit exclusion before applying </code>V.reach<code> and </code>V.gap`.</li><li><b><code>lemma33_C_before_F_impossible</code></b>: ``<code> (V : VertexRuns Boundary33 2) (H : Case33 V) (hT : V.T &lt; L33) (hBD : V.F b33 &lt; V.F d33) (hCF : V.F c33 &lt; V.F f33) : False </code>`<code> Implement §4.2 with the fixed boundary point </code>ce33 (1/3)` and lemma 2. This order needs no approximate-minimiser lemma.</li><li><b><code>lemma33_base_covered_before_tau</code></b>: ``<code> (V : VertexRuns Boundary33 2) (H : MidpointVertex33 V) (hT : V.T &lt; L33) : ∀ x ∈ Set.Icc (0:ℝ) 1, ∃ i t, 0 ≤ t ∧ t &lt; tau33 ∧ V.run a33 i t = base33 x </code>`<code> Use existing </code>two_unvisited_lower<code> and </code>earlier_discovery_on_last_run<code> for the arbitrary boundary index, as in §3.1. A stronger useful version replaces </code>tau33<code> by </code>L33-dist l33A (base33 x)`.</li><li><b><code>lemma33_C_run_at_D</code></b> and <b><code>lemma33_D_before_tau</code></b>, under <code>V,H,hT,hBD,hFC</code> where <code>hFC : V.F f33 &lt; V.F c33</code>: ``<code> (∀ s, 0 ≤ s → s ≤ V.F d33 → V.run a33 1 s = V.run c33 1 s) V.F d33 + h33 ≤ V.T ∧ V.F d33 &lt; tau33 </code>`<code> Their proofs are §4.3, using lemma 3. Also record </code>1/2+y33 ≤ V.F c33<code> and </code>2*y33+1/2 ≤ V.F d33` from the assigned visits and order.</li><li><b><code>lemma33_shared_base_point</code></b>, with the same hypotheses: ``<code> ∃ x ∈ Set.Icc (0:ℝ) (1/2), ∃ s₁ ∈ Set.Icc (0:ℝ) (V.F c33), ∃ s₂ ∈ Set.Icc (0:ℝ) (V.F d33), V.run a33 0 s₁ = base33 x ∧ V.run a33 1 s₂ = base33 x </code>`<code> Use compact images of closed time intervals, lemma 6, the two late-visit exclusions in §4.3, and connectedness of </code>[0,1/2]<code>. This is a shared trace point, not an assertion that both traces are intervals. Also derive </code>radius33 x+1-x ≤ V.F c33` for that chosen visit.</li><li><b><code>lemma33_R1_avoids_AB_through_E</code></b>, under <code>V,H,hT,hFC</code>: ``<code> ∀ u ∈ Set.Icc (0:ℝ) 1, ∀ s, 0 ≤ s → s ≤ V.F e33 → V.run a33 0 s ≠ side33 u </code>`<code> This is the before/after-</code>C<code> calculation in §4.6, using </code>e_upper` and geometry. It is not a consequence of opacity or a trajectory restriction.</li><li><b><code>lemma33_useful_C_divergence</code></b>, under <code>V,H,hT,hBD,hFC</code>: ``<code> ∃ m M, V.F d33 &lt; m ∧ V.run a33 1 m = M ∧ V.run c33 1 m = M ∧ (∀ s, 0 ≤ s → s ≤ m → V.run a33 1 s = V.run c33 1 s) ∧ V.F c33 + dist l33C M ≤ m ∧ m + dist M l33C ≤ V.T </code>`<code> Use existing </code>Cone.agree_or_cone<code>, </code>V.reach<code>, and lemma 7, with the agreement and </code>A`-cone branches excluded exactly as in §4.4. This replaces a proposed lemma asserting an actual meeting in the reference run.</li><li><b><code>lemma33_max_AB_before</code></b>, for a useful <code>m,M</code> from lemma 10: ``<code> ∃ u ∈ Set.Icc (1/2:ℝ) 1, u &lt; 1 ∧ (∃ s ∈ Set.Icc (0:ℝ) m, V.run a33 1 s = side33 u) ∧ (∀ w ∈ Set.Icc (0:ℝ) 1, ∀ s, 0 ≤ s → s ≤ m → V.run a33 1 s = side33 w → w ≤ u) </code>`<code> Use a compact maximum over </code>(s,u)∈[0,m]×[0,1]<code> satisfying the position equality. </code>D<code> gives nonemptiness. </code>m+dist M C≤T<code> and </code><span class="fm"><var>F</var><sub><var>A</var></sub></span>≥<span class="fm"><var>t</var><sub><var>E</var></sub></span><code> exclude </code>A<code> before </code>m<code>, hence give the strict endpoint </code>u&lt;1`.</li><li><b><code>lemma33_path_charge</code></b>, a purely single-trajectory lemma: ``<code> {γ : ℝ → E} (hspeed : SpeedBounded 1 γ) (hstart : γ 0 = triangleCentroid) {x u b d s q m : ℝ} {M : E} (hx : x ∈ Set.Icc (0:ℝ) (1/2)) (hu : u ∈ Set.Icc (1/2:ℝ) 1) (hb : 0 ≤ b) (hbd : b ≤ d) (hdm : d ≤ m) (hs : 0 ≤ s) (hsd : s ≤ d) (hq : 0 ≤ q) (hqm : q ≤ m) (hitB : γ b = l33B) (hitD : γ d = l33D) (hitP : γ s = base33 x) (hitQ : γ q = side33 u) (hitM : γ m = M) : radius33 x + x + u + lineDistance33 M ≤ m </code>`<code> Prove the four orderings in §4.5 using disjoint speed-bound intervals. No maximum-progress hypothesis is needed for this metric lemma. Combining it with lemma 8 gives **</code>lemma33_combined_charge<code>**: </code>`<code> 1+2*y33+u+lineDistance33 M ≤ m+V.F c33 </code>``</li><li><b><code>lemma33_detour_arithmetic</code></b>, pure real arithmetic with <code>c=V.F c33</code>, <code>b=dist l33C M</code>, and <code>d=lineDistance33 M</code>: ``<code> {m c u b d T : ℝ} (hT : T &lt; L33) (hcharge : 1+2*y33+u+d ≤ m+c) (hnews : c+b ≤ m) (htail : m+b ≤ T) (hheight : h33 ≤ b+d) : u+y33 &lt; c ∧ 2*L33-T ≤ m+d+1-u </code>`` This is (14)–(15); it is linear arithmetic after unfolding constants.</li><li><b><code>lemma33_two_unvisited_witness</code></b>, under <code>V,H,hT,hFC</code>, useful <code>m,M</code>, maximum progress <code>u</code>, and the combined charge: ``<code> ∃ ε s, 0 &lt; ε ∧ u+ε &lt; 1 ∧ s = L33-dist l33A (side33 (u+ε)) ∧ 0 ≤ s ∧ (∀ i t, 0 ≤ t → t ≤ s → V.run a33 i t ≠ l33A) ∧ (∀ i t, 0 ≤ t → t ≤ s → V.run a33 i t ≠ side33 (u+ε)) </code>`<code> Choose </code>ε<code> below </code>1-u<code>, </code>L33-V.T<code>, and </code>1/2-3*y33/2<code>; use lemmas 9, 11, 13 and the speed bound. This explicitly proves the reference run has not discovered </code>A<code> at the later time </code>s`.</li><li><b><code>lemma33_F_before_C_impossible</code></b>, under <code>V,H,hT,hBD,hFC</code>, conclude <code>False</code> from lemma 14 and <code>two_unvisited_on_reference</code> at the actual boundary index for <code>side33 (u+ε)</code>.</li><li><b><code>lemma33_lower</code></b>, the replacement for the paper lemma: ``<code> (V : VertexRuns Boundary33 2) (H : Case33 V) : L33 ≤ V.T </code>`<code> Assume the strict opposite, apply lemma 4, split the distinct first visits of </code>C,F<code>, and apply lemma 5 or 15. No premise saying that </code>BC<code> is covered at </code><span class="fm"><var>t</var><sub><var>D</var></sub></span>` should occur in its interface.</li></ol><h3>5.3 Remaining W7 dependencies after this repair</h3><p>These are still required; this report has not proved them. With <code>Hit33</code> and <code>MidpointVertex33</code> as above, the other Case-3 lemmas have precise interfaces:</p><pre><code>lemma32_lower (V) (H : MidpointVertex33 V)
+  (hB : Hit33 V 1 b33) (hD : Hit33 V 1 d33) (hF : Hit33 V 1 f33)
+  (hC : Hit33 V 0 c33) : L33 ≤ V.T
+
+lemma34_lower (V) (H : MidpointVertex33 V)
+  (hB : Hit33 V 0 b33) (hF : Hit33 V 0 f33)
+  (hC : Hit33 V 1 c33) (hD : Hit33 V 1 d33) : L33 ≤ V.T
+
+lemma35_lower (V) (H : MidpointVertex33 V)
+  (hB : Hit33 V 0 b33) (hD : Hit33 V 0 d33)
+  (hC : Hit33 V 1 c33) (hF : Hit33 V 1 f33) : L33 ≤ V.T
+
+lemma36_lower (V) (H : MidpointVertex33 V)
+  (hB : Hit33 V 0 b33) (hC : Hit33 V 1 c33)
+  (hF : Hit33 V 1 f33) (hD : Hit33 V 1 d33) : L33 ≤ V.T</code></pre><p>Next: select a last-discovery run for the six-point restriction of <code>V</code> using existing <code>finite_last_discovery</code>; prove the fifth-discovery pigeonhole/order bound using existing <code>three_visits_time</code>; handle Theorem 3.2 Cases 1 and 2 and the remaining Case-3 assignments, including ties and triangle/robot relabellings. Triangle symmetries must act on the <b>whole boundary-indexed family</b> of runs, not only on the six distinguished positions.</p><p>The exact final mathematical premise to supply is already the premise of existing <code>triangle_two_row_of_boundary_lower</code>:</p><pre><code>∀ {k : ℕ} (V : VertexRuns {p : E // TriangleExit p} k),
+  k = 2 → V.v = (fun p =&gt; p.val) → V.c = triangleCentroid →
+    1 + 2 / Real.sqrt 3 ≤ V.T</code></pre><p>After proving it, invoke <code>triangle_two_row_of_boundary_lower</code>. Existing <code>triangle_boundary_runs</code> supplies the run data from an arbitrary solver. Existing <code>triangle_two_tour</code> and <code>triangle_two_smaller_cost</code> supply the same-model non-vacuity witnesses. They do not discharge the unproved mathematical premise.</p></div></section><section id="6-checks-and-caveats"><header><h2>6. Checks and caveats</h2></header><div class="prose"><ul><li>Read <code>AGENTS.md</code>, the W7 report, <code>TriangleTwoLower.lean</code>, the <code>VertexRuns</code> interface in <code>FaceToFaceLower.lean</code>, the relevant <code>Cone.lean</code> statements, and the existing triangle coordinates.</li><li>Checked both <code>C/F</code> orders and the <code>B/D</code> reduction. The four path-charge orderings are exhaustive and their time portions do not overlap. The only uses of compact extrema concern <b>visited</b> closed traces, not complements of traces.</li><li>Checked the transfer to counterfactual exit runs through <code>V.agree</code>, <code>divergence_before_visit</code>, and <code>agree_or_cone</code>. No arbitrary reference-run continuation after an earlier exit discovery is presumed to be a no-exit trajectory.</li><li>Checked the actual time at which <code>A</code> is still unvisited for every application of Observation 3.1. The final witness has an ordinary positive <code>ε</code>; no infinitesimal is used.</li><li>The proof allows repeated visits, tied first discoveries by different robots, and motion after a robot has once reached an exit. It uses no unproved boundary-contiguity claim or trajectory-domain field.</li><li>A short standard-library Python calculation in the project's <code>.venv</code> checked 13 squared distances exactly with <code>fractions.Fraction</code>, representing points as <code>(a,b*sqrt(3))</code>. It checked <code>BD,CE,CF,FE,AE,CD,BE,OC,OP,CP,AP,FP,DP</code>, including the fixed witness <code>P</code>. It also checked the rational enclosure <code>3/2&lt;sqrt(3)&lt;7/4</code> through squared rational comparisons and the constant inequalities it implies. All assertions passed. This checks coordinate arithmetic, not the causal or topological proof.</li><li>The new report passed a whitespace inspection. No numerical search, simulation, large experiment, or Lean build was run. The proof is not machine-verified; the existing W7 checks remain checks of its existing lemmas only.</li></ul><p>The existing prefix counterexample remains a valid counterexample to the paper's local delay sentence. It does not satisfy the global conditions proved necessary here, and therefore does not contradict this repaired lemma. This report establishes the conditional branch mathematically; an independent referee and Lean implementation remain useful verification steps.</p></div></section><section id="7-what-remains-open-for-this-task-and-for-w7"><header><h2>7. What remains open for this task and for W7</h2></header><div class="prose"><p>The requested design question is resolved: Lemma 3.3 survives, with the complete replacement proof and interfaces above; its branch retains <code>1+2/sqrt(3)</code>. The Lean implementation of these new lemmas is not part of this report. W7 still needs the other geometric/causal cases listed in §5.3 before it proves the generated lower-bound row. No tracker, script, existing Lean file, survey entry, or commit was changed by this task.</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/triangle-lemma33-repair.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

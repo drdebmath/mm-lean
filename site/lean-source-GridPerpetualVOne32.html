@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: GridPerpetualVOne32.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-GridPerpetualVOne32.html">Formalization</a> · <code>MobilityMatters/Theorems/GridPerpetualVOne32.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Assemble.LuminousGridPerpetual</span>
+<span id="L4"><a href="#L4">   4</a> </span>
+<span id="L5"><a href="#L5">   5</a> @[expose] public section</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> set_option linter.unusedSimpArgs false</span>
+<span id="L8"><a href="#L8">   8</a> set_option linter.unusedVariables false</span>
+<span id="L9"><a href="#L9">   9</a> </span>
+<span id="L10"><a href="#L10">  10</a> /-!</span>
+<span id="L11"><a href="#L11">  11</a> # `V^one_32`: two robots with three colours explore every grid perpetually (chirality)</span>
+<span id="L12"><a href="#L12">  12</a> </span>
+<span id="L13"><a href="#L13">  13</a> Linkage (audit task 328): class (a), a proof of generated rows, in the generated models</span>
+<span id="L14"><a href="#L14">  14</a> (`Assemble/LuminousGridPerpetual.lean`).  The bridge is</span>
+<span id="L15"><a href="#L15">  15</a> `Survey/ExplorationLuminous/GeneratedGridPerpetualUpper.lean` (`vOne32_admitted` from</span>
+<span id="L16"><a href="#L16">  16</a> `vOne32_solves`, `vOne32R2_admitted` from `vOne32R2_solves`): `result_chirality`</span>
+<span id="L17"><a href="#L17">  17</a> (`obligation_Bramas2023Chirality_grid_fsync_perpetual_chirality_0`, record</span>
+<span id="L18"><a href="#L18">  18</a> `exploration-luminous/grid-fsync-perpetual-chirality/result/Bramas2023Chirality`),</span>
+<span id="L19"><a href="#L19">  19</a> `optimal_agents_chirality` (record `exploration-luminous/grid-fsync-perpetual-chirality/optimality/agents`),</span>
+<span id="L20"><a href="#L20">  20</a> `optimal_colours_chirality_upper` (the upper half of record</span>
+<span id="L21"><a href="#L21">  21</a> `exploration-luminous/grid-fsync-perpetual-chirality/optimality/colours`) and</span>
+<span id="L22"><a href="#L22">  22</a> `optimal_agents_chirality_phi2` (record `exploration-luminous/grid-fsync-perpetual-chirality-phi2/optimality/agents`).</span>
+<span id="L23"><a href="#L23">  23</a> Also class (b): imported by `GridPerpetualVTwo22.lean`, and its grid lemmas (`nb0`…`nb3`,</span>
+<span id="L24"><a href="#L24">  24</a> `nbr_cases`, `ex`) are used by the `GridPerpetualTwoColourTable*` family.  Reachable (root import).</span>
+<span id="L25"><a href="#L25">  25</a> </span>
+<span id="L26"><a href="#L26">  26</a> The algorithm `V^one_32` of Bramas, Lafourcade and Devismes ([Bramas2023Chirality], §4,</span>
+<span id="L27"><a href="#L27">  27</a> Figs. 6, 7, 9), on the grid model of `Assemble/LuminousGridPerpetual.lean` (`φ = 1`, a common</span>
+<span id="L28"><a href="#L28">  28</a> chirality: the canonical view is the least of the four rotated copies, the scheduler&#x27;s frames</span>
+<span id="L29"><a href="#L29">  29</a> are rotations that realise it; FSYNC).</span>
+<span id="L30"><a href="#L30">  30</a> </span>
+<span id="L31"><a href="#L31">  31</a> * **Colours**: `F = 0` (the follower), `L = 1`, `R = 2` (the leader).</span>
+<span id="L32"><a href="#L32">  32</a> * **The follower** steps towards the robot it sees (Fig. 6, left).</span>
+<span id="L33"><a href="#L33">  33</a> * **The leader** reads, relative to the follower behind it, whether the nodes ahead, on its</span>
+<span id="L34"><a href="#L34">  34</a>   left and on its right are empty (or walls), and applies one of the eight rules of Figs. 6,</span>
+<span id="L35"><a href="#L35">  35</a>   7, 9 (`lrule`): it moves straight, or turns, and may swap `L ↔ R`.</span>
+<span id="L36"><a href="#L36">  36</a> </span>
+<span id="L37"><a href="#L37">  37</a> **Frame independence** (`Rr_rot`, by `decide`): the rule is written relative to the direction</span>
+<span id="L38"><a href="#L38">  38</a> of the other robot, so it commutes with the rotations, and the move in the world does not</span>
+<span id="L39"><a href="#L39">  39</a> depend on the rotation the scheduler gives (`stepC_world`).  When the two robots are adjacent</span>
+<span id="L40"><a href="#L40">  40</a> (`Valid`), the step of the model is the step of a deterministic **walk of the leader**</span>
+<span id="L41"><a href="#L41">  41</a> (`nextA`, on states `(node, heading, colour)`), and the follower is always on the node behind</span>
+<span id="L42"><a href="#L42">  42</a> the leader (`cfg`; `wstep_cfg`, `stepC_world`, `runC_walk`).</span>
+<span id="L43"><a href="#L43">  43</a> </span>
+<span id="L44"><a href="#L44">  44</a> **The walk** (`row_dn`, `row_bottom`, `row_up`, `row_top`): row `r` is always traversed east</span>
+<span id="L45"><a href="#L45">  45</a> when `r` is odd and west when `r` is even; the group goes down through the rows `1, …, m - 1`</span>
+<span id="L46"><a href="#L46">  46</a> and up through `m - 2, …, 0`, then again; each row takes `n` rounds (`seqA_step`,</span>
+<span id="L47"><a href="#L47">  47</a> `iter_seqA`), and the leader visits every node of each row (`covers`).  So the run is periodic</span>
+<span id="L48"><a href="#L48">  48</a> with period `2n(m - 1)` (`iter_period`) and every node is occupied infinitely often</span>
+<span id="L49"><a href="#L49">  49</a> (`covers_often`, `vOne32_solves`), on every grid</span>
+<span id="L50"><a href="#L50">  50</a> with at least two rows and two columns — exactly the grids an algorithm of two robots admits.</span>
+<span id="L51"><a href="#L51">  51</a> (The paper proves its Theorem 5 by a simulation of the small grids and an induction on the</span>
+<span id="L52"><a href="#L52">  52</a> size; the proof here is direct.  The rules were read off Figs. 6, 7, 9 and checked first by</span>
+<span id="L53"><a href="#L53">  53</a> `search/grid-perpetual/vone32.py` in this model: every start with the two robots adjacent</span>
+<span id="L54"><a href="#L54">  54</a> works on every grid with sides `2..13`.)</span>
+<span id="L55"><a href="#L55">  55</a> </span>
+<span id="L56"><a href="#L56">  56</a> The same rule reading only the four neighbours in the `φ = 2` view (`vOne32R2`) solves the</span>
+<span id="L57"><a href="#L57">  57</a> `φ = 2` model (`vOne32R2_solves`, `stepR2_world`, `runR2_walk`).</span>
+<span id="L58"><a href="#L58">  58</a> -/</span>
+<span id="L59"><a href="#L59">  59</a> </span>
+<span id="L60"><a href="#L60">  60</a> namespace MobilityMatters.Theorems.GridPerpetualVOne32</span>
+<span id="L61"><a href="#L61">  61</a> </span>
+<span id="L62"><a href="#L62">  62</a> open MobilityMatters.Formalization</span>
+<span id="L63"><a href="#L63">  63</a> open MobilityMatters.Theorems.GridThreeRobotsTwoColours (Dir rot nbrPos Move allNodes)</span>
+<span id="L64"><a href="#L64">  64</a> open MobilityMatters.Assemble.LuminousGrid (GCell GBot GConfig countG contentG nbhdG GridAlgo</span>
+<span id="L65"><a href="#L65">  65</a>   StartOnGrid)</span>
+<span id="L66"><a href="#L66">  66</a> open MobilityMatters.Assemble.LuminousGridVariants (rots canonR viewR stepC runC AdmissibleC moveG)</span>
+<span id="L67"><a href="#L67">  67</a> open MobilityMatters.Assemble.LuminousGridPerpetual</span>
+<span id="L68"><a href="#L68">  68</a> </span>
+<span id="L69"><a href="#L69">  69</a> /-! ## The rule -/</span>
+<span id="L70"><a href="#L70">  70</a> </span>
+<span id="L71"><a href="#L71">  71</a> /-- What the rule distinguishes in a node: a wall, an empty node, the follower alone, any other</span>
+<span id="L72"><a href="#L72">  72</a> occupied node. -/</span>
+<span id="L73"><a href="#L73">  73</a> inductive Cls where</span>
+<span id="L74"><a href="#L74">  74</a>   | wall</span>
+<span id="L75"><a href="#L75">  75</a>   | emp</span>
+<span id="L76"><a href="#L76">  76</a>   | robF</span>
+<span id="L77"><a href="#L77">  77</a>   | robX</span>
+<span id="L78"><a href="#L78">  78</a>   deriving DecidableEq</span>
+<span id="L79"><a href="#L79">  79</a> </span>
+<span id="L80"><a href="#L80">  80</a> instance : Fintype Cls := ⟨{.wall, .emp, .robF, .robX}, by intro x; cases x &lt;;&gt; simp⟩</span>
+<span id="L81"><a href="#L81">  81</a> </span>
+<span id="L82"><a href="#L82">  82</a> /-- The class of a content (three colours: `F`, `L`, `R`). -/</span>
+<span id="L83"><a href="#L83">  83</a> def cls : GCell → Cls</span>
+<span id="L84"><a href="#L84">  84</a>   | .wall =&gt; .wall</span>
+<span id="L85"><a href="#L85">  85</a>   | .node l =&gt; if l.sum = 0 then .emp else if l = [1, 0, 0] then .robF else .robX</span>
+<span id="L86"><a href="#L86">  86</a> </span>
+<span id="L87"><a href="#L87">  87</a> def isRob : Cls → Bool</span>
+<span id="L88"><a href="#L88">  88</a>   | .robF =&gt; true</span>
+<span id="L89"><a href="#L89">  89</a>   | .robX =&gt; true</span>
+<span id="L90"><a href="#L90">  90</a>   | _ =&gt; false</span>
+<span id="L91"><a href="#L91">  91</a> </span>
+<span id="L92"><a href="#L92">  92</a> /-- The direction of the only occupied neighbour, if there is exactly one. -/</span>
+<span id="L93"><a href="#L93">  93</a> def robDir (g : Dir → Cls) : Option Dir :=</span>
+<span id="L94"><a href="#L94">  94</a>   match (List.finRange 4).filter (fun d =&gt; isRob (g d)) with</span>
+<span id="L95"><a href="#L95">  95</a>   | [d] =&gt; some d</span>
+<span id="L96"><a href="#L96">  96</a>   | _ =&gt; none</span>
+<span id="L97"><a href="#L97">  97</a> </span>
+<span id="L98"><a href="#L98">  98</a> /-- **The leader&#x27;s rules** (Figs. 6, 7, 9 of [Bramas2023Chirality]), relative to its heading</span>
+<span id="L99"><a href="#L99">  99</a> (the direction away from the follower): `col` is `true` for `R`; `a`, `l`, `r` tell whether the</span>
+<span id="L100"><a href="#L100"> 100</a> node ahead, on the left, on the right is empty.  The result is the new colour (`true` for `R`)</span>
+<span id="L101"><a href="#L101"> 101</a> and the turn (`0` straight, `3` left, `1` right, as a rotation of the heading). -/</span>
+<span id="L102"><a href="#L102"> 102</a> def lrule (col a l r : Bool) : Option (Bool × Fin 4) :=</span>
+<span id="L103"><a href="#L103"> 103</a>   if !col then</span>
+<span id="L104"><a href="#L104"> 104</a>     if a &amp;&amp; r then some (false, 0)                     -- Fig. 6: `L` straight</span>
+<span id="L105"><a href="#L105"> 105</a>     else if !a &amp;&amp; l &amp;&amp; r then some (false, 3)          -- Fig. 7: `L` turns left at a wall</span>
+<span id="L106"><a href="#L106"> 106</a>     else if !r &amp;&amp; l then some (true, 3)                -- Fig. 7: wall on the right: left, `R`</span>
+<span id="L107"><a href="#L107"> 107</a>     else if !a &amp;&amp; !l &amp;&amp; r then some (true, 1)          -- Fig. 9: corner: right, `R`</span>
+<span id="L108"><a href="#L108"> 108</a>     else none</span>
+<span id="L109"><a href="#L109"> 109</a>   else</span>
+<span id="L110"><a href="#L110"> 110</a>     if a &amp;&amp; l then some (true, 0)                      -- Fig. 6: `R` straight</span>
+<span id="L111"><a href="#L111"> 111</a>     else if !a &amp;&amp; l &amp;&amp; r then some (true, 1)           -- Fig. 7: `R` turns right at a wall</span>
+<span id="L112"><a href="#L112"> 112</a>     else if !l &amp;&amp; r then some (false, 1)               -- Fig. 7: wall on the left: right, `L`</span>
+<span id="L113"><a href="#L113"> 113</a>     else if !a &amp;&amp; !r &amp;&amp; l then some (false, 3)         -- Fig. 9: corner: left, `L`</span>
+<span id="L114"><a href="#L114"> 114</a>     else none</span>
+<span id="L115"><a href="#L115"> 115</a> </span>
+<span id="L116"><a href="#L116"> 116</a> /-- **The rule of `V^one_32`** on a neighbourhood (in the frame of the view): the follower</span>
+<span id="L117"><a href="#L117"> 117</a> steps to the robot it sees; the leader, which sees the follower in the direction `b`, applies</span>
+<span id="L118"><a href="#L118"> 118</a> `lrule` relative to its heading `b + 2` (its left is `b + 1`, its right `b + 3`).  Anything</span>
+<span id="L119"><a href="#L119"> 119</a> else: stay. -/</span>
+<span id="L120"><a href="#L120"> 120</a> def Rr (col : Fin 3) (g : Dir → Cls) : Fin 3 × Move :=</span>
+<span id="L121"><a href="#L121"> 121</a>   match robDir g with</span>
+<span id="L122"><a href="#L122"> 122</a>   | none =&gt; (col, .stay)</span>
+<span id="L123"><a href="#L123"> 123</a>   | some b =&gt;</span>
+<span id="L124"><a href="#L124"> 124</a>     if col = 0 then (0, .step b)</span>
+<span id="L125"><a href="#L125"> 125</a>     else if g b = .robF then</span>
+<span id="L126"><a href="#L126"> 126</a>       match lrule (col = 2) (g (b + 2) = .emp) (g (b + 1) = .emp) (g (b + 3) = .emp) with</span>
+<span id="L127"><a href="#L127"> 127</a>       | some (c&#x27;, t) =&gt; (if c&#x27; then 2 else 1, .step (b + 2 + t))</span>
+<span id="L128"><a href="#L128"> 128</a>       | none =&gt; (col, .stay)</span>
+<span id="L129"><a href="#L129"> 129</a>     else (col, .stay)</span>
+<span id="L130"><a href="#L130"> 130</a> </span>
+<span id="L131"><a href="#L131"> 131</a> /-- A move read through a frame. -/</span>
+<span id="L132"><a href="#L132"> 132</a> def mvMap (ρ : Dir → Dir) (a : Fin 3 × Move) : Fin 3 × Move :=</span>
+<span id="L133"><a href="#L133"> 133</a>   (a.1, match a.2 with</span>
+<span id="L134"><a href="#L134"> 134</a>     | .stay =&gt; .stay</span>
+<span id="L135"><a href="#L135"> 135</a>     | .step d =&gt; .step (ρ d))</span>
+<span id="L136"><a href="#L136"> 136</a> </span>
+<span id="L137"><a href="#L137"> 137</a> /-- A neighbourhood from its four values. -/</span>
+<span id="L138"><a href="#L138"> 138</a> def g4 (a b c d : Cls) : Dir → Cls := fun j =&gt;</span>
+<span id="L139"><a href="#L139"> 139</a>   if j.val = 0 then a else if j.val = 1 then b else if j.val = 2 then c else d</span>
+<span id="L140"><a href="#L140"> 140</a> </span>
+<span id="L141"><a href="#L141"> 141</a> lemma g4_eta (g : Dir → Cls) : g = g4 (g 0) (g 1) (g 2) (g 3) := by</span>
+<span id="L142"><a href="#L142"> 142</a>   funext j</span>
+<span id="L143"><a href="#L143"> 143</a>   fin_cases j &lt;;&gt; rfl</span>
+<span id="L144"><a href="#L144"> 144</a> </span>
+<span id="L145"><a href="#L145"> 145</a> /-- **The rule commutes with the rotations** (checked on all `3 · 4⁴ · 4` cases). -/</span>
+<span id="L146"><a href="#L146"> 146</a> lemma Rr_rot4 : ∀ (col : Fin 3) (a b c d : Cls) (k : Dir),</span>
+<span id="L147"><a href="#L147"> 147</a>     mvMap (rot k) (Rr col (fun j =&gt; g4 a b c d (rot k j))) = Rr col (g4 a b c d) := by</span>
+<span id="L148"><a href="#L148"> 148</a>   decide +kernel</span>
+<span id="L149"><a href="#L149"> 149</a> </span>
+<span id="L150"><a href="#L150"> 150</a> lemma Rr_rot (col : Fin 3) (g : Dir → Cls) (k : Dir) :</span>
+<span id="L151"><a href="#L151"> 151</a>     mvMap (rot k) (Rr col (fun j =&gt; g (rot k j))) = Rr col g := by</span>
+<span id="L152"><a href="#L152"> 152</a>   rw [g4_eta g]</span>
+<span id="L153"><a href="#L153"> 153</a>   exact Rr_rot4 _ _ _ _ _ _</span>
+<span id="L154"><a href="#L154"> 154</a> </span>
+<span id="L155"><a href="#L155"> 155</a> /-! ## The algorithm and frame independence -/</span>
+<span id="L156"><a href="#L156"> 156</a> </span>
+<span id="L157"><a href="#L157"> 157</a> /-- The follower&#x27;s colour, the leader&#x27;s colours. -/</span>
+<span id="L158"><a href="#L158"> 158</a> def colOf (c : Bool) : Fin 3 := if c then 2 else 1</span>
+<span id="L159"><a href="#L159"> 159</a> </span>
+<span id="L160"><a href="#L160"> 160</a> /-- **A state of the walk**: the leader&#x27;s node, its heading (from the follower to the leader)</span>
+<span id="L161"><a href="#L161"> 161</a> and its colour (`true` for `R`). -/</span>
+<span id="L162"><a href="#L162"> 162</a> structure St where</span>
+<span id="L163"><a href="#L163"> 163</a>   p : ℕ × ℕ</span>
+<span id="L164"><a href="#L164"> 164</a>   h : Dir</span>
+<span id="L165"><a href="#L165"> 165</a>   c : Bool</span>
+<span id="L166"><a href="#L166"> 166</a> </span>
+<span id="L167"><a href="#L167"> 167</a> /-- The node behind `p` for the heading `h` (where the follower is). -/</span>
+<span id="L168"><a href="#L168"> 168</a> def back (p : ℕ × ℕ) (h : Dir) : ℕ × ℕ :=</span>
+<span id="L169"><a href="#L169"> 169</a>   if h.val = 0 then (p.1 + 1, p.2) else if h.val = 1 then (p.1, p.2 - 1)</span>
+<span id="L170"><a href="#L170"> 170</a>   else if h.val = 2 then (p.1 - 1, p.2) else (p.1, p.2 + 1)</span>
+<span id="L171"><a href="#L171"> 171</a> </span>
+<span id="L172"><a href="#L172"> 172</a> /-- The configuration of a state: robot `0`, the follower (colour `F`), behind the leader,</span>
+<span id="L173"><a href="#L173"> 173</a> robot `1`. -/</span>
+<span id="L174"><a href="#L174"> 174</a> def cfg (s : St) : GConfig 3 2 := fun i =&gt;</span>
+<span id="L175"><a href="#L175"> 175</a>   if i = 0 then ⟨back s.p s.h, 0⟩ else ⟨s.p, colOf s.c⟩</span>
+<span id="L176"><a href="#L176"> 176</a> </span>
+<span id="L177"><a href="#L177"> 177</a> /-- The start: the leader `L` on `(1, 0)`, the follower `F` on `(0, 0)` above it. -/</span>
+<span id="L178"><a href="#L178"> 178</a> def s0 : St := ⟨(1, 0), 2, false⟩</span>
+<span id="L179"><a href="#L179"> 179</a> </span>
+<span id="L180"><a href="#L180"> 180</a> /-- **`V^one_32`** in the model: two robots, three colours, the rule `Rr` on the classes of the</span>
+<span id="L181"><a href="#L181"> 181</a> canonical view, the start `s0` on every grid. -/</span>
+<span id="L182"><a href="#L182"> 182</a> def vOne32 : GridAlgo where</span>
+<span id="L183"><a href="#L183"> 183</a>   robots := 2</span>
+<span id="L184"><a href="#L184"> 184</a>   colours := 3</span>
+<span id="L185"><a href="#L185"> 185</a>   robots_pos := by norm_num</span>
+<span id="L186"><a href="#L186"> 186</a>   colours_pos := by norm_num</span>
+<span id="L187"><a href="#L187"> 187</a>   rule v := Rr v.own (fun j =&gt; cls (v.nb j))</span>
+<span id="L188"><a href="#L188"> 188</a>   start _ _ := cfg s0</span>
+<span id="L189"><a href="#L189"> 189</a> </span>
+<span id="L190"><a href="#L190"> 190</a> lemma rots_rot {ρ : Dir → Dir} (h : ρ ∈ rots) : ∃ k, ρ = rot k := by</span>
+<span id="L191"><a href="#L191"> 191</a>   simp only [rots, List.mem_cons, List.not_mem_nil, or_false] at h</span>
+<span id="L192"><a href="#L192"> 192</a>   rcases h with rfl | rfl | rfl | rfl &lt;;&gt; exact ⟨_, rfl⟩</span>
+<span id="L193"><a href="#L193"> 193</a> </span>
+<span id="L194"><a href="#L194"> 194</a> lemma moveG_mvMap (m n : ℕ) (pos : ℕ × ℕ) (a : Fin 3 × Move) (ρ : Dir → Dir) :</span>
+<span id="L195"><a href="#L195"> 195</a>     moveG m n pos a ρ = moveG m n pos (mvMap ρ a) id := by</span>
+<span id="L196"><a href="#L196"> 196</a>   obtain ⟨c, mv⟩ := a</span>
+<span id="L197"><a href="#L197"> 197</a>   cases mv &lt;;&gt; rfl</span>
+<span id="L198"><a href="#L198"> 198</a> </span>
+<span id="L199"><a href="#L199"> 199</a> /-- **Frame independence**: the robot&#x27;s move in the world, under any admissible rotation, is</span>
+<span id="L200"><a href="#L200"> 200</a> the rule applied to its neighbourhood in the world frame. -/</span>
+<span id="L201"><a href="#L201"> 201</a> lemma world_move&#x27; (m n : ℕ) (pos : ℕ × ℕ) (col : Fin 3) (N : Dir → GCell) (ρ : Dir → Dir)</span>
+<span id="L202"><a href="#L202"> 202</a>     (hρ : ρ ∈ rots) :</span>
+<span id="L203"><a href="#L203"> 203</a>     moveG m n pos (Rr col (fun j =&gt; cls (N (ρ j)))) ρ =</span>
+<span id="L204"><a href="#L204"> 204</a>       moveG m n pos (Rr col (fun d =&gt; cls (N d))) id := by</span>
+<span id="L205"><a href="#L205"> 205</a>   obtain ⟨k, rfl⟩ := rots_rot hρ</span>
+<span id="L206"><a href="#L206"> 206</a>   rw [moveG_mvMap, Rr_rot col (fun d =&gt; cls (N d)) k]</span>
+<span id="L207"><a href="#L207"> 207</a> </span>
+<span id="L208"><a href="#L208"> 208</a> lemma world_move (m n : ℕ) (pos : ℕ × ℕ) (col : Fin 3) (N : Dir → GCell) (ρ : Dir → Dir)</span>
+<span id="L209"><a href="#L209"> 209</a>     (hρ : ρ ∈ rots) (hreal : ∀ j, N (ρ j) = canonR N j) :</span>
+<span id="L210"><a href="#L210"> 210</a>     moveG m n pos (Rr col (fun j =&gt; cls (canonR N j))) ρ =</span>
+<span id="L211"><a href="#L211"> 211</a>       moveG m n pos (Rr col (fun d =&gt; cls (N d))) id := by</span>
+<span id="L212"><a href="#L212"> 212</a>   have : (fun j =&gt; cls (canonR N j)) = fun j =&gt; cls (N (ρ j)) := by</span>
+<span id="L213"><a href="#L213"> 213</a>     funext j; rw [← hreal j]</span>
+<span id="L214"><a href="#L214"> 214</a>   rw [this, world_move&#x27; m n pos col N ρ hρ]</span>
+<span id="L215"><a href="#L215"> 215</a> </span>
+<span id="L216"><a href="#L216"> 216</a> /-- **The step in the world frame**: every robot applies the rule to its neighbourhood as it</span>
+<span id="L217"><a href="#L217"> 217</a> is in the world. -/</span>
+<span id="L218"><a href="#L218"> 218</a> def wstep (m n : ℕ) (c : GConfig 3 2) : GConfig 3 2 := fun i =&gt;</span>
+<span id="L219"><a href="#L219"> 219</a>   moveG m n (c i).pos (Rr (c i).col (fun d =&gt; cls (nbhdG m n c (c i).pos d))) id</span>
+<span id="L220"><a href="#L220"> 220</a> </span>
+<span id="L221"><a href="#L221"> 221</a> /-- The step of `vOne32` (`φ = 1`) in the world frame. -/</span>
+<span id="L222"><a href="#L222"> 222</a> lemma stepC_world (m n : ℕ) (σ : Fin vOne32.robots → Dir → Dir) (c : GConfig 3 2)</span>
+<span id="L223"><a href="#L223"> 223</a>     (hσ : ∀ i, σ i ∈ rots ∧ ∀ j, nbhdG m n c (c i).pos (σ i j) = canonR (nbhdG m n c (c i).pos) j)</span>
+<span id="L224"><a href="#L224"> 224</a>     :</span>
+<span id="L225"><a href="#L225"> 225</a>     stepC vOne32 m n σ c = wstep m n c :=</span>
+<span id="L226"><a href="#L226"> 226</a>   funext fun i =&gt; world_move m n _ _ _ _ (hσ i).1 (hσ i).2</span>
+<span id="L227"><a href="#L227"> 227</a> </span>
+<span id="L228"><a href="#L228"> 228</a> /-! ## The contents seen by the two robots -/</span>
+<span id="L229"><a href="#L229"> 229</a> </span>
+<span id="L230"><a href="#L230"> 230</a> lemma countG_two {k : ℕ} (c : GConfig k 2) (q : ℕ × ℕ) (j : Fin k) :</span>
+<span id="L231"><a href="#L231"> 231</a>     countG c q j = (if (c 0).pos = q ∧ (c 0).col = j then 1 else 0) +</span>
+<span id="L232"><a href="#L232"> 232</a>       (if (c 1).pos = q ∧ (c 1).col = j then 1 else 0) := by</span>
+<span id="L233"><a href="#L233"> 233</a>   unfold countG</span>
+<span id="L234"><a href="#L234"> 234</a>   rw [Finset.card_filter, Fin.sum_univ_two]</span>
+<span id="L235"><a href="#L235"> 235</a> </span>
+<span id="L236"><a href="#L236"> 236</a> /-- The class of a node in the configuration of a state whose two robots are apart. -/</span>
+<span id="L237"><a href="#L237"> 237</a> lemma cls_cfg (s : St) (hne : back s.p s.h ≠ s.p) (q : ℕ × ℕ) :</span>
+<span id="L238"><a href="#L238"> 238</a>     cls (contentG (cfg s) q) =</span>
+<span id="L239"><a href="#L239"> 239</a>       if q = back s.p s.h then .robF else if q = s.p then .robX else .emp := by</span>
+<span id="L240"><a href="#L240"> 240</a>   obtain ⟨p, h, c⟩ := s</span>
+<span id="L241"><a href="#L241"> 241</a>   simp only at hne ⊢</span>
+<span id="L242"><a href="#L242"> 242</a>   unfold contentG</span>
+<span id="L243"><a href="#L243"> 243</a>   simp only [List.ofFn_succ, List.ofFn_zero, countG_two, cfg]</span>
+<span id="L244"><a href="#L244"> 244</a>   by_cases h1 : q = back p h</span>
+<span id="L245"><a href="#L245"> 245</a>   · subst h1</span>
+<span id="L246"><a href="#L246"> 246</a>     have h2 : ¬ p = back p h := fun e =&gt; hne e.symm</span>
+<span id="L247"><a href="#L247"> 247</a>     cases c &lt;;&gt; simp [h2, colOf, cls]</span>
+<span id="L248"><a href="#L248"> 248</a>   · by_cases h2 : q = p</span>
+<span id="L249"><a href="#L249"> 249</a>     · subst h2</span>
+<span id="L250"><a href="#L250"> 250</a>       have h3 : ¬ q = back q h := fun e =&gt; hne e.symm</span>
+<span id="L251"><a href="#L251"> 251</a>       cases c &lt;;&gt; simp [hne, h3, colOf, cls]</span>
+<span id="L252"><a href="#L252"> 252</a>     · have h3 : ¬ back p h = q := fun e =&gt; h1 e.symm</span>
+<span id="L253"><a href="#L253"> 253</a>       have h4 : ¬ p = q := fun e =&gt; h2 e.symm</span>
+<span id="L254"><a href="#L254"> 254</a>       simp [h1, h2, h3, h4, cls]</span>
+<span id="L255"><a href="#L255"> 255</a> </span>
+<span id="L256"><a href="#L256"> 256</a> /-! ## Neighbours on the grid -/</span>
+<span id="L257"><a href="#L257"> 257</a> </span>
+<span id="L258"><a href="#L258"> 258</a> /-- The neighbour in the direction `d` exists. -/</span>
+<span id="L259"><a href="#L259"> 259</a> def ex (m n : ℕ) (p : ℕ × ℕ) (d : Dir) : Bool := (nbrPos m n p d).isSome</span>
+<span id="L260"><a href="#L260"> 260</a> </span>
+<span id="L261"><a href="#L261"> 261</a> lemma nbr_cases (m n : ℕ) (x q : ℕ × ℕ) (d : Dir) (h : nbrPos m n x d = some q) :</span>
+<span id="L262"><a href="#L262"> 262</a>     q.1 &lt; m ∧ q.2 &lt; n ∧</span>
+<span id="L263"><a href="#L263"> 263</a>       ((d = 0 ∧ q.1 + 1 = x.1 ∧ q.2 = x.2) ∨ (d = 1 ∧ q.1 = x.1 ∧ q.2 = x.2 + 1) ∨</span>
+<span id="L264"><a href="#L264"> 264</a>         (d = 2 ∧ q.1 = x.1 + 1 ∧ q.2 = x.2) ∨ (d = 3 ∧ q.1 = x.1 ∧ q.2 + 1 = x.2)) := by</span>
+<span id="L265"><a href="#L265"> 265</a>   obtain ⟨a, b⟩ := x</span>
+<span id="L266"><a href="#L266"> 266</a>   obtain ⟨u, v⟩ := q</span>
+<span id="L267"><a href="#L267"> 267</a>   fin_cases d &lt;;&gt; simp only [nbrPos] at h &lt;;&gt; split_ifs at h &lt;;&gt; simp_all &lt;;&gt; omega</span>
+<span id="L268"><a href="#L268"> 268</a> </span>
+<span id="L269"><a href="#L269"> 269</a> lemma nbr_ne_self {m n : ℕ} {x q : ℕ × ℕ} {d : Dir} (h : nbrPos m n x d = some q) : q ≠ x := by</span>
+<span id="L270"><a href="#L270"> 270</a>   obtain ⟨-, -, h⟩ := nbr_cases m n x q d h</span>
+<span id="L271"><a href="#L271"> 271</a>   intro e; subst e</span>
+<span id="L272"><a href="#L272"> 272</a>   omega</span>
+<span id="L273"><a href="#L273"> 273</a> </span>
+<span id="L274"><a href="#L274"> 274</a> lemma nbr_inj {m n : ℕ} {x q : ℕ × ℕ} {d d&#x27; : Dir} (h : nbrPos m n x d = some q)</span>
+<span id="L275"><a href="#L275"> 275</a>     (h&#x27; : nbrPos m n x d&#x27; = some q) : d = d&#x27; := by</span>
+<span id="L276"><a href="#L276"> 276</a>   obtain ⟨-, -, h⟩ := nbr_cases m n x q d h</span>
+<span id="L277"><a href="#L277"> 277</a>   obtain ⟨-, -, h&#x27;⟩ := nbr_cases m n x q d&#x27; h&#x27;</span>
+<span id="L278"><a href="#L278"> 278</a>   rcases h with ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ &lt;;&gt;</span>
+<span id="L279"><a href="#L279"> 279</a>   rcases h&#x27; with ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ &lt;;&gt; first | rfl | omega</span>
+<span id="L280"><a href="#L280"> 280</a> </span>
+<span id="L281"><a href="#L281"> 281</a> lemma nbr_back {m n : ℕ} {x q : ℕ × ℕ} {d : Dir} (h : nbrPos m n x d = some q) :</span>
+<span id="L282"><a href="#L282"> 282</a>     back q d = x := by</span>
+<span id="L283"><a href="#L283"> 283</a>   obtain ⟨-, -, h⟩ := nbr_cases m n x q d h</span>
+<span id="L284"><a href="#L284"> 284</a>   obtain ⟨a, b⟩ := x</span>
+<span id="L285"><a href="#L285"> 285</a>   obtain ⟨u, v⟩ := q</span>
+<span id="L286"><a href="#L286"> 286</a>   rcases h with ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ | ⟨rfl, _⟩ &lt;;&gt; simp [back] &lt;;&gt; omega</span>
+<span id="L287"><a href="#L287"> 287</a> </span>
+<span id="L288"><a href="#L288"> 288</a> lemma nbr_opp {m n : ℕ} {x q : ℕ × ℕ} {d : Dir} (hx1 : x.1 &lt; m) (hx2 : x.2 &lt; n)</span>
+<span id="L289"><a href="#L289"> 289</a>     (h : nbrPos m n x d = some q) : nbrPos m n q (d + 2) = some x := by</span>
+<span id="L290"><a href="#L290"> 290</a>   obtain ⟨-, -, h⟩ := nbr_cases m n x q d h</span>
+<span id="L291"><a href="#L291"> 291</a>   obtain ⟨a, b⟩ := x</span>
+<span id="L292"><a href="#L292"> 292</a>   obtain ⟨u, v⟩ := q</span>
+<span id="L293"><a href="#L293"> 293</a>   simp only at hx1 hx2</span>
+<span id="L294"><a href="#L294"> 294</a>   rcases h with ⟨rfl, h1, h2⟩ | ⟨rfl, h1, h2⟩ | ⟨rfl, h1, h2⟩ | ⟨rfl, h1, h2⟩ &lt;;&gt;</span>
+<span id="L295"><a href="#L295"> 295</a>     simp only [nbrPos] &lt;;&gt; simp only [show ((0 : Dir) + 2) = 2 from rfl,</span>
+<span id="L296"><a href="#L296"> 296</a>       show ((1 : Dir) + 2) = 3 from rfl, show ((2 : Dir) + 2) = 0 from rfl,</span>
+<span id="L297"><a href="#L297"> 297</a>       show ((3 : Dir) + 2) = 1 from rfl] &lt;;&gt; simp &lt;;&gt; (try split_ifs) &lt;;&gt; simp_all</span>
+<span id="L298"><a href="#L298"> 298</a> </span>
+<span id="L299"><a href="#L299"> 299</a> lemma ex_some {m n : ℕ} {x : ℕ × ℕ} {d : Dir} (h : ex m n x d = true) :</span>
+<span id="L300"><a href="#L300"> 300</a>     ∃ q, nbrPos m n x d = some q := by</span>
+<span id="L301"><a href="#L301"> 301</a>   unfold ex at h</span>
+<span id="L302"><a href="#L302"> 302</a>   exact Option.isSome_iff_exists.mp h</span>
+<span id="L303"><a href="#L303"> 303</a> </span>
+<span id="L304"><a href="#L304"> 304</a> /-- On a grid with two rows and two columns, a node has a neighbour in one of two opposite</span>
+<span id="L305"><a href="#L305"> 305</a> directions. -/</span>
+<span id="L306"><a href="#L306"> 306</a> lemma ex_opp (m n : ℕ) (hm : 2 ≤ m) (hn : 2 ≤ n) (x : ℕ × ℕ) (hx1 : x.1 &lt; m) (hx2 : x.2 &lt; n)</span>
+<span id="L307"><a href="#L307"> 307</a>     (d : Dir) : ex m n x d = true ∨ ex m n x (d + 2) = true := by</span>
+<span id="L308"><a href="#L308"> 308</a>   obtain ⟨a, b⟩ := x</span>
+<span id="L309"><a href="#L309"> 309</a>   simp only at hx1 hx2</span>
+<span id="L310"><a href="#L310"> 310</a>   unfold ex</span>
+<span id="L311"><a href="#L311"> 311</a>   fin_cases d</span>
+<span id="L312"><a href="#L312"> 312</a>   · by_cases ha : a = 0</span>
+<span id="L313"><a href="#L313"> 313</a>     · right; subst ha; simp [nbrPos]; omega</span>
+<span id="L314"><a href="#L314"> 314</a>     · left; simp [nbrPos, ha]; omega</span>
+<span id="L315"><a href="#L315"> 315</a>   · by_cases hb : b + 1 &lt; n</span>
+<span id="L316"><a href="#L316"> 316</a>     · left; simp [nbrPos, hb, hx1]</span>
+<span id="L317"><a href="#L317"> 317</a>     · right</span>
+<span id="L318"><a href="#L318"> 318</a>       have hb0 : b ≠ 0 := by omega</span>
+<span id="L319"><a href="#L319"> 319</a>       simp [nbrPos, hb0, hx1]; omega</span>
+<span id="L320"><a href="#L320"> 320</a>   · by_cases ha : a + 1 &lt; m</span>
+<span id="L321"><a href="#L321"> 321</a>     · left; simp [nbrPos, ha, hx2]</span>
+<span id="L322"><a href="#L322"> 322</a>     · right</span>
+<span id="L323"><a href="#L323"> 323</a>       have ha0 : a ≠ 0 := by omega</span>
+<span id="L324"><a href="#L324"> 324</a>       simp [nbrPos, ha0, hx2]; omega</span>
+<span id="L325"><a href="#L325"> 325</a>   · by_cases hb : b = 0</span>
+<span id="L326"><a href="#L326"> 326</a>     · right; subst hb; simp [nbrPos]; omega</span>
+<span id="L327"><a href="#L327"> 327</a>     · left; simp [nbrPos, hb]; omega</span>
+<span id="L328"><a href="#L328"> 328</a> </span>
+<span id="L329"><a href="#L329"> 329</a> /-! ## One round: the walk of the leader -/</span>
+<span id="L330"><a href="#L330"> 330</a> </span>
+<span id="L331"><a href="#L331"> 331</a> /-- **The two robots are adjacent**: the leader is on the grid and the follower is its</span>
+<span id="L332"><a href="#L332"> 332</a> neighbour behind it. -/</span>
+<span id="L333"><a href="#L333"> 333</a> def Valid (m n : ℕ) (s : St) : Prop :=</span>
+<span id="L334"><a href="#L334"> 334</a>   s.p.1 &lt; m ∧ s.p.2 &lt; n ∧ nbrPos m n s.p (s.h + 2) = some (back s.p s.h)</span>
+<span id="L335"><a href="#L335"> 335</a> </span>
+<span id="L336"><a href="#L336"> 336</a> /-- **The walk of the leader**: the rule `lrule` on the neighbours ahead, on the left, on the</span>
+<span id="L337"><a href="#L337"> 337</a> right. -/</span>
+<span id="L338"><a href="#L338"> 338</a> def nextA (m n : ℕ) (s : St) : St :=</span>
+<span id="L339"><a href="#L339"> 339</a>   match lrule s.c (ex m n s.p s.h) (ex m n s.p (s.h + 3)) (ex m n s.p (s.h + 1)) with</span>
+<span id="L340"><a href="#L340"> 340</a>   | some (c&#x27;, t) =&gt;</span>
+<span id="L341"><a href="#L341"> 341</a>     match nbrPos m n s.p (s.h + t) with</span>
+<span id="L342"><a href="#L342"> 342</a>     | some q =&gt; ⟨q, s.h + t, c&#x27;⟩</span>
+<span id="L343"><a href="#L343"> 343</a>     | none =&gt; s</span>
+<span id="L344"><a href="#L344"> 344</a>   | none =&gt; s</span>
+<span id="L345"><a href="#L345"> 345</a> </span>
+<span id="L346"><a href="#L346"> 346</a> lemma nextA_of {m n : ℕ} {s : St} {c&#x27; : Bool} {t : Fin 4} {q : ℕ × ℕ}</span>
+<span id="L347"><a href="#L347"> 347</a>     (h1 : lrule s.c (ex m n s.p s.h) (ex m n s.p (s.h + 3)) (ex m n s.p (s.h + 1)) =</span>
+<span id="L348"><a href="#L348"> 348</a>       some (c&#x27;, t))</span>
+<span id="L349"><a href="#L349"> 349</a>     (h2 : nbrPos m n s.p (s.h + t) = some q) : nextA m n s = ⟨q, s.h + t, c&#x27;⟩ := by</span>
+<span id="L350"><a href="#L350"> 350</a>   unfold nextA</span>
+<span id="L351"><a href="#L351"> 351</a>   rw [h1]</span>
+<span id="L352"><a href="#L352"> 352</a>   simp only [h2]</span>
+<span id="L353"><a href="#L353"> 353</a> </span>
+<span id="L354"><a href="#L354"> 354</a> lemma lrule_total : ∀ c a l r : Bool, (l = true ∨ r = true) → lrule c a l r ≠ none := by</span>
+<span id="L355"><a href="#L355"> 355</a>   decide</span>
+<span id="L356"><a href="#L356"> 356</a> </span>
+<span id="L357"><a href="#L357"> 357</a> lemma lrule_dir : ∀ (c a l r c&#x27; : Bool) (t : Fin 4), lrule c a l r = some (c&#x27;, t) →</span>
+<span id="L358"><a href="#L358"> 358</a>     (t = 0 ∧ a = true) ∨ (t = 3 ∧ l = true) ∨ (t = 1 ∧ r = true) := by</span>
+<span id="L359"><a href="#L359"> 359</a>   decide</span>
+<span id="L360"><a href="#L360"> 360</a> </span>
+<span id="L361"><a href="#L361"> 361</a> /-- The world classes of the follower&#x27;s neighbours. -/</span>
+<span id="L362"><a href="#L362"> 362</a> def gF (e : Dir → Bool) (h : Dir) : Dir → Cls := fun d =&gt;</span>
+<span id="L363"><a href="#L363"> 363</a>   if d = h then .robX else if e d then .emp else .wall</span>
+<span id="L364"><a href="#L364"> 364</a> </span>
+<span id="L365"><a href="#L365"> 365</a> /-- The world classes of the leader&#x27;s neighbours. -/</span>
+<span id="L366"><a href="#L366"> 366</a> def gL (e : Dir → Bool) (h : Dir) : Dir → Cls := fun d =&gt;</span>
+<span id="L367"><a href="#L367"> 367</a>   if d = h + 2 then .robF else if e d then .emp else .wall</span>
+<span id="L368"><a href="#L368"> 368</a> </span>
+<span id="L369"><a href="#L369"> 369</a> def e4 (a b c d : Bool) : Dir → Bool := fun j =&gt;</span>
+<span id="L370"><a href="#L370"> 370</a>   if j.val = 0 then a else if j.val = 1 then b else if j.val = 2 then c else d</span>
+<span id="L371"><a href="#L371"> 371</a> </span>
+<span id="L372"><a href="#L372"> 372</a> lemma e4_eta (e : Dir → Bool) : e = e4 (e 0) (e 1) (e 2) (e 3) := by</span>
+<span id="L373"><a href="#L373"> 373</a>   funext j</span>
+<span id="L374"><a href="#L374"> 374</a>   fin_cases j &lt;;&gt; rfl</span>
+<span id="L375"><a href="#L375"> 375</a> </span>
+<span id="L376"><a href="#L376"> 376</a> lemma Rr_gF4 : ∀ (h : Dir) (a b c d : Bool), Rr 0 (gF (e4 a b c d) h) = (0, .step h) := by</span>
+<span id="L377"><a href="#L377"> 377</a>   decide +kernel</span>
+<span id="L378"><a href="#L378"> 378</a> </span>
+<span id="L379"><a href="#L379"> 379</a> lemma Rr_gL4 : ∀ (h : Dir) (col a b c d : Bool),</span>
+<span id="L380"><a href="#L380"> 380</a>     Rr (colOf col) (gL (e4 a b c d) h) =</span>
+<span id="L381"><a href="#L381"> 381</a>       match lrule col (e4 a b c d h) (e4 a b c d (h + 3)) (e4 a b c d (h + 1)) with</span>
+<span id="L382"><a href="#L382"> 382</a>       | some (c&#x27;, t) =&gt; (colOf c&#x27;, .step (h + t))</span>
+<span id="L383"><a href="#L383"> 383</a>       | none =&gt; (colOf col, .stay) := by</span>
+<span id="L384"><a href="#L384"> 384</a>   decide +kernel</span>
+<span id="L385"><a href="#L385"> 385</a> </span>
+<span id="L386"><a href="#L386"> 386</a> lemma Rr_gF (e : Dir → Bool) (h : Dir) : Rr 0 (gF e h) = (0, .step h) := by</span>
+<span id="L387"><a href="#L387"> 387</a>   rw [e4_eta e]; exact Rr_gF4 _ _ _ _ _</span>
+<span id="L388"><a href="#L388"> 388</a> </span>
+<span id="L389"><a href="#L389"> 389</a> lemma Rr_gL (e : Dir → Bool) (h : Dir) (col : Bool) :</span>
+<span id="L390"><a href="#L390"> 390</a>     Rr (colOf col) (gL e h) =</span>
+<span id="L391"><a href="#L391"> 391</a>       match lrule col (e h) (e (h + 3)) (e (h + 1)) with</span>
+<span id="L392"><a href="#L392"> 392</a>       | some (c&#x27;, t) =&gt; (colOf c&#x27;, .step (h + t))</span>
+<span id="L393"><a href="#L393"> 393</a>       | none =&gt; (colOf col, .stay) := by</span>
+<span id="L394"><a href="#L394"> 394</a>   rw [e4_eta e]; exact Rr_gL4 _ _ _ _ _ _</span>
+<span id="L395"><a href="#L395"> 395</a> </span>
+<span id="L396"><a href="#L396"> 396</a> lemma dir_add2 : ∀ h : Dir, h + 2 + 2 = h := by decide</span>
+<span id="L397"><a href="#L397"> 397</a> </span>
+<span id="L398"><a href="#L398"> 398</a> /-- **One round in the world frame is one step of the walk**, and the two robots stay</span>
+<span id="L399"><a href="#L399"> 399</a> adjacent. -/</span>
+<span id="L400"><a href="#L400"> 400</a> theorem wstep_cfg (m n : ℕ) (hm : 2 ≤ m) (hn : 2 ≤ n) (s : St) (hv : Valid m n s) :</span>
+<span id="L401"><a href="#L401"> 401</a>     wstep m n (cfg s) = cfg (nextA m n s) ∧ Valid m n (nextA m n s) := by</span>
+<span id="L402"><a href="#L402"> 402</a>   obtain ⟨hp1, hp2, hb⟩ := hv</span>
+<span id="L403"><a href="#L403"> 403</a>   set b := back s.p s.h with hbdef</span>
+<span id="L404"><a href="#L404"> 404</a>   have hb1 : b.1 &lt; m ∧ b.2 &lt; n := ⟨(nbr_cases m n _ _ _ hb).1, (nbr_cases m n _ _ _ hb).2.1⟩</span>
+<span id="L405"><a href="#L405"> 405</a>   have hbp : nbrPos m n b s.h = some s.p := by</span>
+<span id="L406"><a href="#L406"> 406</a>     have := nbr_opp hp1 hp2 hb</span>
+<span id="L407"><a href="#L407"> 407</a>     rwa [dir_add2] at this</span>
+<span id="L408"><a href="#L408"> 408</a>   have hne : b ≠ s.p := nbr_ne_self hb</span>
+<span id="L409"><a href="#L409"> 409</a>   -- the next state</span>
+<span id="L410"><a href="#L410"> 410</a>   obtain ⟨⟨c&#x27;, t⟩, hl⟩ : ∃ r, lrule s.c (ex m n s.p s.h) (ex m n s.p (s.h + 3))</span>
+<span id="L411"><a href="#L411"> 411</a>       (ex m n s.p (s.h + 1)) = some r := by</span>
+<span id="L412"><a href="#L412"> 412</a>     apply Option.ne_none_iff_exists&#x27;.mp</span>
+<span id="L413"><a href="#L413"> 413</a>     apply lrule_total</span>
+<span id="L414"><a href="#L414"> 414</a>     rcases ex_opp m n hm hn s.p hp1 hp2 (s.h + 1) with h | h</span>
+<span id="L415"><a href="#L415"> 415</a>     · exact Or.inr h</span>
+<span id="L416"><a href="#L416"> 416</a>     · left; rwa [show s.h + 1 + 2 = s.h + 3 by</span>
+<span id="L417"><a href="#L417"> 417</a>         generalize s.h = x; revert x; decide] at h</span>
+<span id="L418"><a href="#L418"> 418</a>   obtain ⟨q, hq⟩ : ∃ q, nbrPos m n s.p (s.h + t) = some q := by</span>
+<span id="L419"><a href="#L419"> 419</a>     apply ex_some</span>
+<span id="L420"><a href="#L420"> 420</a>     rcases lrule_dir _ _ _ _ _ _ hl with ⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩</span>
+<span id="L421"><a href="#L421"> 421</a>     · simpa using h</span>
+<span id="L422"><a href="#L422"> 422</a>     · exact h</span>
+<span id="L423"><a href="#L423"> 423</a>     · exact h</span>
+<span id="L424"><a href="#L424"> 424</a>   have hnext := nextA_of hl hq</span>
+<span id="L425"><a href="#L425"> 425</a>   -- the classes of the neighbourhoods</span>
+<span id="L426"><a href="#L426"> 426</a>   have hF : (fun d =&gt; cls (nbhdG m n (cfg s) b d)) = gF (ex m n b) s.h := by</span>
+<span id="L427"><a href="#L427"> 427</a>     funext d</span>
+<span id="L428"><a href="#L428"> 428</a>     unfold gF nbhdG</span>
+<span id="L429"><a href="#L429"> 429</a>     by_cases hd : d = s.h</span>
+<span id="L430"><a href="#L430"> 430</a>     · subst hd; rw [hbp]; simp [cls_cfg s hne, hne.symm, ← hbdef]</span>
+<span id="L431"><a href="#L431"> 431</a>     · cases hx : nbrPos m n b d with</span>
+<span id="L432"><a href="#L432"> 432</a>       | none =&gt; simp [hd, ex, hx, cls]</span>
+<span id="L433"><a href="#L433"> 433</a>       | some x =&gt;</span>
+<span id="L434"><a href="#L434"> 434</a>         have h1 : x ≠ b := nbr_ne_self hx</span>
+<span id="L435"><a href="#L435"> 435</a>         have h2 : x ≠ s.p := fun e =&gt; hd (nbr_inj hx (e ▸ hbp))</span>
+<span id="L436"><a href="#L436"> 436</a>         simp [hd, ex, hx, cls_cfg s hne, ← hbdef, h1, h2]</span>
+<span id="L437"><a href="#L437"> 437</a>   have hL : (fun d =&gt; cls (nbhdG m n (cfg s) s.p d)) = gL (ex m n s.p) s.h := by</span>
+<span id="L438"><a href="#L438"> 438</a>     funext d</span>
+<span id="L439"><a href="#L439"> 439</a>     unfold gL nbhdG</span>
+<span id="L440"><a href="#L440"> 440</a>     by_cases hd : d = s.h + 2</span>
+<span id="L441"><a href="#L441"> 441</a>     · subst hd; rw [hb]; simp [cls_cfg s hne, ← hbdef]</span>
+<span id="L442"><a href="#L442"> 442</a>     · cases hx : nbrPos m n s.p d with</span>
+<span id="L443"><a href="#L443"> 443</a>       | none =&gt; simp [hd, ex, hx, cls]</span>
+<span id="L444"><a href="#L444"> 444</a>       | some x =&gt;</span>
+<span id="L445"><a href="#L445"> 445</a>         have h1 : x ≠ s.p := nbr_ne_self hx</span>
+<span id="L446"><a href="#L446"> 446</a>         have h2 : x ≠ b := fun e =&gt; hd (nbr_inj hx (e ▸ hb))</span>
+<span id="L447"><a href="#L447"> 447</a>         simp [hd, ex, hx, cls_cfg s hne, ← hbdef, h1, h2]</span>
+<span id="L448"><a href="#L448"> 448</a>   refine ⟨?_, ?_⟩</span>
+<span id="L449"><a href="#L449"> 449</a>   · funext i</span>
+<span id="L450"><a href="#L450"> 450</a>     fin_cases i</span>
+<span id="L451"><a href="#L451"> 451</a>     · show moveG m n b (Rr 0 (fun d =&gt; cls (nbhdG m n (cfg s) b d))) id = _</span>
+<span id="L452"><a href="#L452"> 452</a>       rw [hF, Rr_gF, hnext]</span>
+<span id="L453"><a href="#L453"> 453</a>       simp only [moveG, id, hbp, cfg]</span>
+<span id="L454"><a href="#L454"> 454</a>       rw [nbr_back hq]</span>
+<span id="L455"><a href="#L455"> 455</a>       rfl</span>
+<span id="L456"><a href="#L456"> 456</a>     · show moveG m n s.p (Rr (colOf s.c) (fun d =&gt; cls (nbhdG m n (cfg s) s.p d))) id = _</span>
+<span id="L457"><a href="#L457"> 457</a>       rw [hL, Rr_gL, hl, hnext]</span>
+<span id="L458"><a href="#L458"> 458</a>       simp only [moveG, id, hq, cfg]</span>
+<span id="L459"><a href="#L459"> 459</a>       rfl</span>
+<span id="L460"><a href="#L460"> 460</a>   · rw [hnext]</span>
+<span id="L461"><a href="#L461"> 461</a>     obtain ⟨hq1, hq2, -⟩ := nbr_cases m n _ _ _ hq</span>
+<span id="L462"><a href="#L462"> 462</a>     refine ⟨hq1, hq2, ?_⟩</span>
+<span id="L463"><a href="#L463"> 463</a>     simp only</span>
+<span id="L464"><a href="#L464"> 464</a>     rw [nbr_back hq]</span>
+<span id="L465"><a href="#L465"> 465</a>     exact nbr_opp hp1 hp2 hq</span>
+<span id="L466"><a href="#L466"> 466</a> </span>
+<span id="L467"><a href="#L467"> 467</a> </span>
+<span id="L468"><a href="#L468"> 468</a> /-! ## The walk -/</span>
+<span id="L469"><a href="#L469"> 469</a> </span>
+<span id="L470"><a href="#L470"> 470</a> section walk</span>
+<span id="L471"><a href="#L471"> 471</a> </span>
+<span id="L472"><a href="#L472"> 472</a> variable {m n : ℕ}</span>
+<span id="L473"><a href="#L473"> 473</a> </span>
+<span id="L474"><a href="#L474"> 474</a> lemma nb0 {r x : ℕ} (h : 1 ≤ r) (hr : r &lt; m) (hx : x &lt; n) :</span>
+<span id="L475"><a href="#L475"> 475</a>     nbrPos m n (r, x) 0 = some (r - 1, x) := by</span>
+<span id="L476"><a href="#L476"> 476</a>   have : r ≠ 0 := by omega</span>
+<span id="L477"><a href="#L477"> 477</a>   simp [nbrPos, this, hx]; omega</span>
+<span id="L478"><a href="#L478"> 478</a> </span>
+<span id="L479"><a href="#L479"> 479</a> lemma nb1 {r x : ℕ} (hr : r &lt; m) (h : x + 1 &lt; n) : nbrPos m n (r, x) 1 = some (r, x + 1) := by</span>
+<span id="L480"><a href="#L480"> 480</a>   simp [nbrPos, hr, h]</span>
+<span id="L481"><a href="#L481"> 481</a> </span>
+<span id="L482"><a href="#L482"> 482</a> lemma nb2 {r x : ℕ} (h : r + 1 &lt; m) (hx : x &lt; n) : nbrPos m n (r, x) 2 = some (r + 1, x) := by</span>
+<span id="L483"><a href="#L483"> 483</a>   simp [nbrPos, h, hx]</span>
+<span id="L484"><a href="#L484"> 484</a> </span>
+<span id="L485"><a href="#L485"> 485</a> lemma nb3 {r x : ℕ} (h : 1 ≤ x) (hr : r &lt; m) (hx : x &lt; n) :</span>
+<span id="L486"><a href="#L486"> 486</a>     nbrPos m n (r, x) 3 = some (r, x - 1) := by</span>
+<span id="L487"><a href="#L487"> 487</a>   have : x ≠ 0 := by omega</span>
+<span id="L488"><a href="#L488"> 488</a>   simp [nbrPos, this, hr]; omega</span>
+<span id="L489"><a href="#L489"> 489</a> </span>
+<span id="L490"><a href="#L490"> 490</a> lemma ex0 {r x : ℕ} (hr : r &lt; m) (hx : x &lt; n) : ex m n (r, x) 0 = decide (1 ≤ r) := by</span>
+<span id="L491"><a href="#L491"> 491</a>   by_cases h : 1 ≤ r</span>
+<span id="L492"><a href="#L492"> 492</a>   · simp [ex, nb0 h hr hx, h]</span>
+<span id="L493"><a href="#L493"> 493</a>   · have : r = 0 := by omega</span>
+<span id="L494"><a href="#L494"> 494</a>     subst this; simp [ex, nbrPos]</span>
+<span id="L495"><a href="#L495"> 495</a> </span>
+<span id="L496"><a href="#L496"> 496</a> lemma ex1 {r x : ℕ} (hr : r &lt; m) (hx : x &lt; n) : ex m n (r, x) 1 = decide (x + 1 &lt; n) := by</span>
+<span id="L497"><a href="#L497"> 497</a>   by_cases h : x + 1 &lt; n</span>
+<span id="L498"><a href="#L498"> 498</a>   · simp [ex, nb1 hr h, h]</span>
+<span id="L499"><a href="#L499"> 499</a>   · simp [ex, nbrPos, hr, h]</span>
+<span id="L500"><a href="#L500"> 500</a> </span>
+<span id="L501"><a href="#L501"> 501</a> lemma ex2 {r x : ℕ} (hr : r &lt; m) (hx : x &lt; n) : ex m n (r, x) 2 = decide (r + 1 &lt; m) := by</span>
+<span id="L502"><a href="#L502"> 502</a>   by_cases h : r + 1 &lt; m</span>
+<span id="L503"><a href="#L503"> 503</a>   · simp [ex, nb2 h hx, h]</span>
+<span id="L504"><a href="#L504"> 504</a>   · simp [ex, nbrPos, hx, h]</span>
+<span id="L505"><a href="#L505"> 505</a> </span>
+<span id="L506"><a href="#L506"> 506</a> lemma ex3 {r x : ℕ} (hr : r &lt; m) (hx : x &lt; n) : ex m n (r, x) 3 = decide (1 ≤ x) := by</span>
+<span id="L507"><a href="#L507"> 507</a>   by_cases h : 1 ≤ x</span>
+<span id="L508"><a href="#L508"> 508</a>   · simp [ex, nb3 h hr hx, h]</span>
+<span id="L509"><a href="#L509"> 509</a>   · have : x = 0 := by omega</span>
+<span id="L510"><a href="#L510"> 510</a>     subst this; simp [ex, nbrPos]</span>
+<span id="L511"><a href="#L511"> 511</a> </span>
+<span id="L512"><a href="#L512"> 512</a> /-- Evaluates a step of the walk: the existence of the three neighbours, the rule, the target. -/</span>
+<span id="L513"><a href="#L513"> 513</a> macro &quot;walk_step&quot; : tactic =&gt; `(tactic| (</span>
+<span id="L514"><a href="#L514"> 514</a>   refine (nextA_of (c&#x27; := _) (t := _) ?_ ?_).trans ?_</span>
+<span id="L515"><a href="#L515"> 515</a>   rotate_left 2</span>
+<span id="L516"><a href="#L516"> 516</a>   all_goals (try simp only [show ((0 : Dir) + 3) = 3 from rfl, show ((0 : Dir) + 1) = 1 from rfl,</span>
+<span id="L517"><a href="#L517"> 517</a>     show ((1 : Dir) + 3) = 0 from rfl, show ((1 : Dir) + 1) = 2 from rfl,</span>
+<span id="L518"><a href="#L518"> 518</a>     show ((2 : Dir) + 3) = 1 from rfl, show ((2 : Dir) + 1) = 3 from rfl,</span>
+<span id="L519"><a href="#L519"> 519</a>     show ((3 : Dir) + 3) = 2 from rfl, show ((3 : Dir) + 1) = 0 from rfl])))</span>
+<span id="L520"><a href="#L520"> 520</a> </span>
+<span id="L521"><a href="#L521"> 521</a> /-- The leader moves straight east. -/</span>
+<span id="L522"><a href="#L522"> 522</a> lemma nx_E {r x : ℕ} {c : Bool} (hr : r &lt; m) (hx : x + 1 &lt; n)</span>
+<span id="L523"><a href="#L523"> 523</a>     (hc : (c = true ∧ 1 ≤ r) ∨ (c = false ∧ r + 1 &lt; m)) :</span>
+<span id="L524"><a href="#L524"> 524</a>     nextA m n ⟨(r, x), 1, c⟩ = ⟨(r, x + 1), 1, c⟩ := by</span>
+<span id="L525"><a href="#L525"> 525</a>   have h := nextA_of (m := m) (n := n) (s := ⟨(r, x), 1, c⟩) (c&#x27; := c) (t := 0) (q := (r, x + 1))</span>
+<span id="L526"><a href="#L526"> 526</a>     ?_ (nb1 hr hx)</span>
+<span id="L527"><a href="#L527"> 527</a>   · exact h</span>
+<span id="L528"><a href="#L528"> 528</a>   · show lrule c (ex m n (r, x) 1) (ex m n (r, x) 0) (ex m n (r, x) 2) = some (c, 0)</span>
+<span id="L529"><a href="#L529"> 529</a>     rw [ex1 hr (by omega), ex0 hr (by omega), ex2 hr (by omega)]</span>
+<span id="L530"><a href="#L530"> 530</a>     rcases hc with ⟨rfl, h⟩ | ⟨rfl, h⟩ &lt;;&gt; simp [lrule, h, hx]</span>
+<span id="L531"><a href="#L531"> 531</a> </span>
+<span id="L532"><a href="#L532"> 532</a> /-- The leader moves straight west. -/</span>
+<span id="L533"><a href="#L533"> 533</a> lemma nx_W {r x : ℕ} {c : Bool} (hr : r &lt; m) (hxn : x &lt; n) (hx : 1 ≤ x)</span>
+<span id="L534"><a href="#L534"> 534</a>     (hc : (c = true ∧ r + 1 &lt; m) ∨ (c = false ∧ 1 ≤ r)) :</span>
+<span id="L535"><a href="#L535"> 535</a>     nextA m n ⟨(r, x), 3, c⟩ = ⟨(r, x - 1), 3, c⟩ := by</span>
+<span id="L536"><a href="#L536"> 536</a>   have h := nextA_of (m := m) (n := n) (s := ⟨(r, x), 3, c⟩) (c&#x27; := c) (t := 0) (q := (r, x - 1))</span>
+<span id="L537"><a href="#L537"> 537</a>     ?_ (nb3 hx hr hxn)</span>
+<span id="L538"><a href="#L538"> 538</a>   · exact h</span>
+<span id="L539"><a href="#L539"> 539</a>   · show lrule c (ex m n (r, x) 3) (ex m n (r, x) 2) (ex m n (r, x) 0) = some (c, 0)</span>
+<span id="L540"><a href="#L540"> 540</a>     rw [ex3 hr hxn, ex0 hr hxn, ex2 hr hxn]</span>
+<span id="L541"><a href="#L541"> 541</a>     rcases hc with ⟨rfl, h⟩ | ⟨rfl, h⟩ &lt;;&gt; simp [lrule, h, hx]</span>
+<span id="L542"><a href="#L542"> 542</a> </span>
+<span id="L543"><a href="#L543"> 543</a> lemma iter_E {r x : ℕ} {c : Bool} (hr : r &lt; m)</span>
+<span id="L544"><a href="#L544"> 544</a>     (hc : (c = true ∧ 1 ≤ r) ∨ (c = false ∧ r + 1 &lt; m)) :</span>
+<span id="L545"><a href="#L545"> 545</a>     ∀ k, x + k &lt; n → (nextA m n)^[k] ⟨(r, x), 1, c⟩ = ⟨(r, x + k), 1, c⟩ := by</span>
+<span id="L546"><a href="#L546"> 546</a>   intro k</span>
+<span id="L547"><a href="#L547"> 547</a>   induction k with</span>
+<span id="L548"><a href="#L548"> 548</a>   | zero =&gt; intro _; rfl</span>
+<span id="L549"><a href="#L549"> 549</a>   | succ k ih =&gt;</span>
+<span id="L550"><a href="#L550"> 550</a>     intro hk</span>
+<span id="L551"><a href="#L551"> 551</a>     rw [Function.iterate_succ_apply&#x27;, ih (by omega), nx_E hr (by omega) hc]</span>
+<span id="L552"><a href="#L552"> 552</a>     rfl</span>
+<span id="L553"><a href="#L553"> 553</a> </span>
+<span id="L554"><a href="#L554"> 554</a> lemma iter_W {r x : ℕ} {c : Bool} (hr : r &lt; m) (hxn : x &lt; n)</span>
+<span id="L555"><a href="#L555"> 555</a>     (hc : (c = true ∧ r + 1 &lt; m) ∨ (c = false ∧ 1 ≤ r)) :</span>
+<span id="L556"><a href="#L556"> 556</a>     ∀ k, k ≤ x → (nextA m n)^[k] ⟨(r, x), 3, c⟩ = ⟨(r, x - k), 3, c⟩ := by</span>
+<span id="L557"><a href="#L557"> 557</a>   intro k</span>
+<span id="L558"><a href="#L558"> 558</a>   induction k with</span>
+<span id="L559"><a href="#L559"> 559</a>   | zero =&gt; intro _; rfl</span>
+<span id="L560"><a href="#L560"> 560</a>   | succ k ih =&gt;</span>
+<span id="L561"><a href="#L561"> 561</a>     intro hk</span>
+<span id="L562"><a href="#L562"> 562</a>     rw [Function.iterate_succ_apply&#x27;, ih (by omega), nx_W hr (by omega) (by omega) hc,</span>
+<span id="L563"><a href="#L563"> 563</a>       Nat.sub_sub]</span>
+<span id="L564"><a href="#L564"> 564</a> </span>
+<span id="L565"><a href="#L565"> 565</a> /-- **A row traversed east**: one step from the arrival onto `(r, 1)`, then straight to the</span>
+<span id="L566"><a href="#L566"> 566</a> east wall, then one step to the next arrival; `n` rounds, every node of the row visited. -/</span>
+<span id="L567"><a href="#L567"> 567</a> lemma rowE {r : ℕ} {cT : Bool} (A Z : St) (hn : 2 ≤ n) (hr : r &lt; m) (hA : A.p = (r, 0))</span>
+<span id="L568"><a href="#L568"> 568</a>     (h1 : nextA m n A = ⟨(r, 1), 1, cT⟩)</span>
+<span id="L569"><a href="#L569"> 569</a>     (hc : (cT = true ∧ 1 ≤ r) ∨ (cT = false ∧ r + 1 &lt; m))</span>
+<span id="L570"><a href="#L570"> 570</a>     (hZ : nextA m n ⟨(r, n - 1), 1, cT⟩ = Z) :</span>
+<span id="L571"><a href="#L571"> 571</a>     (nextA m n)^[n] A = Z ∧ ∀ y &lt; n, ∃ k &lt; n, ((nextA m n)^[k] A).p = (r, y) := by</span>
+<span id="L572"><a href="#L572"> 572</a>   have hmid : ∀ k, k ≤ n - 2 → (nextA m n)^[k + 1] A = ⟨(r, 1 + k), 1, cT⟩ := by</span>
+<span id="L573"><a href="#L573"> 573</a>     intro k hk</span>
+<span id="L574"><a href="#L574"> 574</a>     rw [Function.iterate_succ_apply, h1, iter_E hr hc k (by omega)]</span>
+<span id="L575"><a href="#L575"> 575</a>   refine ⟨?_, ?_⟩</span>
+<span id="L576"><a href="#L576"> 576</a>   · have e : (nextA m n)^[n] A = (nextA m n)^[(n - 2 + 1) + 1] A := by congr 1; omega</span>
+<span id="L577"><a href="#L577"> 577</a>     rw [e, Function.iterate_succ_apply&#x27;, hmid _ le_rfl, show 1 + (n - 2) = n - 1 by omega, hZ]</span>
+<span id="L578"><a href="#L578"> 578</a>   · intro y hy</span>
+<span id="L579"><a href="#L579"> 579</a>     rcases Nat.eq_zero_or_pos y with rfl | hy0</span>
+<span id="L580"><a href="#L580"> 580</a>     · exact ⟨0, by omega, hA⟩</span>
+<span id="L581"><a href="#L581"> 581</a>     · refine ⟨(y - 1) + 1, by omega, ?_⟩</span>
+<span id="L582"><a href="#L582"> 582</a>       rw [hmid _ (by omega)]</span>
+<span id="L583"><a href="#L583"> 583</a>       ext &lt;;&gt; simp; omega</span>
+<span id="L584"><a href="#L584"> 584</a> </span>
+<span id="L585"><a href="#L585"> 585</a> /-- **A row traversed west**. -/</span>
+<span id="L586"><a href="#L586"> 586</a> lemma rowW {r : ℕ} {cT : Bool} (A Z : St) (hn : 2 ≤ n) (hr : r &lt; m) (hA : A.p = (r, n - 1))</span>
+<span id="L587"><a href="#L587"> 587</a>     (h1 : nextA m n A = ⟨(r, n - 2), 3, cT⟩)</span>
+<span id="L588"><a href="#L588"> 588</a>     (hc : (cT = true ∧ r + 1 &lt; m) ∨ (cT = false ∧ 1 ≤ r))</span>
+<span id="L589"><a href="#L589"> 589</a>     (hZ : nextA m n ⟨(r, 0), 3, cT⟩ = Z) :</span>
+<span id="L590"><a href="#L590"> 590</a>     (nextA m n)^[n] A = Z ∧ ∀ y &lt; n, ∃ k &lt; n, ((nextA m n)^[k] A).p = (r, y) := by</span>
+<span id="L591"><a href="#L591"> 591</a>   have hmid : ∀ k, k ≤ n - 2 → (nextA m n)^[k + 1] A = ⟨(r, n - 2 - k), 3, cT⟩ := by</span>
+<span id="L592"><a href="#L592"> 592</a>     intro k hk</span>
+<span id="L593"><a href="#L593"> 593</a>     rw [Function.iterate_succ_apply, h1, iter_W hr (by omega) hc k (by omega)]</span>
+<span id="L594"><a href="#L594"> 594</a>   refine ⟨?_, ?_⟩</span>
+<span id="L595"><a href="#L595"> 595</a>   · have e : (nextA m n)^[n] A = (nextA m n)^[(n - 2 + 1) + 1] A := by congr 1; omega</span>
+<span id="L596"><a href="#L596"> 596</a>     rw [e, Function.iterate_succ_apply&#x27;, hmid _ le_rfl, show n - 2 - (n - 2) = 0 by omega, hZ]</span>
+<span id="L597"><a href="#L597"> 597</a>   · intro y hy</span>
+<span id="L598"><a href="#L598"> 598</a>     rcases Nat.lt_or_ge y (n - 1) with hy1 | hy1</span>
+<span id="L599"><a href="#L599"> 599</a>     · refine ⟨(n - 2 - y) + 1, by omega, ?_⟩</span>
+<span id="L600"><a href="#L600"> 600</a>       rw [hmid _ (by omega)]</span>
+<span id="L601"><a href="#L601"> 601</a>       ext &lt;;&gt; simp; omega</span>
+<span id="L602"><a href="#L602"> 602</a>     · exact ⟨0, by omega, by show A.p = (r, y); rw [hA]; congr 1; omega⟩</span>
+<span id="L603"><a href="#L603"> 603</a> </span>
+<span id="L604"><a href="#L604"> 604</a> </span>
+<span id="L605"><a href="#L605"> 605</a> /-! ### The turns</span>
+<span id="L606"><a href="#L606"> 606</a> </span>
+<span id="L607"><a href="#L607"> 607</a> Row `r` is traversed east when `r` is odd and west when `r` is even.  The group arrives in it</span>
+<span id="L608"><a href="#L608"> 608</a> vertically, going down (`arrD`) or up (`arrU`), at its west end (`r` odd) or at its east end</span>
+<span id="L609"><a href="#L609"> 609</a> (`r` even). -/</span>
+<span id="L610"><a href="#L610"> 610</a> </span>
+<span id="L611"><a href="#L611"> 611</a> /-- The arrival in row `r` going down. -/</span>
+<span id="L612"><a href="#L612"> 612</a> def arrD (n r : ℕ) : St := if r % 2 = 1 then ⟨(r, 0), 2, false⟩ else ⟨(r, n - 1), 2, true⟩</span>
+<span id="L613"><a href="#L613"> 613</a> </span>
+<span id="L614"><a href="#L614"> 614</a> /-- The arrival in row `r` going up. -/</span>
+<span id="L615"><a href="#L615"> 615</a> def arrU (n r : ℕ) : St := if r % 2 = 1 then ⟨(r, 0), 0, true⟩ else ⟨(r, n - 1), 0, false⟩</span>
+<span id="L616"><a href="#L616"> 616</a> </span>
+<span id="L617"><a href="#L617"> 617</a> lemma t_dn_odd {r : ℕ} (hr : r &lt; m) (hn : 2 ≤ n) :</span>
+<span id="L618"><a href="#L618"> 618</a>     nextA m n ⟨(r, 0), 2, false⟩ = ⟨(r, 1), 1, true⟩ :=</span>
+<span id="L619"><a href="#L619"> 619</a>   (nextA_of (s := ⟨(r, 0), 2, false⟩) (c&#x27; := true) (t := 3) (q := (r, 1))</span>
+<span id="L620"><a href="#L620"> 620</a>     (by show lrule false (ex m n (r, 0) 2) (ex m n (r, 0) 1) (ex m n (r, 0) 3) = _</span>
+<span id="L621"><a href="#L621"> 621</a>         rw [ex2 hr (by omega), ex1 hr (by omega), ex3 hr (by omega)]</span>
+<span id="L622"><a href="#L622"> 622</a>         rw [decide_eq_true (show 0 + 1 &lt; n by omega), decide_eq_false (show ¬ (1 ≤ 0) by omega)]</span>
+<span id="L623"><a href="#L623"> 623</a>         cases decide (r + 1 &lt; m) &lt;;&gt; rfl)</span>
+<span id="L624"><a href="#L624"> 624</a>     (by show nbrPos m n (r, 0) 1 = _; exact nb1 hr (by omega)))</span>
+<span id="L625"><a href="#L625"> 625</a> </span>
+<span id="L626"><a href="#L626"> 626</a> lemma t_dn_even {r : ℕ} (hr : r &lt; m) (hn : 2 ≤ n) :</span>
+<span id="L627"><a href="#L627"> 627</a>     nextA m n ⟨(r, n - 1), 2, true⟩ = ⟨(r, n - 2), 3, false⟩ :=</span>
+<span id="L628"><a href="#L628"> 628</a>   (nextA_of (s := ⟨(r, n - 1), 2, true⟩) (c&#x27; := false) (t := 1) (q := (r, n - 2))</span>
+<span id="L629"><a href="#L629"> 629</a>     (by show lrule true (ex m n (r, n - 1) 2) (ex m n (r, n - 1) 1) (ex m n (r, n - 1) 3) = _</span>
+<span id="L630"><a href="#L630"> 630</a>         rw [ex2 hr (by omega), ex1 hr (by omega), ex3 hr (by omega)]</span>
+<span id="L631"><a href="#L631"> 631</a>         rw [decide_eq_false (show ¬ (n - 1 + 1 &lt; n) by omega), decide_eq_true (show 1 ≤ n - 1 by omega)]</span>
+<span id="L632"><a href="#L632"> 632</a>         cases decide (r + 1 &lt; m) &lt;;&gt; rfl)</span>
+<span id="L633"><a href="#L633"> 633</a>     (by show nbrPos m n (r, n - 1) 3 = _</span>
+<span id="L634"><a href="#L634"> 634</a>         rw [nb3 (by omega) hr (by omega)]; congr 2))</span>
+<span id="L635"><a href="#L635"> 635</a> </span>
+<span id="L636"><a href="#L636"> 636</a> lemma t_up_odd {r : ℕ} (hr : r &lt; m) (hn : 2 ≤ n) :</span>
+<span id="L637"><a href="#L637"> 637</a>     nextA m n ⟨(r, 0), 0, true⟩ = ⟨(r, 1), 1, false⟩ :=</span>
+<span id="L638"><a href="#L638"> 638</a>   (nextA_of (s := ⟨(r, 0), 0, true⟩) (c&#x27; := false) (t := 1) (q := (r, 1))</span>
+<span id="L639"><a href="#L639"> 639</a>     (by show lrule true (ex m n (r, 0) 0) (ex m n (r, 0) 3) (ex m n (r, 0) 1) = _</span>
+<span id="L640"><a href="#L640"> 640</a>         rw [ex0 hr (by omega), ex3 hr (by omega), ex1 hr (by omega)]</span>
+<span id="L641"><a href="#L641"> 641</a>         rw [decide_eq_false (show ¬ (1 ≤ 0) by omega), decide_eq_true (show 0 + 1 &lt; n by omega)]</span>
+<span id="L642"><a href="#L642"> 642</a>         cases decide (1 ≤ r) &lt;;&gt; rfl)</span>
+<span id="L643"><a href="#L643"> 643</a>     (by show nbrPos m n (r, 0) 1 = _; exact nb1 hr (by omega)))</span>
+<span id="L644"><a href="#L644"> 644</a> </span>
+<span id="L645"><a href="#L645"> 645</a> lemma t_up_even {r : ℕ} (hr : r &lt; m) (hn : 2 ≤ n) :</span>
+<span id="L646"><a href="#L646"> 646</a>     nextA m n ⟨(r, n - 1), 0, false⟩ = ⟨(r, n - 2), 3, true⟩ :=</span>
+<span id="L647"><a href="#L647"> 647</a>   (nextA_of (s := ⟨(r, n - 1), 0, false⟩) (c&#x27; := true) (t := 3) (q := (r, n - 2))</span>
+<span id="L648"><a href="#L648"> 648</a>     (by show lrule false (ex m n (r, n - 1) 0) (ex m n (r, n - 1) 3) (ex m n (r, n - 1) 1) = _</span>
+<span id="L649"><a href="#L649"> 649</a>         rw [ex0 hr (by omega), ex3 hr (by omega), ex1 hr (by omega)]</span>
+<span id="L650"><a href="#L650"> 650</a>         rw [decide_eq_true (show 1 ≤ n - 1 by omega), decide_eq_false (show ¬ (n - 1 + 1 &lt; n) by omega)]</span>
+<span id="L651"><a href="#L651"> 651</a>         cases decide (1 ≤ r) &lt;;&gt; rfl)</span>
+<span id="L652"><a href="#L652"> 652</a>     (by show nbrPos m n (r, n - 1) 3 = _</span>
+<span id="L653"><a href="#L653"> 653</a>         rw [nb3 (by omega) hr (by omega)]; congr 2))</span>
+<span id="L654"><a href="#L654"> 654</a> </span>
+<span id="L655"><a href="#L655"> 655</a> /-- End of an east row going down, not the last row: turn right, down. -/</span>
+<span id="L656"><a href="#L656"> 656</a> lemma e_dn_odd {r : ℕ} (h1 : 1 ≤ r) (hr : r + 1 &lt; m) (hn : 2 ≤ n) :</span>
+<span id="L657"><a href="#L657"> 657</a>     nextA m n ⟨(r, n - 1), 1, true⟩ = ⟨(r + 1, n - 1), 2, true⟩ :=</span>
+<span id="L658"><a href="#L658"> 658</a>   (nextA_of (s := ⟨(r, n - 1), 1, true⟩) (c&#x27; := true) (t := 1) (q := (r + 1, n - 1))</span>
+<span id="L659"><a href="#L659"> 659</a>     (by show lrule true (ex m n (r, n - 1) 1) (ex m n (r, n - 1) 0) (ex m n (r, n - 1) 2) = _</span>
+<span id="L660"><a href="#L660"> 660</a>         rw [ex1 (by omega) (by omega), ex0 (by omega) (by omega), ex2 (by omega) (by omega)]</span>
+<span id="L661"><a href="#L661"> 661</a>         rw [decide_eq_false (show ¬ (n - 1 + 1 &lt; n) by omega), decide_eq_true (show 1 ≤ r by omega), decide_eq_true (show r + 1 &lt; m by omega)]</span>
+<span id="L662"><a href="#L662"> 662</a>         rfl)</span>
+<span id="L663"><a href="#L663"> 663</a>     (by show nbrPos m n (r, n - 1) 2 = _; exact nb2 hr (by omega)))</span>
+<span id="L664"><a href="#L664"> 664</a> </span>
+<span id="L665"><a href="#L665"> 665</a> /-- End of an east row, the last row: the corner, turn left, up. -/</span>
+<span id="L666"><a href="#L666"> 666</a> lemma e_dn_odd_bot {r : ℕ} (h1 : 1 ≤ r) (hr : r + 1 = m) (hn : 2 ≤ n) :</span>
+<span id="L667"><a href="#L667"> 667</a>     nextA m n ⟨(r, n - 1), 1, true⟩ = ⟨(r - 1, n - 1), 0, false⟩ :=</span>
+<span id="L668"><a href="#L668"> 668</a>   (nextA_of (s := ⟨(r, n - 1), 1, true⟩) (c&#x27; := false) (t := 3) (q := (r - 1, n - 1))</span>
+<span id="L669"><a href="#L669"> 669</a>     (by show lrule true (ex m n (r, n - 1) 1) (ex m n (r, n - 1) 0) (ex m n (r, n - 1) 2) = _</span>
+<span id="L670"><a href="#L670"> 670</a>         rw [ex1 (by omega) (by omega), ex0 (by omega) (by omega), ex2 (by omega) (by omega)]</span>
+<span id="L671"><a href="#L671"> 671</a>         rw [decide_eq_false (show ¬ (n - 1 + 1 &lt; n) by omega), decide_eq_true (show 1 ≤ r by omega), decide_eq_false (show ¬ (r + 1 &lt; m) by omega)]</span>
+<span id="L672"><a href="#L672"> 672</a>         rfl)</span>
+<span id="L673"><a href="#L673"> 673</a>     (by show nbrPos m n (r, n - 1) 0 = _; exact nb0 h1 (by omega) (by omega)))</span>
+<span id="L674"><a href="#L674"> 674</a> </span>
+<span id="L675"><a href="#L675"> 675</a> /-- End of a west row going down, not the last row: turn left, down. -/</span>
+<span id="L676"><a href="#L676"> 676</a> lemma e_dn_even {r : ℕ} (h1 : 1 ≤ r) (hr : r + 1 &lt; m) (hn : 2 ≤ n) :</span>
+<span id="L677"><a href="#L677"> 677</a>     nextA m n ⟨(r, 0), 3, false⟩ = ⟨(r + 1, 0), 2, false⟩ :=</span>
+<span id="L678"><a href="#L678"> 678</a>   (nextA_of (s := ⟨(r, 0), 3, false⟩) (c&#x27; := false) (t := 3) (q := (r + 1, 0))</span>
+<span id="L679"><a href="#L679"> 679</a>     (by show lrule false (ex m n (r, 0) 3) (ex m n (r, 0) 2) (ex m n (r, 0) 0) = _</span>
+<span id="L680"><a href="#L680"> 680</a>         rw [ex3 (by omega) (by omega), ex2 (by omega) (by omega), ex0 (by omega) (by omega)]</span>
+<span id="L681"><a href="#L681"> 681</a>         rw [decide_eq_false (show ¬ (1 ≤ 0) by omega), decide_eq_true (show r + 1 &lt; m by omega), decide_eq_true (show 1 ≤ r by omega)]</span>
+<span id="L682"><a href="#L682"> 682</a>         rfl)</span>
+<span id="L683"><a href="#L683"> 683</a>     (by show nbrPos m n (r, 0) 2 = _; exact nb2 hr (by omega)))</span>
+<span id="L684"><a href="#L684"> 684</a> </span>
+<span id="L685"><a href="#L685"> 685</a> /-- End of a west row, the last row: the corner, turn right, up. -/</span>
+<span id="L686"><a href="#L686"> 686</a> lemma e_dn_even_bot {r : ℕ} (h1 : 1 ≤ r) (hr : r + 1 = m) (hn : 2 ≤ n) :</span>
+<span id="L687"><a href="#L687"> 687</a>     nextA m n ⟨(r, 0), 3, false⟩ = ⟨(r - 1, 0), 0, true⟩ :=</span>
+<span id="L688"><a href="#L688"> 688</a>   (nextA_of (s := ⟨(r, 0), 3, false⟩) (c&#x27; := true) (t := 1) (q := (r - 1, 0))</span>
+<span id="L689"><a href="#L689"> 689</a>     (by show lrule false (ex m n (r, 0) 3) (ex m n (r, 0) 2) (ex m n (r, 0) 0) = _</span>
+<span id="L690"><a href="#L690"> 690</a>         rw [ex3 (by omega) (by omega), ex2 (by omega) (by omega), ex0 (by omega) (by omega)]</span>
+<span id="L691"><a href="#L691"> 691</a>         rw [decide_eq_false (show ¬ (1 ≤ 0) by omega), decide_eq_false (show ¬ (r + 1 &lt; m) by omega), decide_eq_true (show 1 ≤ r by omega)]</span>
+<span id="L692"><a href="#L692"> 692</a>         rfl)</span>
+<span id="L693"><a href="#L693"> 693</a>     (by show nbrPos m n (r, 0) 0 = _; exact nb0 h1 (by omega) (by omega)))</span>
+<span id="L694"><a href="#L694"> 694</a> </span>
+<span id="L695"><a href="#L695"> 695</a> /-- End of an east row going up: turn left, up. -/</span>
+<span id="L696"><a href="#L696"> 696</a> lemma e_up_odd {r : ℕ} (h1 : 1 ≤ r) (hr : r + 1 &lt; m) (hn : 2 ≤ n) :</span>
+<span id="L697"><a href="#L697"> 697</a>     nextA m n ⟨(r, n - 1), 1, false⟩ = ⟨(r - 1, n - 1), 0, false⟩ :=</span>
+<span id="L698"><a href="#L698"> 698</a>   (nextA_of (s := ⟨(r, n - 1), 1, false⟩) (c&#x27; := false) (t := 3) (q := (r - 1, n - 1))</span>
+<span id="L699"><a href="#L699"> 699</a>     (by show lrule false (ex m n (r, n - 1) 1) (ex m n (r, n - 1) 0) (ex m n (r, n - 1) 2) = _</span>
+<span id="L700"><a href="#L700"> 700</a>         rw [ex1 (by omega) (by omega), ex0 (by omega) (by omega), ex2 (by omega) (by omega)]</span>
+<span id="L701"><a href="#L701"> 701</a>         rw [decide_eq_false (show ¬ (n - 1 + 1 &lt; n) by omega), decide_eq_true (show 1 ≤ r by omega), decide_eq_true (show r + 1 &lt; m by omega)]</span>
+<span id="L702"><a href="#L702"> 702</a>         rfl)</span>
+<span id="L703"><a href="#L703"> 703</a>     (by show nbrPos m n (r, n - 1) 0 = _; exact nb0 h1 (by omega) (by omega)))</span>
+<span id="L704"><a href="#L704"> 704</a> </span>
+<span id="L705"><a href="#L705"> 705</a> /-- End of a west row going up, not the first row: turn right, up. -/</span>
+<span id="L706"><a href="#L706"> 706</a> lemma e_up_even {r : ℕ} (h1 : 1 ≤ r) (hr : r + 1 &lt; m) (hn : 2 ≤ n) :</span>
+<span id="L707"><a href="#L707"> 707</a>     nextA m n ⟨(r, 0), 3, true⟩ = ⟨(r - 1, 0), 0, true⟩ :=</span>
+<span id="L708"><a href="#L708"> 708</a>   (nextA_of (s := ⟨(r, 0), 3, true⟩) (c&#x27; := true) (t := 1) (q := (r - 1, 0))</span>
+<span id="L709"><a href="#L709"> 709</a>     (by show lrule true (ex m n (r, 0) 3) (ex m n (r, 0) 2) (ex m n (r, 0) 0) = _</span>
+<span id="L710"><a href="#L710"> 710</a>         rw [ex3 (by omega) (by omega), ex2 (by omega) (by omega), ex0 (by omega) (by omega)]</span>
+<span id="L711"><a href="#L711"> 711</a>         rw [decide_eq_false (show ¬ (1 ≤ 0) by omega), decide_eq_true (show r + 1 &lt; m by omega), decide_eq_true (show 1 ≤ r by omega)]</span>
+<span id="L712"><a href="#L712"> 712</a>         rfl)</span>
+<span id="L713"><a href="#L713"> 713</a>     (by show nbrPos m n (r, 0) 0 = _; exact nb0 h1 (by omega) (by omega)))</span>
+<span id="L714"><a href="#L714"> 714</a> </span>
+<span id="L715"><a href="#L715"> 715</a> /-- End of the first row (west, going up): the corner, turn left, down. -/</span>
+<span id="L716"><a href="#L716"> 716</a> lemma e_up_top (hm : 2 ≤ m) (hn : 2 ≤ n) :</span>
+<span id="L717"><a href="#L717"> 717</a>     nextA m n ⟨(0, 0), 3, true⟩ = ⟨(1, 0), 2, false⟩ :=</span>
+<span id="L718"><a href="#L718"> 718</a>   (nextA_of (s := ⟨(0, 0), 3, true⟩) (c&#x27; := false) (t := 3) (q := (1, 0))</span>
+<span id="L719"><a href="#L719"> 719</a>     (by show lrule true (ex m n (0, 0) 3) (ex m n (0, 0) 2) (ex m n (0, 0) 0) = _</span>
+<span id="L720"><a href="#L720"> 720</a>         rw [ex3 (by omega) (by omega), ex2 (by omega) (by omega), ex0 (by omega) (by omega)]</span>
+<span id="L721"><a href="#L721"> 721</a>         rw [decide_eq_false (show ¬ (1 ≤ 0) by omega), decide_eq_true (show 0 + 1 &lt; m by omega)]</span>
+<span id="L722"><a href="#L722"> 722</a>         rfl)</span>
+<span id="L723"><a href="#L723"> 723</a>     (by show nbrPos m n (0, 0) 2 = _; exact nb2 (by omega) (by omega)))</span>
+<span id="L724"><a href="#L724"> 724</a> </span>
+<span id="L725"><a href="#L725"> 725</a> /-! ### The rows -/</span>
+<span id="L726"><a href="#L726"> 726</a> </span>
+<span id="L727"><a href="#L727"> 727</a> /-- A row going down, not the last one. -/</span>
+<span id="L728"><a href="#L728"> 728</a> lemma row_dn {r : ℕ} (h1 : 1 ≤ r) (hr : r + 1 &lt; m) (hn : 2 ≤ n) :</span>
+<span id="L729"><a href="#L729"> 729</a>     (nextA m n)^[n] (arrD n r) = arrD n (r + 1) ∧</span>
+<span id="L730"><a href="#L730"> 730</a>       ∀ y &lt; n, ∃ k &lt; n, ((nextA m n)^[k] (arrD n r)).p = (r, y) := by</span>
+<span id="L731"><a href="#L731"> 731</a>   rcases Nat.mod_two_eq_zero_or_one r with he | ho</span>
+<span id="L732"><a href="#L732"> 732</a>   · have hA : arrD n r = ⟨(r, n - 1), 2, true⟩ := by simp [arrD, he]</span>
+<span id="L733"><a href="#L733"> 733</a>     have hZ : arrD n (r + 1) = ⟨(r + 1, 0), 2, false⟩ := by</span>
+<span id="L734"><a href="#L734"> 734</a>       simp [arrD, show (r + 1) % 2 = 1 by omega]</span>
+<span id="L735"><a href="#L735"> 735</a>     rw [hA, hZ]</span>
+<span id="L736"><a href="#L736"> 736</a>     exact rowW _ _ hn (by omega) rfl (t_dn_even (by omega) hn) (Or.inr ⟨rfl, h1⟩)</span>
+<span id="L737"><a href="#L737"> 737</a>       (e_dn_even h1 hr hn)</span>
+<span id="L738"><a href="#L738"> 738</a>   · have hA : arrD n r = ⟨(r, 0), 2, false⟩ := by simp [arrD, ho]</span>
+<span id="L739"><a href="#L739"> 739</a>     have hZ : arrD n (r + 1) = ⟨(r + 1, n - 1), 2, true⟩ := by</span>
+<span id="L740"><a href="#L740"> 740</a>       simp [arrD, show (r + 1) % 2 = 0 by omega]</span>
+<span id="L741"><a href="#L741"> 741</a>     rw [hA, hZ]</span>
+<span id="L742"><a href="#L742"> 742</a>     exact rowE _ _ hn (by omega) rfl (t_dn_odd (by omega) hn) (Or.inl ⟨rfl, h1⟩)</span>
+<span id="L743"><a href="#L743"> 743</a>       (e_dn_odd h1 hr hn)</span>
+<span id="L744"><a href="#L744"> 744</a> </span>
+<span id="L745"><a href="#L745"> 745</a> /-- The last row (going down), then up. -/</span>
+<span id="L746"><a href="#L746"> 746</a> lemma row_bottom {r : ℕ} (h1 : 1 ≤ r) (hr : r + 1 = m) (hn : 2 ≤ n) :</span>
+<span id="L747"><a href="#L747"> 747</a>     (nextA m n)^[n] (arrD n r) = arrU n (r - 1) ∧</span>
+<span id="L748"><a href="#L748"> 748</a>       ∀ y &lt; n, ∃ k &lt; n, ((nextA m n)^[k] (arrD n r)).p = (r, y) := by</span>
+<span id="L749"><a href="#L749"> 749</a>   rcases Nat.mod_two_eq_zero_or_one r with he | ho</span>
+<span id="L750"><a href="#L750"> 750</a>   · have hA : arrD n r = ⟨(r, n - 1), 2, true⟩ := by simp [arrD, he]</span>
+<span id="L751"><a href="#L751"> 751</a>     have hZ : arrU n (r - 1) = ⟨(r - 1, 0), 0, true⟩ := by</span>
+<span id="L752"><a href="#L752"> 752</a>       simp [arrU, show (r - 1) % 2 = 1 by omega]</span>
+<span id="L753"><a href="#L753"> 753</a>     rw [hA, hZ]</span>
+<span id="L754"><a href="#L754"> 754</a>     exact rowW _ _ hn (by omega) rfl (t_dn_even (by omega) hn) (Or.inr ⟨rfl, h1⟩)</span>
+<span id="L755"><a href="#L755"> 755</a>       (e_dn_even_bot h1 hr hn)</span>
+<span id="L756"><a href="#L756"> 756</a>   · have hA : arrD n r = ⟨(r, 0), 2, false⟩ := by simp [arrD, ho]</span>
+<span id="L757"><a href="#L757"> 757</a>     have hZ : arrU n (r - 1) = ⟨(r - 1, n - 1), 0, false⟩ := by</span>
+<span id="L758"><a href="#L758"> 758</a>       simp [arrU, show (r - 1) % 2 = 0 by omega]</span>
+<span id="L759"><a href="#L759"> 759</a>     rw [hA, hZ]</span>
+<span id="L760"><a href="#L760"> 760</a>     exact rowE _ _ hn (by omega) rfl (t_dn_odd (by omega) hn) (Or.inl ⟨rfl, h1⟩)</span>
+<span id="L761"><a href="#L761"> 761</a>       (e_dn_odd_bot h1 hr hn)</span>
+<span id="L762"><a href="#L762"> 762</a> </span>
+<span id="L763"><a href="#L763"> 763</a> /-- A row going up, not the first one. -/</span>
+<span id="L764"><a href="#L764"> 764</a> lemma row_up {r : ℕ} (h1 : 1 ≤ r) (hr : r + 1 &lt; m) (hn : 2 ≤ n) :</span>
+<span id="L765"><a href="#L765"> 765</a>     (nextA m n)^[n] (arrU n r) = arrU n (r - 1) ∧</span>
+<span id="L766"><a href="#L766"> 766</a>       ∀ y &lt; n, ∃ k &lt; n, ((nextA m n)^[k] (arrU n r)).p = (r, y) := by</span>
+<span id="L767"><a href="#L767"> 767</a>   rcases Nat.mod_two_eq_zero_or_one r with he | ho</span>
+<span id="L768"><a href="#L768"> 768</a>   · have hA : arrU n r = ⟨(r, n - 1), 0, false⟩ := by simp [arrU, he]</span>
+<span id="L769"><a href="#L769"> 769</a>     have hZ : arrU n (r - 1) = ⟨(r - 1, 0), 0, true⟩ := by</span>
+<span id="L770"><a href="#L770"> 770</a>       simp [arrU, show (r - 1) % 2 = 1 by omega]</span>
+<span id="L771"><a href="#L771"> 771</a>     rw [hA, hZ]</span>
+<span id="L772"><a href="#L772"> 772</a>     exact rowW _ _ hn (by omega) rfl (t_up_even (by omega) hn) (Or.inl ⟨rfl, hr⟩)</span>
+<span id="L773"><a href="#L773"> 773</a>       (e_up_even h1 hr hn)</span>
+<span id="L774"><a href="#L774"> 774</a>   · have hA : arrU n r = ⟨(r, 0), 0, true⟩ := by simp [arrU, ho]</span>
+<span id="L775"><a href="#L775"> 775</a>     have hZ : arrU n (r - 1) = ⟨(r - 1, n - 1), 0, false⟩ := by</span>
+<span id="L776"><a href="#L776"> 776</a>       simp [arrU, show (r - 1) % 2 = 0 by omega]</span>
+<span id="L777"><a href="#L777"> 777</a>     rw [hA, hZ]</span>
+<span id="L778"><a href="#L778"> 778</a>     exact rowE _ _ hn (by omega) rfl (t_up_odd (by omega) hn) (Or.inr ⟨rfl, hr⟩)</span>
+<span id="L779"><a href="#L779"> 779</a>       (e_up_odd h1 hr hn)</span>
+<span id="L780"><a href="#L780"> 780</a> </span>
+<span id="L781"><a href="#L781"> 781</a> /-- The first row (going up), then down. -/</span>
+<span id="L782"><a href="#L782"> 782</a> lemma row_top (hm : 2 ≤ m) (hn : 2 ≤ n) :</span>
+<span id="L783"><a href="#L783"> 783</a>     (nextA m n)^[n] (arrU n 0) = arrD n 1 ∧</span>
+<span id="L784"><a href="#L784"> 784</a>       ∀ y &lt; n, ∃ k &lt; n, ((nextA m n)^[k] (arrU n 0)).p = (0, y) := by</span>
+<span id="L785"><a href="#L785"> 785</a>   have hA : arrU n 0 = ⟨(0, n - 1), 0, false⟩ := by simp [arrU]</span>
+<span id="L786"><a href="#L786"> 786</a>   have hZ : arrD n 1 = ⟨(1, 0), 2, false⟩ := by simp [arrD]</span>
+<span id="L787"><a href="#L787"> 787</a>   rw [hA, hZ]</span>
+<span id="L788"><a href="#L788"> 788</a>   exact rowW _ _ hn (by omega) rfl (t_up_even (by omega) hn) (Or.inl ⟨rfl, by omega⟩)</span>
+<span id="L789"><a href="#L789"> 789</a>     (e_up_top hm hn)</span>
+<span id="L790"><a href="#L790"> 790</a> </span>
+<span id="L791"><a href="#L791"> 791</a> /-! ### The cycle -/</span>
+<span id="L792"><a href="#L792"> 792</a> </span>
+<span id="L793"><a href="#L793"> 793</a> /-- The `j`-th arrival of the cycle: down through the rows `1, …, m - 1`, then up through</span>
+<span id="L794"><a href="#L794"> 794</a> `m - 2, …, 0`. -/</span>
+<span id="L795"><a href="#L795"> 795</a> def seqA (m n j : ℕ) : St := if j &lt; m - 1 then arrD n (j + 1) else arrU n (2 * m - 3 - j)</span>
+<span id="L796"><a href="#L796"> 796</a> </span>
+<span id="L797"><a href="#L797"> 797</a> lemma seqA_lt {j : ℕ} (h : j &lt; m - 1) : seqA m n j = arrD n (j + 1) := by simp [seqA, h]</span>
+<span id="L798"><a href="#L798"> 798</a> </span>
+<span id="L799"><a href="#L799"> 799</a> lemma seqA_ge {j : ℕ} (h : ¬ j &lt; m - 1) : seqA m n j = arrU n (2 * m - 3 - j) := by</span>
+<span id="L800"><a href="#L800"> 800</a>   simp [seqA, h]</span>
+<span id="L801"><a href="#L801"> 801</a> </span>
+<span id="L802"><a href="#L802"> 802</a> lemma seqA_zero (hm : 2 ≤ m) : seqA m n 0 = s0 := by</span>
+<span id="L803"><a href="#L803"> 803</a>   simp [seqA, show 0 &lt; m - 1 by omega, arrD, s0]</span>
+<span id="L804"><a href="#L804"> 804</a> </span>
+<span id="L805"><a href="#L805"> 805</a> lemma seqA_step (hm : 2 ≤ m) (hn : 2 ≤ n) (j : ℕ) (hj : j + 1 &lt; 2 * (m - 1)) :</span>
+<span id="L806"><a href="#L806"> 806</a>     (nextA m n)^[n] (seqA m n j) = seqA m n (j + 1) := by</span>
+<span id="L807"><a href="#L807"> 807</a>   by_cases h1 : j + 1 &lt; m - 1</span>
+<span id="L808"><a href="#L808"> 808</a>   · rw [seqA_lt (by omega), seqA_lt h1]</span>
+<span id="L809"><a href="#L809"> 809</a>     exact (row_dn (by omega) (by omega) hn).1</span>
+<span id="L810"><a href="#L810"> 810</a>   · by_cases h2 : j + 1 = m - 1</span>
+<span id="L811"><a href="#L811"> 811</a>     · rw [seqA_lt (by omega), seqA_ge (by omega),</span>
+<span id="L812"><a href="#L812"> 812</a>         show 2 * m - 3 - (j + 1) = j + 1 - 1 by omega]</span>
+<span id="L813"><a href="#L813"> 813</a>       exact (row_bottom (by omega) (by omega) hn).1</span>
+<span id="L814"><a href="#L814"> 814</a>     · rw [seqA_ge (by omega), seqA_ge (by omega),</span>
+<span id="L815"><a href="#L815"> 815</a>         show 2 * m - 3 - (j + 1) = 2 * m - 3 - j - 1 by omega]</span>
+<span id="L816"><a href="#L816"> 816</a>       exact (row_up (by omega) (by omega) hn).1</span>
+<span id="L817"><a href="#L817"> 817</a> </span>
+<span id="L818"><a href="#L818"> 818</a> lemma iter_seqA (hm : 2 ≤ m) (hn : 2 ≤ n) :</span>
+<span id="L819"><a href="#L819"> 819</a>     ∀ j, j &lt; 2 * (m - 1) → (nextA m n)^[n * j] s0 = seqA m n j := by</span>
+<span id="L820"><a href="#L820"> 820</a>   intro j</span>
+<span id="L821"><a href="#L821"> 821</a>   induction j with</span>
+<span id="L822"><a href="#L822"> 822</a>   | zero =&gt; intro _; rw [seqA_zero hm]; rfl</span>
+<span id="L823"><a href="#L823"> 823</a>   | succ j ih =&gt;</span>
+<span id="L824"><a href="#L824"> 824</a>     intro hj</span>
+<span id="L825"><a href="#L825"> 825</a>     rw [Nat.mul_succ, Nat.add_comm, Function.iterate_add_apply, ih (by omega), seqA_step hm hn j hj]</span>
+<span id="L826"><a href="#L826"> 826</a> </span>
+<span id="L827"><a href="#L827"> 827</a> /-- **The walk is periodic**, with period `2n(m - 1)`. -/</span>
+<span id="L828"><a href="#L828"> 828</a> lemma iter_period (hm : 2 ≤ m) (hn : 2 ≤ n) : (nextA m n)^[n * (2 * (m - 1))] s0 = s0 := by</span>
+<span id="L829"><a href="#L829"> 829</a>   have e : n * (2 * (m - 1)) = n + n * (2 * m - 3) := by</span>
+<span id="L830"><a href="#L830"> 830</a>     rw [show 2 * (m - 1) = (2 * m - 3) + 1 by omega, Nat.mul_succ, Nat.add_comm]</span>
+<span id="L831"><a href="#L831"> 831</a>   rw [e, Function.iterate_add_apply, iter_seqA hm hn _ (by omega)]</span>
+<span id="L832"><a href="#L832"> 832</a>   have : seqA m n (2 * m - 3) = arrU n 0 := by</span>
+<span id="L833"><a href="#L833"> 833</a>     rw [seqA_ge (by omega), Nat.sub_self]</span>
+<span id="L834"><a href="#L834"> 834</a>   rw [this, (row_top hm hn).1]</span>
+<span id="L835"><a href="#L835"> 835</a>   simp [arrD, s0]</span>
+<span id="L836"><a href="#L836"> 836</a> </span>
+<span id="L837"><a href="#L837"> 837</a> /-- **Every node is the leader&#x27;s node at some round of the first period.** -/</span>
+<span id="L838"><a href="#L838"> 838</a> lemma covers (hm : 2 ≤ m) (hn : 2 ≤ n) (r y : ℕ) (hr : r &lt; m) (hy : y &lt; n) :</span>
+<span id="L839"><a href="#L839"> 839</a>     ∃ i, ((nextA m n)^[i] s0).p = (r, y) := by</span>
+<span id="L840"><a href="#L840"> 840</a>   rcases Nat.eq_zero_or_pos r with rfl | hr0</span>
+<span id="L841"><a href="#L841"> 841</a>   · obtain ⟨k, -, hk⟩ := (row_top hm hn).2 y hy</span>
+<span id="L842"><a href="#L842"> 842</a>     refine ⟨k + n * (2 * m - 3), ?_⟩</span>
+<span id="L843"><a href="#L843"> 843</a>     rw [Function.iterate_add_apply, iter_seqA hm hn _ (by omega)]</span>
+<span id="L844"><a href="#L844"> 844</a>     have : seqA m n (2 * m - 3) = arrU n 0 := by</span>
+<span id="L845"><a href="#L845"> 845</a>       rw [seqA_ge (by omega), Nat.sub_self]</span>
+<span id="L846"><a href="#L846"> 846</a>     rw [this]; exact hk</span>
+<span id="L847"><a href="#L847"> 847</a>   · have hs : seqA m n (r - 1) = arrD n r := by</span>
+<span id="L848"><a href="#L848"> 848</a>       rw [seqA_lt (by omega), Nat.sub_add_cancel hr0]</span>
+<span id="L849"><a href="#L849"> 849</a>     have hcov : ∀ y &lt; n, ∃ k &lt; n, ((nextA m n)^[k] (arrD n r)).p = (r, y) := by</span>
+<span id="L850"><a href="#L850"> 850</a>       by_cases hb : r + 1 &lt; m</span>
+<span id="L851"><a href="#L851"> 851</a>       · exact (row_dn hr0 hb hn).2</span>
+<span id="L852"><a href="#L852"> 852</a>       · exact (row_bottom hr0 (by omega) hn).2</span>
+<span id="L853"><a href="#L853"> 853</a>     obtain ⟨k, -, hk⟩ := hcov y hy</span>
+<span id="L854"><a href="#L854"> 854</a>     refine ⟨k + n * (r - 1), ?_⟩</span>
+<span id="L855"><a href="#L855"> 855</a>     rw [Function.iterate_add_apply, iter_seqA hm hn _ (by omega), hs]</span>
+<span id="L856"><a href="#L856"> 856</a>     exact hk</span>
+<span id="L857"><a href="#L857"> 857</a> </span>
+<span id="L858"><a href="#L858"> 858</a> /-- **Every node is the leader&#x27;s node infinitely often.** -/</span>
+<span id="L859"><a href="#L859"> 859</a> lemma covers_often (hm : 2 ≤ m) (hn : 2 ≤ n) (r y : ℕ) (hr : r &lt; m) (hy : y &lt; n) (t : ℕ) :</span>
+<span id="L860"><a href="#L860"> 860</a>     ∃ t&#x27;, t ≤ t&#x27; ∧ ((nextA m n)^[t&#x27;] s0).p = (r, y) := by</span>
+<span id="L861"><a href="#L861"> 861</a>   obtain ⟨i, hi⟩ := covers hm hn r y hr hy</span>
+<span id="L862"><a href="#L862"> 862</a>   set P := n * (2 * (m - 1)) with hP</span>
+<span id="L863"><a href="#L863"> 863</a>   have hP1 : 1 ≤ P := Nat.mul_pos (by omega) (by omega)</span>
+<span id="L864"><a href="#L864"> 864</a>   refine ⟨i + P * t, ?_, ?_⟩</span>
+<span id="L865"><a href="#L865"> 865</a>   · nlinarith</span>
+<span id="L866"><a href="#L866"> 866</a>   · rw [Function.iterate_add_apply, Function.iterate_mul,</span>
+<span id="L867"><a href="#L867"> 867</a>       Function.iterate_fixed (iter_period hm hn)]</span>
+<span id="L868"><a href="#L868"> 868</a>     exact hi</span>
+<span id="L869"><a href="#L869"> 869</a> </span>
+<span id="L870"><a href="#L870"> 870</a> end walk</span>
+<span id="L871"><a href="#L871"> 871</a> </span>
+<span id="L872"><a href="#L872"> 872</a> /-! ## `V^one_32` explores every grid it admits -/</span>
+<span id="L873"><a href="#L873"> 873</a> </span>
+<span id="L874"><a href="#L874"> 874</a> lemma valid_s0 (m n : ℕ) (hm : 2 ≤ m) (hn : 2 ≤ n) : Valid m n s0 := by</span>
+<span id="L875"><a href="#L875"> 875</a>   refine ⟨by show 1 &lt; m; omega, by show 0 &lt; n; omega, ?_⟩</span>
+<span id="L876"><a href="#L876"> 876</a>   show nbrPos m n (1, 0) 0 = some (back (1, 0) 2)</span>
+<span id="L877"><a href="#L877"> 877</a>   rw [nb0 le_rfl (by omega) (by omega)]</span>
+<span id="L878"><a href="#L878"> 878</a>   rfl</span>
+<span id="L879"><a href="#L879"> 879</a> </span>
+<span id="L880"><a href="#L880"> 880</a> /-- **The run of `V^one_32` is the walk**, for every admissible scheduler. -/</span>
+<span id="L881"><a href="#L881"> 881</a> theorem runC_walk (m n : ℕ) (hm : 2 ≤ m) (hn : 2 ≤ n) (σ : ℕ → Fin vOne32.robots → Dir → Dir)</span>
+<span id="L882"><a href="#L882"> 882</a>     (hσ : AdmissibleC vOne32 m n σ) :</span>
+<span id="L883"><a href="#L883"> 883</a>     ∀ t, runC vOne32 m n σ t = cfg ((nextA m n)^[t] s0) ∧ Valid m n ((nextA m n)^[t] s0) := by</span>
+<span id="L884"><a href="#L884"> 884</a>   intro t</span>
+<span id="L885"><a href="#L885"> 885</a>   induction t with</span>
+<span id="L886"><a href="#L886"> 886</a>   | zero =&gt; exact ⟨rfl, valid_s0 m n hm hn⟩</span>
+<span id="L887"><a href="#L887"> 887</a>   | succ t ih =&gt;</span>
+<span id="L888"><a href="#L888"> 888</a>     obtain ⟨hrun, hv⟩ := ih</span>
+<span id="L889"><a href="#L889"> 889</a>     have hσt := hσ t</span>
+<span id="L890"><a href="#L890"> 890</a>     rw [hrun] at hσt</span>
+<span id="L891"><a href="#L891"> 891</a>     have := wstep_cfg m n hm hn _ hv</span>
+<span id="L892"><a href="#L892"> 892</a>     refine ⟨?_, ?_⟩</span>
+<span id="L893"><a href="#L893"> 893</a>     · show stepC vOne32 m n (σ t) (runC vOne32 m n σ t) = _</span>
+<span id="L894"><a href="#L894"> 894</a>       rw [hrun, stepC_world m n (σ t) _ hσt, this.1, Function.iterate_succ_apply&#x27;]</span>
+<span id="L895"><a href="#L895"> 895</a>     · rw [Function.iterate_succ_apply&#x27;]; exact this.2</span>
+<span id="L896"><a href="#L896"> 896</a> </span>
+<span id="L897"><a href="#L897"> 897</a> /-- **[Bramas2023Chirality], Theorem 5: `V^one_32` (two robots, three colours) explores every</span>
+<span id="L898"><a href="#L898"> 898</a> grid with at least two rows and two columns perpetually**, `φ = 1`, common chirality, for every</span>
+<span id="L899"><a href="#L899"> 899</a> admissible scheduler. -/</span>
+<span id="L900"><a href="#L900"> 900</a> theorem vOne32_solves (m n : ℕ) (hm : 2 ≤ m) (hn : 2 ≤ n) : PerpC vOne32 m n := by</span>
+<span id="L901"><a href="#L901"> 901</a>   refine ⟨fun i =&gt; ?_, fun σ hσ =&gt; ?_⟩</span>
+<span id="L902"><a href="#L902"> 902</a>   · fin_cases i</span>
+<span id="L903"><a href="#L903"> 903</a>     · show 0 &lt; m ∧ 0 &lt; n; omega</span>
+<span id="L904"><a href="#L904"> 904</a>     · show 1 &lt; m ∧ 0 &lt; n; omega</span>
+<span id="L905"><a href="#L905"> 905</a>   · intro u hu t</span>
+<span id="L906"><a href="#L906"> 906</a>     obtain ⟨r, y⟩ := u</span>
+<span id="L907"><a href="#L907"> 907</a>     have hu&#x27; : r &lt; m ∧ y &lt; n := by simpa [allNodes, Finset.mem_product] using hu</span>
+<span id="L908"><a href="#L908"> 908</a>     obtain ⟨t&#x27;, ht&#x27;, hp⟩ := covers_often hm hn r y hu&#x27;.1 hu&#x27;.2 t</span>
+<span id="L909"><a href="#L909"> 909</a>     refine ⟨t&#x27;, ht&#x27;, ⟨1, by decide⟩, ?_⟩</span>
+<span id="L910"><a href="#L910"> 910</a>     rw [(runC_walk m n hm hn σ hσ t&#x27;).1]</span>
+<span id="L911"><a href="#L911"> 911</a>     exact hp</span>
+<span id="L912"><a href="#L912"> 912</a> </span>
+<span id="L913"><a href="#L913"> 913</a> /-! ## `φ = 2`: the same rule on the four neighbours of the `φ = 2` view -/</span>
+<span id="L914"><a href="#L914"> 914</a> </span>
+<span id="L915"><a href="#L915"> 915</a> /-- **`V^one_32` at `φ = 2`**: the rule `Rr` on the four nodes at distance one of the canonical</span>
+<span id="L916"><a href="#L916"> 916</a> `φ = 2` view (the eight nodes at distance two are ignored). -/</span>
+<span id="L917"><a href="#L917"> 917</a> def vOne32R2 : GridAlgoR2 where</span>
+<span id="L918"><a href="#L918"> 918</a>   robots := 2</span>
+<span id="L919"><a href="#L919"> 919</a>   colours := 3</span>
+<span id="L920"><a href="#L920"> 920</a>   robots_pos := by norm_num</span>
+<span id="L921"><a href="#L921"> 921</a>   colours_pos := by norm_num</span>
+<span id="L922"><a href="#L922"> 922</a>   rule v := Rr v.own (fun d =&gt; cls (at2 v.nb (idxD d)))</span>
+<span id="L923"><a href="#L923"> 923</a>   start _ _ := cfg s0</span>
+<span id="L924"><a href="#L924"> 924</a> </span>
+<span id="L925"><a href="#L925"> 925</a> lemma stepR2_world (m n : ℕ) (σ : Fin vOne32R2.robots → Dir → Dir) (c : GConfig 3 2)</span>
+<span id="L926"><a href="#L926"> 926</a>     (hσ : ∀ i, OkR2 m n c i (σ i)) : stepR2 vOne32R2 m n σ c = wstep m n c := by</span>
+<span id="L927"><a href="#L927"> 927</a>   funext i</span>
+<span id="L928"><a href="#L928"> 928</a>   obtain ⟨hρ, hreal⟩ := hσ i</span>
+<span id="L929"><a href="#L929"> 929</a>   show moveG m n (c i).pos</span>
+<span id="L930"><a href="#L930"> 930</a>       (Rr (c i).col (fun d =&gt; cls (at2 (canon2R m n c (c i).pos) (idxD d)))) (σ i) = _</span>
+<span id="L931"><a href="#L931"> 931</a>   have : (fun d =&gt; cls (at2 (canon2R m n c (c i).pos) (idxD d))) =</span>
+<span id="L932"><a href="#L932"> 932</a>       fun d =&gt; cls (nbhdG m n c (c i).pos (σ i d)) := by</span>
+<span id="L933"><a href="#L933"> 933</a>     funext d; rw [← hreal, at2_copy2 m n c _ _ hρ d]</span>
+<span id="L934"><a href="#L934"> 934</a>   rw [this, world_move&#x27; m n _ _ _ _ hρ]</span>
+<span id="L935"><a href="#L935"> 935</a>   rfl</span>
+<span id="L936"><a href="#L936"> 936</a> </span>
+<span id="L937"><a href="#L937"> 937</a> theorem runR2_walk (m n : ℕ) (hm : 2 ≤ m) (hn : 2 ≤ n)</span>
+<span id="L938"><a href="#L938"> 938</a>     (σ : ℕ → Fin vOne32R2.robots → Dir → Dir) (hσ : AdmissibleR2 vOne32R2 m n σ) :</span>
+<span id="L939"><a href="#L939"> 939</a>     ∀ t, runR2 vOne32R2 m n σ t = cfg ((nextA m n)^[t] s0) ∧ Valid m n ((nextA m n)^[t] s0) := by</span>
+<span id="L940"><a href="#L940"> 940</a>   intro t</span>
+<span id="L941"><a href="#L941"> 941</a>   induction t with</span>
+<span id="L942"><a href="#L942"> 942</a>   | zero =&gt; exact ⟨rfl, valid_s0 m n hm hn⟩</span>
+<span id="L943"><a href="#L943"> 943</a>   | succ t ih =&gt;</span>
+<span id="L944"><a href="#L944"> 944</a>     obtain ⟨hrun, hv⟩ := ih</span>
+<span id="L945"><a href="#L945"> 945</a>     have hσt : ∀ i, OkR2 m n (cfg ((nextA m n)^[t] s0)) i (σ t i) := by</span>
+<span id="L946"><a href="#L946"> 946</a>       intro i; have := hσ t i; rwa [hrun] at this</span>
+<span id="L947"><a href="#L947"> 947</a>     have := wstep_cfg m n hm hn _ hv</span>
+<span id="L948"><a href="#L948"> 948</a>     refine ⟨?_, ?_⟩</span>
+<span id="L949"><a href="#L949"> 949</a>     · show stepR2 vOne32R2 m n (σ t) (runR2 vOne32R2 m n σ t) = _</span>
+<span id="L950"><a href="#L950"> 950</a>       rw [hrun, stepR2_world m n (σ t) _ hσt, this.1, Function.iterate_succ_apply&#x27;]</span>
+<span id="L951"><a href="#L951"> 951</a>     · rw [Function.iterate_succ_apply&#x27;]; exact this.2</span>
+<span id="L952"><a href="#L952"> 952</a> </span>
+<span id="L953"><a href="#L953"> 953</a> /-- **`V^one_32` at `φ = 2`**: two robots, three colours, explore every grid with at least two</span>
+<span id="L954"><a href="#L954"> 954</a> rows and two columns perpetually, for every admissible scheduler. -/</span>
+<span id="L955"><a href="#L955"> 955</a> theorem vOne32R2_solves (m n : ℕ) (hm : 2 ≤ m) (hn : 2 ≤ n) : PerpR2 vOne32R2 m n := by</span>
+<span id="L956"><a href="#L956"> 956</a>   refine ⟨fun i =&gt; ?_, fun σ hσ =&gt; ?_⟩</span>
+<span id="L957"><a href="#L957"> 957</a>   · fin_cases i</span>
+<span id="L958"><a href="#L958"> 958</a>     · show 0 &lt; m ∧ 0 &lt; n; omega</span>
+<span id="L959"><a href="#L959"> 959</a>     · show 1 &lt; m ∧ 0 &lt; n; omega</span>
+<span id="L960"><a href="#L960"> 960</a>   · intro u hu t</span>
+<span id="L961"><a href="#L961"> 961</a>     obtain ⟨r, y⟩ := u</span>
+<span id="L962"><a href="#L962"> 962</a>     have hu&#x27; : r &lt; m ∧ y &lt; n := by simpa [allNodes, Finset.mem_product] using hu</span>
+<span id="L963"><a href="#L963"> 963</a>     obtain ⟨t&#x27;, ht&#x27;, hp⟩ := covers_often hm hn r y hu&#x27;.1 hu&#x27;.2 t</span>
+<span id="L964"><a href="#L964"> 964</a>     refine ⟨t&#x27;, ht&#x27;, ⟨1, by decide⟩, ?_⟩</span>
+<span id="L965"><a href="#L965"> 965</a>     rw [(runR2_walk m n hm hn σ hσ t&#x27;).1]</span>
+<span id="L966"><a href="#L966"> 966</a>     exact hp</span>
+<span id="L967"><a href="#L967"> 967</a> </span>
+<span id="L968"><a href="#L968"> 968</a> end MobilityMatters.Theorems.GridPerpetualVOne32</span>
+<span id="L969"><a href="#L969"> 969</a> </span>
+<span id="L970"><a href="#L970"> 970</a> #print axioms MobilityMatters.Theorems.GridPerpetualVOne32.vOne32_solves</span>
+<span id="L971"><a href="#L971"> 971</a> #print axioms MobilityMatters.Theorems.GridPerpetualVOne32.vOne32R2_solves</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

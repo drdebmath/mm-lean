@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referee report on proof/crash-terminating.md · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="report-crash-terminating.html">Crash-tolerant terminating ring exploration: the extra robot is necessary</a><span aria-hidden="true">›</span><span>Referee report</span></nav>
+<header class="rep-head">
+<h1>Referee report on <code>proof/crash-terminating.md</code></h1>
+<p class="ref-callout"><span class="ref-k">Referee report on</span><a href="report-crash-terminating.html">Crash-tolerant terminating ring exploration: the extra robot is necessary</a><span class="badge proved">Solved, the core question</span></p>
+<div class="row"><span class="muted rep-links"><a href="https://github.com/drdebmath/mm-lean/blob/main/proof/crash-terminating-review.md">source</a></span></div>
+<details class="contents" open><summary>Contents <span class="n">7 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#verdicts">Verdicts</a><a href="#model-check">Model check</a><a href="#theorem-a-step-by-step-check">Theorem A: step-by-step check</a><a href="#theorem-b-check">Theorem B: check</a><a href="#the-easy-upper-bound-and-algorithm-1-claim-in-2">The "easy" upper bound and Algorithm 1 (claim in §2)</a><a href="#minor-editorial-points">Minor editorial points</a><a href="#summary">Summary</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Reviewed: Theorem A ($f+2$ robots cannot do crash-tolerant terminating exploration) and Theorem B ($f+3$ robots with one colour cannot, FSYNC, $\varphi = 1$). I also checked the caveat about the "easy" upper bound with Algorithm 1 of [Ooshita2024Crash].</p><p>Sources read with <code>pdftotext</code>: - <code>Ooshita2022Ring.pdf</code>: §2 (model, Definition 2), Theorem 8 and its proof, Algorithms 1–2. - <code>Ooshita2024Crash.pdf</code>: §2 (crash model), Theorem 2, Algorithm 1 and §3.2.</p><section id="verdicts"><header><h2>Verdicts</h2></header><div class="prose"><div class="table-wrap"><table><thead><tr><th>Item</th><th>Verdict</th></tr></thead><tbody><tr><td>Theorem A (fixed initial pattern, any $c$, any $\varphi$, FSYNC/SSYNC/ASYNC)</td><td><b>VERIFIED</b></td></tr><tr><td>Remark A.3 ($n$-dependent initial configurations, finitely many colours)</td><td><b>FIXABLE</b>: wording only (see A-6)</td></tr><tr><td>Corollary "robot complexity is exactly $f+3$"</td><td><b>Overstated</b>: the lower bound is proved; the matching upper bound is only the authors' claim</td></tr><tr><td>Theorem B</td><td><b>VERIFIED</b> (two harmless inaccuracies, see B-4)</td></tr><tr><td>Caveat: the naive landmark + Algorithm 1 construction can stop early</td><td><b>CONFIRMED</b> by simulation</td></tr></tbody></table></div><p><b>Overall:</b> both theorems are correct as stated in the model of the report: a fixed initial pattern $P$, the algorithm must work for all $n \ge n_0$, robots do not know $n$, and there is no chirality. I found no gap that affects either statement. The fixes are editorial.</p></div></section><section id="model-check"><header><h2>Model check</h2></header><div class="prose"><ul><li><b>Crash timing.</b> [Ooshita2024Crash] §2: "A robot can crash between two consecutive phases in all of the FSYNC, SSYNC, and ASYNC models"; a crashed robot keeps its node and colour and looks like a correct robot of that colour.<ul><li>A crash at instant $T \ge 1$ falls between the Move of round $T-1$ and the Look of round $T$, so it is allowed.</li><li>If $T = 0$, this is an initial crash. The authors use initial crashes themselves (Theorem 2: "Assume that initially $f$ robots crash"). A crash just after the Look of round 0 has the same effect anyway.</li></ul></li><li><b>Termination.</b> [Ooshita2022Ring] Def. 2 asks that every node is visited and that there is a suffix in which no robot is enabled. The report's version ("no correct robot moves or changes colour") is weaker. The proof works under either version:<ul><li>termination is used only in fault-free executions (Step 2), where both versions imply a frozen configuration;</li><li>faulty executions fail because a node is never visited.</li></ul></li><li><b>Initial configuration.</b> Both papers fix a specific pattern, and Theorem 8's proof runs the same pattern on rings of sizes $n_1$ and $n_2$. So the fixed-pattern reading is the authors' own.</li><li><b>SSYNC/ASYNC transfer.</b> An FSYNC execution is a legal, fair SSYNC execution (activate everyone) and a legal ASYNC execution (all robots Look, then all Compute, then all Move). Crashes between phases are legal in all three. So an algorithm correct under SSYNC/ASYNC must survive the FSYNC executions built in the proof. Outdated views (question 3) therefore never arise: the proof only constructs FSYNC executions.</li></ul></div></section><section id="theorem-a-step-by-step-check"><header><h2>Theorem A: step-by-step check</h2></header><div class="prose"><p><b>A-1. Step 1, Fact 1 (ring = line mod $N$).</b> - If two line positions differ by $d \le N - \varphi - 2$, their ring distance is $\min(d, N-d) \ge \min(d, \varphi+2)$. - So no robot sees "around the ring". A ring node within $\varphi$ of a robot can be the image of only one line node within $\varphi$. - Hence views coincide, symmetric views coincide, and the fixed tie-break "left" maps consistently.</p><p>Correct. The condition is applied at every Look instant up to $T$. There the diameter is at most $L + 2T \le N_0 - \varphi - 2$; I checked this with $N_0 = L + 2T + 2g + 2\varphi$.</p><p><b>A-2. Step 2 (unbounded diameter).</b> Correct, and it answers question 1. If the diameter of $E_\infty$ stays $\le D$: - If $E_\infty$ freezes at some time $T'$, all visits lie in $[-T', L+T']$, and large rings have an unvisited node. - If it never freezes, the ring execution equals $E_\infty$ mod $N$ forever, because only the diameter matters for Fact 1. Then the fault-free ring execution never terminates. This covers the important case of a bounded-diameter group that <b>walks</b> forever: it laps the ring and cannot notice.</p><p>So the diameter is unbounded, and $E_\infty$ never freezes. "What if the robots stop before the gap appears?" They cannot: - before $T$, the ring execution equals $E_\infty$, which has a robot that is active later; - stopping in $E_\infty$ would bound the diameter.</p><p>The reduction does not need robots to know $n$. It uses exactly the fact that they don't: the same pattern and algorithm run on the line and on every large ring.</p><p><b>A-3. Step 3 ($T$, gap).</b> - $T$ is defined from $E_\infty$ alone, so it depends only on $(\mathcal A, P)$, not on $N$. - At time $T$ there are $\le k-1$ gaps summing to more than $(g-1)(k-1)$, so some gap is $\ge g$. - The back arc has $\ge N - (L+2T) - 1 \ge 2g + 2\varphi - 1$ empty nodes.</p><p>Correct.</p><p><b>A-4. Lemma C (question 3).</b> Correct, for any $\varphi$, any colours, lights included. - The only property used: a robot at distance $\ge \varphi+1$ from every other robot is alone in its view, and the view is then symmetric whatever its own colour. The own colour appears in both the forward and the backward view, so a colour change cannot break symmetry. - <b>Asymmetric views near crashed robots.</b> With crashed robots on one side only, the robot may step outward whenever $\delta \le \varphi$. That raises $\delta$ to at most $\varphi+1$. There it is isolated, and the adversary sends any move back inward. - So "pushed outward and never brought back" is harmless. The bound is $\delta \le \max(\delta(p), \varphi+1)$, and nothing needs to bring the robot back. - Inside $[\min K, \max K]$ the adversary may choose freely. The robot stays inside $H$ widened by $\varphi+1$. - When $\mathcal L$ has internal gaps $\ge g$, $a$ may wander through them, but they lie inside $\mathrm{hull}(\mathcal L)$, so this is harmless. - The confinement region depends only on the time-$T$ configuration, so it is independent of $n$. - A random test (3000 random deterministic algorithms, $\varphi \in \{1,2,3\}$, $c \le 3$, random crashed sets, 400 rounds each) found 0 violations of $\delta \le \max(\delta_0, \varphi+1)$: <code>scratchpad/chk/lemmaC_random.py</code>, in this session's temp directory and not kept in the project.</p><p><b>A-5. Separation and joint induction.</b> - On the $J$ side, $R_a$ ends at $x+\varphi+1$ and $R_b$ starts at $y-\varphi-1$. Their distance is $\ge y - x - 2\varphi - 2 \ge \varphi + 1$. The back arc gives more room. - Every ring path between $R_a$ and $R_b$ crosses $J$ or $W$. - So $a$ and $b$ never see each other, nor each other's crashed robots, and Lemma C's hypothesis holds at every round.</p><p><b>A-6. Step 6.</b> At most $L + 2T + 2\varphi + 3 &lt; N_0 \le N$ nodes are ever visited. Correct.</p><p><b>A-7. Remark A.3.</b> The idea is right, but the text should say which crashed robots Lemma C uses. - <b>Fix.</b> Apply Lemma C to each kept robot with $K$ = the crashed robots of <b>its own cluster</b>, not of the whole "side". - Other clusters are $\ge g$ away, so they lie at distance $\ge 2\varphi+2 &gt; \varphi$ from the region. - The two regions are $\ge \varphi+1$ apart. - Each region has $O(k\varphi)$ nodes; the text's $O(k^2\varphi)$ is harmless but loose. - Taking a whole side's hull would also work if the sides are chosen as two arcs separated by two gaps $\ge g$. "One robot in each of two clusters" does not specify this. - <b>Single-cluster case.</b> There are finitely many patterns (positions, multiplicities, finitely many colours). The pigeonhole step and Steps 1–6 along the subsequence are fine. They give failure on infinitely many $n$, which suffices. - <b>The finite-colour restriction is necessary, not a gap.</b> With infinitely many colours and an $n$-dependent initial colouring, the colours can encode $n$. For example, two robots in a G–W pair carry a counter initialised to $n$ and stop at 0. That terminates for $f = 0$. So "any number of colours" in Theorem A depends on the fixed-pattern model, as stated.</p><p><b>A-8. Chirality and multiplicity (question 6).</b> - <b>Chirality.</b> Lemma C, the adversary's direction choice for isolated robots, is exactly where the absence of chirality is used. With chirality, a lone robot walks; for example, 2 robots terminate with $f = 0$ using one landmark. Remark A.1 states this correctly. - <b>Multiplicity and indistinguishability.</b> Neither is used: views are identical on the line and the ring whatever the detection model, and Lemma C needs only isolation.</p><p><b>A-9. Corollary.</b> - "$f+3$ is necessary for every $f$, any $c$, any $\varphi$" is proved. - "Exactly $f+3$" is not proved. It relies on the authors' unproved "easy" claim, and the report itself shows that the naive instantiation fails (see below). - <b>Suggested wording:</b> "$f+3$ robots are necessary; [Ooshita2024Crash] claim that $f+3$ suffice (unverified; see §2)." §6 already says "assuming the claimed upper bound"; the Corollary should match.</p></div></section><section id="theorem-b-check"><header><h2>Theorem B: check</h2></header><div class="prose"><p><b>B-1. Set-up.</b> - $k = f+3 \ge 3$ and both sides are non-empty, so one side has $\ge 2$ robots. - Keeping $a$, $b$, $c$ and crashing $f$ robots is a legal adversary. - $g = 12$; $a$'s region extends $\varphi+1 = 2$ nodes into $J$ and into $W$. - $|J'| \ge (12 - 1) - 2 = 9$, and $|W'| \ge 9$ because $W$ has $\ge 25$ nodes at $N \ge N_0$.</p><p>Correct.</p><p><b>B-2. Lemma D, and soundness of <code>depth_sides.py</code> (question 5).</b> I re-ran it (0.03 s), with output "worst over all tables: 4", and read it. The abstraction projects each robot to (side, depth), and every robot outside $I$ to $(0,0)$. Every concrete step is matched by an abstract step: - <b>Outside $I$:</b> may stay out or enter at depth 1 at <b>either</b> end. This over-approximates reality, which needs many steps to reach the far end. - <b>Depth 1:</b> any one-step move ($0$, $1$ or $2$ on the same side). This is an over-approximation: such a robot can see $a$, crashed robots, anything. - <b>Depth $\ge 2$:</b> the robot's closed neighbourhood lies in $I$ and contains no robot other than the other correct one. So its view is one of <code>1·0·0</code>, <code>2·0·0</code>, <code>1·0·1</code>, and the table plus the "shallower" tie-break determine the move. - <b>Visibility:</b> the code sees the other robot iff it is on the same side within depth 1. This is exact as long as all depths stay $\le 4$ and $|I| \ge 9$: - two robots at depths $x, y \le 4$ on opposite sides are $|I| + 1 - x - y \ge 2$ apart, so they are invisible to each other; - (side, depth) coordinates stay consistent because the middle of $I$ has depth $\ge 5$. - <b>Soundness argument:</b> by induction, the concrete state stays inside the computed reachable set, in which every depth is $\le 4$. That is exactly the condition under which the matching above is valid. The cap $K = 12$ is never reached. - <b>Independent re-check.</b> I wrote an explicit-position model with no side/depth abstraction: arcs of 9, 10, 11 and 13 nodes, a free outside, arbitrary moves at depth 1, and real views at depth $\ge 2$ (<code>scratchpad/chk/lemmaD_concrete.py</code>, temp directory). For all 12 tables the deepest reachable depth is <b>4</b> on every arc length. This agrees with <code>depth_sides.py</code> and with the hand proof in <code>crash-colours.md</code>. - <b>Two robots in different arcs</b> (for example $b$ in $J'$, $c$ in $W'$) are covered: in each arc, the robot in the other arc is "outside", and the free re-entry over-approximates it. - <b>Global adversary rule.</b> The arcs $J'$, $W'$ (and any internal arcs) are pairwise disjoint and disjoint from $R_a$, so the rule is consistent.</p><p><b>B-3. Joint invariant.</b> - $b$ and $c$ start in $\mathrm{hull}(\mathcal R)$ and can leave it only through $J'$ or $W'$, from their $\mathcal R$-ends. They never reach the middle of either arc, so they stay within 4 of $\mathrm{hull}(\mathcal R)$. - $a$ stays at $\le x+2$, and $b, c$ at $\ge y-4$. The distance is $\ge y - x - 6 \ge 6 &gt; 1$, and the $W$ side is similar. - So Lemma C's hypothesis for $a$ holds by induction, and all visits after $T$ lie within $O(1)$ of the time-$T$ span.</p><p>Correct.</p><p><b>B-4. Harmless inaccuracies.</b> - <b>(i)</b> Applying Lemma D also to "empty arcs of $\ge 9$ nodes inside $\mathcal R$'s span" is unnecessary, because confinement uses only $J'$ and $W'$. It is harmless, since the arcs are disjoint. - <b>(ii)</b> The bound "$\ge 12 - 4 - 2 - 1 \ge 2$" understates the true separation ($\ge 6$) but is valid. - <b>Multiplicity.</b> The tower view <code>2·0·0</code> is the only use. With weak or no multiplicity detection, the table space shrinks (<code>2·0·0</code> becomes <code>1·0·0</code>), so the result still holds. Chirality is used through the tie-break rule, as in Theorem A.</p></div></section><section id="the-easy-upper-bound-and-algorithm-1-claim-in-2"><header><h2>The "easy" upper bound and Algorithm 1 (claim in §2)</h2></header><div class="prose"><p><b>Confirmed.</b> I simulated Algorithm 1 of [Ooshita2024Crash] with $f = 1$ (F0 and S1 on node 1, B0 on node 0), under FSYNC (<code>scratchpad/chk/alg1_reversal.py</code>): - <b>Rounds 1–3:</b> the group walks in the $+$ direction. - <b>Crash B0 at node 3.</b> - Rule F1: F0 and S1 step to node 5, leaving B0 at distance 2. - F0's view is then symmetric. Rule F2 makes it B1, and the adversary sends it to node 6; Rule S3 turns S1 into F1 at node 5. - From then on, B1 is on the $+$ side of F1, and the group walks in the $-$ direction (positions 4, 3, 2, 1, 0, $-1$, …), passing the crashed B0.</p><p>So, with a landmark behind the start, the group comes back to it F-first, that is "from the opposite direction", after visiting only about a dozen nodes. A rule that stops at the landmark when approaching it "from the opposite direction" therefore stops early. This refutes the naive instantiation, not the authors' claim itself. The report presents it that way, correctly. The suggested fix (a "passed since last reversal" bit) is plausible but unverified, as the report says.</p></div></section><section id="minor-editorial-points"><header><h2>Minor editorial points</h2></header><div class="prose"><ol><li>§1 says termination is "(Ooshita–Tixeuil: 'no robot is enabled')". Their definition is slightly stronger than "no robot moves or changes colour". Say that the proof works under both.</li><li>Remark A.3: specify $K$ per cluster, and give the bound as $O(k\varphi)$ (A-7).</li><li>The Corollary's "exactly $f+3$" should be conditional (A-9).</li><li>Step 6 could add one sentence: crashed robots never move, so they add no visits after $T$.</li></ol></div></section><section id="summary"><header><h2>Summary</h2></header><div class="prose"><ul><li><b>Theorem A: VERIFIED.</b><ul><li>Step 1's line reduction is valid because robots do not know $n$ and the pattern is fixed.</li><li>The bounded-diameter case covers both stopping early and walking forever.</li><li>$T$ depends only on $(\mathcal A, P)$, and the crash at $T$ is legal.</li><li>Lemma C holds for any $\varphi$, with lights and asymmetric one-sided views.</li><li>SSYNC/ASYNC follow because FSYNC executions are legal for them.</li></ul></li><li><b>Remark A.3: FIXABLE</b>, wording only.</li><li><b>The Corollary's "exactly $f+3$" is overstated:</b> the upper bound is the authors' unproved claim.</li><li><b>Theorem B: VERIFIED.</b> <code>depth_sides.py</code> is a sound over-approximation, and an independent concrete-position check reproduces "deepest depth 4" on arcs of 9 to 13 nodes.</li><li><b>The Algorithm 1 reversal caveat is CONFIRMED</b> by simulation.</li></ul></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="report-crash-terminating.html">← the report</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/crash-terminating-review.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

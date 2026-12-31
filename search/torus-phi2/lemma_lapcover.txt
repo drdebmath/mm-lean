@@ -1,0 +1,7 @@
+approach dy -2 -> next dy 2 row 2 window 1 .. 7 MISSING [(3, 2)]
+approach dy -2 -> next dy 2 row 1 window 2 .. 8 MISSING [(5, 1), (6, 1)]
+approach dy -2 -> next dy 2 row 0 window 1 .. 7 MISSING [(6, 0)]
+approach dy 4 -> next dy 0 row 0 window 1 .. 7 MISSING [(3, 0)]
+approach dy 4 -> next dy 0 row 1 window 2 .. 8 MISSING [(5, 1), (6, 1)]
+approach dy 4 -> next dy 0 row 2 window 1 .. 7 MISSING [(6, 2)]
+PASS: laps after A-type meetings (dy in {0,2}) are all full ; laps after B-type meetings (dy in {-2,4}): misses listed above (not used); max exit x 9

@@ -1,0 +1,638 @@
+{
+  "target": 100,
+  "baseline_commit": "4649232",
+  "baseline_results": 17,
+  "verified": [
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.activity_cases",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.roundFactor_nonneg",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.roundFactor_le_one",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.roundFactor_le_half",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.roundFactor_without_both",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.midpoint_gap_step",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.midpoint_gap_product",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.singletonCount_le",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.singletonCount_eq_time",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.singletonCount_congr",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.gapProduct_without_both",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.midpoint_gap_singletons",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.midpoint_positions_fixed_of_gathered",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.midpoint_gathers_iff_prior_both",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.midpoint_gathers_iff_exists_both",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.gapProduct_nonneg",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.gapProduct_zero_iff",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.midpoint_gap_norm_product",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.midpoint_gap_norm_antitone",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.midpoint_gap_norm_bound",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.midpoint_gap_tendsto_zero",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.midpoint_run_prefix_congr",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.midpoint_run_frames_congr",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.midpoint_translation_covariant",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Gathering.MidpointSchedules.midpoint_gap_same_activity_profile",
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "source_sha256": "0761e90d4745760154670736a4e38b13befd99261308ca9676421bb731fb900b",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.offsets_injective",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.expected_separation",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.expected_active_view",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.expected_no_resident",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.expected_winner",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.step_expected",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.run_exact",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.step_settled_immobile",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.run_settled_iff",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.run_active_iff",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.settled_persists",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.settled_forever_immobile",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.active_cluster",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.settled_nodes_distinct",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.active_settled_separate",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.unique_new_settler",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.settled_count",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.active_count",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.final_positions",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.dispersed_after",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.collision_before",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.dispersed_iff",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.termination_iff",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.stable_after_k",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.active_moves",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.settlement_stays",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Dispersion.RootedSweep.covers_ring",
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "source_sha256": "1ad3f51dd65d303593ed7f1802fa9be954ccfa6d351771a094a5caf9ad66d59c",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.halt_status_independent",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.halts_on_cycle_iff",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.least_halt_time_equal",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.other_cycle_stationary",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.halt_time_forces_large_cycle_failure",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.infinitely_many_cycle_sizes_fail",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.terminating_cycle_needs_n_sub_one_moves",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.controlStates_add",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.controlStates_repeat_propagates",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.controlStates_period_from_repeat",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.encodeAgent_step",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.encodeAgent_run",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.encodeAgent_pos",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.encodeAgent_halt_at",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.encodeAgent_explores_iff",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.clockwise_first_halt_time",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.clockwise_prefix_no_repeat",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.clockwise_prefix_card",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.explorer_has_explicit_larger_counterexample",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.controlStates_stable_after_halt",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.clockwise_run_all_times",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.clockwise_visited_prefix",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "headline"
+    },
+    {
+      "name": "MobilityMatters.Variants.Exploration.CycleControl.no_repeat_straddles_first_halt",
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "source_sha256": "8d723fa575e8594105916ebc61390a56512f943b0576540c705394f98abc4a7a",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.mem_visited_iff",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.visited_mono",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.visited_prefix_congr",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.visited_card_le_snapshots",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.new_nodes_from_movers",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.new_nodes_card_le_moves",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.visited_card_increment_le_moves",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.visited_card_le_initial_add_moves",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.moves_le_rounds_agents",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.cover_requires_moves",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.rooted_visited_card_bound",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.rooted_cover_round_bound",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.sequential_cover_round_bound",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.stationary_step_no_new_nodes",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.stationary_tail_visited_eq",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.cover_by_stop_of_eventual_cover",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.stopped_cover_card_bound",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.visited_relabel_agents",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.visited_relabel_nodes",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.movesBefore_relabel_agents",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.movesBefore_relabel_nodes",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.potential_bound_on_run",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.cover_requires_potential_time",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.strict_growth_requires_move",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    },
+    {
+      "name": "MobilityMatters.Common.ExplorationBounds.moves_zero_iff_stationary_prefix",
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "source_sha256": "c439be8049bde7fc8eddf6f546592c2ffb49dde0449029ab061c133495fad4d8",
+      "kind": "support"
+    }
+  ],
+  "modules": [
+    {
+      "file": "MobilityMatters/Variants/Gathering/MidpointSchedules.lean",
+      "label": "Midpoint gathering",
+      "scope": "Exact schedule criterion for finite gathering, gap contraction and convergence. Two robots; rigid moves, common unit and fixed isometry frames."
+    },
+    {
+      "file": "MobilityMatters/Variants/Dispersion/RootedSweep.lean",
+      "label": "Rooted ring dispersion",
+      "scope": "An operational local rule: dispersion at k−1 and settled flags at k. Rooted start, distinct labels, clockwise orientation and visible settled robots; no memory bound claimed."
+    },
+    {
+      "file": "MobilityMatters/Variants/Exploration/CycleControl.lean",
+      "label": "Cycle exploration",
+      "scope": "Halt-time obstruction, exact known-size clockwise execution, and state-renaming support. The generated survey-engine bridge remains open."
+    },
+    {
+      "file": "MobilityMatters/Common/ExplorationBounds.lean",
+      "label": "Shared coverage bounds",
+      "scope": "Supporting mathematics for coverage, moves and stopping in multi-robot traces. These counting facts are not standalone exploration lower bounds."
+    }
+  ],
+  "statement_audit": {
+    "reviewed": "24 October 2026",
+    "committed": "Claude’s earlier audit is committed as b97a9c0: QuestionOn and six corrected impossibility statements. These were statement corrections, not new discharged claims.",
+    "working_tree": "The subsequent audit retains nine per-instance statements, reformulates 87 rows and suppresses two unsupported formulas. It distinguishes uniform impossibility from failure on every instance, adds the infinitely-many-sizes shape NeedsOmegaOften, and repairs family-qualified status lookup.",
+    "validation": "Committed as e77376e after the full library build (9,282 jobs), generator consistency check and 25 theorem axiom checks passed. Source-to-model correspondence still needs review for some corrected rows. Faulty-gathering goal repairs remain pending."
+  },
+  "title": "Completed first proof batch",
+  "panel_id": "proof-batch-1",
+  "batch_number": 1
+}

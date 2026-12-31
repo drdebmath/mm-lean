@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: TorusPhi1Reduction.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-TorusPhi1Reduction.html">Formalization</a> · <code>MobilityMatters/Theorems/TorusPhi1Reduction.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Assemble.LuminousTorusPhi1</span>
+<span id="L4"><a href="#L4">   4</a> </span>
+<span id="L5"><a href="#L5">   5</a> @[expose] public section</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> set_option linter.unusedSimpArgs false</span>
+<span id="L8"><a href="#L8">   8</a> set_option linter.unusedVariables false</span>
+<span id="L9"><a href="#L9">   9</a> </span>
+<span id="L10"><a href="#L10">  10</a> /-!</span>
+<span id="L11"><a href="#L11">  11</a> # From `φ = 1` to `φ = 2` on the torus: every `φ = 1` algorithm is a `φ = 2` algorithm</span>
+<span id="L12"><a href="#L12">  12</a> </span>
+<span id="L13"><a href="#L13">  13</a> **Linkage to the survey (artifact audit, hub task 331).**  Class: a supporting lemma file of row</span>
+<span id="L14"><a href="#L14">  14</a> proofs.  `Survey/ExplorationLuminous/GeneratedTorusPhi1.lean` uses it to carry the `φ = 2`</span>
+<span id="L15"><a href="#L15">  15</a> impossibilities (`TorusTwoRobotsFail`, `TorusThreeOneColourFail`) to `φ = 1`, for the rows</span>
+<span id="L16"><a href="#L16">  16</a> `obligation_lb_Darwich2023Torus_torus_fsync_perpetual_0`, `_1` and</span>
+<span id="L17"><a href="#L17">  17</a> `obligation_lb_Darwich2023Torus_torus_fsync_perpetual_chirality_0`, `_1`.  Reachable (root import).</span>
+<span id="L18"><a href="#L18">  18</a> </span>
+<span id="L19"><a href="#L19">  19</a> An algorithm of the `φ = 1` torus model (`Assemble/LuminousTorusPhi1.lean`) is run in the</span>
+<span id="L20"><a href="#L20">  20</a> `φ = 2` torus model (`Assemble/LuminousTorus.lean`) by an algorithm that reads only the four</span>
+<span id="L21"><a href="#L21">  21</a> neighbours of its canonical `φ = 2` view (`lift`): from the four neighbours, in the frame `g` of</span>
+<span id="L22"><a href="#L22">  22</a> the `φ = 2` view, it rebuilds the canonical `φ = 1` view and a frame `h₀` that realises it</span>
+<span id="L23"><a href="#L23">  23</a> relative to `g`, applies the `φ = 1` rule and moves along the image under `h₀` of the rule&#x27;s move.</span>
+<span id="L24"><a href="#L24">  24</a> </span>
+<span id="L25"><a href="#L25">  25</a> **Every execution of the lifted algorithm is an execution of the original one** (`run_eq`): in</span>
+<span id="L26"><a href="#L26">  26</a> every round, the frame `g · h₀` is a frame the `φ = 1` scheduler may give (it is in `F₁` and</span>
+<span id="L27"><a href="#L27">  27</a> realises the canonical `φ = 1` view; `adm_lift`), and it produces the same move and colour</span>
+<span id="L28"><a href="#L28">  28</a> (`step_eq`).  The `φ = 1` adversary is therefore at least as strong as the `φ = 2` adversary,</span>
+<span id="L29"><a href="#L29">  29</a> and **if the original algorithm explores the `C × R` torus at `φ = 1`, the lifted algorithm</span>
+<span id="L30"><a href="#L30">  30</a> explores it at `φ = 2`** (`solves_lift`), for the three pairs of frame sets</span>
+<span id="L31"><a href="#L31">  31</a> `(F₁, F₂) = (eight, eight), (rotations, rotations), (eight, rotations)` (`Compat`).  The lifted</span>
+<span id="L32"><a href="#L32">  32</a> algorithm has the same team, colours and start.</span>
+<span id="L33"><a href="#L33">  33</a> </span>
+<span id="L34"><a href="#L34">  34</a> So every impossibility of the `φ = 2` model for an algorithm with given team and colours holds</span>
+<span id="L35"><a href="#L35">  35</a> in the `φ = 1` model (`Survey/ExplorationLuminous/GeneratedTorusPhi1.lean`:</span>
+<span id="L36"><a href="#L36">  36</a> `two_robots_fail_phi1`, `three_one_colour_fail_phi1`).</span>
+<span id="L37"><a href="#L37">  37</a> </span>
+<span id="L38"><a href="#L38">  38</a> The rebuilding needs the canonical view to depend only on the *set* of copies of the</span>
+<span id="L39"><a href="#L39">  39</a> neighbourhood (`canonF_eq_of_copies`): the order on views is a strict total order</span>
+<span id="L40"><a href="#L40">  40</a> (`cellsLt_trans`, `cellsLt_total`), and the canonical view is the least copy.</span>
+<span id="L41"><a href="#L41">  41</a> -/</span>
+<span id="L42"><a href="#L42">  42</a> </span>
+<span id="L43"><a href="#L43">  43</a> namespace MobilityMatters.Theorems.TorusPhi1Reduction</span>
+<span id="L44"><a href="#L44">  44</a> </span>
+<span id="L45"><a href="#L45">  45</a> open MobilityMatters.Assemble</span>
+<span id="L46"><a href="#L46">  46</a> open MobilityMatters.Assemble.LuminousTorus (act allFrames rotFrames slot Pos shift TCell TConfig</span>
+<span id="L47"><a href="#L47">  47</a>   wcell TMove cellsLt lexLt TBot)</span>
+<span id="L48"><a href="#L48">  48</a> open MobilityMatters.Assemble.LuminousTorusPhi1 (nb4)</span>
+<span id="L49"><a href="#L49">  49</a> </span>
+<span id="L50"><a href="#L50">  50</a> /-! ## The order on views is a strict total order -/</span>
+<span id="L51"><a href="#L51">  51</a> </span>
+<span id="L52"><a href="#L52">  52</a> lemma lexLt_irrefl : ∀ a : List ℕ, lexLt a a = false</span>
+<span id="L53"><a href="#L53">  53</a>   | [] =&gt; rfl</span>
+<span id="L54"><a href="#L54">  54</a>   | x :: xs =&gt; by simp [lexLt, lexLt_irrefl xs]</span>
+<span id="L55"><a href="#L55">  55</a> </span>
+<span id="L56"><a href="#L56">  56</a> lemma lexLt_trans : ∀ a b c : List ℕ, lexLt a b = true → lexLt b c = true → lexLt a c = true</span>
+<span id="L57"><a href="#L57">  57</a>   | [], [], _, h, _ =&gt; by simp [lexLt] at h</span>
+<span id="L58"><a href="#L58">  58</a>   | [], _ :: _, [], _, h =&gt; by simp [lexLt] at h</span>
+<span id="L59"><a href="#L59">  59</a>   | [], _ :: _, _ :: _, _, _ =&gt; rfl</span>
+<span id="L60"><a href="#L60">  60</a>   | _ :: _, [], _, h, _ =&gt; by simp [lexLt] at h</span>
+<span id="L61"><a href="#L61">  61</a>   | _ :: _, _ :: _, [], _, h =&gt; by simp [lexLt] at h</span>
+<span id="L62"><a href="#L62">  62</a>   | x :: xs, y :: ys, z :: zs, h1, h2 =&gt; by</span>
+<span id="L63"><a href="#L63">  63</a>     simp only [lexLt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h1 h2 ⊢</span>
+<span id="L64"><a href="#L64">  64</a>     rcases h1 with h1 | ⟨rfl, h1⟩ &lt;;&gt; rcases h2 with h2 | ⟨rfl, h2⟩</span>
+<span id="L65"><a href="#L65">  65</a>     · left; omega</span>
+<span id="L66"><a href="#L66">  66</a>     · left; exact h1</span>
+<span id="L67"><a href="#L67">  67</a>     · left; exact h2</span>
+<span id="L68"><a href="#L68">  68</a>     · right; exact ⟨rfl, lexLt_trans xs ys zs h1 h2⟩</span>
+<span id="L69"><a href="#L69">  69</a> </span>
+<span id="L70"><a href="#L70">  70</a> lemma lexLt_total : ∀ a b : List ℕ, a ≠ b → lexLt a b = true ∨ lexLt b a = true</span>
+<span id="L71"><a href="#L71">  71</a>   | [], [], h =&gt; absurd rfl h</span>
+<span id="L72"><a href="#L72">  72</a>   | [], _ :: _, _ =&gt; Or.inl rfl</span>
+<span id="L73"><a href="#L73">  73</a>   | _ :: _, [], _ =&gt; Or.inr rfl</span>
+<span id="L74"><a href="#L74">  74</a>   | x :: xs, y :: ys, h =&gt; by</span>
+<span id="L75"><a href="#L75">  75</a>     simp only [lexLt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq]</span>
+<span id="L76"><a href="#L76">  76</a>     by_cases hxy : x = y</span>
+<span id="L77"><a href="#L77">  77</a>     · subst hxy</span>
+<span id="L78"><a href="#L78">  78</a>       have : xs ≠ ys := fun e =&gt; h (by rw [e])</span>
+<span id="L79"><a href="#L79">  79</a>       rcases lexLt_total xs ys this with h&#x27; | h&#x27;</span>
+<span id="L80"><a href="#L80">  80</a>       · exact Or.inl (Or.inr ⟨rfl, h&#x27;⟩)</span>
+<span id="L81"><a href="#L81">  81</a>       · exact Or.inr (Or.inr ⟨rfl, h&#x27;⟩)</span>
+<span id="L82"><a href="#L82">  82</a>     · rcases Nat.lt_or_gt_of_ne hxy with h&#x27; | h&#x27;</span>
+<span id="L83"><a href="#L83">  83</a>       · exact Or.inl (Or.inl h&#x27;)</span>
+<span id="L84"><a href="#L84">  84</a>       · exact Or.inr (Or.inl h&#x27;)</span>
+<span id="L85"><a href="#L85">  85</a> </span>
+<span id="L86"><a href="#L86">  86</a> lemma tlt_irrefl : ∀ a : TCell, a.lt a = false</span>
+<span id="L87"><a href="#L87">  87</a>   | .hidden =&gt; rfl</span>
+<span id="L88"><a href="#L88">  88</a>   | .node l =&gt; lexLt_irrefl l</span>
+<span id="L89"><a href="#L89">  89</a> </span>
+<span id="L90"><a href="#L90">  90</a> lemma tlt_trans : ∀ a b c : TCell, a.lt b = true → b.lt c = true → a.lt c = true</span>
+<span id="L91"><a href="#L91">  91</a>   | .hidden, _, _, h, _ =&gt; by simp [TCell.lt] at h</span>
+<span id="L92"><a href="#L92">  92</a>   | .node _, .hidden, _, _, h =&gt; by simp [TCell.lt] at h</span>
+<span id="L93"><a href="#L93">  93</a>   | .node _, .node _, .hidden, _, _ =&gt; rfl</span>
+<span id="L94"><a href="#L94">  94</a>   | .node a, .node b, .node c, h1, h2 =&gt; lexLt_trans a b c h1 h2</span>
+<span id="L95"><a href="#L95">  95</a> </span>
+<span id="L96"><a href="#L96">  96</a> lemma tlt_total : ∀ a b : TCell, a ≠ b → a.lt b = true ∨ b.lt a = true</span>
+<span id="L97"><a href="#L97">  97</a>   | .hidden, .hidden, h =&gt; absurd rfl h</span>
+<span id="L98"><a href="#L98">  98</a>   | .hidden, .node _, _ =&gt; Or.inr rfl</span>
+<span id="L99"><a href="#L99">  99</a>   | .node _, .hidden, _ =&gt; Or.inl rfl</span>
+<span id="L100"><a href="#L100"> 100</a>   | .node a, .node b, h =&gt; lexLt_total a b (fun e =&gt; h (by rw [e]))</span>
+<span id="L101"><a href="#L101"> 101</a> </span>
+<span id="L102"><a href="#L102"> 102</a> lemma cellsLt_irrefl : ∀ a : List TCell, cellsLt a a = false</span>
+<span id="L103"><a href="#L103"> 103</a>   | [] =&gt; rfl</span>
+<span id="L104"><a href="#L104"> 104</a>   | x :: xs =&gt; by simp [cellsLt, cellsLt_irrefl xs]</span>
+<span id="L105"><a href="#L105"> 105</a> </span>
+<span id="L106"><a href="#L106"> 106</a> lemma cellsLt_trans : ∀ a b c : List TCell, cellsLt a b = true → cellsLt b c = true →</span>
+<span id="L107"><a href="#L107"> 107</a>     cellsLt a c = true</span>
+<span id="L108"><a href="#L108"> 108</a>   | [], _, _, h, _ =&gt; by simp [cellsLt] at h</span>
+<span id="L109"><a href="#L109"> 109</a>   | _ :: _, [], _, h, _ =&gt; by simp [cellsLt] at h</span>
+<span id="L110"><a href="#L110"> 110</a>   | _ :: _, _ :: _, [], _, h =&gt; by simp [cellsLt] at h</span>
+<span id="L111"><a href="#L111"> 111</a>   | x :: xs, y :: ys, z :: zs, h1, h2 =&gt; by</span>
+<span id="L112"><a href="#L112"> 112</a>     simp only [cellsLt] at h1 h2 ⊢</span>
+<span id="L113"><a href="#L113"> 113</a>     by_cases hxy : x = y &lt;;&gt; by_cases hyz : y = z</span>
+<span id="L114"><a href="#L114"> 114</a>     · subst hxy; subst hyz; simp only [ite_true] at h1 h2 ⊢; exact cellsLt_trans xs ys zs h1 h2</span>
+<span id="L115"><a href="#L115"> 115</a>     · subst hxy; simp only [ite_true, hyz, ite_false] at h1 h2 ⊢; exact h2</span>
+<span id="L116"><a href="#L116"> 116</a>     · subst hyz; simp only [ite_true, hxy, ite_false] at h1 h2 ⊢; exact h1</span>
+<span id="L117"><a href="#L117"> 117</a>     · simp only [hxy, hyz, ite_false] at h1 h2</span>
+<span id="L118"><a href="#L118"> 118</a>       have hxz : x ≠ z := by</span>
+<span id="L119"><a href="#L119"> 119</a>         rintro rfl</span>
+<span id="L120"><a href="#L120"> 120</a>         have := tlt_trans x y x h1 h2</span>
+<span id="L121"><a href="#L121"> 121</a>         rw [tlt_irrefl] at this; exact absurd this (by simp)</span>
+<span id="L122"><a href="#L122"> 122</a>       simp only [hxz, ite_false]</span>
+<span id="L123"><a href="#L123"> 123</a>       exact tlt_trans x y z h1 h2</span>
+<span id="L124"><a href="#L124"> 124</a> </span>
+<span id="L125"><a href="#L125"> 125</a> lemma cellsLt_total : ∀ a b : List TCell, a.length = b.length → a ≠ b →</span>
+<span id="L126"><a href="#L126"> 126</a>     cellsLt a b = true ∨ cellsLt b a = true</span>
+<span id="L127"><a href="#L127"> 127</a>   | [], [], _, h =&gt; absurd rfl h</span>
+<span id="L128"><a href="#L128"> 128</a>   | [], _ :: _, hl, _ =&gt; by simp at hl</span>
+<span id="L129"><a href="#L129"> 129</a>   | _ :: _, [], hl, _ =&gt; by simp at hl</span>
+<span id="L130"><a href="#L130"> 130</a>   | x :: xs, y :: ys, hl, h =&gt; by</span>
+<span id="L131"><a href="#L131"> 131</a>     simp only [cellsLt]</span>
+<span id="L132"><a href="#L132"> 132</a>     by_cases hxy : x = y</span>
+<span id="L133"><a href="#L133"> 133</a>     · subst hxy</span>
+<span id="L134"><a href="#L134"> 134</a>       simp only [ite_true]</span>
+<span id="L135"><a href="#L135"> 135</a>       exact cellsLt_total xs ys (by simpa using hl) (fun e =&gt; h (by rw [e]))</span>
+<span id="L136"><a href="#L136"> 136</a>     · have hyx : y ≠ x := fun e =&gt; hxy e.symm</span>
+<span id="L137"><a href="#L137"> 137</a>       simp only [hxy, hyx, ite_false]</span>
+<span id="L138"><a href="#L138"> 138</a>       exact tlt_total x y hxy</span>
+<span id="L139"><a href="#L139"> 139</a> </span>
+<span id="L140"><a href="#L140"> 140</a> /-! ## The canonical `φ = 1` view is the least copy -/</span>
+<span id="L141"><a href="#L141"> 141</a> </span>
+<span id="L142"><a href="#L142"> 142</a> section least</span>
+<span id="L143"><a href="#L143"> 143</a> </span>
+<span id="L144"><a href="#L144"> 144</a> open MobilityMatters.Assemble.LuminousTorusPhi1</span>
+<span id="L145"><a href="#L145"> 145</a> </span>
+<span id="L146"><a href="#L146"> 146</a> lemma viewLt_irrefl (a : Fin 4 → TCell) : viewLt a a = false := cellsLt_irrefl _</span>
+<span id="L147"><a href="#L147"> 147</a> </span>
+<span id="L148"><a href="#L148"> 148</a> lemma viewLt_trans (a b c : Fin 4 → TCell) (h1 : viewLt a b = true) (h2 : viewLt b c = true) :</span>
+<span id="L149"><a href="#L149"> 149</a>     viewLt a c = true := cellsLt_trans _ _ _ h1 h2</span>
+<span id="L150"><a href="#L150"> 150</a> </span>
+<span id="L151"><a href="#L151"> 151</a> lemma viewLt_total (a b : Fin 4 → TCell) (h : a ≠ b) : viewLt a b = true ∨ viewLt b a = true :=</span>
+<span id="L152"><a href="#L152"> 152</a>   cellsLt_total _ _ (by simp) (fun e =&gt; h (List.ofFn_injective e))</span>
+<span id="L153"><a href="#L153"> 153</a> </span>
+<span id="L154"><a href="#L154"> 154</a> /-- `a ≤ b` for the order on views. -/</span>
+<span id="L155"><a href="#L155"> 155</a> def VLe (a b : Fin 4 → TCell) : Prop := a = b ∨ viewLt a b = true</span>
+<span id="L156"><a href="#L156"> 156</a> </span>
+<span id="L157"><a href="#L157"> 157</a> lemma not_lt_of_le {a b c : Fin 4 → TCell} (hab : VLe a b) (hcb : viewLt c b = false) :</span>
+<span id="L158"><a href="#L158"> 158</a>     viewLt c a = false := by</span>
+<span id="L159"><a href="#L159"> 159</a>   rcases hab with rfl | hab</span>
+<span id="L160"><a href="#L160"> 160</a>   · exact hcb</span>
+<span id="L161"><a href="#L161"> 161</a>   · cases h : viewLt c a</span>
+<span id="L162"><a href="#L162"> 162</a>     · rfl</span>
+<span id="L163"><a href="#L163"> 163</a>     · rw [viewLt_trans c a b h hab] at hcb; exact hcb</span>
+<span id="L164"><a href="#L164"> 164</a> </span>
+<span id="L165"><a href="#L165"> 165</a> lemma foldl_least (N : ℤ × ℤ → TCell) : ∀ (l : List (Fin 8)) (p : (Fin 4 → TCell) × Fin 8),</span>
+<span id="L166"><a href="#L166"> 166</a>     VLe (l.foldl (better N) p).1 p.1 ∧ ∀ g ∈ l, viewLt (viewIn g N) (l.foldl (better N) p).1 = false</span>
+<span id="L167"><a href="#L167"> 167</a>   | [], p =&gt; ⟨Or.inl rfl, by simp⟩</span>
+<span id="L168"><a href="#L168"> 168</a>   | g :: l, p =&gt; by</span>
+<span id="L169"><a href="#L169"> 169</a>     obtain ⟨h1, h2⟩ := foldl_least N l (better N p g)</span>
+<span id="L170"><a href="#L170"> 170</a>     have hb : VLe (better N p g).1 p.1 ∧ viewLt (viewIn g N) (better N p g).1 = false := by</span>
+<span id="L171"><a href="#L171"> 171</a>       unfold better</span>
+<span id="L172"><a href="#L172"> 172</a>       split</span>
+<span id="L173"><a href="#L173"> 173</a>       · rename_i h; exact ⟨Or.inr h, viewLt_irrefl _⟩</span>
+<span id="L174"><a href="#L174"> 174</a>       · rename_i h; exact ⟨Or.inl rfl, by simpa using h⟩</span>
+<span id="L175"><a href="#L175"> 175</a>     refine ⟨?_, ?_⟩</span>
+<span id="L176"><a href="#L176"> 176</a>     · show VLe ((g :: l).foldl (better N) p).1 p.1</span>
+<span id="L177"><a href="#L177"> 177</a>       simp only [List.foldl_cons]</span>
+<span id="L178"><a href="#L178"> 178</a>       rcases h1 with h1 | h1</span>
+<span id="L179"><a href="#L179"> 179</a>       · rw [h1]; exact hb.1</span>
+<span id="L180"><a href="#L180"> 180</a>       · rcases hb.1 with hb1 | hb1</span>
+<span id="L181"><a href="#L181"> 181</a>         · rw [← hb1]; exact Or.inr h1</span>
+<span id="L182"><a href="#L182"> 182</a>         · exact Or.inr (viewLt_trans _ _ _ h1 hb1)</span>
+<span id="L183"><a href="#L183"> 183</a>     · intro g&#x27; hg&#x27;</span>
+<span id="L184"><a href="#L184"> 184</a>       simp only [List.foldl_cons]</span>
+<span id="L185"><a href="#L185"> 185</a>       rcases List.mem_cons.mp hg&#x27; with rfl | hg&#x27;</span>
+<span id="L186"><a href="#L186"> 186</a>       · exact not_lt_of_le h1 hb.2</span>
+<span id="L187"><a href="#L187"> 187</a>       · exact h2 g&#x27; hg&#x27;</span>
+<span id="L188"><a href="#L188"> 188</a> </span>
+<span id="L189"><a href="#L189"> 189</a> /-- **No copy is below the canonical view.** -/</span>
+<span id="L190"><a href="#L190"> 190</a> lemma canonF_least (F : List (Fin 8)) (N : ℤ × ℤ → TCell) :</span>
+<span id="L191"><a href="#L191"> 191</a>     ∀ g ∈ F, viewLt (viewIn g N) (canonF F N) = false := by</span>
+<span id="L192"><a href="#L192"> 192</a>   intro g hg</span>
+<span id="L193"><a href="#L193"> 193</a>   unfold canonF</span>
+<span id="L194"><a href="#L194"> 194</a>   cases F with</span>
+<span id="L195"><a href="#L195"> 195</a>   | nil =&gt; simp at hg</span>
+<span id="L196"><a href="#L196"> 196</a>   | cons g0 rest =&gt;</span>
+<span id="L197"><a href="#L197"> 197</a>     obtain ⟨h1, h2⟩ := foldl_least N rest (viewIn g0 N, g0)</span>
+<span id="L198"><a href="#L198"> 198</a>     simp only [leastOf]</span>
+<span id="L199"><a href="#L199"> 199</a>     rcases List.mem_cons.mp hg with rfl | hg</span>
+<span id="L200"><a href="#L200"> 200</a>     · exact not_lt_of_le h1 (viewLt_irrefl _)</span>
+<span id="L201"><a href="#L201"> 201</a>     · exact h2 g hg</span>
+<span id="L202"><a href="#L202"> 202</a> </span>
+<span id="L203"><a href="#L203"> 203</a> /-- **The canonical view depends only on the set of copies.** -/</span>
+<span id="L204"><a href="#L204"> 204</a> lemma canonF_eq_of_copies (F : List (Fin 8)) (hF : F ≠ []) (N N&#x27; : ℤ × ℤ → TCell)</span>
+<span id="L205"><a href="#L205"> 205</a>     (h1 : ∀ g ∈ F, ∃ g&#x27; ∈ F, viewIn g N = viewIn g&#x27; N&#x27;)</span>
+<span id="L206"><a href="#L206"> 206</a>     (h2 : ∀ g&#x27; ∈ F, ∃ g ∈ F, viewIn g&#x27; N&#x27; = viewIn g N) :</span>
+<span id="L207"><a href="#L207"> 207</a>     canonF F N = canonF F N&#x27; := by</span>
+<span id="L208"><a href="#L208"> 208</a>   obtain ⟨ha, ha&#x27;⟩ := canonFrame_spec F hF N</span>
+<span id="L209"><a href="#L209"> 209</a>   obtain ⟨hb, hb&#x27;⟩ := canonFrame_spec F hF N&#x27;</span>
+<span id="L210"><a href="#L210"> 210</a>   obtain ⟨g&#x27;, hg&#x27;, e1⟩ := h1 _ ha</span>
+<span id="L211"><a href="#L211"> 211</a>   obtain ⟨g, hg, e2⟩ := h2 _ hb</span>
+<span id="L212"><a href="#L212"> 212</a>   have l1 : viewLt (canonF F N) (canonF F N&#x27;) = false := by</span>
+<span id="L213"><a href="#L213"> 213</a>     rw [← ha&#x27;, e1]; exact canonF_least F N&#x27; g&#x27; hg&#x27;</span>
+<span id="L214"><a href="#L214"> 214</a>   have l2 : viewLt (canonF F N&#x27;) (canonF F N) = false := by</span>
+<span id="L215"><a href="#L215"> 215</a>     rw [← hb&#x27;, e2]; exact canonF_least F N g hg</span>
+<span id="L216"><a href="#L216"> 216</a>   by_contra hne</span>
+<span id="L217"><a href="#L217"> 217</a>   rcases viewLt_total _ _ hne with h | h</span>
+<span id="L218"><a href="#L218"> 218</a>   · rw [h] at l1; exact absurd l1 (by simp)</span>
+<span id="L219"><a href="#L219"> 219</a>   · rw [h] at l2; exact absurd l2 (by simp)</span>
+<span id="L220"><a href="#L220"> 220</a> </span>
+<span id="L221"><a href="#L221"> 221</a> end least</span>
+<span id="L222"><a href="#L222"> 222</a> </span>
+<span id="L223"><a href="#L223"> 223</a> /-! ## Frames -/</span>
+<span id="L224"><a href="#L224"> 224</a> </span>
+<span id="L225"><a href="#L225"> 225</a> /-- The composition of frames: `act (mul g h) = act g ∘ act h` on the neighbours. -/</span>
+<span id="L226"><a href="#L226"> 226</a> def mul (g h : Fin 8) : Fin 8 :=</span>
+<span id="L227"><a href="#L227"> 227</a>   ((List.finRange 8).find? fun k =&gt; decide (∀ i : Fin 4, act k (nb4 i) = act g (act h (nb4 i)))).getD 0</span>
+<span id="L228"><a href="#L228"> 228</a> </span>
+<span id="L229"><a href="#L229"> 229</a> /-- The permutation of the four neighbours by a frame. -/</span>
+<span id="L230"><a href="#L230"> 230</a> def perm4 (h : Fin 8) (i : Fin 4) : Fin 4 :=</span>
+<span id="L231"><a href="#L231"> 231</a>   ((List.finRange 4).find? fun j =&gt; decide (act h (nb4 i) = nb4 j)).getD 0</span>
+<span id="L232"><a href="#L232"> 232</a> </span>
+<span id="L233"><a href="#L233"> 233</a> lemma act_mul4 : ∀ g h : Fin 8, ∀ i : Fin 4, act (mul g h) (nb4 i) = act g (act h (nb4 i)) := by</span>
+<span id="L234"><a href="#L234"> 234</a>   decide</span>
+<span id="L235"><a href="#L235"> 235</a> </span>
+<span id="L236"><a href="#L236"> 236</a> lemma act_perm4 : ∀ h : Fin 8, ∀ i : Fin 4, act h (nb4 i) = nb4 (perm4 h i) := by decide</span>
+<span id="L237"><a href="#L237"> 237</a> </span>
+<span id="L238"><a href="#L238"> 238</a> lemma act_zero : ∀ g : Fin 8, act g (0, 0) = (0, 0) := by decide</span>
+<span id="L239"><a href="#L239"> 239</a> </span>
+<span id="L240"><a href="#L240"> 240</a> /-- **The frame sets of the reduction**: the `φ = 2` frames `F₂` act on the `φ = 1` frames `F₁`</span>
+<span id="L241"><a href="#L241"> 241</a> by composition, as permutations. -/</span>
+<span id="L242"><a href="#L242"> 242</a> def Compat (F₁ F₂ : List (Fin 8)) : Prop :=</span>
+<span id="L243"><a href="#L243"> 243</a>   F₁ ≠ [] ∧ (∀ g ∈ F₂, ∀ h ∈ F₁, mul g h ∈ F₁) ∧ (∀ g ∈ F₂, ∀ g&#x27; ∈ F₁, ∃ h ∈ F₁, mul g h = g&#x27;)</span>
+<span id="L244"><a href="#L244"> 244</a> </span>
+<span id="L245"><a href="#L245"> 245</a> lemma compat_all : Compat allFrames allFrames := by</span>
+<span id="L246"><a href="#L246"> 246</a>   refine ⟨by decide, by decide, ?_⟩</span>
+<span id="L247"><a href="#L247"> 247</a>   unfold allFrames; decide</span>
+<span id="L248"><a href="#L248"> 248</a> </span>
+<span id="L249"><a href="#L249"> 249</a> lemma compat_rot : Compat rotFrames rotFrames := by</span>
+<span id="L250"><a href="#L250"> 250</a>   refine ⟨by decide, by decide, ?_⟩</span>
+<span id="L251"><a href="#L251"> 251</a>   unfold rotFrames; decide</span>
+<span id="L252"><a href="#L252"> 252</a> </span>
+<span id="L253"><a href="#L253"> 253</a> lemma compat_all_rot : Compat allFrames rotFrames := by</span>
+<span id="L254"><a href="#L254"> 254</a>   refine ⟨by decide, by decide, ?_⟩</span>
+<span id="L255"><a href="#L255"> 255</a>   unfold allFrames rotFrames; decide</span>
+<span id="L256"><a href="#L256"> 256</a> </span>
+<span id="L257"><a href="#L257"> 257</a> /-! ## The lifted algorithm -/</span>
+<span id="L258"><a href="#L258"> 258</a> </span>
+<span id="L259"><a href="#L259"> 259</a> /-- The neighbourhood rebuilt from the four neighbours `r` (in the frame of the view). -/</span>
+<span id="L260"><a href="#L260"> 260</a> def ext (r : Fin 4 → TCell) (o : ℤ × ℤ) : TCell :=</span>
+<span id="L261"><a href="#L261"> 261</a>   match (List.finRange 4).find? (fun j =&gt; decide (nb4 j = o)) with</span>
+<span id="L262"><a href="#L262"> 262</a>   | some j =&gt; r j</span>
+<span id="L263"><a href="#L263"> 263</a>   | none =&gt; .hidden</span>
+<span id="L264"><a href="#L264"> 264</a> </span>
+<span id="L265"><a href="#L265"> 265</a> lemma find_nb4 : ∀ i : Fin 4, (List.finRange 4).find? (fun j =&gt; decide (nb4 j = nb4 i)) = some i := by</span>
+<span id="L266"><a href="#L266"> 266</a>   decide</span>
+<span id="L267"><a href="#L267"> 267</a> </span>
+<span id="L268"><a href="#L268"> 268</a> lemma ext_nb4 (r : Fin 4 → TCell) (i : Fin 4) : ext r (nb4 i) = r i := by</span>
+<span id="L269"><a href="#L269"> 269</a>   unfold ext; rw [find_nb4]</span>
+<span id="L270"><a href="#L270"> 270</a> </span>
+<span id="L271"><a href="#L271"> 271</a> /-- The four neighbours of a `φ = 2` view. -/</span>
+<span id="L272"><a href="#L272"> 272</a> def restr (v : Fin 12 → TCell) : Fin 4 → TCell := fun i =&gt; v ⟨i.val, by omega⟩</span>
+<span id="L273"><a href="#L273"> 273</a> </span>
+<span id="L274"><a href="#L274"> 274</a> /-- The image of a move under a frame. -/</span>
+<span id="L275"><a href="#L275"> 275</a> def moveMap (h : Fin 8) : TMove → TMove</span>
+<span id="L276"><a href="#L276"> 276</a>   | .stay =&gt; .stay</span>
+<span id="L277"><a href="#L277"> 277</a>   | .step d =&gt; .step (perm4 h d)</span>
+<span id="L278"><a href="#L278"> 278</a> </span>
+<span id="L279"><a href="#L279"> 279</a> lemma moveMap_vec (h : Fin 8) (m : TMove) : (moveMap h m).vec = act h m.vec := by</span>
+<span id="L280"><a href="#L280"> 280</a>   cases m with</span>
+<span id="L281"><a href="#L281"> 281</a>   | stay =&gt; exact (act_zero h).symm</span>
+<span id="L282"><a href="#L282"> 282</a>   | step d =&gt; exact (act_perm4 h d).symm</span>
+<span id="L283"><a href="#L283"> 283</a> </span>
+<span id="L284"><a href="#L284"> 284</a> lemma act_mul_vec (g h : Fin 8) (m : TMove) : act (mul g h) m.vec = act g (act h m.vec) := by</span>
+<span id="L285"><a href="#L285"> 285</a>   cases m with</span>
+<span id="L286"><a href="#L286"> 286</a>   | stay =&gt; show act (mul g h) (0, 0) = act g (act h (0, 0)); rw [act_zero, act_zero, act_zero]</span>
+<span id="L287"><a href="#L287"> 287</a>   | step d =&gt; exact act_mul4 g h d</span>
+<span id="L288"><a href="#L288"> 288</a> </span>
+<span id="L289"><a href="#L289"> 289</a> /-- **The lifted algorithm** (`φ = 2`): same team, colours and start; the rule rebuilds the</span>
+<span id="L290"><a href="#L290"> 290</a> canonical `φ = 1` view from the four neighbours of the `φ = 2` view, applies the `φ = 1` rule,</span>
+<span id="L291"><a href="#L291"> 291</a> and moves along the image of its move under the frame that realises the `φ = 1` view. -/</span>
+<span id="L292"><a href="#L292"> 292</a> def lift (F₁ : List (Fin 8)) (B : LuminousTorusPhi1.TorusAlgo) : LuminousTorus.TorusAlgo where</span>
+<span id="L293"><a href="#L293"> 293</a>   robots := B.robots</span>
+<span id="L294"><a href="#L294"> 294</a>   colours := B.colours</span>
+<span id="L295"><a href="#L295"> 295</a>   robots_pos := B.robots_pos</span>
+<span id="L296"><a href="#L296"> 296</a>   colours_pos := B.colours_pos</span>
+<span id="L297"><a href="#L297"> 297</a>   rule v :=</span>
+<span id="L298"><a href="#L298"> 298</a>     let N&#x27; := ext (restr v.nb)</span>
+<span id="L299"><a href="#L299"> 299</a>     let a := B.rule ⟨v.own, v.self, LuminousTorusPhi1.canonF F₁ N&#x27;⟩</span>
+<span id="L300"><a href="#L300"> 300</a>     (a.1, moveMap (LuminousTorusPhi1.canonFrame F₁ N&#x27;) a.2)</span>
+<span id="L301"><a href="#L301"> 301</a>   start := B.start</span>
+<span id="L302"><a href="#L302"> 302</a> </span>
+<span id="L303"><a href="#L303"> 303</a> section step</span>
+<span id="L304"><a href="#L304"> 304</a> </span>
+<span id="L305"><a href="#L305"> 305</a> variable {F₁ F₂ : List (Fin 8)} (hc : Compat F₁ F₂) (B : LuminousTorusPhi1.TorusAlgo) {C R : ℕ}</span>
+<span id="L306"><a href="#L306"> 306</a> </span>
+<span id="L307"><a href="#L307"> 307</a> /-- The relative frame `h₀` of robot `i` in the configuration `c`. -/</span>
+<span id="L308"><a href="#L308"> 308</a> def h0 (F₁ F₂ : List (Fin 8)) (c : TConfig C R B.colours B.robots) (i : Fin B.robots) : Fin 8 :=</span>
+<span id="L309"><a href="#L309"> 309</a>   LuminousTorusPhi1.canonFrame F₁</span>
+<span id="L310"><a href="#L310"> 310</a>     (ext (restr (LuminousTorus.canonF F₂ (wcell c (c i).pos))))</span>
+<span id="L311"><a href="#L311"> 311</a> </span>
+<span id="L312"><a href="#L312"> 312</a> include hc in</span>
+<span id="L313"><a href="#L313"> 313</a> /-- The key computation: the rebuilt neighbourhood, seen in the frame `h`, is the world</span>
+<span id="L314"><a href="#L314"> 314</a> neighbourhood seen in the frame `g · h`; so its canonical view is the canonical `φ = 1` view. -/</span>
+<span id="L315"><a href="#L315"> 315</a> lemma rebuilt (N : ℤ × ℤ → TCell) (g : Fin 8) (hg : g ∈ F₂)</span>
+<span id="L316"><a href="#L316"> 316</a>     (hgv : LuminousTorus.viewIn g N = LuminousTorus.canonF F₂ N) :</span>
+<span id="L317"><a href="#L317"> 317</a>     (∀ h, LuminousTorusPhi1.viewIn h (ext (restr (LuminousTorus.canonF F₂ N))) =</span>
+<span id="L318"><a href="#L318"> 318</a>       LuminousTorusPhi1.viewIn (mul g h) N) ∧</span>
+<span id="L319"><a href="#L319"> 319</a>     LuminousTorusPhi1.canonF F₁ (ext (restr (LuminousTorus.canonF F₂ N))) =</span>
+<span id="L320"><a href="#L320"> 320</a>       LuminousTorusPhi1.canonF F₁ N := by</span>
+<span id="L321"><a href="#L321"> 321</a>   have hv : ∀ h, LuminousTorusPhi1.viewIn h (ext (restr (LuminousTorus.canonF F₂ N))) =</span>
+<span id="L322"><a href="#L322"> 322</a>       LuminousTorusPhi1.viewIn (mul g h) N := by</span>
+<span id="L323"><a href="#L323"> 323</a>     intro h</span>
+<span id="L324"><a href="#L324"> 324</a>     funext j</span>
+<span id="L325"><a href="#L325"> 325</a>     unfold LuminousTorusPhi1.viewIn</span>
+<span id="L326"><a href="#L326"> 326</a>     rw [act_perm4, ext_nb4, act_mul4, act_perm4]</span>
+<span id="L327"><a href="#L327"> 327</a>     unfold restr</span>
+<span id="L328"><a href="#L328"> 328</a>     rw [← hgv]</span>
+<span id="L329"><a href="#L329"> 329</a>     rfl</span>
+<span id="L330"><a href="#L330"> 330</a>   refine ⟨hv, ?_⟩</span>
+<span id="L331"><a href="#L331"> 331</a>   obtain ⟨hne, hcl, hon⟩ := hc</span>
+<span id="L332"><a href="#L332"> 332</a>   apply canonF_eq_of_copies F₁ hne</span>
+<span id="L333"><a href="#L333"> 333</a>   · intro h hh</span>
+<span id="L334"><a href="#L334"> 334</a>     exact ⟨mul g h, hcl g hg h hh, hv h⟩</span>
+<span id="L335"><a href="#L335"> 335</a>   · intro g&#x27; hg&#x27;</span>
+<span id="L336"><a href="#L336"> 336</a>     obtain ⟨h, hh, rfl⟩ := hon g hg g&#x27; hg&#x27;</span>
+<span id="L337"><a href="#L337"> 337</a>     exact ⟨h, hh, (hv h).symm⟩</span>
+<span id="L338"><a href="#L338"> 338</a> </span>
+<span id="L339"><a href="#L339"> 339</a> include hc in</span>
+<span id="L340"><a href="#L340"> 340</a> /-- **The frame `g · h₀` is admissible at `φ = 1`.** -/</span>
+<span id="L341"><a href="#L341"> 341</a> lemma adm_lift (c : TConfig C R B.colours B.robots) (σ : Fin B.robots → Fin 8)</span>
+<span id="L342"><a href="#L342"> 342</a>     (hσ : ∀ i, σ i ∈ F₂ ∧ LuminousTorus.viewIn (σ i) (wcell c (c i).pos) =</span>
+<span id="L343"><a href="#L343"> 343</a>       LuminousTorus.canonF F₂ (wcell c (c i).pos)) (i : Fin B.robots) :</span>
+<span id="L344"><a href="#L344"> 344</a>     mul (σ i) (h0 B F₁ F₂ c i) ∈ F₁ ∧</span>
+<span id="L345"><a href="#L345"> 345</a>       LuminousTorusPhi1.viewIn (mul (σ i) (h0 B F₁ F₂ c i)) (wcell c (c i).pos) =</span>
+<span id="L346"><a href="#L346"> 346</a>         LuminousTorusPhi1.canonF F₁ (wcell c (c i).pos) := by</span>
+<span id="L347"><a href="#L347"> 347</a>   obtain ⟨hv, hcan⟩ := rebuilt hc _ (σ i) (hσ i).1 (hσ i).2</span>
+<span id="L348"><a href="#L348"> 348</a>   obtain ⟨hmem, hspec⟩ := LuminousTorusPhi1.canonFrame_spec F₁ hc.1</span>
+<span id="L349"><a href="#L349"> 349</a>     (ext (restr (LuminousTorus.canonF F₂ (wcell c (c i).pos))))</span>
+<span id="L350"><a href="#L350"> 350</a>   refine ⟨hc.2.1 _ (hσ i).1 _ hmem, ?_⟩</span>
+<span id="L351"><a href="#L351"> 351</a>   unfold h0</span>
+<span id="L352"><a href="#L352"> 352</a>   rw [← hv, hspec, hcan]</span>
+<span id="L353"><a href="#L353"> 353</a> </span>
+<span id="L354"><a href="#L354"> 354</a> include hc in</span>
+<span id="L355"><a href="#L355"> 355</a> /-- **The round of the lifted algorithm is a round of the original one.** -/</span>
+<span id="L356"><a href="#L356"> 356</a> lemma step_eq (c : TConfig C R B.colours B.robots) (σ : Fin B.robots → Fin 8)</span>
+<span id="L357"><a href="#L357"> 357</a>     (hσ : ∀ i, σ i ∈ F₂ ∧ LuminousTorus.viewIn (σ i) (wcell c (c i).pos) =</span>
+<span id="L358"><a href="#L358"> 358</a>       LuminousTorus.canonF F₂ (wcell c (c i).pos)) :</span>
+<span id="L359"><a href="#L359"> 359</a>     LuminousTorus.stepT F₂ (lift F₁ B) σ c =</span>
+<span id="L360"><a href="#L360"> 360</a>       LuminousTorusPhi1.stepT F₁ B (fun i =&gt; mul (σ i) (h0 B F₁ F₂ c i)) c := by</span>
+<span id="L361"><a href="#L361"> 361</a>   funext i</span>
+<span id="L362"><a href="#L362"> 362</a>   obtain ⟨hv, hcan⟩ := rebuilt hc _ (σ i) (hσ i).1 (hσ i).2</span>
+<span id="L363"><a href="#L363"> 363</a>   unfold LuminousTorus.stepT LuminousTorusPhi1.stepT</span>
+<span id="L364"><a href="#L364"> 364</a>   simp only [lift, LuminousTorus.viewT, LuminousTorusPhi1.viewT]</span>
+<span id="L365"><a href="#L365"> 365</a>   rw [hcan, moveMap_vec, act_mul_vec]</span>
+<span id="L366"><a href="#L366"> 366</a>   rfl</span>
+<span id="L367"><a href="#L367"> 367</a> </span>
+<span id="L368"><a href="#L368"> 368</a> end step</span>
+<span id="L369"><a href="#L369"> 369</a> </span>
+<span id="L370"><a href="#L370"> 370</a> /-! ## Executions -/</span>
+<span id="L371"><a href="#L371"> 371</a> </span>
+<span id="L372"><a href="#L372"> 372</a> section run</span>
+<span id="L373"><a href="#L373"> 373</a> </span>
+<span id="L374"><a href="#L374"> 374</a> variable {F₁ F₂ : List (Fin 8)} (hc : Compat F₁ F₂) (B : LuminousTorusPhi1.TorusAlgo) (C R : ℕ)</span>
+<span id="L375"><a href="#L375"> 375</a>   (σ : ℕ → Fin B.robots → Fin 8)</span>
+<span id="L376"><a href="#L376"> 376</a> </span>
+<span id="L377"><a href="#L377"> 377</a> /-- The `φ = 1` scheduler of a `φ = 2` execution of the lifted algorithm. -/</span>
+<span id="L378"><a href="#L378"> 378</a> def σ1 (F₁ F₂ : List (Fin 8)) : ℕ → Fin B.robots → Fin 8 := fun t i =&gt;</span>
+<span id="L379"><a href="#L379"> 379</a>   mul (σ t i) (h0 B F₁ F₂ (LuminousTorus.runT F₂ (lift F₁ B) C R σ t) i)</span>
+<span id="L380"><a href="#L380"> 380</a> </span>
+<span id="L381"><a href="#L381"> 381</a> include hc in</span>
+<span id="L382"><a href="#L382"> 382</a> /-- **The executions coincide.** -/</span>
+<span id="L383"><a href="#L383"> 383</a> theorem run_eq (hσ : LuminousTorus.AdmissibleT F₂ (lift F₁ B) C R σ) :</span>
+<span id="L384"><a href="#L384"> 384</a>     ∀ t, LuminousTorus.runT F₂ (lift F₁ B) C R σ t =</span>
+<span id="L385"><a href="#L385"> 385</a>       LuminousTorusPhi1.runT F₁ B C R (σ1 B C R σ F₁ F₂) t := by</span>
+<span id="L386"><a href="#L386"> 386</a>   intro t</span>
+<span id="L387"><a href="#L387"> 387</a>   induction t with</span>
+<span id="L388"><a href="#L388"> 388</a>   | zero =&gt; rfl</span>
+<span id="L389"><a href="#L389"> 389</a>   | succ t ih =&gt;</span>
+<span id="L390"><a href="#L390"> 390</a>     show LuminousTorus.stepT F₂ (lift F₁ B) (σ t) (LuminousTorus.runT F₂ (lift F₁ B) C R σ t) =</span>
+<span id="L391"><a href="#L391"> 391</a>       LuminousTorusPhi1.stepT F₁ B (σ1 B C R σ F₁ F₂ t)</span>
+<span id="L392"><a href="#L392"> 392</a>         (LuminousTorusPhi1.runT F₁ B C R (σ1 B C R σ F₁ F₂) t)</span>
+<span id="L393"><a href="#L393"> 393</a>     rw [step_eq hc B _ (σ t) (hσ t), ← ih]</span>
+<span id="L394"><a href="#L394"> 394</a>     rfl</span>
+<span id="L395"><a href="#L395"> 395</a> </span>
+<span id="L396"><a href="#L396"> 396</a> include hc in</span>
+<span id="L397"><a href="#L397"> 397</a> /-- **The `φ = 1` scheduler is admissible.** -/</span>
+<span id="L398"><a href="#L398"> 398</a> theorem adm_σ1 (hσ : LuminousTorus.AdmissibleT F₂ (lift F₁ B) C R σ) :</span>
+<span id="L399"><a href="#L399"> 399</a>     LuminousTorusPhi1.AdmissibleT F₁ B C R (σ1 B C R σ F₁ F₂) := by</span>
+<span id="L400"><a href="#L400"> 400</a>   intro t i</span>
+<span id="L401"><a href="#L401"> 401</a>   rw [← run_eq hc B C R σ hσ t]</span>
+<span id="L402"><a href="#L402"> 402</a>   exact adm_lift hc B _ (σ t) (hσ t) i</span>
+<span id="L403"><a href="#L403"> 403</a> </span>
+<span id="L404"><a href="#L404"> 404</a> include hc in</span>
+<span id="L405"><a href="#L405"> 405</a> /-- **A `φ = 1` solution lifts to a `φ = 2` solution** (same team, colours, start). -/</span>
+<span id="L406"><a href="#L406"> 406</a> theorem solves_lift (h : LuminousTorusPhi1.SolvesTorus F₁ B C R) :</span>
+<span id="L407"><a href="#L407"> 407</a>     LuminousTorus.SolvesTorus F₂ (lift F₁ B) C R := by</span>
+<span id="L408"><a href="#L408"> 408</a>   refine ⟨h.1, fun σ hσ =&gt; ?_⟩</span>
+<span id="L409"><a href="#L409"> 409</a>   obtain ⟨h1, h2, h3⟩ := h.2 _ (adm_σ1 hc B C R σ hσ)</span>
+<span id="L410"><a href="#L410"> 410</a>   have e := run_eq hc B C R σ hσ</span>
+<span id="L411"><a href="#L411"> 411</a>   refine ⟨fun t i j =&gt; ?_, fun t i j hij =&gt; ?_, fun v T =&gt; ?_⟩</span>
+<span id="L412"><a href="#L412"> 412</a>   · rw [e t]; exact h1 t i j</span>
+<span id="L413"><a href="#L413"> 413</a>   · rw [e t, e (t + 1)]; exact h2 t i j hij</span>
+<span id="L414"><a href="#L414"> 414</a>   · obtain ⟨t, ht, i, hi⟩ := h3 v T</span>
+<span id="L415"><a href="#L415"> 415</a>     exact ⟨t, ht, i, by rw [e t]; exact hi⟩</span>
+<span id="L416"><a href="#L416"> 416</a> </span>
+<span id="L417"><a href="#L417"> 417</a> end run</span>
+<span id="L418"><a href="#L418"> 418</a> </span>
+<span id="L419"><a href="#L419"> 419</a> end MobilityMatters.Theorems.TorusPhi1Reduction</span>
+<span id="L420"><a href="#L420"> 420</a> </span>
+<span id="L421"><a href="#L421"> 421</a> #print axioms MobilityMatters.Theorems.TorusPhi1Reduction.solves_lift</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

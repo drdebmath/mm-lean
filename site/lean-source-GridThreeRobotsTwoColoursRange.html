@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: GridThreeRobotsTwoColoursRange.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-GridThreeRobotsTwoColoursRange.html">Formalization</a> · <code>MobilityMatters/Theorems/GridThreeRobotsTwoColoursRange.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Theorems.GridThreeRobotsTwoColours</span>
+<span id="L4"><a href="#L4">   4</a> </span>
+<span id="L5"><a href="#L5">   5</a> @[expose] public section</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> set_option linter.unusedVariables false</span>
+<span id="L8"><a href="#L8">   8</a> set_option linter.unnecessarySeqFocus false</span>
+<span id="L9"><a href="#L9">   9</a> set_option maxRecDepth 100000</span>
+<span id="L10"><a href="#L10">  10</a> set_option maxHeartbeats 8000000</span>
+<span id="L11"><a href="#L11">  11</a> </span>
+<span id="L12"><a href="#L12">  12</a> /-!</span>
+<span id="L13"><a href="#L13">  13</a> # The machine check of the three-robots, two-colours grid algorithm on a wider range of grids</span>
+<span id="L14"><a href="#L14">  14</a> </span>
+<span id="L15"><a href="#L15">  15</a> Linkage (audit task 328): class (d), superseded.  The machine check of this file</span>
+<span id="L16"><a href="#L16">  16</a> (`4 ≤ m ≤ 10`, `3 ≤ n ≤ 10`) is superseded by the phase argument of</span>
+<span id="L17"><a href="#L17">  17</a> `GridThreeRobotsTwoColoursAll.lean` (`explores_and_terminates_all`, every grid with `m ≥ 4`,</span>
+<span id="L18"><a href="#L18">  18</a> `n ≥ 3`).  Its only user is the library-model discharge</span>
+<span id="L19"><a href="#L19">  19</a> `Survey/ExplorationLuminous/Proofs/GridLibrary.lean` (`gridLibraryModel`, the grids of this</span>
+<span id="L20"><a href="#L20">  20</a> range; `explores_and_terminates_range` for `obligation_Nagahama2022Grid_grid_fsync_stop_0/1` in</span>
+<span id="L21"><a href="#L21">  21</a> that model), itself superseded by `Survey/ExplorationLuminous/GeneratedGrid.lean`, which proves</span>
+<span id="L22"><a href="#L22">  22</a> those rows over the generated model (records `exploration-luminous/grid-fsync-stop/result/Nagahama2022Grid#5c0ffddcf6147ffcc32501d250b67a986a8ee772903ce1df3c82e6dca6c5982f`, `exploration-luminous/grid-fsync-stop/result/Nagahama2022Grid#d8f9298caa494c87e1273a20399530fccca1b79b68e0e38f0b3b2cb180e526ce`).</span>
+<span id="L23"><a href="#L23">  23</a> Reachable (root import).</span>
+<span id="L24"><a href="#L24">  24</a> </span>
+<span id="L25"><a href="#L25">  25</a> This file extends the machine check of</span>
+<span id="L26"><a href="#L26">  26</a> `MobilityMatters.Theorems.GridThreeRobotsTwoColours` — the formalisation of **result (B)** of</span>
+<span id="L27"><a href="#L27">  27</a> the report `proof/grid-two-robots.md` (*Terminating grid exploration, FSYNC, phi = 1, no</span>
+<span id="L28"><a href="#L28">  28</a> chirality: two robots are impossible; three robots with two colours suffice*), Section 4.2 — from</span>
+<span id="L29"><a href="#L29">  29</a> the range `4 ≤ m ≤ 7`, `3 ≤ n ≤ 7` to the range `4 ≤ m ≤ 10`, `3 ≤ n ≤ 10`.</span>
+<span id="L30"><a href="#L30">  30</a> </span>
+<span id="L31"><a href="#L31">  31</a> The report&#x27;s result:</span>
+<span id="L32"><a href="#L32">  32</a> </span>
+<span id="L33"><a href="#L33">  33</a> &gt; **(B) Three robots with two colours suffice.** The algorithm has 2 colours and 23 enabled</span>
+<span id="L34"><a href="#L34">  34</a> &gt; views (Section 4.2, where they are listed; code `search/grid2/alg32.py`).  It uses towers and</span>
+<span id="L35"><a href="#L35">  35</a> &gt; starts from a fixed configuration at a corner.  It is deterministic: no move is ever decided</span>
+<span id="L36"><a href="#L36">  36</a> &gt; by the scheduler.  Every `m x n` grid with `4 &lt;= m &lt;= 30` and `3 &lt;= n &lt;= 30` is explored and</span>
+<span id="L37"><a href="#L37">  37</a> &gt; the robots terminate (756 grids, machine check).  [...]  A phase-by-phase argument extends</span>
+<span id="L38"><a href="#L38">  38</a> &gt; this to all such grids.</span>
+<span id="L39"><a href="#L39">  39</a> </span>
+<span id="L40"><a href="#L40">  40</a> The report&#x27;s machine check (Section 4.2, &quot;alg32.py 30&quot;) runs over the grids with</span>
+<span id="L41"><a href="#L41">  41</a> `4 ≤ m ≤ 30` and `3 ≤ n ≤ 30`; the reference implementation is the Python code</span>
+<span id="L42"><a href="#L42">  42</a> `search/grid2/alg32.py`, which takes 20 s for the 756 grids.  The Lean formalisation of the</span>
+<span id="L43"><a href="#L43">  43</a> same check is far more expensive, because the whole execution is replayed *inside the kernel*,</span>
+<span id="L44"><a href="#L44">  44</a> and the cost of one grid grows with the number of rounds `2 m n` and with the number of visited</span>
+<span id="L45"><a href="#L45">  45</a> nodes.  This file therefore proves the check on the range `4 ≤ m ≤ 10`, `3 ≤ n ≤ 10` (56</span>
+<span id="L46"><a href="#L46">  46</a> grids), which is more than three times the range of the imported file.  The report&#x27;s phase</span>
+<span id="L47"><a href="#L47">  47</a> argument (Section 4.2), which covers the grids outside this range, is not formalised in this</span>
+<span id="L48"><a href="#L48">  48</a> file; it is proved by `GridThreeRobotsTwoColoursAll.explores_and_terminates_all` (every grid</span>
+<span id="L49"><a href="#L49">  49</a> with `m ≥ 4`, `n ≥ 3`).</span>
+<span id="L50"><a href="#L50">  50</a> </span>
+<span id="L51"><a href="#L51">  51</a> The cost of the check: the 56 grids are checked one by one, each by its own kernel reduction</span>
+<span id="L52"><a href="#L52">  52</a> (`decide +kernel`), the largest one being the grid `10 x 10`.  The whole file takes about</span>
+<span id="L53"><a href="#L53">  53</a> **7 minutes of CPU time** on one core (`lake env lean` on an otherwise idle machine: 405 s of</span>
+<span id="L54"><a href="#L54">  54</a> user time and 7 s of system time).  The option `maxHeartbeats` of the file is raised to</span>
+<span id="L55"><a href="#L55">  55</a> 8000000 because the default (200000) stops the kernel in the middle of the check: the</span>
+<span id="L56"><a href="#L56">  56</a> heartbeats of the kernel count the allocations of the replayed execution, and the 56 grids</span>
+<span id="L57"><a href="#L57">  57</a> need more than the default budget.  The reduction itself is made by the kernel (`decide</span>
+<span id="L58"><a href="#L58">  58</a> +kernel`); nothing is `native_decide`d, and there is no `sorry`, `axiom` or `admit`.</span>
+<span id="L59"><a href="#L59">  59</a> </span>
+<span id="L60"><a href="#L60">  60</a> ## The model</span>
+<span id="L61"><a href="#L61">  61</a> </span>
+<span id="L62"><a href="#L62">  62</a> Nothing is redefined here: the model is the one of</span>
+<span id="L63"><a href="#L63">  63</a> `MobilityMatters.Theorems.GridThreeRobotsTwoColours`, which is the model of Nagahama, Ooshita</span>
+<span id="L64"><a href="#L64">  64</a> and Inoue (IJNC 12(1), 2022, Sections 2.1-2.3):</span>
+<span id="L65"><a href="#L65">  65</a> </span>
+<span id="L66"><a href="#L66">  66</a> * the grid `m x n`, its nodes `(row, column)`, and the four directions of the square;</span>
+<span id="L67"><a href="#L67">  67</a> * three robots (`Fin 3`), each with a light of one of two colours (`W`, `K`) and no other</span>
+<span id="L68"><a href="#L68">  68</a>   memory; towers (several robots on one node) are allowed;</span>
+<span id="L69"><a href="#L69">  69</a> * FSYNC rounds: in every round every robot looks, computes and moves;</span>
+<span id="L70"><a href="#L70">  70</a> * the view at `φ = 1`: the colour of the robot, the content of its node, and the contents of</span>
+<span id="L71"><a href="#L71">  71</a>   its four neighbours, a neighbour that does not exist being a **wall**;</span>
+<span id="L72"><a href="#L72">  72</a> * **no chirality**: the robot cannot tell which of the eight symmetries of the square is the</span>
+<span id="L73"><a href="#L73">  73</a>   true one, so the rule table is written on the **canonical** view, the least of the eight</span>
+<span id="L74"><a href="#L74">  74</a>   permuted copies of the neighbourhood; the scheduler picks, for every robot and every round,</span>
+<span id="L75"><a href="#L75">  75</a>   a frame that realises the canonical view;</span>
+<span id="L76"><a href="#L76">  76</a> * the start: `K` at `(0,0)`, `W` at `(2,0)`, `K` at `(3,0)` (the start of `search/grid2/alg32.py`,</span>
+<span id="L77"><a href="#L77">  77</a>   which needs `m ≥ 4`);</span>
+<span id="L78"><a href="#L78">  78</a> * **terminating exploration**: every node of the grid is visited and the robots stop for ever.</span>
+<span id="L79"><a href="#L79">  79</a> </span>
+<span id="L80"><a href="#L80">  80</a> The definitions reused here are `checkGrid` (the machine check of one grid), `run`, `runVisited`,</span>
+<span id="L81"><a href="#L81">  81</a> `start`, `rounds`, `allNodes`, `finalConfig`, `ThreeRobotsTwoColoursExplore` and</span>
+<span id="L82"><a href="#L82">  82</a> `ThreeRobotsTwoColoursEndAtCorner`.</span>
+<span id="L83"><a href="#L83">  83</a> </span>
+<span id="L84"><a href="#L84">  84</a> ## What is proved here</span>
+<span id="L85"><a href="#L85">  85</a> </span>
+<span id="L86"><a href="#L86">  86</a> * `grid_ok_range`: the machine check of a single grid of the range succeeds.  The check is run</span>
+<span id="L87"><a href="#L87">  87</a>   **grid by grid**, each grid in its own kernel reduction, so that the memory used by the</span>
+<span id="L88"><a href="#L88">  88</a>   kernel stays that of the largest grid of the range.</span>
+<span id="L89"><a href="#L89">  89</a> * `checkAllRange_eq`: the machine check succeeds on **every** grid with `4 ≤ m ≤ 10` and</span>
+<span id="L90"><a href="#L90">  90</a>   `3 ≤ n ≤ 10`; this is the Boolean `checkAllRange`, computed with `checkGrid`.</span>
+<span id="L91"><a href="#L91">  91</a> * `grid_facts_range`: the four facts of the check — every node is visited, the robots have</span>
+<span id="L92"><a href="#L92">  92</a>   stopped for ever at the end of the run, the run uses only the 37 views of the rule table</span>
+<span id="L93"><a href="#L93">  93</a>   (so the execution is an execution of the code `search/grid2/alg32.py`), and the robots end in</span>
+<span id="L94"><a href="#L94">  94</a>   the final tower at the north-east corner.</span>
+<span id="L95"><a href="#L95">  95</a> * `explores_and_terminates_range`: on every grid of that range the algorithm explores every</span>
+<span id="L96"><a href="#L96">  96</a>   node and the robots stop for ever.</span>
+<span id="L97"><a href="#L97">  97</a> * `explores_terminates_and_ends_at_corner_range`: on every grid of that range the algorithm</span>
+<span id="L98"><a href="#L98">  98</a>   explores every node, the robots stop for ever, and they end in the final tower at the</span>
+<span id="L99"><a href="#L99">  99</a>   north-east corner (the last step of the phase argument of the report).</span>
+<span id="L100"><a href="#L100"> 100</a> * `explores_and_terminates_for_every_scheduler_range`: the same, *for every choice of the</span>
+<span id="L101"><a href="#L101"> 101</a>   scheduler*, because no move of the algorithm is ever decided by the scheduler</span>
+<span id="L102"><a href="#L102"> 102</a>   (`stepAdv_eq_step`, `runAdv_eq_run` of the imported file).</span>
+<span id="L103"><a href="#L103"> 103</a> * `checkGrid_two_columns_false_range`: the check is **not vacuous**: on the two-column grids</span>
+<span id="L104"><a href="#L104"> 104</a>   of the range it fails (the caveat of Section 6 of the report, the grids `m x 2` are not</span>
+<span id="L105"><a href="#L105"> 105</a>   covered), so the range really matters.</span>
+<span id="L106"><a href="#L106"> 106</a> </span>
+<span id="L107"><a href="#L107"> 107</a> ## Correspondence</span>
+<span id="L108"><a href="#L108"> 108</a> </span>
+<span id="L109"><a href="#L109"> 109</a> | the report `proof/grid-two-robots.md` | Lean | status |</span>
+<span id="L110"><a href="#L110"> 110</a> |---|---|---|</span>
+<span id="L111"><a href="#L111"> 111</a> | §4.2, &quot;Every m x n grid with 4 &lt;= m &lt;= 30 and 3 &lt;= n &lt;= 30 is explored and the robots terminate (756 grids, machine check)&quot; | `checkAllRange`, `checkAllRange_eq` | proved for `4 ≤ m ≤ 10`, `3 ≤ n ≤ 10`; all grids with `m ≥ 4`, `n ≥ 3` by the phase argument in `GridThreeRobotsTwoColoursAll.explores_and_terminates_all` |</span>
+<span id="L112"><a href="#L112"> 112</a> | §4.2, the same, for every grid of the range | `grid_ok_range`, `grid_facts_range` | proved for `4 ≤ m ≤ 10`, `3 ≤ n ≤ 10` |</span>
+<span id="L113"><a href="#L113"> 113</a> | §1, terminating exploration: every node visited, all robots stop for ever | `explores_and_terminates_range` | proved for `4 ≤ m ≤ 10`, `3 ≤ n ≤ 10` |</span>
+<span id="L114"><a href="#L114"> 114</a> | §4.2, the last phase leaves the three robots in the final tower at the north-east corner | `explores_terminates_and_ends_at_corner_range` | proved for `4 ≤ m ≤ 10`, `3 ≤ n ≤ 10` |</span>
+<span id="L115"><a href="#L115"> 115</a> | §1, the scheduler may only pick a frame that realises the canonical view | `explores_and_terminates_for_every_scheduler_range` | proved for `4 ≤ m ≤ 10`, `3 ≤ n ≤ 10` |</span>
+<span id="L116"><a href="#L116"> 116</a> | §6, the grids `m x 2` are not covered | `checkGrid_two_columns_false_range` | proved for `4 ≤ m ≤ 10` |</span>
+<span id="L117"><a href="#L117"> 117</a> | §4.2, the **phase argument** that extends the machine check to all the grids | `GridThreeRobotsTwoColoursAll.explores_and_terminates_all` | not formalised in this file; PROVED in `GridThreeRobotsTwoColoursAll.lean` |</span>
+<span id="L118"><a href="#L118"> 118</a> -/</span>
+<span id="L119"><a href="#L119"> 119</a> </span>
+<span id="L120"><a href="#L120"> 120</a> namespace MobilityMatters.Theorems.GridThreeRobotsTwoColoursRange</span>
+<span id="L121"><a href="#L121"> 121</a> </span>
+<span id="L122"><a href="#L122"> 122</a> open MobilityMatters.Theorems.GridThreeRobotsTwoColours</span>
+<span id="L123"><a href="#L123"> 123</a> </span>
+<span id="L124"><a href="#L124"> 124</a> /-! ## The range of the machine check -/</span>
+<span id="L125"><a href="#L125"> 125</a> </span>
+<span id="L126"><a href="#L126"> 126</a> /-- The largest number of rows of the machine check of this file. -/</span>
+<span id="L127"><a href="#L127"> 127</a> def maxRows : ℕ := 10</span>
+<span id="L128"><a href="#L128"> 128</a> </span>
+<span id="L129"><a href="#L129"> 129</a> /-- The largest number of columns of the machine check of this file. -/</span>
+<span id="L130"><a href="#L130"> 130</a> def maxCols : ℕ := 10</span>
+<span id="L131"><a href="#L131"> 131</a> </span>
+<span id="L132"><a href="#L132"> 132</a> /-- **The grids of the range**: the pairs `(m, n)` with `4 ≤ m ≤ maxRows` and</span>
+<span id="L133"><a href="#L133"> 133</a> `3 ≤ n ≤ maxCols`.  This is the list of grids on which the machine check of this file is</span>
+<span id="L134"><a href="#L134"> 134</a> run. -/</span>
+<span id="L135"><a href="#L135"> 135</a> def gridsInRange : List (ℕ × ℕ) :=</span>
+<span id="L136"><a href="#L136"> 136</a>   ((List.range (maxRows + 1)).filter fun m =&gt; decide (4 ≤ m)).flatMap fun m =&gt;</span>
+<span id="L137"><a href="#L137"> 137</a>     ((List.range (maxCols + 1)).filter fun n =&gt; decide (3 ≤ n)).map fun n =&gt; (m, n)</span>
+<span id="L138"><a href="#L138"> 138</a> </span>
+<span id="L139"><a href="#L139"> 139</a> /-- The number of grids of the range: `maxRows - 3` rows and `maxCols - 2` columns. -/</span>
+<span id="L140"><a href="#L140"> 140</a> theorem gridsInRange_length : gridsInRange.length = (maxRows - 3) * (maxCols - 2) := by</span>
+<span id="L141"><a href="#L141"> 141</a>   decide +kernel</span>
+<span id="L142"><a href="#L142"> 142</a> </span>
+<span id="L143"><a href="#L143"> 143</a> /-- The grid `(m, n)` is one of the grids of the range. -/</span>
+<span id="L144"><a href="#L144"> 144</a> lemma gridsInRange_mem {m n : ℕ} (hm : 4 ≤ m) (hm&#x27; : m ≤ maxRows) (hn : 3 ≤ n)</span>
+<span id="L145"><a href="#L145"> 145</a>     (hn&#x27; : n ≤ maxCols) : (m, n) ∈ gridsInRange := by</span>
+<span id="L146"><a href="#L146"> 146</a>   have hmrange : m ∈ (List.range (maxRows + 1)).filter fun m =&gt; decide (4 ≤ m) := by</span>
+<span id="L147"><a href="#L147"> 147</a>     refine List.mem_filter.mpr ⟨List.mem_range.mpr (by omega), ?_⟩</span>
+<span id="L148"><a href="#L148"> 148</a>     simp only [decide_eq_true_eq]</span>
+<span id="L149"><a href="#L149"> 149</a>     exact hm</span>
+<span id="L150"><a href="#L150"> 150</a>   have hnrange : n ∈ List.range (maxCols + 1) := List.mem_range.mpr (by omega)</span>
+<span id="L151"><a href="#L151"> 151</a>   have hnfilter : n ∈ (List.range (maxCols + 1)).filter fun n =&gt; decide (3 ≤ n) := by</span>
+<span id="L152"><a href="#L152"> 152</a>     refine List.mem_filter.mpr ⟨hnrange, ?_⟩</span>
+<span id="L153"><a href="#L153"> 153</a>     simp only [decide_eq_true_eq]</span>
+<span id="L154"><a href="#L154"> 154</a>     exact hn</span>
+<span id="L155"><a href="#L155"> 155</a>   refine List.mem_flatMap.mpr ⟨m, hmrange, ?_⟩</span>
+<span id="L156"><a href="#L156"> 156</a>   exact List.mem_map.mpr ⟨n, hnfilter, rfl⟩</span>
+<span id="L157"><a href="#L157"> 157</a> </span>
+<span id="L158"><a href="#L158"> 158</a> /-- A grid of the range has the expected number of rows and of columns. -/</span>
+<span id="L159"><a href="#L159"> 159</a> lemma gridsInRange_bounds {x : ℕ × ℕ} (hx : x ∈ gridsInRange) :</span>
+<span id="L160"><a href="#L160"> 160</a>     4 ≤ x.1 ∧ x.1 ≤ maxRows ∧ 3 ≤ x.2 ∧ x.2 ≤ maxCols := by</span>
+<span id="L161"><a href="#L161"> 161</a>   have hmaxR : maxRows = 10 := rfl</span>
+<span id="L162"><a href="#L162"> 162</a>   have hmaxC : maxCols = 10 := rfl</span>
+<span id="L163"><a href="#L163"> 163</a>   simp only [gridsInRange, List.mem_flatMap] at hx</span>
+<span id="L164"><a href="#L164"> 164</a>   obtain ⟨m, hm, hx&#x27;⟩ := hx</span>
+<span id="L165"><a href="#L165"> 165</a>   have hm&#x27; := List.mem_filter.mp hm</span>
+<span id="L166"><a href="#L166"> 166</a>   have hmle : m ≤ maxRows := by</span>
+<span id="L167"><a href="#L167"> 167</a>     have h := List.mem_range.mp hm&#x27;.1</span>
+<span id="L168"><a href="#L168"> 168</a>     omega</span>
+<span id="L169"><a href="#L169"> 169</a>   have hm4 : 4 ≤ m := by simpa using hm&#x27;.2</span>
+<span id="L170"><a href="#L170"> 170</a>   obtain ⟨n, hn, rfl⟩ := List.mem_map.mp hx&#x27;</span>
+<span id="L171"><a href="#L171"> 171</a>   have hn&#x27; := List.mem_filter.mp hn</span>
+<span id="L172"><a href="#L172"> 172</a>   have hnle : n ≤ maxCols := by</span>
+<span id="L173"><a href="#L173"> 173</a>     have h := List.mem_range.mp hn&#x27;.1</span>
+<span id="L174"><a href="#L174"> 174</a>     omega</span>
+<span id="L175"><a href="#L175"> 175</a>   have hn3 : 3 ≤ n := by simpa using hn&#x27;.2</span>
+<span id="L176"><a href="#L176"> 176</a>   exact ⟨by simpa using hm4, by simpa using hmle, by simpa using hn3, by simpa using hnle⟩</span>
+<span id="L177"><a href="#L177"> 177</a> </span>
+<span id="L178"><a href="#L178"> 178</a> /-! ## The machine check, grid by grid -/</span>
+<span id="L179"><a href="#L179"> 179</a> </span>
+<span id="L180"><a href="#L180"> 180</a> /-- **The machine check succeeds on every grid with `4 ≤ m ≤ maxRows` and</span>
+<span id="L181"><a href="#L181"> 181</a> `3 ≤ n ≤ maxCols`.**  Each grid of the range is checked by its own kernel reduction</span>
+<span id="L182"><a href="#L182"> 182</a> (`decide +kernel`), so that the memory used by the kernel is that of the largest grid of the</span>
+<span id="L183"><a href="#L183"> 183</a> range and not of the whole range.  The 56 grids of the range cost about 7 minutes of CPU</span>
+<span id="L184"><a href="#L184"> 184</a> time in total. -/</span>
+<span id="L185"><a href="#L185"> 185</a> theorem grid_ok_range (m n : ℕ) (hm : 4 ≤ m) (hm&#x27; : m ≤ maxRows) (hn : 3 ≤ n)</span>
+<span id="L186"><a href="#L186"> 186</a>     (hn&#x27; : n ≤ maxCols) : checkGrid m n = true := by</span>
+<span id="L187"><a href="#L187"> 187</a>   have hmaxR : maxRows = 10 := rfl</span>
+<span id="L188"><a href="#L188"> 188</a>   have hmaxC : maxCols = 10 := rfl</span>
+<span id="L189"><a href="#L189"> 189</a>   rcases (show m = 4 ∨ m = 5 ∨ m = 6 ∨ m = 7 ∨ m = 8 ∨ m = 9 ∨ m = 10 by omega) with</span>
+<span id="L190"><a href="#L190"> 190</a>     rfl | rfl | rfl | rfl | rfl | rfl | rfl &lt;;&gt;</span>
+<span id="L191"><a href="#L191"> 191</a>     rcases (show n = 3 ∨ n = 4 ∨ n = 5 ∨ n = 6 ∨ n = 7 ∨ n = 8 ∨ n = 9 ∨ n = 10 by omega) with</span>
+<span id="L192"><a href="#L192"> 192</a>       rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl &lt;;&gt;</span>
+<span id="L193"><a href="#L193"> 193</a>     decide +kernel</span>
+<span id="L194"><a href="#L194"> 194</a> </span>
+<span id="L195"><a href="#L195"> 195</a> /-- **The machine check of all the grids of the range.**  This is `checkGrid` (of the imported</span>
+<span id="L196"><a href="#L196"> 196</a> file) applied to every grid of the range `4 ≤ m ≤ maxRows`, `3 ≤ n ≤ maxCols`. -/</span>
+<span id="L197"><a href="#L197"> 197</a> def checkAllRange : Bool := gridsInRange.all fun mn =&gt; checkGrid mn.1 mn.2</span>
+<span id="L198"><a href="#L198"> 198</a> </span>
+<span id="L199"><a href="#L199"> 199</a> /-- **The machine check succeeds on every grid with `4 ≤ m ≤ maxRows` and</span>
+<span id="L200"><a href="#L200"> 200</a> `3 ≤ n ≤ maxCols`.**  This is the machine check of the report (Section 4.2), on the range</span>
+<span id="L201"><a href="#L201"> 201</a> `4 ≤ m ≤ 10`, `3 ≤ n ≤ 10`; the 56 grids are checked by `grid_ok_range`, one kernel reduction</span>
+<span id="L202"><a href="#L202"> 202</a> each. -/</span>
+<span id="L203"><a href="#L203"> 203</a> theorem checkAllRange_eq : checkAllRange = true := by</span>
+<span id="L204"><a href="#L204"> 204</a>   refine List.all_eq_true.mpr ?_</span>
+<span id="L205"><a href="#L205"> 205</a>   intro x hx</span>
+<span id="L206"><a href="#L206"> 206</a>   obtain ⟨h1, h2, h3, h4⟩ := gridsInRange_bounds hx</span>
+<span id="L207"><a href="#L207"> 207</a>   exact grid_ok_range x.1 x.2 h1 h2 h3 h4</span>
+<span id="L208"><a href="#L208"> 208</a> </span>
+<span id="L209"><a href="#L209"> 209</a> /-- The four facts of the machine check, on a grid with `4 ≤ m ≤ maxRows` and</span>
+<span id="L210"><a href="#L210"> 210</a> `3 ≤ n ≤ maxCols`: every node is visited; the robots have stopped for ever at the end of the</span>
+<span id="L211"><a href="#L211"> 211</a> run; the run uses only the views of the rule table of the imported file (so it is an execution</span>
+<span id="L212"><a href="#L212"> 212</a> of the code `search/grid2/alg32.py`); the robots end in the final tower at the north-east</span>
+<span id="L213"><a href="#L213"> 213</a> corner. -/</span>
+<span id="L214"><a href="#L214"> 214</a> theorem grid_facts_range (m n : ℕ) (hm : 4 ≤ m) (hm&#x27; : m ≤ maxRows) (hn : 3 ≤ n)</span>
+<span id="L215"><a href="#L215"> 215</a>     (hn&#x27; : n ≤ maxCols) :</span>
+<span id="L216"><a href="#L216"> 216</a>     ((runVisited m n (start m n) (rounds m n)).2.1 = allNodes m n) ∧</span>
+<span id="L217"><a href="#L217"> 217</a>     (step m n (runVisited m n (start m n) (rounds m n)).1</span>
+<span id="L218"><a href="#L218"> 218</a>       = (runVisited m n (start m n) (rounds m n)).1) ∧</span>
+<span id="L219"><a href="#L219"> 219</a>     ((runVisited m n (start m n) (rounds m n)).2.2 = true) ∧</span>
+<span id="L220"><a href="#L220"> 220</a>     ((runVisited m n (start m n) (rounds m n)).1 = finalConfig m n) :=</span>
+<span id="L221"><a href="#L221"> 221</a>   checkGrid_spec m n (grid_ok_range m n hm hm&#x27; hn hn&#x27;)</span>
+<span id="L222"><a href="#L222"> 222</a> </span>
+<span id="L223"><a href="#L223"> 223</a> /-! ## The algorithm explores the grid and terminates -/</span>
+<span id="L224"><a href="#L224"> 224</a> </span>
+<span id="L225"><a href="#L225"> 225</a> /-- On every grid with `4 ≤ m ≤ maxRows` and `3 ≤ n ≤ maxCols`, the algorithm explores every</span>
+<span id="L226"><a href="#L226"> 226</a> node of the grid and the robots stop for ever.  This is result (B) of the report, on the</span>
+<span id="L227"><a href="#L227"> 227</a> range of the machine check of this file. -/</span>
+<span id="L228"><a href="#L228"> 228</a> theorem explores_and_terminates_range (m n : ℕ) (hm : 4 ≤ m) (hm&#x27; : m ≤ maxRows) (hn : 3 ≤ n)</span>
+<span id="L229"><a href="#L229"> 229</a>     (hn&#x27; : n ≤ maxCols) : ThreeRobotsTwoColoursExplore m n := by</span>
+<span id="L230"><a href="#L230"> 230</a>   obtain ⟨hvis, hstep, _, _⟩ := grid_facts_range m n hm hm&#x27; hn hn&#x27;</span>
+<span id="L231"><a href="#L231"> 231</a>   refine ⟨rounds m n, ?_, ?_⟩</span>
+<span id="L232"><a href="#L232"> 232</a>   · -- the robots have stopped for ever</span>
+<span id="L233"><a href="#L233"> 233</a>     have hstep&#x27; : step m n (run m n (start m n) (rounds m n)) = run m n (start m n) (rounds m n) := by</span>
+<span id="L234"><a href="#L234"> 234</a>       rw [runVisited_run] at hstep</span>
+<span id="L235"><a href="#L235"> 235</a>       exact hstep</span>
+<span id="L236"><a href="#L236"> 236</a>     rw [show run m n (start m n) (rounds m n + 1) =</span>
+<span id="L237"><a href="#L237"> 237</a>       step m n (run m n (start m n) (rounds m n)) from rfl]</span>
+<span id="L238"><a href="#L238"> 238</a>     exact hstep&#x27;</span>
+<span id="L239"><a href="#L239"> 239</a>   · -- every node has been visited</span>
+<span id="L240"><a href="#L240"> 240</a>     have hvis&#x27; : (runVisited m n (start m n) (rounds m n)).2.1 = allNodes m n := hvis</span>
+<span id="L241"><a href="#L241"> 241</a>     rw [hvis&#x27;]</span>
+<span id="L242"><a href="#L242"> 242</a> </span>
+<span id="L243"><a href="#L243"> 243</a> /-- On every grid with `4 ≤ m ≤ maxRows` and `3 ≤ n ≤ maxCols`, the algorithm explores every</span>
+<span id="L244"><a href="#L244"> 244</a> node of the grid, the robots stop for ever, and they end in the final tower at the north-east</span>
+<span id="L245"><a href="#L245"> 245</a> corner (the last step of the phase argument of the report, Section 4.2). -/</span>
+<span id="L246"><a href="#L246"> 246</a> theorem explores_terminates_and_ends_at_corner_range (m n : ℕ) (hm : 4 ≤ m) (hm&#x27; : m ≤ maxRows)</span>
+<span id="L247"><a href="#L247"> 247</a>     (hn : 3 ≤ n) (hn&#x27; : n ≤ maxCols) : ThreeRobotsTwoColoursEndAtCorner m n := by</span>
+<span id="L248"><a href="#L248"> 248</a>   obtain ⟨hvis, hstep, _, hfin⟩ := grid_facts_range m n hm hm&#x27; hn hn&#x27;</span>
+<span id="L249"><a href="#L249"> 249</a>   refine ⟨rounds m n, ?_, ?_, ?_⟩</span>
+<span id="L250"><a href="#L250"> 250</a>   · -- the robots have stopped for ever</span>
+<span id="L251"><a href="#L251"> 251</a>     have hstep&#x27; : step m n (run m n (start m n) (rounds m n)) = run m n (start m n) (rounds m n) := by</span>
+<span id="L252"><a href="#L252"> 252</a>       rw [runVisited_run] at hstep</span>
+<span id="L253"><a href="#L253"> 253</a>       exact hstep</span>
+<span id="L254"><a href="#L254"> 254</a>     rw [show run m n (start m n) (rounds m n + 1) =</span>
+<span id="L255"><a href="#L255"> 255</a>       step m n (run m n (start m n) (rounds m n)) from rfl]</span>
+<span id="L256"><a href="#L256"> 256</a>     exact hstep&#x27;</span>
+<span id="L257"><a href="#L257"> 257</a>   · -- every node has been visited</span>
+<span id="L258"><a href="#L258"> 258</a>     have hvis&#x27; : (runVisited m n (start m n) (rounds m n)).2.1 = allNodes m n := hvis</span>
+<span id="L259"><a href="#L259"> 259</a>     rw [hvis&#x27;]</span>
+<span id="L260"><a href="#L260"> 260</a>   · -- the robots are in the final tower at the north-east corner</span>
+<span id="L261"><a href="#L261"> 261</a>     have hfin&#x27; : run m n (start m n) (rounds m n) = finalConfig m n := by</span>
+<span id="L262"><a href="#L262"> 262</a>       rw [runVisited_run] at hfin</span>
+<span id="L263"><a href="#L263"> 263</a>       exact hfin</span>
+<span id="L264"><a href="#L264"> 264</a>     exact hfin&#x27;</span>
+<span id="L265"><a href="#L265"> 265</a> </span>
+<span id="L266"><a href="#L266"> 266</a> /-- **Result (B), for every scheduler, on the range of the machine check.**  On every grid with</span>
+<span id="L267"><a href="#L267"> 267</a> `4 ≤ m ≤ maxRows` and `3 ≤ n ≤ maxCols`, the algorithm explores every node of the grid and</span>
+<span id="L268"><a href="#L268"> 268</a> the robots stop for ever, *whatever the scheduler does*: the scheduler only chooses the frames</span>
+<span id="L269"><a href="#L269"> 269</a> that realise the canonical views of the robots, and the execution does not depend on those</span>
+<span id="L270"><a href="#L270"> 270</a> choices (`frames_agree`, `stepAdv_eq_step`, `runAdv_eq_run` of the imported file). -/</span>
+<span id="L271"><a href="#L271"> 271</a> theorem explores_and_terminates_for_every_scheduler_range (m n : ℕ) (hm : 4 ≤ m)</span>
+<span id="L272"><a href="#L272"> 272</a>     (hm&#x27; : m ≤ maxRows) (hn : 3 ≤ n) (hn&#x27; : n ≤ maxCols) (σ : ℕ → Fin 3 → (Dir → Dir))</span>
+<span id="L273"><a href="#L273"> 273</a>     (h : ∀ t i, σ t i ∈ syms ∧</span>
+<span id="L274"><a href="#L274"> 274</a>       ∀ j, (perm (σ t i) (neighbourhood (run m n (start m n) t) (run m n (start m n) t i).pos)) j</span>
+<span id="L275"><a href="#L275"> 275</a>         = (canon (neighbourhood (run m n (start m n) t) (run m n (start m n) t i).pos)) j) :</span>
+<span id="L276"><a href="#L276"> 276</a>     ∃ T, (runAdv m n σ (start m n) (T + 1) = runAdv m n σ (start m n) T) ∧</span>
+<span id="L277"><a href="#L277"> 277</a>       (allNodes m n ⊆ (runVisited m n (start m n) T).2.1) := by</span>
+<span id="L278"><a href="#L278"> 278</a>   obtain ⟨T, hstop, hvis⟩ := explores_and_terminates_range m n hm hm&#x27; hn hn&#x27;</span>
+<span id="L279"><a href="#L279"> 279</a>   refine ⟨T, ?_, hvis⟩</span>
+<span id="L280"><a href="#L280"> 280</a>   rw [runAdv_eq_run m n σ (start m n) h, runAdv_eq_run m n σ (start m n) h]</span>
+<span id="L281"><a href="#L281"> 281</a>   exact hstop</span>
+<span id="L282"><a href="#L282"> 282</a> </span>
+<span id="L283"><a href="#L283"> 283</a> /-! ## The check is not vacuous -/</span>
+<span id="L284"><a href="#L284"> 284</a> </span>
+<span id="L285"><a href="#L285"> 285</a> /-- **The machine check is not vacuous.**  On the two-column grids the algorithm stops after a</span>
+<span id="L286"><a href="#L286"> 286</a> few rounds without exploring the grid — the caveat of the report (Section 6: the grids `m x 2`</span>
+<span id="L287"><a href="#L287"> 287</a> are not covered) — so the machine check fails there, on every row of the range of this file. -/</span>
+<span id="L288"><a href="#L288"> 288</a> theorem checkGrid_two_columns_false_range (m : ℕ) (hm : 4 ≤ m) (hm&#x27; : m ≤ maxRows) :</span>
+<span id="L289"><a href="#L289"> 289</a>     checkGrid m 2 = false := by</span>
+<span id="L290"><a href="#L290"> 290</a>   have hmaxR : maxRows = 10 := rfl</span>
+<span id="L291"><a href="#L291"> 291</a>   rcases (show m = 4 ∨ m = 5 ∨ m = 6 ∨ m = 7 ∨ m = 8 ∨ m = 9 ∨ m = 10 by omega) with</span>
+<span id="L292"><a href="#L292"> 292</a>     rfl | rfl | rfl | rfl | rfl | rfl | rfl &lt;;&gt; decide +kernel</span>
+<span id="L293"><a href="#L293"> 293</a> </span>
+<span id="L294"><a href="#L294"> 294</a> end MobilityMatters.Theorems.GridThreeRobotsTwoColoursRange</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

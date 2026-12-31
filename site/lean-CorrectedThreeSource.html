@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrected three-robot exclusive perpetual exploration · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-left:4px solid var(--accent);border-radius:8px;background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <a href="progress.html">Progress</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">About the formalisation</span><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<h1>Corrected three-robot exclusive perpetual exploration</h1><p class="lede">The Lean file <a href="lean-source-CorrectedThreeSource.html"><code>CorrectedThreeSource.lean</code></a>, with its module docstring and every documented theorem, definition and structure. The statements are the ones Lean checks; the links point to the report the file formalises and to the line of the source the declaration is on.</p><p class="muted"><a href="lean.html">All formalisations</a></p><div class="callout proved"><span class="callout-title">Main result</span><p><a href="#decl-correctedThree-sourceTask"><code>correctedThree_sourceTask</code></a> <span class="muted">· CorrectedThreeSource.lean, line 23</span></p><div class="prose"><p>The corrected published algorithm solves the actual asynchronous source task with three robots, for either weak or strong multiplicity detection.</p></div><pre class="lean"><code><span class="kw">theorem</span> correctedThree_sourceTask {n : ℕ} (hn : 10≤n) (hdiv : ¬3∣n)
+    (d : Multiplicity) :
+    RingAsyncBatches.Task .exclusivePerpetual (program.toAlgorithm n d)</code></pre><p class="muted"><a href="#decl-correctedThree-sourceTask">Go to the entry</a> · <a href="lean-source-CorrectedThreeSource.html#L23">line 23</a></p></div><details class="why"><summary><span class="q" aria-hidden="true">?</span>How to read the Lean on this page</summary><div class="whybox"><div><b>Why is there a space between a function and its argument?</b><code>program.toAlgorithm n</code> means “program.toAlgorithm applied to n”, which school mathematics writes program.toAlgorithm(n). Lean writes applying a function with a <b>space</b> and no brackets, because it is used all the time. With several arguments, <code>program.toAlgorithm n d</code> means <code>(program.toAlgorithm n) d</code>: first program.toAlgorithm is applied to n, and the result is applied to the next argument. This is how a function of several inputs works in Lean. Brackets are only for grouping, and applying a function comes before every other operation: <code>program.toAlgorithm n = …</code> means <code>(program.toAlgorithm n) = …</code>.</div><div><b>What does the dot in <code>program.toAlgorithm</code> mean?</b><code>program.toAlgorithm</code> is <b>dot notation</b>: Lean looks at the type of <code>program</code> and uses the definition called <code>toAlgorithm</code> that belongs to that type, with <code>program</code> as its input. So it reads “toAlgorithm of program”. It saves writing the full name.</div><div><b>Why do some names contain dots, like <code>RingAsyncBatches.Task</code>?</b><code>RingAsyncBatches.Task</code> is a <b>full name</b>: the name <code>Task</code> inside the group (namespace) <code>RingAsyncBatches</code>. Libraries group related names this way, the way a file sits in a folder.</div><div><b>What does the colon in <code>{n : ℕ}</code> mean?</b>A colon means “has type”. <code>{n : ℕ}</code> reads “n is of type ℕ”. Every input and every expression in Lean has a type, and Lean checks that they fit together.</div><div><b>Why three kinds of brackets around the inputs?</b><code>( )</code> marks an input you give. <code>{ }</code> marks an input Lean works out by itself from the others (for example the type of the robots, once it knows the schedule). <code>[ ]</code> marks a requirement that Lean finds automatically, such as “the type is finite”.</div></div></details><div class="prose"><p>The source contract quantifies over every tower-free placement and every fair simultaneous asynchronous phase schedule, with independently changing local frames and retained stale snapshots. Safety is a proved conclusion.</p><p>This endpoint composes arbitrary-start convergence, fair traversal of both chiral legitimate cycles, and node/opposite-edge safety. It uses the corrected RC5 of Bérard et al. (2016), with no common chirality or robot memory.</p></div><section id="decl-correctedThree-sourceTask" class="decl"><header><h3><span class="badge proved">Theorem</span> <code>correctedThree_sourceTask</code> <span class="decl-meta muted">· <a href="lean-source-CorrectedThreeSource.html#L23">line 23</a></span></h3></header><div class="prose"><p>The corrected published algorithm solves the actual asynchronous source task with three robots, for either weak or strong multiplicity detection.</p></div><pre class="lean"><code><span class="kw">theorem</span> correctedThree_sourceTask {n : ℕ} (hn : 10≤n) (hdiv : ¬3∣n)
+    (d : Multiplicity) :
+    RingAsyncBatches.Task .exclusivePerpetual (program.toAlgorithm n d)</code></pre></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="reports.html">Reports</a></li><li><a href="index.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="index.html#problems">All problems</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Built 2026-10-26</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+</body>
+</html>

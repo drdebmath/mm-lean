@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two luminous robots and a forgotten tower: Theorem 7 of Ooshita and Tixeuil · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>.explainer figure,.explainer pre,.explainer table{max-width:none}.explainer figure{margin:1.4rem 0;padding:12px 14px;border:1px solid var(--line);background:var(--bg-elev);border-radius:var(--radius)}.explainer figure pre{margin:0;overflow-x:auto}.explainer figcaption{margin:0 0 .5rem;font-family:var(--mono)}.explainer pre{overflow-x:auto}.explainer table{display:block;overflow-x:auto}.explainer section>header>h2{margin-top:1.6em}.explainer>section:first-child>header>h2{margin-top:0}.explainer figcaption{overflow-wrap:anywhere}.ex-source{margin:0 0 1.8rem;padding:12px 16px;border:1px solid var(--line);background:var(--bg-elev);max-width:72ch;font-size:.92rem;border-radius:var(--radius)}.ex-source-title{font:var(--label);color:var(--muted);margin:0 0 6px}.ex-source dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0}.ex-source dt{color:var(--muted);font-weight:500}.ex-source dd{margin:0;overflow-wrap:anywhere}.ex-source .ex-kind{font:var(--label);color:var(--open)}.ex-source s{text-decoration-color:var(--open)}.ex-source a code{color:var(--accent)}@media (max-width:520px){.ex-source dl{grid-template-columns:minmax(0,1fr);gap:0}.ex-source dd{margin-bottom:6px}}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="../index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="../results/index.html">Results</a>
+      <a href="../open-problems.html">Open Problems</a>
+      <a href="../false-results.html">Refutations</a>
+      <a href="../reports.html">Reports</a>
+      <a href="../lean.html">Lean</a>
+      <a href="../assumptions/index.html">Assumptions</a>
+      <div class="nav-more has-active"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="../progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="../graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="../explainers/index.html" class="active" aria-current="page">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="../statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="../lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="../verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="../library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="../search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span aria-hidden="true">›</span><a href="index.html">Proof explainers</a><span aria-hidden="true">›</span><span>Two luminous robots and a forgotten tower: Theorem 7 of Ooshita and Tixeuil</span></nav><header><h1>Two luminous robots and a forgotten tower: Theorem 7 of Ooshita and Tixeuil</h1><p class="lede">Two robots with two colours and visibility 1 can explore a ring for ever under FSYNC, and a published theorem says that the two-rule algorithm of the paper does so from <i>every</i> configuration from which exploration is possible at all. One configuration is missing from the paper's list: the two robots stacked on one node as a tower, one showing each colour. From there exploration is possible, but the paper's algorithm never moves. Lean proves both facts on every ring of at least three nodes. This page shows the two runs side by side and says what the refutation does and does not affect.</p></header><aside class="ex-source" aria-label="Source and status"><div class="ex-source-title">Source and status</div><dl><dt>Status</dt><dd><span class="ex-kind">Statement false</span></dd><dt>Claim</dt><dd>Ooshita and Tixeuil (2022), Theorem 7: <s>Algorithm 1 explores from every solvable configuration</s></dd><dt>Paper</dt><dd><a href="https://doi.org/10.1016/j.ic.2021.104702">doi:10.1016/j.ic.2021.104702</a></dd><dt>Listed on</dt><dd><a href="../false-results.html#papers">Results found false</a></dd><dt>Lean source</dt><dd><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Papers/Ooshita2022Ring.lean"><code>Ooshita2022Ring.lean</code></a></dd></dl></aside><div class="refanim" id="animation" data-src="anim/refutation-ooshita-theorem-7.json"></div><noscript><p>The animation of the counterexample needs JavaScript; the article below describes the same execution step by step.</p></noscript><script src="../refanim.js" defer></script><div class="prose explainer"><section id="the-claim-and-its-source"><header><h2>The claim and its source</h2></header><div class="prose"><p>Fukuhito Ooshita and Sébastien Tixeuil, <i>Ring exploration with myopic luminous robots</i>, Information and Computation 285 (2022) 104702, doi:10.1016/j.ic.2021.104702 (SSS 2018); read in the arXiv version, arXiv:1805.03965v1 (2018). The model of Section 3.1:</p><ul><li><b>Ring.</b> An anonymous, unoriented ring of n nodes; the robots do not know n.</li><li><b>Robots.</b> k = 2 identical robots, each with a light of colour G or W (Col = {G, W}). Lights are the only memory.</li><li><b>View.</b> Visibility φ = 1: a robot sees its own colour and the multisets of colours on its node and on its two neighbours. Multiplicities are visible.</li><li><b>Orientation.</b> No chirality. A robot cannot tell its forward view from its backward view; when its view is symmetric, the scheduler decides the direction of a move.</li><li><b>Scheduler.</b> FSYNC: every robot acts in every round.</li><li><b>Towers.</b> Allowed. Section 2.1 defines a node as a tower when it holds at least two robots, and configurations are multisets of colours per node.</li><li><b>Goal.</b> Perpetual exploration: every node is visited infinitely often.</li></ul><p>The paper calls a configuration <i>solvable</i> if some algorithm, chosen for that configuration, explores from it, and calls an algorithm <i>universal</i> if it explores from every solvable configuration (Section 2.2). Algorithm 1 has two rules (p. 7):</p><pre><code>0GW : ∅ (G) W :: G, ←      a G robot with W on one side moves away from it
+0WG : ∅ (W) G :: W, →      a W robot with G on one side moves towards it</code></pre><p>From two adjacent robots of different colours, both move the same way each round and the pair walks round the ring (Theorem 3). Lemma 5 shows that two robots at distance at least 2 are stuck, and Lemma 6 that two adjacent robots of the same colour are stuck. The paper then concludes (p. 8): "From Theorem 3 and Lemmas 5 and 6, a set of solvable configurations is Cs = {GW, WG}", followed by</p><blockquote><p><b>Theorem 7.</b> In case of φ = 1, k = 2, and Col = {G, W}, Algorithm 1 is universal with respect to perpetual exploration for n ≥ 6 in the FSYNC model.</p></blockquote><p>Theorem 3 and Lemmas 5 and 6 cover robots on two distinct nodes. They say nothing about a tower.</p></div></section><section id="the-example-the-tower-g-w"><header><h2>The example: the tower {G, W}</h2></header><div class="prose"><p>Put both robots on node x, one showing G and one showing W. Each robot sees empty neighbours and the multiset {G, W} on its own node. Neither view matches a guard of Algorithm 1, whose guards both require a single robot with one neighbour occupied. So with Algorithm 1 nothing ever happens:</p><pre><code>Algorithm 1                         Algorithm 1 plus one tower rule
+round 0   .  .  GW .  .  .          .  .  GW .  .  .
+round 1   .  .  GW .  .  .          .  .  W  G  .  .
+round 2   .  .  GW .  .  .          .  .  .  W  G  .
+round 3   .  .  GW .  .  .          .  .  .  .  W  G</code></pre><p>On the right, a third rule is added for the G robot of a lone tower:</p><pre><code>T : ∅ (G over W) ∅ :: G, ← ∨ →      the G robot leaves the tower, direction chosen by the scheduler</code></pre><p>Its view is symmetric, so the scheduler picks the side; either way, after one round the robots are adjacent, G and W, and Algorithm 1 takes over: G moves away from W, W follows, and the pair walks round the ring for ever. Hence the tower {G, W} is solvable, it is not in Cs, and Algorithm 1 does not explore from it. Theorem 7 fails as stated, on every ring size, including every n ≥ 6.</p></div></section><section id="what-lean-proves"><header><h2>What Lean proves</h2></header><div class="prose"><p>The Lean file formalises the paper's model: views with multiplicities, algorithms as maps from views to actions, the requirement that an algorithm treat a view and its mirror image consistently (what the paper's "forward or backward view matches a guard" amounts to), FSYNC executions in which the scheduler chooses the direction of every symmetric move, and perpetual exploration. The extended algorithm is Algorithm 1 with the tower rule above.</p><p>The tower is solvable: every FSYNC execution of the extended algorithm from the tower {G, W} explores perpetually, on every ring of at least three nodes.</p></div></section><figure><figcaption><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Papers/Ooshita2022Ring.lean">MobilityMatters/Papers/Ooshita2022Ring.lean</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Papers/Ooshita2022Ring.lean#L1669">tower_solvable · line 1669</a> · <a href="../graph/index.html#find=MobilityMatters.Papers.Ooshita2022Ring.tower_solvable">graph</a></figcaption><pre><code><span class="cm">/-- The tower `{G, W}` is a solvable configuration: Algorithm 1 with the tower rule solves
+perpetual exploration from it, for every `n ≥ 3`. -/</span>
+<span class="kw">theorem</span> <span class="def">tower_solvable</span> (hn : <span class="num">3</span> ≤ n) (x : ZMod n) :
+    SolvesFSYNC algorithm1T (towerConf x) ExploresPerpetually</code></pre><details><summary>Read the proof</summary><pre><code>:= <span class="kw">by</span>
+  <span class="kw">intro</span> e he
+  <span class="kw">have</span> o1 : (<span class="num">1</span> : ZMod n) ≠ <span class="num">0</span> := zmod_one_ne_zero (<span class="kw">by</span> <span class="kw">omega</span>)
+  <span class="kw">obtain</span> ⟨v0, v1⟩ := tower_views hn x .fwd
+  <span class="kw">obtain</span> ⟨v0b, v1b⟩ := tower_views hn x .bwd
+  <span class="kw">have</span> hW : alg1TRules ⟨<span class="num">0</span>, {G} + {W}, <span class="num">0</span>, W⟩ = none := <span class="kw">by</span>
+    <span class="kw">have</span> n1 : (⟨<span class="num">0</span>, {G} + {W}, <span class="num">0</span>, W⟩ : View Colour) ≠ g0GW :=
+      <span class="kw">fun</span> h =&gt; tow_ne_single G (congrArg View.own h)
+    <span class="kw">have</span> n2 : (⟨<span class="num">0</span>, {G} + {W}, <span class="num">0</span>, W⟩ : View Colour) ≠ g0WG :=
+      <span class="kw">fun</span> h =&gt; tow_ne_single W (congrArg View.own h)
+    <span class="kw">have</span> n3 : (⟨<span class="num">0</span>, {G} + {W}, <span class="num">0</span>, W⟩ : View Colour) ≠ gTow := <span class="kw">by</span>
+      <span class="kw">intro</span> h; <span class="kw">have</span> := congrArg View.colour h; <span class="kw">simp</span> [gTow] <span class="kw">at</span> <span class="kw">this</span>
+    <span class="kw">unfold</span> alg1TRules
+    <span class="kw">rw</span> [ite_eq_right n1, ite_eq_right n2, ite_eq_right n3]
+  <span class="kw">have</span> hW' : algorithm1T ⟨<span class="num">0</span>, {G} + {W}, <span class="num">0</span>, W⟩ = none := <span class="kw">by</span>
+    <span class="kw">unfold</span> algorithm1T close; <span class="kw">rw</span> [hW]; <span class="kw">simp</span> <span class="kw">only</span> [View.rev]; <span class="kw">rw</span> [hW]; <span class="kw">rfl</span>
+  <span class="kw">have</span> hact0 : act algorithm1T (towerConf x) <span class="num">0</span> = some ((G, .either), .fwd) := <span class="kw">by</span>
+    <span class="kw">have</span> hT : algorithm1T gTow = some (G, .either) := <span class="kw">by</span>
+      <span class="kw">apply</span> close_of_some
+      <span class="kw">unfold</span> alg1TRules
+      <span class="kw">rw</span> [ite_eq_right gTow_ne.<span class="num">1</span>, ite_eq_right gTow_ne.<span class="num">2</span>, ite_eq_left <span class="kw">rfl</span>]
+    <span class="kw">unfold</span> act; <span class="kw">rw</span> [v0, hT]
+  <span class="kw">have</span> hact1 : act algorithm1T (towerConf x) <span class="num">1</span> = none := <span class="kw">by</span>
+    <span class="kw">unfold</span> act; <span class="kw">rw</span> [v1, hW', v1b, hW']; <span class="kw">rfl</span>
+  <span class="kw">let</span> σ : ZMod n := <span class="kw">if</span> e.dir <span class="num">0</span> <span class="num">0</span> = <span class="num">1</span> <span class="kw">then</span> <span class="num">1</span> <span class="kw">else</span> -<span class="num">1</span>
+  <span class="kw">have</span> hσ : σ = <span class="num">1</span> ∨ σ = -<span class="num">1</span> := <span class="kw">by</span>
+    <span class="kw">simp</span> <span class="kw">only</span> [σ]; <span class="kw">split_ifs</span> &lt;;&gt; <span class="kw">simp</span>
+  <span class="kw">have</span> hc1 : e.conf <span class="num">1</span> = gwConf (x + σ) (-σ) := <span class="kw">by</span>
+    <span class="kw">rw</span> [e.step, e.start]
+    <span class="kw">have</span> : e.active <span class="num">0</span> = <span class="kw">fun</span> _ =&gt; true := <span class="kw">funext</span> (he <span class="num">0</span>)
+    <span class="kw">rw</span> [<span class="kw">this</span>]
+    <span class="kw">funext</span> i
+    <span class="kw">fin_cases</span> i
+    · <span class="kw">simp</span> <span class="kw">only</span> [stepS, ite_true, Fin.zero_eta, Fin.isValue]
+      <span class="kw">unfold</span> newPos; <span class="kw">rw</span> [hact0]
+      <span class="kw">simp</span> <span class="kw">only</span> [target, towerConf, gwConf, σ]
+      <span class="kw">split_ifs</span> &lt;;&gt; <span class="kw">simp</span> [sub_eq_add_neg]
+    · <span class="kw">simp</span> <span class="kw">only</span> [stepS, ite_true, Fin.mk_one, Fin.isValue]
+      <span class="kw">rw</span> [newPos_none hact1]
+      <span class="kw">simp</span> [towerConf, gwConf]
+  <span class="kw">exact</span> gw_perpetual hn algorithm1T_wellDefined algorithm1T_0GW algorithm1T_0WG e he <span class="num">1</span> _ _
+    (<span class="kw">by</span> <span class="kw">rcases</span> hσ <span class="kw">with</span> h | h &lt;;&gt; <span class="kw">simp</span> [h]) hc1</code></pre></details></figure><p>Algorithm 1 does not explore from it: no robot is ever enabled, so the configuration never changes and the neighbouring nodes are never visited.</p><figure><figcaption><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Papers/Ooshita2022Ring.lean">MobilityMatters/Papers/Ooshita2022Ring.lean</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Papers/Ooshita2022Ring.lean#L1715">algorithm1_not_tower · line 1715</a> · <a href="../graph/index.html#find=MobilityMatters.Papers.Ooshita2022Ring.algorithm1_not_tower">graph</a></figcaption><pre><code><span class="cm">/-- Algorithm 1 does not solve perpetual exploration from the tower `{G, W}`: no robot is
+ever enabled. -/</span>
+<span class="kw">theorem</span> <span class="def">algorithm1_not_tower</span> (hn : <span class="num">3</span> ≤ n) (x : ZMod n) :
+    ¬ SolvesFSYNC algorithm1 (towerConf x) ExploresPerpetually</code></pre><details><summary>Read the proof</summary><pre><code>:= <span class="kw">by</span>
+  <span class="kw">have</span> o1 : (<span class="num">1</span> : ZMod n) ≠ <span class="num">0</span> := zmod_one_ne_zero (<span class="kw">by</span> <span class="kw">omega</span>)
+  <span class="kw">have</span> hnone : ∀ v : View Colour, v.own = {G} + {W} → v.rev = v → algorithm1 v = none := <span class="kw">by</span>
+    <span class="kw">intro</span> v hown hrev
+    <span class="kw">have</span> n1 : v ≠ g0GW := <span class="kw">by</span> <span class="kw">intro</span> h; <span class="kw">rw</span> [h] <span class="kw">at</span> hown; <span class="kw">exact</span> tow_ne_single G hown.symm
+    <span class="kw">have</span> n2 : v ≠ g0WG := <span class="kw">by</span> <span class="kw">intro</span> h; <span class="kw">rw</span> [h] <span class="kw">at</span> hown; <span class="kw">exact</span> tow_ne_single W hown.symm
+    <span class="kw">have</span> h0 : alg1Rules v = none := <span class="kw">by</span>
+      <span class="kw">unfold</span> alg1Rules; <span class="kw">rw</span> [ite_eq_right n1, ite_eq_right n2]
+    <span class="kw">unfold</span> algorithm1 close; <span class="kw">rw</span> [h0, hrev, h0]; <span class="kw">rfl</span>
+  <span class="kw">have</span> hne : NoEnabled algorithm1 (towerConf x) := <span class="kw">by</span>
+    <span class="kw">obtain</span> ⟨v0, v1⟩ := tower_views hn x .fwd
+    <span class="kw">obtain</span> ⟨v0b, v1b⟩ := tower_views hn x .bwd
+    <span class="kw">refine</span> Fin.forall_fin_two.mpr ⟨?_, ?_⟩
+    · <span class="kw">unfold</span> act
+      <span class="kw">rw</span> [v0, hnone gTow <span class="kw">rfl</span> <span class="kw">rfl</span>, v0b, hnone gTow <span class="kw">rfl</span> <span class="kw">rfl</span>]; <span class="kw">rfl</span>
+    · <span class="kw">unfold</span> act
+      <span class="kw">rw</span> [v1, hnone _ <span class="kw">rfl</span> <span class="kw">rfl</span>, v1b, hnone _ <span class="kw">rfl</span> <span class="kw">rfl</span>]; <span class="kw">rfl</span>
+  <span class="kw">intro</span> hs
+  <span class="kw">have</span> hp := hs (constExec (towerConf x) hne) (<span class="kw">fun</span> _ _ =&gt; <span class="kw">rfl</span>)
+  <span class="kw">obtain</span> ⟨t, -, i, hi⟩ := hp (x + <span class="num">1</span>) <span class="num">0</span>
+  <span class="kw">fin_cases</span> i &lt;;&gt; <span class="kw">simp</span> [constExec, towerConf] <span class="kw">at</span> hi &lt;;&gt; <span class="kw">exact</span> o1 hi</code></pre></details></figure><p>Together they give the negation of Theorem 7. The statement reads: it is not true that, for every configuration of two robots with colours in {G, W}, if some well-defined algorithm explores perpetually from it, then Algorithm 1 does.</p><figure><figcaption><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Papers/Ooshita2022Ring.lean">MobilityMatters/Papers/Ooshita2022Ring.lean</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Papers/Ooshita2022Ring.lean#L1743">theorem7_fails · line 1743</a> · <a href="../graph/index.html#find=MobilityMatters.Papers.Ooshita2022Ring.theorem7_fails">graph</a></figcaption><pre><code><span class="cm">/-- **Theorem 7** (p. 8) **does not hold as stated**: on every ring of `n ≥ 3` nodes (in
+particular `n ≥ 6`), the tower `{G, W}` is solvable for perpetual exploration but Algorithm 1
+does not solve it, so Algorithm 1 is not universal. (The paper's list of solvable
+configurations, `Cs = {GW, WG}`, omits the towers; Lemmas 5 and 6 cover the disconnected
+configurations and `GG`, `WW` only.) -/</span>
+<span class="kw">theorem</span> <span class="def">theorem7_fails</span> (hn : <span class="num">3</span> ≤ n) :
+    ¬ ∀ c₀ : Config (ZMod n) Colour <span class="num">2</span>,
+      (∃ A' : Algo Colour, WellDefined A' ∧ SolvesFSYNC A' c₀ ExploresPerpetually) →
+        SolvesFSYNC algorithm1 c₀ ExploresPerpetually</code></pre><details><summary>Read the proof</summary><pre><code>:= <span class="kw">by</span>
+  <span class="kw">intro</span> h
+  <span class="kw">exact</span> algorithm1_not_tower hn <span class="num">0</span> (h _ ⟨algorithm1T, algorithm1T_wellDefined,
+    tower_solvable hn <span class="num">0</span>⟩)</code></pre></details></figure><p>So the status is <b>refuted in Lean</b>, for every n ≥ 3. The library's notes on the paper record that the statement and the omitted case were checked twice against the arXiv text.</p><section id="the-repair"><header><h2>The repair</h2></header><div class="prose"><p>Either of two one-line changes makes Theorem 7 true, as far as the library's notes go:</p><ul><li>add the tower rule T to Algorithm 1, so that the tower {G, W} is handled; or</li><li>restrict Theorem 7 to configurations without towers.</li></ul><p>The first needs one more fact for a complete proof: that the other two towers, {G, G} and {W, W}, are unsolvable. The library's notes record that this follows from the argument the paper uses for towers in its Theorem 12, but it is <b>not formalised</b>. So the repaired theorem itself is not proved in Lean.</p></div></section><section id="what-this-does-not-say"><header><h2>What this does not say</h2></header><div class="prose"><ul><li><b>The rest of Section 3.1 stands.</b> Theorem 3 (Algorithm 1 explores from GW and WG) and Lemmas 5 and 6 are proved in the same Lean file (Theorem 3 for n ≥ 3, the two lemmas for n ≥ 6). Two colours still suffice for two robots under FSYNC; only the claim that Algorithm 1 covers every solvable start is wrong.</li><li><b>Towers are not an artificial addition.</b> They are configurations of the paper's own model, and towers appear among the initial configurations of the paper's Algorithm 3 for three robots.</li><li><b>Only the arXiv version was read.</b> The SSS 2018 and Information and Computation versions were not available; the journal text may already list the towers or exclude them.</li><li><b>The other results of the paper</b> (terminating exploration with three robots, the SSYNC and ASYNC algorithms) are not affected by this refutation. Their status in the library is recorded separately; the ASYNC model is not formalised.</li></ul><p>The survey entry has not been changed. A correction to what the survey says about a published theorem is the survey authors' decision.</p></div></section><section id="further-reading"><header><h2>Further reading</h2></header><div class="prose"><ul><li>The list of [published claims found false](../false-results.html), which carries this entry.</li></ul></div></section></div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="../results/index.html">Results</a></li><li><a href="../open-problems.html">Open Problems</a></li><li><a href="../reports.html">Reports</a></li><li><a href="../status.html#results">Where the work stands</a></li><li><a href="../progress.html">Progress</a></li><li><a href="../false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="../lean.html">Formalisations</a></li><li><a href="../lean-intro.html">Lean intro</a></li><li><a href="../verification.html">Verification</a></li><li><a href="../library.html">Library</a></li><li><a href="../graph/index.html">Dependency graph</a></li><li><a href="../statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="../assumptions/index.html">Assumptions</a></li><li><a href="../examples/index.html">Worked examples</a></li><li><a href="../status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="../cite.html">How to cite</a></li><li><a href="../acknowledgements.html">Acknowledgements</a></li><li><a href="../cite.html#licence">Licence</a></li><li><a href="../changes.html">What changed</a></li><li><a href="../search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="../cite.html">How to cite</a></span>
+    <span>Built 2026-12-31</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

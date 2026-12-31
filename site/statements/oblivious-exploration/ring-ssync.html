@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rings, SSYNC, terminating · Exploration by oblivious robots: statements side by side · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+  integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+  integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+  integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+<style>
+.pl-head{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:0 0 6px}
+.pl-variant{margin:38px 0 0}
+.pl-variant>h2{margin:0 0 4px;font-size:1.25rem}
+.pl-asm{display:flex;flex-wrap:wrap;gap:4px 6px;margin:0 0 14px}
+.pl-asm span{font:12px/1.5 var(--mono);padding:1px 7px;border:1px solid var(--line);background:var(--bg-sunken);border-radius:var(--radius-sm)}
+.pl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;border-radius:var(--radius)}
+.pl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:860px){.pl-cols{grid-template-columns:minmax(0,1fr)}}
+.pl-cols>div{padding:12px 16px;min-width:0}
+.pl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.pl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.pl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.pl-lab .k{color:var(--accent)}
+.pl-text{margin:0;font-size:.95rem;line-height:1.55;overflow-wrap:anywhere}
+.pl-text .ref{font-family:var(--mono);font-size:.82rem}
+.pl-cols pre{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;overflow-x:auto;background:var(--bg-code);border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.pl-cols pre code{white-space:inherit}
+.pl-more{margin:4px 0 0}
+.pl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.pl-foot{overflow-wrap:anywhere;min-width:0}
+.pl-foot>*{min-width:0}
+.pl-row,.pl-cols{min-width:0;max-width:100%}
+.pl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.pl-note code{font-size:.78rem}
+.pl-none{font-size:.9rem;color:var(--muted);margin:0}
+.pl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg)}
+.pl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.pl-foot .st-proved{color:var(--tight)}
+.pl-foot .st-restricted{color:var(--near)}
+.pl-foot .st-refuted{color:var(--open)}
+.pl-foot .st-vacuous,.pl-foot .st-stated,.pl-foot .st-none{color:var(--muted)}
+.pl-foot a{font-family:var(--mono);font-size:.78rem}
+.pl-filter{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:18px 0 0}
+.pl-filter input{font:inherit;font-size:.9rem;padding:5px 8px;border:1px solid var(--line-strong);background:var(--bg-elev);color:var(--fg);border-radius:var(--radius-sm);width:min(100%,320px)}
+.pl-filter button{font:inherit;font-size:.82rem;padding:4px 10px;border:1px solid var(--line-strong);background:transparent;color:var(--fg);border-radius:999px;cursor:pointer}
+.pl-filter button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.pl-toc{columns:2 260px;margin:10px 0 0;padding:0;list-style:none;font-size:.9rem}
+.pl-toc li{margin:2px 0;break-inside:avoid}
+.pl-fams{width:100%;border-collapse:collapse;margin-top:18px}
+.pl-fams th,.pl-fams td{text-align:left;padding:7px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.pl-empty{margin:18px 0 0;color:var(--muted)}
+.pl-sum{margin:0;font-size:.88rem}
+.pl-vars{list-style:none;margin:18px 0 0;padding:0}
+.pl-v{padding:12px 0 10px;border-bottom:1px solid var(--line);min-width:0}
+.pl-v-head{display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:space-between;align-items:baseline;margin:0 0 6px}
+.pl-v-head a{font-weight:600;overflow-wrap:anywhere;min-width:0}
+.pl-v-n{font-size:.84rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.pl-v .pl-asm{margin:0}
+.pl-pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:30px 0 12px}
+.pl-pn a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line);background:var(--bg-elev);text-decoration:none;overflow-wrap:anywhere;min-width:0;border-radius:var(--radius)}
+.pl-pn a.next{text-align:right}
+.pl-pn-l{font:var(--label);color:var(--muted)}
+@media (max-width:560px){.pl-pn{grid-template-columns:minmax(0,1fr)}.pl-pn>span:empty{display:none}}
+.pl-fams th.n,.pl-fams td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="../../index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="../../index.html">Home</a>
+      <a href="../../results/index.html">Results</a>
+      <a href="../../open-problems.html">Open Problems</a>
+      <a href="../../false-results.html">Refutations</a>
+      <a href="../../reports.html">Reports</a>
+      <a href="../../lean.html">Lean</a>
+      <a href="../../assumptions/index.html">Assumptions</a>
+      <div class="nav-more has-active"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="../../progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="../../graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="../../explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="../../statements/index.html" class="active" aria-current="page">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="../../lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="../../verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="../../library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="../../search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="../../index.html">Home</a><span aria-hidden="true">›</span><a href="../index.html">Statements</a><span aria-hidden="true">›</span><a href="../oblivious-exploration.html">Exploration by oblivious robots</a><span aria-hidden="true">›</span><span>Rings, SSYNC, terminating</span></nav>
+<header><div class="eyebrow">Exploration by oblivious robots · variant 5 of 5</div><h1>Rings, SSYNC, terminating</h1>
+<p class="lede">The 8 entries of the survey for this variant, in the survey's words on the left and as a Lean
+statement on the right. Under each: its status in the ledger and the theorems of the library that use it.</p></header>
+<div class="pl-filter"><input type="search" id="pl-q" placeholder="Filter: a paper, a word, a name" aria-label="Filter the entries"><button type="button" data-st="all" aria-pressed="true">All</button><button type="button" data-st="proved" aria-pressed="false">Proved in Lean 5</button><button type="button" data-st="stated" aria-pressed="false">Stated, not yet proved 1</button><button type="button" data-st="none" aria-pressed="false">Not stated in Lean 2</button></div><p class="pl-empty" id="pl-empty" hidden>No entry matches the filter.</p>
+<section class="pl-variant" id="v-RingSsync"><div class="pl-asm" aria-label="Assumptions"><span>algorithm = deterministic</span><span>direction = undirected</span><span>dynamics = static</span><span>goal = terminating</span><span>scheduler = ssync</span><span>topology = ring</span></div><article class="pl-row" data-status="proved" id="obligation_Lamani2010Ring_ring_ssync_0"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Result</span><a href="https://doi.org/10.1007/978-3-642-13284-1_15"><span class="ref" title="Optimal Deterministic Ring Exploration with Oblivious Asynchronous Robots">[Lamani, Potop-Butucaru, Tixeuil 2010]</span></a></p><p class="pl-text">4 agents, memory -, time -.  Conditions the survey records for this result: odd $n &gt; 7$; every initial configuration without towers.  Algorithm Exploration-odd, in the appendix of the arXiv version (Lemma 14); [Ilcinkas2019Exploration] also cites it from there. Introductory and current best. Whether the appendix is in the SIROCCO 2010 version is not known (not read).</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><pre class="pl-code"><code><span class="kw">def</span> <span class="def">obligation_Lamani2010Ring_ring_ssync_0</span> (M : Model) : <span class="kw">Prop</span> :=
+  ClaimTOn M (<span class="kw">fun</span> w =&gt; Odd (M.size w) ∧ <span class="num">7</span> &lt; M.size w) (Bound.atMost (<span class="kw">fun</span> _ =&gt; <span class="num">4</span>)) Bound.finite Bound.finite Bound.finite</code></pre><p class="pl-note">Restated by review; STATED ONLY.</p><details class="pl-more"><summary>How it is formalised</summary><p class="pl-note">[Lamani2010Ring] (arXiv 0910.0832 v1) Appendix A, pdf p.14, and Algorithm 5, p.15: one deterministic protocol, Exploration-odd, explores with exactly four robots every ring of odd size n &gt; 7 in the ATOM (SSYNC) model, from every initial configuration without towers (Phase 1 "from any initial towerless configuration"); Lemma 13 (pp.22-23) gives coverage and Lemma 14 (p.23) termination. The class is the source's (<code>ClaimTOn</code>, rings of odd size &gt; 7). The generated reading over every ring is false: Lemma 1 (p.4) of the source rules out four robots on even rings, and in the Lean model every admitted team of 1-4 robots divides 12 and fails on the 12-node ring (<code>GeneratedRing.lb_lamani_ring_ssync</code>, row 10). <code>atMost 4</code> keeps the shape of the sibling <code>ring</code> row; with the PROVED Devismes row (k &lt;= 3 fails) it is equivalent to exactly four robots here. The model (tower-free starts, fair SSYNC atomic rounds, exact-count views, robots that know n) is stronger than the source, so the source's algorithm is admitted.</p></details></div></div><div class="pl-foot"><span class="st st-proved">Proved in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/ObliviousExploration/RingSsync.lean#L48">obligation_Lamani2010Ring_ring_ssync_0</a><span>Used by <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Bound/ObliviousExploration/RingSsync.lean" title="Claims.oblivious_exploration.obligation_Lamani2010Ring_ring_ssync_0_at_model_iff">obligation_Lamani2010Ring_ring_ssync_0_at_model_iff</a> <a href="../../graph/index.html#find=Claims.oblivious_exploration.obligation_Lamani2010Ring_ring_ssync_0_at_model_iff" title="In the dependency graph">↗</a></span></div></article><article class="pl-row" data-status="proved" id="obligation_lb_Devismes2013Probabilistic_ring_ssync_0"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Lower bound</span><a href="https://doi.org/10.1016/j.tcs.2013.05.031"><span class="ref" title="Optimal probabilistic ring exploration by semi-synchronous oblivious robots">[Devismes, Petit, Tixeuil 2013]</span></a></p><p class="pl-text">on the measure <code>agents</code>: at least 4.  Bottleneck: memory.</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><pre class="pl-code"><code><span class="kw">def</span> <span class="def">obligation_lb_Devismes2013Probabilistic_ring_ssync_0</span> (M : Model) : <span class="kw">Prop</span> :=
+  QuestionOn M (<span class="kw">fun</span> _ =&gt; True) (Bound.atMost (<span class="kw">fun</span> _ =&gt; <span class="num">3</span>)) Bound.finite Bound.finite Bound.finite</code></pre><p class="pl-note">The precondition: $k \le 3$, every $n &gt; k$, even for probabilistic algorithms (Corollary 2 of the 2009 report).</p><details class="pl-more"><summary>How it is formalised</summary><p class="pl-note">the generator's per-instance statement <code>Needs M (fun alg _ =&gt; M.agents alg) 4</code> says that the algorithm fails in every instance of the class, which is not the survey's claim: on a ring of at most as many nodes as robots a start that covers every node is explored at once ("every $n &gt; k$"), so the per-instance reading is false; the survey's bound is the variant's. The survey's record: bound "4"; preconditions "$k \le 3$, every $n &gt; k$, even for probabilistic algorithms (Corollary 2 of the 2009 report)". The statement is the uniform one: no algorithm within the bound meets the goal in every admitted instance of the class -- the adversary chooses the instance (<code>QuestionOn</code>; <code>NeedsOmegaOften</code> for a bound on infinitely many instances). A proof counts only with a witness that the class is inhabited and that the model is not degenerate (see <code>QuestionOn</code>).</p></details></div></div><div class="pl-foot"><span class="st st-proved">Proved in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/ObliviousExploration/RingSsync.lean#L62">obligation_lb_Devismes2013Probabilistic_ring_ssync_0</a><span>Used by <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/ObliviousExploration/GeneratedRing.lean" title="MobilityMatters.Survey.ObliviousExploration.GeneratedRing.lb_devismes_ring_ssync">lb_devismes_ring_ssync</a> <a href="../../graph/index.html#find=MobilityMatters.Survey.ObliviousExploration.GeneratedRing.lb_devismes_ring_ssync" title="In the dependency graph">↗</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/ObliviousExploration/Proofs.lean" title="MobilityMatters.Survey.ObliviousExploration.Proofs.lb_agents_ring_ssync_devismes_sixFamily">lb_agents_ring_ssync_devismes_sixFamily</a> <a href="../../graph/index.html#find=MobilityMatters.Survey.ObliviousExploration.Proofs.lb_agents_ring_ssync_devismes_sixFamily" title="In the dependency graph">↗</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/ObliviousExploration/Bridge.lean" title="MobilityMatters.Survey.ObliviousExploration.Bridge.lb_agents_ring_ssync_devismes_sixFamily_generated_vacuous">lb_agents_ring_ssync_devismes_sixFamily_generated_vacuous</a> <a href="../../graph/index.html#find=MobilityMatters.Survey.ObliviousExploration.Bridge.lb_agents_ring_ssync_devismes_sixFamily_generated_vacuous" title="In the dependency graph">↗</a> and 1 more</span></div></article><article class="pl-row" data-status="proved" id="obligation_lb_Lamani2010Ring_ring_ssync_1"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Lower bound</span><a href="https://doi.org/10.1007/978-3-642-13284-1_15"><span class="ref" title="Optimal Deterministic Ring Exploration with Oblivious Asynchronous Robots">[Lamani, Potop-Butucaru, Tixeuil 2010]</span></a></p><p class="pl-text">on the measure <code>agents</code>: at least 5.  Bottleneck: symmetry breaking.</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><pre class="pl-code"><code><span class="kw">def</span> <span class="def">obligation_lb_Lamani2010Ring_ring_ssync_1</span> (M : Model) : <span class="kw">Prop</span> :=
+  QuestionOn M (<span class="kw">fun</span> _ =&gt; True) (Bound.atMost (<span class="kw">fun</span> _ =&gt; <span class="num">4</span>)) Bound.finite Bound.finite Bound.finite</code></pre><p class="pl-note">The precondition: even $n$, $k = 4$ (Lemma 1).</p><details class="pl-more"><summary>How it is formalised</summary><p class="pl-note">The precondition: initial configuration with two axes of symmetry. the generator's per-instance statement <code>Needs M (fun alg _ =&gt; M.agents alg) 5</code> says that the algorithm fails in every instance of the class, which is not the survey's claim: the bound of [Lamani2010Ring] (Lemma 1) is for the even rings, from a start with two axes of symmetry; four robots explore the odd rings (the variant's result), so the per-instance reading is false; the survey's bound is the variant's. The survey's record: bound "5"; preconditions "even $n$, $k = 4$ (Lemma 1)"; "initial configuration with two axes of symmetry". The statement is the uniform one: no algorithm within the bound meets the goal in every admitted instance of the class -- the adversary chooses the instance (<code>QuestionOn</code>; <code>NeedsOmegaOften</code> for a bound on infinitely many instances). A proof counts only with a witness that the class is inhabited and that the model is not degenerate (see <code>QuestionOn</code>).</p></details></div></div><div class="pl-foot"><span class="st st-proved">Proved in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/ObliviousExploration/RingSsync.lean#L77">obligation_lb_Lamani2010Ring_ring_ssync_1</a><span>Used by <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/ObliviousExploration/GeneratedRing.lean" title="MobilityMatters.Survey.ObliviousExploration.GeneratedRing.lb_lamani_ring_ssync">lb_lamani_ring_ssync</a> <a href="../../graph/index.html#find=MobilityMatters.Survey.ObliviousExploration.GeneratedRing.lb_lamani_ring_ssync" title="In the dependency graph">↗</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/ObliviousExploration/Proofs.lean" title="MobilityMatters.Survey.ObliviousExploration.Proofs.lb_agents_ring_ssync_lamani_sixFamily">lb_agents_ring_ssync_lamani_sixFamily</a> <a href="../../graph/index.html#find=MobilityMatters.Survey.ObliviousExploration.Proofs.lb_agents_ring_ssync_lamani_sixFamily" title="In the dependency graph">↗</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/ObliviousExploration/Bridge.lean" title="MobilityMatters.Survey.ObliviousExploration.Bridge.lb_agents_ring_ssync_lamani_sixFamily_generated_vacuous">lb_agents_ring_ssync_lamani_sixFamily_generated_vacuous</a> <a href="../../graph/index.html#find=MobilityMatters.Survey.ObliviousExploration.Bridge.lb_agents_ring_ssync_lamani_sixFamily_generated_vacuous" title="In the dependency graph">↗</a> and 2 more</span></div></article><article class="pl-row" data-status="proved" id="obligation_lb_Flocchini2013Ring_ring_ssync_2"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Lower bound</span><a href="https://doi.org/10.1007/s00453-011-9611-5"><span class="ref" title="Computing Without Communicating: Ring Exploration by Asynchronous Oblivious Robots">[Flocchini, Ilcinkas, Pelc et al. 2013]</span></a></p><p class="pl-text">on the measure <code>agents</code>: at least $\text{impossible}$.  Bottleneck: symmetry breaking.</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><pre class="pl-code"><code><span class="kw">def</span> <span class="def">obligation_lb_Flocchini2013Ring_ring_ssync_2</span> (M : Model) : <span class="kw">Prop</span> :=
+  DivisibilityRingQuestion M</code></pre><p class="pl-note">The precondition: $k$ divides $n$, $k &lt; n$ (Lemma 2.1).</p><details class="pl-more"><summary>How it is formalised</summary><p class="pl-note">The precondition: initial configuration: the $k$ robots evenly spaced. The precondition: holds even under FSYNC. Reviewed fixed-parameter impossibility: forall n&gt;=3 and positive k&lt;n dividing n. Fix size and team before solver quantification; the hard start is evenly spaced. The native proof includes spacing two: stay fails coverage, movement fails stopping. ASYNC and SSYNC records refer to the same source mathematical result.</p></details></div></div><div class="pl-foot"><span class="st st-proved">Proved in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/ObliviousExploration/RingSsync.lean#L88">obligation_lb_Flocchini2013Ring_ring_ssync_2</a><span>Used by <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/ObliviousExploration/DivisibilityExport.lean" title="MobilityMatters.Survey.ObliviousExploration.DivisibilityExport.obligation_ring_ssync">obligation_ring_ssync</a> <a href="../../graph/index.html#find=MobilityMatters.Survey.ObliviousExploration.DivisibilityExport.obligation_ring_ssync" title="In the dependency graph">↗</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Bound/ObliviousExploration/RingSsync.lean" title="Claims.oblivious_exploration.obligation_lb_Flocchini2013Ring_ring_ssync_2_at_model_iff">obligation_lb_Flocchini2013Ring_ring_ssync_2_at_model_iff</a> <a href="../../graph/index.html#find=Claims.oblivious_exploration.obligation_lb_Flocchini2013Ring_ring_ssync_2_at_model_iff" title="In the dependency graph">↗</a></span></div></article><article class="pl-row" data-status="proved" id="obligation_lb_Flocchini2013Ring_ring_ssync_3"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Lower bound</span><a href="https://doi.org/10.1007/s00453-011-9611-5"><span class="ref" title="Computing Without Communicating: Ring Exploration by Asynchronous Oblivious Robots">[Flocchini, Ilcinkas, Pelc et al. 2013]</span></a></p><p class="pl-text">on the measure <code>agents</code>: at least $\Omega(\log n)$.  Bottleneck: symmetry breaking.</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><pre class="pl-code"><code><span class="kw">def</span> <span class="def">obligation_lb_Flocchini2013Ring_ring_ssync_3</span> (M : Model) : <span class="kw">Prop</span> :=
+  NeedsOmegaOften M (<span class="kw">fun</span> alg _ =&gt; M.agents alg) (<span class="kw">fun</span> w =&gt; Nat.log2 (M.size w))</code></pre><p class="pl-note">The precondition: for infinitely many $n$ (Theorem 4.1); consequence of the $k \mid n$ impossibility, which holds even under FSYNC.</p><details class="pl-more"><summary>How it is formalised</summary><p class="pl-note">the generator's per-instance statement <code>NeedsOmegaEach M (fun alg _ =&gt; M.agents alg) (fun w =&gt; Nat.log2 (M.size w))</code> says that the algorithm fails in every instance of the class, which is not the survey's claim: the survey's bound holds "for infinitely many $n$" (the rings of <code>lcm(1, …, m)</code> nodes, [Flocchini2013Ring], Theorem 4.1); the per-instance reading on every ring is false (seventeen robots explore every prime ring of more than seventeen nodes); the faithful shape is the Framework's <code>NeedsOmegaOften</code>: on infinitely many rings, of unbounded size, every algorithm below the bound fails. The survey's record: bound "$\Omega(\log n)$"; preconditions "for infinitely many $n$ (Theorem 4.1); consequence of the $k \mid n$ impossibility, which holds even under FSYNC". The statement is the uniform one: no algorithm within the bound meets the goal in every admitted instance of the class -- the adversary chooses the instance (<code>QuestionOn</code>; <code>NeedsOmegaOften</code> for a bound on infinitely many instances). A proof counts only with a witness that the class is inhabited and that the model is not degenerate (see <code>QuestionOn</code>).</p></details></div></div><div class="pl-foot"><span class="st st-proved">Proved in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/ObliviousExploration/RingSsync.lean#L102">obligation_lb_Flocchini2013Ring_ring_ssync_3</a><span>Used by <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/ObliviousExploration/GeneratedRing.lean" title="MobilityMatters.Survey.ObliviousExploration.GeneratedRing.lb_flocchini_ring_ssync">lb_flocchini_ring_ssync</a> <a href="../../graph/index.html#find=MobilityMatters.Survey.ObliviousExploration.GeneratedRing.lb_flocchini_ring_ssync" title="In the dependency graph">↗</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/ObliviousExploration/Proofs.lean" title="MobilityMatters.Survey.ObliviousExploration.Proofs.lb_agents_ring_ssync_flocchini_lcmFamily">lb_agents_ring_ssync_flocchini_lcmFamily</a> <a href="../../graph/index.html#find=MobilityMatters.Survey.ObliviousExploration.Proofs.lb_agents_ring_ssync_flocchini_lcmFamily" title="In the dependency graph">↗</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Survey/ObliviousExploration/Bridge.lean" title="MobilityMatters.Survey.ObliviousExploration.Bridge.lb_agents_ring_ssync_flocchini_lcmFamily_generated_vacuous">lb_agents_ring_ssync_flocchini_lcmFamily_generated_vacuous</a> <a href="../../graph/index.html#find=MobilityMatters.Survey.ObliviousExploration.Bridge.lb_agents_ring_ssync_flocchini_lcmFamily_generated_vacuous" title="In the dependency graph">↗</a> and 2 more</span></div></article><article class="pl-row" data-status="none" id="RingSsync-105"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Optimality</span></p><p class="pl-text">the measure <code>agents</code> is tight.  Worst case over $n$: $\Theta(\log n)$, as in the ASYNC setting. For a given $n$: exactly four for odd $n &gt; 7$; exactly five for even $n$ not a multiple of 5 (the ASYNC algorithm of [Lamani2010Ring]); for $10 \mid n$ at least six, against the least $k \ge 17$ co-prime with $n$ [Flocchini2013Ring].</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><p class="pl-note">The survey does not record an exact value for this measure, so no proposition is stated for it; the survey's own words are in the text above.</p></div></div><div class="pl-foot"><span class="st st-none">Not stated in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/ObliviousExploration/RingSsync.lean#L105">source</a></div></article><article class="pl-row" data-status="none" id="RingSsync-110"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Optimality</span></p><p class="pl-text">the measure <code>time</code> is unknown.  Moves of the four-robot SSYNC algorithm are not analysed; $\Omega(n)$ moves are needed, and five robots use $O(n)$ moves when $n$ is not a multiple of 5 [Lamani2010Ring].</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><p class="pl-note">The survey does not record this measure as tight (unknown), so there is no proposition to state; the survey's own words are in the text above.</p></div></div><div class="pl-foot"><span class="st st-none">Not stated in Lean</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/ObliviousExploration/RingSsync.lean#L110">source</a></div></article><article class="pl-row" data-status="stated" id="open_ring_ssync_oblivious_exploration_0"><div class="pl-cols"><div><p class="pl-lab"><span class="k">The survey · Open question</span></p><p class="pl-text">What is the minimum number of robots under SSYNC when $n$ is a multiple of 10 (four and five robots are impossible)? This is the SSYNC case of the characterisation of solvable pairs $(n, k)$ asked for in [Flocchini2013Ring].</p></div><div><p class="pl-lab"><span class="k">Lean</span></p><pre class="pl-code"><code><span class="kw">def</span> <span class="def">open_ring_ssync_oblivious_exploration_0</span> (M : Model) : <span class="kw">Prop</span> :=
+  ∃ c, AgentComplexityIsOn M (<span class="kw">fun</span> w =&gt; <span class="num">10</span> ∣ M.size w) c</code></pre><p class="pl-note">Reviewed (12 Nov 2026, <code>OPEN_INSTANCE_CLASS</code> of <code>scripts/formalize.py</code>):</p><details class="pl-more"><summary>How it is formalised</summary><p class="pl-note">the survey asks for the least team on the rings whose size is a multiple of 10. The least team on that class of instances ("when $n$ is a multiple of 10"); it counts only with an explicit value (AGENTS.md).</p></details></div></div><div class="pl-foot"><span class="st st-stated">Stated, not yet proved</span><a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Claims/ObliviousExploration/RingSsync.lean#L118">open_ring_ssync_oblivious_exploration_0</a><span>Used by <a href="https://github.com/drdebmath/mm-lean/blob/main/MobilityMatters/Formalization/Bound/ObliviousExploration/RingSsync.lean" title="Claims.oblivious_exploration.open_ring_ssync_oblivious_exploration_0_at_model_iff">open_ring_ssync_oblivious_exploration_0_at_model_iff</a> <a href="../../graph/index.html#find=Claims.oblivious_exploration.open_ring_ssync_oblivious_exploration_0_at_model_iff" title="In the dependency graph">↗</a></span></div></article></section>
+<nav class="pl-pn" aria-label="Variants of the family"><a class="prev" href="ring-randomized-ssync.html"><span class="pl-pn-l">← Previous variant</span><span>Rings, probabilistic, SSYNC, terminating</span></a><span></span></nav>
+<p class="muted"><a href="../oblivious-exploration.html">All 5 variants of exploration by oblivious robots</a></p>
+<script>
+(function(){
+  var q=document.getElementById('pl-q'), btns=[].slice.call(document.querySelectorAll('[data-st]')), on='all';
+  function apply(){
+    var t=(q&&q.value||'').toLowerCase();
+    document.querySelectorAll('.pl-row').forEach(function(r){
+      var ok=(on==='all'||r.dataset.status===on)&&(!t||r.textContent.toLowerCase().indexOf(t)>=0);
+      r.hidden=!ok;
+    });
+    document.querySelectorAll('.pl-variant').forEach(function(v){
+      v.hidden=!v.querySelector('.pl-row:not([hidden])');
+    });
+    var e=document.getElementById('pl-empty');
+    if(e) e.hidden=!!document.querySelector('.pl-row:not([hidden])');
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    on=b.dataset.st; btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');}); apply();});});
+  if(q) q.addEventListener('input',apply);
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="../../results/index.html">Results</a></li><li><a href="../../open-problems.html">Open Problems</a></li><li><a href="../../reports.html">Reports</a></li><li><a href="../../status.html#results">Where the work stands</a></li><li><a href="../../progress.html">Progress</a></li><li><a href="../../false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="../../lean.html">Formalisations</a></li><li><a href="../../lean-intro.html">Lean intro</a></li><li><a href="../../verification.html">Verification</a></li><li><a href="../../library.html">Library</a></li><li><a href="../../graph/index.html">Dependency graph</a></li><li><a href="../../statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="../../assumptions/index.html">Assumptions</a></li><li><a href="../../examples/index.html">Worked examples</a></li><li><a href="../../status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="../../cite.html">How to cite</a></li><li><a href="../../acknowledgements.html">Acknowledgements</a></li><li><a href="../../cite.html#licence">Licence</a></li><li><a href="../../changes.html">What changed</a></li><li><a href="../../search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="../../cite.html">How to cite</a></span>
+    <span>Built 2026-12-31</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const main = document.getElementById("main");
+  if (!main || !window.renderMathInElement) return;
+  const options = {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "title", "text"],
+    ignoredClasses: ["katex-ignore", "katex"],
+    throwOnError: false,
+    strict: "ignore"
+  };
+  renderMathInElement(main, options);
+});
+</script>
+</body>
+</html>

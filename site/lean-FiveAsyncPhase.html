@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The five-robot tower-chain phase under asynchronous batches · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-left:4px solid var(--accent);border-radius:8px;background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <a href="progress.html">Progress</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">About the formalisation</span><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<h1>The five-robot tower-chain phase under asynchronous batches</h1><p class="lede">The Lean file <a href="lean-source-FiveAsyncPhase.html"><code>FiveAsyncPhase.lean</code></a>, with its module docstring and every documented theorem, definition and structure. The statements are the ones Lean checks; the links point to the report the file formalises and to the line of the source the declaration is on.</p><p class="muted"><a href="lean.html">All formalisations</a></p><div class="callout proved"><span class="callout-title">Main result</span><p><a href="#decl-terminates-with-exact-moves"><code>terminates_with_exact_moves</code></a> <span class="muted">· FiveAsyncPhase.lean, line 330</span></p><div class="prose"><p>Every actual fair phase execution makes exactly <code>n-5</code> physical moves and eventually stays constant. Fairness counts completed source Move phases, with arbitrary stale snapshots of fixed robots and arbitrary simultaneous actors.</p></div><pre class="lean"><code><span class="kw">theorem</span> terminates_with_exact_moves {n : ℕ} (hn : 6≤n)
+    (active : RoundSchedule (Fin 5)) (frames : ℕ → Fin 5 → Bool)
+    (hf : RingAsyncBatches.Fair (algorithm n) (phaseConfiguration n 1) active frames) :
+    ∃ T, totalMoves (<span class="kw">fun</span> t =&gt; (state n active frames t).core.conf) T=n-5 ∧
+      ∀ t≥T, (state n active frames t).core.conf=(state n active frames T).core.conf</code></pre><p class="muted"><a href="#decl-terminates-with-exact-moves">Go to the entry</a> · <a href="lean-source-FiveAsyncPhase.html#L330">line 330</a></p></div><details class="why"><summary><span class="q" aria-hidden="true">?</span>How to read the Lean on this page</summary><div class="whybox"><div><b>Why is there a space between a function and its argument?</b><code>PhaseState n</code> means “PhaseState applied to n”, which school mathematics writes PhaseState(n). Lean writes applying a function with a <b>space</b> and no brackets, because it is used all the time. Here <code>PhaseState</code> is applied to <code>n</code>: types and statements can take inputs too, so <code>PhaseState n</code> is a single thing, read “PhaseState of n”. Brackets are only for grouping, and applying a function comes before every other operation: <code>PhaseState n = …</code> means <code>(PhaseState n) = …</code>.</div><div><b>What does the colon in <code>{n : ℕ}</code> mean?</b>A colon means “has type”. <code>{n : ℕ}</code> reads “n is of type ℕ”. Every input and every expression in Lean has a type, and Lean checks that they fit together.</div><div><b>Why three kinds of brackets around the inputs?</b><code>( )</code> marks an input you give. <code>{ }</code> marks an input Lean works out by itself from the others (for example the type of the robots, once it knows the schedule). <code>[ ]</code> marks a requirement that Lean finds automatically, such as “the type is finite”.</div><div><b>Why do some names contain dots, like <code>RingAsyncBatches.step</code>?</b><code>RingAsyncBatches.step</code> is a <b>full name</b>: the name <code>step</code> inside the group (namespace) <code>RingAsyncBatches</code>. Libraries group related names this way, the way a file sits in a folder.</div><div><b>What does the dot in <code>(state n active frames t).core</code> mean?</b><code>(state n active frames t).core</code> is <b>dot notation</b>: Lean looks at the type of <code>(state n active frames t)</code> and uses the definition called <code>core</code> that belongs to that type, with <code>(state n active frames t)</code> as its input. So it reads “core of (state n active frames t)”. It saves writing the full name.</div><div><b>What does <code>fun x =&gt; …</code> mean?</b><code>fun x =&gt; x + 1</code> is the function that sends <code>x</code> to <code>x + 1</code>, without giving it a name. With several inputs, <code>fun a b =&gt; …</code> takes them in order.</div><div><b>What does a lone <code>_</code> mean?</b>A blank: “something here, which Lean can work out” (or, for an input, “an input that is not used”).</div><div><b>What does <code>∀ t ≥ T, …</code> mean?</b>It reads “for every t with t ≥ T, …”. It is a shorthand for <code>∀ t, t ≥ T → …</code>: the condition on the variable is written right after it.</div></div></details><div class="prose"><p>The phase starts at distance one with all robots ready for Look. Every batch reads its pre-event state, and a Move uses the frame saved at that robot's Look. The snapshot invariants below are consequences of the actual engine updates. They are not a supplied simulation or progress premise.</p><p>The generic one-step invariant also exposes the handoff needed by a setup proof. Fixed robots may retain old snapshots that compute stay and old stay commands. The walker must be ready for Look, or have a current phase snapshot and saved configuration. A pending stay from before tower creation requires an additional draining argument; it is not silently declared to be a fresh snapshot here.</p><p>Coverage includes the preceding five-node block. The phase by itself never visits node one, so this file makes no phase-only complete-coverage claim.</p></div><section id="decl-FixedCache" class="decl"><header><h3><span class="badge">Definition</span> <code>FixedCache</code> <span class="decl-meta muted">· <a href="lean-source-FiveAsyncPhase.html#L39">line 39</a></span></h3></header><div class="prose"><p>Fixed robots may hold views of earlier phase configurations: all such views compute stay. Their current position is supplied by the generic cache.</p></div><pre class="lean"><code><span class="kw">def</span> FixedCache {n : ℕ} (s : PhaseState n) : Prop</code></pre></section><section id="decl-WalkerCache" class="decl"><header><h3><span class="badge">Definition</span> <code>WalkerCache</code> <span class="decl-meta muted">· <a href="lean-source-FiveAsyncPhase.html#L45">line 45</a></span></h3></header><div class="prose"><p>The walker cannot change position while its own cycle is pending. Since all other robots stay, its saved whole configuration remains current.</p></div><pre class="lean"><code><span class="kw">def</span> WalkerCache {n : ℕ} (d : ℕ) (s : PhaseState n) : Prop</code></pre></section><section id="decl-Invariant" class="decl"><header><h3><span class="badge">Structure</span> <code>Invariant</code> <span class="decl-meta muted">· <a href="lean-source-FiveAsyncPhase.html#L56">line 56</a></span></h3></header><div class="prose"><p>Explicit structural state at the phase boundary. Initialization proves every field; no field assumes exploration, termination, fairness or a rank law.</p></div><pre class="lean"><code><span class="kw">structure</span> Invariant (n d : ℕ) (s : PhaseState n) : Prop</code></pre></section><section id="decl-invariant-step" class="decl"><header><h3><span class="badge proved">Theorem</span> <code>invariant_step</code> <span class="decl-meta muted">· <a href="lean-source-FiveAsyncPhase.html#L246">line 246</a></span></h3></header><div class="prose"><p>Actual native simultaneous updates preserve the phase and pending caches. Only a completed Move of the walker can advance the phase distance.</p></div><pre class="lean"><code><span class="kw">theorem</span> invariant_step {n d : ℕ} {s : PhaseState n} (hn : 6≤n)
+    (hs : Invariant n d s) (active : Set (Fin 5)) (frames : Fin 5 → Bool) :
+    Invariant n (nextDistance d s active)
+      (RingAsyncBatches.step (algorithm n) active frames s)</code></pre></section><section id="decl-moveSchedule" class="decl"><header><h3><span class="badge">Definition</span> <code>moveSchedule</code> <span class="decl-meta muted">· <a href="lean-source-FiveAsyncPhase.html#L261">line 261</a></span></h3></header><div class="prose"><p>This schedule is extracted from actual completed walker cycles. It is a derived proof device; the source execution still contains all pending phases.</p></div><pre class="lean"><code><span class="kw">noncomputable</span> <span class="kw">def</span> moveSchedule (n : ℕ) (active : RoundSchedule (Fin 5))
+    (frames : ℕ → Fin 5 → Bool) : RoundSchedule (Fin 5)</code></pre></section><section id="decl-state-invariant" class="decl"><header><h3><span class="badge proved">Theorem</span> <code>state_invariant</code> <span class="decl-meta muted">· <a href="lean-source-FiveAsyncPhase.html#L281">line 281</a></span></h3></header><div class="prose"><p>The exact phase distance and all pending-view obligations are derived by induction from clean Look initialization and native simultaneous updates.</p></div><pre class="lean"><code><span class="kw">theorem</span> state_invariant {n : ℕ} (hn : 6≤n) (active : RoundSchedule (Fin 5))
+    (frames : ℕ → Fin 5 → Bool) (t : ℕ) :
+    Invariant n (phaseDistance n (moveSchedule n active frames) t)
+      (state n active frames t)</code></pre></section><section id="decl-physical-trace-eq" class="decl"><header><h3><span class="badge proved">Theorem</span> <code>physical_trace_eq</code> <span class="decl-meta muted">· <a href="lean-source-FiveAsyncPhase.html#L310">line 310</a></span></h3></header><div class="prose"><p>Configuration equality is a theorem of the actual native batch trace, not a hypothesis identifying asynchronous executions with fresh rounds.</p></div><pre class="lean"><code><span class="kw">theorem</span> physical_trace_eq {n : ℕ} (hn : 6≤n) (active : RoundSchedule (Fin 5))
+    (frames : ℕ → Fin 5 → Bool) :
+    (<span class="kw">fun</span> t =&gt; (state n active frames t).core.conf)=
+      (phaseExecution hn (moveSchedule n active frames) (<span class="kw">fun</span> _ _ =&gt; true)).conf</code></pre></section><section id="decl-terminates-with-exact-moves" class="decl"><header><h3><span class="badge proved">Theorem</span> <code>terminates_with_exact_moves</code> <span class="decl-meta muted">· <a href="lean-source-FiveAsyncPhase.html#L330">line 330</a></span></h3></header><div class="prose"><p>Every actual fair phase execution makes exactly <code>n-5</code> physical moves and eventually stays constant. Fairness counts completed source Move phases, with arbitrary stale snapshots of fixed robots and arbitrary simultaneous actors.</p></div><pre class="lean"><code><span class="kw">theorem</span> terminates_with_exact_moves {n : ℕ} (hn : 6≤n)
+    (active : RoundSchedule (Fin 5)) (frames : ℕ → Fin 5 → Bool)
+    (hf : RingAsyncBatches.Fair (algorithm n) (phaseConfiguration n 1) active frames) :
+    ∃ T, totalMoves (<span class="kw">fun</span> t =&gt; (state n active frames t).core.conf) T=n-5 ∧
+      ∀ t≥T, (state n active frames t).core.conf=(state n active frames T).core.conf</code></pre></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="reports.html">Reports</a></li><li><a href="index.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="index.html#problems">All problems</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Built 2026-10-26</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+</body>
+</html>

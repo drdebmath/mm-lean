@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{padding-block:52px 44px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px 56px;align-items:start}
+.hero-text{display:grid;gap:18px}
+.hero h1{font-size:clamp(2.6rem,1.5rem + 4.6vw,4.6rem);line-height:.98;letter-spacing:-.035em;margin:0}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .lede{max-width:54ch;margin:0}
+.hero .eyebrow{margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.ledger{border:1px solid var(--line);background:var(--bg-elev);padding:22px 24px 18px;display:grid;gap:14px;border-radius:var(--radius)}
+.ledger p{margin:0}
+.lg-title{font:var(--label);color:var(--muted)}
+.lg-figure{display:flex;align-items:flex-end;gap:14px}
+.lg-figure b{font:500 clamp(3.4rem,2.4rem + 3vw,5rem)/.85 var(--serif);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--tight)}
+.lg-figure span{font-size:.92rem;line-height:1.35;color:var(--fg-soft);padding-bottom:4px}
+.lg-bar{display:flex;gap:2px;height:14px}
+.lg-bar span{min-width:2px}
+.lg-proved{background:var(--tight)}.lg-restricted{background:var(--near)}.lg-refuted{background:var(--open)}
+.lg-vacuous{background:var(--line-strong)}.lg-stated{background:var(--bg-sunken);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.lg-legend{list-style:none;padding:0;margin:0;display:grid;gap:3px;font-size:.84rem;color:var(--fg-soft)}
+.lg-legend li{margin:0;display:flex;align-items:baseline;gap:8px}
+.lg-legend i{flex:none;width:10px;height:10px;transform:translateY(1px)}
+.lg-legend b{font-variant-numeric:tabular-nums;min-width:2.6em;text-align:right;color:var(--fg)}
+.lg-models{font-size:.84rem;border-top:1px solid var(--line);margin-top:2px}
+.lg-models th,.lg-models td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.lg-models tr:last-child th,.lg-models tr:last-child td{border-bottom:0}
+.lg-models th{font-weight:500;width:46%}
+.lg-models .lg-bar{height:8px}
+.lg-models .lg-n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600;padding-right:0;width:1%}
+.lg-models .lg-n span{font-weight:400;color:var(--muted)}
+.lg-models tbody tr:hover{background:none}
+.hero-side{display:grid;gap:22px;align-content:start;min-width:0}
+.au-accepted{background:var(--accent)}.au-submitted{background:var(--accent-line)}.au-progress{background:var(--near)}
+.au-queued{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent-line)}.au-none{background:var(--bg-sunken);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.audit .lg-figure b{color:var(--accent)}
+.lg-foot{font:500 .8rem/1.4 var(--sans)}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-block:32px 28px}.ledger{box-shadow:none}}
+.home-section{margin-top:56px}
+.home-section>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:16px;border-top:1px solid var(--line);padding-top:12px}
+.home-section>header h2{margin:0}
+.home-section>header a{font-size:.9rem}
+.entry .count{font:var(--label);color:var(--muted);}
+.entry p{color:var(--muted)}
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:0;border-top:1px solid var(--line-strong);border-left:1px solid var(--line-strong)}
+.result .row{gap:6px}
+.result h3{font-size:1.02rem;line-height:1.35}
+.result p{font-size:.9rem;color:var(--muted)}
+.result .fam{font-size:.78rem;color:var(--muted);font-family:var(--mono)}
+ul.pagelist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:4px 28px}
+ul.pagelist li{padding:10px 0;border-top:1px solid var(--line);margin:0}
+ul.pagelist a{font-weight:600;text-decoration:none}
+ul.pagelist a:hover{text-decoration:underline}
+ul.pagelist p{font-size:.9rem;color:var(--muted);margin:2px 0 0}
+#lean td:first-child{white-space:nowrap}
+.idx-axis .badge{font-size:.8rem}
+.idx-axis h4{font-family:var(--sans);font-size:.95rem}
+.catalogue>h3{margin-top:1.6em}
+.catalogue .cards{align-items:start}
+.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 0}
+.hero-stats .stat:nth-child(odd){border-left:0;padding-left:0}
+.hero-stats .stat:nth-child(n+3){border-top:1px solid var(--line-strong)}
+.hero-stats .stat b{font-size:2rem}
+.ledger abbr{text-decoration:underline dotted var(--line-strong);text-underline-offset:3px;cursor:help}
+.lg-def{color:inherit}
+.lg-cov{font-weight:400;color:var(--fg-soft)}
+.defs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:0 28px;margin:0}
+.defs>div{padding:10px 0;border-top:1px solid var(--line)}
+.defs dt{font-weight:600;font-size:.92rem}
+.defs dd{margin:2px 0 0;font-size:.88rem;color:var(--fg-soft)}
+.ref-note{font-size:.9rem;color:var(--fg-soft);max-width:80ch;margin:0 0 16px}
+.doors .entry h3{margin-bottom:4px}
+.more-links{margin-top:14px;font-size:.92rem;color:var(--muted)}
+ul.latest{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:0 28px}
+ul.latest li{margin:0;padding:10px 0;border-top:1px solid var(--line);display:grid;gap:4px}
+ul.latest .row{gap:6px}
+ul.latest .fam{font-size:.78rem;color:var(--muted);font-family:var(--mono)}
+ul.latest a{font-weight:600;text-decoration:none}
+ul.latest a:hover{text-decoration:underline}
+details.fold>summary{padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.status-head{padding-block:28px 8px}
+.lg-figure b{white-space:nowrap;flex:none}
+@media (max-width:600px){.lg-figure{flex-wrap:wrap;gap:6px 14px}.hero-stats .stat b{font-size:1.6rem}.hero-stats .stat{border-left:0;padding-left:0}}
+
+.mm-intro{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;padding:clamp(36px,5vw,72px) 0}
+.mm-intro h1{font:500 clamp(3.3rem,5.4vw,5rem)/1 var(--serif);letter-spacing:-.045em;margin:22px 0 16px}
+.mm-intro h1 em{display:block;color:var(--accent)}
+.mm-kicker{font:var(--label);color:var(--muted);margin:0}
+.mm-intro .lede{font:400 1.08rem/1.6 var(--sans);max-width:46ch;margin-bottom:24px}
+.mm-intro .actions{margin:0;gap:10px}
+.mm-intro .btn{border-radius:var(--radius-sm);padding:11px 18px}
+.mm-panel{background:var(--ink);color:var(--ink-fg);border-radius:var(--radius-lg);padding:clamp(20px,2.5vw,36px);position:relative;isolation:isolate;overflow:hidden}
+.mm-panel:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#a3bcff35 .9px,transparent 1px) 0 0/15px 15px;mask-image:linear-gradient(110deg,black,transparent 75%)}
+.mm-panel .mm-kicker{color:var(--ink-muted)}
+.mm-panel a{color:#fff;text-decoration-color:#91b0e3}
+.mm-gauge{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:6%;padding:24px 0}
+.mm-ring{display:grid;place-items:center;font:500 clamp(1.8rem,3.1vw,3rem)/1 var(--serif);letter-spacing:-.04em}
+.mm-ring>*{grid-area:1/1}
+.mm-ring svg{width:100%;display:block}
+.mm-amount{font:400 .97rem/1.45 var(--sans);color:var(--ink-muted)}
+.mm-amount strong{display:block;color:white;font:500 clamp(3rem,5vw,5rem)/1 var(--serif);letter-spacing:-.04em}
+.mm-goal{border-top:1px solid #ffffff42;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-top:16px;font-size:.9rem}
+.mm-goal b{color:var(--ink-accent)}
+.mm-models{border-block:1px solid var(--line-strong);padding:23px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.mm-models a{display:grid;gap:10px;color:var(--fg);text-decoration:none;font-size:.9rem;font-weight:600;align-content:space-between}
+.mm-models a:hover{color:var(--accent);text-decoration:underline}
+.mm-models .mm-track{background:var(--line);height:6px;border-radius:var(--radius-sm);overflow:hidden}
+.mm-track i{display:block;height:100%;background:var(--accent)}
+.mm-models small{display:flex;justify-content:space-between;color:var(--muted);font:500 .8rem var(--mono)}
+.mm-models small b{color:var(--fg)}
+.mm-note{font-size:.88rem;color:var(--muted);margin:16px 0 20px}
+.mm-more{border-bottom:1px solid var(--line);padding:14px 0}
+.mm-more summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.mm-more .ledger{margin:18px 0;border:0;border-radius:var(--radius);box-shadow:none}
+.mm-more .lg-models{width:100%}
+.mm-links{display:flex;gap:10px 24px;flex-wrap:wrap;font-size:.9rem;margin:20px 0}
+.mm-detail{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+#start .card{border-radius:var(--radius);box-shadow:none;padding:22px}
+#start h3{font-size:1.36rem}
+@media(max-width:960px){.mm-models,.mm-detail{grid-template-columns:1fr 1fr}.mm-detail{display:block}.mm-intro{gap:24px;grid-template-columns:1fr 1fr}.mm-intro h1{font-size:3.1rem}}
+@media(max-width:740px){.mm-intro{grid-template-columns:1fr;padding:30px 0}.mm-intro h1{font-size:clamp(2.65rem,10vw,4rem);margin:14px 0}.mm-intro h1 em{display:inline}.mm-models{gap:20px}.mm-gauge{grid-template-columns:minmax(110px,40%) 1fr}.mm-panel{padding:20px}.mm-ring{font-size:clamp(1.5rem,6vw,2.2rem)}.mm-more .ledger{padding:12px}.mm-more .lg-models{font-size:.76rem}.mm-models a{font-size:.84rem}.mm-models small{font-size:.73rem}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html" class="active" aria-current="page">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+
+<section class="mm-intro" id="top">
+  <div>
+    <p class="mm-kicker">Distributed computing &nbsp; / &nbsp; Lean 4</p>
+    <h1>Mobility Matters <em>in Lean</em></h1>
+    <p class="lede">Explore formal proofs about mobile robots, agents and particles. Follow a result from the <a href="https://debasishpattanayak.com/mobility-matters/">survey</a> to its exact assumptions and Lean source.</p>
+    <form action="search.html" class="proof-search" role="search"><input name="q" type="search" aria-label="Search the library" placeholder="Search results, models, proofs…"><button>Search</button></form>
+    <div class="actions"><a href="results/index.html">Browse results ↗</a><a href="lean.html">Lean source ↗</a></div>
+  </div>
+  <a class="constellation" href="graph/index.html" aria-label="Explore the dependency graph">
+    <svg viewBox="0 0 480 290" aria-hidden="true" fill="none">
+      <defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#94c7df" opacity=".34"/></pattern>
+      <g id="agent"><circle r="10" fill="#102c40" stroke="#8ce9db" stroke-width="2"/><circle r="4" fill="#8ce9db"/></g></defs>
+      <rect width="480" height="290" fill="url(#dots)"/>
+      <g transform="rotate(-17 240 148)" stroke="#6798af" stroke-dasharray="4 6">
+      <ellipse cx="240" cy="148" rx="217" ry="88"/><ellipse cx="240" cy="148" rx="155" ry="65"/></g>
+      <path stroke="#78cfc8" stroke-width="1.6" d="M53 173 135 88 235 141 326 61 416 121 337 207 235 141 156 236 53 173M135 88 156 236M326 61 337 207M235 141 416 121"/>
+      <path stroke="#ffb670" stroke-width="3" d="M53 173 135 88 235 141 337 207"/>
+      <use href="#agent" x="53" y="173"/><use href="#agent" x="135" y="88"/><use href="#agent" x="156" y="236"/><use href="#agent" x="326" y="61"/><use href="#agent" x="416" y="121"/><use href="#agent" x="337" y="207"/>
+      <circle cx="235" cy="141" r="29" fill="#ffb670" opacity=".16"/><circle cx="235" cy="141" r="15" fill="#ffb670" stroke="#102c40" stroke-width="4"/>
+    </svg>
+    <span>Explore the dependency graph <b>↗</b></span>
+  </a>
+</section>
+<nav class="proof-paths" aria-label="Proof tools"><a href="graph/reuse.html">Proof reuse <small>Find shared lemmas →</small></a><a href="assumptions/index.html">Assumptions <small>Compare model settings →</small></a><a href="open-problems.html">Open questions <small>Explore 28 questions →</small></a></nav>
+<section class="coverage-head"><h2>Proof coverage</h2><span><b>975</b> of 1,169 results and bounds · 83.4%</span><a href="progress.html">60% target reached →</a></section>
+<nav class="mm-models" aria-label="Proof coverage by model"><a href="progress.html#model-mobile-agents-on-graphs">Mobile agents on graphs<span class="mm-track"><i style="width:80.180%"></i></span><small><b>534 / 666</b> 80.2%</small></a><a href="progress.html#model-mobile-robots-in-the-plane">Mobile robots in the plane<span class="mm-track"><i style="width:81.416%"></i></span><small><b>184 / 226</b> 81.4%</small></a><a href="progress.html#model-search-in-geometric-domains">Search in geometric domains<span class="mm-track"><i style="width:95.798%"></i></span><small><b>228 / 238</b> 95.8%</small></a><a href="progress.html#model-programmable-matter">Programmable matter<span class="mm-track"><i style="width:74.359%"></i></span><small><b>29 / 39</b> 74.4%</small></a></nav>
+<p class="mm-note">Only proofs of the full statement in its survey model count. We track weakened statements and <a href="open-problems.html">28 open questions</a> separately. <a href="#how-to-read">How we count</a></p>
+
+<div class="mm-detail"><details class="mm-more"><summary>Proof counts and definitions</summary><aside class="ledger" aria-label="Progress of the formalisation"><p class="lg-title">The ledger</p><p class="lg-figure"><b>975</b><span>of 1169 results and bounds <a class="lg-def" href="#how-to-read">generated from the survey</a><br>proved in Lean (83.4%)</span></p><p class="lg-foot lg-open">Reported separately: the survey's <b>361</b> open questions. 28 of them are stated in Lean (2 settled); the others name no measure the models can state and are kept as text.</p><p class="lg-foot lg-cov">The survey records 2286 entries (results, lower bounds, optimality claims and open questions). 1190 of them are stated in Lean as 1197 obligations, since one entry can give two (a time bound and a moves bound, say); the other 1096 have no obligation yet. <a href="progress.html">Coverage →</a></p><div class="lg-bar" role="img" aria-label="975 of 1169 results and bounds proved; open questions apart"><span class="lg-proved" style="flex:977 0 0" title="977 proved in the generated model"></span><span class="lg-restricted" style="flex:56 0 0" title="56 proved in a restricted or weakened form"></span><span class="lg-refuted" style="flex:9 0 0" title="9 survey rows refuted in Lean"></span><span class="lg-vacuous" style="flex:1 0 0" title="1 true only vacuously"></span><span class="lg-stated" style="flex:154 0 0" title="154 stated only, or not yet tracked"></span></div><ul class="lg-legend"><li><i class="lg-proved"></i><b>977</b> <abbr title="Lean proves the obligation exactly as it was generated from the survey, with no sorry.">proved in the generated model</abbr></li><li><i class="lg-restricted"></i><b>56</b> <abbr title="Lean proves something weaker than the obligation: fewer instances, stronger robots, another model or a weaker bound, or a proof that still lacks a witness that some algorithm meets the goal. Not counted as proved.">proved in a restricted or weakened form</abbr></li><li><i class="lg-refuted"></i><b>9</b> <a href="false-results.html" title="Lean proves the negation of the obligation: the survey row, as recorded, is false in its model.">survey rows refuted in Lean</a></li><li><i class="lg-vacuous"></i><b>1</b> <abbr title="The statement holds only because no algorithm of the model can meet the goal at all, so it says nothing about the survey&#x27;s claim. Not counted.">true only vacuously</abbr></li><li><i class="lg-stated"></i><b>154</b> <abbr title="The obligation is written in Lean, but nothing is proved about it yet (this includes the two families other people work on).">stated only, or not yet tracked</abbr></li></ul><table class="lg-models"><tbody><tr><th scope="row">Mobile agents on graphs</th><td><div class="lg-bar" role="img" aria-label="Mobile agents on graphs"><span class="lg-proved" style="flex:536 0 0" title="536 proved in the generated model"></span><span class="lg-restricted" style="flex:37 0 0" title="37 proved in a restricted or weakened form"></span><span class="lg-refuted" style="flex:9 0 0" title="9 survey rows refuted in Lean"></span><span class="lg-vacuous" style="flex:1 0 0" title="1 true only vacuously"></span><span class="lg-stated" style="flex:107 0 0" title="107 stated only, or not yet tracked"></span></div></td><td class="lg-n">534<span> / 666</span></td></tr><tr><th scope="row">Mobile robots in the plane</th><td><div class="lg-bar" role="img" aria-label="Mobile robots in the plane"><span class="lg-proved" style="flex:184 0 0" title="184 proved in the generated model"></span><span class="lg-restricted" style="flex:14 0 0" title="14 proved in a restricted or weakened form"></span><span class="lg-stated" style="flex:31 0 0" title="31 stated only, or not yet tracked"></span></div></td><td class="lg-n">184<span> / 226</span></td></tr><tr><th scope="row">Search in geometric domains</th><td><div class="lg-bar" role="img" aria-label="Search in geometric domains"><span class="lg-proved" style="flex:228 0 0" title="228 proved in the generated model"></span><span class="lg-restricted" style="flex:2 0 0" title="2 proved in a restricted or weakened form"></span><span class="lg-stated" style="flex:8 0 0" title="8 stated only, or not yet tracked"></span></div></td><td class="lg-n">228<span> / 238</span></td></tr><tr><th scope="row">Programmable matter</th><td><div class="lg-bar" role="img" aria-label="Programmable matter"><span class="lg-proved" style="flex:29 0 0" title="29 proved in the generated model"></span><span class="lg-restricted" style="flex:3 0 0" title="3 proved in a restricted or weakened form"></span><span class="lg-stated" style="flex:8 0 0" title="8 stated only, or not yet tracked"></span></div></td><td class="lg-n">29<span> / 39</span></td></tr></tbody></table><p class="lg-foot"><a href="progress.html">Family by family →</a> · <a href="#how-to-read">How to read these numbers</a></p></aside></details><details class="mm-more"><summary>Source audit by model</summary><aside class="ledger audit" aria-label="Audit of the survey records against their sources"><p class="lg-title">The audit</p><p class="lg-figure"><b>1908</b><span>of 1929 survey records<br>checked against their source (98.9%)</span></p><p class="lg-foot">An audit compares each record's statement, model and assumptions with the paper. It does not prove rows: it makes the ledger's rows faithful, or withdraws them as not stated.</p><div class="lg-bar" role="img" aria-label="1908 of 1929 survey records audited"><span class="au-accepted" style="flex:1908 0 0" title="1908 audited and accepted"></span><span class="au-none" style="flex:21 0 0" title="21 no audit task yet"></span></div><ul class="lg-legend"><li><i class="au-accepted"></i><b>1908</b> audited and accepted</li><li><i class="au-none"></i><b>21</b> no audit task yet</li></ul><table class="lg-models"><tbody><tr><th scope="row">Mobile agents on graphs</th><td><div class="lg-bar" role="img" aria-label="Mobile agents on graphs"><span class="au-accepted" style="flex:1065 0 0" title="1065 audited and accepted"></span><span class="au-none" style="flex:5 0 0" title="5 no audit task yet"></span></div></td><td class="lg-n">1065<span> / 1070</span></td></tr><tr><th scope="row">Mobile robots in the plane</th><td><div class="lg-bar" role="img" aria-label="Mobile robots in the plane"><span class="au-accepted" style="flex:393 0 0" title="393 audited and accepted"></span><span class="au-none" style="flex:2 0 0" title="2 no audit task yet"></span></div></td><td class="lg-n">393<span> / 395</span></td></tr><tr><th scope="row">Search in geometric domains</th><td><div class="lg-bar" role="img" aria-label="Search in geometric domains"><span class="au-accepted" style="flex:313 0 0" title="313 audited and accepted"></span><span class="au-none" style="flex:14 0 0" title="14 no audit task yet"></span></div></td><td class="lg-n">313<span> / 327</span></td></tr><tr><th scope="row">Programmable matter</th><td><div class="lg-bar" role="img" aria-label="Programmable matter"><span class="au-accepted" style="flex:137 0 0" title="137 audited and accepted"></span></div></td><td class="lg-n">137<span> / 137</span></td></tr></tbody></table></aside></details></div>
+<nav class="mm-links" aria-label="Research and contributions"><a href="reports.html">107 research reports</a><a href="#latest">17 open questions solved</a><a href="lean.html">80 Lean theorem files</a></nav>
+<section class="home-section" id="start"><header><h2>Where to start</h2></header><div class="cards"><div class="card"><h3>You work on mobile robots or agents</h3><p>See which results of the survey are machine-checked, and which published claims did not hold.</p><ol class="path-steps"><li><a href="results/index.html">Results</a><span class="muted"> — the survey&#x27;s results in Lean, family by family</span></li><li><a href="false-results.html">Refutations</a><span class="muted"> — published claims found false, each with an article</span></li><li><a href="reports.html">Reports</a><span class="muted"> — open questions of the survey, answered and refereed</span></li></ol></div><div class="card"><h3>You use Lean</h3><p>See how a survey claim becomes a Lean statement, and how the library is put together.</p><ol class="path-steps"><li><a href="statements/index.html">Statements side by side</a><span class="muted"> — each claim next to its Lean statement</span></li><li><a href="graph/index.html">Dependency graph</a><span class="muted"> — what each result rests on</span></li><li><a href="library.html">Library</a><span class="muted"> — the design of the library and how it is checked</span></li></ol></div><div class="card"><h3>You are new to both</h3><p>Start with a guided proof, then see how an assumption and a problem are written in Lean.</p><ol class="path-steps"><li><a href="explainers/index.html">Explainers</a><span class="muted"> — proofs read slowly, for a first reader</span></li><li><a href="lean-intro.html">Lean intro</a><span class="muted"> — an assumption, a problem and a model as Lean code</span></li><li><a href="examples/index.html">Worked examples</a><span class="muted"> — small models you can read in full</span></li></ol></div></div></section>
+<section class="home-section" id="how-to-read"><header><h2>How to read these numbers</h2><a href="progress.html">The full ledger →</a></header><p class="muted">Only “proved in the generated model” counts as proved. The ledger counts survey rows; the refutation articles below count published claims, which is why their two numbers differ.</p><dl class="defs"><div><dt>Survey entry</dt><dd>One claim the survey records for a variant: a result, a lower bound, an optimality claim or an open question.</dd></div><div><dt>Obligation</dt><dd>The Lean statement generated from one survey entry, over the generated model of its variant. It says what must be proved for the entry to count as checked.</dd></div><div><dt>Proved in the generated model</dt><dd>Lean proves the obligation exactly as it was generated from the survey, with no sorry.</dd></div><div><dt>Proved in a restricted or weakened form</dt><dd>Lean proves something weaker than the obligation: fewer instances, stronger robots, another model or a weaker bound, or a proof that still lacks a witness that some algorithm meets the goal. Not counted as proved.</dd></div><div><dt>Survey rows refuted in Lean</dt><dd>Lean proves the negation of the obligation: the survey row, as recorded, is false in its model.</dd></div><div><dt>True only vacuously</dt><dd>The statement holds only because no algorithm of the model can meet the goal at all, so it says nothing about the survey&#x27;s claim. Not counted.</dd></div><div><dt>Stated only, or not yet tracked</dt><dd>The obligation is written in Lean, but nothing is proved about it yet (this includes the two families other people work on).</dd></div><div><dt>Survey record (the audit)</dt><dd>A survey entry compared by hand with the paper it cites: statement, model and assumptions. An audit proves nothing; it makes the obligations faithful, or withdraws them as not stated.</dd></div></dl></section>
+<style>
+.refutations{margin-top:56px}
+.refutations>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:6px;}
+.refutations>header h2{margin:0}
+.refutations>p.intro{color:var(--fg-soft);max-width:72ch;margin:0 0 18px}
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.ref-card{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border:1px solid var(--line);background:var(--bg-elev);border-radius:var(--radius)}
+.ref-card:hover{border-color:var(--line-strong)}
+.ref-card .ref-kind{font:var(--label);color:var(--open)}
+.ref-card h3{margin:0;font-size:1.04rem;line-height:1.35}
+.ref-card h3 a{text-decoration:none}
+.ref-card h3 a:hover{text-decoration:underline}
+.ref-card .ref-src{font-size:.86rem;color:var(--muted);margin:0}
+.ref-card .ref-claim{font-size:.9rem;margin:0}
+.ref-card .ref-claim s{text-decoration-color:var(--open)}
+.ref-card p.ref-anim{margin:auto 0 0;font-size:.9rem;font-weight:600}
+.ref-card p.ref-lede{font-size:.92rem;color:var(--fg-soft);margin:0}
+</style><section class="refutations" id="refutations"><header><h2>Refutations</h2><a href="false-results.html">Every result found false →</a></header><p class="intro">Formalising the survey in Lean exposed 10 published claims that are false as stated. Each article states the claim and its model exactly, shows the counterexample, and says what Lean checks and what is argued by hand.</p><p class="ref-note">These count <em>published claims</em> shown false, each with an article. They are not the ledger's “survey rows refuted in Lean”: a row is one generated obligation, and one published claim can underlie several rows, one row or none. <a href="false-results.html">Both lists →</a></p><div class="ref-grid"><article class="ref-card"><span class="ref-kind">Statement false</span><h3><a href="explainers/grid-two-colours-theorem3.html">Two robots, two colours: a counterexample to a three-colour lower bound</a></h3><p class="ref-src">Bramas, Lafourcade, Devismes (TCS 2023), Theorem 3</p><p class="ref-claim">Claimed: <s>two robots need three colours to explore a grid</s></p><p class="ref-lede">How many colours do two robots need to explore a grid for ever? A published theorem says three. The library contains a two-colour algorithm, and Lean proves that it explores every grid with at least two rows and two columns. This…</p><p class="ref-anim"><a href="explainers/grid-two-colours-theorem3.html#animation">▶ Watch it fail</a></p></article><article class="ref-card"><span class="ref-kind">Statement false</span><h3><a href="explainers/refutation-four-probabilistic-robots-trap.html">Four probabilistic robots that never stop: a trap on rings of size 4L + 3</a></h3><p class="ref-src">Devismes, Petit, Tixeuil (TCS 2013), Lemma 7</p><p class="ref-claim">Claimed: <s>four probabilistic robots always terminate under SSYNC</s></p><p class="ref-lede">Four anonymous, oblivious robots that may toss coins are known to be necessary and sufficient to explore a ring and stop. The published algorithm is claimed to terminate with probability 1 on every ring of more than eight nodes…</p><p class="ref-anim"><a href="explainers/refutation-four-probabilistic-robots-trap.html#animation">▶ Watch it fail</a></p></article><article class="ref-card"><span class="ref-kind">False under one reading</span><h3><a href="explainers/refutation-two-colour-gathering-local-awareness.html">Two-colour gathering: one robot that cannot see its neighbour</a></h3><p class="ref-src">Terai, Wada, Katayama (2023), Lemma 12</p><p class="ref-claim">Claimed: <s>Algorithm 1 gathers the robots with two colours</s></p><p class="ref-lede">A published algorithm gathers any number of robots with two full-light colours under a semi-synchronous scheduler with non-rigid moves. Read in the paper&#x27;s own convention, where a robot does not see the lights of robots standing…</p><p class="ref-anim"><a href="explainers/refutation-two-colour-gathering-local-awareness.html#animation">▶ Watch it fail</a></p></article><article class="ref-card"><span class="ref-kind">Statement false</span><h3><a href="explainers/refutation-ooshita-theorem-7.html">Two luminous robots and a forgotten tower: Theorem 7 of Ooshita and Tixeuil</a></h3><p class="ref-src">Ooshita and Tixeuil (2022), Theorem 7</p><p class="ref-claim">Claimed: <s>Algorithm 1 explores from every solvable configuration</s></p><p class="ref-lede">Two robots with two colours and visibility 1 can explore a ring for ever under FSYNC, and a published theorem says that the two-rule algorithm of the paper does so from every configuration from which exploration is possible at…</p><p class="ref-anim"><a href="explainers/refutation-ooshita-theorem-7.html#animation">▶ Watch it fail</a></p></article><article class="ref-card"><span class="ref-kind">Statement false</span><h3><a href="explainers/refutation-hypercube-decontamination-property-4.html">Decontaminating a hypercube: one node breaks Property 4</a></h3><p class="ref-src">Flocchini et al. (2008), Property 4</p><p class="ref-claim">Claimed: <s>each node of <span class="fm"><var>C</var><sub><var>i</var></sub></span> (i &gt; 1) has a small neighbour in <span class="fm"><var>C</var><sub><var>i</var></sub></span> that leads to <span class="fm"><var>C</var><sub><var>i</var>−1</sub></span></s></p><p class="ref-lede">A paper on cleaning a contaminated hypercube with mobile agents states a small combinatorial property of the hypercube and uses it in a time bound. The property is false for exactly one node, in every dimension. Lean proves the…</p><p class="ref-anim"><a href="explainers/refutation-hypercube-decontamination-property-4.html#animation">▶ Watch it fail</a></p></article><article class="ref-card"><span class="ref-kind">Statement false</span><h3><a href="explainers/refutation-deciding-agents-map-theorem-4-3.html">A map is not enough: a lone agent and Theorem 4.3</a></h3><p class="ref-src">Fraigniaud et al. (2017), Theorem 4.3</p><p class="ref-claim">Claimed: <s><span class="fm"><var>MAD</var><sub>1</sub></span> with a map equals <span class="fm"><var>Δ</var><sub>1</sub></span></s></p><p class="ref-lede">Can a single mobile agent decide every decidable question about its configuration if it is handed a map of the graph? A published theorem says yes. On an eight-node graph the answer is no: every node looks the same to the agent…</p><p class="ref-anim"><a href="explainers/refutation-deciding-agents-map-theorem-4-3.html#animation">▶ Watch it fail</a></p></article><article class="ref-card"><span class="ref-kind">Printed algorithm wrong</span><h3><a href="explainers/refutation-exploration-odd-line-23.html">Exploration-odd: one misplaced else in line 23</a></h3><p class="ref-src">Lamani, Potop-Butucaru, Tixeuil (2010), Exploration-odd</p><p class="ref-claim">Claimed: <s>the printed algorithm explores every odd ring n &gt; 7</s></p><p class="ref-lede">Four oblivious robots cannot explore a ring of even size and stop, but on rings of odd size they can, under SSYNC: the appendix of a 2010 paper gives the algorithm Exploration-odd for every odd n &gt; 7. Read literally, line 23 of…</p><p class="ref-anim"><a href="explainers/refutation-exploration-odd-line-23.html#animation">▶ Watch it fail</a></p></article><article class="ref-card"><span class="ref-kind">Conjecture false</span><h3><a href="explainers/refutation-shrink-non-rigid-collision.html">Shrink under non-rigid moves: two robots on one point</a></h3><p class="ref-src">Di Luna et al., Shrink</p><p class="ref-claim">Claimed: <s>Shrink works unchanged in non-rigid SSYNC</s></p><p class="ref-lede">Shrink is the two-colour algorithm for mutual visibility of Di Luna et al. It is proved correct for rigid moves, and its authors conjecture that it works unchanged when the scheduler may stop a robot before it arrives. It does…</p><p class="ref-anim"><a href="explainers/refutation-shrink-non-rigid-collision.html#animation">▶ Watch it fail</a></p></article><article class="ref-card"><span class="ref-kind">Conjecture false</span><h3><a href="explainers/refutation-torus-four-oblivious-robots.html">Four oblivious robots explore a torus without chirality</a></h3><p class="ref-src">Darwich et al.</p><p class="ref-claim">Claimed: <s>five oblivious robots are necessary on the torus</s></p><p class="ref-lede">Darwich et al. explore a torus with five oblivious robots of visibility 2 and no common chirality, and conjecture that five are necessary. Four suffice: a 12-rule algorithm, here called Q4, explores every torus whose sides are at…</p><p class="ref-anim"><a href="explainers/refutation-torus-four-oblivious-robots.html#animation">▶ Watch it fail</a></p></article><article class="ref-card"><span class="ref-kind">Survey record false</span><h3><a href="explainers/refutation-oblivious-grid-two-by-two.html">Three oblivious robots and the 2 × 2 grid: a record, not a paper</a></h3><p class="ref-src">the survey&#x27;s record of Devismes et al. (2012)</p><p class="ref-claim">Claimed: <s>three oblivious robots explore every grid</s></p><p class="ref-lede">The survey records that three oblivious robots explore every grid and stop, and that three is optimal. Lean proves that no algorithm with three robots works on the grid with two rows and two columns. This is not an error in the…</p><p class="ref-anim"><a href="explainers/refutation-oblivious-grid-two-by-two.html#animation">▶ Watch it fail</a></p></article></div></section>
+<section class="home-section" id="sections"><header><h2>Explore</h2><a href="status.html">Where the work stands →</a></header><div class="cards doors">
+<div class="card link-card entry"><h3><a href="results/index.html">Results</a></h3><p>Every written-up result with its final theorem, and its proof in prose and Lean side by side (4 result groups), as a graph of what each rests on.</p></div>
+<div class="card link-card entry"><span class="count">107 reports</span><h3><a href="reports.html">Reports</a></h3><p>The survey's open questions, answered: the model, the literature, the proof and the computer checks, each read by a referee.</p></div>
+<div class="card link-card entry"><span class="count">80 files</span><h3><a href="lean.html">Lean</a></h3><p>The theorems of the reports, proved in Lean 4: each file, its statements and what they prove.</p></div>
+<div class="card link-card entry"><span class="count">373 assumptions</span><h3><a href="assumptions/index.html">Assumptions</a></h3><p>Every assumption of every axis of the survey, with its Lean definition where there is one, and the problems that make it.</p></div>
+<div class="card link-card entry"><h3><a href="graph/index.html">Dependency graph</a></h3><p>The Lean library as a graph: which file imports which, and what each proof rests on.</p></div>
+<div class="card link-card entry"><h3><a href="explainers/index.html">Explainers</a></h3><p>Proofs explained for a reader who is new to them: the refutations, and the results proved in Lean.</p></div>
+<div class="card link-card entry"><h3><a href="status.html">Where the work stands</a></h3><p>The open problems attacked so far with their answers, the essays and walkthroughs, every Lean formalisation, and the catalogue of assumptions and problems.</p></div>
+<div class="card link-card entry"><span class="count">1197 obligations</span><h3><a href="progress.html">Progress</a></h3><p>How far the formalisation of the whole survey has got, family by family.</p></div>
+</div><p class="more-links">Also: <a href="lean-intro.html">Lean intro</a> · <a href="examples/index.html">Worked examples</a> · <a href="verification.html">Verification</a> · <a href="library.html">Library</a> ·  · <a href="https://debasishpattanayak.com/mobility-matters/">The survey</a></p></section>
+<section class="home-section" id="latest"><header><h2>Latest results</h2><a href="reports.html">All reports →</a></header><ul class="latest">
+<li><div class="row"><span class="badge ">YES (Lean)</span><span class="fam">exploration-luminous</span></div><a href="report-ring-async-stop-general-proof.html">One colour: no terminating ring exploration under SSYNC, for every team (<code>OneColourGap</code>)</a></li>
+<li><div class="row"><span class="badge ">YES (Lean)</span><span class="fam">exploration-luminous</span></div><a href="report-grid-two-colour-fixed-start.html">Grids, FSYNC, terminating, chirality, φ = 1: two robots, two colours, ONE start for every grid</a></li>
+<li><div class="row"><span class="badge partial">Partly</span><span class="fam">patrolling</span></div><a href="report-patrolling-middle-lemma-even.html">The middle lemma for even m: the case m = 2 (f = 4, k = 12, K = 5)</a></li>
+<li><div class="row"><span class="badge partial">Partly</span><span class="fam">exploration-luminous</span></div><a href="report-crash-terminating-f3.html">Crash-tolerant terminating ring exploration with three crashes: six robots, three colours?</a></li>
+</ul></section>
+<section class="home-section" id="results"><header><h2>Where the work stands</h2></header><p>The problems attacked with their answers, the essays and walkthroughs, every Lean formalisation, and the survey's catalogue of assumptions and <span id="problems">problems</span> are on their own page.</p><div class="actions"><a class="btn primary" href="status.html">Where the work stands</a><a class="btn" href="status.html#problems">All problems</a><a class="btn" href="status.html#lean">Lean formalisations</a></div></section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-31</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gathering row 41 (two-fcom): two colours do not suffice, even with termination · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-gathering">Gathering</a><span aria-hidden="true">›</span><span>Gathering row 41 (<code>two-fcom</code>): two colours do not suffice, even with termination</span></nav>
+<header class="rep-head">
+<h1>Gathering row 41 (<code>two-fcom</code>): two colours do not suffice, even with termination</h1>
+<div class="row">
+<span class="badge proved">Proved in Lean: two colours do not suffice</span>
+<span class="muted rep-links">survey: <a href="https://debasishpattanayak.com/mobility-matters/#/problem/gathering">gathering</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/gathering-fcom-row41.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">4 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#1-the-adversary-round-runs-mirror-frames-full-moves">1. The adversary (round runs, mirror frames, full moves)</a><a href="#2-replay-check">2. Replay check</a><a href="#3-lean-plan-survey-gathering-twofcomterminate-lean">3. Lean plan (<code>Survey/Gathering/TwoFcomTerminate.lean</code>)</a><a href="#4-progress-log">4. Progress log</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p>Status: <b>PROVED, 11 Nov 2026</b> — <code>TwoFcomTerminate.obligation_lb_Otaka2026TwoState_two_fcom_0_discharged</code> (row 41) and <code>TwoFcomTerminate.obligation_optimal_colours_two_fcom_discharged</code> (row 42), in <code>MobilityMatters/Survey/Gathering/TwoFcomTerminate.lean</code>; axioms propext, Classical.choice, Quot.sound.</p><p>Row: <code>obligation_lb_Otaka2026TwoState_two_fcom_0</code> over <code>model_two_fcom</code> — no uniform FCOM program with at most two colours gathers every instance; programs may terminate (<code>axes_two_fcom.terminate</code>), ASYNC event runs, non-rigid moves <code>δ = 1</code>, unit <code>known</code>. Previous state: <code>proof/plane-fcom-keep-terminate.md</code> §13 (adversary design, open "commit" lemma), replays <code>search/plane-async/two_colour_terminate{,_macro,_bands}.py</code>.</p><section id="1-the-adversary-round-runs-mirror-frames-full-moves"><header><h2>1. The adversary (round runs, mirror frames, full moves)</h2></header><div class="prose"><p>Frames: as in <code>TwoRobotMirror</code> (scale 1; each robot sees itself at the origin and the other at <code>(r, 0)</code>), so a robot's view is <code>(r, b)</code>, <code>b</code> the other's colour, and its outcome is <code>(D(r,b), n(r,b), halt(r,b))</code>.  Types of a view: <b>H</b> (halt), <b>G</b> (<code>D = (r,0)</code>, go to the other), <b>S</b> (<code>D = 0</code>), <b>M</b> (anything else: a genuine move).  Rounds: an active set of robots that have not terminated; each active robot looks, computes, and (unless its view halts) arrives; a halting robot computes, does not move, and has no event afterwards.</p><p><b>Certificate at <code>d</code></b>: every colour at <code>d</code> is H, S or G.  Then the FSYNC run from two robots of the initial colour at distance <code>d</code> keeps the colours equal and both views equal: both stay, swap, or terminate together (apart).  Never gathered.</p><p><b>No certificate at any <code>d</code></b> (so every distance has an M colour).  Start at distance 1, both with the initial colour.  While both robots run, the round is: * both views H: activate both — both terminate apart; * exactly one view H (a <b>commit</b>; <code>u</code> the robot whose view is H, <code>v</code> the other): the colours differ (one view H, the other not), so <code>v</code>'s view is the other colour, hence <b>M</b> (no certificate at <code>r</code>, two colours).  Look ahead along the <i>chain</i>: the configurations obtained by activating <code>v</code> alone repeatedly.  If every configuration of the chain is again a commit with the same <code>u</code> (<b>infinite chain</b>), activate both; otherwise activate <code>v</code> alone; * no view H: activate both unless they would meet, else the robot <code>turn</code> alone (and flip <code>turn</code>); a single activation is safe (Otaka's argument: unsafe ⇒ certificate); * one robot running: activate it.</p><p><b>Why it works.</b> * Positions stay apart in every round: genuine moves (M) never land on the other robot; halting robots do not move; normal rounds as in <code>TwoRobotMirror</code>. * <b>The commit lemma.</b>  Activating both or <code>v</code> alone moves <code>v</code> in the same way (its view is the same); only <code>u</code>'s fate differs.  If the chain is infinite and we activate both, <code>u</code> terminates with colour <code>h</code> and <code>v</code> sits where the chain puts it, <code>chain₁</code>. - <code>h</code> = <code>u</code>'s colour in the chain: then the survivor <code>v</code> sees exactly what it sees in the chain (same distance, same colour), so its moves follow the chain for ever; at every chain configuration <code>v</code>'s view is M (commit), so it never reaches <code>u</code>. - <code>h</code> ≠ <code>u</code>'s colour: at <code>chain₁</code>, <code>u</code>'s view (<code>v</code>'s colour) is H and <code>v</code>'s (<code>u</code>'s colour) is not, so the two colours differ and <code>h</code> is <code>v</code>'s colour at <code>chain₁</code>, whose view is H: the survivor terminates apart at its next activation. * <b>Fairness.</b>  If both robots run for ever and robot <code>k</code> is activated finitely often, then after some time every round activates the other robot only: normal rounds would activate <code>k</code> (both, or <code>turn = k</code> at the latest the second time), so all rounds are commit rounds with a finite chain; but a finite chain reaches a non-commit configuration after finitely many solo rounds.  Contradiction.  The survivor is activated every round.</p><p>The event run: round <code>t</code> occupies the times <code>6t … 6t+5</code> (looks, computes, arrivals; no arrival for a halting robot); a terminated robot is never in an active set again, so it has no event after its terminating <i>Compute</i>; every robot that never terminates completes a cycle in every round in which it is active.</p></div></section><section id="2-replay-check"><header><h2>2. Replay check</h2></header><div class="prose"><p><code>search/plane-async/row41_adversary.py</code>: the adversary above (lookahead 60) against all 1296 colour-only programs and 3000 random 4-band distance programs (each from both initial colours): 8592 runs, 0 failures (never gathered, fair proxy, the mover's view M in every commit).  Sanity: "always the mover alone" gives 57 unfair runs.</p></div></section><section id="3-lean-plan-survey-gathering-twofcomterminate-lean"><header><h2>3. Lean plan (<code>Survey/Gathering/TwoFcomTerminate.lean</code>)</h2></header><div class="prose"><ol><li>The event run of a round policy with halting (<code>6t + k</code> slots) and its round lemma.</li><li>Types of views; round lemmas on configurations (<code>TwoRobotMirror.stepM_*</code>).</li><li>Certificate run; adaptive run with the commit lookahead; invariants; fairness.</li><li>Admissibility, non-gathering, the row; rows 41, 42 booked with <code>two_fcom_nonvacuousT</code> and <code>FcomAlg5.obligation_optimal_colours_two_fcom_of_lb</code>.</li></ol></div></section><section id="4-progress-log"><header><h2>4. Progress log</h2></header><div class="prose"><ul><li>11 Nov 2026: paper argument (§1), replay check (§2).</li><li>11 Nov 2026: <code>Survey/Gathering/TwoFcomTerminate.lean</code> compiles up to the adaptive run: the event run of a round policy with termination (<code>theRun</code>, <code>theRun_state</code>, <code>runSlots_eq</code>), views and per-round apartness (<code>apart_single</code>, <code>apart_both</code>, <code>apart_halt_move</code>, <code>mover_genuine</code>), the policy <code>polA</code> with the lookahead <code>ChainInf</code>, the modes R1/R3/SE/SH and <b><code>commit_inf_step</code></b> (the commit lemma), <code>inv_step</code>, <code>fair_rounds</code> (starvation ⇒ infinite chain).  Next: the certificate run, the event-level admissibility, the row.</li><li>11 Nov 2026 (second lane): the event level and the rows, all compiled.<ul><li>Inside a round (<code>theRun_step</code>, <code>theRun_state2</code>, <code>theRun_state4</code>, <code>run_phase_ne</code>, <code>slot_robot</code>): the state after the <i>Looks</i> is <code>lookSt</code>, after the <i>Computes</i> <code>compSt</code>.</li><li><code>haltsAt_round</code>: a terminating <i>Compute</i> of the event run is the <i>Compute</i> of an active robot whose view terminates (<code>hl</code>); <code>halts_of_active</code>, <code>completes_of_active</code>.</li><li><code>no_event_after</code>: after its terminating <i>Compute</i> a robot has no event (later in its round its <i>Arrive</i> slot is idle; in later rounds it is never active, <code>stopped_forever</code>).</li><li><code>fair_event</code>, <code>admitted_theRun</code>: <code>PlaneEventAdmitted</code> of the generated model for every policy that activates waiting robots only and, round after round, activates each robot again or has stopped it (<code>polC</code>: trivially; <code>polA</code>: <code>fair_rounds</code>).</li><li><code>not_holds_of_apart</code>: apart at every round start (time <code>6 t</code>) ⇒ the gathering goal fails.</li><li><code>startT</code>/<code>instT</code> (<code>0</code>, <code>(d, 0)</code> with <code>d</code> a certificate with termination, else <code>(1, 0)</code>), <code>term_not_solves</code>, <code>fcom_questionT</code>, and the rows: <code>obligation_lb_Otaka2026TwoState_two_fcom_0_discharged</code> (row 41; non-vacuity <code>FcomAlg5.two_fcom_nonvacuousT</code>) and <code>obligation_optimal_colours_two_fcom_discharged</code> (row 42, <code>FcomAlg5.obligation_optimal_colours_two_fcom_of_lb</code>).</li><li>Build: <code>LEAN_NUM_THREADS=2 lake build MobilityMatters.Survey.Gathering.TwoFcomTerminate</code>, exit 0; <code>#print axioms</code> on both rows and on <code>two_fcom_nonvacuousT</code>: propext, Classical.choice, Quot.sound.</li><li>Module not yet imported from <code>MobilityMatters.lean</code> (the main session adds <code>import MobilityMatters.Survey.Gathering.TwoFcomTerminate</code>).</li></ul></li></ul></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/gathering-fcom-row41.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

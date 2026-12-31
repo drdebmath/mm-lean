@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: GridDispersionTime.lean · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+details.why{margin-top:8px}
+details.why>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.84rem;color:var(--accent)}
+details.why>summary::-webkit-details-marker{display:none}
+details.why>summary .q{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--accent);font-weight:700;font-size:.8rem;line-height:1}
+details.why[open]>summary .q{background:var(--accent);color:var(--bg)}
+.whybox{margin-top:8px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--accent-soft);padding:10px 14px;display:grid;gap:10px;font-size:.92rem}
+.whybox b{display:block;margin-bottom:2px}
+
+h3 .badge{font-family:var(--sans)}
+a.gh code{color:var(--accent)}
+h3 .decl-meta{font-family:var(--sans);font-size:.78rem;font-weight:400;letter-spacing:0}
+.callout>.callout-title{font:var(--label);color:var(--muted)}
+.callout pre.lean{margin:0}
+.callout ul{margin:0}
+/* ---- Report and Lean, side by side (side_by_side) ---- */
+.rl{margin:26px 0 30px}
+.rl>h2{margin:0 0 6px}
+.rl-intro{margin:0 0 14px;font-size:.92rem;color:var(--fg-soft);max-width:var(--prose)}
+.rl-row{border:1px solid var(--line);background:var(--bg-elev);margin:0 0 14px;min-width:0;max-width:100%;border-radius:var(--radius)}
+.rl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0;max-width:100%}
+.rl-cols>div{padding:12px 16px;min-width:0}
+.rl-cols>div+div{border-left:1px solid var(--line)}
+@media (max-width:860px){.rl-cols{grid-template-columns:minmax(0,1fr)}
+  .rl-cols>div+div{border-left:0;border-top:1px solid var(--line)}}
+.rl-lab{font:var(--label);color:var(--muted);margin:0 0 6px;display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;overflow-wrap:anywhere}
+.rl-lab .k{color:var(--accent)}
+.rl-lab a{text-transform:none;letter-spacing:0;font-weight:400;font-size:.78rem}
+.rl-lab code{text-transform:none;letter-spacing:0;font-size:.8rem}
+.rl-text{font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;max-width:100%}
+.rl-text>:first-child{margin-top:0}
+.rl-text>:last-child{margin-bottom:0}
+.rl-text p,.rl-text li{font-size:inherit}
+.rl-text blockquote{margin:0;padding:0;border:0;background:none;color:inherit;font-style:normal}
+.rl-text+.rl-lab{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rl-text .math,.rl-text mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.rl-text mjx-container{max-width:100%}
+.rl-text .table-wrap{max-width:100%;overflow-x:auto}
+.rl-text table{font-size:.82rem}
+.rl-cols pre.lean{margin:0;padding:10px 12px;font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.rl-cols pre.lean code{white-space:inherit}
+.rl-note{margin:8px 0 0;font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.rl-more{margin:6px 0 0}
+.rl-more summary{cursor:pointer;font-size:.8rem;color:var(--accent)}
+.rl-more .rl-text{margin-top:6px;font-size:.88rem}
+.rl-foot{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-top:1px solid var(--line);font-size:.84rem;background:var(--bg);overflow-wrap:anywhere;min-width:0}
+.rl-foot>*{min-width:0}
+.rl-foot .st{font:var(--label);padding:2px 8px;border-radius:var(--radius-sm);border:1px solid currentColor}
+.rl-foot .st-whole{color:var(--tight)}
+.rl-foot .st-part{color:var(--near)}
+.rl-foot .st-doc,.rl-foot .st-main{color:var(--muted)}
+.rl-foot .why{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html">Reports</a>
+      <a href="lean.html" class="active" aria-current="page">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<p><a href="lean-GridDispersionTime.html">Formalization</a> · <code>MobilityMatters/Theorems/GridDispersionTime.lean</code></p><pre class="lean"><span id="L1"><a href="#L1">   1</a> module</span>
+<span id="L2"><a href="#L2">   2</a> </span>
+<span id="L3"><a href="#L3">   3</a> public import MobilityMatters.Graphs.Dynamics</span>
+<span id="L4"><a href="#L4">   4</a> </span>
+<span id="L5"><a href="#L5">   5</a> @[expose] public section</span>
+<span id="L6"><a href="#L6">   6</a> </span>
+<span id="L7"><a href="#L7">   7</a> /-!</span>
+<span id="L8"><a href="#L8">   8</a> # A geometric lower bound for dispersion from a grid corner</span>
+<span id="L9"><a href="#L9">   9</a> </span>
+<span id="L10"><a href="#L10">  10</a> Linkage (audit task 327): class (b), a supporting lemma file. The bridge to the generated</span>
+<span id="L11"><a href="#L11">  11</a> dispersion rows is `Survey/Dispersion/GridTimeBridge.lean`; it is also imported by</span>
+<span id="L12"><a href="#L12">  12</a> `Survey/Dispersion/GridTimeLower.lean`. Catalogue records of the bridge&#x27;s</span>
+<span id="L13"><a href="#L13">  13</a> `obligation_lb_Kshemkalyani2020Grids_{grid,crash_grid,crash_grid_oriented}_0_sourceMovement`</span>
+<span id="L14"><a href="#L14">  14</a> (over the movement relaxation):</span>
+<span id="L15"><a href="#L15">  15</a> `dispersion/grid/lower_bound/Kshemkalyani2020Grids#20bd37b394b989cbd9ab3977716ee9bc71cac4e2d3d3eb78dd83802448ed4548`,</span>
+<span id="L16"><a href="#L16">  16</a> `dispersion/crash-grid/lower_bound/Kshemkalyani2020Grids#56f136487243e9312f3c4e651910542238d78f9b35ba166ffcd018d7f53e4adc`,</span>
+<span id="L17"><a href="#L17">  17</a> `dispersion/crash-grid-oriented/lower_bound/Kshemkalyani2020Grids#56f136487243e9312f3c4e651910542238d78f9b35ba166ffcd018d7f53e4adc`.</span>
+<span id="L18"><a href="#L18">  18</a> </span>
+<span id="L19"><a href="#L19">  19</a> These statements quantify over arbitrary trajectories, independently of any</span>
+<span id="L20"><a href="#L20">  20</a> algorithm, scheduler, memory, or communication model. A round permits a stay</span>
+<span id="L21"><a href="#L21">  21</a> or one edge of the project&#x27;s `Graphs.gridGraph`. Injectivity is dispersion.</span>
+<span id="L22"><a href="#L22">  22</a> -/</span>
+<span id="L23"><a href="#L23">  23</a> </span>
+<span id="L24"><a href="#L24">  24</a> namespace MobilityMatters.GridDispersionTime</span>
+<span id="L25"><a href="#L25">  25</a> </span>
+<span id="L26"><a href="#L26">  26</a> open MobilityMatters.Graphs</span>
+<span id="L27"><a href="#L27">  27</a> </span>
+<span id="L28"><a href="#L28">  28</a> /-- The exact grid edge-or-stay condition implies a one-round upper bound on</span>
+<span id="L29"><a href="#L29">  29</a> both coordinates. No wraparound edge is available in `gridGraph`. -/</span>
+<span id="L30"><a href="#L30">  30</a> theorem grid_step_coordinate_bounds {s : ℕ} {u v : Fin s × Fin s}</span>
+<span id="L31"><a href="#L31">  31</a>     (h : u = v ∨ (gridGraph s s).Adj u v) :</span>
+<span id="L32"><a href="#L32">  32</a>     v.1.val ≤ u.1.val + 1 ∧ v.2.val ≤ u.2.val + 1 := by</span>
+<span id="L33"><a href="#L33">  33</a>   rcases h with h | h</span>
+<span id="L34"><a href="#L34">  34</a>   · subst v</span>
+<span id="L35"><a href="#L35">  35</a>     constructor &lt;;&gt; omega</span>
+<span id="L36"><a href="#L36">  36</a>   · change</span>
+<span id="L37"><a href="#L37">  37</a>       (u.1.val = v.1.val ∧</span>
+<span id="L38"><a href="#L38">  38</a>         (u.2.val + 1 = v.2.val ∨ v.2.val + 1 = u.2.val)) ∨</span>
+<span id="L39"><a href="#L39">  39</a>       (u.2.val = v.2.val ∧</span>
+<span id="L40"><a href="#L40">  40</a>         (u.1.val + 1 = v.1.val ∨ v.1.val + 1 = u.1.val)) at h</span>
+<span id="L41"><a href="#L41">  41</a>     constructor &lt;;&gt; omega</span>
+<span id="L42"><a href="#L42">  42</a> </span>
+<span id="L43"><a href="#L43">  43</a> /-- Every robot starting at the corner has both coordinates at most the</span>
+<span id="L44"><a href="#L44">  44</a> elapsed number of rounds. Expressing the corner by coordinate values avoids</span>
+<span id="L45"><a href="#L45">  45</a> requiring a positive grid side when the team is empty. -/</span>
+<span id="L46"><a href="#L46">  46</a> theorem coordinates_le_time {k s : ℕ}</span>
+<span id="L47"><a href="#L47">  47</a>     (x : ℕ → Fin k → Fin s × Fin s)</span>
+<span id="L48"><a href="#L48">  48</a>     (hcorner : ∀ i, (x 0 i).1.val = 0 ∧ (x 0 i).2.val = 0)</span>
+<span id="L49"><a href="#L49">  49</a>     (hstep : ∀ t i, x t i = x (t + 1) i ∨</span>
+<span id="L50"><a href="#L50">  50</a>       (gridGraph s s).Adj (x t i) (x (t + 1) i))</span>
+<span id="L51"><a href="#L51">  51</a>     (t : ℕ) (i : Fin k) :</span>
+<span id="L52"><a href="#L52">  52</a>     (x t i).1.val ≤ t ∧ (x t i).2.val ≤ t := by</span>
+<span id="L53"><a href="#L53">  53</a>   induction t with</span>
+<span id="L54"><a href="#L54">  54</a>   | zero =&gt;</span>
+<span id="L55"><a href="#L55">  55</a>       obtain ⟨h₁, h₂⟩ := hcorner i</span>
+<span id="L56"><a href="#L56">  56</a>       constructor &lt;;&gt; omega</span>
+<span id="L57"><a href="#L57">  57</a>   | succ t ih =&gt;</span>
+<span id="L58"><a href="#L58">  58</a>       obtain ⟨h₁, h₂⟩ := grid_step_coordinate_bounds (hstep t i)</span>
+<span id="L59"><a href="#L59">  59</a>       obtain ⟨ih₁, ih₂⟩ := ih</span>
+<span id="L60"><a href="#L60">  60</a>       constructor &lt;;&gt; omega</span>
+<span id="L61"><a href="#L61">  61</a> </span>
+<span id="L62"><a href="#L62">  62</a> /-- An injective configuration at time `T` embeds the whole team into</span>
+<span id="L63"><a href="#L63">  63</a> `Fin (T + 1) × Fin (T + 1)`, so at most `(T + 1)^2` robots can disperse. -/</span>
+<span id="L64"><a href="#L64">  64</a> theorem card_le_square_time {k s T : ℕ}</span>
+<span id="L65"><a href="#L65">  65</a>     (x : ℕ → Fin k → Fin s × Fin s)</span>
+<span id="L66"><a href="#L66">  66</a>     (hcorner : ∀ i, (x 0 i).1.val = 0 ∧ (x 0 i).2.val = 0)</span>
+<span id="L67"><a href="#L67">  67</a>     (hstep : ∀ t i, x t i = x (t + 1) i ∨</span>
+<span id="L68"><a href="#L68">  68</a>       (gridGraph s s).Adj (x t i) (x (t + 1) i))</span>
+<span id="L69"><a href="#L69">  69</a>     (hdisp : Function.Injective (x T)) :</span>
+<span id="L70"><a href="#L70">  70</a>     k ≤ (T + 1) ^ 2 := by</span>
+<span id="L71"><a href="#L71">  71</a>   have hbound := coordinates_le_time x hcorner hstep T</span>
+<span id="L72"><a href="#L72">  72</a>   let f : Fin k → Fin (T + 1) × Fin (T + 1) := fun i =&gt;</span>
+<span id="L73"><a href="#L73">  73</a>     (⟨(x T i).1.val, Nat.lt_succ_of_le (hbound i).1⟩,</span>
+<span id="L74"><a href="#L74">  74</a>      ⟨(x T i).2.val, Nat.lt_succ_of_le (hbound i).2⟩)</span>
+<span id="L75"><a href="#L75">  75</a>   have hf : Function.Injective f := by</span>
+<span id="L76"><a href="#L76">  76</a>     intro i j hij</span>
+<span id="L77"><a href="#L77">  77</a>     apply hdisp</span>
+<span id="L78"><a href="#L78">  78</a>     apply Prod.ext</span>
+<span id="L79"><a href="#L79">  79</a>     · apply Fin.ext</span>
+<span id="L80"><a href="#L80">  80</a>       exact congrArg (fun p : Fin (T + 1) × Fin (T + 1) =&gt; p.1.val) hij</span>
+<span id="L81"><a href="#L81">  81</a>     · apply Fin.ext</span>
+<span id="L82"><a href="#L82">  82</a>       exact congrArg (fun p : Fin (T + 1) × Fin (T + 1) =&gt; p.2.val) hij</span>
+<span id="L83"><a href="#L83">  83</a>   have hcard := Fintype.card_le_of_injective f hf</span>
+<span id="L84"><a href="#L84">  84</a>   simpa only [Fintype.card_prod, Fintype.card_fin, pow_two] using hcard</span>
+<span id="L85"><a href="#L85">  85</a> </span>
+<span id="L86"><a href="#L86">  86</a> /-- The square-root lower bound, with an explicit constant and the small-team</span>
+<span id="L87"><a href="#L87">  87</a> exception excluded: every dispersed trajectory with `k ≥ 4` takes at least</span>
+<span id="L88"><a href="#L88">  88</a> `Nat.sqrt k / 2` rounds (expressed without natural-number division). -/</span>
+<span id="L89"><a href="#L89">  89</a> theorem sqrt_le_two_mul_time {k s T : ℕ}</span>
+<span id="L90"><a href="#L90">  90</a>     (x : ℕ → Fin k → Fin s × Fin s)</span>
+<span id="L91"><a href="#L91">  91</a>     (hcorner : ∀ i, (x 0 i).1.val = 0 ∧ (x 0 i).2.val = 0)</span>
+<span id="L92"><a href="#L92">  92</a>     (hstep : ∀ t i, x t i = x (t + 1) i ∨</span>
+<span id="L93"><a href="#L93">  93</a>       (gridGraph s s).Adj (x t i) (x (t + 1) i))</span>
+<span id="L94"><a href="#L94">  94</a>     (hdisp : Function.Injective (x T))</span>
+<span id="L95"><a href="#L95">  95</a>     (hk : 4 ≤ k) :</span>
+<span id="L96"><a href="#L96">  96</a>     Nat.sqrt k ≤ 2 * T := by</span>
+<span id="L97"><a href="#L97">  97</a>   have hcard := card_le_square_time x hcorner hstep hdisp</span>
+<span id="L98"><a href="#L98">  98</a>   have hsqrt : Nat.sqrt k ≤ T + 1 := by</span>
+<span id="L99"><a href="#L99">  99</a>     simpa only [Nat.sqrt_eq&#x27;] using Nat.sqrt_le_sqrt hcard</span>
+<span id="L100"><a href="#L100"> 100</a>   have hT : 1 ≤ T := by</span>
+<span id="L101"><a href="#L101"> 101</a>     by_contra h</span>
+<span id="L102"><a href="#L102"> 102</a>     have hz : T = 0 := by omega</span>
+<span id="L103"><a href="#L103"> 103</a>     have hkone : k ≤ 1 := by simpa [hz] using hcard</span>
+<span id="L104"><a href="#L104"> 104</a>     omega</span>
+<span id="L105"><a href="#L105"> 105</a>   omega</span>
+<span id="L106"><a href="#L106"> 106</a> </span>
+<span id="L107"><a href="#L107"> 107</a> /-- In the full square instance `k = s*s`, dispersion from the corner needs</span>
+<span id="L108"><a href="#L108"> 108</a> ` s ≤ 2*T` whenever the side has length at least two. -/</span>
+<span id="L109"><a href="#L109"> 109</a> theorem square_instance_lower_bound {s T : ℕ}</span>
+<span id="L110"><a href="#L110"> 110</a>     (x : ℕ → Fin (s * s) → Fin s × Fin s)</span>
+<span id="L111"><a href="#L111"> 111</a>     (hcorner : ∀ i, (x 0 i).1.val = 0 ∧ (x 0 i).2.val = 0)</span>
+<span id="L112"><a href="#L112"> 112</a>     (hstep : ∀ t i, x t i = x (t + 1) i ∨</span>
+<span id="L113"><a href="#L113"> 113</a>       (gridGraph s s).Adj (x t i) (x (t + 1) i))</span>
+<span id="L114"><a href="#L114"> 114</a>     (hdisp : Function.Injective (x T))</span>
+<span id="L115"><a href="#L115"> 115</a>     (hs : 2 ≤ s) :</span>
+<span id="L116"><a href="#L116"> 116</a>     s ≤ 2 * T := by</span>
+<span id="L117"><a href="#L117"> 117</a>   have hk : 4 ≤ s * s := by nlinarith</span>
+<span id="L118"><a href="#L118"> 118</a>   simpa only [Nat.sqrt_eq] using</span>
+<span id="L119"><a href="#L119"> 119</a>     sqrt_le_two_mul_time x hcorner hstep hdisp hk</span>
+<span id="L120"><a href="#L120"> 120</a> </span>
+<span id="L121"><a href="#L121"> 121</a> /-- A literal `(0,0)` start on a nonempty grid supplies the coordinate-corner</span>
+<span id="L122"><a href="#L122"> 122</a> hypothesis of the counting theorem. This is the graph-step formulation with</span>
+<span id="L123"><a href="#L123"> 123</a> an explicit corner node, for direct use by execution models. -/</span>
+<span id="L124"><a href="#L124"> 124</a> theorem card_le_square_time_of_corner {k s T : ℕ} (hs : 0 &lt; s)</span>
+<span id="L125"><a href="#L125"> 125</a>     (x : ℕ → Fin k → Fin s × Fin s)</span>
+<span id="L126"><a href="#L126"> 126</a>     (hcorner : ∀ i, x 0 i = (⟨0, hs⟩, ⟨0, hs⟩))</span>
+<span id="L127"><a href="#L127"> 127</a>     (hstep : ∀ t i, x t i = x (t + 1) i ∨</span>
+<span id="L128"><a href="#L128"> 128</a>       (gridGraph s s).Adj (x t i) (x (t + 1) i))</span>
+<span id="L129"><a href="#L129"> 129</a>     (hdisp : Function.Injective (x T)) :</span>
+<span id="L130"><a href="#L130"> 130</a>     k ≤ (T + 1) ^ 2 := by</span>
+<span id="L131"><a href="#L131"> 131</a>   apply card_le_square_time x ?_ hstep hdisp</span>
+<span id="L132"><a href="#L132"> 132</a>   intro i</span>
+<span id="L133"><a href="#L133"> 133</a>   rw [hcorner i]</span>
+<span id="L134"><a href="#L134"> 134</a>   exact ⟨rfl, rfl⟩</span>
+<span id="L135"><a href="#L135"> 135</a> </span>
+<span id="L136"><a href="#L136"> 136</a> end MobilityMatters.GridDispersionTime</span></pre>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

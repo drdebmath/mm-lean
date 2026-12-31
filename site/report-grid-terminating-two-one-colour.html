@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two robots with one colour cannot explore a grid and stop (FSYNC, φ = 2, common chirality) · Mobility Matters in Lean</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('mm-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.report-title{display:block;font-weight:600;color:var(--fg);text-decoration:none;line-height:1.35}
+.report-title:hover{color:var(--accent);text-decoration:underline}
+.report-meta{display:block;margin-top:4px;font-size:.8rem;color:var(--muted)}
+.report-meta a{color:var(--muted)}
+[hidden]{display:none!important}
+.gtoc-d{margin:22px 0 6px}
+.gtoc-d>summary{font-size:.9rem;margin-bottom:8px}
+.gtoc-d .n{color:var(--muted);font-weight:400}
+.gtoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gtoc a{font:500 .84rem/1.5 var(--sans);border:1px solid var(--line);border-radius:999px;padding:3px 11px;
+ background:var(--bg-elev);color:var(--fg-soft);text-decoration:none}
+.gtoc a:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.gtoc a .n,.gcount,.contents summary .n{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.gtoc .n{margin-left:2px}
+.rfilters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;margin-bottom:4px}
+.rgroup{margin:26px 0 0;scroll-margin-top:120px}
+.ghead{border-bottom:1px solid var(--line-strong);padding-bottom:8px;margin-bottom:4px}
+.ghead h2{margin:0;font-size:1.3rem}
+.gcount{font-size:.95rem;margin-left:4px}
+.gsub{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.gsub a{color:var(--muted)}
+.sgh{font:var(--label);margin:18px 0 2px;color:var(--muted)}
+.replist{list-style:none;margin:0;padding:0}
+.replist li.rep{padding:12px 0;border-bottom:1px solid var(--line);margin:0}
+.rep-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rep-badges .badge{margin:0;white-space:normal;max-width:100%}
+a.badge.ref{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+.rep-verdict{margin:6px 0 0;font-size:.92rem;color:var(--fg-soft);max-width:78ch;overflow-wrap:anywhere}
+.rep-verdict mjx-container{max-width:100%;overflow-x:auto}
+.rep-links{overflow-wrap:anywhere;min-width:0}
+.rep-links a{color:inherit}
+.report-meta{overflow-wrap:anywhere}
+.ref-callout{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:10px 14px;
+ border:1px solid var(--accent-line);border-radius:var(--radius-sm);background:var(--accent-soft)}
+.ref-callout .ref-k{font:var(--label);color:var(--accent)}
+.ref-callout a{font-weight:600}
+.ref-callout .muted{font-size:.85rem;flex-basis:100%}
+.ref-callout .badge{margin:0}
+details.contents{margin:14px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-elev);padding:8px 12px}
+details.contents>summary{font-size:.9rem}
+details.contents[open]>summary{margin-bottom:8px}
+@media (max-width:700px){
+.rfilters{position:static}
+.stat b{font-size:1.35rem}
+.gtoc a{font-size:.8rem;padding:2px 9px}
+details.contents .toc{display:block}
+details.contents .toc a{display:block;border:0;border-radius:0;background:none;padding:5px 0;
+ border-top:1px solid var(--line);font-size:.88rem}
+.ref-callout{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container bar">
+    <a class="site-brand" href="index.html" aria-label="Mobility Matters in Lean: home"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="brand-mark-ring" cx="14" cy="14" r="10" fill="none" stroke-width="2"/><circle class="brand-mark-a" cx="14" cy="4" r="3.4"/><circle class="brand-mark-b" cx="22.7" cy="19" r="3.4"/><circle class="brand-mark-c" cx="5.3" cy="19" r="3.4"/></svg><span>Mobility Matters <span class="brand-sub">in Lean</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="results/index.html">Results</a>
+      <a href="open-problems.html">Open Problems</a>
+      <a href="false-results.html">Refutations</a>
+      <a href="reports.html" class="active" aria-current="page">Reports</a>
+      <a href="lean.html">Lean</a>
+      <a href="assumptions/index.html">Assumptions</a>
+      <div class="nav-more"><button type="button" aria-expanded="false" aria-haspopup="true">More<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-more-panel"><span class="nav-group-label">More</span><a href="progress.html">Progress<small>How much of the survey is formalised, family by family</small></a><a href="graph/index.html">Dependency graph<small>What each result rests on, and what rests on it</small></a><a href="explainers/index.html">Explainers<small>Guided readings of proofs and of the claims found false</small></a><a href="statements/index.html">Statements side by side<small>Each survey claim in its own words next to its Lean statement</small></a><a href="lean-intro.html">Lean intro<small>How an assumption, a problem and a model become Lean code</small></a><a href="verification.html">Verification<small>How the build, the kernel and the site are checked</small></a><a href="library.html">Library<small>The design of the Lean library and its migration</small></a></div></div>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn search-link" href="search.html" aria-label="Search" title="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12.8 12.8 4.4 4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a>
+      <button type="button" class="icon-btn theme-toggle" data-mode="auto" aria-label="Theme"><svg class="i-auto" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7 7 0 0 1 7.4 3.5a7 7 0 1 0 9.1 9.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container" id="main">
+<nav class="crumbs"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="reports.html">Reports</a><span aria-hidden="true">›</span><a href="reports.html#g-exploration-luminous">Exploration by luminous robots</a><span aria-hidden="true">›</span><span>Two robots with one colour cannot explore a grid and stop (FSYNC, φ = 2, common chirality)</span></nav>
+<header class="rep-head">
+<h1>Two robots with one colour cannot explore a grid and stop (FSYNC, φ = 2, common chirality)</h1>
+<div class="row">
+<span class="badge proved">Proved, in Lean</span>
+<span class="muted rep-links">survey: <a href="https://debasishpattanayak.com/mobility-matters/#/problem/exploration-luminous">exploration-luminous</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/grid-terminating-two-one-colour.md">source</a></span>
+</div>
+<details class="contents" open><summary>Contents <span class="n">6 sections</span></summary><nav class="toc" aria-label="Contents"><a href="#1-what-is-cited-and-what-the-cited-proof-covers">1. What is cited, and what the cited proof covers</a><a href="#2-why-the-restart-fails-for-terminating-exploration">2. Why the restart fails for terminating exploration</a><a href="#3-the-argument-for-terminating-exploration">3. The argument for terminating exploration</a><a href="#4-checks">4. Checks</a><a href="#literature">Literature</a><a href="#5-relation-to-our-earlier-result">5. Relation to our earlier result</a></nav></details><script>(function(){var d=document.currentScript.previousElementSibling;if(window.matchMedia&&window.matchMedia('(max-width:700px)').matches)d.removeAttribute('open');})();</script>
+</header>
+<section id="report"><div class="prose">
+<p><i>A note for the authors of [Bramas2023Chirality] and [Nagahama2022Grid], 12 Nov 2026.  Formalised in Lean: <code>MobilityMatters/Survey/ExplorationLuminous/GridTwoOneColour.lean</code> (the combinatorial argument) and <code>GridTwoOneColourRun.lean</code> (the adversary in the egocentric grid engine); no <code>sorry</code>, standard axioms only.</i></p><section id="1-what-is-cited-and-what-the-cited-proof-covers"><header><h2>1. What is cited, and what the cited proof covers</h2></header><div class="prose"><p>[Nagahama2022Grid] (IJNC 12(1), Table 1) gives, for terminating exploration of grids under FSYNC with visible distance φ = 2, one colour and a common chirality, the lower bound <b>3 robots</b>, citing [5] = [Bramas2023Chirality].  The survey records this as the row <code>lb_Bramas2023Chirality_grid_fsync_stop_chirality_phi2_1</code> (two robots with one colour cannot).</p><p>[Bramas2023Chirality] Theorem 2 ("The PFGE problem is not solvable with two robots and only one color, for any finite visibility range") is about <b>perpetual</b> exploration (PFGE: every node is visited infinitely often).  Its proof starts from Lemma 1:</p><blockquote><p>Lemma 1.  Let A be an algorithm that solves the PFGE problem using n robots.  For every grid G …, for every node u in G, there exists a configuration C such that a robot is located at u and the algorithm A′, where Init′ is identical to Init except that C ∈ Init′(G), solves the PFGE problem.</p></blockquote><p>The proof of Lemma 1 takes a configuration <span class="fm"><var>C</var><sub><var>k</var></sub></span> reached by an execution and observes that every execution suffix from <span class="fm"><var>C</var><sub><var>k</var></sub></span> still visits every node infinitely often.  This is a property of perpetual exploration only.</p></div></section><section id="2-why-the-restart-fails-for-terminating-exploration"><header><h2>2. Why the restart fails for terminating exploration</h2></header><div class="prose"><p>For terminating exploration, a suffix of a correct execution need not visit the nodes the prefix has already visited.  A typical correct algorithm visits a corner first and never comes back.  So adding <span class="fm"><var>C</var><sub><var>k</var></sub></span> as an initial configuration does not give an algorithm that explores from <span class="fm"><var>C</var><sub><var>k</var></sub></span>.</p><p>The robots cannot be moved to a centre of the grid "without loss of generality" either: the initial configuration is the algorithm's choice ([Nagahama2022Grid] §2.3: "A solves P if there exists an initial configuration C0 such that A solves P from C0").  The rest of the proof of Theorem 2 (Lemma 3, and a robot "located at a center of the grid" initially) depends on this restart.  So the cited proof does not cover the terminating case.  We do not claim the statement is false; below is a proof of it for the terminating case.</p></div></section><section id="3-the-argument-for-terminating-exploration"><header><h2>3. The argument for terminating exploration</h2></header><div class="prose"><p>Take the 20 × 20 grid.  A robot is <b>deep</b> when it sees no wall, i.e. every node within distance 2 exists; with φ = 2 this means its row and column are in 2..17.  Let the <b>core</b> be rows and columns 7..12 (36 nodes).  The adversary uses rotations only and chooses, in every round:</p><ol><li><b>Trap.</b>  A deep robot that does not see its partner has the same view in every frame (it sees only itself).  If it moves, the adversary sends it to its <i>trap partner</i>: the node of the same row whose column differs from its own in the last bit.  So it oscillates between two nodes, both deep.  This is the "freeze" of [Nagahama2022Grid] Theorem 1.</li><li><b>Half turn.</b>  Two deep robots that see each other, or share a node, get frames a half turn apart.  Since the robots are identical (one colour, no other memory) and no wall is visible, their views are equal.  So they take the same local action and move in opposite global directions.  The <b>sum of their positions is constant</b> while this lasts.</li><li>Otherwise, the identity frame.</li></ol><p>Consider the first round t* in which some robot r is in the core; before t* no core node is visited.  At t*:</p><ul><li><b>The other robot s sees no wall.</b><ul><li><i>If s is close to r, or close after the next trap step</i> (distance ≤ 4 now or after it), the robots stay in the ball of radius 4 around their midpoint c / 2.  Deep pairs keep the sum c (step 2).  Two trapped robots that step in opposite directions keep it too.  Two trapped robots that step in the same direction never come into sight again and oscillate between four nodes.  The ball cannot contain both (7, 7) and (12, 12), so one of them is never visited.</li><li><i>Otherwise</i> both are trapped forever, between four nodes, and a corner of the core is missed.</li></ul></li><li><b>s sees a wall.</b>  Then r is trapped, between two nodes at depth ≥ 6.  As long as s is not deep it moves at most one step per round.  When it first becomes deep, it is at depth 2, too far to see r, and it is trapped in turn, at depth ≤ 3.  So s never enters the core, and r visits at most two core nodes.</li></ul><p>In every case a corner of the core is never visited, so the robots do not explore the grid.  This holds for every rule table, every designated start, and whatever the robots do near the walls.</p><p><b>Remarks.</b> * The same argument works for any finite φ on large enough grids. * It also covers any number of colours if the two robots start with the same colour and never change it.  With two colours, the robots may break the symmetry of step 2, and indeed [Nagahama2022Grid] Algorithm 1 explores with two robots and two colours. * The adversary uses rotations only, so the argument holds with a common chirality.</p></div></section><section id="4-checks"><header><h2>4. Checks</h2></header><div class="prose"><ul><li><b>Relaxed game</b> (<code>search/grid-two-one-colour/relaxed.py</code>).  Every robot chooses freely in every round, except the opposite moves of a deep pair.  From every state with a robot in the core, the core nodes reachable afterwards never cover the core:<ul><li>20 × 20, core depth ≥ 7: at most 22 of 36;</li><li>14 × 14, depth ≥ 5: 14 of 16;</li><li>10 × 16, depth ≥ 4: 12 of 16. So a much smaller grid than 20 × 20 suffices for the argument.  10 × 10 and 12 × 12 do not.</li></ul></li><li><b>Real views</b> (<code>search/grid-two-one-colour/simcheck.py</code>).  1500 random rule tables on the 20 × 20 grid, 3000 rounds each.  The two views under half-turn frames were always equal, the sum of a deep pair's positions was kept, an isolated deep robot's view was the same in all four frames, and two isolated deep robots always acted alike.  At most 7 core nodes were visited.</li></ul></div></section><section id="literature"><header><h2>Literature</h2></header><div class="prose"><p><b>The novelty check is still owed.</b>  We have read only the conference version of [Bramas2023Chirality] and the IJNC version of [Nagahama2022Grid].  We have not checked the journal versions or the papers that cite them for a terminating lower bound with two one-colour robots.  So we do not claim that the result is new; the claim here is only that the cited proof does not cover the terminating case.</p></div></section><section id="5-relation-to-our-earlier-result"><header><h2>5. Relation to our earlier result</h2></header><div class="prose"><p><code>proof/grid-two-robots.md</code> (Lean: <code>Theorems/GridTwoRobots*.lean</code>) proves that two robots cannot explore and stop with φ = 1, <b>no</b> chirality and <b>any</b> number of colours.  The two results are independent: * the earlier one allows more colours but weaker robots (φ = 1, reflections); * this one has φ = 2 and a common chirality, but one colour.</p><p>The earlier proof needs its strip lemmas because two robots with colours can form a pair that translates (its "runs").  For identical robots, the half turn of step 2 fixes the midpoint, so no pair can translate and the argument is much shorter.  Its Lemma 2 ("freeze") is our trap.  The two Lean developments share no lemma: they are on different engines (<code>LuminousGrid</code> and <code>GridEgo</code>).</p></div></section>
+</div></section>
+<p class="muted"><a href="reports.html">← All reports</a> · <a href="https://debasishpattanayak.com/mobility-matters/">Mobility Matters survey</a> · <a href="https://github.com/drdebmath/mm-lean/blob/main/proof/grid-terminating-two-one-colour.md">source</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <p class="footer-brand">Mobility Matters in Lean</p>
+      <p>A Lean 4 formalisation of the survey <em>Mobility Matters</em> on mobile robots and agents,
+      and research reports on its open problems, each with a referee report.</p>
+    </div>
+    <div><h2>Results</h2><ul><li><a href="results/index.html">Results</a></li><li><a href="open-problems.html">Open Problems</a></li><li><a href="reports.html">Reports</a></li><li><a href="status.html#results">Where the work stands</a></li><li><a href="progress.html">Progress</a></li><li><a href="false-results.html">Results found false</a></li></ul></div><div><h2>Lean</h2><ul><li><a href="lean.html">Formalisations</a></li><li><a href="lean-intro.html">Lean intro</a></li><li><a href="verification.html">Verification</a></li><li><a href="library.html">Library</a></li><li><a href="graph/index.html">Dependency graph</a></li><li><a href="statements/index.html">Statements side by side</a></li></ul></div><div><h2>Survey</h2><ul><li><a href="assumptions/index.html">Assumptions</a></li><li><a href="examples/index.html">Worked examples</a></li><li><a href="status.html#problems">All problems</a></li></ul></div><div><h2>About</h2><ul><li><a href="cite.html">How to cite</a></li><li><a href="acknowledgements.html">Acknowledgements</a></li><li><a href="cite.html#licence">Licence</a></li><li><a href="changes.html">What changed</a></li><li><a href="search.html">Search</a></li></ul></div>
+  </div>
+  <div class="container footer-base">
+    <span>Source and Lean code: <a href="https://github.com/drdebmath/mm-lean">github.com/drdebmath/mm-lean</a></span>
+    <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · code MIT · <a href="cite.html">How to cite</a></span>
+    <span>Built 2026-12-22</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var h=document.querySelector('.site-header');if(!h)return;
+  var t=h.querySelector('.nav-toggle');
+  if(t)t.addEventListener('click',function(){var o=h.classList.toggle('nav-open');t.setAttribute('aria-expanded',o);});
+  var m=h.querySelector('.nav-more'),b=m&&m.querySelector('button');
+  function close(){if(m){m.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+  if(b){b.addEventListener('click',function(e){e.stopPropagation();var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+    document.addEventListener('click',function(e){if(!m.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();h.classList.remove('nav-open');if(t)t.setAttribute('aria-expanded','false');}});}
+  var s=h.querySelector('.theme-toggle'),d=document.documentElement;
+  function mode(){try{return localStorage.getItem('mm-theme')||'auto';}catch(e){return 'auto';}}
+  function show(x){if(!s)return;s.setAttribute('data-mode',x);var l={auto:'Theme: follows the system',light:'Theme: light',dark:'Theme: dark'}[x];s.setAttribute('aria-label',l);s.title=l;}
+  show(mode());
+  if(s)s.addEventListener('click',function(){var n={auto:'light',light:'dark',dark:'auto'}[mode()];
+    try{if(n==='auto')localStorage.removeItem('mm-theme');else localStorage.setItem('mm-theme',n);}catch(e){}
+    if(n==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',n);show(n);});
+})();
+</script>
+
+</body>
+</html>

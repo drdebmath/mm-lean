@@ -279,12 +279,10 @@ def build():
                          f'<td class="num">{t["untracked"]}</td><td class="num">{t["excluded"] or ""}</td></tr>')
     proved, possible = results_figure(tot)
     pct = 100 * proved / possible if possible else 0
-    gap = max(0, (3 * possible + 4) // 5 - proved)
-    goal = f"{gap} more to reach 60%" if gap else "60% target reached"
     body.append(
         '<section id="headline"><h2>Proof coverage</h2>'
         f'<div class="pg-coverage"><strong>{pct:.1f}%</strong><div><b>{proved:,} of {possible:,}</b> results and bounds proved in Lean'
-        f'<div class="pg-meter"><span style="width:{pct:.4f}%"></span></div>{goal}</div></div>'
+        f'<div class="pg-meter"><span style="width:{pct:.4f}%"></span></div></div></div>'
         f'<p>The totals below include {tot["open"]} open questions stated in Lean. The coverage figure above excludes them.</p>'
         f'<div class="pg-headline"><b>{tot["proved"]}</b> of the survey\'s <b>{n_obl}</b> generated '
         'obligations have proofs in the generated model. '
@@ -540,7 +538,7 @@ CSS = """<meta http-equiv="refresh" content="120"><style>
 .pg-stage:last-child{border-bottom:0}
 .pg-stage-label{font-weight:600;font-size:.95rem}.pg-stage-num{font-size:.86em;color:var(--muted);line-height:1.4}
 @media (max-width:860px){.pg-stage{grid-template-columns:1fr}}
-.pg-coverage{display:flex;flex-wrap:wrap;align-items:center;gap:12px 36px;padding:24px;background:var(--ink);color:#fff;border-radius:var(--radius-lg);margin:18px 0}.pg-coverage strong{font:500 clamp(3rem,6vw,5rem)/1 var(--serif);color:var(--ink-accent)}.pg-coverage>div{flex:1 1 240px}.pg-meter{height:8px;background:var(--ink-line);border-radius:var(--radius-sm);margin:12px 0;position:relative}.pg-meter span{display:block;height:100%;border-radius:var(--radius-sm);background:var(--ink-accent)}.pg-meter:after{content:"";position:absolute;left:60%;top:-4px;height:16px;border-left:2px solid white}
+.pg-coverage{display:flex;flex-wrap:wrap;align-items:center;gap:12px 36px;padding:24px;background:var(--ink);color:#fff;border-radius:var(--radius-lg);margin:18px 0}.pg-coverage strong{font:500 clamp(3rem,6vw,5rem)/1 var(--serif);color:var(--ink-accent)}.pg-coverage>div{flex:1 1 240px}.pg-meter{height:8px;background:var(--ink-line);border-radius:var(--radius-sm);margin:12px 0;position:relative}.pg-meter span{display:block;height:100%;border-radius:var(--radius-sm);background:var(--ink-accent)}
 .pg-headline{font-size:1.15em;line-height:1.5;margin:.6em 0 .8em}.pg-headline b{font-size:1.35em}
 .pg-segbar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:var(--bg-sunken);box-shadow:inset 0 0 0 1px var(--line);margin:.4em 0 .8em}
 .pg-segbar-sm{height:6px;margin:.35em 0 0;min-width:120px}

@@ -110,5 +110,59 @@
    "MobilityMatters/Survey/BlackHoleSearch/TokensLivelockExploreWakeGrabTail.lean"
   ],
   "rows": []
+ },
+ {
+  "task": 8468,
+  "title": "Cleanup: share 1 identical Separation helper(s) of SevenLastThenSignal, SevenOddRest",
+  "submitter": "debasish",
+  "family": "separation",
+  "proved": "Shared last_such once in new MobilityMatters/Survey/Separation/Shared/DupLastSuch.lean (pure Nat lemma, statements/proofs identical; neither file imports the other, no equivalent in common lower modules). Both SevenLastThenSignal.last_such and SevenOddRest.last_such now keep their statements and docstrings as thin applications. 1 proof copy removed. Build PASSED for all three modules, 374 declarations, standard axioms only.",
+  "missing": "Not accepted: the coordinator's check and acceptance are pending. Limits, if any, are in the hub task's notes.",
+  "verdict": "ok",
+  "verdict_reason": "- `Shared.last_such` is a genuine, complete proof by `Nat.le_induction`. Its statement is the same as the one kept in both files, with no added hypothesis or weakened conclusion.\n- `SevenLastThenSignal.last_such` and `SevenOddRest.last_such` keep their names, docstrings, implicit arguments and statements. Each is now the one-line application `Shared.last_such hex`.\n- There is no sign of a name-resolution mismatch. The statement uses only `ℕ`, `≤`, `<` and a bound `P`, and both thin applications are reported to compile against the shared type. The summary does not explicitly report an elaborated-type comparison.\n- The surrounding section variables (`r`, `H`, `q`, …) do not occur in either `last_such` statement, so they add no hidden arguments.\n- The count \"1 proof copy removed\" is correct: there were two proofs and now there is one.\n- The new module imports only `Mathlib.Tactic`, so it creates no upward import or cycle. It adds one project module to the import closure of both files and everything above them.\n- **Cost not reported:** the new file is over 30 lines, while about 20 proof lines were removed, so the total line count probably rises. The brief asks for dependency and line counts, for a ruling, if a shared file costs more than it saves. The summary gives none. The brief itself names `DupLastSuch.lean` as the default location, so this is not a blocking defect.\n- **Not checkable here:** the summary says neither file imports the other and that no common lower module has a",
+  "audit": "",
+  "lean": [],
+  "files": [
+   "MobilityMatters/Survey/Separation/Async/SevenLastThenSignal.lean",
+   "MobilityMatters/Survey/Separation/Async/SevenOddRest.lean",
+   "MobilityMatters/Survey/Separation/Shared/DupLastSuch.lean"
+  ],
+  "rows": []
+ },
+ {
+  "task": 8469,
+  "title": "Cleanup: share 1 identical Separation helper(s) of SevenOddMate, SevenOddTwoEleven",
+  "submitter": "debasish",
+  "family": "separation",
+  "proved": "Shared the one duplicate no_home proof: added SevenOddMate.no_home_of (from Fix, a last-rank follower, Hh) and made St0.no_home and ElevenSet.no_home thin applications; statements unchanged, 1 proof copy removed. Build PASSED, standard axioms only.",
+  "missing": "Not accepted: the coordinator's check and acceptance are pending. Limits, if any, are in the hub task's notes.",
+  "verdict": "ok",
+  "verdict_reason": "- `SevenOddMate.no_home_of` holds the single remaining proof. It assumes `Fix`, a last-rank follower with `v - 11/4 ≤ (x h).2 ≤ v - 5/2`, and `Hh x y l v`, and concludes `¬ SevenOver.HomeX x H`. These hypotheses are not vacuous: both state structures supply them.\n- `St0.no_home` and `ElevenSet.no_home` are now one-line applications, `no_home_of C (I.last K) I.hh H`. Both still conclude `∀ H, ¬ SevenOver.HomeX x H` under their section hypotheses. I have no old version to diff, so \"statements unchanged\" rests on the agent's summary.\n- Abstracting over `last` fits the brief: `St0.last` and `ElevenSet.last` have the same conclusion but different hypotheses and proofs (`Crew0.h1` with `St0.fx`, against `ElevenTeam.two` with `ElevenSet.f2`).\n- `Hh` is the same definition in both files, because `SevenOddTwoEleven` opens it from `SevenOddMate`. I see no name-resolution mismatch for `no_home`.\n- There is no new module, no new import and no upward import. The lower file mentions `SevenOddTwoEleven.ElevenSet` only in the docstring of `no_home_of`.\n- Minor docstring leftover: the \"Copies\" paragraph of `SevenOddTwoEleven` still says the `ElevenSet` lemmas on the leader follow those of `St0` and \"are restated because accepted files were not edited\". If `no_home` is counted there, it should be excepted, since it now applies the shared lemma.\n- `no_home_of` is a new public theorem missing from the Status table of `SevenOddMate`. `St0.no_home` is not listed there either, so no status is false",
+  "audit": "",
+  "lean": [],
+  "files": [
+   "MobilityMatters/Survey/Separation/Async/SevenOddMate.lean",
+   "MobilityMatters/Survey/Separation/Async/SevenOddTwoEleven.lean"
+  ],
+  "rows": []
+ },
+ {
+  "task": 8471,
+  "title": "Cleanup: share 1 identical Dispersion helper(s) of MacroMoveDfsStopProbe, TCGroupCore, TCRecM2",
+  "submitter": "debasish",
+  "family": "dispersion",
+  "proved": "Deduplicated local_coe helper: kept proof only in TC.rm_local_coe (TCRecM2.lean); dsp_local_coe, TC.gc_local_coe and TC.st_local_coe are now thin applications with statements unchanged. 3 proof copies removed. Hub build PASSED for all 4 modules, 970 declarations, standard axioms only.",
+  "missing": "Not accepted: the coordinator's check and acceptance are pending. Limits, if any, are in the hub task's notes.",
+  "verdict": "ok",
+  "verdict_reason": "- **Single proof kept:** the full proof now exists only in `TC.rm_local_coe` (`TCRecM2.lean`), the location the brief asked for. `dsp_local_coe`, `TC.gc_local_coe` and `TC.st_local_coe` are each `:= TC.rm_local_coe R t i q hq`. The count of 3 proof copies removed is correct.\n- **Statements:** the four visible statements are textually identical, including binders, the `hq` hypothesis and both sides of the multiset equation. All old public names are kept as theorems. I cannot diff against 6d82b8aeb.\n- **Elaborated types:** the summary does not say the comparison was done. The risk is negligible, because all four files use the same namespace and the same three `open`s, none of these lemmas is under `open Classical`, and the direct applications typecheck.\n- **Imports:** no new module appears. `TCSyncSucc` imports `TCRecM2` directly, and `TCGroupCore` gets it through `TCSyncSucc`. `MacroMoveDfsStopProbe` must get it transitively, presumably through `TraversalCertificate`; the reported build supports this.\n- **Downstream uses:** `TC.gc_cnt`, `TC.st_cnt_ms` and `macroMove_dfsStop_probe` still call the old names. No definition became an abbreviation, so no unfolding check is needed.\n- **Docstrings:** none of the four files calls this lemma a copy. The docstring of `TC.rm_local_coe` names only `TC.ta_local_coe` as a user, which is now incomplete but not false. The `PROVED` status for `dsp_local_coe` remains true.\n- **Layer check:** the summary reports the build and axioms but not the ",
+  "audit": "",
+  "lean": [],
+  "files": [
+   "MobilityMatters/Survey/Dispersion/AsyncRootedLinear/Run/MacroMoveDfsStopProbe.lean",
+   "MobilityMatters/Survey/Dispersion/AsyncRootedLinear/Run/TCGroupCore.lean",
+   "MobilityMatters/Survey/Dispersion/AsyncRootedLinear/Run/TCRecM2.lean",
+   "MobilityMatters/Survey/Dispersion/AsyncRootedLinear/Run/TCSyncSucc.lean"
+  ],
+  "rows": []
  }
 ]

@@ -783,15 +783,13 @@ DASHBOARD_CSS = """
 
 
 def coverage_dashboard():
-    """Use the same result denominator for the dial, target and per-model links."""
+    """Use the same result denominator for the dial and per-model links."""
     import progressdata as P
     P.WEAK = P.weakened_obligations()
     records = P.family_records()
     totals = P.totals(records)
     done, total = P.results_figure(totals)
     pct = 100 * done / total if total else 0
-    gap = max(0, (3 * total + 4) // 5 - done)
-    goal = f"{gap} more to reach 60%" if gap else "60% target reached"
     models = []
     names = P.survey_models()
     for mid in P.MODEL_ORDER + ["unassigned"]:
@@ -831,7 +829,7 @@ def coverage_dashboard():
   </a>
 </section>
 <nav class="proof-paths" aria-label="Proof tools"><a href="graph/reuse.html">Proof reuse <small>Find shared lemmas →</small></a><a href="assumptions/index.html">Assumptions <small>Compare model settings →</small></a><a href="open-problems.html">Open questions <small>Explore {totals['open']} questions →</small></a></nav>
-<section class="coverage-head"><h2>Proof coverage</h2><span><b>{done:,}</b> of {total:,} results and bounds · {pct:.1f}%</span><a href="progress.html">{goal} →</a></section>
+<section class="coverage-head"><h2>Proof coverage</h2><span><b>{done:,}</b> of {total:,} results and bounds · {pct:.1f}%</span><a href="progress.html">See the progress by model →</a></section>
 <nav class="mm-models" aria-label="Proof coverage by model">{''.join(models)}</nav>
 <p class="mm-note">Only proofs of the full statement in its survey model count. We track weakened statements and <a href="open-problems.html">{totals['open']} open questions</a> separately. <a href="#how-to-read">How we count</a></p>
 """
